@@ -93,7 +93,7 @@ Future<void> main() async {
     // (CrosslyHttpClient), same ApiException -> CrosslyError path as every generated call.
     await crossly.run(() async {
       final res = await crossly.apiClient.invokeAPI('/v1/listings/l1/magic-fill', 'POST', <QueryParam>[],
-          <String, dynamic>{}, <String, String>{}, <String, String>{}, 'application/json');
+          <String, dynamic>{}, <String, String>{}, <String, String>{}, 'application/json', <String>['PersonalAccessToken']);
       if (res.statusCode >= HttpStatus.badRequest) throw ApiException(res.statusCode, res.body);
       return res;
     });
