@@ -15,10 +15,11 @@
  * credential the caller holds, and no amount of documentation fixes that.
  *
  * ── WHERE THIS RUNS ──────────────────────────────────────────────────
- * On GitHub Actions in the public crossly-dev/crossly-sdk-gen repo
- * (tools/sdk-gen/ here is that repo's skeleton; tools/ci/publish-sdk-specs.mjs
- * copies this script, its two helpers, the webhook verifiers and the emitted
- * specs there). Layout differences are handled by CROSSLY_SPEC_DIR (default
+ * On GitHub Actions in each language's own public repo, crossly-dev/crossly-<lang>:
+ * tools/sdk-repo/seed.mjs copies this script, its helpers and the webhook
+ * verifiers into the repo's codegen/, and the repo's release workflow fetches the
+ * live specs from crossly.net/openapi, regenerates, tests and releases itself
+ * with build provenance. Layout differences are handled by CROSSLY_SPEC_DIR (default
  * packages/api/openapi) and by accepting either `<api>.openapi.json` or
  * `<api>.json` as the spec file name.
  *
@@ -87,9 +88,7 @@ function pickGeneratorVersion() {
   const m = raw.match(/version "(\d+)(?:\.(\d+))?/);
   const major = m ? (m[1] === '1' ? Number(m[2]) : Number(m[1])) : 8;
   if (process.env.OPENAPI_GENERATOR_VERSION) return { version: process.env.OPENAPI_GENERATOR_VERSION, java: major };
-  return major >= 11
-    ? { version: '7.25.0', java: major }
-    : { version: '5.4.0', java: major };
+  return major >= 11 ? { version: '7.25.0', java: major } : { version: '5.4.0', java: major };
 }
 
 const MAVEN = (v) =>
@@ -98,7 +97,8 @@ const MAVEN = (v) =>
 /**
  * The two APIs. `id` prefixes the package name; `spec` is the emitted file.
  */
-const specFile = (id) => [`${id}.openapi.json`, `${id}.json`].find((f) => existsSync(join(SPEC_DIR, f))) ?? `${id}.json`;
+const specFile = (id) =>
+  [`${id}.openapi.json`, `${id}.json`].find((f) => existsSync(join(SPEC_DIR, f))) ?? `${id}.json`;
 const APIS = [
   { id: 'seller', spec: specFile('seller'), blurb: "a seller's store — listings, crossposting, orders" },
   { id: 'buyer', spec: specFile('buyer'), blurb: "a shopper's own cart, orders, wishlists and offers" },
@@ -180,7 +180,18 @@ function packageOptions(lang, api) {
   if (lang.id === 'kotlin') return ['enumPropertyNaming=UPPERCASE'];
   // Go writes enum constants unprefixed by default, so two enums that both
   // hold `date` declared `DATE` twice in one package.
-  if (lang.id === 'go') return ['enumClassPrefix=true'];
+  // The template's pubspec otherwise says `homepage: 'homepage'`, which pub.dev refuses outright.
+  if (lang.id === 'dart') {
+    return [
+      'pubHomepage=https://github.com/crossly-dev/crossly-dart',
+      `pubDescription=Crossly ${api.id} API client for Dart (generated from the OpenAPI spec)`,
+    ];
+  }
+  // gitUserId/gitRepoId: the template otherwise writes `module github.com/GIT_USER_ID/GIT_REPO_ID`. Each client is
+  // its own module in a subdirectory of crossly-dev/crossly-go (tags seller/vX.Y.Z), so the module path names it.
+  if (lang.id === 'go') {
+    return ['enumClassPrefix=true', 'gitHost=github.com', 'gitUserId=crossly-dev', `gitRepoId=crossly-go/${api.id}`];
+  }
   return [];
 }
 
@@ -212,7 +223,9 @@ function tidyGoModule(dir) {
   try {
     execSync('go mod tidy', { cwd: dir, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' });
   } catch (err) {
-    console.log(`\n  ! go mod tidy failed in ${dir} (${String(err.message).split('\n')[0]}) — go.sum is the template's, incomplete`);
+    console.log(
+      `\n  ! go mod tidy failed in ${dir} (${String(err.message).split('\n')[0]}) — go.sum is the template's, incomplete`,
+    );
   }
 }
 
@@ -236,15 +249,45 @@ function castDartFreeFormLists(dir) {
     const text = readFileSync(file, 'utf8');
     if (!/\b(Map|Object)\.listFromJson\(/.test(text)) continue;
     const declared = new Map([...text.matchAll(/^\s+List<(.+)> (\w+);$/gm)].map((m) => [m[2], m[1]]));
-    const next = text.replace(
-      /\b(\w+): (?:Map|Object)\.listFromJson\(json\[r'([^']+)'\]\)/g,
-      (whole, field, key) => {
-        const element = declared.get(field);
-        if (!element) return whole;
-        changed += 1;
-        return `${field}: json[r'${key}'] is List ? (json[r'${key}'] as List).cast<${element}>() : const []`;
-      },
+    const next = text.replace(/\b(\w+): (?:Map|Object)\.listFromJson\(json\[r'([^']+)'\]\)/g, (whole, field, key) => {
+      const element = declared.get(field);
+      if (!element) return whole;
+      changed += 1;
+      return `${field}: json[r'${key}'] is List ? (json[r'${key}'] as List).cast<${element}>() : const []`;
+    });
+    if (next !== text) writeFileSync(file, next);
+  }
+  return changed;
+}
+
+/**
+ * The same template deserialises a map of maps — a field typed
+ * `Map<String, Map<String, X>>` (UpdateListingRequest.overrides: platform →
+ * field → value) — with `X.mapFromJson(json[…])`, which reads ONE level and
+ * returns `Map<String, X>`: a type error, and `Object.mapFromJson` (does not
+ * exist) when the values are free-form. No spec shape short of dropping the
+ * inner map avoids it, so the call is rewritten to read both levels with the
+ * template's own per-level helper. Scoped to that call on a declared field.
+ */
+function castDartNestedMaps(dir) {
+  const walk = (d) =>
+    readdirSync(d, { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith('.dart') ? [join(d, e.name)] : [],
     );
+  let changed = 0;
+  for (const file of walk(join(dir, 'lib', 'model'))) {
+    const text = readFileSync(file, 'utf8');
+    if (!text.includes('.mapFromJson(json[')) continue;
+    const declared = new Map(
+      [...text.matchAll(/^\s+Map<String, Map<String, (\w+)>> (\w+);$/gm)].map((m) => [m[2], m[1]]),
+    );
+    const next = text.replace(/\b(\w+): (\w+)\.mapFromJson\(json\[r'([^']+)'\]\)/g, (whole, field, cls, key) => {
+      const inner = declared.get(field);
+      if (!inner || (cls !== inner && cls !== 'Object')) return whole;
+      changed += 1;
+      const value = inner === 'Object' ? '(v as Map).cast<String, Object>()' : `${inner}.mapFromJson(v)`;
+      return `${field}: json[r'${key}'] is Map ? (json[r'${key}'] as Map).map((k, v) => MapEntry('$k', ${value})) : const {}`;
+    });
     if (next !== text) writeFileSync(file, next);
   }
   return changed;
@@ -410,7 +453,10 @@ for (const { api, lang } of jobs) {
     // Models into product-area folders before the README is written — see sdk-shard.mjs.
     shardModels(lang.id, out, areasFor(api));
     if (lang.id === 'go') tidyGoModule(out);
-    if (lang.id === 'dart') castDartFreeFormLists(out);
+    if (lang.id === 'dart') {
+      castDartFreeFormLists(out);
+      castDartNestedMaps(out);
+    }
     if (lang.id === 'typescript-fetch') fixTsCollidedParamEnums(out);
     const reduced = tidyGeneratedDocs(out, whereThingsAre(lang.id, api.id, packageName(lang, api)));
     results.push({ label, ok: true });
@@ -469,10 +515,7 @@ function copyWebhookPort(langId) {
 
   // The vectors ship too: somebody forking a port should be able to prove it
   // still agrees without reverse-engineering what "correct" means.
-  cpSync(
-    join(ROOT, 'integrations', 'webhooks', 'test-vectors.tsv'),
-    join(to, 'test-vectors.tsv'),
-  );
+  cpSync(join(ROOT, 'integrations', 'webhooks', 'test-vectors.tsv'), join(to, 'test-vectors.tsv'));
   return true;
 }
 
@@ -505,11 +548,11 @@ writeFileSync(
     '',
     '```bash',
     'pnpm --filter @crosslister/api openapi   # derive + emit (the CI generate lane does this for you)',
-    'pnpm sdk:publish-specs                   # Actions in crossly-dev/crossly-sdk-gen regenerates all 24',
+    '# each crossly-dev/crossly-<language> repo picks up the deployed spec and releases itself',
     '```',
     '',
-    'The published clients are the `crossly-dev/crossly-<language>` mirrors, written only by',
-    'that workflow. A copy here is a snapshot (`node scripts/generate-sdks.mjs` still works',
+    'The published clients are the `crossly-dev/crossly-<language>` repos, each written only by',
+    'its own release workflow. A copy here is a snapshot (`node scripts/generate-sdks.mjs` still works',
     'locally with Java 8+, but nothing requires it).',
     '',
     '## Two APIs, two packages per language',
@@ -562,11 +605,10 @@ writeFileSync(
     '',
     '## Where generation runs',
     '',
-    'On free GitHub Actions in the public `crossly-dev/crossly-sdk-gen` repo: one job per',
-    "language and API generates, then compiles the client with that language's own",
-    'toolchain (Swift on macOS); only when every job is green does it push each language',
-    'to its `crossly-dev/crossly-<language>` mirror. Send it the current specs with',
-    '`pnpm sdk:publish-specs` (batched, on release; never per feature).',
+    "On free GitHub Actions in each language's own public repo, `crossly-dev/crossly-<language>`:",
+    'its release workflow fetches the deployed specs from crossly.net/openapi, regenerates both',
+    "clients, tests them with that language's toolchain and releases with build provenance.",
+    'Seeded and re-seeded from `tools/sdk-repo/` (`node tools/sdk-repo/seed.mjs`).',
     '',
   ].join('\n'),
 );
