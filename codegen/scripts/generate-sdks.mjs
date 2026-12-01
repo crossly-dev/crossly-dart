@@ -41,7 +41,8 @@
  * cast) run on every generation, so they are part of the output, not edits.
  */
 import { execSync } from 'node:child_process';
-import { existsSync, mkdirSync, rmSync, writeFileSync, readdirSync, readFileSync, cpSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync, readdirSync, readFileSync, cpSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -399,6 +400,63 @@ if (!WEBHOOKS_ONLY && !existsSync(JAR)) {
 
 console.log(`  generator ${GEN_VERSION} on Java ${JAVA_MAJOR}\n`);
 
+/**
+ * Per-language spec adjustments: the generator reads a normalized COPY of the spec, never the published one, and
+ * only for the languages listed here. Each entry works around one generator behaviour; the spec itself stays
+ * correct for everyone else.
+ *
+ *   java    `x-group-parameters` on every operation: the okhttp-gson template then emits a request builder,
+ *           `listings.listListings().page(1).limit(25).execute()`, instead of one positional argument per
+ *           parameter. Positional calls broke every caller (and the repo's own examples) each time the API added a
+ *           query parameter; a builder only gains a setter.
+ *   rust    the same extension: each operation takes one `<Op>Params` struct (`ListListingsParams { page:
+ *           Some(1), ..Default::default() }`) instead of positional `Option`s, for the same reason.
+ *   kotlin  no `default` on array schemas: the 5.4.0 kotlin model template renders an array default as
+ *           `arrayListOf(null, …)` (ArrayList<Nothing?>), which does not compile against a List<Item>?. The API
+ *           applies the same default when the field is omitted, so the client loses nothing.
+ */
+const groupParameters = (spec) => {
+  let n = 0;
+  for (const item of Object.values(spec.paths ?? {})) {
+    for (const [verb, op] of Object.entries(item ?? {})) {
+      if (!['get', 'put', 'post', 'delete', 'options', 'head', 'patch', 'trace'].includes(verb) || !op) continue;
+      op['x-group-parameters'] = true;
+      n++;
+    }
+  }
+  return `${n} operation(s) with grouped parameters`;
+};
+const SPEC_NORMALIZERS = {
+  java: groupParameters,
+  rust: groupParameters,
+  kotlin(spec) {
+    let n = 0;
+    const walk = (o) => {
+      if (Array.isArray(o)) return o.forEach(walk);
+      if (!o || typeof o !== 'object') return;
+      if (o.type === 'array' && 'default' in o) {
+        delete o.default;
+        n++;
+      }
+      for (const v of Object.values(o)) walk(v);
+    };
+    walk(spec);
+    return `${n} array default(s) dropped`;
+  },
+};
+let normalizedDir = null;
+function specPathFor(lang, api) {
+  const original = join(SPEC_DIR, api.spec);
+  const normalize = SPEC_NORMALIZERS[lang.id];
+  if (!normalize) return { path: original, note: '' };
+  const spec = JSON.parse(readFileSync(original, 'utf8'));
+  const note = normalize(spec);
+  normalizedDir ??= mkdtempSync(join(tmpdir(), 'crossly-spec-'));
+  const path = join(normalizedDir, `${lang.id}-${api.spec}`);
+  writeFileSync(path, JSON.stringify(spec));
+  return { path, note };
+}
+
 const results = [];
 const areaMaps = new Map();
 const areasFor = (api) => {
@@ -426,10 +484,11 @@ for (const { api, lang } of jobs) {
   // On Windows the latter re-joins the argv array through cmd.exe and mangles
   // it — every one of the 14 jobs failed that way while the identical command
   // typed by hand succeeded, which is a miserable thing to debug.
+  const input = specPathFor(lang, api);
   const cmd = [
     `java -jar "${JAR}"`,
     'generate',
-    `-i "${join(SPEC_DIR, api.spec)}"`,
+    `-i "${input.path}"`,
     `-g ${lang.generator}`,
     `-o "${out}"`,
     '--skip-validate-spec',
@@ -460,7 +519,9 @@ for (const { api, lang } of jobs) {
     if (lang.id === 'typescript-fetch') fixTsCollidedParamEnums(out);
     const reduced = tidyGeneratedDocs(out, whereThingsAre(lang.id, api.id, packageName(lang, api)));
     results.push({ label, ok: true });
-    console.log(`ok${reduced ? `  (${reduced} links to dropped model pages reduced to text)` : ''}`);
+    console.log(
+      `ok${input.note ? `  (spec: ${input.note})` : ''}${reduced ? `  (${reduced} links to dropped model pages reduced to text)` : ''}`,
+    );
   } catch (err) {
     // Java's real complaint is in the middle of the output, not at the end —
     // the tail is always a Node stack from the CLI wrapper, which says nothing.

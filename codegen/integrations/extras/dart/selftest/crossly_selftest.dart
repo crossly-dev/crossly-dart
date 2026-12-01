@@ -88,7 +88,15 @@ Future<void> main() async {
 
   final before = requests.length;
   try {
-    await crossly.run(() => listings.createListingMagicFill('l1'));
+    // Through the generated ApiClient rather than a generated POST method: an operation's Dart signature changes
+    // whenever the spec adds a path, body or query parameter, ApiClient.invokeAPI does not. Same transport
+    // (CrosslyHttpClient), same ApiException -> CrosslyError path as every generated call.
+    await crossly.run(() async {
+      final res = await crossly.apiClient.invokeAPI('/v1/listings/l1/magic-fill', 'POST', <QueryParam>[],
+          <String, dynamic>{}, <String, String>{}, <String, String>{}, 'application/json');
+      if (res.statusCode >= HttpStatus.badRequest) throw ApiException(res.statusCode, res.body);
+      return res;
+    });
     check(false, 'POST 503 should throw');
   } on CrosslyError catch (e) {
     check(requests.length - before == 1, 'POST not retried on 503 (attempts=${requests.length - before})');
