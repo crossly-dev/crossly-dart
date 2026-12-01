@@ -31,7 +31,7 @@ class CreateStorefrontSitePreviewResponseDataPage {
   /// In the header nav automatically when no nav is set.
   bool visible;
 
-  CreateStorefrontSitePreviewResponseDataPageSeo seo;
+  TitleDescription seo;
 
   List<Object> sections;
 
@@ -81,7 +81,7 @@ class CreateStorefrontSitePreviewResponseDataPage {
         slug: mapValueOfType<String>(json, r'slug'),
         title: mapValueOfType<String>(json, r'title'),
         visible: mapValueOfType<bool>(json, r'visible'),
-        seo: CreateStorefrontSitePreviewResponseDataPageSeo.fromJson(json[r'seo']),
+        seo: TitleDescription.fromJson(json[r'seo']),
         sections: json[r'sections'] is List ? (json[r'sections'] as List).cast<Object>() : const [],
       );
     }

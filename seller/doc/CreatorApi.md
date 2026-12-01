@@ -17,7 +17,7 @@ Method | HTTP request | Description
 
 
 # **createCreatorExperienceKey**
-> CreateCreatorExperienceKeyResponse createCreatorExperienceKey()
+> CreateCreatorExperienceKeyResponse createCreatorExperienceKey(createCreatorExperienceKeyRequest)
 
 Issue an experience API key for a back-end or CI: name, creator scopes (worlds:*, items:write — only ones your token holds), an IP allowlist (CIDRs; 0.0.0.0/0 + ::/0 for anywhere), optional experienceIds and expiresInDays. The token is in the response ONCE.
 
@@ -32,9 +32,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CreatorApi();
+final createCreatorExperienceKeyRequest = CreateCreatorExperienceKeyRequest(); // CreateCreatorExperienceKeyRequest | 
 
 try {
-    final result = api_instance.createCreatorExperienceKey();
+    final result = api_instance.createCreatorExperienceKey(createCreatorExperienceKeyRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CreatorApi->createCreatorExperienceKey: $e\n');
@@ -42,7 +43,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorExperienceKeyRequest** | **CreateCreatorExperienceKeyRequest**|  | [optional] 
 
 ### Return type
 
@@ -54,13 +58,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCreatorExperienceKeyRotate**
-> CreateCreatorExperienceKeyRotateResponse createCreatorExperienceKeyRotate(id)
+> CreateCreatorExperienceKeyRotateResponse createCreatorExperienceKeyRotate(id, createCreatorExperienceKeyRotateRequest)
 
 Rotate a key: a replacement with the same settings (its token shown ONCE); the old key keeps working for overlapHours (default 24, 0 = revoke now, max 168).
 
@@ -76,9 +80,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = CreatorApi();
 final id = id_example; // String | 
+final createCreatorExperienceKeyRotateRequest = CreateCreatorExperienceKeyRotateRequest(); // CreateCreatorExperienceKeyRotateRequest | 
 
 try {
-    final result = api_instance.createCreatorExperienceKeyRotate(id);
+    final result = api_instance.createCreatorExperienceKeyRotate(id, createCreatorExperienceKeyRotateRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CreatorApi->createCreatorExperienceKeyRotate: $e\n');
@@ -90,6 +95,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createCreatorExperienceKeyRotateRequest** | **CreateCreatorExperienceKeyRotateRequest**|  | [optional] 
 
 ### Return type
 
@@ -101,7 +107,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -197,7 +203,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listCreatorExperienceKeys**
-> ListCreatorExperienceKeysResponse listCreatorExperienceKeys()
+> ListCreatorExperienceKeysResponse listCreatorExperienceKeys(includeRevoked, experienceId)
 
 Your experience API keys, newest first (never the secret). ?includeRevoked=true for the history; ?experienceId= for the keys that reach one game (a game's own keys are narrowed to it alone). Cursor-paged: pass pagination.nextCursor back as ?cursor=.
 
@@ -212,9 +218,11 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CreatorApi();
+final includeRevoked = true; // bool | 
+final experienceId = experienceId_example; // String | 
 
 try {
-    final result = api_instance.listCreatorExperienceKeys();
+    final result = api_instance.listCreatorExperienceKeys(includeRevoked, experienceId);
     print(result);
 } catch (e) {
     print('Exception when calling CreatorApi->listCreatorExperienceKeys: $e\n');
@@ -222,7 +230,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **includeRevoked** | **bool**|  | [optional] 
+ **experienceId** | **String**|  | [optional] 
 
 ### Return type
 

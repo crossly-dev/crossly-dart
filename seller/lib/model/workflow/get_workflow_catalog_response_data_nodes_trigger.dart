@@ -116,19 +116,19 @@ class GetWorkflowCatalogResponseDataNodesTriggerSource_Enum {
 
   static const schedule = GetWorkflowCatalogResponseDataNodesTriggerSource_Enum._(r'schedule');
   static const manual = GetWorkflowCatalogResponseDataNodesTriggerSource_Enum._(r'manual');
-  static const event = GetWorkflowCatalogResponseDataNodesTriggerSource_Enum._(r'event');
-  static const webhook = GetWorkflowCatalogResponseDataNodesTriggerSource_Enum._(r'webhook');
-  static const scan = GetWorkflowCatalogResponseDataNodesTriggerSource_Enum._(r'scan');
   static const workflow = GetWorkflowCatalogResponseDataNodesTriggerSource_Enum._(r'workflow');
+  static const event = GetWorkflowCatalogResponseDataNodesTriggerSource_Enum._(r'event');
+  static const scan = GetWorkflowCatalogResponseDataNodesTriggerSource_Enum._(r'scan');
+  static const webhook = GetWorkflowCatalogResponseDataNodesTriggerSource_Enum._(r'webhook');
 
   /// List of all possible values in this [enum][GetWorkflowCatalogResponseDataNodesTriggerSource_Enum].
   static const values = <GetWorkflowCatalogResponseDataNodesTriggerSource_Enum>[
     schedule,
     manual,
-    event,
-    webhook,
-    scan,
     workflow,
+    event,
+    scan,
+    webhook,
   ];
 
   static GetWorkflowCatalogResponseDataNodesTriggerSource_Enum fromJson(dynamic value) =>
@@ -162,10 +162,10 @@ class GetWorkflowCatalogResponseDataNodesTriggerSource_EnumTypeTransformer {
       switch (data.toString()) {
         case r'schedule': return GetWorkflowCatalogResponseDataNodesTriggerSource_Enum.schedule;
         case r'manual': return GetWorkflowCatalogResponseDataNodesTriggerSource_Enum.manual;
-        case r'event': return GetWorkflowCatalogResponseDataNodesTriggerSource_Enum.event;
-        case r'webhook': return GetWorkflowCatalogResponseDataNodesTriggerSource_Enum.webhook;
-        case r'scan': return GetWorkflowCatalogResponseDataNodesTriggerSource_Enum.scan;
         case r'workflow': return GetWorkflowCatalogResponseDataNodesTriggerSource_Enum.workflow;
+        case r'event': return GetWorkflowCatalogResponseDataNodesTriggerSource_Enum.event;
+        case r'scan': return GetWorkflowCatalogResponseDataNodesTriggerSource_Enum.scan;
+        case r'webhook': return GetWorkflowCatalogResponseDataNodesTriggerSource_Enum.webhook;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

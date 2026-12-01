@@ -213,8 +213,8 @@ class GetWorldSearchResponseDataSuggestionGenreEnum {
 
   static const shopping = GetWorldSearchResponseDataSuggestionGenreEnum._(r'shopping');
   static const other = GetWorldSearchResponseDataSuggestionGenreEnum._(r'other');
-  static const strategy = GetWorldSearchResponseDataSuggestionGenreEnum._(r'strategy');
   static const social = GetWorldSearchResponseDataSuggestionGenreEnum._(r'social');
+  static const strategy = GetWorldSearchResponseDataSuggestionGenreEnum._(r'strategy');
   static const hangout = GetWorldSearchResponseDataSuggestionGenreEnum._(r'hangout');
   static const simulation = GetWorldSearchResponseDataSuggestionGenreEnum._(r'simulation');
   static const obby = GetWorldSearchResponseDataSuggestionGenreEnum._(r'obby');
@@ -228,8 +228,8 @@ class GetWorldSearchResponseDataSuggestionGenreEnum {
   static const values = <GetWorldSearchResponseDataSuggestionGenreEnum>[
     shopping,
     other,
-    strategy,
     social,
+    strategy,
     hangout,
     simulation,
     obby,
@@ -271,8 +271,8 @@ class GetWorldSearchResponseDataSuggestionGenreEnumTypeTransformer {
       switch (data.toString()) {
         case r'shopping': return GetWorldSearchResponseDataSuggestionGenreEnum.shopping;
         case r'other': return GetWorldSearchResponseDataSuggestionGenreEnum.other;
-        case r'strategy': return GetWorldSearchResponseDataSuggestionGenreEnum.strategy;
         case r'social': return GetWorldSearchResponseDataSuggestionGenreEnum.social;
+        case r'strategy': return GetWorldSearchResponseDataSuggestionGenreEnum.strategy;
         case r'hangout': return GetWorldSearchResponseDataSuggestionGenreEnum.hangout;
         case r'simulation': return GetWorldSearchResponseDataSuggestionGenreEnum.simulation;
         case r'obby': return GetWorldSearchResponseDataSuggestionGenreEnum.obby;

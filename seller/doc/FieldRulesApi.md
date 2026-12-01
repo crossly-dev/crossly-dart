@@ -19,7 +19,7 @@ Method | HTTP request | Description
 
 
 # **createFieldRule**
-> ListFieldRulesItem createFieldRule()
+> ListFieldRulesItem createFieldRule(createFieldRuleRequest)
 
 Create a per-channel field rule.
 
@@ -34,9 +34,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = FieldRulesApi();
+final createFieldRuleRequest = CreateFieldRuleRequest(); // CreateFieldRuleRequest | 
 
 try {
-    final result = api_instance.createFieldRule();
+    final result = api_instance.createFieldRule(createFieldRuleRequest);
     print(result);
 } catch (e) {
     print('Exception when calling FieldRulesApi->createFieldRule: $e\n');
@@ -44,7 +45,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFieldRuleRequest** | **CreateFieldRuleRequest**|  | 
 
 ### Return type
 
@@ -56,13 +60,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createFieldRulePreview**
-> CreateFieldRulePreviewResponse createFieldRulePreview()
+> CreateFieldRulePreviewResponse createFieldRulePreview(createFieldRulePreviewRequest)
 
 Preview field-rule output for a listing on one channel.
 
@@ -77,9 +81,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = FieldRulesApi();
+final createFieldRulePreviewRequest = CreateFieldRulePreviewRequest(); // CreateFieldRulePreviewRequest | 
 
 try {
-    final result = api_instance.createFieldRulePreview();
+    final result = api_instance.createFieldRulePreview(createFieldRulePreviewRequest);
     print(result);
 } catch (e) {
     print('Exception when calling FieldRulesApi->createFieldRulePreview: $e\n');
@@ -87,7 +92,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFieldRulePreviewRequest** | **CreateFieldRulePreviewRequest**|  | 
 
 ### Return type
 
@@ -99,13 +107,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createFieldRuleReorder**
-> OkResponse createFieldRuleReorder()
+> OkResponse createFieldRuleReorder(createFieldRuleReorderRequest)
 
 Set the run order of several field rules.
 
@@ -120,9 +128,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = FieldRulesApi();
+final createFieldRuleReorderRequest = CreateFieldRuleReorderRequest(); // CreateFieldRuleReorderRequest | 
 
 try {
-    final result = api_instance.createFieldRuleReorder();
+    final result = api_instance.createFieldRuleReorder(createFieldRuleReorderRequest);
     print(result);
 } catch (e) {
     print('Exception when calling FieldRulesApi->createFieldRuleReorder: $e\n');
@@ -130,7 +139,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFieldRuleReorderRequest** | **CreateFieldRuleReorderRequest**|  | 
 
 ### Return type
 
@@ -142,7 +154,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -289,7 +301,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateFieldRule**
-> ListFieldRulesItem updateFieldRule(id)
+> ListFieldRulesItem updateFieldRule(id, updateFieldRuleRequest)
 
 Update a field rule.
 
@@ -305,9 +317,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = FieldRulesApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final updateFieldRuleRequest = UpdateFieldRuleRequest(); // UpdateFieldRuleRequest | 
 
 try {
-    final result = api_instance.updateFieldRule(id);
+    final result = api_instance.updateFieldRule(id, updateFieldRuleRequest);
     print(result);
 } catch (e) {
     print('Exception when calling FieldRulesApi->updateFieldRule: $e\n');
@@ -319,6 +332,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateFieldRuleRequest** | **UpdateFieldRuleRequest**|  | 
 
 ### Return type
 
@@ -330,7 +344,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

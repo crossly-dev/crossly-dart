@@ -19,19 +19,28 @@ class SourcingApi {
   /// Append a parsed receipt to the sourcing ledger.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createSourcingReceiptWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateSourcingReceiptRequest] createSourcingReceiptRequest (required):
+  Future<Response> createSourcingReceiptWithHttpInfo(CreateSourcingReceiptRequest createSourcingReceiptRequest,) async {
+    // Verify required params are set.
+    if (createSourcingReceiptRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSourcingReceiptRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/sourcing/receipts';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createSourcingReceiptRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -47,8 +56,12 @@ class SourcingApi {
   }
 
   /// Append a parsed receipt to the sourcing ledger.
-  Future<CreateSourcingReceiptResponse> createSourcingReceipt() async {
-    final response = await createSourcingReceiptWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateSourcingReceiptRequest] createSourcingReceiptRequest (required):
+  Future<CreateSourcingReceiptResponse> createSourcingReceipt(CreateSourcingReceiptRequest createSourcingReceiptRequest,) async {
+    final response = await createSourcingReceiptWithHttpInfo(createSourcingReceiptRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

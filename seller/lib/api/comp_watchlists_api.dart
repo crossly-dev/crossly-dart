@@ -19,19 +19,28 @@ class CompWatchlistsApi {
   /// Create a sold-comp watchlist.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCompWatchlistWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCompWatchlistRequest] createCompWatchlistRequest (required):
+  Future<Response> createCompWatchlistWithHttpInfo(CreateCompWatchlistRequest createCompWatchlistRequest,) async {
+    // Verify required params are set.
+    if (createCompWatchlistRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCompWatchlistRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/comp-watchlists';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCompWatchlistRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -47,8 +56,12 @@ class CompWatchlistsApi {
   }
 
   /// Create a sold-comp watchlist.
-  Future<ListCompWatchlistsItem> createCompWatchlist() async {
-    final response = await createCompWatchlistWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCompWatchlistRequest] createCompWatchlistRequest (required):
+  Future<ListCompWatchlistsItem> createCompWatchlist(CreateCompWatchlistRequest createCompWatchlistRequest,) async {
+    final response = await createCompWatchlistWithHttpInfo(createCompWatchlistRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

@@ -16,10 +16,10 @@ class ListVaultMarketAlertsItem {
     @required this.id,
     @required this.createdAt,
     @required this.userId,
+    this.firedAt,
     @required this.thresholdCents,
     @required this.bookKey,
     @required this.direction,
-    this.firedAt,
   });
 
   String id;
@@ -28,23 +28,23 @@ class ListVaultMarketAlertsItem {
 
   String userId;
 
+  DateTime firedAt;
+
   num thresholdCents;
 
   String bookKey;
 
   String direction;
 
-  DateTime firedAt;
-
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListVaultMarketAlertsItem &&
      other.id == id &&
      other.createdAt == createdAt &&
      other.userId == userId &&
+     other.firedAt == firedAt &&
      other.thresholdCents == thresholdCents &&
      other.bookKey == bookKey &&
-     other.direction == direction &&
-     other.firedAt == firedAt;
+     other.direction == direction;
 
   @override
   int get hashCode =>
@@ -52,25 +52,25 @@ class ListVaultMarketAlertsItem {
     (id == null ? 0 : id.hashCode) +
     (createdAt == null ? 0 : createdAt.hashCode) +
     (userId == null ? 0 : userId.hashCode) +
+    (firedAt == null ? 0 : firedAt.hashCode) +
     (thresholdCents == null ? 0 : thresholdCents.hashCode) +
     (bookKey == null ? 0 : bookKey.hashCode) +
-    (direction == null ? 0 : direction.hashCode) +
-    (firedAt == null ? 0 : firedAt.hashCode);
+    (direction == null ? 0 : direction.hashCode);
 
   @override
-  String toString() => 'ListVaultMarketAlertsItem[id=$id, createdAt=$createdAt, userId=$userId, thresholdCents=$thresholdCents, bookKey=$bookKey, direction=$direction, firedAt=$firedAt]';
+  String toString() => 'ListVaultMarketAlertsItem[id=$id, createdAt=$createdAt, userId=$userId, firedAt=$firedAt, thresholdCents=$thresholdCents, bookKey=$bookKey, direction=$direction]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'id'] = id;
       json[r'createdAt'] = createdAt.toUtc().toIso8601String();
       json[r'userId'] = userId;
-      json[r'thresholdCents'] = thresholdCents;
-      json[r'bookKey'] = bookKey;
-      json[r'direction'] = direction;
     if (firedAt != null) {
       json[r'firedAt'] = firedAt.toUtc().toIso8601String();
     }
+      json[r'thresholdCents'] = thresholdCents;
+      json[r'bookKey'] = bookKey;
+      json[r'direction'] = direction;
     return json;
   }
 
@@ -84,12 +84,12 @@ class ListVaultMarketAlertsItem {
         id: mapValueOfType<String>(json, r'id'),
         createdAt: mapDateTime(json, r'createdAt', ''),
         userId: mapValueOfType<String>(json, r'userId'),
+        firedAt: mapDateTime(json, r'firedAt', ''),
         thresholdCents: json[r'thresholdCents'] == null
           ? null
           : num.parse(json[r'thresholdCents'].toString()),
         bookKey: mapValueOfType<String>(json, r'bookKey'),
         direction: mapValueOfType<String>(json, r'direction'),
-        firedAt: mapDateTime(json, r'firedAt', ''),
       );
     }
     return null;

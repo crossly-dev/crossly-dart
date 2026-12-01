@@ -33,6 +33,7 @@ class GetInboxResponse {
     this.inventoryItemId,
     this.platformListingId,
     this.buyerUsername,
+    this.orderId,
     @required this.platformConversationId,
     this.buyerPlatformId,
     this.buyerAvatarUrl,
@@ -46,6 +47,9 @@ class GetInboxResponse {
     this.lastMessageAt,
     this.supersededAt,
     @required this.isStarred,
+    this.assigneeUserId,
+    this.snoozedUntil,
+    this.firstUnansweredAt,
   });
 
   List<CreateInboxSendOfferResponseMessage> messages;
@@ -88,6 +92,8 @@ class GetInboxResponse {
 
   String buyerUsername;
 
+  String orderId;
+
   String platformConversationId;
 
   String buyerPlatformId;
@@ -114,6 +120,12 @@ class GetInboxResponse {
 
   bool isStarred;
 
+  String assigneeUserId;
+
+  DateTime snoozedUntil;
+
+  DateTime firstUnansweredAt;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetInboxResponse &&
      other.messages == messages &&
@@ -136,6 +148,7 @@ class GetInboxResponse {
      other.inventoryItemId == inventoryItemId &&
      other.platformListingId == platformListingId &&
      other.buyerUsername == buyerUsername &&
+     other.orderId == orderId &&
      other.platformConversationId == platformConversationId &&
      other.buyerPlatformId == buyerPlatformId &&
      other.buyerAvatarUrl == buyerAvatarUrl &&
@@ -148,7 +161,10 @@ class GetInboxResponse {
      other.platformConversationUrl == platformConversationUrl &&
      other.lastMessageAt == lastMessageAt &&
      other.supersededAt == supersededAt &&
-     other.isStarred == isStarred;
+     other.isStarred == isStarred &&
+     other.assigneeUserId == assigneeUserId &&
+     other.snoozedUntil == snoozedUntil &&
+     other.firstUnansweredAt == firstUnansweredAt;
 
   @override
   int get hashCode =>
@@ -173,6 +189,7 @@ class GetInboxResponse {
     (inventoryItemId == null ? 0 : inventoryItemId.hashCode) +
     (platformListingId == null ? 0 : platformListingId.hashCode) +
     (buyerUsername == null ? 0 : buyerUsername.hashCode) +
+    (orderId == null ? 0 : orderId.hashCode) +
     (platformConversationId == null ? 0 : platformConversationId.hashCode) +
     (buyerPlatformId == null ? 0 : buyerPlatformId.hashCode) +
     (buyerAvatarUrl == null ? 0 : buyerAvatarUrl.hashCode) +
@@ -185,10 +202,13 @@ class GetInboxResponse {
     (platformConversationUrl == null ? 0 : platformConversationUrl.hashCode) +
     (lastMessageAt == null ? 0 : lastMessageAt.hashCode) +
     (supersededAt == null ? 0 : supersededAt.hashCode) +
-    (isStarred == null ? 0 : isStarred.hashCode);
+    (isStarred == null ? 0 : isStarred.hashCode) +
+    (assigneeUserId == null ? 0 : assigneeUserId.hashCode) +
+    (snoozedUntil == null ? 0 : snoozedUntil.hashCode) +
+    (firstUnansweredAt == null ? 0 : firstUnansweredAt.hashCode);
 
   @override
-  String toString() => 'GetInboxResponse[messages=$messages, listingId=$listingId, itemTitle=$itemTitle, itemThumbnail=$itemThumbnail, itemUrl=$itemUrl, crosslyListingSlug=$crosslyListingSlug, itemPrice=$itemPrice, itemCurrency=$itemCurrency, canSendOffer=$canSendOffer, id=$id, createdAt=$createdAt, userId=$userId, platform=$platform, accountSlot=$accountSlot, status=$status, source_=$source_, labels=$labels, inventoryItemId=$inventoryItemId, platformListingId=$platformListingId, buyerUsername=$buyerUsername, platformConversationId=$platformConversationId, buyerPlatformId=$buyerPlatformId, buyerAvatarUrl=$buyerAvatarUrl, subject=$subject, isRead=$isRead, isHidden=$isHidden, hasOffer=$hasOffer, offerAmount=$offerAmount, offerStatus=$offerStatus, platformConversationUrl=$platformConversationUrl, lastMessageAt=$lastMessageAt, supersededAt=$supersededAt, isStarred=$isStarred]';
+  String toString() => 'GetInboxResponse[messages=$messages, listingId=$listingId, itemTitle=$itemTitle, itemThumbnail=$itemThumbnail, itemUrl=$itemUrl, crosslyListingSlug=$crosslyListingSlug, itemPrice=$itemPrice, itemCurrency=$itemCurrency, canSendOffer=$canSendOffer, id=$id, createdAt=$createdAt, userId=$userId, platform=$platform, accountSlot=$accountSlot, status=$status, source_=$source_, labels=$labels, inventoryItemId=$inventoryItemId, platformListingId=$platformListingId, buyerUsername=$buyerUsername, orderId=$orderId, platformConversationId=$platformConversationId, buyerPlatformId=$buyerPlatformId, buyerAvatarUrl=$buyerAvatarUrl, subject=$subject, isRead=$isRead, isHidden=$isHidden, hasOffer=$hasOffer, offerAmount=$offerAmount, offerStatus=$offerStatus, platformConversationUrl=$platformConversationUrl, lastMessageAt=$lastMessageAt, supersededAt=$supersededAt, isStarred=$isStarred, assigneeUserId=$assigneeUserId, snoozedUntil=$snoozedUntil, firstUnansweredAt=$firstUnansweredAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -234,6 +254,9 @@ class GetInboxResponse {
     if (buyerUsername != null) {
       json[r'buyerUsername'] = buyerUsername;
     }
+    if (orderId != null) {
+      json[r'orderId'] = orderId;
+    }
       json[r'platformConversationId'] = platformConversationId;
     if (buyerPlatformId != null) {
       json[r'buyerPlatformId'] = buyerPlatformId;
@@ -263,6 +286,15 @@ class GetInboxResponse {
       json[r'supersededAt'] = supersededAt.toUtc().toIso8601String();
     }
       json[r'isStarred'] = isStarred;
+    if (assigneeUserId != null) {
+      json[r'assigneeUserId'] = assigneeUserId;
+    }
+    if (snoozedUntil != null) {
+      json[r'snoozedUntil'] = snoozedUntil.toUtc().toIso8601String();
+    }
+    if (firstUnansweredAt != null) {
+      json[r'firstUnansweredAt'] = firstUnansweredAt.toUtc().toIso8601String();
+    }
     return json;
   }
 
@@ -299,6 +331,7 @@ class GetInboxResponse {
         inventoryItemId: mapValueOfType<String>(json, r'inventoryItemId'),
         platformListingId: mapValueOfType<String>(json, r'platformListingId'),
         buyerUsername: mapValueOfType<String>(json, r'buyerUsername'),
+        orderId: mapValueOfType<String>(json, r'orderId'),
         platformConversationId: mapValueOfType<String>(json, r'platformConversationId'),
         buyerPlatformId: mapValueOfType<String>(json, r'buyerPlatformId'),
         buyerAvatarUrl: mapValueOfType<String>(json, r'buyerAvatarUrl'),
@@ -312,6 +345,9 @@ class GetInboxResponse {
         lastMessageAt: mapDateTime(json, r'lastMessageAt', ''),
         supersededAt: mapDateTime(json, r'supersededAt', ''),
         isStarred: mapValueOfType<bool>(json, r'isStarred'),
+        assigneeUserId: mapValueOfType<String>(json, r'assigneeUserId'),
+        snoozedUntil: mapDateTime(json, r'snoozedUntil', ''),
+        firstUnansweredAt: mapDateTime(json, r'firstUnansweredAt', ''),
       );
     }
     return null;

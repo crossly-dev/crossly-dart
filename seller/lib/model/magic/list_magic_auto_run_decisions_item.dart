@@ -282,14 +282,14 @@ class ListMagicAutoRunDecisionsItemModeEnum {
 
   String toJson() => value;
 
-  static const auto = ListMagicAutoRunDecisionsItemModeEnum._(r'auto');
   static const off = ListMagicAutoRunDecisionsItemModeEnum._(r'off');
+  static const auto = ListMagicAutoRunDecisionsItemModeEnum._(r'auto');
   static const reviewAll = ListMagicAutoRunDecisionsItemModeEnum._(r'review_all');
 
   /// List of all possible values in this [enum][ListMagicAutoRunDecisionsItemModeEnum].
   static const values = <ListMagicAutoRunDecisionsItemModeEnum>[
-    auto,
     off,
+    auto,
     reviewAll,
   ];
 
@@ -322,8 +322,8 @@ class ListMagicAutoRunDecisionsItemModeEnumTypeTransformer {
   ListMagicAutoRunDecisionsItemModeEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'auto': return ListMagicAutoRunDecisionsItemModeEnum.auto;
         case r'off': return ListMagicAutoRunDecisionsItemModeEnum.off;
+        case r'auto': return ListMagicAutoRunDecisionsItemModeEnum.auto;
         case r'review_all': return ListMagicAutoRunDecisionsItemModeEnum.reviewAll;
         default:
           if (allowNull == false) {

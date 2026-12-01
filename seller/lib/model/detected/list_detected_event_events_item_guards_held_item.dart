@@ -23,9 +23,11 @@ class ListDetectedEventEventsItemGuardsHeldItem {
 
   String toJson() => value;
 
-  static const ignore = ListDetectedEventEventsItemGuardsHeldItem._(r'ignore');
+  static const share = ListDetectedEventEventsItemGuardsHeldItem._(r'share');
   static const relist = ListDetectedEventEventsItemGuardsHeldItem._(r'relist');
+  static const ignore = ListDetectedEventEventsItemGuardsHeldItem._(r'ignore');
   static const cancelOrder = ListDetectedEventEventsItemGuardsHeldItem._(r'cancel_order');
+  static const notify = ListDetectedEventEventsItemGuardsHeldItem._(r'notify');
   static const ask = ListDetectedEventEventsItemGuardsHeldItem._(r'ask');
   static const recordSale = ListDetectedEventEventsItemGuardsHeldItem._(r'record_sale');
   static const voidSale = ListDetectedEventEventsItemGuardsHeldItem._(r'void_sale');
@@ -49,7 +51,6 @@ class ListDetectedEventEventsItemGuardsHeldItem {
   static const revertRemoteChange = ListDetectedEventEventsItemGuardsHeldItem._(r'revert_remote_change');
   static const markEnded = ListDetectedEventEventsItemGuardsHeldItem._(r'mark_ended');
   static const recordPlatformChange = ListDetectedEventEventsItemGuardsHeldItem._(r'record_platform_change');
-  static const share = ListDetectedEventEventsItemGuardsHeldItem._(r'share');
   static const applyOrderEvent = ListDetectedEventEventsItemGuardsHeldItem._(r'apply_order_event');
   static const acceptCancelRequest = ListDetectedEventEventsItemGuardsHeldItem._(r'accept_cancel_request');
   static const declineCancelRequest = ListDetectedEventEventsItemGuardsHeldItem._(r'decline_cancel_request');
@@ -68,15 +69,16 @@ class ListDetectedEventEventsItemGuardsHeldItem {
   static const awaitConfirmation = ListDetectedEventEventsItemGuardsHeldItem._(r'await_confirmation');
   static const fireAutomation = ListDetectedEventEventsItemGuardsHeldItem._(r'fire_automation');
   static const outboundWebhook = ListDetectedEventEventsItemGuardsHeldItem._(r'outbound_webhook');
-  static const notify = ListDetectedEventEventsItemGuardsHeldItem._(r'notify');
   static const confirmJob = ListDetectedEventEventsItemGuardsHeldItem._(r'confirm_job');
   static const logOnly = ListDetectedEventEventsItemGuardsHeldItem._(r'log_only');
 
   /// List of all possible values in this [enum][ListDetectedEventEventsItemGuardsHeldItem].
   static const values = <ListDetectedEventEventsItemGuardsHeldItem>[
-    ignore,
+    share,
     relist,
+    ignore,
     cancelOrder,
+    notify,
     ask,
     recordSale,
     voidSale,
@@ -100,7 +102,6 @@ class ListDetectedEventEventsItemGuardsHeldItem {
     revertRemoteChange,
     markEnded,
     recordPlatformChange,
-    share,
     applyOrderEvent,
     acceptCancelRequest,
     declineCancelRequest,
@@ -119,7 +120,6 @@ class ListDetectedEventEventsItemGuardsHeldItem {
     awaitConfirmation,
     fireAutomation,
     outboundWebhook,
-    notify,
     confirmJob,
     logOnly,
   ];
@@ -153,9 +153,11 @@ class ListDetectedEventEventsItemGuardsHeldItemTypeTransformer {
   ListDetectedEventEventsItemGuardsHeldItem decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'ignore': return ListDetectedEventEventsItemGuardsHeldItem.ignore;
+        case r'share': return ListDetectedEventEventsItemGuardsHeldItem.share;
         case r'relist': return ListDetectedEventEventsItemGuardsHeldItem.relist;
+        case r'ignore': return ListDetectedEventEventsItemGuardsHeldItem.ignore;
         case r'cancel_order': return ListDetectedEventEventsItemGuardsHeldItem.cancelOrder;
+        case r'notify': return ListDetectedEventEventsItemGuardsHeldItem.notify;
         case r'ask': return ListDetectedEventEventsItemGuardsHeldItem.ask;
         case r'record_sale': return ListDetectedEventEventsItemGuardsHeldItem.recordSale;
         case r'void_sale': return ListDetectedEventEventsItemGuardsHeldItem.voidSale;
@@ -179,7 +181,6 @@ class ListDetectedEventEventsItemGuardsHeldItemTypeTransformer {
         case r'revert_remote_change': return ListDetectedEventEventsItemGuardsHeldItem.revertRemoteChange;
         case r'mark_ended': return ListDetectedEventEventsItemGuardsHeldItem.markEnded;
         case r'record_platform_change': return ListDetectedEventEventsItemGuardsHeldItem.recordPlatformChange;
-        case r'share': return ListDetectedEventEventsItemGuardsHeldItem.share;
         case r'apply_order_event': return ListDetectedEventEventsItemGuardsHeldItem.applyOrderEvent;
         case r'accept_cancel_request': return ListDetectedEventEventsItemGuardsHeldItem.acceptCancelRequest;
         case r'decline_cancel_request': return ListDetectedEventEventsItemGuardsHeldItem.declineCancelRequest;
@@ -198,7 +199,6 @@ class ListDetectedEventEventsItemGuardsHeldItemTypeTransformer {
         case r'await_confirmation': return ListDetectedEventEventsItemGuardsHeldItem.awaitConfirmation;
         case r'fire_automation': return ListDetectedEventEventsItemGuardsHeldItem.fireAutomation;
         case r'outbound_webhook': return ListDetectedEventEventsItemGuardsHeldItem.outboundWebhook;
-        case r'notify': return ListDetectedEventEventsItemGuardsHeldItem.notify;
         case r'confirm_job': return ListDetectedEventEventsItemGuardsHeldItem.confirmJob;
         case r'log_only': return ListDetectedEventEventsItemGuardsHeldItem.logOnly;
         default:

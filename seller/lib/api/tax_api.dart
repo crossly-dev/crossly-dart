@@ -16,22 +16,31 @@ class TaxApi {
 
   final ApiClient apiClient;
 
-  /// Create a mileage entry.
+  /// Create a mileage entry. roundTrip doubles miles (miles is then one way); fromPlaceId/toPlaceId name saved places (miles may be left out when the pair was driven before); repeatWeeklyUntil writes one trip per week up to that date (not past today); sourcingLogRef ties the trip to a sourcing receipt (one trip per receipt, else 409).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createMileageWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateMileageRequest] createMileageRequest (required):
+  Future<Response> createMileageWithHttpInfo(CreateMileageRequest createMileageRequest,) async {
+    // Verify required params are set.
+    if (createMileageRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createMileageRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/mileage';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createMileageRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -46,9 +55,13 @@ class TaxApi {
     );
   }
 
-  /// Create a mileage entry.
-  Future<CreateMileageResponse> createMileage() async {
-    final response = await createMileageWithHttpInfo();
+  /// Create a mileage entry. roundTrip doubles miles (miles is then one way); fromPlaceId/toPlaceId name saved places (miles may be left out when the pair was driven before); repeatWeeklyUntil writes one trip per week up to that date (not past today); sourcingLogRef ties the trip to a sourcing receipt (one trip per receipt, else 409).
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateMileageRequest] createMileageRequest (required):
+  Future<CreateMileageResponse> createMileage(CreateMileageRequest createMileageRequest,) async {
+    final response = await createMileageWithHttpInfo(createMileageRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -60,6 +73,121 @@ class TaxApi {
     
     }
     return Future<CreateMileageResponse>.value();
+  }
+
+  /// Suggested round trips for sourcing-log receipts that name a vendor: each with a ready POST /v1/mileage draft (from the home place to the saved place the vendor names) and the trip already logged for it, if any. Writes nothing.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateMileageFromSourcingRequest] createMileageFromSourcingRequest:
+  Future<Response> createMileageFromSourcingWithHttpInfo({ CreateMileageFromSourcingRequest createMileageFromSourcingRequest, }) async {
+    // Verify required params are set.
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/mileage/from-sourcing';
+
+    // ignore: prefer_final_locals
+    Object postBody = createMileageFromSourcingRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Suggested round trips for sourcing-log receipts that name a vendor: each with a ready POST /v1/mileage draft (from the home place to the saved place the vendor names) and the trip already logged for it, if any. Writes nothing.
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateMileageFromSourcingRequest] createMileageFromSourcingRequest:
+  Future<CreateMileageFromSourcingResponse> createMileageFromSourcing({ CreateMileageFromSourcingRequest createMileageFromSourcingRequest, }) async {
+    final response = await createMileageFromSourcingWithHttpInfo( createMileageFromSourcingRequest: createMileageFromSourcingRequest, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateMileageFromSourcingResponse',) as CreateMileageFromSourcingResponse;
+    
+    }
+    return Future<CreateMileageFromSourcingResponse>.value();
+  }
+
+  /// Save a mileage place (name, address, optional lat/lng; isHome makes it the one home).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateMileagePlaceRequest] createMileagePlaceRequest (required):
+  Future<Response> createMileagePlaceWithHttpInfo(CreateMileagePlaceRequest createMileagePlaceRequest,) async {
+    // Verify required params are set.
+    if (createMileagePlaceRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createMileagePlaceRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/mileage/places';
+
+    // ignore: prefer_final_locals
+    Object postBody = createMileagePlaceRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Save a mileage place (name, address, optional lat/lng; isHome makes it the one home).
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateMileagePlaceRequest] createMileagePlaceRequest (required):
+  Future<ListMileagePlacesItem> createMileagePlace(CreateMileagePlaceRequest createMileagePlaceRequest,) async {
+    final response = await createMileagePlaceWithHttpInfo(createMileagePlaceRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListMileagePlacesItem',) as ListMileagePlacesItem;
+    
+    }
+    return Future<ListMileagePlacesItem>.value();
   }
 
   /// Delete a mileage entry.
@@ -122,12 +250,82 @@ class TaxApi {
     return Future<OkResponse>.value();
   }
 
-  /// Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address.
+  /// Delete a saved mileage place.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getBookTaxProfileWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> deleteMileagePlaceWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
     // ignore: prefer_const_declarations
-    final path = r'/v1/books/tax-profile';
+    final path = r'/v1/mileage/places/{id}'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'DELETE',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Delete a saved mileage place.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<OkResponse> deleteMileagePlace(String id,) async {
+    final response = await deleteMileagePlaceWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
+    
+    }
+    return Future<OkResponse>.value();
+  }
+
+  /// One saved mileage place.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> getMileagePlaceWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/mileage/places/{id}'
+      .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
     Object postBody;
@@ -152,9 +350,13 @@ class TaxApi {
     );
   }
 
-  /// Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address.
-  Future<GetBookTaxProfileResponse> getBookTaxProfile() async {
-    final response = await getBookTaxProfileWithHttpInfo();
+  /// One saved mileage place.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<ListMileagePlacesItem> getMileagePlace(String id,) async {
+    final response = await getMileagePlaceWithHttpInfo(id,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -162,10 +364,79 @@ class TaxApi {
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
     if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetBookTaxProfileResponse',) as GetBookTaxProfileResponse;
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListMileagePlacesItem',) as ListMileagePlacesItem;
     
     }
-    return Future<GetBookTaxProfileResponse>.value();
+    return Future<ListMileagePlacesItem>.value();
+  }
+
+  /// The one-way miles of the newest trip logged between two saved places (either direction); legMiles null when never driven.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] fromPlaceId (required):
+  ///
+  /// * [String] toPlaceId (required):
+  Future<Response> getMileagePlaceRouteWithHttpInfo(String fromPlaceId, String toPlaceId,) async {
+    // Verify required params are set.
+    if (fromPlaceId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: fromPlaceId');
+    }
+    if (toPlaceId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: toPlaceId');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/mileage/places/route';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'fromPlaceId', fromPlaceId));
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'toPlaceId', toPlaceId));
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// The one-way miles of the newest trip logged between two saved places (either direction); legMiles null when never driven.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] fromPlaceId (required):
+  ///
+  /// * [String] toPlaceId (required):
+  Future<GetMileagePlaceRouteResponse> getMileagePlaceRoute(String fromPlaceId, String toPlaceId,) async {
+    final response = await getMileagePlaceRouteWithHttpInfo(fromPlaceId, toPlaceId,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetMileagePlaceRouteResponse',) as GetMileagePlaceRouteResponse;
+    
+    }
+    return Future<GetMileagePlaceRouteResponse>.value();
   }
 
   /// Annual mileage totals + IRS deduction. Each trip is priced at the IRS rate on its own date (2026 has two rates, listed in `rates`); `ratePerMile` is the January rate.
@@ -228,66 +499,6 @@ class TaxApi {
     
     }
     return Future<GetMileageSummaryResponse>.value();
-  }
-
-  /// Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
-  ///
-  /// Note: This method returns the HTTP [Response].
-  ///
-  /// Parameters:
-  ///
-  /// * [String] id (required):
-  Future<Response> getOrderSalesTaxWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
-    // ignore: prefer_const_declarations
-    final path = r'/v1/orders/{id}/sales-tax'
-      .replaceAll('{id}', id);
-
-    // ignore: prefer_final_locals
-    Object postBody;
-
-    final queryParams = <QueryParam>[];
-    final headerParams = <String, String>{};
-    final formParams = <String, String>{};
-
-    const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
-
-
-    return apiClient.invokeAPI(
-      path,
-      'GET',
-      queryParams,
-      postBody,
-      headerParams,
-      formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
-    );
-  }
-
-  /// Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
-  ///
-  /// Parameters:
-  ///
-  /// * [String] id (required):
-  Future<GetOrderSalesTaxResponse> getOrderSalesTax(String id,) async {
-    final response = await getOrderSalesTaxWithHttpInfo(id,);
-    if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
-    }
-    // When a remote server returns no body with a status of 204, we shall not decode it.
-    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
-    // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetOrderSalesTaxResponse',) as GetOrderSalesTaxResponse;
-    
-    }
-    return Future<GetOrderSalesTaxResponse>.value();
   }
 
   /// Crossly marketplace sales Crossly did not collect sales tax on, by jurisdiction.
@@ -364,7 +575,13 @@ class TaxApi {
   /// Schedule C JSON for a tax year (default the current year), from the same P&L as GET /v1/books: line 1 gross receipts before refunds, line 2 refunds, COGS in Part III, completed sales only. GET /v1/books has the full P&L by period.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getTaxScheduleCWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [num] year:
+  Future<Response> getTaxScheduleCWithHttpInfo({ num year, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/tax/schedule-c';
 
@@ -374,6 +591,10 @@ class TaxApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (year != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'year', year));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -392,8 +613,12 @@ class TaxApi {
   }
 
   /// Schedule C JSON for a tax year (default the current year), from the same P&L as GET /v1/books: line 1 gross receipts before refunds, line 2 refunds, COGS in Part III, completed sales only. GET /v1/books has the full P&L by period.
-  Future<GetTaxScheduleCResponse> getTaxScheduleC() async {
-    final response = await getTaxScheduleCWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [num] year:
+  Future<GetTaxScheduleCResponse> getTaxScheduleC({ num year, }) async {
+    final response = await getTaxScheduleCWithHttpInfo( year: year, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -503,6 +728,52 @@ class TaxApi {
     
     }
     return Future<ListMileageResponse>.value();
+  }
+
+  /// List saved mileage places (home first).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> listMileagePlacesWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/mileage/places';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// List saved mileage places (home first).
+  Future<ListMileagePlacesResponse> listMileagePlaces() async {
+    final response = await listMileagePlacesWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListMileagePlacesResponse',) as ListMileagePlacesResponse;
+    
+    }
+    return Future<ListMileagePlacesResponse>.value();
   }
 
   /// Where Crossly collects sales tax today (its active Stripe Tax registrations).
@@ -632,63 +903,22 @@ class TaxApi {
     return Future<ListTaxSalesTaxNotCollectedResponse>.value();
   }
 
-  /// Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.
-  ///
-  /// Note: This method returns the HTTP [Response].
-  Future<Response> updateBookTaxProfileWithHttpInfo() async {
-    // ignore: prefer_const_declarations
-    final path = r'/v1/books/tax-profile';
-
-    // ignore: prefer_final_locals
-    Object postBody;
-
-    final queryParams = <QueryParam>[];
-    final headerParams = <String, String>{};
-    final formParams = <String, String>{};
-
-    const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
-
-
-    return apiClient.invokeAPI(
-      path,
-      'PUT',
-      queryParams,
-      postBody,
-      headerParams,
-      formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
-    );
-  }
-
-  /// Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.
-  Future<GetBookTaxProfileResponse> updateBookTaxProfile() async {
-    final response = await updateBookTaxProfileWithHttpInfo();
-    if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
-    }
-    // When a remote server returns no body with a status of 204, we shall not decode it.
-    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
-    // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetBookTaxProfileResponse',) as GetBookTaxProfileResponse;
-    
-    }
-    return Future<GetBookTaxProfileResponse>.value();
-  }
-
-  /// Update a mileage entry.
+  /// Update a mileage entry. Toggling roundTrip without miles keeps the one-way leg and recomputes the total.
   ///
   /// Note: This method returns the HTTP [Response].
   ///
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateMileageWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateMileageRequest] updateMileageRequest (required):
+  Future<Response> updateMileageWithHttpInfo(String id, UpdateMileageRequest updateMileageRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updateMileageRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateMileageRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -696,14 +926,14 @@ class TaxApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateMileageRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -718,13 +948,15 @@ class TaxApi {
     );
   }
 
-  /// Update a mileage entry.
+  /// Update a mileage entry. Toggling roundTrip without miles keeps the one-way leg and recomputes the total.
   ///
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateMileageResponse> updateMileage(String id,) async {
-    final response = await updateMileageWithHttpInfo(id,);
+  ///
+  /// * [UpdateMileageRequest] updateMileageRequest (required):
+  Future<UpdateMileageResponse> updateMileage(String id, UpdateMileageRequest updateMileageRequest,) async {
+    final response = await updateMileageWithHttpInfo(id, updateMileageRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -732,9 +964,76 @@ class TaxApi {
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
     if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateMileageResponse',) as CreateMileageResponse;
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateMileageResponse',) as UpdateMileageResponse;
     
     }
-    return Future<CreateMileageResponse>.value();
+    return Future<UpdateMileageResponse>.value();
+  }
+
+  /// Update a saved mileage place.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [UpdateMileagePlaceRequest] updateMileagePlaceRequest (required):
+  Future<Response> updateMileagePlaceWithHttpInfo(String id, UpdateMileagePlaceRequest updateMileagePlaceRequest,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updateMileagePlaceRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateMileagePlaceRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/mileage/places/{id}'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody = updateMileagePlaceRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PATCH',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Update a saved mileage place.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [UpdateMileagePlaceRequest] updateMileagePlaceRequest (required):
+  Future<ListMileagePlacesItem> updateMileagePlace(String id, UpdateMileagePlaceRequest updateMileagePlaceRequest,) async {
+    final response = await updateMileagePlaceWithHttpInfo(id, updateMileagePlaceRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListMileagePlacesItem',) as ListMileagePlacesItem;
+    
+    }
+    return Future<ListMileagePlacesItem>.value();
   }
 }

@@ -20,9 +20,9 @@ class ListListingDiscrepanciesItem {
     @required this.platform,
     @required this.accountSlot,
     @required this.marketplaceId,
-    this.lastError,
     @required this.source_,
     @required this.listingId,
+    this.lastError,
     @required this.field,
     this.ourValue,
     this.remoteValue,
@@ -46,11 +46,11 @@ class ListListingDiscrepanciesItem {
 
   String marketplaceId;
 
-  String lastError;
-
   String source_;
 
   String listingId;
+
+  String lastError;
 
   String field;
 
@@ -75,9 +75,9 @@ class ListListingDiscrepanciesItem {
      other.platform == platform &&
      other.accountSlot == accountSlot &&
      other.marketplaceId == marketplaceId &&
-     other.lastError == lastError &&
      other.source_ == source_ &&
      other.listingId == listingId &&
+     other.lastError == lastError &&
      other.field == field &&
      other.ourValue == ourValue &&
      other.remoteValue == remoteValue &&
@@ -96,9 +96,9 @@ class ListListingDiscrepanciesItem {
     (platform == null ? 0 : platform.hashCode) +
     (accountSlot == null ? 0 : accountSlot.hashCode) +
     (marketplaceId == null ? 0 : marketplaceId.hashCode) +
-    (lastError == null ? 0 : lastError.hashCode) +
     (source_ == null ? 0 : source_.hashCode) +
     (listingId == null ? 0 : listingId.hashCode) +
+    (lastError == null ? 0 : lastError.hashCode) +
     (field == null ? 0 : field.hashCode) +
     (ourValue == null ? 0 : ourValue.hashCode) +
     (remoteValue == null ? 0 : remoteValue.hashCode) +
@@ -108,7 +108,7 @@ class ListListingDiscrepanciesItem {
     (dismissedRemoteValue == null ? 0 : dismissedRemoteValue.hashCode);
 
   @override
-  String toString() => 'ListListingDiscrepanciesItem[id=$id, createdAt=$createdAt, updatedAt=$updatedAt, userId=$userId, platform=$platform, accountSlot=$accountSlot, marketplaceId=$marketplaceId, lastError=$lastError, source_=$source_, listingId=$listingId, field=$field, ourValue=$ourValue, remoteValue=$remoteValue, firstDetectedAt=$firstDetectedAt, lastDetectedAt=$lastDetectedAt, dismissedAt=$dismissedAt, dismissedRemoteValue=$dismissedRemoteValue]';
+  String toString() => 'ListListingDiscrepanciesItem[id=$id, createdAt=$createdAt, updatedAt=$updatedAt, userId=$userId, platform=$platform, accountSlot=$accountSlot, marketplaceId=$marketplaceId, source_=$source_, listingId=$listingId, lastError=$lastError, field=$field, ourValue=$ourValue, remoteValue=$remoteValue, firstDetectedAt=$firstDetectedAt, lastDetectedAt=$lastDetectedAt, dismissedAt=$dismissedAt, dismissedRemoteValue=$dismissedRemoteValue]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -119,11 +119,11 @@ class ListListingDiscrepanciesItem {
       json[r'platform'] = platform;
       json[r'accountSlot'] = accountSlot;
       json[r'marketplaceId'] = marketplaceId;
+      json[r'source'] = source_;
+      json[r'listingId'] = listingId;
     if (lastError != null) {
       json[r'lastError'] = lastError;
     }
-      json[r'source'] = source_;
-      json[r'listingId'] = listingId;
       json[r'field'] = field;
     if (ourValue != null) {
       json[r'ourValue'] = ourValue;
@@ -158,9 +158,9 @@ class ListListingDiscrepanciesItem {
           ? null
           : num.parse(json[r'accountSlot'].toString()),
         marketplaceId: mapValueOfType<String>(json, r'marketplaceId'),
-        lastError: mapValueOfType<String>(json, r'lastError'),
         source_: mapValueOfType<String>(json, r'source'),
         listingId: mapValueOfType<String>(json, r'listingId'),
+        lastError: mapValueOfType<String>(json, r'lastError'),
         field: mapValueOfType<String>(json, r'field'),
         ourValue: mapValueOfType<String>(json, r'ourValue'),
         remoteValue: mapValueOfType<String>(json, r'remoteValue'),

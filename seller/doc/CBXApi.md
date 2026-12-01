@@ -77,7 +77,7 @@ Method | HTTP request | Description
 
 
 # **createCbxAccrual**
-> CreateCbxAccrualResponse createCbxAccrual()
+> CreateCbxAccrualResponse createCbxAccrual(createCbxAccrualRequest)
 
 Record cashback a user earned, in cents.
 
@@ -94,9 +94,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CBXApi();
+final createCbxAccrualRequest = CreateCbxAccrualRequest(); // CreateCbxAccrualRequest | 
 
 try {
-    final result = api_instance.createCbxAccrual();
+    final result = api_instance.createCbxAccrual(createCbxAccrualRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxAccrual: $e\n');
@@ -104,7 +105,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxAccrualRequest** | **CreateCbxAccrualRequest**|  | 
 
 ### Return type
 
@@ -116,13 +120,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxAccrualPurchase**
-> CreateCbxAccrualPurchaseResponse createCbxAccrualPurchase()
+> CreateCbxAccrualPurchaseResponse createCbxAccrualPurchase(createCbxAccrualPurchaseRequest)
 
 Accrue cashback for an order at the resolved rate.
 
@@ -139,9 +143,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CBXApi();
+final createCbxAccrualPurchaseRequest = CreateCbxAccrualPurchaseRequest(); // CreateCbxAccrualPurchaseRequest | 
 
 try {
-    final result = api_instance.createCbxAccrualPurchase();
+    final result = api_instance.createCbxAccrualPurchase(createCbxAccrualPurchaseRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxAccrualPurchase: $e\n');
@@ -149,7 +154,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxAccrualPurchaseRequest** | **CreateCbxAccrualPurchaseRequest**|  | 
 
 ### Return type
 
@@ -161,13 +169,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxAccrualReverse**
-> CreateCbxSpendReverseResponse createCbxAccrualReverse(accrualId)
+> CreateCbxSpendReverseResponse createCbxAccrualReverse(accrualId, reasonRequest)
 
 Claw back a pending accrual — a refund, a cancellation, fraud.
 
@@ -185,9 +193,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = CBXApi();
 final accrualId = accrualId_example; // String | 
+final reasonRequest = ReasonRequest(); // ReasonRequest | 
 
 try {
-    final result = api_instance.createCbxAccrualReverse(accrualId);
+    final result = api_instance.createCbxAccrualReverse(accrualId, reasonRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxAccrualReverse: $e\n');
@@ -199,6 +208,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **accrualId** | **String**|  | 
+ **reasonRequest** | **ReasonRequest**|  | 
 
 ### Return type
 
@@ -210,13 +220,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxAdCreditPurchase**
-> CreateCbxAdCreditPurchaseResponse createCbxAdCreditPurchase()
+> CreateCbxAdCreditPurchaseResponse createCbxAdCreditPurchase(createCbxAdCreditPurchaseRequest)
 
 Claim ad credit against a CBX transfer you sent.
 
@@ -233,9 +243,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CBXApi();
+final createCbxAdCreditPurchaseRequest = CreateCbxAdCreditPurchaseRequest(); // CreateCbxAdCreditPurchaseRequest | 
 
 try {
-    final result = api_instance.createCbxAdCreditPurchase();
+    final result = api_instance.createCbxAdCreditPurchase(createCbxAdCreditPurchaseRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxAdCreditPurchase: $e\n');
@@ -243,7 +254,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxAdCreditPurchaseRequest** | **CreateCbxAdCreditPurchaseRequest**|  | 
 
 ### Return type
 
@@ -255,13 +269,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxAdCreditQuote**
-> CreateCbxAdCreditQuoteResponse createCbxAdCreditQuote()
+> CreateCbxAdCreditQuoteResponse createCbxAdCreditQuote(createCbxSubjectStakeRequest)
 
 What a given number of tokens buys in ad credit.
 
@@ -278,9 +292,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CBXApi();
+final createCbxSubjectStakeRequest = CreateCbxSubjectStakeRequest(); // CreateCbxSubjectStakeRequest | 
 
 try {
-    final result = api_instance.createCbxAdCreditQuote();
+    final result = api_instance.createCbxAdCreditQuote(createCbxSubjectStakeRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxAdCreditQuote: $e\n');
@@ -288,7 +303,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxSubjectStakeRequest** | **CreateCbxSubjectStakeRequest**|  | 
 
 ### Return type
 
@@ -300,13 +318,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxAdCreditSpend**
-> CreateCbxAdCreditSpendResponse createCbxAdCreditSpend()
+> CreateCbxAdCreditSpendResponse createCbxAdCreditSpend(createCbxAdCreditSpendRequest)
 
 Consume credit for a billing period.
 
@@ -323,9 +341,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CBXApi();
+final createCbxAdCreditSpendRequest = CreateCbxAdCreditSpendRequest(); // CreateCbxAdCreditSpendRequest | 
 
 try {
-    final result = api_instance.createCbxAdCreditSpend();
+    final result = api_instance.createCbxAdCreditSpend(createCbxAdCreditSpendRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxAdCreditSpend: $e\n');
@@ -333,7 +352,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxAdCreditSpendRequest** | **CreateCbxAdCreditSpendRequest**|  | 
 
 ### Return type
 
@@ -345,13 +367,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxBoost**
-> CreateCbxBoostResponse createCbxBoost()
+> CreateCbxBoostResponse createCbxBoost(createCbxBoostRequest)
 
 Fund elevated cashback on matching items.
 
@@ -368,9 +390,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CBXApi();
+final createCbxBoostRequest = CreateCbxBoostRequest(); // CreateCbxBoostRequest | 
 
 try {
-    final result = api_instance.createCbxBoost();
+    final result = api_instance.createCbxBoost(createCbxBoostRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxBoost: $e\n');
@@ -378,7 +401,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxBoostRequest** | **CreateCbxBoostRequest**|  | 
 
 ### Return type
 
@@ -390,7 +416,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -445,7 +471,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxCampaign**
-> CreateCbxCampaignResponse createCbxCampaign()
+> CreateCbxCampaignResponse createCbxCampaign(createCbxCampaignRequest)
 
 Create a campaign in draft.
 
@@ -462,9 +488,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CBXApi();
+final createCbxCampaignRequest = CreateCbxCampaignRequest(); // CreateCbxCampaignRequest | 
 
 try {
-    final result = api_instance.createCbxCampaign();
+    final result = api_instance.createCbxCampaign(createCbxCampaignRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxCampaign: $e\n');
@@ -472,7 +499,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxCampaignRequest** | **CreateCbxCampaignRequest**|  | 
 
 ### Return type
 
@@ -484,7 +514,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -537,7 +567,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxCampaignExecuteByCampaignId**
-> CreateCbxCampaignExecuteByCampaignIdResponse createCbxCampaignExecuteByCampaignId(campaignId)
+> CreateCbxCampaignExecuteByCampaignIdResponse createCbxCampaignExecuteByCampaignId(campaignId, createCbxCampaignExecuteByCampaignIdRequest)
 
 Pay an approved campaign.
 
@@ -555,9 +585,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = CBXApi();
 final campaignId = campaignId_example; // String | 
+final createCbxCampaignExecuteByCampaignIdRequest = CreateCbxCampaignExecuteByCampaignIdRequest(); // CreateCbxCampaignExecuteByCampaignIdRequest | 
 
 try {
-    final result = api_instance.createCbxCampaignExecuteByCampaignId(campaignId);
+    final result = api_instance.createCbxCampaignExecuteByCampaignId(campaignId, createCbxCampaignExecuteByCampaignIdRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxCampaignExecuteByCampaignId: $e\n');
@@ -569,6 +600,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **campaignId** | **String**|  | 
+ **createCbxCampaignExecuteByCampaignIdRequest** | **CreateCbxCampaignExecuteByCampaignIdRequest**|  | 
 
 ### Return type
 
@@ -580,7 +612,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -635,7 +667,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxClaim**
-> CreateCbxClaimResponse createCbxClaim()
+> CreateCbxClaimResponse createCbxClaim(createCbxClaimRequest)
 
 Reserve a claim. Debits the balance and queues the transfer.
 
@@ -652,9 +684,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CBXApi();
+final createCbxClaimRequest = CreateCbxClaimRequest(); // CreateCbxClaimRequest | 
 
 try {
-    final result = api_instance.createCbxClaim();
+    final result = api_instance.createCbxClaim(createCbxClaimRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxClaim: $e\n');
@@ -662,7 +695,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxClaimRequest** | **CreateCbxClaimRequest**|  | 
 
 ### Return type
 
@@ -674,13 +710,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxClaimQuote**
-> CreateCbxClaimQuoteResponse createCbxClaimQuote()
+> CreateCbxClaimQuoteResponse createCbxClaimQuote(createCbxClaimQuoteRequest)
 
 What a claim would cost, without committing to it.
 
@@ -697,9 +733,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CBXApi();
+final createCbxClaimQuoteRequest = CreateCbxClaimQuoteRequest(); // CreateCbxClaimQuoteRequest | 
 
 try {
-    final result = api_instance.createCbxClaimQuote();
+    final result = api_instance.createCbxClaimQuote(createCbxClaimQuoteRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxClaimQuote: $e\n');
@@ -707,7 +744,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxClaimQuoteRequest** | **CreateCbxClaimQuoteRequest**|  | 
 
 ### Return type
 
@@ -719,7 +759,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -774,7 +814,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxCreditDraw**
-> CreateCbxCreditDrawResponse createCbxCreditDraw()
+> CreateCbxCreditDrawResponse createCbxCreditDraw(createCbxCreditDrawRequest)
 
 Draw against a line, receiving grant credit.
 
@@ -791,9 +831,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CBXApi();
+final createCbxCreditDrawRequest = CreateCbxCreditDrawRequest(); // CreateCbxCreditDrawRequest | 
 
 try {
-    final result = api_instance.createCbxCreditDraw();
+    final result = api_instance.createCbxCreditDraw(createCbxCreditDrawRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxCreditDraw: $e\n');
@@ -801,7 +842,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxCreditDrawRequest** | **CreateCbxCreditDrawRequest**|  | 
 
 ### Return type
 
@@ -813,13 +857,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxCreditFreeze**
-> CreateCbxCreditFreezeResponse createCbxCreditFreeze()
+> CreateCbxCreditFreezeResponse createCbxCreditFreeze(createCbxCreditFreezeRequest)
 
 Stop new draws. Leaves the drawn balance on its terms.
 
@@ -836,9 +880,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CBXApi();
+final createCbxCreditFreezeRequest = CreateCbxCreditFreezeRequest(); // CreateCbxCreditFreezeRequest | 
 
 try {
-    final result = api_instance.createCbxCreditFreeze();
+    final result = api_instance.createCbxCreditFreeze(createCbxCreditFreezeRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxCreditFreeze: $e\n');
@@ -846,7 +891,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxCreditFreezeRequest** | **CreateCbxCreditFreezeRequest**|  | 
 
 ### Return type
 
@@ -858,7 +906,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -909,7 +957,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxCreditRepay**
-> CreateCbxCreditRepayResponse createCbxCreditRepay()
+> CreateCbxCreditRepayResponse createCbxCreditRepay(createCbxCreditRepayRequest)
 
 Apply a repayment to a line.
 
@@ -926,9 +974,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CBXApi();
+final createCbxCreditRepayRequest = CreateCbxCreditRepayRequest(); // CreateCbxCreditRepayRequest | 
 
 try {
-    final result = api_instance.createCbxCreditRepay();
+    final result = api_instance.createCbxCreditRepay(createCbxCreditRepayRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxCreditRepay: $e\n');
@@ -936,7 +985,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxCreditRepayRequest** | **CreateCbxCreditRepayRequest**|  | 
 
 ### Return type
 
@@ -948,13 +1000,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxDisbursementRule**
-> CreateCbxDisbursementRuleResponse createCbxDisbursementRule()
+> CreateCbxDisbursementRuleResponse createCbxDisbursementRule(createCbxDisbursementRuleRequest)
 
 Fire a distribution when the events pool crosses a threshold.
 
@@ -971,9 +1023,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CBXApi();
+final createCbxDisbursementRuleRequest = CreateCbxDisbursementRuleRequest(); // CreateCbxDisbursementRuleRequest | 
 
 try {
-    final result = api_instance.createCbxDisbursementRule();
+    final result = api_instance.createCbxDisbursementRule(createCbxDisbursementRuleRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxDisbursementRule: $e\n');
@@ -981,7 +1034,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxDisbursementRuleRequest** | **CreateCbxDisbursementRuleRequest**|  | 
 
 ### Return type
 
@@ -993,7 +1049,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1095,7 +1151,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxEarnTier**
-> CreateCbxEarnTierResponse createCbxEarnTier()
+> CreateCbxEarnTierResponse createCbxEarnTier(createCbxEarnTierRequest)
 
 Define an earn term.
 
@@ -1112,9 +1168,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CBXApi();
+final createCbxEarnTierRequest = CreateCbxEarnTierRequest(); // CreateCbxEarnTierRequest | 
 
 try {
-    final result = api_instance.createCbxEarnTier();
+    final result = api_instance.createCbxEarnTier(createCbxEarnTierRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxEarnTier: $e\n');
@@ -1122,7 +1179,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxEarnTierRequest** | **CreateCbxEarnTierRequest**|  | 
 
 ### Return type
 
@@ -1134,13 +1194,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxRateQuote**
-> CreateCbxRateQuoteResponse createCbxRateQuote()
+> CreateCbxRateQuoteResponse createCbxRateQuote(createCbxRateQuoteRequest)
 
 What would this order earn, and why.
 
@@ -1157,9 +1217,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CBXApi();
+final createCbxRateQuoteRequest = CreateCbxRateQuoteRequest(); // CreateCbxRateQuoteRequest | 
 
 try {
-    final result = api_instance.createCbxRateQuote();
+    final result = api_instance.createCbxRateQuote(createCbxRateQuoteRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxRateQuote: $e\n');
@@ -1167,7 +1228,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxRateQuoteRequest** | **CreateCbxRateQuoteRequest**|  | 
 
 ### Return type
 
@@ -1179,13 +1243,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxRedemption**
-> CreateCbxRedemptionResponse createCbxRedemption()
+> CreateCbxRedemptionResponse createCbxRedemption(createCbxRedemptionRequest)
 
 Pay for a service in CBX.
 
@@ -1202,9 +1266,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CBXApi();
+final createCbxRedemptionRequest = CreateCbxRedemptionRequest(); // CreateCbxRedemptionRequest | 
 
 try {
-    final result = api_instance.createCbxRedemption();
+    final result = api_instance.createCbxRedemption(createCbxRedemptionRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxRedemption: $e\n');
@@ -1212,7 +1277,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxRedemptionRequest** | **CreateCbxRedemptionRequest**|  | 
 
 ### Return type
 
@@ -1224,13 +1292,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxRedemptionQuote**
-> CreateCbxRedemptionQuoteResponse createCbxRedemptionQuote()
+> CreateCbxRedemptionQuoteResponse createCbxRedemptionQuote(createCbxRedemptionQuoteRequest)
 
 What a service costs in tokens right now.
 
@@ -1247,9 +1315,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CBXApi();
+final createCbxRedemptionQuoteRequest = CreateCbxRedemptionQuoteRequest(); // CreateCbxRedemptionQuoteRequest | 
 
 try {
-    final result = api_instance.createCbxRedemptionQuote();
+    final result = api_instance.createCbxRedemptionQuote(createCbxRedemptionQuoteRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxRedemptionQuote: $e\n');
@@ -1257,7 +1326,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxRedemptionQuoteRequest** | **CreateCbxRedemptionQuoteRequest**|  | 
 
 ### Return type
 
@@ -1269,13 +1341,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxReserve**
-> CreateCbxReserveResponse createCbxReserve()
+> CreateCbxReserveResponse createCbxReserve(createCbxReserveRequest)
 
 Register your reserve after granting the payout allowance. Verified on chain: mint, delegate and allowance are read from the token account.
 
@@ -1290,9 +1362,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CBXApi();
+final createCbxReserveRequest = CreateCbxReserveRequest(); // CreateCbxReserveRequest | 
 
 try {
-    final result = api_instance.createCbxReserve();
+    final result = api_instance.createCbxReserve(createCbxReserveRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxReserve: $e\n');
@@ -1300,7 +1373,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxReserveRequest** | **CreateCbxReserveRequest**|  | 
 
 ### Return type
 
@@ -1312,13 +1388,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxRevenueSweep**
-> CreateCbxRevenueSweepResponse createCbxRevenueSweep()
+> CreateCbxRevenueSweepResponse createCbxRevenueSweep(createCbxRevenueSweepRequest)
 
 Move accrued revenue from the reserve to your revenue wallet.
 
@@ -1335,9 +1411,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CBXApi();
+final createCbxRevenueSweepRequest = CreateCbxRevenueSweepRequest(); // CreateCbxRevenueSweepRequest | 
 
 try {
-    final result = api_instance.createCbxRevenueSweep();
+    final result = api_instance.createCbxRevenueSweep(createCbxRevenueSweepRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxRevenueSweep: $e\n');
@@ -1345,7 +1422,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxRevenueSweepRequest** | **CreateCbxRevenueSweepRequest**|  | [optional] 
 
 ### Return type
 
@@ -1357,13 +1437,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxSpend**
-> CreateCbxSpendResponse createCbxSpend()
+> CreateCbxSpendResponse createCbxSpend(createCbxSpendRequest)
 
 Redeem a user's CBX against an order.
 
@@ -1380,9 +1460,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CBXApi();
+final createCbxSpendRequest = CreateCbxSpendRequest(); // CreateCbxSpendRequest | 
 
 try {
-    final result = api_instance.createCbxSpend();
+    final result = api_instance.createCbxSpend(createCbxSpendRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxSpend: $e\n');
@@ -1390,7 +1471,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxSpendRequest** | **CreateCbxSpendRequest**|  | 
 
 ### Return type
 
@@ -1402,13 +1486,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxSpendReverse**
-> CreateCbxSpendReverseResponse createCbxSpendReverse(externalId)
+> CreateCbxSpendReverseResponse createCbxSpendReverse(externalId, reasonRequest)
 
 Refund a spend — give the tokens back and claw the skim back.
 
@@ -1426,9 +1510,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = CBXApi();
 final externalId = externalId_example; // String | 
+final reasonRequest = ReasonRequest(); // ReasonRequest | 
 
 try {
-    final result = api_instance.createCbxSpendReverse(externalId);
+    final result = api_instance.createCbxSpendReverse(externalId, reasonRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxSpendReverse: $e\n');
@@ -1440,6 +1525,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **externalId** | **String**|  | 
+ **reasonRequest** | **ReasonRequest**|  | 
 
 ### Return type
 
@@ -1451,13 +1537,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxStakeTier**
-> CreateCbxStakeTierResponse createCbxStakeTier()
+> CreateCbxStakeTierResponse createCbxStakeTier(createCbxStakeTierRequest)
 
 Define a staking tier.
 
@@ -1474,9 +1560,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CBXApi();
+final createCbxStakeTierRequest = CreateCbxStakeTierRequest(); // CreateCbxStakeTierRequest | 
 
 try {
-    final result = api_instance.createCbxStakeTier();
+    final result = api_instance.createCbxStakeTier(createCbxStakeTierRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxStakeTier: $e\n');
@@ -1484,7 +1571,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxStakeTierRequest** | **CreateCbxStakeTierRequest**|  | 
 
 ### Return type
 
@@ -1496,13 +1586,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxSubject**
-> CreateCbxSubjectResponse createCbxSubject()
+> CreateCbxSubjectResponse createCbxSubject(createCbxSubjectRequest)
 
 Map one of your user ids to a CBX subject.
 
@@ -1519,9 +1609,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CBXApi();
+final createCbxSubjectRequest = CreateCbxSubjectRequest(); // CreateCbxSubjectRequest | 
 
 try {
-    final result = api_instance.createCbxSubject();
+    final result = api_instance.createCbxSubject(createCbxSubjectRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxSubject: $e\n');
@@ -1529,7 +1620,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxSubjectRequest** | **CreateCbxSubjectRequest**|  | 
 
 ### Return type
 
@@ -1541,13 +1635,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxSubjectGrant**
-> CreateCbxSubjectGrantResponse createCbxSubjectGrant(subjectId)
+> CreateCbxSubjectGrantResponse createCbxSubjectGrant(subjectId, createCbxSubjectGrantRequest)
 
 Issue grant credit — in-platform, non-withdrawable.
 
@@ -1565,9 +1659,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = CBXApi();
 final subjectId = subjectId_example; // String | 
+final createCbxSubjectGrantRequest = CreateCbxSubjectGrantRequest(); // CreateCbxSubjectGrantRequest | 
 
 try {
-    final result = api_instance.createCbxSubjectGrant(subjectId);
+    final result = api_instance.createCbxSubjectGrant(subjectId, createCbxSubjectGrantRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxSubjectGrant: $e\n');
@@ -1579,6 +1674,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **subjectId** | **String**|  | 
+ **createCbxSubjectGrantRequest** | **CreateCbxSubjectGrantRequest**|  | 
 
 ### Return type
 
@@ -1590,13 +1686,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxSubjectSpendPlan**
-> CreateCbxSubjectSpendPlanResponse createCbxSubjectSpendPlan(subjectId)
+> CreateCbxSubjectSpendPlanResponse createCbxSubjectSpendPlan(subjectId, createCbxSubjectSpendPlanRequest)
 
 Which balances would pay for a spend, and in what order.
 
@@ -1614,9 +1710,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = CBXApi();
 final subjectId = subjectId_example; // String | 
+final createCbxSubjectSpendPlanRequest = CreateCbxSubjectSpendPlanRequest(); // CreateCbxSubjectSpendPlanRequest | 
 
 try {
-    final result = api_instance.createCbxSubjectSpendPlan(subjectId);
+    final result = api_instance.createCbxSubjectSpendPlan(subjectId, createCbxSubjectSpendPlanRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxSubjectSpendPlan: $e\n');
@@ -1628,6 +1725,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **subjectId** | **String**|  | 
+ **createCbxSubjectSpendPlanRequest** | **CreateCbxSubjectSpendPlanRequest**|  | 
 
 ### Return type
 
@@ -1639,13 +1737,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxSubjectStake**
-> CreateCbxSubjectStakeResponse createCbxSubjectStake(subjectId)
+> CreateCbxSubjectStakeResponse createCbxSubjectStake(subjectId, createCbxSubjectStakeRequest)
 
 Lock a subject's tokens for a tier.
 
@@ -1663,9 +1761,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = CBXApi();
 final subjectId = subjectId_example; // String | 
+final createCbxSubjectStakeRequest = CreateCbxSubjectStakeRequest(); // CreateCbxSubjectStakeRequest | 
 
 try {
-    final result = api_instance.createCbxSubjectStake(subjectId);
+    final result = api_instance.createCbxSubjectStake(subjectId, createCbxSubjectStakeRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxSubjectStake: $e\n');
@@ -1677,6 +1776,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **subjectId** | **String**|  | 
+ **createCbxSubjectStakeRequest** | **CreateCbxSubjectStakeRequest**|  | 
 
 ### Return type
 
@@ -1688,7 +1788,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1743,7 +1843,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxWalletChallenge**
-> CreateCbxWalletChallengeResponse createCbxWalletChallenge()
+> CreateCbxWalletChallengeResponse createCbxWalletChallenge(createCbxWalletChallengeRequest)
 
 Start wallet verification. Returns a message for the user to sign.
 
@@ -1760,9 +1860,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CBXApi();
+final createCbxWalletChallengeRequest = CreateCbxWalletChallengeRequest(); // CreateCbxWalletChallengeRequest | 
 
 try {
-    final result = api_instance.createCbxWalletChallenge();
+    final result = api_instance.createCbxWalletChallenge(createCbxWalletChallengeRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxWalletChallenge: $e\n');
@@ -1770,7 +1871,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxWalletChallengeRequest** | **CreateCbxWalletChallengeRequest**|  | 
 
 ### Return type
 
@@ -1782,13 +1886,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxWalletPaymentConfirm**
-> CreateCbxWalletPaymentConfirmResponse createCbxWalletPaymentConfirm()
+> CreateCbxWalletPaymentConfirmResponse createCbxWalletPaymentConfirm(createCbxWalletPaymentConfirmRequest)
 
 Present the signature. Returns a ship / do-not-ship decision.
 
@@ -1805,9 +1909,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CBXApi();
+final createCbxWalletPaymentConfirmRequest = CreateCbxWalletPaymentConfirmRequest(); // CreateCbxWalletPaymentConfirmRequest | 
 
 try {
-    final result = api_instance.createCbxWalletPaymentConfirm();
+    final result = api_instance.createCbxWalletPaymentConfirm(createCbxWalletPaymentConfirmRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxWalletPaymentConfirm: $e\n');
@@ -1815,7 +1920,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxWalletPaymentConfirmRequest** | **CreateCbxWalletPaymentConfirmRequest**|  | 
 
 ### Return type
 
@@ -1827,13 +1935,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxWalletPaymentQuote**
-> CreateCbxWalletPaymentQuoteResponse createCbxWalletPaymentQuote()
+> CreateCbxWalletPaymentQuoteResponse createCbxWalletPaymentQuote(createCbxWalletPaymentQuoteRequest)
 
 Build a transfer for the buyer to sign themselves.
 
@@ -1850,9 +1958,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CBXApi();
+final createCbxWalletPaymentQuoteRequest = CreateCbxWalletPaymentQuoteRequest(); // CreateCbxWalletPaymentQuoteRequest | 
 
 try {
-    final result = api_instance.createCbxWalletPaymentQuote();
+    final result = api_instance.createCbxWalletPaymentQuote(createCbxWalletPaymentQuoteRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxWalletPaymentQuote: $e\n');
@@ -1860,7 +1969,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxWalletPaymentQuoteRequest** | **CreateCbxWalletPaymentQuoteRequest**|  | 
 
 ### Return type
 
@@ -1872,13 +1984,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxWalletPaymentResolve**
-> CreateCbxWalletPaymentResolveResponse createCbxWalletPaymentResolve(paymentId)
+> CreateCbxWalletPaymentResolveResponse createCbxWalletPaymentResolve(paymentId, createCbxWalletPaymentResolveRequest)
 
 A human decides on a held payment.
 
@@ -1896,9 +2008,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = CBXApi();
 final paymentId = paymentId_example; // String | 
+final createCbxWalletPaymentResolveRequest = CreateCbxWalletPaymentResolveRequest(); // CreateCbxWalletPaymentResolveRequest | 
 
 try {
-    final result = api_instance.createCbxWalletPaymentResolve(paymentId);
+    final result = api_instance.createCbxWalletPaymentResolve(paymentId, createCbxWalletPaymentResolveRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxWalletPaymentResolve: $e\n');
@@ -1910,6 +2023,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **paymentId** | **String**|  | 
+ **createCbxWalletPaymentResolveRequest** | **CreateCbxWalletPaymentResolveRequest**|  | 
 
 ### Return type
 
@@ -1921,13 +2035,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxWalletVerify**
-> CreateCbxWalletVerifyResponse createCbxWalletVerify()
+> CreateCbxWalletVerifyResponse createCbxWalletVerify(createCbxWalletVerifyRequest)
 
 Complete wallet verification with the user's signature.
 
@@ -1944,9 +2058,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CBXApi();
+final createCbxWalletVerifyRequest = CreateCbxWalletVerifyRequest(); // CreateCbxWalletVerifyRequest | 
 
 try {
-    final result = api_instance.createCbxWalletVerify();
+    final result = api_instance.createCbxWalletVerify(createCbxWalletVerifyRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxWalletVerify: $e\n');
@@ -1954,7 +2069,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxWalletVerifyRequest** | **CreateCbxWalletVerifyRequest**|  | 
 
 ### Return type
 
@@ -1966,7 +2084,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

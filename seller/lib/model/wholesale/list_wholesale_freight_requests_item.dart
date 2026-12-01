@@ -18,10 +18,10 @@ class ListWholesaleFreightRequestsItem {
     @required this.createdAt,
     @required this.updatedAt,
     @required this.status,
-    @required this.buyerUserId,
-    @required this.sellerUserId,
     this.note,
+    @required this.sellerUserId,
     this.lines = const [],
+    @required this.buyerUserId,
     this.shipTo,
     this.sellerNote,
     this.quotedCents,
@@ -38,13 +38,13 @@ class ListWholesaleFreightRequestsItem {
 
   String status;
 
-  String buyerUserId;
+  String note;
 
   String sellerUserId;
 
-  String note;
-
   List<CreateWholesaleFreightRequestAnswerResponseDataLines> lines;
+
+  String buyerUserId;
 
   Map<String, Object> shipTo;
 
@@ -61,10 +61,10 @@ class ListWholesaleFreightRequestsItem {
      other.createdAt == createdAt &&
      other.updatedAt == updatedAt &&
      other.status == status &&
-     other.buyerUserId == buyerUserId &&
-     other.sellerUserId == sellerUserId &&
      other.note == note &&
+     other.sellerUserId == sellerUserId &&
      other.lines == lines &&
+     other.buyerUserId == buyerUserId &&
      other.shipTo == shipTo &&
      other.sellerNote == sellerNote &&
      other.quotedCents == quotedCents &&
@@ -78,17 +78,17 @@ class ListWholesaleFreightRequestsItem {
     (createdAt == null ? 0 : createdAt.hashCode) +
     (updatedAt == null ? 0 : updatedAt.hashCode) +
     (status == null ? 0 : status.hashCode) +
-    (buyerUserId == null ? 0 : buyerUserId.hashCode) +
-    (sellerUserId == null ? 0 : sellerUserId.hashCode) +
     (note == null ? 0 : note.hashCode) +
+    (sellerUserId == null ? 0 : sellerUserId.hashCode) +
     (lines == null ? 0 : lines.hashCode) +
+    (buyerUserId == null ? 0 : buyerUserId.hashCode) +
     (shipTo == null ? 0 : shipTo.hashCode) +
     (sellerNote == null ? 0 : sellerNote.hashCode) +
     (quotedCents == null ? 0 : quotedCents.hashCode) +
     (weightLbs == null ? 0 : weightLbs.hashCode);
 
   @override
-  String toString() => 'ListWholesaleFreightRequestsItem[buyerName=$buyerName, id=$id, createdAt=$createdAt, updatedAt=$updatedAt, status=$status, buyerUserId=$buyerUserId, sellerUserId=$sellerUserId, note=$note, lines=$lines, shipTo=$shipTo, sellerNote=$sellerNote, quotedCents=$quotedCents, weightLbs=$weightLbs]';
+  String toString() => 'ListWholesaleFreightRequestsItem[buyerName=$buyerName, id=$id, createdAt=$createdAt, updatedAt=$updatedAt, status=$status, note=$note, sellerUserId=$sellerUserId, lines=$lines, buyerUserId=$buyerUserId, shipTo=$shipTo, sellerNote=$sellerNote, quotedCents=$quotedCents, weightLbs=$weightLbs]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -99,12 +99,12 @@ class ListWholesaleFreightRequestsItem {
       json[r'createdAt'] = createdAt.toUtc().toIso8601String();
       json[r'updatedAt'] = updatedAt.toUtc().toIso8601String();
       json[r'status'] = status;
-      json[r'buyerUserId'] = buyerUserId;
-      json[r'sellerUserId'] = sellerUserId;
     if (note != null) {
       json[r'note'] = note;
     }
+      json[r'sellerUserId'] = sellerUserId;
       json[r'lines'] = lines;
+      json[r'buyerUserId'] = buyerUserId;
     if (shipTo != null) {
       json[r'shipTo'] = shipTo;
     }
@@ -132,10 +132,10 @@ class ListWholesaleFreightRequestsItem {
         createdAt: mapDateTime(json, r'createdAt', ''),
         updatedAt: mapDateTime(json, r'updatedAt', ''),
         status: mapValueOfType<String>(json, r'status'),
-        buyerUserId: mapValueOfType<String>(json, r'buyerUserId'),
-        sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
         note: mapValueOfType<String>(json, r'note'),
+        sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
         lines: CreateWholesaleFreightRequestAnswerResponseDataLines.listFromJson(json[r'lines']),
+        buyerUserId: mapValueOfType<String>(json, r'buyerUserId'),
         shipTo: mapValueOfType<Map<String, Object>>(json, r'shipTo'),
         sellerNote: mapValueOfType<String>(json, r'sellerNote'),
         quotedCents: json[r'quotedCents'] == null

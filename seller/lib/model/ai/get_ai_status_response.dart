@@ -15,11 +15,13 @@ class GetAiStatusResponse {
   GetAiStatusResponse({
     @required this.hasKey,
     @required this.aiEnabled,
-    @required this.activeProvider,
-    this.providers = const {},
+    this.activeProvider,
     @required this.capabilities,
+    this.actions,
+    this.limited,
+    this.providers = const {},
     this.customConfig,
-    @required this.image,
+    this.image,
   });
 
   bool hasKey;
@@ -28,21 +30,27 @@ class GetAiStatusResponse {
 
   GetAiStatusResponseActiveProviderEnum activeProvider;
 
+  GetAiStatusResponseOneOfCapabilities capabilities;
+
+  Object actions;
+
+  bool limited;
+
   Map<String, Object> providers;
 
-  GetAiStatusResponseCapabilities capabilities;
+  CreateAiKeyResponseKeyCustomConfig customConfig;
 
-  GetAiStatusResponseCustomConfig customConfig;
-
-  GetAiStatusResponseImage image;
+  GetAiRoutingResponseImage image;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetAiStatusResponse &&
      other.hasKey == hasKey &&
      other.aiEnabled == aiEnabled &&
      other.activeProvider == activeProvider &&
-     other.providers == providers &&
      other.capabilities == capabilities &&
+     other.actions == actions &&
+     other.limited == limited &&
+     other.providers == providers &&
      other.customConfig == customConfig &&
      other.image == image;
 
@@ -52,25 +60,37 @@ class GetAiStatusResponse {
     (hasKey == null ? 0 : hasKey.hashCode) +
     (aiEnabled == null ? 0 : aiEnabled.hashCode) +
     (activeProvider == null ? 0 : activeProvider.hashCode) +
-    (providers == null ? 0 : providers.hashCode) +
     (capabilities == null ? 0 : capabilities.hashCode) +
+    (actions == null ? 0 : actions.hashCode) +
+    (limited == null ? 0 : limited.hashCode) +
+    (providers == null ? 0 : providers.hashCode) +
     (customConfig == null ? 0 : customConfig.hashCode) +
     (image == null ? 0 : image.hashCode);
 
   @override
-  String toString() => 'GetAiStatusResponse[hasKey=$hasKey, aiEnabled=$aiEnabled, activeProvider=$activeProvider, providers=$providers, capabilities=$capabilities, customConfig=$customConfig, image=$image]';
+  String toString() => 'GetAiStatusResponse[hasKey=$hasKey, aiEnabled=$aiEnabled, activeProvider=$activeProvider, capabilities=$capabilities, actions=$actions, limited=$limited, providers=$providers, customConfig=$customConfig, image=$image]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'hasKey'] = hasKey;
       json[r'aiEnabled'] = aiEnabled;
+    if (activeProvider != null) {
       json[r'activeProvider'] = activeProvider;
-      json[r'providers'] = providers;
+    }
       json[r'capabilities'] = capabilities;
+      json[r'actions'] = actions == null ? null : actions;
+    if (limited != null) {
+      json[r'limited'] = limited;
+    }
+    if (providers != null) {
+      json[r'providers'] = providers;
+    }
     if (customConfig != null) {
       json[r'customConfig'] = customConfig;
     }
+    if (image != null) {
       json[r'image'] = image;
+    }
     return json;
   }
 
@@ -84,10 +104,12 @@ class GetAiStatusResponse {
         hasKey: mapValueOfType<bool>(json, r'hasKey'),
         aiEnabled: mapValueOfType<bool>(json, r'aiEnabled'),
         activeProvider: GetAiStatusResponseActiveProviderEnum.fromJson(json[r'activeProvider']),
+        capabilities: GetAiStatusResponseOneOfCapabilities.fromJson(json[r'capabilities']),
+        actions: mapValueOfType<Object>(json, r'actions'),
+        limited: mapValueOfType<bool>(json, r'limited'),
         providers: mapValueOfType<Map<String, Object>>(json, r'providers'),
-        capabilities: GetAiStatusResponseCapabilities.fromJson(json[r'capabilities']),
-        customConfig: GetAiStatusResponseCustomConfig.fromJson(json[r'customConfig']),
-        image: GetAiStatusResponseImage.fromJson(json[r'image']),
+        customConfig: CreateAiKeyResponseKeyCustomConfig.fromJson(json[r'customConfig']),
+        image: GetAiRoutingResponseImage.fromJson(json[r'image']),
       );
     }
     return null;

@@ -118,21 +118,21 @@ class ListFundingDrawsItemTimelineStageEnum {
 
   String toJson() => value;
 
+  static const disbursed = ListFundingDrawsItemTimelineStageEnum._(r'disbursed');
   static const requested = ListFundingDrawsItemTimelineStageEnum._(r'requested');
   static const rejected = ListFundingDrawsItemTimelineStageEnum._(r'rejected');
   static const reversed = ListFundingDrawsItemTimelineStageEnum._(r'reversed');
   static const approved = ListFundingDrawsItemTimelineStageEnum._(r'approved');
-  static const disbursed = ListFundingDrawsItemTimelineStageEnum._(r'disbursed');
   static const spent = ListFundingDrawsItemTimelineStageEnum._(r'spent');
   static const repaid = ListFundingDrawsItemTimelineStageEnum._(r'repaid');
 
   /// List of all possible values in this [enum][ListFundingDrawsItemTimelineStageEnum].
   static const values = <ListFundingDrawsItemTimelineStageEnum>[
+    disbursed,
     requested,
     rejected,
     reversed,
     approved,
-    disbursed,
     spent,
     repaid,
   ];
@@ -166,11 +166,11 @@ class ListFundingDrawsItemTimelineStageEnumTypeTransformer {
   ListFundingDrawsItemTimelineStageEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'disbursed': return ListFundingDrawsItemTimelineStageEnum.disbursed;
         case r'requested': return ListFundingDrawsItemTimelineStageEnum.requested;
         case r'rejected': return ListFundingDrawsItemTimelineStageEnum.rejected;
         case r'reversed': return ListFundingDrawsItemTimelineStageEnum.reversed;
         case r'approved': return ListFundingDrawsItemTimelineStageEnum.approved;
-        case r'disbursed': return ListFundingDrawsItemTimelineStageEnum.disbursed;
         case r'spent': return ListFundingDrawsItemTimelineStageEnum.spent;
         case r'repaid': return ListFundingDrawsItemTimelineStageEnum.repaid;
         default:
@@ -202,15 +202,15 @@ class ListFundingDrawsItemTimelineStateEnum {
 
   static const skipped = ListFundingDrawsItemTimelineStateEnum._(r'skipped');
   static const current = ListFundingDrawsItemTimelineStateEnum._(r'current');
-  static const done = ListFundingDrawsItemTimelineStateEnum._(r'done');
   static const upcoming = ListFundingDrawsItemTimelineStateEnum._(r'upcoming');
+  static const done = ListFundingDrawsItemTimelineStateEnum._(r'done');
 
   /// List of all possible values in this [enum][ListFundingDrawsItemTimelineStateEnum].
   static const values = <ListFundingDrawsItemTimelineStateEnum>[
     skipped,
     current,
-    done,
     upcoming,
+    done,
   ];
 
   static ListFundingDrawsItemTimelineStateEnum fromJson(dynamic value) =>
@@ -244,8 +244,8 @@ class ListFundingDrawsItemTimelineStateEnumTypeTransformer {
       switch (data.toString()) {
         case r'skipped': return ListFundingDrawsItemTimelineStateEnum.skipped;
         case r'current': return ListFundingDrawsItemTimelineStateEnum.current;
-        case r'done': return ListFundingDrawsItemTimelineStateEnum.done;
         case r'upcoming': return ListFundingDrawsItemTimelineStateEnum.upcoming;
+        case r'done': return ListFundingDrawsItemTimelineStateEnum.done;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

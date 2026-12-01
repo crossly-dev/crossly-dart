@@ -66,7 +66,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBulkBatchIdentify**
-> CreateBulkBatchIdentifyResponse createBulkBatchIdentify(id)
+> CreateBulkBatchIdentifyResponse createBulkBatchIdentify(id, createBulkBatchIdentifyRequest)
 
 Identify items: match to Crossly Market, Magic List, or auto (by preset). Runs in the background.
 
@@ -82,9 +82,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = BulkBatchesApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createBulkBatchIdentifyRequest = CreateBulkBatchIdentifyRequest(); // CreateBulkBatchIdentifyRequest | 
 
 try {
-    final result = api_instance.createBulkBatchIdentify(id);
+    final result = api_instance.createBulkBatchIdentify(id, createBulkBatchIdentifyRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BulkBatchesApi->createBulkBatchIdentify: $e\n');
@@ -96,6 +97,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createBulkBatchIdentifyRequest** | **CreateBulkBatchIdentifyRequest**|  | [optional] 
 
 ### Return type
 
@@ -107,13 +109,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBulkBatchItem**
-> CreateBulkBatchItemResponse createBulkBatchItem(id)
+> CreateBulkBatchItemResponse createBulkBatchItem(id, createBulkBatchItemRequest)
 
 Append one item (every photo of it, primary first).
 
@@ -129,9 +131,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = BulkBatchesApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createBulkBatchItemRequest = CreateBulkBatchItemRequest(); // CreateBulkBatchItemRequest | 
 
 try {
-    final result = api_instance.createBulkBatchItem(id);
+    final result = api_instance.createBulkBatchItem(id, createBulkBatchItemRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BulkBatchesApi->createBulkBatchItem: $e\n');
@@ -143,6 +146,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createBulkBatchItemRequest** | **CreateBulkBatchItemRequest**|  | 
 
 ### Return type
 
@@ -154,13 +158,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBulkBatchItemBulk**
-> UpdatedResponse createBulkBatchItemBulk(id)
+> UpdatedResponse createBulkBatchItemBulk(id, createBulkBatchItemBulkRequest)
 
 Set price/quantity/condition/status on many items.
 
@@ -176,9 +180,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = BulkBatchesApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createBulkBatchItemBulkRequest = CreateBulkBatchItemBulkRequest(); // CreateBulkBatchItemBulkRequest | 
 
 try {
-    final result = api_instance.createBulkBatchItemBulk(id);
+    final result = api_instance.createBulkBatchItemBulk(id, createBulkBatchItemBulkRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BulkBatchesApi->createBulkBatchItemBulk: $e\n');
@@ -190,6 +195,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createBulkBatchItemBulkRequest** | **CreateBulkBatchItemBulkRequest**|  | 
 
 ### Return type
 
@@ -201,13 +207,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBulkBatchPublish**
-> CreateBulkBatchPublishResponse createBulkBatchPublish(id)
+> CreateBulkBatchPublishResponse createBulkBatchPublish(id, createBulkBatchPublishRequest)
 
 Publish reviewed items: drafts only (default) or live on destinations; adds quantity to an existing matching listing.
 
@@ -223,9 +229,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = BulkBatchesApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createBulkBatchPublishRequest = CreateBulkBatchPublishRequest(); // CreateBulkBatchPublishRequest | 
 
 try {
-    final result = api_instance.createBulkBatchPublish(id);
+    final result = api_instance.createBulkBatchPublish(id, createBulkBatchPublishRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BulkBatchesApi->createBulkBatchPublish: $e\n');
@@ -237,6 +244,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createBulkBatchPublishRequest** | **CreateBulkBatchPublishRequest**|  | [optional] 
 
 ### Return type
 
@@ -248,7 +256,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -442,7 +450,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateBulkBatch**
-> ListBulkBatchesItem updateBulkBatch(id)
+> ListBulkBatchesItem updateBulkBatch(id, updateBulkBatchRequest)
 
 Change batch settings, or set stage \"identify\" when capture is done.
 
@@ -458,9 +466,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = BulkBatchesApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final updateBulkBatchRequest = UpdateBulkBatchRequest(); // UpdateBulkBatchRequest | 
 
 try {
-    final result = api_instance.updateBulkBatch(id);
+    final result = api_instance.updateBulkBatch(id, updateBulkBatchRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BulkBatchesApi->updateBulkBatch: $e\n');
@@ -472,6 +481,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateBulkBatchRequest** | **UpdateBulkBatchRequest**|  | 
 
 ### Return type
 
@@ -483,13 +493,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateBulkBatchItem**
-> CreateBulkBatchItemResponse updateBulkBatchItem(id)
+> CreateBulkBatchItemResponse updateBulkBatchItem(id, updateBulkBatchItemRequest)
 
 Correct one item (match, title, price, photos…).
 
@@ -505,9 +515,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = BulkBatchesApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final updateBulkBatchItemRequest = UpdateBulkBatchItemRequest(); // UpdateBulkBatchItemRequest | 
 
 try {
-    final result = api_instance.updateBulkBatchItem(id);
+    final result = api_instance.updateBulkBatchItem(id, updateBulkBatchItemRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BulkBatchesApi->updateBulkBatchItem: $e\n');
@@ -519,6 +530,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateBulkBatchItemRequest** | **UpdateBulkBatchItemRequest**|  | 
 
 ### Return type
 
@@ -530,7 +542,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

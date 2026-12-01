@@ -194,8 +194,8 @@ class GetVaultMarketUnitStoryResponseEventsKindEnum {
   static const sale = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'sale');
   static const receipt = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'receipt');
   static const received = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'received');
-  static const released = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'released');
   static const evidence = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'evidence');
+  static const released = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'released');
   static const graded = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'graded');
   static const transfer = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'transfer');
   static const pledged = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'pledged');
@@ -219,8 +219,8 @@ class GetVaultMarketUnitStoryResponseEventsKindEnum {
     sale,
     receipt,
     received,
-    released,
     evidence,
+    released,
     graded,
     transfer,
     pledged,
@@ -272,8 +272,8 @@ class GetVaultMarketUnitStoryResponseEventsKindEnumTypeTransformer {
         case r'sale': return GetVaultMarketUnitStoryResponseEventsKindEnum.sale;
         case r'receipt': return GetVaultMarketUnitStoryResponseEventsKindEnum.receipt;
         case r'received': return GetVaultMarketUnitStoryResponseEventsKindEnum.received;
-        case r'released': return GetVaultMarketUnitStoryResponseEventsKindEnum.released;
         case r'evidence': return GetVaultMarketUnitStoryResponseEventsKindEnum.evidence;
+        case r'released': return GetVaultMarketUnitStoryResponseEventsKindEnum.released;
         case r'graded': return GetVaultMarketUnitStoryResponseEventsKindEnum.graded;
         case r'transfer': return GetVaultMarketUnitStoryResponseEventsKindEnum.transfer;
         case r'pledged': return GetVaultMarketUnitStoryResponseEventsKindEnum.pledged;
@@ -318,8 +318,8 @@ class GetVaultMarketUnitStoryResponseEventsGroupEnum {
 
   String toJson() => value;
 
-  static const grade = GetVaultMarketUnitStoryResponseEventsGroupEnum._(r'grade');
   static const token = GetVaultMarketUnitStoryResponseEventsGroupEnum._(r'token');
+  static const grade = GetVaultMarketUnitStoryResponseEventsGroupEnum._(r'grade');
   static const receipt = GetVaultMarketUnitStoryResponseEventsGroupEnum._(r'receipt');
   static const owner = GetVaultMarketUnitStoryResponseEventsGroupEnum._(r'owner');
   static const hall = GetVaultMarketUnitStoryResponseEventsGroupEnum._(r'hall');
@@ -329,8 +329,8 @@ class GetVaultMarketUnitStoryResponseEventsGroupEnum {
 
   /// List of all possible values in this [enum][GetVaultMarketUnitStoryResponseEventsGroupEnum].
   static const values = <GetVaultMarketUnitStoryResponseEventsGroupEnum>[
-    grade,
     token,
+    grade,
     receipt,
     owner,
     hall,
@@ -368,8 +368,8 @@ class GetVaultMarketUnitStoryResponseEventsGroupEnumTypeTransformer {
   GetVaultMarketUnitStoryResponseEventsGroupEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'grade': return GetVaultMarketUnitStoryResponseEventsGroupEnum.grade;
         case r'token': return GetVaultMarketUnitStoryResponseEventsGroupEnum.token;
+        case r'grade': return GetVaultMarketUnitStoryResponseEventsGroupEnum.grade;
         case r'receipt': return GetVaultMarketUnitStoryResponseEventsGroupEnum.receipt;
         case r'owner': return GetVaultMarketUnitStoryResponseEventsGroupEnum.owner;
         case r'hall': return GetVaultMarketUnitStoryResponseEventsGroupEnum.hall;

@@ -125,8 +125,8 @@ class ListWorldCollaborationsItemRoleEnum {
 
   String toJson() => value;
 
-  static const admin = ListWorldCollaborationsItemRoleEnum._(r'admin');
   static const editor = ListWorldCollaborationsItemRoleEnum._(r'editor');
+  static const admin = ListWorldCollaborationsItemRoleEnum._(r'admin');
   static const scripter = ListWorldCollaborationsItemRoleEnum._(r'scripter');
   static const builder = ListWorldCollaborationsItemRoleEnum._(r'builder');
   static const tester = ListWorldCollaborationsItemRoleEnum._(r'tester');
@@ -134,8 +134,8 @@ class ListWorldCollaborationsItemRoleEnum {
 
   /// List of all possible values in this [enum][ListWorldCollaborationsItemRoleEnum].
   static const values = <ListWorldCollaborationsItemRoleEnum>[
-    admin,
     editor,
+    admin,
     scripter,
     builder,
     tester,
@@ -171,8 +171,8 @@ class ListWorldCollaborationsItemRoleEnumTypeTransformer {
   ListWorldCollaborationsItemRoleEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'admin': return ListWorldCollaborationsItemRoleEnum.admin;
         case r'editor': return ListWorldCollaborationsItemRoleEnum.editor;
+        case r'admin': return ListWorldCollaborationsItemRoleEnum.admin;
         case r'scripter': return ListWorldCollaborationsItemRoleEnum.scripter;
         case r'builder': return ListWorldCollaborationsItemRoleEnum.builder;
         case r'tester': return ListWorldCollaborationsItemRoleEnum.tester;

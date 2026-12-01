@@ -16,7 +16,7 @@ class DeleteDaoProposalResponse {
     @required this.data,
   });
 
-  DeleteDaoProposalResponseData data;
+  WithdrawnObject data;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is DeleteDaoProposalResponse &&
@@ -43,7 +43,7 @@ class DeleteDaoProposalResponse {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return DeleteDaoProposalResponse(
-        data: DeleteDaoProposalResponseData.fromJson(json[r'data']),
+        data: WithdrawnObject.fromJson(json[r'data']),
       );
     }
     return null;

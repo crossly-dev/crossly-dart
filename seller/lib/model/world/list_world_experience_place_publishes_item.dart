@@ -422,16 +422,16 @@ class ListWorldExperiencePlacePublishesItemAccessEnum {
 
   String toJson() => value;
 
+  static const private = ListWorldExperiencePlacePublishesItemAccessEnum._(r'private');
   static const unlisted = ListWorldExperiencePlacePublishesItemAccessEnum._(r'unlisted');
   static const public = ListWorldExperiencePlacePublishesItemAccessEnum._(r'public');
-  static const private = ListWorldExperiencePlacePublishesItemAccessEnum._(r'private');
   static const friends = ListWorldExperiencePlacePublishesItemAccessEnum._(r'friends');
 
   /// List of all possible values in this [enum][ListWorldExperiencePlacePublishesItemAccessEnum].
   static const values = <ListWorldExperiencePlacePublishesItemAccessEnum>[
+    private,
     unlisted,
     public,
-    private,
     friends,
   ];
 
@@ -464,9 +464,9 @@ class ListWorldExperiencePlacePublishesItemAccessEnumTypeTransformer {
   ListWorldExperiencePlacePublishesItemAccessEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'private': return ListWorldExperiencePlacePublishesItemAccessEnum.private;
         case r'unlisted': return ListWorldExperiencePlacePublishesItemAccessEnum.unlisted;
         case r'public': return ListWorldExperiencePlacePublishesItemAccessEnum.public;
-        case r'private': return ListWorldExperiencePlacePublishesItemAccessEnum.private;
         case r'friends': return ListWorldExperiencePlacePublishesItemAccessEnum.friends;
         default:
           if (allowNull == false) {

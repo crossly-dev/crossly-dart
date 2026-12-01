@@ -24,6 +24,7 @@ Method | HTTP request | Description
 [**createWorldExperienceExperimentStart**](WorldsApi.md#createworldexperienceexperimentstart) | **POST** /v1/worlds/experiences/{experienceId}/experiments/{experimentId}/start | Start: running servers begin assigning players by their per-experience id.
 [**createWorldExperienceExperimentStop**](WorldsApi.md#createworldexperienceexperimentstop) | **POST** /v1/worlds/experiences/{experienceId}/experiments/{experimentId}/stop | Stop: every player sees the base config again.
 [**createWorldExperienceJoin**](WorldsApi.md#createworldexperiencejoin) | **POST** /v1/worlds/experiences/{experienceId}/join | Join as the token's owner: a server and a 60-second single-use ticket for wss …/v1/realtime/worlds/{serverId}. 202 while a new server boots.
+[**createWorldExperienceLocalizationImport**](WorldsApi.md#createworldexperiencelocalizationimport) | **POST** /v1/worlds/experiences/{experienceId}/localization/import | Import a sheet: { csv } with a \"key\" column then one column per language code; rows @name and @description carry the game listing. { dryRun: true } previews (issues with line and column) without saving; an error refuses the whole import.
 [**createWorldExperienceModerationAppeal**](WorldsApi.md#createworldexperiencemoderationappeal) | **POST** /v1/worlds/experiences/{experienceId}/moderation/appeals | Appeal a moderation decision on your game within 6 months (183 days): { kind: action | game | version | asset, targetId (from GET …/moderation/appeals targets), reason (20-4000 characters), evidence?: up to 5 https links }. The older shape { actionId, statement } still appeals an action. One open appeal per decision; a different reviewer answers and you are notified.
 [**createWorldExperienceOpen**](WorldsApi.md#createworldexperienceopen) | **POST** /v1/worlds/experiences/{experienceId}/open | Open the experience to players (needs a published start place).
 [**createWorldExperiencePlace**](WorldsApi.md#createworldexperienceplace) | **POST** /v1/worlds/experiences/{experienceId}/places | Add a place (at most 10 per experience in P1).
@@ -55,6 +56,7 @@ Method | HTTP request | Description
 [**createWorldTransferRequestDecline**](WorldsApi.md#createworldtransferrequestdecline) | **POST** /v1/worlds/transfer-requests/{requestId}/decline | Decline a transfer asked of you; nothing changes.
 [**deleteWorldExperience**](WorldsApi.md#deleteworldexperience) | **DELETE** /v1/worlds/experiences/{experienceId} | Delete a game (a tombstone, restorable for 30 days). Body { confirmName } = the game's name.
 [**deleteWorldExperienceBan**](WorldsApi.md#deleteworldexperienceban) | **DELETE** /v1/worlds/experiences/{experienceId}/bans/{sub} | Lift your experience's ban on a player. Bans placed by Crossly safety are lifted only by appeal.
+[**deleteWorldExperienceLocalization**](WorldsApi.md#deleteworldexperiencelocalization) | **DELETE** /v1/worlds/experiences/{experienceId}/localization/{locale} | Remove one language (its name, description and strings).
 [**deleteWorldExperiencePlaytester**](WorldsApi.md#deleteworldexperienceplaytester) | **DELETE** /v1/worlds/experiences/{experienceId}/playtesters/{userId} | Remove a playtester.
 [**deleteWorldParentalInvite**](WorldsApi.md#deleteworldparentalinvite) | **DELETE** /v1/worlds/parental/invite | Withdraw a pending parent invite.
 [**getWorldChart**](WorldsApi.md#getworldchart) | **GET** /v1/worlds/charts/{chart} | A chart: top-playing (players now), trending (this week vs last, retention-weighted), top-rated (Wilson lower bound of thumbs up, 10+ votes), new-rising, friends, most-favorited; ?genre= cuts it to one genre. Organic only: nothing paid.
@@ -68,6 +70,8 @@ Method | HTTP request | Description
 [**getWorldExperienceChatSetting**](WorldsApi.md#getworldexperiencechatsetting) | **GET** /v1/worlds/experiences/{experienceId}/chat-settings | The game's text chat setting and filter level.
 [**getWorldExperienceConfig**](WorldsApi.md#getworldexperienceconfig) | **GET** /v1/worlds/experiences/{experienceId}/configs | The remote config document ({ values, rules }) and its version.
 [**getWorldExperienceExperiment**](WorldsApi.md#getworldexperienceexperiment) | **GET** /v1/worlds/experiences/{experienceId}/experiments/{experimentId} | Results per variant: n, mean, lift, fixed and always-valid 95% intervals, the verdict and a sample-size estimate.
+[**getWorldExperienceLocalization**](WorldsApi.md#getworldexperiencelocalization) | **GET** /v1/worlds/experiences/{experienceId}/localization | A game's translations: per language its name, description and in-game strings (key -> text), the English source (the game's Details and string table) and what each language still misses.
+[**getWorldExperienceLocalizationExport**](WorldsApi.md#getworldexperiencelocalizationexport) | **GET** /v1/worlds/experiences/{experienceId}/localization/export | The game's translations as one CSV sheet (key, en, then each language; ?locales=es,fr picks the columns).
 [**getWorldExperienceMaturity**](WorldsApi.md#getworldexperiencematurity) | **GET** /v1/worlds/experiences/{experienceId}/maturity | The content maturity questionnaire: questions, answers, the published rating and any rating waiting for the next publish.
 [**getWorldExperienceModeration**](WorldsApi.md#getworldexperiencemoderation) | **GET** /v1/worlds/experiences/{experienceId}/moderation | Moderation status of your experience: holds (unlisted / taken down), the latest review, the automated scan, strikes, trusted-lane status, open reports and live bans.
 [**getWorldExperienceModerationAppeal**](WorldsApi.md#getworldexperiencemoderationappeal) | **GET** /v1/worlds/experiences/{experienceId}/moderation/appeals | What you can appeal on your game and every appeal of it: data.targets (Crossly's actions, a moderation hold, rejected versions, blocked assets; each with appealableUntil and its latest appeal) and data.appeals (newest first: kind, status open | upheld | overturned, reason, evidence, the reviewer's note).
@@ -123,6 +127,7 @@ Method | HTTP request | Description
 [**updateWorldExperienceConfigValue**](WorldsApi.md#updateworldexperienceconfigvalue) | **PATCH** /v1/worlds/experiences/{experienceId}/configs/values | Set and/or remove individual config keys.
 [**updateWorldExperienceEvent**](WorldsApi.md#updateworldexperienceevent) | **PATCH** /v1/worlds/experiences/{experienceId}/events/{eventId} | Reschedule or change a scheduled event; a live event may only move its end.
 [**updateWorldExperienceExperiment**](WorldsApi.md#updateworldexperienceexperiment) | **PATCH** /v1/worlds/experiences/{experienceId}/experiments/{experimentId} | Edit a draft (a running experiment may only rename or reword).
+[**updateWorldExperienceLocalization**](WorldsApi.md#updateworldexperiencelocalization) | **PUT** /v1/worlds/experiences/{experienceId}/localization | Save languages: { locales: { es: { name, description, strings: { \"shop.title\": \"Tienda\" } } } }. Each language sent replaces that language; the rest stay. English holds the source string table (its name and description are the Details).
 [**updateWorldExperienceMaturity**](WorldsApi.md#updateworldexperiencematurity) | **PUT** /v1/worlds/experiences/{experienceId}/maturity | Answer the questionnaire: { answers }. A stricter rating applies now; a looser or first Mature rating waits for the next reviewed publish (takesEffect).
 [**updateWorldExperiencePlace**](WorldsApi.md#updateworldexperienceplace) | **PATCH** /v1/worlds/experiences/{experienceId}/places/{placeId} | Place settings: name, max players (1-50), fill target, social slots, empty shutdown.
 [**updateWorldExperiencePlaceDraft**](WorldsApi.md#updateworldexperienceplacedraft) | **PUT** /v1/worlds/experiences/{experienceId}/places/{placeId}/draft | Save the draft. baseRevision is the revision you loaded (0 for none); a newer save elsewhere answers 409 draft_conflict.
@@ -137,7 +142,7 @@ Method | HTTP request | Description
 
 
 # **createWorldExperience**
-> CreateWorldExperienceResponse createWorldExperience()
+> CreateWorldExperienceResponse createWorldExperience(createWorldExperienceRequest)
 
 Create an experience with a start place (no version yet). Counts against the plan's experience limit.
 
@@ -152,9 +157,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldsApi();
+final createWorldExperienceRequest = CreateWorldExperienceRequest(); // CreateWorldExperienceRequest | 
 
 try {
-    final result = api_instance.createWorldExperience();
+    final result = api_instance.createWorldExperience(createWorldExperienceRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->createWorldExperience: $e\n');
@@ -162,7 +168,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldExperienceRequest** | **CreateWorldExperienceRequest**|  | [optional] 
 
 ### Return type
 
@@ -174,13 +183,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceAccess**
-> WorldExperienceResponse createWorldExperienceAccess(experienceId)
+> WorldExperienceResponse createWorldExperienceAccess(experienceId, createWorldExperienceAccessRequest)
 
 Who can play: private, friends, unlisted or public (public/unlisted need a reviewed publish).
 
@@ -196,9 +205,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
+final createWorldExperienceAccessRequest = CreateWorldExperienceAccessRequest(); // CreateWorldExperienceAccessRequest | 
 
 try {
-    final result = api_instance.createWorldExperienceAccess(experienceId);
+    final result = api_instance.createWorldExperienceAccess(experienceId, createWorldExperienceAccessRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->createWorldExperienceAccess: $e\n');
@@ -210,6 +220,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createWorldExperienceAccessRequest** | **CreateWorldExperienceAccessRequest**|  | [optional] 
 
 ### Return type
 
@@ -221,7 +232,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -276,7 +287,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceAnalyticQuery**
-> CreateWorldExperienceAnalyticQueryResponse createWorldExperienceAnalyticQuery(experienceId)
+> CreateWorldExperienceAnalyticQueryResponse createWorldExperienceAnalyticQuery(experienceId, createWorldExperienceAnalyticQueryRequest)
 
 Query one custom event over ≤ 31 days: count, sum, avg or players, by day or hour, optionally grouped by a field. Groups under 50 players are suppressed.
 
@@ -292,9 +303,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
+final createWorldExperienceAnalyticQueryRequest = CreateWorldExperienceAnalyticQueryRequest(); // CreateWorldExperienceAnalyticQueryRequest | 
 
 try {
-    final result = api_instance.createWorldExperienceAnalyticQuery(experienceId);
+    final result = api_instance.createWorldExperienceAnalyticQuery(experienceId, createWorldExperienceAnalyticQueryRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->createWorldExperienceAnalyticQuery: $e\n');
@@ -306,6 +318,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createWorldExperienceAnalyticQueryRequest** | **CreateWorldExperienceAnalyticQueryRequest**|  | [optional] 
 
 ### Return type
 
@@ -317,7 +330,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -370,7 +383,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceBan**
-> GetWorldExperienceBanResponse createWorldExperienceBan(experienceId)
+> GetWorldExperienceBanResponse createWorldExperienceBan(experienceId, createWorldExperienceBanRequest)
 
 Ban a player from your experience: { sub, duration (seconds, null = permanent), reason, displayReason?, applyToAlts? }. Enforced at join and on every running server.
 
@@ -386,9 +399,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
+final createWorldExperienceBanRequest = CreateWorldExperienceBanRequest(); // CreateWorldExperienceBanRequest | 
 
 try {
-    final result = api_instance.createWorldExperienceBan(experienceId);
+    final result = api_instance.createWorldExperienceBan(experienceId, createWorldExperienceBanRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->createWorldExperienceBan: $e\n');
@@ -400,6 +414,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createWorldExperienceBanRequest** | **CreateWorldExperienceBanRequest**|  | [optional] 
 
 ### Return type
 
@@ -411,7 +426,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -464,7 +479,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceConfigRollback**
-> WorldExperienceConfigResponse createWorldExperienceConfigRollback(experienceId)
+> WorldExperienceConfigResponse createWorldExperienceConfigRollback(experienceId, createWorldExperienceConfigRollbackRequest)
 
 Instant rollback: an earlier version becomes the newest one.
 
@@ -480,9 +495,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
+final createWorldExperienceConfigRollbackRequest = CreateWorldExperienceConfigRollbackRequest(); // CreateWorldExperienceConfigRollbackRequest | 
 
 try {
-    final result = api_instance.createWorldExperienceConfigRollback(experienceId);
+    final result = api_instance.createWorldExperienceConfigRollback(experienceId, createWorldExperienceConfigRollbackRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->createWorldExperienceConfigRollback: $e\n');
@@ -494,6 +510,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createWorldExperienceConfigRollbackRequest** | **CreateWorldExperienceConfigRollbackRequest**|  | [optional] 
 
 ### Return type
 
@@ -505,13 +522,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceEvent**
-> WorldExperienceEventResponse createWorldExperienceEvent(experienceId)
+> WorldExperienceEventResponse createWorldExperienceEvent(experienceId, createWorldExperienceEventRequest)
 
 Schedule a live event: start and end, config values while live, an optional Messaging topic the platform publishes to at start and end.
 
@@ -527,9 +544,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
+final createWorldExperienceEventRequest = CreateWorldExperienceEventRequest(); // CreateWorldExperienceEventRequest | 
 
 try {
-    final result = api_instance.createWorldExperienceEvent(experienceId);
+    final result = api_instance.createWorldExperienceEvent(experienceId, createWorldExperienceEventRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->createWorldExperienceEvent: $e\n');
@@ -541,6 +559,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createWorldExperienceEventRequest** | **CreateWorldExperienceEventRequest**|  | [optional] 
 
 ### Return type
 
@@ -552,7 +571,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -607,7 +626,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceExperiment**
-> WorldExperienceExperimentResponse createWorldExperienceExperiment(experienceId)
+> WorldExperienceExperimentResponse createWorldExperienceExperiment(experienceId, createWorldExperienceExperimentRequest)
 
 Create a draft experiment: 2–5 variants of config values with traffic weights (+ holdout = 100), targeting, a primary metric and guardrails, minimum 7 days.
 
@@ -623,9 +642,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
+final createWorldExperienceExperimentRequest = CreateWorldExperienceExperimentRequest(); // CreateWorldExperienceExperimentRequest | 
 
 try {
-    final result = api_instance.createWorldExperienceExperiment(experienceId);
+    final result = api_instance.createWorldExperienceExperiment(experienceId, createWorldExperienceExperimentRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->createWorldExperienceExperiment: $e\n');
@@ -637,6 +657,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createWorldExperienceExperimentRequest** | **CreateWorldExperienceExperimentRequest**|  | [optional] 
 
 ### Return type
 
@@ -648,13 +669,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceExperimentShip**
-> WorldExperienceExperimentResponse createWorldExperienceExperimentShip(experienceId, experimentId)
+> WorldExperienceExperimentResponse createWorldExperienceExperimentShip(experienceId, experimentId, createWorldExperienceExperimentShipRequest)
 
 Ship a variant: its values become the base config for everyone and the experiment ends.
 
@@ -671,9 +692,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
 final experimentId = experimentId_example; // String | 
+final createWorldExperienceExperimentShipRequest = CreateWorldExperienceExperimentShipRequest(); // CreateWorldExperienceExperimentShipRequest | 
 
 try {
-    final result = api_instance.createWorldExperienceExperimentShip(experienceId, experimentId);
+    final result = api_instance.createWorldExperienceExperimentShip(experienceId, experimentId, createWorldExperienceExperimentShipRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->createWorldExperienceExperimentShip: $e\n');
@@ -686,6 +708,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **experimentId** | **String**|  | 
+ **createWorldExperienceExperimentShipRequest** | **CreateWorldExperienceExperimentShipRequest**|  | [optional] 
 
 ### Return type
 
@@ -697,7 +720,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -752,7 +775,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceExperimentStop**
-> WorldExperienceExperimentResponse createWorldExperienceExperimentStop(experienceId, experimentId)
+> WorldExperienceExperimentResponse createWorldExperienceExperimentStop(experienceId, experimentId, reasonRequest2)
 
 Stop: every player sees the base config again.
 
@@ -769,9 +792,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
 final experimentId = experimentId_example; // String | 
+final reasonRequest2 = ReasonRequest2(); // ReasonRequest2 | 
 
 try {
-    final result = api_instance.createWorldExperienceExperimentStop(experienceId, experimentId);
+    final result = api_instance.createWorldExperienceExperimentStop(experienceId, experimentId, reasonRequest2);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->createWorldExperienceExperimentStop: $e\n');
@@ -784,6 +808,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **experimentId** | **String**|  | 
+ **reasonRequest2** | **ReasonRequest2**|  | [optional] 
 
 ### Return type
 
@@ -795,13 +820,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceJoin**
-> CreateWorldExperienceJoinResponse createWorldExperienceJoin(experienceId)
+> CreateWorldExperienceJoinResponse createWorldExperienceJoin(experienceId, createWorldExperienceJoinRequest)
 
 Join as the token's owner: a server and a 60-second single-use ticket for wss …/v1/realtime/worlds/{serverId}. 202 while a new server boots.
 
@@ -817,9 +842,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
+final createWorldExperienceJoinRequest = CreateWorldExperienceJoinRequest(); // CreateWorldExperienceJoinRequest | 
 
 try {
-    final result = api_instance.createWorldExperienceJoin(experienceId);
+    final result = api_instance.createWorldExperienceJoin(experienceId, createWorldExperienceJoinRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->createWorldExperienceJoin: $e\n');
@@ -831,6 +857,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createWorldExperienceJoinRequest** | **CreateWorldExperienceJoinRequest**|  | [optional] 
 
 ### Return type
 
@@ -842,7 +869,56 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createWorldExperienceLocalizationImport**
+> CreateWorldExperienceLocalizationImportResponse createWorldExperienceLocalizationImport(experienceId, createInventoryCsvImportRequest)
+
+Import a sheet: { csv } with a \"key\" column then one column per language code; rows @name and @description carry the game listing. { dryRun: true } previews (issues with line and column) without saving; an error refuses the whole import.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = WorldsApi();
+final experienceId = experienceId_example; // String | 
+final createInventoryCsvImportRequest = CreateInventoryCsvImportRequest(); // CreateInventoryCsvImportRequest | 
+
+try {
+    final result = api_instance.createWorldExperienceLocalizationImport(experienceId, createInventoryCsvImportRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling WorldsApi->createWorldExperienceLocalizationImport: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **experienceId** | **String**|  | 
+ **createInventoryCsvImportRequest** | **CreateInventoryCsvImportRequest**|  | [optional] 
+
+### Return type
+
+**CreateWorldExperienceLocalizationImportResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -942,7 +1018,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperiencePlace**
-> WorldExperiencePlaceResponse createWorldExperiencePlace(experienceId)
+> WorldExperiencePlaceResponse createWorldExperiencePlace(experienceId, createWorldExperiencePlaceRequest)
 
 Add a place (at most 10 per experience in P1).
 
@@ -958,9 +1034,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
+final createWorldExperiencePlaceRequest = CreateWorldExperiencePlaceRequest(); // CreateWorldExperiencePlaceRequest | 
 
 try {
-    final result = api_instance.createWorldExperiencePlace(experienceId);
+    final result = api_instance.createWorldExperiencePlace(experienceId, createWorldExperiencePlaceRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->createWorldExperiencePlace: $e\n');
@@ -972,6 +1049,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createWorldExperiencePlaceRequest** | **CreateWorldExperiencePlaceRequest**|  | [optional] 
 
 ### Return type
 
@@ -983,13 +1061,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperiencePlaceCheck**
-> CreateWorldExperiencePlaceCheckResponse createWorldExperiencePlaceCheck(experienceId, placeId)
+> CreateWorldExperiencePlaceCheckResponse createWorldExperiencePlaceCheck(experienceId, placeId, createWorldExperiencePlaceCheckRequest)
 
 Run the publish checks (script lint, budgets, shop-object listings) on a project. Writes nothing.
 
@@ -1006,9 +1084,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
 final placeId = placeId_example; // String | 
+final createWorldExperiencePlaceCheckRequest = CreateWorldExperiencePlaceCheckRequest(); // CreateWorldExperiencePlaceCheckRequest | 
 
 try {
-    final result = api_instance.createWorldExperiencePlaceCheck(experienceId, placeId);
+    final result = api_instance.createWorldExperiencePlaceCheck(experienceId, placeId, createWorldExperiencePlaceCheckRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->createWorldExperiencePlaceCheck: $e\n');
@@ -1021,6 +1100,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **placeId** | **String**|  | 
+ **createWorldExperiencePlaceCheckRequest** | **CreateWorldExperiencePlaceCheckRequest**|  | [optional] 
 
 ### Return type
 
@@ -1032,13 +1112,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperiencePlacePublish**
-> WorldExperienceResponse2 createWorldExperiencePlacePublish(experienceId, placeId)
+> WorldExperienceResponse2 createWorldExperiencePlacePublish(experienceId, placeId, createWorldExperiencePlacePublishRequest)
 
 Step 1: run checks and freeze a version (the saved draft, or an uploaded versionId). Blocking problems answer 400 with the list.
 
@@ -1055,9 +1135,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
 final placeId = placeId_example; // String | 
+final createWorldExperiencePlacePublishRequest = CreateWorldExperiencePlacePublishRequest(); // CreateWorldExperiencePlacePublishRequest | 
 
 try {
-    final result = api_instance.createWorldExperiencePlacePublish(experienceId, placeId);
+    final result = api_instance.createWorldExperiencePlacePublish(experienceId, placeId, createWorldExperiencePlacePublishRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->createWorldExperiencePlacePublish: $e\n');
@@ -1070,6 +1151,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **placeId** | **String**|  | 
+ **createWorldExperiencePlacePublishRequest** | **CreateWorldExperiencePlacePublishRequest**|  | [optional] 
 
 ### Return type
 
@@ -1081,7 +1163,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1185,7 +1267,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperiencePlaceVersion**
-> WorldExperiencePlaceVersionResponse createWorldExperiencePlaceVersion(experienceId, placeId)
+> WorldExperiencePlaceVersionResponse createWorldExperiencePlaceVersion(experienceId, placeId, createWorldExperiencePlaceVersionRequest)
 
 Upload a version bundle (crossly-worlds-project/1). Not live until published.
 
@@ -1202,9 +1284,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
 final placeId = placeId_example; // String | 
+final createWorldExperiencePlaceVersionRequest = CreateWorldExperiencePlaceVersionRequest(); // CreateWorldExperiencePlaceVersionRequest | 
 
 try {
-    final result = api_instance.createWorldExperiencePlaceVersion(experienceId, placeId);
+    final result = api_instance.createWorldExperiencePlaceVersion(experienceId, placeId, createWorldExperiencePlaceVersionRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->createWorldExperiencePlaceVersion: $e\n');
@@ -1217,6 +1300,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **placeId** | **String**|  | 
+ **createWorldExperiencePlaceVersionRequest** | **CreateWorldExperiencePlaceVersionRequest**|  | [optional] 
 
 ### Return type
 
@@ -1228,7 +1312,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1336,7 +1420,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperiencePlaytester**
-> CreateWorldExperiencePlaytesterResponse createWorldExperiencePlaytester(experienceId)
+> CreateWorldExperiencePlaytesterResponse createWorldExperiencePlaytester(experienceId, createWorldExperiencePlaytesterRequest)
 
 Add a playtester by Crossly handle (max 200 per game).
 
@@ -1352,9 +1436,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
+final createWorldExperiencePlaytesterRequest = CreateWorldExperiencePlaytesterRequest(); // CreateWorldExperiencePlaytesterRequest | 
 
 try {
-    final result = api_instance.createWorldExperiencePlaytester(experienceId);
+    final result = api_instance.createWorldExperiencePlaytester(experienceId, createWorldExperiencePlaytesterRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->createWorldExperiencePlaytester: $e\n');
@@ -1366,6 +1451,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createWorldExperiencePlaytesterRequest** | **CreateWorldExperiencePlaytesterRequest**|  | [optional] 
 
 ### Return type
 
@@ -1377,7 +1463,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1432,7 +1518,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperiencePublishHalt**
-> WorldExperienceResponse2 createWorldExperiencePublishHalt(experienceId, requestId)
+> WorldExperienceResponse2 createWorldExperiencePublishHalt(experienceId, requestId, reasonRequest2)
 
 Stop a rollout: new joins go back to the current version.
 
@@ -1449,9 +1535,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
 final requestId = requestId_example; // String | 
+final reasonRequest2 = ReasonRequest2(); // ReasonRequest2 | 
 
 try {
-    final result = api_instance.createWorldExperiencePublishHalt(experienceId, requestId);
+    final result = api_instance.createWorldExperiencePublishHalt(experienceId, requestId, reasonRequest2);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->createWorldExperiencePublishHalt: $e\n');
@@ -1464,6 +1551,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **requestId** | **String**|  | 
+ **reasonRequest2** | **ReasonRequest2**|  | [optional] 
 
 ### Return type
 
@@ -1475,13 +1563,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperiencePublishRollout**
-> WorldExperienceResponse2 createWorldExperiencePublishRollout(experienceId, requestId)
+> WorldExperienceResponse2 createWorldExperiencePublishRollout(experienceId, requestId, createWorldExperiencePublishRolloutRequest)
 
 Step 7: serve the approved version to percent (1–100) of new joins; 100 makes it current. Crash-heavy rollouts halt automatically.
 
@@ -1498,9 +1586,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
 final requestId = requestId_example; // String | 
+final createWorldExperiencePublishRolloutRequest = CreateWorldExperiencePublishRolloutRequest(); // CreateWorldExperiencePublishRolloutRequest | 
 
 try {
-    final result = api_instance.createWorldExperiencePublishRollout(experienceId, requestId);
+    final result = api_instance.createWorldExperiencePublishRollout(experienceId, requestId, createWorldExperiencePublishRolloutRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->createWorldExperiencePublishRollout: $e\n');
@@ -1513,6 +1602,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **requestId** | **String**|  | 
+ **createWorldExperiencePublishRolloutRequest** | **CreateWorldExperiencePublishRolloutRequest**|  | [optional] 
 
 ### Return type
 
@@ -1524,7 +1614,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1579,7 +1669,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceReservedServer**
-> CreateWorldExperienceReservedServerResponse createWorldExperienceReservedServer(experienceId)
+> CreateWorldExperienceReservedServerResponse createWorldExperienceReservedServer(experienceId, createWorldExperienceReservedServerRequest)
 
 An access code for a reserved server of a place (teleports, matches, tournaments). The code is shown once.
 
@@ -1595,9 +1685,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
+final createWorldExperienceReservedServerRequest = CreateWorldExperienceReservedServerRequest(); // CreateWorldExperienceReservedServerRequest | 
 
 try {
-    final result = api_instance.createWorldExperienceReservedServer(experienceId);
+    final result = api_instance.createWorldExperienceReservedServer(experienceId, createWorldExperienceReservedServerRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->createWorldExperienceReservedServer: $e\n');
@@ -1609,6 +1700,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createWorldExperienceReservedServerRequest** | **CreateWorldExperienceReservedServerRequest**|  | [optional] 
 
 ### Return type
 
@@ -1620,7 +1712,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1673,7 +1765,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceServerShutdown**
-> CreateWorldExperienceServerShutdownResponse createWorldExperienceServerShutdown(experienceId)
+> CreateWorldExperienceServerShutdownResponse createWorldExperienceServerShutdown(experienceId, createWorldExperienceServerShutdownRequest)
 
 Shut down servers: mode soft (default) teleports players to fresh servers of the current version first; hard stops now. scope all | outdated (only servers not on a served version).
 
@@ -1689,9 +1781,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
+final createWorldExperienceServerShutdownRequest = CreateWorldExperienceServerShutdownRequest(); // CreateWorldExperienceServerShutdownRequest | 
 
 try {
-    final result = api_instance.createWorldExperienceServerShutdown(experienceId);
+    final result = api_instance.createWorldExperienceServerShutdown(experienceId, createWorldExperienceServerShutdownRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->createWorldExperienceServerShutdown: $e\n');
@@ -1703,6 +1796,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createWorldExperienceServerShutdownRequest** | **CreateWorldExperienceServerShutdownRequest**|  | [optional] 
 
 ### Return type
 
@@ -1714,13 +1808,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceTransferRequest**
-> WorldResponse2 createWorldExperienceTransferRequest(experienceId)
+> WorldResponse2 createWorldExperienceTransferRequest(experienceId, createWorldExperienceTransferRequestRequest)
 
 Ask another Crossly account (handle or email) to take over a 3D game you own. One waiting request per game; it expires after 14 days.
 
@@ -1736,9 +1830,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
+final createWorldExperienceTransferRequestRequest = CreateWorldExperienceTransferRequestRequest(); // CreateWorldExperienceTransferRequestRequest | 
 
 try {
-    final result = api_instance.createWorldExperienceTransferRequest(experienceId);
+    final result = api_instance.createWorldExperienceTransferRequest(experienceId, createWorldExperienceTransferRequestRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->createWorldExperienceTransferRequest: $e\n');
@@ -1750,6 +1845,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createWorldExperienceTransferRequestRequest** | **CreateWorldExperienceTransferRequestRequest**|  | [optional] 
 
 ### Return type
 
@@ -1761,13 +1857,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldMatureVerify**
-> CreateWorldMatureVerifyResponse createWorldMatureVerify()
+> CreateWorldMatureVerifyResponse createWorldMatureVerify(createWorldMatureVerifyRequest)
 
 Start the ID check Mature needs (Stripe Identity: photo ID + selfie; the date of birth is read off the ID). Returns a hosted URL and client secret, or alreadyVerified.
 
@@ -1782,9 +1878,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldsApi();
+final createWorldMatureVerifyRequest = CreateWorldMatureVerifyRequest(); // CreateWorldMatureVerifyRequest | 
 
 try {
-    final result = api_instance.createWorldMatureVerify();
+    final result = api_instance.createWorldMatureVerify(createWorldMatureVerifyRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->createWorldMatureVerify: $e\n');
@@ -1792,7 +1889,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldMatureVerifyRequest** | **CreateWorldMatureVerifyRequest**|  | [optional] 
 
 ### Return type
 
@@ -1804,13 +1904,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldParentalAccept**
-> WorldParentalResponse createWorldParentalAccept()
+> WorldParentalResponse createWorldParentalAccept(createWorldParentalAcceptRequest)
 
 Accept a child's invite as the parent: { code, pin }. The parent must be an ID-verified adult (18+ by the date of birth on the ID). The PIN protects every later change.
 
@@ -1825,9 +1925,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldsApi();
+final createWorldParentalAcceptRequest = CreateWorldParentalAcceptRequest(); // CreateWorldParentalAcceptRequest | 
 
 try {
-    final result = api_instance.createWorldParentalAccept();
+    final result = api_instance.createWorldParentalAccept(createWorldParentalAcceptRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->createWorldParentalAccept: $e\n');
@@ -1835,7 +1936,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldParentalAcceptRequest** | **CreateWorldParentalAcceptRequest**|  | [optional] 
 
 ### Return type
 
@@ -1847,13 +1951,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldParentalChildrenPin**
-> CreateWorldParentalChildrenPinResponse createWorldParentalChildrenPin(childId)
+> CreateWorldParentalChildrenPinResponse createWorldParentalChildrenPin(childId, createWorldParentalChildrenPinRequest)
 
 Change the parent PIN: { pin, newPin } (4-8 digits). Five wrong PINs lock changes for 15 minutes.
 
@@ -1869,9 +1973,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final childId = childId_example; // String | 
+final createWorldParentalChildrenPinRequest = CreateWorldParentalChildrenPinRequest(); // CreateWorldParentalChildrenPinRequest | 
 
 try {
-    final result = api_instance.createWorldParentalChildrenPin(childId);
+    final result = api_instance.createWorldParentalChildrenPin(childId, createWorldParentalChildrenPinRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->createWorldParentalChildrenPin: $e\n');
@@ -1883,6 +1988,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **childId** | **String**|  | 
+ **createWorldParentalChildrenPinRequest** | **CreateWorldParentalChildrenPinRequest**|  | [optional] 
 
 ### Return type
 
@@ -1894,13 +2000,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldParentalChildrenUnlink**
-> CreateWorldParentalChildrenUnlinkResponse createWorldParentalChildrenUnlink(childId)
+> DeleteDiscordResponse createWorldParentalChildrenUnlink(childId, createWorldParentalChildrenUnlinkRequest)
 
 Remove the parent link (and its limits) with your PIN: { pin }.
 
@@ -1916,9 +2022,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final childId = childId_example; // String | 
+final createWorldParentalChildrenUnlinkRequest = CreateWorldParentalChildrenUnlinkRequest(); // CreateWorldParentalChildrenUnlinkRequest | 
 
 try {
-    final result = api_instance.createWorldParentalChildrenUnlink(childId);
+    final result = api_instance.createWorldParentalChildrenUnlink(childId, createWorldParentalChildrenUnlinkRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->createWorldParentalChildrenUnlink: $e\n');
@@ -1930,10 +2037,11 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **childId** | **String**|  | 
+ **createWorldParentalChildrenUnlinkRequest** | **CreateWorldParentalChildrenUnlinkRequest**|  | [optional] 
 
 ### Return type
 
-**CreateWorldParentalChildrenUnlinkResponse**
+**DeleteDiscordResponse**
 
 ### Authorization
 
@@ -1941,7 +2049,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1990,7 +2098,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldRatingCompute**
-> CreateWorldRatingComputeResponse createWorldRatingCompute()
+> CreateWorldRatingComputeResponse createWorldRatingCompute(createWorldRatingComputeRequest)
 
 Rate a set of questionnaire answers exactly as publishing does: { answers } → rating (null when refused), reasons, content descriptors, interactive notices and refusals.
 
@@ -2005,9 +2113,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldsApi();
+final createWorldRatingComputeRequest = CreateWorldRatingComputeRequest(); // CreateWorldRatingComputeRequest | 
 
 try {
-    final result = api_instance.createWorldRatingCompute();
+    final result = api_instance.createWorldRatingCompute(createWorldRatingComputeRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->createWorldRatingCompute: $e\n');
@@ -2015,7 +2124,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldRatingComputeRequest** | **CreateWorldRatingComputeRequest**|  | [optional] 
 
 ### Return type
 
@@ -2027,7 +2139,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2217,7 +2329,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **deleteWorldExperience**
-> DeleteWorldExperienceResponse deleteWorldExperience(experienceId)
+> DeleteWorldExperienceResponse deleteWorldExperience(experienceId, deleteWorldExperienceRequest)
 
 Delete a game (a tombstone, restorable for 30 days). Body { confirmName } = the game's name.
 
@@ -2233,9 +2345,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
+final deleteWorldExperienceRequest = DeleteWorldExperienceRequest(); // DeleteWorldExperienceRequest | 
 
 try {
-    final result = api_instance.deleteWorldExperience(experienceId);
+    final result = api_instance.deleteWorldExperience(experienceId, deleteWorldExperienceRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->deleteWorldExperience: $e\n');
@@ -2247,6 +2360,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **deleteWorldExperienceRequest** | **DeleteWorldExperienceRequest**|  | [optional] 
 
 ### Return type
 
@@ -2258,7 +2372,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2300,6 +2414,55 @@ Name | Type | Description  | Notes
 ### Return type
 
 **DeleteWorldExperienceBanResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **deleteWorldExperienceLocalization**
+> WorldExperienceLocalizationResponse deleteWorldExperienceLocalization(experienceId, locale)
+
+Remove one language (its name, description and strings).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = WorldsApi();
+final experienceId = experienceId_example; // String | 
+final locale = locale_example; // String | 
+
+try {
+    final result = api_instance.deleteWorldExperienceLocalization(experienceId, locale);
+    print(result);
+} catch (e) {
+    print('Exception when calling WorldsApi->deleteWorldExperienceLocalization: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **experienceId** | **String**|  | 
+ **locale** | **String**|  | 
+
+### Return type
+
+**WorldExperienceLocalizationResponse**
 
 ### Authorization
 
@@ -2405,7 +2568,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getWorldChart**
-> GetWorldChartResponse getWorldChart(chart)
+> GetWorldChartResponse getWorldChart(chart, genre, limit)
 
 A chart: top-playing (players now), trending (this week vs last, retention-weighted), top-rated (Wilson lower bound of thumbs up, 10+ votes), new-rising, friends, most-favorited; ?genre= cuts it to one genre. Organic only: nothing paid.
 
@@ -2421,9 +2584,11 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final chart = chart_example; // String | 
+final genre = genre_example; // String | 
+final limit = 8.14; // num | 
 
 try {
-    final result = api_instance.getWorldChart(chart);
+    final result = api_instance.getWorldChart(chart, genre, limit);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->getWorldChart: $e\n');
@@ -2435,6 +2600,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **chart** | **String**|  | 
+ **genre** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 
@@ -2683,7 +2850,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getWorldExperienceAnalytic**
-> GetWorldExperienceAnalyticResponse getWorldExperienceAnalytic(experienceId, report)
+> GetWorldExperienceAnalyticResponse getWorldExperienceAnalytic(experienceId, report, from, to, segment, funnel, currency)
 
 An analytics report: overview, engagement, retention, monetization, funnels, economy, performance, custom or costs (fleet CPU-minutes, egress, estimated cost). ?from=&to= (YYYY-MM-DD), retention ?segment=, funnels ?funnel=, economy ?currency=.
 
@@ -2700,9 +2867,14 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
 final report = report_example; // String | 
+final from = from_example; // String | 
+final to = to_example; // String | 
+final segment = segment_example; // String | 
+final funnel = funnel_example; // String | 
+final currency = currency_example; // String | 
 
 try {
-    final result = api_instance.getWorldExperienceAnalytic(experienceId, report);
+    final result = api_instance.getWorldExperienceAnalytic(experienceId, report, from, to, segment, funnel, currency);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->getWorldExperienceAnalytic: $e\n');
@@ -2715,6 +2887,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **report** | **String**|  | 
+ **from** | **String**|  | [optional] 
+ **to** | **String**|  | [optional] 
+ **segment** | **String**|  | [optional] 
+ **funnel** | **String**|  | [optional] 
+ **currency** | **String**|  | [optional] 
 
 ### Return type
 
@@ -2920,6 +3097,102 @@ Name | Type | Description  | Notes
 
  - **Content-Type**: Not defined
  - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getWorldExperienceLocalization**
+> WorldExperienceLocalizationResponse getWorldExperienceLocalization(experienceId)
+
+A game's translations: per language its name, description and in-game strings (key -> text), the English source (the game's Details and string table) and what each language still misses.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = WorldsApi();
+final experienceId = experienceId_example; // String | 
+
+try {
+    final result = api_instance.getWorldExperienceLocalization(experienceId);
+    print(result);
+} catch (e) {
+    print('Exception when calling WorldsApi->getWorldExperienceLocalization: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **experienceId** | **String**|  | 
+
+### Return type
+
+**WorldExperienceLocalizationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getWorldExperienceLocalizationExport**
+> String getWorldExperienceLocalizationExport(experienceId, locales)
+
+The game's translations as one CSV sheet (key, en, then each language; ?locales=es,fr picks the columns).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = WorldsApi();
+final experienceId = experienceId_example; // String | 
+final locales = locales_example; // String | 
+
+try {
+    final result = api_instance.getWorldExperienceLocalizationExport(experienceId, locales);
+    print(result);
+} catch (e) {
+    print('Exception when calling WorldsApi->getWorldExperienceLocalizationExport: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **experienceId** | **String**|  | 
+ **locales** | **String**|  | [optional] 
+
+### Return type
+
+**String**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/csv, application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
@@ -3715,7 +3988,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getWorldParentalChildren**
-> WorldParentalResponse getWorldParentalChildren(childId)
+> WorldParentalResponse getWorldParentalChildren(childId, days)
 
 One linked account with ?days= (1-90) of playtime per experience.
 
@@ -3731,9 +4004,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final childId = childId_example; // String | 
+final days = 8.14; // num | 
 
 try {
-    final result = api_instance.getWorldParentalChildren(childId);
+    final result = api_instance.getWorldParentalChildren(childId, days);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->getWorldParentalChildren: $e\n');
@@ -3745,6 +4019,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **childId** | **String**|  | 
+ **days** | **num**|  | [optional] 
 
 ### Return type
 
@@ -3934,7 +4209,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getWorldSearch**
-> GetWorldSearchResponse getWorldSearch()
+> GetWorldSearchResponse getWorldSearch(q, genre, rating, device, players, minThumbs, live, friends, limit)
 
 Search experiences by title, creator, tags and genre (typo-tolerant, synonyms such as obby / obstacle). Filters: genre, rating (everyone keeps to Everyone), device, players (one server holds at least N), minThumbs (percent), live, friends. No results suggests a chart.
 
@@ -3949,9 +4224,18 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldsApi();
+final q = q_example; // String | 
+final genre = genre_example; // String | 
+final rating = rating_example; // String | 
+final device = device_example; // String | 
+final players = 8.14; // num | 
+final minThumbs = 8.14; // num | 
+final live = live_example; // String | 
+final friends = friends_example; // String | 
+final limit = 8.14; // num | 
 
 try {
-    final result = api_instance.getWorldSearch();
+    final result = api_instance.getWorldSearch(q, genre, rating, device, players, minThumbs, live, friends, limit);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->getWorldSearch: $e\n');
@@ -3959,7 +4243,18 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **String**|  | [optional] 
+ **genre** | **String**|  | [optional] 
+ **rating** | **String**|  | [optional] 
+ **device** | **String**|  | [optional] 
+ **players** | **num**|  | [optional] 
+ **minThumbs** | **num**|  | [optional] 
+ **live** | **String**|  | [optional] 
+ **friends** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 
@@ -4114,7 +4409,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWorldExperienceAlerts**
-> ListWorldExperienceAlertsResponse listWorldExperienceAlerts(experienceId)
+> ListWorldExperienceAlertsResponse listWorldExperienceAlerts(experienceId, limit, cursor)
 
 Alerts that fired, newest first.
 
@@ -4130,9 +4425,11 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
+final limit = 8.14; // num | 
+final cursor = cursor_example; // String | 
 
 try {
-    final result = api_instance.listWorldExperienceAlerts(experienceId);
+    final result = api_instance.listWorldExperienceAlerts(experienceId, limit, cursor);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->listWorldExperienceAlerts: $e\n');
@@ -4144,6 +4441,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **limit** | **num**|  | [optional] 
+ **cursor** | **String**|  | [optional] 
 
 ### Return type
 
@@ -4161,7 +4460,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWorldExperienceAudit**
-> ListWorldExperienceAuditResponse listWorldExperienceAudit(experienceId)
+> ListWorldExperienceAuditResponse listWorldExperienceAudit(experienceId, limit, cursor)
 
 The live-ops audit log: every config, experiment, event and alert change, who made it, when.
 
@@ -4177,9 +4476,11 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
+final limit = 8.14; // num | 
+final cursor = cursor_example; // String | 
 
 try {
-    final result = api_instance.listWorldExperienceAudit(experienceId);
+    final result = api_instance.listWorldExperienceAudit(experienceId, limit, cursor);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->listWorldExperienceAudit: $e\n');
@@ -4191,6 +4492,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **limit** | **num**|  | [optional] 
+ **cursor** | **String**|  | [optional] 
 
 ### Return type
 
@@ -4208,7 +4511,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWorldExperienceBans**
-> ListWorldExperienceBansResponse listWorldExperienceBans(experienceId)
+> ListWorldExperienceBansResponse listWorldExperienceBans(experienceId, cursor, limit)
 
 Players banned from your experience (by pairwise sub), oldest first (cursor).
 
@@ -4224,9 +4527,11 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
+final cursor = cursor_example; // String | 
+final limit = 8.14; // num | 
 
 try {
-    final result = api_instance.listWorldExperienceBans(experienceId);
+    final result = api_instance.listWorldExperienceBans(experienceId, cursor, limit);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->listWorldExperienceBans: $e\n');
@@ -4238,6 +4543,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **cursor** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 
@@ -4255,7 +4562,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWorldExperienceConfigVersions**
-> ListWorldExperienceConfigVersionsResponse listWorldExperienceConfigVersions(experienceId)
+> ListWorldExperienceConfigVersionsResponse listWorldExperienceConfigVersions(experienceId, limit, cursor)
 
 Config history, newest first: who changed which keys, when.
 
@@ -4271,9 +4578,11 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
+final limit = 8.14; // num | 
+final cursor = cursor_example; // String | 
 
 try {
-    final result = api_instance.listWorldExperienceConfigVersions(experienceId);
+    final result = api_instance.listWorldExperienceConfigVersions(experienceId, limit, cursor);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->listWorldExperienceConfigVersions: $e\n');
@@ -4285,6 +4594,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **limit** | **num**|  | [optional] 
+ **cursor** | **String**|  | [optional] 
 
 ### Return type
 
@@ -4302,7 +4613,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWorldExperienceEvents**
-> ListWorldExperienceEventsResponse listWorldExperienceEvents(experienceId)
+> ListWorldExperienceEventsResponse listWorldExperienceEvents(experienceId, includeEnded)
 
 Scheduled and live events (?includeEnded=true for history).
 
@@ -4318,9 +4629,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
+final includeEnded = true; // bool | 
 
 try {
-    final result = api_instance.listWorldExperienceEvents(experienceId);
+    final result = api_instance.listWorldExperienceEvents(experienceId, includeEnded);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->listWorldExperienceEvents: $e\n');
@@ -4332,6 +4644,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **includeEnded** | **bool**|  | [optional] 
 
 ### Return type
 
@@ -4396,7 +4709,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWorldExperienceModerationReports**
-> ListWorldExperienceModerationReportsResponse listWorldExperienceModerationReports(experienceId)
+> ListWorldExperienceModerationReportsResponse listWorldExperienceModerationReports(experienceId, cursor, limit)
 
 Reports about your experience, newest first (cursor). Reporter identity, account ids and other players' words are removed.
 
@@ -4412,9 +4725,11 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
+final cursor = cursor_example; // String | 
+final limit = 8.14; // num | 
 
 try {
-    final result = api_instance.listWorldExperienceModerationReports(experienceId);
+    final result = api_instance.listWorldExperienceModerationReports(experienceId, cursor, limit);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->listWorldExperienceModerationReports: $e\n');
@@ -4426,6 +4741,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **cursor** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 
@@ -4682,7 +4999,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWorldExperiences**
-> ListWorldExperiencesResponse listWorldExperiences()
+> ListWorldExperiencesResponse listWorldExperiences(cursor, limit)
 
 Your experiences, newest first; cursor-paged (?cursor=&limit=).
 
@@ -4697,9 +5014,11 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldsApi();
+final cursor = cursor_example; // String | 
+final limit = 8.14; // num | 
 
 try {
-    final result = api_instance.listWorldExperiences();
+    final result = api_instance.listWorldExperiences(cursor, limit);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->listWorldExperiences: $e\n');
@@ -4707,7 +5026,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cursor** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 
@@ -4768,7 +5091,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWorldGameMine**
-> ListWorldGameMineResponse listWorldGameMine()
+> ListWorldGameMineResponse listWorldGameMine(q, status, engine, genre, template, owner, flag, sort)
 
 Every game you own or collaborate on, 3D worlds and Classic, filtered (?q&status&engine&genre&template&owner&flag&sort; sort=revenue = highest earning first). Each row carries revenueCents: your creator-ledger earnings from it in USD cents (null for Classic).
 
@@ -4783,9 +5106,17 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldsApi();
+final q = q_example; // String | 
+final status = status_example; // String | 
+final engine = engine_example; // String | 
+final genre = genre_example; // String | 
+final template = template_example; // String | 
+final owner = owner_example; // String | 
+final flag = flag_example; // String | 
+final sort = sort_example; // String | 
 
 try {
-    final result = api_instance.listWorldGameMine();
+    final result = api_instance.listWorldGameMine(q, status, engine, genre, template, owner, flag, sort);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->listWorldGameMine: $e\n');
@@ -4793,7 +5124,17 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **String**|  | [optional] 
+ **status** | **String**|  | [optional] 
+ **engine** | **String**|  | [optional] 
+ **genre** | **String**|  | [optional] 
+ **template** | **String**|  | [optional] 
+ **owner** | **String**|  | [optional] 
+ **flag** | **String**|  | [optional] 
+ **sort** | **String**|  | [optional] 
 
 ### Return type
 
@@ -4940,7 +5281,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWorldShopListings**
-> ListWorldShopListingsResponse listWorldShopListings()
+> ListWorldShopListingsResponse listWorldShopListings(q, limit, experienceId)
 
 Your live Crossly listings a game can show and sell (shop objects bind to their id).
 
@@ -4955,9 +5296,12 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldsApi();
+final q = q_example; // String | 
+final limit = 8.14; // num | 
+final experienceId = experienceId_example; // String | 
 
 try {
-    final result = api_instance.listWorldShopListings();
+    final result = api_instance.listWorldShopListings(q, limit, experienceId);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->listWorldShopListings: $e\n');
@@ -4965,7 +5309,12 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
+ **experienceId** | **String**|  | [optional] 
 
 ### Return type
 
@@ -4983,7 +5332,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWorldTransferRequests**
-> ListWorldTransferRequestsResponse listWorldTransferRequests()
+> ListWorldTransferRequestsResponse listWorldTransferRequests(direction, status, experienceId)
 
 Ownership transfer requests you were asked (incoming) or sent (outgoing), newest first (?direction&status&experienceId).
 
@@ -4998,9 +5347,12 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldsApi();
+final direction = direction_example; // String | 
+final status = status_example; // String | 
+final experienceId = experienceId_example; // String | 
 
 try {
-    final result = api_instance.listWorldTransferRequests();
+    final result = api_instance.listWorldTransferRequests(direction, status, experienceId);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->listWorldTransferRequests: $e\n');
@@ -5008,7 +5360,12 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **direction** | **String**|  | [optional] 
+ **status** | **String**|  | [optional] 
+ **experienceId** | **String**|  | [optional] 
 
 ### Return type
 
@@ -5069,7 +5426,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperience**
-> WorldExperienceResponse updateWorldExperience(experienceId)
+> WorldExperienceResponse updateWorldExperience(experienceId, updateWorldExperienceRequest)
 
 Edit name, description, genre, rating or icon.
 
@@ -5085,9 +5442,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
+final updateWorldExperienceRequest = UpdateWorldExperienceRequest(); // UpdateWorldExperienceRequest | 
 
 try {
-    final result = api_instance.updateWorldExperience(experienceId);
+    final result = api_instance.updateWorldExperience(experienceId, updateWorldExperienceRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->updateWorldExperience: $e\n');
@@ -5099,6 +5457,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **updateWorldExperienceRequest** | **UpdateWorldExperienceRequest**|  | [optional] 
 
 ### Return type
 
@@ -5110,13 +5469,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceAccessLimit**
-> GetWorldExperienceAccessLimitResponse updateWorldExperienceAccessLimit(experienceId)
+> GetWorldExperienceAccessLimitResponse updateWorldExperienceAccessLimit(experienceId, updateWorldExperienceAccessLimitRequest)
 
 Limit who can play: { crewOnly } (only members of the owner's crew), { countryMode: all|allow|block, countries: ['US', ...] }. The owner and team are never limited.
 
@@ -5132,9 +5491,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
+final updateWorldExperienceAccessLimitRequest = UpdateWorldExperienceAccessLimitRequest(); // UpdateWorldExperienceAccessLimitRequest | 
 
 try {
-    final result = api_instance.updateWorldExperienceAccessLimit(experienceId);
+    final result = api_instance.updateWorldExperienceAccessLimit(experienceId, updateWorldExperienceAccessLimitRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->updateWorldExperienceAccessLimit: $e\n');
@@ -5146,6 +5506,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **updateWorldExperienceAccessLimitRequest** | **UpdateWorldExperienceAccessLimitRequest**|  | [optional] 
 
 ### Return type
 
@@ -5157,13 +5518,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceAlertSetting**
-> GetWorldExperienceAlertSettingResponse updateWorldExperienceAlertSetting(experienceId)
+> GetWorldExperienceAlertSettingResponse updateWorldExperienceAlertSetting(experienceId, updateWorldExperienceAlertSettingRequest)
 
 Change alert rules and quiet hours.
 
@@ -5179,9 +5540,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
+final updateWorldExperienceAlertSettingRequest = UpdateWorldExperienceAlertSettingRequest(); // UpdateWorldExperienceAlertSettingRequest | 
 
 try {
-    final result = api_instance.updateWorldExperienceAlertSetting(experienceId);
+    final result = api_instance.updateWorldExperienceAlertSetting(experienceId, updateWorldExperienceAlertSettingRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->updateWorldExperienceAlertSetting: $e\n');
@@ -5193,6 +5555,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **updateWorldExperienceAlertSettingRequest** | **UpdateWorldExperienceAlertSettingRequest**|  | [optional] 
 
 ### Return type
 
@@ -5204,13 +5567,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceChatSetting**
-> GetWorldExperienceChatSettingResponse updateWorldExperienceChatSetting(experienceId)
+> GetWorldExperienceChatSettingResponse updateWorldExperienceChatSetting(experienceId, updateWorldExperienceChatSettingRequest)
 
 Turn text chat off or use the strict filter for everyone (never looser than the platform).
 
@@ -5226,9 +5589,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
+final updateWorldExperienceChatSettingRequest = UpdateWorldExperienceChatSettingRequest(); // UpdateWorldExperienceChatSettingRequest | 
 
 try {
-    final result = api_instance.updateWorldExperienceChatSetting(experienceId);
+    final result = api_instance.updateWorldExperienceChatSetting(experienceId, updateWorldExperienceChatSettingRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->updateWorldExperienceChatSetting: $e\n');
@@ -5240,6 +5604,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **updateWorldExperienceChatSettingRequest** | **UpdateWorldExperienceChatSettingRequest**|  | [optional] 
 
 ### Return type
 
@@ -5251,13 +5616,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceConfig**
-> WorldExperienceConfigResponse updateWorldExperienceConfig(experienceId)
+> WorldExperienceConfigResponse updateWorldExperienceConfig(experienceId, updateWorldExperienceConfigRequest)
 
 Save the whole config document. Running servers get it within seconds (ConfigService.Changed). baseVersion guards against overwriting a newer save (409).
 
@@ -5273,9 +5638,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
+final updateWorldExperienceConfigRequest = UpdateWorldExperienceConfigRequest(); // UpdateWorldExperienceConfigRequest | 
 
 try {
-    final result = api_instance.updateWorldExperienceConfig(experienceId);
+    final result = api_instance.updateWorldExperienceConfig(experienceId, updateWorldExperienceConfigRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->updateWorldExperienceConfig: $e\n');
@@ -5287,6 +5653,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **updateWorldExperienceConfigRequest** | **UpdateWorldExperienceConfigRequest**|  | [optional] 
 
 ### Return type
 
@@ -5298,13 +5665,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceConfigValue**
-> WorldExperienceConfigResponse updateWorldExperienceConfigValue(experienceId)
+> WorldExperienceConfigResponse updateWorldExperienceConfigValue(experienceId, updateWorldExperienceConfigValueRequest)
 
 Set and/or remove individual config keys.
 
@@ -5320,9 +5687,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
+final updateWorldExperienceConfigValueRequest = UpdateWorldExperienceConfigValueRequest(); // UpdateWorldExperienceConfigValueRequest | 
 
 try {
-    final result = api_instance.updateWorldExperienceConfigValue(experienceId);
+    final result = api_instance.updateWorldExperienceConfigValue(experienceId, updateWorldExperienceConfigValueRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->updateWorldExperienceConfigValue: $e\n');
@@ -5334,6 +5702,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **updateWorldExperienceConfigValueRequest** | **UpdateWorldExperienceConfigValueRequest**|  | [optional] 
 
 ### Return type
 
@@ -5345,13 +5714,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceEvent**
-> WorldExperienceEventResponse updateWorldExperienceEvent(experienceId, eventId)
+> WorldExperienceEventResponse updateWorldExperienceEvent(experienceId, eventId, updateWorldExperienceEventRequest)
 
 Reschedule or change a scheduled event; a live event may only move its end.
 
@@ -5368,9 +5737,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
 final eventId = eventId_example; // String | 
+final updateWorldExperienceEventRequest = UpdateWorldExperienceEventRequest(); // UpdateWorldExperienceEventRequest | 
 
 try {
-    final result = api_instance.updateWorldExperienceEvent(experienceId, eventId);
+    final result = api_instance.updateWorldExperienceEvent(experienceId, eventId, updateWorldExperienceEventRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->updateWorldExperienceEvent: $e\n');
@@ -5383,6 +5753,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **eventId** | **String**|  | 
+ **updateWorldExperienceEventRequest** | **UpdateWorldExperienceEventRequest**|  | [optional] 
 
 ### Return type
 
@@ -5394,13 +5765,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceExperiment**
-> WorldExperienceExperimentResponse updateWorldExperienceExperiment(experienceId, experimentId)
+> WorldExperienceExperimentResponse updateWorldExperienceExperiment(experienceId, experimentId, updateWorldExperienceExperimentRequest)
 
 Edit a draft (a running experiment may only rename or reword).
 
@@ -5417,9 +5788,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
 final experimentId = experimentId_example; // String | 
+final updateWorldExperienceExperimentRequest = UpdateWorldExperienceExperimentRequest(); // UpdateWorldExperienceExperimentRequest | 
 
 try {
-    final result = api_instance.updateWorldExperienceExperiment(experienceId, experimentId);
+    final result = api_instance.updateWorldExperienceExperiment(experienceId, experimentId, updateWorldExperienceExperimentRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->updateWorldExperienceExperiment: $e\n');
@@ -5432,6 +5804,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **experimentId** | **String**|  | 
+ **updateWorldExperienceExperimentRequest** | **UpdateWorldExperienceExperimentRequest**|  | [optional] 
 
 ### Return type
 
@@ -5443,13 +5816,62 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateWorldExperienceLocalization**
+> WorldExperienceLocalizationResponse updateWorldExperienceLocalization(experienceId, updateWorldExperienceLocalizationRequest)
+
+Save languages: { locales: { es: { name, description, strings: { \"shop.title\": \"Tienda\" } } } }. Each language sent replaces that language; the rest stay. English holds the source string table (its name and description are the Details).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = WorldsApi();
+final experienceId = experienceId_example; // String | 
+final updateWorldExperienceLocalizationRequest = UpdateWorldExperienceLocalizationRequest(); // UpdateWorldExperienceLocalizationRequest | 
+
+try {
+    final result = api_instance.updateWorldExperienceLocalization(experienceId, updateWorldExperienceLocalizationRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling WorldsApi->updateWorldExperienceLocalization: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **experienceId** | **String**|  | 
+ **updateWorldExperienceLocalizationRequest** | **UpdateWorldExperienceLocalizationRequest**|  | [optional] 
+
+### Return type
+
+**WorldExperienceLocalizationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceMaturity**
-> UpdateWorldExperienceMaturityResponse updateWorldExperienceMaturity(experienceId)
+> UpdateWorldExperienceMaturityResponse updateWorldExperienceMaturity(experienceId, createWorldRatingComputeRequest)
 
 Answer the questionnaire: { answers }. A stricter rating applies now; a looser or first Mature rating waits for the next reviewed publish (takesEffect).
 
@@ -5465,9 +5887,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
+final createWorldRatingComputeRequest = CreateWorldRatingComputeRequest(); // CreateWorldRatingComputeRequest | 
 
 try {
-    final result = api_instance.updateWorldExperienceMaturity(experienceId);
+    final result = api_instance.updateWorldExperienceMaturity(experienceId, createWorldRatingComputeRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->updateWorldExperienceMaturity: $e\n');
@@ -5479,6 +5902,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createWorldRatingComputeRequest** | **CreateWorldRatingComputeRequest**|  | [optional] 
 
 ### Return type
 
@@ -5490,13 +5914,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperiencePlace**
-> WorldExperiencePlaceResponse updateWorldExperiencePlace(experienceId, placeId)
+> WorldExperiencePlaceResponse updateWorldExperiencePlace(experienceId, placeId, createWorldExperiencePlaceRequest)
 
 Place settings: name, max players (1-50), fill target, social slots, empty shutdown.
 
@@ -5513,9 +5937,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
 final placeId = placeId_example; // String | 
+final createWorldExperiencePlaceRequest = CreateWorldExperiencePlaceRequest(); // CreateWorldExperiencePlaceRequest | 
 
 try {
-    final result = api_instance.updateWorldExperiencePlace(experienceId, placeId);
+    final result = api_instance.updateWorldExperiencePlace(experienceId, placeId, createWorldExperiencePlaceRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->updateWorldExperiencePlace: $e\n');
@@ -5528,6 +5953,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **placeId** | **String**|  | 
+ **createWorldExperiencePlaceRequest** | **CreateWorldExperiencePlaceRequest**|  | [optional] 
 
 ### Return type
 
@@ -5539,13 +5965,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperiencePlaceDraft**
-> GetWorldExperiencePlaceDraftResponse updateWorldExperiencePlaceDraft(experienceId, placeId)
+> GetWorldExperiencePlaceDraftResponse updateWorldExperiencePlaceDraft(experienceId, placeId, updateWorldExperiencePlaceDraftRequest)
 
 Save the draft. baseRevision is the revision you loaded (0 for none); a newer save elsewhere answers 409 draft_conflict.
 
@@ -5562,9 +5988,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
 final placeId = placeId_example; // String | 
+final updateWorldExperiencePlaceDraftRequest = UpdateWorldExperiencePlaceDraftRequest(); // UpdateWorldExperiencePlaceDraftRequest | 
 
 try {
-    final result = api_instance.updateWorldExperiencePlaceDraft(experienceId, placeId);
+    final result = api_instance.updateWorldExperiencePlaceDraft(experienceId, placeId, updateWorldExperiencePlaceDraftRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->updateWorldExperiencePlaceDraft: $e\n');
@@ -5577,6 +6004,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **placeId** | **String**|  | 
+ **updateWorldExperiencePlaceDraftRequest** | **UpdateWorldExperiencePlaceDraftRequest**|  | [optional] 
 
 ### Return type
 
@@ -5588,13 +6016,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperiencePlaceVersionNote**
-> UpdateWorldExperiencePlaceVersionNoteResponse updateWorldExperiencePlaceVersionNote(experienceId, placeId, versionId)
+> UpdateWorldExperiencePlaceVersionNoteResponse updateWorldExperiencePlaceVersionNote(experienceId, placeId, versionId, updateWorldExperiencePlaceVersionNoteRequest)
 
 Edit a release version's changelog (the game page's What's new): { notes } up to 2000 characters.
 
@@ -5612,9 +6040,10 @@ final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
 final placeId = placeId_example; // String | 
 final versionId = versionId_example; // String | 
+final updateWorldExperiencePlaceVersionNoteRequest = UpdateWorldExperiencePlaceVersionNoteRequest(); // UpdateWorldExperiencePlaceVersionNoteRequest | 
 
 try {
-    final result = api_instance.updateWorldExperiencePlaceVersionNote(experienceId, placeId, versionId);
+    final result = api_instance.updateWorldExperiencePlaceVersionNote(experienceId, placeId, versionId, updateWorldExperiencePlaceVersionNoteRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->updateWorldExperiencePlaceVersionNote: $e\n');
@@ -5628,6 +6057,7 @@ Name | Type | Description  | Notes
  **experienceId** | **String**|  | 
  **placeId** | **String**|  | 
  **versionId** | **String**|  | 
+ **updateWorldExperiencePlaceVersionNoteRequest** | **UpdateWorldExperiencePlaceVersionNoteRequest**|  | [optional] 
 
 ### Return type
 
@@ -5639,13 +6069,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperiencePublish**
-> WorldExperienceResponse2 updateWorldExperiencePublish(experienceId, requestId)
+> WorldExperienceResponse2 updateWorldExperiencePublish(experienceId, requestId, updateWorldExperiencePublishRequest)
 
 Steps 2–5: details, rating questionnaire answers, access (private | friends | unlisted | public), money review acknowledgement.
 
@@ -5662,9 +6092,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
 final requestId = requestId_example; // String | 
+final updateWorldExperiencePublishRequest = UpdateWorldExperiencePublishRequest(); // UpdateWorldExperiencePublishRequest | 
 
 try {
-    final result = api_instance.updateWorldExperiencePublish(experienceId, requestId);
+    final result = api_instance.updateWorldExperiencePublish(experienceId, requestId, updateWorldExperiencePublishRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->updateWorldExperiencePublish: $e\n');
@@ -5677,6 +6108,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **requestId** | **String**|  | 
+ **updateWorldExperiencePublishRequest** | **UpdateWorldExperiencePublishRequest**|  | [optional] 
 
 ### Return type
 
@@ -5688,13 +6120,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceShowcase**
-> UpdateWorldExperienceShowcaseResponse updateWorldExperienceShowcase(experienceId)
+> UpdateWorldExperienceShowcaseResponse updateWorldExperienceShowcase(experienceId, updateBrandDropListingRequest)
 
 Set the showcased listings: { listingIds } (Crossly shop slugs of the owner's live listings, max 12, in order).
 
@@ -5710,9 +6142,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
+final updateBrandDropListingRequest = UpdateBrandDropListingRequest(); // UpdateBrandDropListingRequest | 
 
 try {
-    final result = api_instance.updateWorldExperienceShowcase(experienceId);
+    final result = api_instance.updateWorldExperienceShowcase(experienceId, updateBrandDropListingRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->updateWorldExperienceShowcase: $e\n');
@@ -5724,6 +6157,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **updateBrandDropListingRequest** | **UpdateBrandDropListingRequest**|  | [optional] 
 
 ### Return type
 
@@ -5735,13 +6169,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldFavorite**
-> WorldResponse3 updateWorldFavorite()
+> WorldResponse3 updateWorldFavorite(updateWorldFavoriteRequest)
 
 Favourite or un-favourite an experience (idempotent).
 
@@ -5756,9 +6190,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldsApi();
+final updateWorldFavoriteRequest = UpdateWorldFavoriteRequest(); // UpdateWorldFavoriteRequest | 
 
 try {
-    final result = api_instance.updateWorldFavorite();
+    final result = api_instance.updateWorldFavorite(updateWorldFavoriteRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->updateWorldFavorite: $e\n');
@@ -5766,7 +6201,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldFavoriteRequest** | **UpdateWorldFavoriteRequest**|  | [optional] 
 
 ### Return type
 
@@ -5778,13 +6216,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldMature**
-> GetWorldMatureResponse updateWorldMature()
+> GetWorldMatureResponse updateWorldMature(updateWorldMatureRequest)
 
 Switch \"Show Mature experiences\" on or off: { showMature }. On is refused while a final step blocks (too young, region, parental controls, safety hold); it never skips the ID check.
 
@@ -5799,9 +6237,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldsApi();
+final updateWorldMatureRequest = UpdateWorldMatureRequest(); // UpdateWorldMatureRequest | 
 
 try {
-    final result = api_instance.updateWorldMature();
+    final result = api_instance.updateWorldMature(updateWorldMatureRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->updateWorldMature: $e\n');
@@ -5809,7 +6248,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldMatureRequest** | **UpdateWorldMatureRequest**|  | [optional] 
 
 ### Return type
 
@@ -5821,13 +6263,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldMePref**
-> GetWorldMePrefResponse updateWorldMePref()
+> GetWorldMePrefResponse updateWorldMePref(updateWorldMePrefRequest)
 
 Set your Crossly Carnival choices.
 
@@ -5842,9 +6284,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldsApi();
+final updateWorldMePrefRequest = UpdateWorldMePrefRequest(); // UpdateWorldMePrefRequest | 
 
 try {
-    final result = api_instance.updateWorldMePref();
+    final result = api_instance.updateWorldMePref(updateWorldMePrefRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->updateWorldMePref: $e\n');
@@ -5852,7 +6295,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldMePrefRequest** | **UpdateWorldMePrefRequest**|  | [optional] 
 
 ### Return type
 
@@ -5864,13 +6310,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldParentalChildren**
-> WorldParentalResponse updateWorldParentalChildren(childId)
+> WorldParentalResponse updateWorldParentalChildren(childId, updateWorldParentalChildrenRequest)
 
 Change a linked account's limits with your PIN: { pin, settings: { maxRating: everyone|teen, chat: on|friends|off, monthlySpendLimitCents (0 = no purchases, null = no limit) } }. Enforced server-side at join, chat, the purchase prompt and checkout.
 
@@ -5886,9 +6332,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsApi();
 final childId = childId_example; // String | 
+final updateWorldParentalChildrenRequest = UpdateWorldParentalChildrenRequest(); // UpdateWorldParentalChildrenRequest | 
 
 try {
-    final result = api_instance.updateWorldParentalChildren(childId);
+    final result = api_instance.updateWorldParentalChildren(childId, updateWorldParentalChildrenRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->updateWorldParentalChildren: $e\n');
@@ -5900,6 +6347,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **childId** | **String**|  | 
+ **updateWorldParentalChildrenRequest** | **UpdateWorldParentalChildrenRequest**|  | [optional] 
 
 ### Return type
 
@@ -5911,13 +6359,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldVote**
-> WorldResponse3 updateWorldVote()
+> WorldResponse3 updateWorldVote(updateWorldVoteRequest)
 
 Thumbs up, down, or null to withdraw: one vote per player per experience, counted only after 10 minutes of play (403 vote_needs_playtime before). A light ranking signal.
 
@@ -5932,9 +6380,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldsApi();
+final updateWorldVoteRequest = UpdateWorldVoteRequest(); // UpdateWorldVoteRequest | 
 
 try {
-    final result = api_instance.updateWorldVote();
+    final result = api_instance.updateWorldVote(updateWorldVoteRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->updateWorldVote: $e\n');
@@ -5942,7 +6391,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldVoteRequest** | **UpdateWorldVoteRequest**|  | [optional] 
 
 ### Return type
 
@@ -5954,7 +6406,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

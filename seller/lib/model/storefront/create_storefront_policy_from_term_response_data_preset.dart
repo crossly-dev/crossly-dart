@@ -19,6 +19,7 @@ class CreateStorefrontPolicyFromTermResponseDataPreset {
     @required this.updatedAt,
     @required this.userId,
     @required this.isDefault,
+    this.storefrontId,
     @required this.kind,
     @required this.revision,
     @required this.hasDomesticRules,
@@ -36,6 +37,8 @@ class CreateStorefrontPolicyFromTermResponseDataPreset {
 
   bool isDefault;
 
+  String storefrontId;
+
   String kind;
 
   num revision;
@@ -50,6 +53,7 @@ class CreateStorefrontPolicyFromTermResponseDataPreset {
      other.updatedAt == updatedAt &&
      other.userId == userId &&
      other.isDefault == isDefault &&
+     other.storefrontId == storefrontId &&
      other.kind == kind &&
      other.revision == revision &&
      other.hasDomesticRules == hasDomesticRules;
@@ -63,12 +67,13 @@ class CreateStorefrontPolicyFromTermResponseDataPreset {
     (updatedAt == null ? 0 : updatedAt.hashCode) +
     (userId == null ? 0 : userId.hashCode) +
     (isDefault == null ? 0 : isDefault.hashCode) +
+    (storefrontId == null ? 0 : storefrontId.hashCode) +
     (kind == null ? 0 : kind.hashCode) +
     (revision == null ? 0 : revision.hashCode) +
     (hasDomesticRules == null ? 0 : hasDomesticRules.hashCode);
 
   @override
-  String toString() => 'CreateStorefrontPolicyFromTermResponseDataPreset[id=$id, name=$name, createdAt=$createdAt, updatedAt=$updatedAt, userId=$userId, isDefault=$isDefault, kind=$kind, revision=$revision, hasDomesticRules=$hasDomesticRules]';
+  String toString() => 'CreateStorefrontPolicyFromTermResponseDataPreset[id=$id, name=$name, createdAt=$createdAt, updatedAt=$updatedAt, userId=$userId, isDefault=$isDefault, storefrontId=$storefrontId, kind=$kind, revision=$revision, hasDomesticRules=$hasDomesticRules]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -78,6 +83,9 @@ class CreateStorefrontPolicyFromTermResponseDataPreset {
       json[r'updatedAt'] = updatedAt.toUtc().toIso8601String();
       json[r'userId'] = userId;
       json[r'isDefault'] = isDefault;
+    if (storefrontId != null) {
+      json[r'storefrontId'] = storefrontId;
+    }
       json[r'kind'] = kind;
       json[r'revision'] = revision;
       json[r'hasDomesticRules'] = hasDomesticRules;
@@ -97,6 +105,7 @@ class CreateStorefrontPolicyFromTermResponseDataPreset {
         updatedAt: mapDateTime(json, r'updatedAt', ''),
         userId: mapValueOfType<String>(json, r'userId'),
         isDefault: mapValueOfType<bool>(json, r'isDefault'),
+        storefrontId: mapValueOfType<String>(json, r'storefrontId'),
         kind: mapValueOfType<String>(json, r'kind'),
         revision: json[r'revision'] == null
           ? null

@@ -16,7 +16,7 @@ class CreateOrderDisputeResponse {
     @required this.error,
   });
 
-  CreateOrderDisputeResponseError error;
+  CreateOrderPackScanRequest error;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateOrderDisputeResponse &&
@@ -43,7 +43,7 @@ class CreateOrderDisputeResponse {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return CreateOrderDisputeResponse(
-        error: CreateOrderDisputeResponseError.fromJson(json[r'error']),
+        error: CreateOrderPackScanRequest.fromJson(json[r'error']),
       );
     }
     return null;

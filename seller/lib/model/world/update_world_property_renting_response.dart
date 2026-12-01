@@ -16,7 +16,7 @@ class UpdateWorldPropertyRentingResponse {
     @required this.data,
   });
 
-  UpdateWorldPropertyRentingResponseData data;
+  UpdateWorldPropertyRentingRequest data;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateWorldPropertyRentingResponse &&
@@ -43,7 +43,7 @@ class UpdateWorldPropertyRentingResponse {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return UpdateWorldPropertyRentingResponse(
-        data: UpdateWorldPropertyRentingResponseData.fromJson(json[r'data']),
+        data: UpdateWorldPropertyRentingRequest.fromJson(json[r'data']),
       );
     }
     return null;

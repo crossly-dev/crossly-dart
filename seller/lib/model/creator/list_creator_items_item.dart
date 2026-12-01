@@ -351,13 +351,13 @@ class ListCreatorItemsItemRailEnum {
 
   String toJson() => value;
 
-  static const cosm = ListCreatorItemsItemRailEnum._(r'cosm');
   static const cash = ListCreatorItemsItemRailEnum._(r'cash');
+  static const cosm = ListCreatorItemsItemRailEnum._(r'cosm');
 
   /// List of all possible values in this [enum][ListCreatorItemsItemRailEnum].
   static const values = <ListCreatorItemsItemRailEnum>[
-    cosm,
     cash,
+    cosm,
   ];
 
   static ListCreatorItemsItemRailEnum fromJson(dynamic value) =>
@@ -389,8 +389,8 @@ class ListCreatorItemsItemRailEnumTypeTransformer {
   ListCreatorItemsItemRailEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'cosm': return ListCreatorItemsItemRailEnum.cosm;
         case r'cash': return ListCreatorItemsItemRailEnum.cash;
+        case r'cosm': return ListCreatorItemsItemRailEnum.cosm;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

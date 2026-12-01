@@ -274,13 +274,13 @@ class GetWorldWorkMineResponseDataApplicationsPostingVisibilityEnum {
 
   String toJson() => value;
 
-  static const public = GetWorldWorkMineResponseDataApplicationsPostingVisibilityEnum._(r'public');
   static const private = GetWorldWorkMineResponseDataApplicationsPostingVisibilityEnum._(r'private');
+  static const public = GetWorldWorkMineResponseDataApplicationsPostingVisibilityEnum._(r'public');
 
   /// List of all possible values in this [enum][GetWorldWorkMineResponseDataApplicationsPostingVisibilityEnum].
   static const values = <GetWorldWorkMineResponseDataApplicationsPostingVisibilityEnum>[
-    public,
     private,
+    public,
   ];
 
   static GetWorldWorkMineResponseDataApplicationsPostingVisibilityEnum fromJson(dynamic value) =>
@@ -312,8 +312,8 @@ class GetWorldWorkMineResponseDataApplicationsPostingVisibilityEnumTypeTransform
   GetWorldWorkMineResponseDataApplicationsPostingVisibilityEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'public': return GetWorldWorkMineResponseDataApplicationsPostingVisibilityEnum.public;
         case r'private': return GetWorldWorkMineResponseDataApplicationsPostingVisibilityEnum.private;
+        case r'public': return GetWorldWorkMineResponseDataApplicationsPostingVisibilityEnum.public;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

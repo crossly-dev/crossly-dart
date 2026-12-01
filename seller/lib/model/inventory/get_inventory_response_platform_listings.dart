@@ -19,12 +19,14 @@ class GetInventoryResponsePlatformListings {
     @required this.accountSlot,
     @required this.status,
     this.marketplaceId,
+    this.currency,
+    this.storefrontId,
+    this.platformConnectionId,
     @required this.origin,
     @required this.views,
     @required this.favorites,
     @required this.quantity,
     this.inventoryItemId,
-    this.currency,
     this.delistedAt,
     this.soldAt,
     @required this.listingId,
@@ -50,7 +52,6 @@ class GetInventoryResponsePlatformListings {
     this.crosslyPriceUsdCents,
     this.crosslyPriceFxAsOf,
     this.bundlePromo,
-    this.storefrontId,
     this.hashtags,
     @required this.isDraft,
     this.scheduledPublishAt,
@@ -120,6 +121,12 @@ class GetInventoryResponsePlatformListings {
 
   String marketplaceId;
 
+  String currency;
+
+  String storefrontId;
+
+  String platformConnectionId;
+
   GetInventoryResponsePlatformListingsOriginEnum origin;
 
   num views;
@@ -129,8 +136,6 @@ class GetInventoryResponsePlatformListings {
   num quantity;
 
   String inventoryItemId;
-
-  String currency;
 
   DateTime delistedAt;
 
@@ -181,8 +186,6 @@ class GetInventoryResponsePlatformListings {
   String crosslyPriceFxAsOf;
 
   GetInventoryResponsePlatformListingsBundlePromo bundlePromo;
-
-  String storefrontId;
 
   List<String> hashtags;
 
@@ -302,12 +305,14 @@ class GetInventoryResponsePlatformListings {
      other.accountSlot == accountSlot &&
      other.status == status &&
      other.marketplaceId == marketplaceId &&
+     other.currency == currency &&
+     other.storefrontId == storefrontId &&
+     other.platformConnectionId == platformConnectionId &&
      other.origin == origin &&
      other.views == views &&
      other.favorites == favorites &&
      other.quantity == quantity &&
      other.inventoryItemId == inventoryItemId &&
-     other.currency == currency &&
      other.delistedAt == delistedAt &&
      other.soldAt == soldAt &&
      other.listingId == listingId &&
@@ -333,7 +338,6 @@ class GetInventoryResponsePlatformListings {
      other.crosslyPriceUsdCents == crosslyPriceUsdCents &&
      other.crosslyPriceFxAsOf == crosslyPriceFxAsOf &&
      other.bundlePromo == bundlePromo &&
-     other.storefrontId == storefrontId &&
      other.hashtags == hashtags &&
      other.isDraft == isDraft &&
      other.scheduledPublishAt == scheduledPublishAt &&
@@ -399,12 +403,14 @@ class GetInventoryResponsePlatformListings {
     (accountSlot == null ? 0 : accountSlot.hashCode) +
     (status == null ? 0 : status.hashCode) +
     (marketplaceId == null ? 0 : marketplaceId.hashCode) +
+    (currency == null ? 0 : currency.hashCode) +
+    (storefrontId == null ? 0 : storefrontId.hashCode) +
+    (platformConnectionId == null ? 0 : platformConnectionId.hashCode) +
     (origin == null ? 0 : origin.hashCode) +
     (views == null ? 0 : views.hashCode) +
     (favorites == null ? 0 : favorites.hashCode) +
     (quantity == null ? 0 : quantity.hashCode) +
     (inventoryItemId == null ? 0 : inventoryItemId.hashCode) +
-    (currency == null ? 0 : currency.hashCode) +
     (delistedAt == null ? 0 : delistedAt.hashCode) +
     (soldAt == null ? 0 : soldAt.hashCode) +
     (listingId == null ? 0 : listingId.hashCode) +
@@ -430,7 +436,6 @@ class GetInventoryResponsePlatformListings {
     (crosslyPriceUsdCents == null ? 0 : crosslyPriceUsdCents.hashCode) +
     (crosslyPriceFxAsOf == null ? 0 : crosslyPriceFxAsOf.hashCode) +
     (bundlePromo == null ? 0 : bundlePromo.hashCode) +
-    (storefrontId == null ? 0 : storefrontId.hashCode) +
     (hashtags == null ? 0 : hashtags.hashCode) +
     (isDraft == null ? 0 : isDraft.hashCode) +
     (scheduledPublishAt == null ? 0 : scheduledPublishAt.hashCode) +
@@ -488,7 +493,7 @@ class GetInventoryResponsePlatformListings {
     (web3OrderId == null ? 0 : web3OrderId.hashCode);
 
   @override
-  String toString() => 'GetInventoryResponsePlatformListings[id=$id, userId=$userId, platform=$platform, accountSlot=$accountSlot, status=$status, marketplaceId=$marketplaceId, origin=$origin, views=$views, favorites=$favorites, quantity=$quantity, inventoryItemId=$inventoryItemId, currency=$currency, delistedAt=$delistedAt, soldAt=$soldAt, listingId=$listingId, platformListingId=$platformListingId, platformListingUrl=$platformListingUrl, stockLocation=$stockLocation, listedAt=$listedAt, sharedAt=$sharedAt, delistReason=$delistReason, lastCheckedAt=$lastCheckedAt, commentsCount=$commentsCount, impressions=$impressions, ctrBps=$ctrBps, viewsSemantics=$viewsSemantics, lastStatsSyncedAt=$lastStatsSyncedAt, errorMessage=$errorMessage, delistRequestedAt=$delistRequestedAt, delistRequestedReason=$delistRequestedReason, delistFailedAt=$delistFailedAt, delistError=$delistError, delistErrorCode=$delistErrorCode, listedPrice=$listedPrice, crosslyPriceUsdCents=$crosslyPriceUsdCents, crosslyPriceFxAsOf=$crosslyPriceFxAsOf, bundlePromo=$bundlePromo, storefrontId=$storefrontId, hashtags=$hashtags, isDraft=$isDraft, scheduledPublishAt=$scheduledPublishAt, isDutchAuction=$isDutchAuction, dutchStartCents=$dutchStartCents, dutchFloorCents=$dutchFloorCents, dutchEndsAt=$dutchEndsAt, isPreOrder=$isPreOrder, expectedShipBy=$expectedShipBy, preorderDepositPercentBps=$preorderDepositPercentBps, boostedAt=$boostedAt, imageCaption=$imageCaption, durationDays=$durationDays, endsAt=$endsAt, bestOfferEnabled=$bestOfferEnabled, bestOfferAutoAcceptCents=$bestOfferAutoAcceptCents, bestOfferAutoDeclineCents=$bestOfferAutoDeclineCents, aestheticTags=$aestheticTags, personalization=$personalization, tryDays=$tryDays, tryFeeCents=$tryFeeCents, subscribeDiscountBps=$subscribeDiscountBps, measurements=$measurements, allowsLocalPickup=$allowsLocalPickup, pickupRadiusMiles=$pickupRadiusMiles, pickupLat=$pickupLat, pickupLng=$pickupLng, refurbishedTier=$refurbishedTier, refurbWarrantyMonths=$refurbWarrantyMonths, refurbBatteryPct=$refurbBatteryPct, charitySlug=$charitySlug, charityPercentBps=$charityPercentBps, crosslyReturnPolicyId=$crosslyReturnPolicyId, crosslyShippingPolicyId=$crosslyShippingPolicyId, crosslyPaymentPolicyId=$crosslyPaymentPolicyId, retailPriceCents=$retailPriceCents, restrictedCountries=$restrictedCountries, auctionExtendSeconds=$auctionExtendSeconds, authenticationProviderSlug=$authenticationProviderSlug, authenticationRequired=$authenticationRequired, hasVariants=$hasVariants, charityId=$charityId, minOrderQuantity=$minOrderQuantity, wholesaleUnitPriceCents=$wholesaleUnitPriceCents, wholesaleMinQuantity=$wholesaleMinQuantity, auctionReserveCents=$auctionReserveCents, isGtc=$isGtc, handlingTimeDays=$handlingTimeDays, itemLocation=$itemLocation, itemLocationZip=$itemLocationZip, itemLocationCountry=$itemLocationCountry, declaredShippingCost=$declaredShippingCost, returnPolicyText=$returnPolicyText, lastDriftCheckedAt=$lastDriftCheckedAt, web3OrderId=$web3OrderId]';
+  String toString() => 'GetInventoryResponsePlatformListings[id=$id, userId=$userId, platform=$platform, accountSlot=$accountSlot, status=$status, marketplaceId=$marketplaceId, currency=$currency, storefrontId=$storefrontId, platformConnectionId=$platformConnectionId, origin=$origin, views=$views, favorites=$favorites, quantity=$quantity, inventoryItemId=$inventoryItemId, delistedAt=$delistedAt, soldAt=$soldAt, listingId=$listingId, platformListingId=$platformListingId, platformListingUrl=$platformListingUrl, stockLocation=$stockLocation, listedAt=$listedAt, sharedAt=$sharedAt, delistReason=$delistReason, lastCheckedAt=$lastCheckedAt, commentsCount=$commentsCount, impressions=$impressions, ctrBps=$ctrBps, viewsSemantics=$viewsSemantics, lastStatsSyncedAt=$lastStatsSyncedAt, errorMessage=$errorMessage, delistRequestedAt=$delistRequestedAt, delistRequestedReason=$delistRequestedReason, delistFailedAt=$delistFailedAt, delistError=$delistError, delistErrorCode=$delistErrorCode, listedPrice=$listedPrice, crosslyPriceUsdCents=$crosslyPriceUsdCents, crosslyPriceFxAsOf=$crosslyPriceFxAsOf, bundlePromo=$bundlePromo, hashtags=$hashtags, isDraft=$isDraft, scheduledPublishAt=$scheduledPublishAt, isDutchAuction=$isDutchAuction, dutchStartCents=$dutchStartCents, dutchFloorCents=$dutchFloorCents, dutchEndsAt=$dutchEndsAt, isPreOrder=$isPreOrder, expectedShipBy=$expectedShipBy, preorderDepositPercentBps=$preorderDepositPercentBps, boostedAt=$boostedAt, imageCaption=$imageCaption, durationDays=$durationDays, endsAt=$endsAt, bestOfferEnabled=$bestOfferEnabled, bestOfferAutoAcceptCents=$bestOfferAutoAcceptCents, bestOfferAutoDeclineCents=$bestOfferAutoDeclineCents, aestheticTags=$aestheticTags, personalization=$personalization, tryDays=$tryDays, tryFeeCents=$tryFeeCents, subscribeDiscountBps=$subscribeDiscountBps, measurements=$measurements, allowsLocalPickup=$allowsLocalPickup, pickupRadiusMiles=$pickupRadiusMiles, pickupLat=$pickupLat, pickupLng=$pickupLng, refurbishedTier=$refurbishedTier, refurbWarrantyMonths=$refurbWarrantyMonths, refurbBatteryPct=$refurbBatteryPct, charitySlug=$charitySlug, charityPercentBps=$charityPercentBps, crosslyReturnPolicyId=$crosslyReturnPolicyId, crosslyShippingPolicyId=$crosslyShippingPolicyId, crosslyPaymentPolicyId=$crosslyPaymentPolicyId, retailPriceCents=$retailPriceCents, restrictedCountries=$restrictedCountries, auctionExtendSeconds=$auctionExtendSeconds, authenticationProviderSlug=$authenticationProviderSlug, authenticationRequired=$authenticationRequired, hasVariants=$hasVariants, charityId=$charityId, minOrderQuantity=$minOrderQuantity, wholesaleUnitPriceCents=$wholesaleUnitPriceCents, wholesaleMinQuantity=$wholesaleMinQuantity, auctionReserveCents=$auctionReserveCents, isGtc=$isGtc, handlingTimeDays=$handlingTimeDays, itemLocation=$itemLocation, itemLocationZip=$itemLocationZip, itemLocationCountry=$itemLocationCountry, declaredShippingCost=$declaredShippingCost, returnPolicyText=$returnPolicyText, lastDriftCheckedAt=$lastDriftCheckedAt, web3OrderId=$web3OrderId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -500,15 +505,21 @@ class GetInventoryResponsePlatformListings {
     if (marketplaceId != null) {
       json[r'marketplaceId'] = marketplaceId;
     }
+    if (currency != null) {
+      json[r'currency'] = currency;
+    }
+    if (storefrontId != null) {
+      json[r'storefrontId'] = storefrontId;
+    }
+    if (platformConnectionId != null) {
+      json[r'platformConnectionId'] = platformConnectionId;
+    }
       json[r'origin'] = origin;
       json[r'views'] = views;
       json[r'favorites'] = favorites;
       json[r'quantity'] = quantity;
     if (inventoryItemId != null) {
       json[r'inventoryItemId'] = inventoryItemId;
-    }
-    if (currency != null) {
-      json[r'currency'] = currency;
     }
     if (delistedAt != null) {
       json[r'delistedAt'] = delistedAt.toUtc().toIso8601String();
@@ -576,9 +587,6 @@ class GetInventoryResponsePlatformListings {
     }
     if (bundlePromo != null) {
       json[r'bundlePromo'] = bundlePromo;
-    }
-    if (storefrontId != null) {
-      json[r'storefrontId'] = storefrontId;
     }
     if (hashtags != null) {
       json[r'hashtags'] = hashtags;
@@ -743,6 +751,9 @@ class GetInventoryResponsePlatformListings {
           : num.parse(json[r'accountSlot'].toString()),
         status: mapValueOfType<String>(json, r'status'),
         marketplaceId: mapValueOfType<String>(json, r'marketplaceId'),
+        currency: mapValueOfType<String>(json, r'currency'),
+        storefrontId: mapValueOfType<String>(json, r'storefrontId'),
+        platformConnectionId: mapValueOfType<String>(json, r'platformConnectionId'),
         origin: GetInventoryResponsePlatformListingsOriginEnum.fromJson(json[r'origin']),
         views: json[r'views'] == null
           ? null
@@ -754,7 +765,6 @@ class GetInventoryResponsePlatformListings {
           ? null
           : num.parse(json[r'quantity'].toString()),
         inventoryItemId: mapValueOfType<String>(json, r'inventoryItemId'),
-        currency: mapValueOfType<String>(json, r'currency'),
         delistedAt: mapDateTime(json, r'delistedAt', ''),
         soldAt: mapDateTime(json, r'soldAt', ''),
         listingId: mapValueOfType<String>(json, r'listingId'),
@@ -788,7 +798,6 @@ class GetInventoryResponsePlatformListings {
           : num.parse(json[r'crosslyPriceUsdCents'].toString()),
         crosslyPriceFxAsOf: mapValueOfType<String>(json, r'crosslyPriceFxAsOf'),
         bundlePromo: GetInventoryResponsePlatformListingsBundlePromo.fromJson(json[r'bundlePromo']),
-        storefrontId: mapValueOfType<String>(json, r'storefrontId'),
         hashtags: json[r'hashtags'] is List
           ? (json[r'hashtags'] as List).cast<String>()
           : null,

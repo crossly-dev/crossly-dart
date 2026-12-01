@@ -475,14 +475,14 @@ class CreateStallBookResponseBookingBoothKindEnum {
 
   String toJson() => value;
 
-  static const booth = CreateStallBookResponseBookingBoothKindEnum._(r'booth');
   static const cart = CreateStallBookResponseBookingBoothKindEnum._(r'cart');
+  static const booth = CreateStallBookResponseBookingBoothKindEnum._(r'booth');
   static const pavilion = CreateStallBookResponseBookingBoothKindEnum._(r'pavilion');
 
   /// List of all possible values in this [enum][CreateStallBookResponseBookingBoothKindEnum].
   static const values = <CreateStallBookResponseBookingBoothKindEnum>[
-    booth,
     cart,
+    booth,
     pavilion,
   ];
 
@@ -515,8 +515,8 @@ class CreateStallBookResponseBookingBoothKindEnumTypeTransformer {
   CreateStallBookResponseBookingBoothKindEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'booth': return CreateStallBookResponseBookingBoothKindEnum.booth;
         case r'cart': return CreateStallBookResponseBookingBoothKindEnum.cart;
+        case r'booth': return CreateStallBookResponseBookingBoothKindEnum.booth;
         case r'pavilion': return CreateStallBookResponseBookingBoothKindEnum.pavilion;
         default:
           if (allowNull == false) {

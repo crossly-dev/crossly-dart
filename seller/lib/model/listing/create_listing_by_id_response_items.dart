@@ -82,10 +82,16 @@ class CreateListingByIdResponseItems {
     this.ebayAttributesEnrichedAt,
     @required this.source_,
     this.duplicateOfListingId,
+    this.duplicatedFromId,
     this.clientDraftId,
     this.attributedOauthAppId,
     this.attributedGrantId,
     this.quotaBucket,
+    this.storefrontId,
+    this.assigneeMemberId,
+    this.firstListedAt,
+    this.lastPriceChangeAt,
+    this.qualityScore,
     @required this.createdAt,
     @required this.updatedAt,
   });
@@ -249,6 +255,9 @@ class CreateListingByIdResponseItems {
   /// Set when import's bin-packing (see _import-one.ts) created THIS listing to hold a same-platform straggler it couldn't fit onto an existing candidate listing for the same physical item — points at the primary/first candidate. Purely informational: this listing is a real, independently listable/delistable row, not a shadow. Null for every ordinarily-created listing.
   String duplicateOfListingId;
 
+  /// The listing this draft was copied from (Duplicate / List similar, migration 1700; api-listings services/listings/duplicate.ts). Informational, not FK'd: the copy is a fully independent listing and the original may be deleted. Null for every listing that was not made as a copy.
+  String duplicatedFromId;
+
   /// UUID minted on a seller's machine for a draft written offline.  The idempotency key for desktop sync. The failure it guards is a POST that succeeds server-side whose reply is lost — the client cannot tell that from a failure, retries, and one item becomes two live listings against one piece of stock. Unique per user (partial index, migration 0268); null for every listing that did not come from an offline draft.
   String clientDraftId;
 
@@ -259,6 +268,21 @@ class CreateListingByIdResponseItems {
 
   /// Which quota this listing is counted in (migration 1064): 'app_allowance' = the attributed app's per-seller allowance (services/app-allowance/), 'plan' = the seller's plan, null = created before allowances / by no app (plan rules). Stays 'app_allowance' after an unlink (grandfathered, no longer counted).
   String quotaBucket;
+
+  /// The store this listing belongs to (STORE-SCOPE-PLAN D7, migration 1342): stamped at write time from the request store, the connection's home store or the default store. NULL = not stamped yet, which belongs to the owner's DEFAULT store (services/storefronts/scope.ts inStore) until backfill-store-usage.ts stamps it. Hot table: nullable, no default; the index is built CONCURRENTLY in 1343.
+  String storefrontId;
+
+  /// The teammate this listing (or draft) is assigned to (team_members.id, migration 1613); NULL = unassigned. Written only through the work-assignment service (api-orders services/work-assignment). Hot table: nullable, no default; the partial index is built CONCURRENTLY in 1613.
+  String assigneeMemberId;
+
+  /// When the listing first went live (migration 1696): stamped by the listings_age_quality_stamp trigger on the first write that leaves it 'active', never cleared (a relist keeps the age). NULL = never listed. Days listed (GET /listings sortBy=days_listed, listedDaysMin/Max, the stale badge) counts from here.
+  DateTime firstListedAt;
+
+  /// When `price` last changed (1696, same trigger). NULL = never changed: readers fall back to firstListedAt.
+  DateTime lastPriceChangeAt;
+
+  /// scoreListing() stored (1696) so the health sort is an ORDER BY. NULL = not scored yet: the trigger nulls it when a field the score reads changes; api-commerce-core services/listing-quality/stored-score.ts fills it.
+  num qualityScore;
 
   DateTime createdAt;
 
@@ -335,10 +359,16 @@ class CreateListingByIdResponseItems {
      other.ebayAttributesEnrichedAt == ebayAttributesEnrichedAt &&
      other.source_ == source_ &&
      other.duplicateOfListingId == duplicateOfListingId &&
+     other.duplicatedFromId == duplicatedFromId &&
      other.clientDraftId == clientDraftId &&
      other.attributedOauthAppId == attributedOauthAppId &&
      other.attributedGrantId == attributedGrantId &&
      other.quotaBucket == quotaBucket &&
+     other.storefrontId == storefrontId &&
+     other.assigneeMemberId == assigneeMemberId &&
+     other.firstListedAt == firstListedAt &&
+     other.lastPriceChangeAt == lastPriceChangeAt &&
+     other.qualityScore == qualityScore &&
      other.createdAt == createdAt &&
      other.updatedAt == updatedAt;
 
@@ -414,15 +444,21 @@ class CreateListingByIdResponseItems {
     (ebayAttributesEnrichedAt == null ? 0 : ebayAttributesEnrichedAt.hashCode) +
     (source_ == null ? 0 : source_.hashCode) +
     (duplicateOfListingId == null ? 0 : duplicateOfListingId.hashCode) +
+    (duplicatedFromId == null ? 0 : duplicatedFromId.hashCode) +
     (clientDraftId == null ? 0 : clientDraftId.hashCode) +
     (attributedOauthAppId == null ? 0 : attributedOauthAppId.hashCode) +
     (attributedGrantId == null ? 0 : attributedGrantId.hashCode) +
     (quotaBucket == null ? 0 : quotaBucket.hashCode) +
+    (storefrontId == null ? 0 : storefrontId.hashCode) +
+    (assigneeMemberId == null ? 0 : assigneeMemberId.hashCode) +
+    (firstListedAt == null ? 0 : firstListedAt.hashCode) +
+    (lastPriceChangeAt == null ? 0 : lastPriceChangeAt.hashCode) +
+    (qualityScore == null ? 0 : qualityScore.hashCode) +
     (createdAt == null ? 0 : createdAt.hashCode) +
     (updatedAt == null ? 0 : updatedAt.hashCode);
 
   @override
-  String toString() => 'CreateListingByIdResponseItems[effectiveTitle=$effectiveTitle, effectivePrice=$effectivePrice, effectiveDescription=$effectiveDescription, effectiveImages=$effectiveImages, effectiveBrand=$effectiveBrand, effectiveCondition=$effectiveCondition, effectiveSize=$effectiveSize, effectiveSku=$effectiveSku, effectiveColor=$effectiveColor, effectiveTags=$effectiveTags, platformListings=$platformListings, inventoryItemId=$inventoryItemId, id=$id, userId=$userId, name=$name, title=$title, description=$description, descriptionHtml=$descriptionHtml, price=$price, currency=$currency, images=$images, videoUrl=$videoUrl, aiMediaUrls=$aiMediaUrls, aiMediaDeclared=$aiMediaDeclared, aiMediaDetectedUrls=$aiMediaDetectedUrls, status=$status, condition=$condition, gradeKey=$gradeKey, grading=$grading, brand=$brand, size=$size, material=$material, style=$style, pattern=$pattern, department=$department, gender=$gender, itemType=$itemType, sizeSystem=$sizeSystem, color=$color, tags=$tags, sku=$sku, isDigital=$isDigital, quantity=$quantity, quantityAvailable=$quantityAvailable, weightLb=$weightLb, weightOz=$weightOz, dimensionLIn=$dimensionLIn, dimensionWIn=$dimensionWIn, dimensionHIn=$dimensionHIn, publishAt=$publishAt, scheduledPlatforms=$scheduledPlatforms, parentListingId=$parentListingId, groupKind=$groupKind, isBundle=$isBundle, automationAssignedRuleIds=$automationAssignedRuleIds, automationBlockedRuleIds=$automationBlockedRuleIds, automationAssignedChainIds=$automationAssignedChainIds, automationBlockedChainIds=$automationBlockedChainIds, workflowBlockedIds=$workflowBlockedIds, workflowAssignedIds=$workflowAssignedIds, hsCode=$hsCode, countryOfOrigin=$countryOfOrigin, priceFloorCents=$priceFloorCents, floorIsNet=$floorIsNet, delistedAt=$delistedAt, soldAt=$soldAt, ebayAttributesEnrichedAt=$ebayAttributesEnrichedAt, source_=$source_, duplicateOfListingId=$duplicateOfListingId, clientDraftId=$clientDraftId, attributedOauthAppId=$attributedOauthAppId, attributedGrantId=$attributedGrantId, quotaBucket=$quotaBucket, createdAt=$createdAt, updatedAt=$updatedAt]';
+  String toString() => 'CreateListingByIdResponseItems[effectiveTitle=$effectiveTitle, effectivePrice=$effectivePrice, effectiveDescription=$effectiveDescription, effectiveImages=$effectiveImages, effectiveBrand=$effectiveBrand, effectiveCondition=$effectiveCondition, effectiveSize=$effectiveSize, effectiveSku=$effectiveSku, effectiveColor=$effectiveColor, effectiveTags=$effectiveTags, platformListings=$platformListings, inventoryItemId=$inventoryItemId, id=$id, userId=$userId, name=$name, title=$title, description=$description, descriptionHtml=$descriptionHtml, price=$price, currency=$currency, images=$images, videoUrl=$videoUrl, aiMediaUrls=$aiMediaUrls, aiMediaDeclared=$aiMediaDeclared, aiMediaDetectedUrls=$aiMediaDetectedUrls, status=$status, condition=$condition, gradeKey=$gradeKey, grading=$grading, brand=$brand, size=$size, material=$material, style=$style, pattern=$pattern, department=$department, gender=$gender, itemType=$itemType, sizeSystem=$sizeSystem, color=$color, tags=$tags, sku=$sku, isDigital=$isDigital, quantity=$quantity, quantityAvailable=$quantityAvailable, weightLb=$weightLb, weightOz=$weightOz, dimensionLIn=$dimensionLIn, dimensionWIn=$dimensionWIn, dimensionHIn=$dimensionHIn, publishAt=$publishAt, scheduledPlatforms=$scheduledPlatforms, parentListingId=$parentListingId, groupKind=$groupKind, isBundle=$isBundle, automationAssignedRuleIds=$automationAssignedRuleIds, automationBlockedRuleIds=$automationBlockedRuleIds, automationAssignedChainIds=$automationAssignedChainIds, automationBlockedChainIds=$automationBlockedChainIds, workflowBlockedIds=$workflowBlockedIds, workflowAssignedIds=$workflowAssignedIds, hsCode=$hsCode, countryOfOrigin=$countryOfOrigin, priceFloorCents=$priceFloorCents, floorIsNet=$floorIsNet, delistedAt=$delistedAt, soldAt=$soldAt, ebayAttributesEnrichedAt=$ebayAttributesEnrichedAt, source_=$source_, duplicateOfListingId=$duplicateOfListingId, duplicatedFromId=$duplicatedFromId, clientDraftId=$clientDraftId, attributedOauthAppId=$attributedOauthAppId, attributedGrantId=$attributedGrantId, quotaBucket=$quotaBucket, storefrontId=$storefrontId, assigneeMemberId=$assigneeMemberId, firstListedAt=$firstListedAt, lastPriceChangeAt=$lastPriceChangeAt, qualityScore=$qualityScore, createdAt=$createdAt, updatedAt=$updatedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -583,6 +619,9 @@ class CreateListingByIdResponseItems {
     if (duplicateOfListingId != null) {
       json[r'duplicateOfListingId'] = duplicateOfListingId;
     }
+    if (duplicatedFromId != null) {
+      json[r'duplicatedFromId'] = duplicatedFromId;
+    }
     if (clientDraftId != null) {
       json[r'clientDraftId'] = clientDraftId;
     }
@@ -594,6 +633,21 @@ class CreateListingByIdResponseItems {
     }
     if (quotaBucket != null) {
       json[r'quotaBucket'] = quotaBucket;
+    }
+    if (storefrontId != null) {
+      json[r'storefrontId'] = storefrontId;
+    }
+    if (assigneeMemberId != null) {
+      json[r'assigneeMemberId'] = assigneeMemberId;
+    }
+    if (firstListedAt != null) {
+      json[r'firstListedAt'] = firstListedAt.toUtc().toIso8601String();
+    }
+    if (lastPriceChangeAt != null) {
+      json[r'lastPriceChangeAt'] = lastPriceChangeAt.toUtc().toIso8601String();
+    }
+    if (qualityScore != null) {
+      json[r'qualityScore'] = qualityScore;
     }
       json[r'createdAt'] = createdAt.toUtc().toIso8601String();
       json[r'updatedAt'] = updatedAt.toUtc().toIso8601String();
@@ -712,10 +766,18 @@ class CreateListingByIdResponseItems {
         ebayAttributesEnrichedAt: mapDateTime(json, r'ebayAttributesEnrichedAt', ''),
         source_: mapValueOfType<String>(json, r'source'),
         duplicateOfListingId: mapValueOfType<String>(json, r'duplicateOfListingId'),
+        duplicatedFromId: mapValueOfType<String>(json, r'duplicatedFromId'),
         clientDraftId: mapValueOfType<String>(json, r'clientDraftId'),
         attributedOauthAppId: mapValueOfType<String>(json, r'attributedOauthAppId'),
         attributedGrantId: mapValueOfType<String>(json, r'attributedGrantId'),
         quotaBucket: mapValueOfType<String>(json, r'quotaBucket'),
+        storefrontId: mapValueOfType<String>(json, r'storefrontId'),
+        assigneeMemberId: mapValueOfType<String>(json, r'assigneeMemberId'),
+        firstListedAt: mapDateTime(json, r'firstListedAt', ''),
+        lastPriceChangeAt: mapDateTime(json, r'lastPriceChangeAt', ''),
+        qualityScore: json[r'qualityScore'] == null
+          ? null
+          : num.parse(json[r'qualityScore'].toString()),
         createdAt: mapDateTime(json, r'createdAt', ''),
         updatedAt: mapDateTime(json, r'updatedAt', ''),
       );

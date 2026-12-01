@@ -24,6 +24,8 @@ class GetLoyaltyProgramResponseData {
     @required this.downgrade,
     @required this.graceDays,
     @required this.paidMembership,
+    @required this.earnRules,
+    this.rewards = const [],
     this.evaluatedAt,
     @required this.memberCount,
     this.tiers = const [],
@@ -51,6 +53,11 @@ class GetLoyaltyProgramResponseData {
 
   GetLoyaltyProgramResponseDataPaidMembership paidMembership;
 
+  GetLoyaltyProgramResponseDataEarnRules earnRules;
+
+  /// E3: the rewards shelf (edited on its own page, saved by ./rewards.ts).
+  List<GetLoyaltyProgramResponseDataRewards> rewards;
+
   String evaluatedAt;
 
   num memberCount;
@@ -70,6 +77,8 @@ class GetLoyaltyProgramResponseData {
      other.downgrade == downgrade &&
      other.graceDays == graceDays &&
      other.paidMembership == paidMembership &&
+     other.earnRules == earnRules &&
+     other.rewards == rewards &&
      other.evaluatedAt == evaluatedAt &&
      other.memberCount == memberCount &&
      other.tiers == tiers;
@@ -88,12 +97,14 @@ class GetLoyaltyProgramResponseData {
     (downgrade == null ? 0 : downgrade.hashCode) +
     (graceDays == null ? 0 : graceDays.hashCode) +
     (paidMembership == null ? 0 : paidMembership.hashCode) +
+    (earnRules == null ? 0 : earnRules.hashCode) +
+    (rewards == null ? 0 : rewards.hashCode) +
     (evaluatedAt == null ? 0 : evaluatedAt.hashCode) +
     (memberCount == null ? 0 : memberCount.hashCode) +
     (tiers == null ? 0 : tiers.hashCode);
 
   @override
-  String toString() => 'GetLoyaltyProgramResponseData[id=$id, name=$name, description=$description, active=$active, qualification=$qualification, window=$window, pointsPerDollar=$pointsPerDollar, joinMode=$joinMode, downgrade=$downgrade, graceDays=$graceDays, paidMembership=$paidMembership, evaluatedAt=$evaluatedAt, memberCount=$memberCount, tiers=$tiers]';
+  String toString() => 'GetLoyaltyProgramResponseData[id=$id, name=$name, description=$description, active=$active, qualification=$qualification, window=$window, pointsPerDollar=$pointsPerDollar, joinMode=$joinMode, downgrade=$downgrade, graceDays=$graceDays, paidMembership=$paidMembership, earnRules=$earnRules, rewards=$rewards, evaluatedAt=$evaluatedAt, memberCount=$memberCount, tiers=$tiers]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -110,6 +121,8 @@ class GetLoyaltyProgramResponseData {
       json[r'downgrade'] = downgrade;
       json[r'graceDays'] = graceDays;
       json[r'paidMembership'] = paidMembership;
+      json[r'earnRules'] = earnRules;
+      json[r'rewards'] = rewards;
     if (evaluatedAt != null) {
       json[r'evaluatedAt'] = evaluatedAt;
     }
@@ -140,6 +153,8 @@ class GetLoyaltyProgramResponseData {
           ? null
           : num.parse(json[r'graceDays'].toString()),
         paidMembership: GetLoyaltyProgramResponseDataPaidMembership.fromJson(json[r'paidMembership']),
+        earnRules: GetLoyaltyProgramResponseDataEarnRules.fromJson(json[r'earnRules']),
+        rewards: GetLoyaltyProgramResponseDataRewards.listFromJson(json[r'rewards']),
         evaluatedAt: mapValueOfType<String>(json, r'evaluatedAt'),
         memberCount: json[r'memberCount'] == null
           ? null

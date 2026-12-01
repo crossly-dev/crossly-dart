@@ -18,6 +18,8 @@ class GetTaxScheduleCResponseCents {
     @required this.line3,
     @required this.line4,
     @required this.line5,
+    @required this.line6,
+    @required this.line7,
     @required this.line28,
     @required this.line31,
   });
@@ -32,6 +34,11 @@ class GetTaxScheduleCResponseCents {
 
   num line5;
 
+  num line6;
+
+  /// Line 5 + line 6.
+  num line7;
+
   num line28;
 
   num line31;
@@ -43,6 +50,8 @@ class GetTaxScheduleCResponseCents {
      other.line3 == line3 &&
      other.line4 == line4 &&
      other.line5 == line5 &&
+     other.line6 == line6 &&
+     other.line7 == line7 &&
      other.line28 == line28 &&
      other.line31 == line31;
 
@@ -54,11 +63,13 @@ class GetTaxScheduleCResponseCents {
     (line3 == null ? 0 : line3.hashCode) +
     (line4 == null ? 0 : line4.hashCode) +
     (line5 == null ? 0 : line5.hashCode) +
+    (line6 == null ? 0 : line6.hashCode) +
+    (line7 == null ? 0 : line7.hashCode) +
     (line28 == null ? 0 : line28.hashCode) +
     (line31 == null ? 0 : line31.hashCode);
 
   @override
-  String toString() => 'GetTaxScheduleCResponseCents[line1=$line1, line2=$line2, line3=$line3, line4=$line4, line5=$line5, line28=$line28, line31=$line31]';
+  String toString() => 'GetTaxScheduleCResponseCents[line1=$line1, line2=$line2, line3=$line3, line4=$line4, line5=$line5, line6=$line6, line7=$line7, line28=$line28, line31=$line31]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -67,6 +78,8 @@ class GetTaxScheduleCResponseCents {
       json[r'line3'] = line3;
       json[r'line4'] = line4;
       json[r'line5'] = line5;
+      json[r'line6'] = line6;
+      json[r'line7'] = line7;
       json[r'line28'] = line28;
       json[r'line31'] = line31;
     return json;
@@ -94,6 +107,12 @@ class GetTaxScheduleCResponseCents {
         line5: json[r'line5'] == null
           ? null
           : num.parse(json[r'line5'].toString()),
+        line6: json[r'line6'] == null
+          ? null
+          : num.parse(json[r'line6'].toString()),
+        line7: json[r'line7'] == null
+          ? null
+          : num.parse(json[r'line7'].toString()),
         line28: json[r'line28'] == null
           ? null
           : num.parse(json[r'line28'].toString()),

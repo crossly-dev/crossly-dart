@@ -90,7 +90,7 @@ class GetGroupBuyResponseData {
 
   num basePriceCents;
 
-  List<GetGroupBuyResponseDataTiers> tiers;
+  List<MinQtyPriceCents> tiers;
 
   List<GetGroupBuyResponseDataProgress> progress;
 
@@ -323,7 +323,7 @@ class GetGroupBuyResponseData {
         basePriceCents: json[r'basePriceCents'] == null
           ? null
           : num.parse(json[r'basePriceCents'].toString()),
-        tiers: GetGroupBuyResponseDataTiers.listFromJson(json[r'tiers']),
+        tiers: MinQtyPriceCents.listFromJson(json[r'tiers']),
         progress: GetGroupBuyResponseDataProgress.listFromJson(json[r'progress']),
         goalQty: json[r'goalQty'] == null
           ? null

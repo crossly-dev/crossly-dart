@@ -18,6 +18,7 @@ class GetAnalyticOverviewResponseData {
     @required this.series,
     this.byPlatform = const [],
     @required this.feesCents,
+    @required this.cancelledCount,
     this.topCategories = const [],
     this.topBrands = const [],
     this.topItems = const [],
@@ -36,6 +37,9 @@ class GetAnalyticOverviewResponseData {
   List<GetAnalyticOverviewResponseDataByPlatform> byPlatform;
 
   num feesCents;
+
+  /// Sales cancelled in the period: with kpis.unitsSold, the cancel rate's inputs (cancelled / (sold + cancelled)).
+  num cancelledCount;
 
   List<GetAnalyticMarketplaceByPlatformResponseDataCategories> topCategories;
 
@@ -58,6 +62,7 @@ class GetAnalyticOverviewResponseData {
      other.series == series &&
      other.byPlatform == byPlatform &&
      other.feesCents == feesCents &&
+     other.cancelledCount == cancelledCount &&
      other.topCategories == topCategories &&
      other.topBrands == topBrands &&
      other.topItems == topItems &&
@@ -74,6 +79,7 @@ class GetAnalyticOverviewResponseData {
     (series == null ? 0 : series.hashCode) +
     (byPlatform == null ? 0 : byPlatform.hashCode) +
     (feesCents == null ? 0 : feesCents.hashCode) +
+    (cancelledCount == null ? 0 : cancelledCount.hashCode) +
     (topCategories == null ? 0 : topCategories.hashCode) +
     (topBrands == null ? 0 : topBrands.hashCode) +
     (topItems == null ? 0 : topItems.hashCode) +
@@ -83,7 +89,7 @@ class GetAnalyticOverviewResponseData {
     (insights == null ? 0 : insights.hashCode);
 
   @override
-  String toString() => 'GetAnalyticOverviewResponseData[period=$period, kpis=$kpis, series=$series, byPlatform=$byPlatform, feesCents=$feesCents, topCategories=$topCategories, topBrands=$topBrands, topItems=$topItems, byStore=$byStore, sellThrough=$sellThrough, health=$health, insights=$insights]';
+  String toString() => 'GetAnalyticOverviewResponseData[period=$period, kpis=$kpis, series=$series, byPlatform=$byPlatform, feesCents=$feesCents, cancelledCount=$cancelledCount, topCategories=$topCategories, topBrands=$topBrands, topItems=$topItems, byStore=$byStore, sellThrough=$sellThrough, health=$health, insights=$insights]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -92,6 +98,7 @@ class GetAnalyticOverviewResponseData {
       json[r'series'] = series;
       json[r'byPlatform'] = byPlatform;
       json[r'feesCents'] = feesCents;
+      json[r'cancelledCount'] = cancelledCount;
       json[r'topCategories'] = topCategories;
       json[r'topBrands'] = topBrands;
       json[r'topItems'] = topItems;
@@ -118,6 +125,9 @@ class GetAnalyticOverviewResponseData {
         feesCents: json[r'feesCents'] == null
           ? null
           : num.parse(json[r'feesCents'].toString()),
+        cancelledCount: json[r'cancelledCount'] == null
+          ? null
+          : num.parse(json[r'cancelledCount'].toString()),
         topCategories: GetAnalyticMarketplaceByPlatformResponseDataCategories.listFromJson(json[r'topCategories']),
         topBrands: GetAnalyticMarketplaceByPlatformResponseDataCategories.listFromJson(json[r'topBrands']),
         topItems: GetAnalyticMarketplaceByPlatformResponseDataTopItems.listFromJson(json[r'topItems']),

@@ -14,54 +14,54 @@ class ListNeighbourhoodsItemNextEvent {
   /// Returns a new [ListNeighbourhoodsItemNextEvent] instance.
   ListNeighbourhoodsItemNextEvent({
     @required this.id,
-    @required this.title,
     @required this.live,
-    @required this.endsAt,
     @required this.kind,
+    @required this.title,
+    @required this.endsAt,
     @required this.startsAt,
   });
 
   String id;
 
-  String title;
-
   bool live;
 
-  String endsAt;
-
   ListNeighbourhoodsItemNextEventKindEnum kind;
+
+  String title;
+
+  String endsAt;
 
   String startsAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListNeighbourhoodsItemNextEvent &&
      other.id == id &&
-     other.title == title &&
      other.live == live &&
-     other.endsAt == endsAt &&
      other.kind == kind &&
+     other.title == title &&
+     other.endsAt == endsAt &&
      other.startsAt == startsAt;
 
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
     (id == null ? 0 : id.hashCode) +
-    (title == null ? 0 : title.hashCode) +
     (live == null ? 0 : live.hashCode) +
-    (endsAt == null ? 0 : endsAt.hashCode) +
     (kind == null ? 0 : kind.hashCode) +
+    (title == null ? 0 : title.hashCode) +
+    (endsAt == null ? 0 : endsAt.hashCode) +
     (startsAt == null ? 0 : startsAt.hashCode);
 
   @override
-  String toString() => 'ListNeighbourhoodsItemNextEvent[id=$id, title=$title, live=$live, endsAt=$endsAt, kind=$kind, startsAt=$startsAt]';
+  String toString() => 'ListNeighbourhoodsItemNextEvent[id=$id, live=$live, kind=$kind, title=$title, endsAt=$endsAt, startsAt=$startsAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'id'] = id;
-      json[r'title'] = title;
       json[r'live'] = live;
-      json[r'endsAt'] = endsAt;
       json[r'kind'] = kind;
+      json[r'title'] = title;
+      json[r'endsAt'] = endsAt;
       json[r'startsAt'] = startsAt;
     return json;
   }
@@ -74,10 +74,10 @@ class ListNeighbourhoodsItemNextEvent {
       final json = value.cast<String, dynamic>();
       return ListNeighbourhoodsItemNextEvent(
         id: mapValueOfType<String>(json, r'id'),
-        title: mapValueOfType<String>(json, r'title'),
         live: mapValueOfType<bool>(json, r'live'),
-        endsAt: mapValueOfType<String>(json, r'endsAt'),
         kind: ListNeighbourhoodsItemNextEventKindEnum.fromJson(json[r'kind']),
+        title: mapValueOfType<String>(json, r'title'),
+        endsAt: mapValueOfType<String>(json, r'endsAt'),
         startsAt: mapValueOfType<String>(json, r'startsAt'),
       );
     }

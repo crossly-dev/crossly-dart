@@ -25,10 +25,15 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createCosmAttestationAnchorWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateCosmAttestationAnchorRequest] createCosmAttestationAnchorRequest (required):
+  Future<Response> createCosmAttestationAnchorWithHttpInfo(String id, CreateCosmAttestationAnchorRequest createCosmAttestationAnchorRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createCosmAttestationAnchorRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCosmAttestationAnchorRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -36,14 +41,14 @@ class COSMApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCosmAttestationAnchorRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -65,8 +70,10 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateCosmAttestationAnchorResponse> createCosmAttestationAnchor(String id,) async {
-    final response = await createCosmAttestationAnchorWithHttpInfo(id,);
+  ///
+  /// * [CreateCosmAttestationAnchorRequest] createCosmAttestationAnchorRequest (required):
+  Future<CreateCosmAttestationAnchorResponse> createCosmAttestationAnchor(String id, CreateCosmAttestationAnchorRequest createCosmAttestationAnchorRequest,) async {
+    final response = await createCosmAttestationAnchorWithHttpInfo(id, createCosmAttestationAnchorRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -85,19 +92,28 @@ class COSMApi {
   /// Refuses a BOUND item with 403. The bound flag is CHECK-derived from how the item was acquired, so the refusal cannot be bypassed by writing a different flag. One open listing per item, enforced by a unique index — otherwise the same cosmetic could be listed twice and sold to two buyers. `askBaseUnits` is a STRING of base units and must exceed 1.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCosmAuctionWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCosmAuctionRequest] createCosmAuctionRequest (required):
+  Future<Response> createCosmAuctionWithHttpInfo(CreateCosmAuctionRequest createCosmAuctionRequest,) async {
+    // Verify required params are set.
+    if (createCosmAuctionRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCosmAuctionRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/auction';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCosmAuctionRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -115,8 +131,12 @@ class COSMApi {
   /// List an owned cosmetic for COSM.
   ///
   /// Refuses a BOUND item with 403. The bound flag is CHECK-derived from how the item was acquired, so the refusal cannot be bypassed by writing a different flag. One open listing per item, enforced by a unique index — otherwise the same cosmetic could be listed twice and sold to two buyers. `askBaseUnits` is a STRING of base units and must exceed 1.
-  Future<CreateCosmAuctionResponse> createCosmAuction() async {
-    final response = await createCosmAuctionWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCosmAuctionRequest] createCosmAuctionRequest (required):
+  Future<CreateCosmAuctionResponse> createCosmAuction(CreateCosmAuctionRequest createCosmAuctionRequest,) async {
+    final response = await createCosmAuctionWithHttpInfo(createCosmAuctionRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -139,10 +159,15 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createCosmAuctionBuyWithHttpInfo(String id,) async {
+  ///
+  /// * [SubjectIdRequest] subjectIdRequest (required):
+  Future<Response> createCosmAuctionBuyWithHttpInfo(String id, SubjectIdRequest subjectIdRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (subjectIdRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectIdRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -150,14 +175,14 @@ class COSMApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = subjectIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -179,8 +204,10 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateCosmFusionResponse> createCosmAuctionBuy(String id,) async {
-    final response = await createCosmAuctionBuyWithHttpInfo(id,);
+  ///
+  /// * [SubjectIdRequest] subjectIdRequest (required):
+  Future<CreateCosmFusionResponse> createCosmAuctionBuy(String id, SubjectIdRequest subjectIdRequest,) async {
+    final response = await createCosmAuctionBuyWithHttpInfo(id, subjectIdRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -203,10 +230,15 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createCosmCosmeticBuyWithHttpInfo(String id,) async {
+  ///
+  /// * [SubjectIdRequest] subjectIdRequest (required):
+  Future<Response> createCosmCosmeticBuyWithHttpInfo(String id, SubjectIdRequest subjectIdRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (subjectIdRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectIdRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -214,14 +246,14 @@ class COSMApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = subjectIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -243,8 +275,10 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateCosmCosmeticBuyResponse> createCosmCosmeticBuy(String id,) async {
-    final response = await createCosmCosmeticBuyWithHttpInfo(id,);
+  ///
+  /// * [SubjectIdRequest] subjectIdRequest (required):
+  Future<CreateCosmCosmeticBuyResponse> createCosmCosmeticBuy(String id, SubjectIdRequest subjectIdRequest,) async {
+    final response = await createCosmCosmeticBuyWithHttpInfo(id, subjectIdRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -267,10 +301,15 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createCosmCosmeticBuyCbxWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateCosmCosmeticBuyCbxRequest] createCosmCosmeticBuyCbxRequest (required):
+  Future<Response> createCosmCosmeticBuyCbxWithHttpInfo(String id, CreateCosmCosmeticBuyCbxRequest createCosmCosmeticBuyCbxRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createCosmCosmeticBuyCbxRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCosmCosmeticBuyCbxRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -278,14 +317,14 @@ class COSMApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCosmCosmeticBuyCbxRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -307,8 +346,10 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateCosmCosmeticBuyCbxResponse> createCosmCosmeticBuyCbx(String id,) async {
-    final response = await createCosmCosmeticBuyCbxWithHttpInfo(id,);
+  ///
+  /// * [CreateCosmCosmeticBuyCbxRequest] createCosmCosmeticBuyCbxRequest (required):
+  Future<CreateCosmCosmeticBuyCbxResponse> createCosmCosmeticBuyCbx(String id, CreateCosmCosmeticBuyCbxRequest createCosmCosmeticBuyCbxRequest,) async {
+    final response = await createCosmCosmeticBuyCbxWithHttpInfo(id, createCosmCosmeticBuyCbxRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -331,10 +372,15 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createCosmCosmeticClaimWithHttpInfo(String id,) async {
+  ///
+  /// * [SubjectIdRequest] subjectIdRequest (required):
+  Future<Response> createCosmCosmeticClaimWithHttpInfo(String id, SubjectIdRequest subjectIdRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (subjectIdRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectIdRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -342,14 +388,14 @@ class COSMApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = subjectIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -371,8 +417,10 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateCosmCosmeticClaimResponse> createCosmCosmeticClaim(String id,) async {
-    final response = await createCosmCosmeticClaimWithHttpInfo(id,);
+  ///
+  /// * [SubjectIdRequest] subjectIdRequest (required):
+  Future<CreateCosmCosmeticClaimResponse> createCosmCosmeticClaim(String id, SubjectIdRequest subjectIdRequest,) async {
+    final response = await createCosmCosmeticClaimWithHttpInfo(id, subjectIdRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -395,10 +443,15 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] recipeId (required):
-  Future<Response> createCosmFusionWithHttpInfo(String recipeId,) async {
+  ///
+  /// * [SubjectIdRequest] subjectIdRequest (required):
+  Future<Response> createCosmFusionWithHttpInfo(String recipeId, SubjectIdRequest subjectIdRequest,) async {
     // Verify required params are set.
     if (recipeId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: recipeId');
+    }
+    if (subjectIdRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectIdRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -406,14 +459,14 @@ class COSMApi {
       .replaceAll('{recipeId}', recipeId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = subjectIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -435,8 +488,10 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] recipeId (required):
-  Future<CreateCosmFusionResponse> createCosmFusion(String recipeId,) async {
-    final response = await createCosmFusionWithHttpInfo(recipeId,);
+  ///
+  /// * [SubjectIdRequest] subjectIdRequest (required):
+  Future<CreateCosmFusionResponse> createCosmFusion(String recipeId, SubjectIdRequest subjectIdRequest,) async {
+    final response = await createCosmFusionWithHttpInfo(recipeId, subjectIdRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -455,19 +510,28 @@ class COSMApi {
   /// One live handle per subject, enforced by a unique index. Collecting handles is a land grab that makes the good names unavailable, not a sink. A handle is released rather than deleted when given up, so the record of who held it survives — a handle that silently changed owner is the same impersonation problem from the other direction. There is no refund on release: the COSM was burned, and refunding would mean minting.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCosmHandleWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCosmHandleRequest] createCosmHandleRequest (required):
+  Future<Response> createCosmHandleWithHttpInfo(CreateCosmHandleRequest createCosmHandleRequest,) async {
+    // Verify required params are set.
+    if (createCosmHandleRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCosmHandleRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/handles';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCosmHandleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -485,8 +549,12 @@ class COSMApi {
   /// Claim a vanity handle, burning COSM.
   ///
   /// One live handle per subject, enforced by a unique index. Collecting handles is a land grab that makes the good names unavailable, not a sink. A handle is released rather than deleted when given up, so the record of who held it survives — a handle that silently changed owner is the same impersonation problem from the other direction. There is no refund on release: the COSM was burned, and refunding would mean minting.
-  Future<CreateCosmHandleResponse> createCosmHandle() async {
-    final response = await createCosmHandleWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCosmHandleRequest] createCosmHandleRequest (required):
+  Future<CreateCosmHandleResponse> createCosmHandle(CreateCosmHandleRequest createCosmHandleRequest,) async {
+    final response = await createCosmHandleWithHttpInfo(createCosmHandleRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -505,19 +573,28 @@ class COSMApi {
   /// Returns 409 with the outstanding preconditions until COSM is transferable. Built and switched off deliberately: a withdrawal rail written in a hurry the week it is cleared is the one that ships with mistakes. THE DESTINATION IS NOT A PARAMETER. It resolves to this subject’s own VERIFIED connected wallet, because a per-request destination is how a compromised session drains a balance to somebody else’s address. Idempotent on `externalId`. The debit lands before anything is minted, so a crash leaves a recoverable state rather than tokens in a wallet with no debit behind them.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCosmWithdrawalWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCosmWithdrawalRequest] createCosmWithdrawalRequest (required):
+  Future<Response> createCosmWithdrawalWithHttpInfo(CreateCosmWithdrawalRequest createCosmWithdrawalRequest,) async {
+    // Verify required params are set.
+    if (createCosmWithdrawalRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCosmWithdrawalRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/withdrawals';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCosmWithdrawalRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -535,8 +612,12 @@ class COSMApi {
   /// Request a withdrawal to your own proven wallet. REFUSES today.
   ///
   /// Returns 409 with the outstanding preconditions until COSM is transferable. Built and switched off deliberately: a withdrawal rail written in a hurry the week it is cleared is the one that ships with mistakes. THE DESTINATION IS NOT A PARAMETER. It resolves to this subject’s own VERIFIED connected wallet, because a per-request destination is how a compromised session drains a balance to somebody else’s address. Idempotent on `externalId`. The debit lands before anything is minted, so a crash leaves a recoverable state rather than tokens in a wallet with no debit behind them.
-  Future<CreateCosmWithdrawalResponse> createCosmWithdrawal() async {
-    final response = await createCosmWithdrawalWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCosmWithdrawalRequest] createCosmWithdrawalRequest (required):
+  Future<CreateCosmWithdrawalResponse> createCosmWithdrawal(CreateCosmWithdrawalRequest createCosmWithdrawalRequest,) async {
+    final response = await createCosmWithdrawalWithHttpInfo(createCosmWithdrawalRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -555,19 +636,25 @@ class COSMApi {
   /// The COSM paid for a handle was BURNED, so there is nothing to give back — refunding would mean minting, which no support flow should be able to do. Say that in the UI before calling this; a user who expects a refund will read silence as a bug. The handle returns to the pool and can be claimed by anyone, including somebody else, so releasing is not a way to park one. Returns `released: false` when the subject held none.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> deleteCosmHandleWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [DeleteCosmHandleRequest] deleteCosmHandleRequest:
+  Future<Response> deleteCosmHandleWithHttpInfo({ DeleteCosmHandleRequest deleteCosmHandleRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/handles';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = deleteCosmHandleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -585,8 +672,12 @@ class COSMApi {
   /// Release a handle. NOTHING IS REFUNDED.
   ///
   /// The COSM paid for a handle was BURNED, so there is nothing to give back — refunding would mean minting, which no support flow should be able to do. Say that in the UI before calling this; a user who expects a refund will read silence as a bug. The handle returns to the pool and can be claimed by anyone, including somebody else, so releasing is not a way to park one. Returns `released: false` when the subject held none.
-  Future<DeleteCosmHandleResponse> deleteCosmHandle() async {
-    final response = await deleteCosmHandleWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [DeleteCosmHandleRequest] deleteCosmHandleRequest:
+  Future<DeleteCosmHandleResponse> deleteCosmHandle({ DeleteCosmHandleRequest deleteCosmHandleRequest, }) async {
+    final response = await deleteCosmHandleWithHttpInfo( deleteCosmHandleRequest: deleteCosmHandleRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -609,7 +700,9 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] listingId (required):
-  Future<Response> deleteCosmPegWithHttpInfo(String listingId,) async {
+  ///
+  /// * [DeleteCosmPegRequest] deleteCosmPegRequest:
+  Future<Response> deleteCosmPegWithHttpInfo(String listingId, { DeleteCosmPegRequest deleteCosmPegRequest, }) async {
     // Verify required params are set.
     if (listingId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: listingId');
@@ -620,14 +713,14 @@ class COSMApi {
       .replaceAll('{listingId}', listingId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = deleteCosmPegRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -649,8 +742,10 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] listingId (required):
-  Future<DeleteCosmPegResponse> deleteCosmPeg(String listingId,) async {
-    final response = await deleteCosmPegWithHttpInfo(listingId,);
+  ///
+  /// * [DeleteCosmPegRequest] deleteCosmPegRequest:
+  Future<DeleteCosmPegResponse> deleteCosmPeg(String listingId, { DeleteCosmPegRequest deleteCosmPegRequest, }) async {
+    final response = await deleteCosmPegWithHttpInfo(listingId,  deleteCosmPegRequest: deleteCosmPegRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -673,10 +768,15 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getCosmAttestationProofWithHttpInfo(String id,) async {
+  ///
+  /// * [String] subjectId (required):
+  Future<Response> getCosmAttestationProofWithHttpInfo(String id, String subjectId,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (subjectId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectId');
     }
 
     // ignore: prefer_const_declarations
@@ -689,6 +789,8 @@ class COSMApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'subjectId', subjectId));
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -713,8 +815,10 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetCosmAttestationProofResponse> getCosmAttestationProof(String id,) async {
-    final response = await getCosmAttestationProofWithHttpInfo(id,);
+  ///
+  /// * [String] subjectId (required):
+  Future<GetCosmAttestationProofResponse> getCosmAttestationProof(String id, String subjectId,) async {
+    final response = await getCosmAttestationProofWithHttpInfo(id, subjectId,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -783,7 +887,16 @@ class COSMApi {
   /// Balances are STRINGS of base units, and COSM has six decimals — divide by 1e6 to display. They are strings because a JSON number loses precision past 2^53, which is only about nine billion COSM: it would work in testing and corrupt balances at scale. `taper` is the emission step currently in force, which depends on lifetime supply rather than on anything about this subject — two sellers earning the same week always see the same taper.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getCosmBalanceWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] subjectId (required):
+  Future<Response> getCosmBalanceWithHttpInfo(String subjectId,) async {
+    // Verify required params are set.
+    if (subjectId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectId');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/balance';
 
@@ -793,6 +906,8 @@ class COSMApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'subjectId', subjectId));
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -813,8 +928,12 @@ class COSMApi {
   /// A subject's COSM balance and the earn rate in force.
   ///
   /// Balances are STRINGS of base units, and COSM has six decimals — divide by 1e6 to display. They are strings because a JSON number loses precision past 2^53, which is only about nine billion COSM: it would work in testing and corrupt balances at scale. `taper` is the emission step currently in force, which depends on lifetime supply rather than on anything about this subject — two sellers earning the same week always see the same taper.
-  Future<GetCosmBalanceResponse> getCosmBalance() async {
-    final response = await getCosmBalanceWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] subjectId (required):
+  Future<GetCosmBalanceResponse> getCosmBalance(String subjectId,) async {
+    final response = await getCosmBalanceWithHttpInfo(subjectId,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -833,7 +952,16 @@ class COSMApi {
   /// A quote, priced with the SAME functions the charge uses, so the figure shown is the figure taken. Half of the fee BURNS and half moves to the market pool as a tax; the two always sum to the total exactly, because the split is applied in cents and the remainder is handed to the pool rather than derived from the complementary basis points. A pure burn would make the employee a deflation lever and nothing else; a pure transfer would make it a tax with no sink. Reads nothing and charges nothing — safe to call on every keystroke.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getCosmEmployeeFeeQuoteWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [num] totalCents (required):
+  Future<Response> getCosmEmployeeFeeQuoteWithHttpInfo(num totalCents,) async {
+    // Verify required params are set.
+    if (totalCents == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: totalCents');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/employee/fee-quote';
 
@@ -843,6 +971,8 @@ class COSMApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'totalCents', totalCents));
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -863,8 +993,12 @@ class COSMApi {
   /// What one shop-employee conversation will cost, in COSM.
   ///
   /// A quote, priced with the SAME functions the charge uses, so the figure shown is the figure taken. Half of the fee BURNS and half moves to the market pool as a tax; the two always sum to the total exactly, because the split is applied in cents and the remainder is handed to the pool rather than derived from the complementary basis points. A pure burn would make the employee a deflation lever and nothing else; a pure transfer would make it a tax with no sink. Reads nothing and charges nothing — safe to call on every keystroke.
-  Future<GetCosmEmployeeFeeQuoteResponse> getCosmEmployeeFeeQuote() async {
-    final response = await getCosmEmployeeFeeQuoteWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [num] totalCents (required):
+  Future<GetCosmEmployeeFeeQuoteResponse> getCosmEmployeeFeeQuote(num totalCents,) async {
+    final response = await getCosmEmployeeFeeQuoteWithHttpInfo(totalCents,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -947,7 +1081,16 @@ class COSMApi {
   /// The figure every stake-exclusive grant is decided on, readable on its own so a UI can show progress rather than only reporting failure at claim time. LONGEST CONTINUOUS active stake — a gap resets it, and a cooling stake does not count.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getCosmStakeTenureWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] subjectId (required):
+  Future<Response> getCosmStakeTenureWithHttpInfo(String subjectId,) async {
+    // Verify required params are set.
+    if (subjectId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectId');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/stake-tenure';
 
@@ -957,6 +1100,8 @@ class COSMApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'subjectId', subjectId));
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -977,8 +1122,12 @@ class COSMApi {
   /// How long a subject has held a stake continuously, in days.
   ///
   /// The figure every stake-exclusive grant is decided on, readable on its own so a UI can show progress rather than only reporting failure at claim time. LONGEST CONTINUOUS active stake — a gap resets it, and a cooling stake does not count.
-  Future<GetCosmStakeTenureResponse> getCosmStakeTenure() async {
-    final response = await getCosmStakeTenureWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] subjectId (required):
+  Future<GetCosmStakeTenureResponse> getCosmStakeTenure(String subjectId,) async {
+    final response = await getCosmStakeTenureWithHttpInfo(subjectId,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1047,7 +1196,15 @@ class COSMApi {
   /// Two claims become verifiable here. `cosm_emission` commits an epoch’s activity claims, so anybody can confirm emission never exceeded the sum of committed real activity — and every input is in the leaf, so the payout arithmetic can be rechecked, not just membership. `cbx_liability` commits every balance, which is the half of proof-of-reserve usually hand-waved. READ `anchoredAt` BEFORE RELYING ON A ROOT. Null means the commitment is computed and stored but NOT yet on chain — which makes it a row we could edit, so it proves nothing to somebody who does not already trust us. `totalBaseUnits` lets you check the sum without rebuilding the tree.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listCosmAttestationsWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] kind:
+  ///
+  /// * [num] limit:
+  Future<Response> listCosmAttestationsWithHttpInfo({ String kind, num limit, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/attestations';
 
@@ -1057,6 +1214,13 @@ class COSMApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (kind != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'kind', kind));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -1077,8 +1241,14 @@ class COSMApi {
   /// Published Merkle commitments. What you can check instead of trusting us.
   ///
   /// Two claims become verifiable here. `cosm_emission` commits an epoch’s activity claims, so anybody can confirm emission never exceeded the sum of committed real activity — and every input is in the leaf, so the payout arithmetic can be rechecked, not just membership. `cbx_liability` commits every balance, which is the half of proof-of-reserve usually hand-waved. READ `anchoredAt` BEFORE RELYING ON A ROOT. Null means the commitment is computed and stored but NOT yet on chain — which makes it a row we could edit, so it proves nothing to somebody who does not already trust us. `totalBaseUnits` lets you check the sum without rebuilding the tree.
-  Future<ListCosmAttestationsResponse> listCosmAttestations() async {
-    final response = await listCosmAttestationsWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] kind:
+  ///
+  /// * [num] limit:
+  Future<ListCosmAttestationsResponse> listCosmAttestations({ String kind, num limit, }) async {
+    final response = await listCosmAttestationsWithHttpInfo( kind: kind, limit: limit, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1097,7 +1267,13 @@ class COSMApi {
   /// A COSM-denominated peer market: buyers pay COSM, sellers receive COSM, and the 8% fee BURNS. It is not a cash market — a cash resale market for COSM-bought items would reintroduce the arbitrage between a fixed COSM price and a floating market price. `feeBaseUnits` was quoted when the listing was created and is held, because a fee recomputed at sale time is a quote nobody can rely on.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listCosmAuctionWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] cosmeticId:
+  Future<Response> listCosmAuctionWithHttpInfo({ String cosmeticId, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/auction';
 
@@ -1107,6 +1283,10 @@ class COSMApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (cosmeticId != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'cosmeticId', cosmeticId));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -1127,8 +1307,12 @@ class COSMApi {
   /// Open auction listings, priced in COSM.
   ///
   /// A COSM-denominated peer market: buyers pay COSM, sellers receive COSM, and the 8% fee BURNS. It is not a cash market — a cash resale market for COSM-bought items would reintroduce the arbitrage between a fixed COSM price and a floating market price. `feeBaseUnits` was quoted when the listing was created and is held, because a fee recomputed at sale time is a quote nobody can rely on.
-  Future<ListCosmAuctionResponse> listCosmAuction() async {
-    final response = await listCosmAuctionWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] cosmeticId:
+  Future<ListCosmAuctionResponse> listCosmAuction({ String cosmeticId, }) async {
+    final response = await listCosmAuctionWithHttpInfo( cosmeticId: cosmeticId, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1147,7 +1331,15 @@ class COSMApi {
   /// Tiers are DISJOINT and no SKU carries two prices: `premium` is cash only, `earned` is COSM only, `stake_exclusive` cannot be bought at any price in any currency. That is not a presentation choice — pricing one SKU in both currencies would expose a fixed COSM price to a floating market price, which is free money in the gap and hands limited editions to whoever automates it. `priceCents` is set only on premium, `priceBaseUnits` only on earned.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listCosmCosmeticsWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tier:
+  ///
+  /// * [String] slot:
+  Future<Response> listCosmCosmeticsWithHttpInfo({ String tier, String slot, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/cosmetics';
 
@@ -1157,6 +1349,13 @@ class COSMApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (tier != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'tier', tier));
+    }
+    if (slot != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'slot', slot));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -1177,8 +1376,14 @@ class COSMApi {
   /// The cosmetics catalogue.
   ///
   /// Tiers are DISJOINT and no SKU carries two prices: `premium` is cash only, `earned` is COSM only, `stake_exclusive` cannot be bought at any price in any currency. That is not a presentation choice — pricing one SKU in both currencies would expose a fixed COSM price to a floating market price, which is free money in the gap and hands limited editions to whoever automates it. `priceCents` is set only on premium, `priceBaseUnits` only on earned.
-  Future<ListCosmCosmeticsResponse> listCosmCosmetics() async {
-    final response = await listCosmCosmeticsWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tier:
+  ///
+  /// * [String] slot:
+  Future<ListCosmCosmeticsResponse> listCosmCosmetics({ String tier, String slot, }) async {
+    final response = await listCosmCosmeticsWithHttpInfo( tier: tier, slot: slot, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1247,7 +1452,16 @@ class COSMApi {
   /// `bound` is derived from how it was acquired and is enforced by a database CHECK, not set by hand: a stake-exclusive grant and a make-good are bound forever, everything else trades. Bound items cannot be listed on the auction house or used as a fusion input. `editionNumber` identifies the ITEM and travels with it through a sale, because a reissued #7 would falsify every scarcity claim a market has priced.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listCosmInventoryWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] subjectId (required):
+  Future<Response> listCosmInventoryWithHttpInfo(String subjectId,) async {
+    // Verify required params are set.
+    if (subjectId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectId');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/inventory';
 
@@ -1257,6 +1471,8 @@ class COSMApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'subjectId', subjectId));
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -1277,8 +1493,12 @@ class COSMApi {
   /// Cosmetics a subject holds.
   ///
   /// `bound` is derived from how it was acquired and is enforced by a database CHECK, not set by hand: a stake-exclusive grant and a make-good are bound forever, everything else trades. Bound items cannot be listed on the auction house or used as a fusion input. `editionNumber` identifies the ITEM and travels with it through a sale, because a reissued #7 would falsify every scarcity claim a market has priced.
-  Future<ListCosmInventoryResponse> listCosmInventory() async {
-    final response = await listCosmInventoryWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] subjectId (required):
+  Future<ListCosmInventoryResponse> listCosmInventory(String subjectId,) async {
+    final response = await listCosmInventoryWithHttpInfo(subjectId,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1297,7 +1517,16 @@ class COSMApi {
   /// A peg holds a CBX ask at a dollar target. `lastReason` says what the last cycle did: repriced, no_rate, below_threshold, clamped_floor, clamped_ceiling or clamped_change. A seller asking why their price has not moved deserves an answer that is not “it should have”. The repricer reads a 24h MINIMUM rate, never spot — tracking spot would let somebody pump CBX, watch the ask drop, and pay with cheaply bought tokens.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listCosmPegsWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] sellerUserId (required):
+  Future<Response> listCosmPegsWithHttpInfo(String sellerUserId,) async {
+    // Verify required params are set.
+    if (sellerUserId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: sellerUserId');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/pegs';
 
@@ -1307,6 +1536,8 @@ class COSMApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'sellerUserId', sellerUserId));
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -1327,8 +1558,12 @@ class COSMApi {
   /// CBX-pegged listings and why each last moved.
   ///
   /// A peg holds a CBX ask at a dollar target. `lastReason` says what the last cycle did: repriced, no_rate, below_threshold, clamped_floor, clamped_ceiling or clamped_change. A seller asking why their price has not moved deserves an answer that is not “it should have”. The repricer reads a 24h MINIMUM rate, never spot — tracking spot would let somebody pump CBX, watch the ask drop, and pay with cheaply bought tokens.
-  Future<ListCosmPegsResponse> listCosmPegs() async {
-    final response = await listCosmPegsWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] sellerUserId (required):
+  Future<ListCosmPegsResponse> listCosmPegs(String sellerUserId,) async {
+    final response = await listCosmPegsWithHttpInfo(sellerUserId,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1447,7 +1682,16 @@ class COSMApi {
   /// Owning a cosmetic is what permits setting the room value it claims. Values no SKU claims — the stock walls, floors and themes — are free and are not listed here. Paint a picker from this rather than discovering a refusal on submit: the redecorate endpoint returns the locked items by name so a swatch can be greyed out instead.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listCosmUnlocksWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] subjectId (required):
+  Future<Response> listCosmUnlocksWithHttpInfo(String subjectId,) async {
+    // Verify required params are set.
+    if (subjectId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectId');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/unlocks';
 
@@ -1457,6 +1701,8 @@ class COSMApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'subjectId', subjectId));
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -1477,8 +1723,12 @@ class COSMApi {
   /// Which spatial cosmetic values this subject may apply.
   ///
   /// Owning a cosmetic is what permits setting the room value it claims. Values no SKU claims — the stock walls, floors and themes — are free and are not listed here. Paint a picker from this rather than discovering a refusal on submit: the redecorate endpoint returns the locked items by name so a swatch can be greyed out instead.
-  Future<ListCosmUnlocksResponse> listCosmUnlocks() async {
-    final response = await listCosmUnlocksWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] subjectId (required):
+  Future<ListCosmUnlocksResponse> listCosmUnlocks(String subjectId,) async {
+    final response = await listCosmUnlocksWithHttpInfo(subjectId,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1497,7 +1747,16 @@ class COSMApi {
   /// COSM does not leave the platform yet. `open` is false and `outstanding` lists the preconditions still to be met: an audited minter, a securities opinion, a money-transmission review, and the emission invariant proven under real volume. None of them has a date, so do not present one. The endpoint exists so a client can show that state honestly rather than hiding the feature and surprising somebody later.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listCosmWithdrawalsWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] subjectId (required):
+  Future<Response> listCosmWithdrawalsWithHttpInfo(String subjectId,) async {
+    // Verify required params are set.
+    if (subjectId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectId');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/withdrawals';
 
@@ -1507,6 +1766,8 @@ class COSMApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'subjectId', subjectId));
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -1527,8 +1788,12 @@ class COSMApi {
   /// Withdrawal history, and whether withdrawals are open at all.
   ///
   /// COSM does not leave the platform yet. `open` is false and `outstanding` lists the preconditions still to be met: an audited minter, a securities opinion, a money-transmission review, and the emission invariant proven under real volume. None of them has a date, so do not present one. The endpoint exists so a client can show that state honestly rather than hiding the feature and surprising somebody later.
-  Future<ListCosmWithdrawalsResponse> listCosmWithdrawals() async {
-    final response = await listCosmWithdrawalsWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] subjectId (required):
+  Future<ListCosmWithdrawalsResponse> listCosmWithdrawals(String subjectId,) async {
+    final response = await listCosmWithdrawalsWithHttpInfo(subjectId,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1551,10 +1816,15 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateCosmCosmeticUnlockWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateCosmCosmeticUnlockRequest] updateCosmCosmeticUnlockRequest (required):
+  Future<Response> updateCosmCosmeticUnlockWithHttpInfo(String id, UpdateCosmCosmeticUnlockRequest updateCosmCosmeticUnlockRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updateCosmCosmeticUnlockRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateCosmCosmeticUnlockRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -1562,14 +1832,14 @@ class COSMApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateCosmCosmeticUnlockRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1591,8 +1861,10 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<UpdateCosmCosmeticUnlockResponse> updateCosmCosmeticUnlock(String id,) async {
-    final response = await updateCosmCosmeticUnlockWithHttpInfo(id,);
+  ///
+  /// * [UpdateCosmCosmeticUnlockRequest] updateCosmCosmeticUnlockRequest (required):
+  Future<UpdateCosmCosmeticUnlockResponse> updateCosmCosmeticUnlock(String id, UpdateCosmCosmeticUnlockRequest updateCosmCosmeticUnlockRequest,) async {
+    final response = await updateCosmCosmeticUnlockWithHttpInfo(id, updateCosmCosmeticUnlockRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1611,19 +1883,28 @@ class COSMApi {
   /// Holds a CBX ask at a dollar target, repriced hourly against a 24h MINIMUM rate. Three bounds, each for a different failure: `maxChangeBps` stops one bad reading posting an absurd ask (it converges over cycles instead), `floorBaseUnits` and `ceilingBaseUnits` are YOUR limits so a sustained real move never posts a price you did not consider, and `minChangeBps` stops the ask being rewritten for a fraction of a percent. Accepting CBX means holding CBX. The peg protects the dollar value of the ASK; it cannot protect the value of tokens once you have them.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateCosmPegWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateCosmPegRequest] updateCosmPegRequest (required):
+  Future<Response> updateCosmPegWithHttpInfo(UpdateCosmPegRequest updateCosmPegRequest,) async {
+    // Verify required params are set.
+    if (updateCosmPegRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateCosmPegRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/pegs';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateCosmPegRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1641,8 +1922,12 @@ class COSMApi {
   /// Set or update a CBX price peg. OFF unless you turn it on.
   ///
   /// Holds a CBX ask at a dollar target, repriced hourly against a 24h MINIMUM rate. Three bounds, each for a different failure: `maxChangeBps` stops one bad reading posting an absurd ask (it converges over cycles instead), `floorBaseUnits` and `ceilingBaseUnits` are YOUR limits so a sustained real move never posts a price you did not consider, and `minChangeBps` stops the ask being rewritten for a fraction of a percent. Accepting CBX means holding CBX. The peg protects the dollar value of the ASK; it cannot protect the value of tokens once you have them.
-  Future<UpdateCosmPegResponse> updateCosmPeg() async {
-    final response = await updateCosmPegWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateCosmPegRequest] updateCosmPegRequest (required):
+  Future<UpdateCosmPegResponse> updateCosmPeg(UpdateCosmPegRequest updateCosmPegRequest,) async {
+    final response = await updateCosmPegWithHttpInfo(updateCosmPegRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

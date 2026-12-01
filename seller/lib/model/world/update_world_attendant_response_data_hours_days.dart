@@ -22,19 +22,19 @@ class UpdateWorldAttendantResponseDataHoursDays {
     this.n6,
   });
 
-  OpenClose n0;
+  OpenClose2 n0;
 
-  OpenClose n1;
+  OpenClose2 n1;
 
-  OpenClose n2;
+  OpenClose2 n2;
 
-  OpenClose n3;
+  OpenClose2 n3;
 
-  OpenClose n4;
+  OpenClose2 n4;
 
-  OpenClose n5;
+  OpenClose2 n5;
 
-  OpenClose n6;
+  OpenClose2 n6;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateWorldAttendantResponseDataHoursDays &&
@@ -93,13 +93,13 @@ class UpdateWorldAttendantResponseDataHoursDays {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return UpdateWorldAttendantResponseDataHoursDays(
-        n0: OpenClose.fromJson(json[r'0']),
-        n1: OpenClose.fromJson(json[r'1']),
-        n2: OpenClose.fromJson(json[r'2']),
-        n3: OpenClose.fromJson(json[r'3']),
-        n4: OpenClose.fromJson(json[r'4']),
-        n5: OpenClose.fromJson(json[r'5']),
-        n6: OpenClose.fromJson(json[r'6']),
+        n0: OpenClose2.fromJson(json[r'0']),
+        n1: OpenClose2.fromJson(json[r'1']),
+        n2: OpenClose2.fromJson(json[r'2']),
+        n3: OpenClose2.fromJson(json[r'3']),
+        n4: OpenClose2.fromJson(json[r'4']),
+        n5: OpenClose2.fromJson(json[r'5']),
+        n6: OpenClose2.fromJson(json[r'6']),
       );
     }
     return null;

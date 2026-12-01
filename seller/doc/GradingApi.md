@@ -18,6 +18,7 @@ Method | HTTP request | Description
 [**createVaultMarketGradingOrderPay**](GradingApi.md#createvaultmarketgradingorderpay) | **POST** /v1/vault-markets/grading/orders/{id}/pay | Pay for a draft submission. savedCard: true charges your saved card (paid, or requires_action with a client secret for 3-D Secure). Full-access token and Idempotency-Key required.
 [**createVaultMarketGradingOrderPayConfirm**](GradingApi.md#createvaultmarketgradingorderpayconfirm) | **POST** /v1/vault-markets/grading/orders/{id}/pay/confirm | After a 3-D Secure step or a card form: confirm the PaymentIntent with Stripe and mark the submission paid.
 [**getGradingPriceBook**](GradingApi.md#getgradingpricebook) | **GET** /v1/grading/price-book | The grading price book: every grader, its services (per-card price, minimum cards, max declared value, turnaround) and add-ons, plus Crossly handling. The same data the dashboard prices from.
+[**getGradingSetting**](GradingApi.md#getgradingsetting) | **GET** /v1/grading/settings | Your grading defaults: defaultGrader (null = ask each time), defaultMissMode (roll_over | release, if a run does not fill), defaultReturnMode (always vault: every graded card goes into your vault) and defaultPrescreen.
 [**getGradingWorth**](GradingApi.md#getgradingworth) | **GET** /v1/grading/worth/{inventoryItemId} | Worth grading? Raw value vs what each grade is worth at each grader, against the cost. Never predicts the grade.
 [**getVaultMarketGradingOrder**](GradingApi.md#getvaultmarketgradingorder) | **GET** /v1/vault-markets/grading/orders/{id} | One grading submission: its timeline, every card with its grade, cert number and photos, the costs and the tracking.
 [**listGradingRateCard**](GradingApi.md#listgradingratecard) | **GET** /v1/grading/rate-card | Every grader and tier Crossly can send to, with the per-card price in cents (null = paused at the grader).
@@ -25,10 +26,11 @@ Method | HTTP request | Description
 [**listGradingSubmissions**](GradingApi.md#listgradingsubmissions) | **GET** /v1/grading/submissions | Your cards out for grading (runs and Direct), newest first. active=1 keeps only the ones still in flight.
 [**listVaultMarketGradingCandidates**](GradingApi.md#listvaultmarketgradingcandidates) | **GET** /v1/vault-markets/grading/candidates | What you can send to grading: raw units already in your vault and inventory items, each with a declared value to start from and the reason when one cannot go.
 [**listVaultMarketGradingOrders**](GradingApi.md#listvaultmarketgradingorders) | **GET** /v1/vault-markets/grading/orders | Your grading submissions, newest first. Filter by status, active, grader, tier and dates; q searches the number, card names and cert numbers.
+[**updateGradingSetting**](GradingApi.md#updategradingsetting) | **PUT** /v1/grading/settings | Change your grading defaults (any of defaultGrader, defaultMissMode, defaultPrescreen; defaultReturnMode is always vault, and an old \"return\" is saved as vault). Logged to Activity. Returns the saved defaults.
 
 
 # **createGradingRunReserve**
-> IdResponse createGradingRunReserve(id)
+> IdResponse createGradingRunReserve(id, createGradingRunReserveRequest)
 
 Hold a slot in a Grading Run. Free now; charged on your saved card only if the run locks. Full-access token and Idempotency-Key required.
 
@@ -44,9 +46,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = GradingApi();
 final id = id_example; // String | 
+final createGradingRunReserveRequest = CreateGradingRunReserveRequest(); // CreateGradingRunReserveRequest | 
 
 try {
-    final result = api_instance.createGradingRunReserve(id);
+    final result = api_instance.createGradingRunReserve(id, createGradingRunReserveRequest);
     print(result);
 } catch (e) {
     print('Exception when calling GradingApi->createGradingRunReserve: $e\n');
@@ -58,6 +61,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createGradingRunReserveRequest** | **CreateGradingRunReserveRequest**|  | [optional] 
 
 ### Return type
 
@@ -69,7 +73,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -122,7 +126,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createGradingSubmissionShipped**
-> OkResponse createGradingSubmissionShipped(id)
+> OkResponse createGradingSubmissionShipped(id, createGradingSubmissionShippedRequest)
 
 Say you mailed a charged card to the hub, with optional tracking.
 
@@ -138,9 +142,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = GradingApi();
 final id = id_example; // String | 
+final createGradingSubmissionShippedRequest = CreateGradingSubmissionShippedRequest(); // CreateGradingSubmissionShippedRequest | 
 
 try {
-    final result = api_instance.createGradingSubmissionShipped(id);
+    final result = api_instance.createGradingSubmissionShipped(id, createGradingSubmissionShippedRequest);
     print(result);
 } catch (e) {
     print('Exception when calling GradingApi->createGradingSubmissionShipped: $e\n');
@@ -152,6 +157,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createGradingSubmissionShippedRequest** | **CreateGradingSubmissionShippedRequest**|  | [optional] 
 
 ### Return type
 
@@ -163,13 +169,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createGradingVerifyCert**
-> CreateGradingVerifyCertResponse createGradingVerifyCert()
+> CreateGradingVerifyCertResponse createGradingVerifyCert(createGradingVerifyCertRequest)
 
 Look a cert number up with its grader. found=false when the grader has no record.
 
@@ -184,9 +190,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = GradingApi();
+final createGradingVerifyCertRequest = CreateGradingVerifyCertRequest(); // CreateGradingVerifyCertRequest | 
 
 try {
-    final result = api_instance.createGradingVerifyCert();
+    final result = api_instance.createGradingVerifyCert(createGradingVerifyCertRequest);
     print(result);
 } catch (e) {
     print('Exception when calling GradingApi->createGradingVerifyCert: $e\n');
@@ -194,7 +201,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createGradingVerifyCertRequest** | **CreateGradingVerifyCertRequest**|  | [optional] 
 
 ### Return type
 
@@ -206,13 +216,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketGradingOrder**
-> CreateVaultMarketGradingOrderResponse createVaultMarketGradingOrder()
+> CreateVaultMarketGradingOrderResponse createVaultMarketGradingOrder(createVaultMarketGradingOrderRequest)
 
 Start a grading submission: cards (vault units or inventory items) to one grader at one service. Priced from the price book; vault units are held. Nothing is charged until you pay.
 
@@ -227,9 +237,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = GradingApi();
+final createVaultMarketGradingOrderRequest = CreateVaultMarketGradingOrderRequest(); // CreateVaultMarketGradingOrderRequest | 
 
 try {
-    final result = api_instance.createVaultMarketGradingOrder();
+    final result = api_instance.createVaultMarketGradingOrder(createVaultMarketGradingOrderRequest);
     print(result);
 } catch (e) {
     print('Exception when calling GradingApi->createVaultMarketGradingOrder: $e\n');
@@ -237,7 +248,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketGradingOrderRequest** | **CreateVaultMarketGradingOrderRequest**|  | [optional] 
 
 ### Return type
 
@@ -249,7 +263,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -302,7 +316,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketGradingOrderPay**
-> CreateVaultMarketGradingOrderPayResponse createVaultMarketGradingOrderPay(id)
+> CreateVaultMarketGradingOrderPayResponse createVaultMarketGradingOrderPay(id, createVaultMarketGradingOrderPayRequest)
 
 Pay for a draft submission. savedCard: true charges your saved card (paid, or requires_action with a client secret for 3-D Secure). Full-access token and Idempotency-Key required.
 
@@ -318,9 +332,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = GradingApi();
 final id = id_example; // String | 
+final createVaultMarketGradingOrderPayRequest = CreateVaultMarketGradingOrderPayRequest(); // CreateVaultMarketGradingOrderPayRequest | 
 
 try {
-    final result = api_instance.createVaultMarketGradingOrderPay(id);
+    final result = api_instance.createVaultMarketGradingOrderPay(id, createVaultMarketGradingOrderPayRequest);
     print(result);
 } catch (e) {
     print('Exception when calling GradingApi->createVaultMarketGradingOrderPay: $e\n');
@@ -332,6 +347,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultMarketGradingOrderPayRequest** | **CreateVaultMarketGradingOrderPayRequest**|  | [optional] 
 
 ### Return type
 
@@ -343,13 +359,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketGradingOrderPayConfirm**
-> StatusResponse createVaultMarketGradingOrderPayConfirm(id)
+> StatusResponse createVaultMarketGradingOrderPayConfirm(id, createVaultMarketGradingOrderPayConfirmRequest)
 
 After a 3-D Secure step or a card form: confirm the PaymentIntent with Stripe and mark the submission paid.
 
@@ -365,9 +381,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = GradingApi();
 final id = id_example; // String | 
+final createVaultMarketGradingOrderPayConfirmRequest = CreateVaultMarketGradingOrderPayConfirmRequest(); // CreateVaultMarketGradingOrderPayConfirmRequest | 
 
 try {
-    final result = api_instance.createVaultMarketGradingOrderPayConfirm(id);
+    final result = api_instance.createVaultMarketGradingOrderPayConfirm(id, createVaultMarketGradingOrderPayConfirmRequest);
     print(result);
 } catch (e) {
     print('Exception when calling GradingApi->createVaultMarketGradingOrderPayConfirm: $e\n');
@@ -379,6 +396,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultMarketGradingOrderPayConfirmRequest** | **CreateVaultMarketGradingOrderPayConfirmRequest**|  | [optional] 
 
 ### Return type
 
@@ -390,7 +408,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -426,6 +444,49 @@ This endpoint does not need any parameter.
 ### Return type
 
 **GetGradingPriceBookResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getGradingSetting**
+> GetGradingSettingResponse getGradingSetting()
+
+Your grading defaults: defaultGrader (null = ask each time), defaultMissMode (roll_over | release, if a run does not fill), defaultReturnMode (always vault: every graded card goes into your vault) and defaultPrescreen.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = GradingApi();
+
+try {
+    final result = api_instance.getGradingSetting();
+    print(result);
+} catch (e) {
+    print('Exception when calling GradingApi->getGradingSetting: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetGradingSettingResponse**
 
 ### Authorization
 
@@ -666,7 +727,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listVaultMarketGradingCandidates**
-> ListVaultMarketGradingCandidatesResponse listVaultMarketGradingCandidates()
+> ListVaultMarketGradingCandidatesResponse listVaultMarketGradingCandidates(q)
 
 What you can send to grading: raw units already in your vault and inventory items, each with a declared value to start from and the reason when one cannot go.
 
@@ -681,9 +742,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = GradingApi();
+final q = q_example; // String | 
 
 try {
-    final result = api_instance.listVaultMarketGradingCandidates();
+    final result = api_instance.listVaultMarketGradingCandidates(q);
     print(result);
 } catch (e) {
     print('Exception when calling GradingApi->listVaultMarketGradingCandidates: $e\n');
@@ -691,7 +753,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **String**|  | [optional] 
 
 ### Return type
 
@@ -709,7 +774,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listVaultMarketGradingOrders**
-> ListVaultMarketGradingOrdersResponse listVaultMarketGradingOrders()
+> ListVaultMarketGradingOrdersResponse listVaultMarketGradingOrders(status, active, grader, tier, q, from, to, limit, offset)
 
 Your grading submissions, newest first. Filter by status, active, grader, tier and dates; q searches the number, card names and cert numbers.
 
@@ -724,9 +789,18 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = GradingApi();
+final status = status_example; // String | 
+final active = active_example; // String | 
+final grader = grader_example; // String | 
+final tier = tier_example; // String | 
+final q = q_example; // String | 
+final from = from_example; // String | 
+final to = to_example; // String | 
+final limit = 8.14; // num | 
+final offset = 8.14; // num | 
 
 try {
-    final result = api_instance.listVaultMarketGradingOrders();
+    final result = api_instance.listVaultMarketGradingOrders(status, active, grader, tier, q, from, to, limit, offset);
     print(result);
 } catch (e) {
     print('Exception when calling GradingApi->listVaultMarketGradingOrders: $e\n');
@@ -734,7 +808,18 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **String**|  | [optional] 
+ **active** | **String**|  | [optional] 
+ **grader** | **String**|  | [optional] 
+ **tier** | **String**|  | [optional] 
+ **q** | **String**|  | [optional] 
+ **from** | **String**|  | [optional] 
+ **to** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
+ **offset** | **num**|  | [optional] 
 
 ### Return type
 
@@ -747,6 +832,53 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateGradingSetting**
+> GetGradingSettingResponse updateGradingSetting(updateGradingSettingRequest)
+
+Change your grading defaults (any of defaultGrader, defaultMissMode, defaultPrescreen; defaultReturnMode is always vault, and an old \"return\" is saved as vault). Logged to Activity. Returns the saved defaults.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = GradingApi();
+final updateGradingSettingRequest = UpdateGradingSettingRequest(); // UpdateGradingSettingRequest | 
+
+try {
+    final result = api_instance.updateGradingSetting(updateGradingSettingRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling GradingApi->updateGradingSetting: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateGradingSettingRequest** | **UpdateGradingSettingRequest**|  | [optional] 
+
+### Return type
+
+**GetGradingSettingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

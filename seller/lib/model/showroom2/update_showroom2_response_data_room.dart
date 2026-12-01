@@ -126,17 +126,17 @@ class UpdateShowroom2ResponseDataRoomSizeEnum {
   String toJson() => value;
 
   static const auto = UpdateShowroom2ResponseDataRoomSizeEnum._(r'auto');
+  static const compact = UpdateShowroom2ResponseDataRoomSizeEnum._(r'compact');
   static const standard = UpdateShowroom2ResponseDataRoomSizeEnum._(r'standard');
   static const large = UpdateShowroom2ResponseDataRoomSizeEnum._(r'large');
-  static const compact = UpdateShowroom2ResponseDataRoomSizeEnum._(r'compact');
   static const flagship = UpdateShowroom2ResponseDataRoomSizeEnum._(r'flagship');
 
   /// List of all possible values in this [enum][UpdateShowroom2ResponseDataRoomSizeEnum].
   static const values = <UpdateShowroom2ResponseDataRoomSizeEnum>[
     auto,
+    compact,
     standard,
     large,
-    compact,
     flagship,
   ];
 
@@ -170,9 +170,9 @@ class UpdateShowroom2ResponseDataRoomSizeEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'auto': return UpdateShowroom2ResponseDataRoomSizeEnum.auto;
+        case r'compact': return UpdateShowroom2ResponseDataRoomSizeEnum.compact;
         case r'standard': return UpdateShowroom2ResponseDataRoomSizeEnum.standard;
         case r'large': return UpdateShowroom2ResponseDataRoomSizeEnum.large;
-        case r'compact': return UpdateShowroom2ResponseDataRoomSizeEnum.compact;
         case r'flagship': return UpdateShowroom2ResponseDataRoomSizeEnum.flagship;
         default:
           if (allowNull == false) {

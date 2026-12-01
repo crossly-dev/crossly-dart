@@ -149,13 +149,13 @@ class GetVaultMarketTaxResponseGiftsOutKindEnum {
 
   String toJson() => value;
 
-  static const giftOut = GetVaultMarketTaxResponseGiftsOutKindEnum._(r'gift_out');
   static const donate = GetVaultMarketTaxResponseGiftsOutKindEnum._(r'donate');
+  static const giftOut = GetVaultMarketTaxResponseGiftsOutKindEnum._(r'gift_out');
 
   /// List of all possible values in this [enum][GetVaultMarketTaxResponseGiftsOutKindEnum].
   static const values = <GetVaultMarketTaxResponseGiftsOutKindEnum>[
-    giftOut,
     donate,
+    giftOut,
   ];
 
   static GetVaultMarketTaxResponseGiftsOutKindEnum fromJson(dynamic value) =>
@@ -187,8 +187,8 @@ class GetVaultMarketTaxResponseGiftsOutKindEnumTypeTransformer {
   GetVaultMarketTaxResponseGiftsOutKindEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'gift_out': return GetVaultMarketTaxResponseGiftsOutKindEnum.giftOut;
         case r'donate': return GetVaultMarketTaxResponseGiftsOutKindEnum.donate;
+        case r'gift_out': return GetVaultMarketTaxResponseGiftsOutKindEnum.giftOut;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

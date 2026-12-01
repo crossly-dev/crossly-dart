@@ -142,15 +142,15 @@ class ListCreatorItemModelsItemReportLinesTierEnum {
 
   String toJson() => value;
 
+  static const desktop = ListCreatorItemModelsItemReportLinesTierEnum._(r'desktop');
   static const phone = ListCreatorItemModelsItemReportLinesTierEnum._(r'phone');
   static const any = ListCreatorItemModelsItemReportLinesTierEnum._(r'any');
-  static const desktop = ListCreatorItemModelsItemReportLinesTierEnum._(r'desktop');
 
   /// List of all possible values in this [enum][ListCreatorItemModelsItemReportLinesTierEnum].
   static const values = <ListCreatorItemModelsItemReportLinesTierEnum>[
+    desktop,
     phone,
     any,
-    desktop,
   ];
 
   static ListCreatorItemModelsItemReportLinesTierEnum fromJson(dynamic value) =>
@@ -182,9 +182,9 @@ class ListCreatorItemModelsItemReportLinesTierEnumTypeTransformer {
   ListCreatorItemModelsItemReportLinesTierEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'desktop': return ListCreatorItemModelsItemReportLinesTierEnum.desktop;
         case r'phone': return ListCreatorItemModelsItemReportLinesTierEnum.phone;
         case r'any': return ListCreatorItemModelsItemReportLinesTierEnum.any;
-        case r'desktop': return ListCreatorItemModelsItemReportLinesTierEnum.desktop;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

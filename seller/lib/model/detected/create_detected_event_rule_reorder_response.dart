@@ -15,30 +15,38 @@ class CreateDetectedEventRuleReorderResponse {
   CreateDetectedEventRuleReorderResponse({
     this.data = const [],
     @required this.pagination,
+    this.meta,
   });
 
   List<CreateDetectedEventRuleReorderResponseData> data;
 
   CreateDetectedEventRuleReorderResponsePagination pagination;
 
+  Map<String, Object> meta;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateDetectedEventRuleReorderResponse &&
      other.data == data &&
-     other.pagination == pagination;
+     other.pagination == pagination &&
+     other.meta == meta;
 
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
     (data == null ? 0 : data.hashCode) +
-    (pagination == null ? 0 : pagination.hashCode);
+    (pagination == null ? 0 : pagination.hashCode) +
+    (meta == null ? 0 : meta.hashCode);
 
   @override
-  String toString() => 'CreateDetectedEventRuleReorderResponse[data=$data, pagination=$pagination]';
+  String toString() => 'CreateDetectedEventRuleReorderResponse[data=$data, pagination=$pagination, meta=$meta]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'data'] = data;
       json[r'pagination'] = pagination;
+    if (meta != null) {
+      json[r'meta'] = meta;
+    }
     return json;
   }
 
@@ -51,6 +59,7 @@ class CreateDetectedEventRuleReorderResponse {
       return CreateDetectedEventRuleReorderResponse(
         data: CreateDetectedEventRuleReorderResponseData.listFromJson(json[r'data']),
         pagination: CreateDetectedEventRuleReorderResponsePagination.fromJson(json[r'pagination']),
+        meta: mapValueOfType<Map<String, Object>>(json, r'meta'),
       );
     }
     return null;

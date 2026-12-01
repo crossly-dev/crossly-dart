@@ -36,7 +36,7 @@ Method | HTTP request | Description
 
 
 # **createCosmDesignerChainAutoUnlock**
-> CreateCosmDesignerChainAutoUnlockResponse createCosmDesignerChainAutoUnlock(requestBody)
+> CreateCosmDesignerChainAutoUnlockResponse createCosmDesignerChainAutoUnlock(createCosmDesignerChainAutoUnlockRequest)
 
 
 
@@ -53,10 +53,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = DefaultApi();
-final requestBody = Map<String, Object>(); // Map<String, Object> | 
+final createCosmDesignerChainAutoUnlockRequest = CreateCosmDesignerChainAutoUnlockRequest(); // CreateCosmDesignerChainAutoUnlockRequest | 
 
 try {
-    final result = api_instance.createCosmDesignerChainAutoUnlock(requestBody);
+    final result = api_instance.createCosmDesignerChainAutoUnlock(createCosmDesignerChainAutoUnlockRequest);
     print(result);
 } catch (e) {
     print('Exception when calling DefaultApi->createCosmDesignerChainAutoUnlock: $e\n');
@@ -67,7 +67,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **Map<String, Object>**|  | 
+ **createCosmDesignerChainAutoUnlockRequest** | **CreateCosmDesignerChainAutoUnlockRequest**|  | 
 
 ### Return type
 
@@ -85,7 +85,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCosmDesignerChainUnlock**
-> CreateCosmDesignerChainUnlockResponse createCosmDesignerChainUnlock(requestBody)
+> CreateCosmDesignerChainUnlockResponse createCosmDesignerChainUnlock(createCosmDesignerChainUnlockRequest)
 
 
 
@@ -102,10 +102,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = DefaultApi();
-final requestBody = Map<String, Object>(); // Map<String, Object> | 
+final createCosmDesignerChainUnlockRequest = CreateCosmDesignerChainUnlockRequest(); // CreateCosmDesignerChainUnlockRequest | 
 
 try {
-    final result = api_instance.createCosmDesignerChainUnlock(requestBody);
+    final result = api_instance.createCosmDesignerChainUnlock(createCosmDesignerChainUnlockRequest);
     print(result);
 } catch (e) {
     print('Exception when calling DefaultApi->createCosmDesignerChainUnlock: $e\n');
@@ -116,7 +116,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **Map<String, Object>**|  | 
+ **createCosmDesignerChainUnlockRequest** | **CreateCosmDesignerChainUnlockRequest**|  | 
 
 ### Return type
 
@@ -134,7 +134,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCosmDesignerMaterialise**
-> CreateCosmDesignerMaterialiseResponse createCosmDesignerMaterialise(requestBody)
+> CreateCosmDesignerMaterialiseResponse createCosmDesignerMaterialise(createCosmDesignerMaterialiseRequest)
 
 
 
@@ -151,10 +151,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = DefaultApi();
-final requestBody = Map<String, Object>(); // Map<String, Object> | 
+final createCosmDesignerMaterialiseRequest = CreateCosmDesignerMaterialiseRequest(); // CreateCosmDesignerMaterialiseRequest | 
 
 try {
-    final result = api_instance.createCosmDesignerMaterialise(requestBody);
+    final result = api_instance.createCosmDesignerMaterialise(createCosmDesignerMaterialiseRequest);
     print(result);
 } catch (e) {
     print('Exception when calling DefaultApi->createCosmDesignerMaterialise: $e\n');
@@ -165,7 +165,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **Map<String, Object>**|  | 
+ **createCosmDesignerMaterialiseRequest** | **CreateCosmDesignerMaterialiseRequest**|  | 
 
 ### Return type
 
@@ -183,7 +183,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCosmDesignerMaterialiseConfirm**
-> CreateCosmDesignerMaterialiseConfirmResponse createCosmDesignerMaterialiseConfirm(requestBody)
+> CreateCosmDesignerMaterialiseConfirmResponse createCosmDesignerMaterialiseConfirm(createCosmDesignerMaterialiseConfirmRequest)
 
 
 
@@ -200,10 +200,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = DefaultApi();
-final requestBody = Map<String, Object>(); // Map<String, Object> | 
+final createCosmDesignerMaterialiseConfirmRequest = CreateCosmDesignerMaterialiseConfirmRequest(); // CreateCosmDesignerMaterialiseConfirmRequest | 
 
 try {
-    final result = api_instance.createCosmDesignerMaterialiseConfirm(requestBody);
+    final result = api_instance.createCosmDesignerMaterialiseConfirm(createCosmDesignerMaterialiseConfirmRequest);
     print(result);
 } catch (e) {
     print('Exception when calling DefaultApi->createCosmDesignerMaterialiseConfirm: $e\n');
@@ -214,7 +214,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **Map<String, Object>**|  | 
+ **createCosmDesignerMaterialiseConfirmRequest** | **CreateCosmDesignerMaterialiseConfirmRequest**|  | 
 
 ### Return type
 
@@ -232,7 +232,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCosmDesignerMaterialiseRelease**
-> CreateWorldJobShiftReleaseResponse createCosmDesignerMaterialiseRelease(requestBody)
+> CreateWorldJobShiftReleaseResponse createCosmDesignerMaterialiseRelease(createCosmDesignerMaterialiseReleaseRequest)
 
 
 
@@ -249,10 +249,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = DefaultApi();
-final requestBody = Map<String, Object>(); // Map<String, Object> | 
+final createCosmDesignerMaterialiseReleaseRequest = CreateCosmDesignerMaterialiseReleaseRequest(); // CreateCosmDesignerMaterialiseReleaseRequest | 
 
 try {
-    final result = api_instance.createCosmDesignerMaterialiseRelease(requestBody);
+    final result = api_instance.createCosmDesignerMaterialiseRelease(createCosmDesignerMaterialiseReleaseRequest);
     print(result);
 } catch (e) {
     print('Exception when calling DefaultApi->createCosmDesignerMaterialiseRelease: $e\n');
@@ -263,7 +263,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **Map<String, Object>**|  | 
+ **createCosmDesignerMaterialiseReleaseRequest** | **CreateCosmDesignerMaterialiseReleaseRequest**|  | 
 
 ### Return type
 
@@ -281,7 +281,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCosmDesignerSubmitForReview**
-> CreateCosmDesignerSubmitForReviewResponse createCosmDesignerSubmitForReview(requestBody)
+> CreateCosmDesignerSubmitForReviewResponse createCosmDesignerSubmitForReview(createCosmDesignerChainUnlockRequest)
 
 
 
@@ -298,10 +298,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = DefaultApi();
-final requestBody = Map<String, Object>(); // Map<String, Object> | 
+final createCosmDesignerChainUnlockRequest = CreateCosmDesignerChainUnlockRequest(); // CreateCosmDesignerChainUnlockRequest | 
 
 try {
-    final result = api_instance.createCosmDesignerSubmitForReview(requestBody);
+    final result = api_instance.createCosmDesignerSubmitForReview(createCosmDesignerChainUnlockRequest);
     print(result);
 } catch (e) {
     print('Exception when calling DefaultApi->createCosmDesignerSubmitForReview: $e\n');
@@ -312,7 +312,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **Map<String, Object>**|  | 
+ **createCosmDesignerChainUnlockRequest** | **CreateCosmDesignerChainUnlockRequest**|  | 
 
 ### Return type
 
@@ -330,7 +330,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCosmDesignerTerm**
-> CreateCosmDesignerTermResponse createCosmDesignerTerm(requestBody)
+> CreateCosmDesignerTermResponse createCosmDesignerTerm(createCosmDesignerTermRequest)
 
 
 
@@ -347,10 +347,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = DefaultApi();
-final requestBody = Map<String, Object>(); // Map<String, Object> | 
+final createCosmDesignerTermRequest = CreateCosmDesignerTermRequest(); // CreateCosmDesignerTermRequest | 
 
 try {
-    final result = api_instance.createCosmDesignerTerm(requestBody);
+    final result = api_instance.createCosmDesignerTerm(createCosmDesignerTermRequest);
     print(result);
 } catch (e) {
     print('Exception when calling DefaultApi->createCosmDesignerTerm: $e\n');
@@ -361,7 +361,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **Map<String, Object>**|  | 
+ **createCosmDesignerTermRequest** | **CreateCosmDesignerTermRequest**|  | 
 
 ### Return type
 

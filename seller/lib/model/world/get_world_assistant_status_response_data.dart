@@ -22,7 +22,7 @@ class GetWorldAssistantStatusResponseData {
   /// Crossly's key is configured on this server.
   bool configured;
 
-  /// The creator has a usable own AI key (Settings → AI).
+  /// The creator has a usable own AI key (Settings › Integrations › AI › Your personal key).
   bool ownKey;
 
   GetWorldAssistantStatusResponseDataAllowance allowance;

@@ -16,22 +16,31 @@ class BrandingApi {
 
   final ApiClient apiClient;
 
-  /// Create a drop as a draft. `config` is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment). Returns rule problems to fix before publishing.
+  /// Create a drop as a draft. `config` is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment, release {platforms, crosslyLeadMinutes, endRule delist|keep|reprice, repriceCents}: drop everywhere). Returns rule problems to fix before publishing. The drop carries releasePlatforms; one drop read also carries releases (per-marketplace state).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createBrandingDropWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateBrandingDropRequest] createBrandingDropRequest (required):
+  Future<Response> createBrandingDropWithHttpInfo(CreateBrandingDropRequest createBrandingDropRequest,) async {
+    // Verify required params are set.
+    if (createBrandingDropRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBrandingDropRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/branding/drops';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBrandingDropRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -46,9 +55,13 @@ class BrandingApi {
     );
   }
 
-  /// Create a drop as a draft. `config` is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment). Returns rule problems to fix before publishing.
-  Future<CreateBrandingDropResponse> createBrandingDrop() async {
-    final response = await createBrandingDropWithHttpInfo();
+  /// Create a drop as a draft. `config` is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment, release {platforms, crosslyLeadMinutes, endRule delist|keep|reprice, repriceCents}: drop everywhere). Returns rule problems to fix before publishing. The drop carries releasePlatforms; one drop read also carries releases (per-marketplace state).
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateBrandingDropRequest] createBrandingDropRequest (required):
+  Future<CreateBrandingDropResponse> createBrandingDrop(CreateBrandingDropRequest createBrandingDropRequest,) async {
+    final response = await createBrandingDropWithHttpInfo(createBrandingDropRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -71,7 +84,9 @@ class BrandingApi {
   /// * [String] id (required):
   ///
   /// * [String] control (required):
-  Future<Response> createBrandingDropControlWithHttpInfo(String id, String control,) async {
+  ///
+  /// * [CreateBrandingDropControlRequest] createBrandingDropControlRequest:
+  Future<Response> createBrandingDropControlWithHttpInfo(String id, String control, { CreateBrandingDropControlRequest createBrandingDropControlRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -86,14 +101,14 @@ class BrandingApi {
       .replaceAll('{control}', control);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBrandingDropControlRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -115,8 +130,10 @@ class BrandingApi {
   /// * [String] id (required):
   ///
   /// * [String] control (required):
-  Future<GetBrandingDropResponse> createBrandingDropControl(String id, String control,) async {
-    final response = await createBrandingDropControlWithHttpInfo(id, control,);
+  ///
+  /// * [CreateBrandingDropControlRequest] createBrandingDropControlRequest:
+  Future<GetBrandingDropResponse> createBrandingDropControl(String id, String control, { CreateBrandingDropControlRequest createBrandingDropControlRequest, }) async {
+    final response = await createBrandingDropControlWithHttpInfo(id, control,  createBrandingDropControlRequest: createBrandingDropControlRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -190,22 +207,28 @@ class BrandingApi {
     return Future<CreateBrandingDropPublishResponse>.value();
   }
 
-  /// Cancel a published event with the reason attendees see.
+  /// Drop everywhere: resend one marketplace's failed publishes of a released drop (config.release.platforms). Only listings not already selling there are sent. The drop's `releases` rows show each marketplace's state. 409 before the marketplaces' turn or after the drop is over.
   ///
   /// Note: This method returns the HTTP [Response].
   ///
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createBrandingEventCancelWithHttpInfo(String id,) async {
+  ///
+  /// * [String] platform (required):
+  Future<Response> createBrandingDropReleaseRetryWithHttpInfo(String id, String platform,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
     }
+    if (platform == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
+    }
 
     // ignore: prefer_const_declarations
-    final path = r'/v1/branding/events/{id}/cancel'
-      .replaceAll('{id}', id);
+    final path = r'/v1/branding/drops/{id}/releases/{platform}/retry'
+      .replaceAll('{id}', id)
+      .replaceAll('{platform}', platform);
 
     // ignore: prefer_final_locals
     Object postBody;
@@ -230,13 +253,146 @@ class BrandingApi {
     );
   }
 
+  /// Drop everywhere: resend one marketplace's failed publishes of a released drop (config.release.platforms). Only listings not already selling there are sent. The drop's `releases` rows show each marketplace's state. 409 before the marketplaces' turn or after the drop is over.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [String] platform (required):
+  Future<CreateBrandingDropReleaseRetryResponse> createBrandingDropReleaseRetry(String id, String platform,) async {
+    final response = await createBrandingDropReleaseRetryWithHttpInfo(id, platform,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateBrandingDropReleaseRetryResponse',) as CreateBrandingDropReleaseRetryResponse;
+    
+    }
+    return Future<CreateBrandingDropReleaseRetryResponse>.value();
+  }
+
+  /// Restock run for a sold-out or ended drop: a link-only group buy on one of its restocked listings ({ platformListingId?, tiers, goalQty?, minQtyToProceed?, perBuyerMax?, days?, paymentMode?, priorityHours?, title?, description?, shareCopy? }). Waitlisted, raffle-losing and notify entrants of the drop are told and join first for priorityHours. One run per drop (409 after).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [CreateBrandingDropRestockRunRequest] createBrandingDropRestockRunRequest:
+  Future<Response> createBrandingDropRestockRunWithHttpInfo(String id, { CreateBrandingDropRestockRunRequest createBrandingDropRestockRunRequest, }) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/branding/drops/{id}/restock-run'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody = createBrandingDropRestockRunRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Restock run for a sold-out or ended drop: a link-only group buy on one of its restocked listings ({ platformListingId?, tiers, goalQty?, minQtyToProceed?, perBuyerMax?, days?, paymentMode?, priorityHours?, title?, description?, shareCopy? }). Waitlisted, raffle-losing and notify entrants of the drop are told and join first for priorityHours. One run per drop (409 after).
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [CreateBrandingDropRestockRunRequest] createBrandingDropRestockRunRequest:
+  Future<CreateBrandingDropRestockRunResponse> createBrandingDropRestockRun(String id, { CreateBrandingDropRestockRunRequest createBrandingDropRestockRunRequest, }) async {
+    final response = await createBrandingDropRestockRunWithHttpInfo(id,  createBrandingDropRestockRunRequest: createBrandingDropRestockRunRequest, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateBrandingDropRestockRunResponse',) as CreateBrandingDropRestockRunResponse;
+    
+    }
+    return Future<CreateBrandingDropRestockRunResponse>.value();
+  }
+
+  /// Cancel a published event with the reason attendees see.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [ReasonRequest] reasonRequest (required):
+  Future<Response> createBrandingEventCancelWithHttpInfo(String id, ReasonRequest reasonRequest,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (reasonRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: reasonRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/branding/events/{id}/cancel'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody = reasonRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
   /// Cancel a published event with the reason attendees see.
   ///
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateBrandingEventCancelResponse> createBrandingEventCancel(String id,) async {
-    final response = await createBrandingEventCancelWithHttpInfo(id,);
+  ///
+  /// * [ReasonRequest] reasonRequest (required):
+  Future<CreateBrandingEventCancelResponse> createBrandingEventCancel(String id, ReasonRequest reasonRequest,) async {
+    final response = await createBrandingEventCancelWithHttpInfo(id, reasonRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -257,10 +413,15 @@ class BrandingApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createBrandingEventCheckInWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateBrandingEventCheckInRequest] createBrandingEventCheckInRequest (required):
+  Future<Response> createBrandingEventCheckInWithHttpInfo(String id, CreateBrandingEventCheckInRequest createBrandingEventCheckInRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createBrandingEventCheckInRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBrandingEventCheckInRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -268,14 +429,14 @@ class BrandingApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBrandingEventCheckInRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -295,8 +456,10 @@ class BrandingApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateBrandingEventCheckInResponse> createBrandingEventCheckIn(String id,) async {
-    final response = await createBrandingEventCheckInWithHttpInfo(id,);
+  ///
+  /// * [CreateBrandingEventCheckInRequest] createBrandingEventCheckInRequest (required):
+  Future<CreateBrandingEventCheckInResponse> createBrandingEventCheckIn(String id, CreateBrandingEventCheckInRequest createBrandingEventCheckInRequest,) async {
+    final response = await createBrandingEventCheckInWithHttpInfo(id, createBrandingEventCheckInRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -317,10 +480,15 @@ class BrandingApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createBrandingEventMessageWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateBrandingEventMessageRequest] createBrandingEventMessageRequest (required):
+  Future<Response> createBrandingEventMessageWithHttpInfo(String id, CreateBrandingEventMessageRequest createBrandingEventMessageRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createBrandingEventMessageRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBrandingEventMessageRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -328,14 +496,14 @@ class BrandingApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBrandingEventMessageRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -355,8 +523,10 @@ class BrandingApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateBrandingEventMessageResponse> createBrandingEventMessage(String id,) async {
-    final response = await createBrandingEventMessageWithHttpInfo(id,);
+  ///
+  /// * [CreateBrandingEventMessageRequest] createBrandingEventMessageRequest (required):
+  Future<CreateBrandingEventMessageResponse> createBrandingEventMessage(String id, CreateBrandingEventMessageRequest createBrandingEventMessageRequest,) async {
+    final response = await createBrandingEventMessageWithHttpInfo(id, createBrandingEventMessageRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -476,6 +646,52 @@ class BrandingApi {
     return Future<GetBrandingBrandResponse>.value();
   }
 
+  /// Your partner terms (fee, drops per month, units per drop, self-publish, pre-bids, promotion tier), this month's drop usage and the terms history.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> getBrandingBrandTermWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/branding/brand/terms';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Your partner terms (fee, drops per month, units per drop, self-publish, pre-bids, promotion tier), this month's drop usage and the terms history.
+  Future<GetBrandingBrandTermResponse> getBrandingBrandTerm() async {
+    final response = await getBrandingBrandTermWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetBrandingBrandTermResponse',) as GetBrandingBrandTermResponse;
+    
+    }
+    return Future<GetBrandingBrandTermResponse>.value();
+  }
+
   /// Whether your Stripe account is a verified business (company, EIN/tax id verified, payouts on), with reasons and the page to fix it.
   ///
   /// Note: This method returns the HTTP [Response].
@@ -585,7 +801,13 @@ class BrandingApi {
   /// Your events: upcoming grouped by date (today, this_week, later), or past.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getBrandingEventWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] scope:
+  Future<Response> getBrandingEventWithHttpInfo({ String scope, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/branding/events';
 
@@ -595,6 +817,10 @@ class BrandingApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (scope != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'scope', scope));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -613,8 +839,12 @@ class BrandingApi {
   }
 
   /// Your events: upcoming grouped by date (today, this_week, later), or past.
-  Future<GetBrandingEventResponse> getBrandingEvent() async {
-    final response = await getBrandingEventWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] scope:
+  Future<GetBrandingEventResponse> getBrandingEvent({ String scope, }) async {
+    final response = await getBrandingEventWithHttpInfo( scope: scope, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -674,12 +904,72 @@ class BrandingApi {
     return Future<GetBrandingSettingResponse>.value();
   }
 
-  /// Your drops, newest first, with config, waves, counts (entries, holding, sold, buyers) and phase. ?scope=upcoming|live|past|drafts|all.
+  /// Find a store to authorise by its name or slug (?q=, at least 2 characters).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listBrandingDropsWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] q:
+  Future<Response> listBrandingBrandSellerSearchWithHttpInfo({ String q, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
-    final path = r'/v1/branding/drops';
+    final path = r'/v1/branding/brand/sellers/search';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (q != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Find a store to authorise by its name or slug (?q=, at least 2 characters).
+  ///
+  /// Parameters:
+  ///
+  /// * [String] q:
+  Future<ListBrandingBrandSellerSearchResponse> listBrandingBrandSellerSearch({ String q, }) async {
+    final response = await listBrandingBrandSellerSearchWithHttpInfo( q: q, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListBrandingBrandSellerSearchResponse',) as ListBrandingBrandSellerSearchResponse;
+    
+    }
+    return Future<ListBrandingBrandSellerSearchResponse>.value();
+  }
+
+  /// Your authorised sellers (approved brand partners), each with its store name and status.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> listBrandingBrandSellersWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/branding/brand/sellers';
 
     // ignore: prefer_final_locals
     Object postBody;
@@ -704,9 +994,203 @@ class BrandingApi {
     );
   }
 
+  /// Your authorised sellers (approved brand partners), each with its store name and status.
+  Future<ListBrandingBrandSellersResponse> listBrandingBrandSellers() async {
+    final response = await listBrandingBrandSellersWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListBrandingBrandSellersResponse',) as ListBrandingBrandSellersResponse;
+    
+    }
+    return Future<ListBrandingBrandSellersResponse>.value();
+  }
+
+  /// A drop's buyers: public username, units claimed, order id and when, oldest first.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> listBrandingDropBuyersWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/branding/drops/{id}/buyers'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// A drop's buyers: public username, units claimed, order id and when, oldest first.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<ListBrandingDropBuyersResponse> listBrandingDropBuyers(String id,) async {
+    final response = await listBrandingDropBuyersWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListBrandingDropBuyersResponse',) as ListBrandingDropBuyersResponse;
+    
+    }
+    return Future<ListBrandingDropBuyersResponse>.value();
+  }
+
+  /// A vault-held drop's sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it (vault_ships), waits for its ship fee (awaiting_payment) or shipped it, with the tracking.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> listBrandingDropVaultFulfilmentWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/branding/drops/{id}/vault-fulfilment'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// A vault-held drop's sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it (vault_ships), waits for its ship fee (awaiting_payment) or shipped it, with the tracking.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<ListLiveStreamVaultFulfilmentResponse> listBrandingDropVaultFulfilment(String id,) async {
+    final response = await listBrandingDropVaultFulfilmentWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListLiveStreamVaultFulfilmentResponse',) as ListLiveStreamVaultFulfilmentResponse;
+    
+    }
+    return Future<ListLiveStreamVaultFulfilmentResponse>.value();
+  }
+
   /// Your drops, newest first, with config, waves, counts (entries, holding, sold, buyers) and phase. ?scope=upcoming|live|past|drafts|all.
-  Future<ListBrandingDropsResponse> listBrandingDrops() async {
-    final response = await listBrandingDropsWithHttpInfo();
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] scope:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [String] cursor:
+  Future<Response> listBrandingDropsWithHttpInfo({ String scope, num limit, String cursor, }) async {
+    // Verify required params are set.
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/branding/drops';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (scope != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'scope', scope));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
+    if (cursor != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'cursor', cursor));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Your drops, newest first, with config, waves, counts (entries, holding, sold, buyers) and phase. ?scope=upcoming|live|past|drafts|all.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] scope:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [String] cursor:
+  Future<ListBrandingDropsResponse> listBrandingDrops({ String scope, num limit, String cursor, }) async {
+    final response = await listBrandingDropsWithHttpInfo( scope: scope, limit: limit, cursor: cursor, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -766,6 +1250,65 @@ class BrandingApi {
     return Future<GetBrandingBrandResponse>.value();
   }
 
+  /// Authorise a seller to sell your brand, or revoke them: { sellerUserId, status: active|revoked, note? }.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateBrandingBrandSellerRequest] updateBrandingBrandSellerRequest (required):
+  Future<Response> updateBrandingBrandSellerWithHttpInfo(UpdateBrandingBrandSellerRequest updateBrandingBrandSellerRequest,) async {
+    // Verify required params are set.
+    if (updateBrandingBrandSellerRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateBrandingBrandSellerRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/branding/brand/sellers';
+
+    // ignore: prefer_final_locals
+    Object postBody = updateBrandingBrandSellerRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PUT',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Authorise a seller to sell your brand, or revoke them: { sellerUserId, status: active|revoked, note? }.
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateBrandingBrandSellerRequest] updateBrandingBrandSellerRequest (required):
+  Future<UpdateBrandingBrandSellerResponse> updateBrandingBrandSeller(UpdateBrandingBrandSellerRequest updateBrandingBrandSellerRequest,) async {
+    final response = await updateBrandingBrandSellerWithHttpInfo(updateBrandingBrandSellerRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateBrandingBrandSellerResponse',) as UpdateBrandingBrandSellerResponse;
+    
+    }
+    return Future<UpdateBrandingBrandSellerResponse>.value();
+  }
+
   /// Edit a drop that is not live yet. A published drop refuses rule problems (400 drop_config_problems).
   ///
   /// Note: This method returns the HTTP [Response].
@@ -773,10 +1316,15 @@ class BrandingApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateBrandingDropWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateBrandingDropRequest] updateBrandingDropRequest (required):
+  Future<Response> updateBrandingDropWithHttpInfo(String id, UpdateBrandingDropRequest updateBrandingDropRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updateBrandingDropRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateBrandingDropRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -784,14 +1332,14 @@ class BrandingApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateBrandingDropRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -811,8 +1359,10 @@ class BrandingApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateBrandingDropResponse> updateBrandingDrop(String id,) async {
-    final response = await updateBrandingDropWithHttpInfo(id,);
+  ///
+  /// * [UpdateBrandingDropRequest] updateBrandingDropRequest (required):
+  Future<CreateBrandingDropResponse> updateBrandingDrop(String id, UpdateBrandingDropRequest updateBrandingDropRequest,) async {
+    final response = await updateBrandingDropWithHttpInfo(id, updateBrandingDropRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -833,10 +1383,15 @@ class BrandingApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateBrandingEventSettingWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateBrandingEventSettingRequest] updateBrandingEventSettingRequest (required):
+  Future<Response> updateBrandingEventSettingWithHttpInfo(String id, UpdateBrandingEventSettingRequest updateBrandingEventSettingRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updateBrandingEventSettingRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateBrandingEventSettingRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -844,14 +1399,14 @@ class BrandingApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateBrandingEventSettingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -871,8 +1426,10 @@ class BrandingApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<UpdateBrandingEventSettingResponse> updateBrandingEventSetting(String id,) async {
-    final response = await updateBrandingEventSettingWithHttpInfo(id,);
+  ///
+  /// * [UpdateBrandingEventSettingRequest] updateBrandingEventSettingRequest (required):
+  Future<UpdateBrandingEventSettingResponse> updateBrandingEventSetting(String id, UpdateBrandingEventSettingRequest updateBrandingEventSettingRequest,) async {
+    final response = await updateBrandingEventSettingWithHttpInfo(id, updateBrandingEventSettingRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -889,19 +1446,25 @@ class BrandingApi {
   /// Change the store’s Branding defaults (any subset of the fields).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateBrandingSettingWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateBrandingSettingRequest] updateBrandingSettingRequest:
+  Future<Response> updateBrandingSettingWithHttpInfo({ UpdateBrandingSettingRequest updateBrandingSettingRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/branding/settings';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateBrandingSettingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -917,8 +1480,12 @@ class BrandingApi {
   }
 
   /// Change the store’s Branding defaults (any subset of the fields).
-  Future<GetBrandingSettingResponse> updateBrandingSetting() async {
-    final response = await updateBrandingSettingWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateBrandingSettingRequest] updateBrandingSettingRequest:
+  Future<GetBrandingSettingResponse> updateBrandingSetting({ UpdateBrandingSettingRequest updateBrandingSettingRequest, }) async {
+    final response = await updateBrandingSettingWithHttpInfo( updateBrandingSettingRequest: updateBrandingSettingRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

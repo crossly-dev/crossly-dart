@@ -16,12 +16,12 @@ class ListLookbookCampaignsItem {
     @required this.id,
     @required this.createdAt,
     @required this.status,
+    @required this.sellerUserId,
+    this.error,
     @required this.subject,
     this.startedAt,
     this.finishedAt,
     @required this.skippedCount,
-    this.error,
-    @required this.sellerUserId,
     @required this.scheduledAt,
     @required this.designVersion,
     @required this.collectionId,
@@ -46,6 +46,10 @@ class ListLookbookCampaignsItem {
 
   String status;
 
+  String sellerUserId;
+
+  String error;
+
   String subject;
 
   DateTime startedAt;
@@ -53,10 +57,6 @@ class ListLookbookCampaignsItem {
   DateTime finishedAt;
 
   num skippedCount;
-
-  String error;
-
-  String sellerUserId;
 
   DateTime scheduledAt;
 
@@ -95,12 +95,12 @@ class ListLookbookCampaignsItem {
      other.id == id &&
      other.createdAt == createdAt &&
      other.status == status &&
+     other.sellerUserId == sellerUserId &&
+     other.error == error &&
      other.subject == subject &&
      other.startedAt == startedAt &&
      other.finishedAt == finishedAt &&
      other.skippedCount == skippedCount &&
-     other.error == error &&
-     other.sellerUserId == sellerUserId &&
      other.scheduledAt == scheduledAt &&
      other.designVersion == designVersion &&
      other.collectionId == collectionId &&
@@ -124,12 +124,12 @@ class ListLookbookCampaignsItem {
     (id == null ? 0 : id.hashCode) +
     (createdAt == null ? 0 : createdAt.hashCode) +
     (status == null ? 0 : status.hashCode) +
+    (sellerUserId == null ? 0 : sellerUserId.hashCode) +
+    (error == null ? 0 : error.hashCode) +
     (subject == null ? 0 : subject.hashCode) +
     (startedAt == null ? 0 : startedAt.hashCode) +
     (finishedAt == null ? 0 : finishedAt.hashCode) +
     (skippedCount == null ? 0 : skippedCount.hashCode) +
-    (error == null ? 0 : error.hashCode) +
-    (sellerUserId == null ? 0 : sellerUserId.hashCode) +
     (scheduledAt == null ? 0 : scheduledAt.hashCode) +
     (designVersion == null ? 0 : designVersion.hashCode) +
     (collectionId == null ? 0 : collectionId.hashCode) +
@@ -148,13 +148,17 @@ class ListLookbookCampaignsItem {
     (createdVia == null ? 0 : createdVia.hashCode);
 
   @override
-  String toString() => 'ListLookbookCampaignsItem[id=$id, createdAt=$createdAt, status=$status, subject=$subject, startedAt=$startedAt, finishedAt=$finishedAt, skippedCount=$skippedCount, error=$error, sellerUserId=$sellerUserId, scheduledAt=$scheduledAt, designVersion=$designVersion, collectionId=$collectionId, idempotencyKey=$idempotencyKey, credentialId=$credentialId, preheader=$preheader, intro=$intro, footerAddress=$footerAddress, recipientsTotal=$recipientsTotal, sentCount=$sentCount, failedCount=$failedCount, openedCount=$openedCount, clickedCount=$clickedCount, bouncedCount=$bouncedCount, unsubscribedCount=$unsubscribedCount, createdVia=$createdVia]';
+  String toString() => 'ListLookbookCampaignsItem[id=$id, createdAt=$createdAt, status=$status, sellerUserId=$sellerUserId, error=$error, subject=$subject, startedAt=$startedAt, finishedAt=$finishedAt, skippedCount=$skippedCount, scheduledAt=$scheduledAt, designVersion=$designVersion, collectionId=$collectionId, idempotencyKey=$idempotencyKey, credentialId=$credentialId, preheader=$preheader, intro=$intro, footerAddress=$footerAddress, recipientsTotal=$recipientsTotal, sentCount=$sentCount, failedCount=$failedCount, openedCount=$openedCount, clickedCount=$clickedCount, bouncedCount=$bouncedCount, unsubscribedCount=$unsubscribedCount, createdVia=$createdVia]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'id'] = id;
       json[r'createdAt'] = createdAt.toUtc().toIso8601String();
       json[r'status'] = status;
+      json[r'sellerUserId'] = sellerUserId;
+    if (error != null) {
+      json[r'error'] = error;
+    }
       json[r'subject'] = subject;
     if (startedAt != null) {
       json[r'startedAt'] = startedAt.toUtc().toIso8601String();
@@ -163,10 +167,6 @@ class ListLookbookCampaignsItem {
       json[r'finishedAt'] = finishedAt.toUtc().toIso8601String();
     }
       json[r'skippedCount'] = skippedCount;
-    if (error != null) {
-      json[r'error'] = error;
-    }
-      json[r'sellerUserId'] = sellerUserId;
       json[r'scheduledAt'] = scheduledAt.toUtc().toIso8601String();
       json[r'designVersion'] = designVersion;
       json[r'collectionId'] = collectionId;
@@ -204,14 +204,14 @@ class ListLookbookCampaignsItem {
         id: mapValueOfType<String>(json, r'id'),
         createdAt: mapDateTime(json, r'createdAt', ''),
         status: mapValueOfType<String>(json, r'status'),
+        sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
+        error: mapValueOfType<String>(json, r'error'),
         subject: mapValueOfType<String>(json, r'subject'),
         startedAt: mapDateTime(json, r'startedAt', ''),
         finishedAt: mapDateTime(json, r'finishedAt', ''),
         skippedCount: json[r'skippedCount'] == null
           ? null
           : num.parse(json[r'skippedCount'].toString()),
-        error: mapValueOfType<String>(json, r'error'),
-        sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
         scheduledAt: mapDateTime(json, r'scheduledAt', ''),
         designVersion: json[r'designVersion'] == null
           ? null

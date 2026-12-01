@@ -111,15 +111,15 @@ class CreateListingPlatformTakeOverResponseInFlightCommandsTypeEnum {
 
   String toJson() => value;
 
+  static const relist = CreateListingPlatformTakeOverResponseInFlightCommandsTypeEnum._(r'relist');
   static const delist = CreateListingPlatformTakeOverResponseInFlightCommandsTypeEnum._(r'delist');
   static const update = CreateListingPlatformTakeOverResponseInFlightCommandsTypeEnum._(r'update');
-  static const relist = CreateListingPlatformTakeOverResponseInFlightCommandsTypeEnum._(r'relist');
 
   /// List of all possible values in this [enum][CreateListingPlatformTakeOverResponseInFlightCommandsTypeEnum].
   static const values = <CreateListingPlatformTakeOverResponseInFlightCommandsTypeEnum>[
+    relist,
     delist,
     update,
-    relist,
   ];
 
   static CreateListingPlatformTakeOverResponseInFlightCommandsTypeEnum fromJson(dynamic value) =>
@@ -151,9 +151,9 @@ class CreateListingPlatformTakeOverResponseInFlightCommandsTypeEnumTypeTransform
   CreateListingPlatformTakeOverResponseInFlightCommandsTypeEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'relist': return CreateListingPlatformTakeOverResponseInFlightCommandsTypeEnum.relist;
         case r'delist': return CreateListingPlatformTakeOverResponseInFlightCommandsTypeEnum.delist;
         case r'update': return CreateListingPlatformTakeOverResponseInFlightCommandsTypeEnum.update;
-        case r'relist': return CreateListingPlatformTakeOverResponseInFlightCommandsTypeEnum.relist;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

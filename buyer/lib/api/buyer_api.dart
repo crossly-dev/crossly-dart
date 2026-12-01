@@ -294,19 +294,28 @@ class BuyerApi {
   /// Create an outfit board.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createBuyerBoardWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateBuyerBoardRequest] createBuyerBoardRequest (required):
+  Future<Response> createBuyerBoardWithHttpInfo(CreateBuyerBoardRequest createBuyerBoardRequest,) async {
+    // Verify required params are set.
+    if (createBuyerBoardRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBuyerBoardRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/boards';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerBoardRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -322,8 +331,12 @@ class BuyerApi {
   }
 
   /// Create an outfit board.
-  Future<CreateBuyerBoardResponse> createBuyerBoard() async {
-    final response = await createBuyerBoardWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateBuyerBoardRequest] createBuyerBoardRequest (required):
+  Future<CreateBuyerBoardResponse> createBuyerBoard(CreateBuyerBoardRequest createBuyerBoardRequest,) async {
+    final response = await createBuyerBoardWithHttpInfo(createBuyerBoardRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -344,10 +357,15 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createBuyerBoardItemWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateBuyerBoardItemRequest] createBuyerBoardItemRequest (required):
+  Future<Response> createBuyerBoardItemWithHttpInfo(String id, CreateBuyerBoardItemRequest createBuyerBoardItemRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createBuyerBoardItemRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBuyerBoardItemRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -355,14 +373,14 @@ class BuyerApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerBoardItemRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -382,8 +400,10 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<BuyerResponse> createBuyerBoardItem(String id,) async {
-    final response = await createBuyerBoardItemWithHttpInfo(id,);
+  ///
+  /// * [CreateBuyerBoardItemRequest] createBuyerBoardItemRequest (required):
+  Future<BuyerResponse> createBuyerBoardItem(String id, CreateBuyerBoardItemRequest createBuyerBoardItemRequest,) async {
+    final response = await createBuyerBoardItemWithHttpInfo(id, createBuyerBoardItemRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -653,19 +673,28 @@ class BuyerApi {
   /// Cart optimizer: send a shopping list (one item per line, \"2 Charizard Base Set\") and get the cheapest delivered basket across sellers — one pick per line, items + each seller’s shipping with free-shipping thresholds applied. fewestPackages prefers fewer sellers. Nothing is added to the cart.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createBuyerCartOptimizerWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateBuyerCartOptimizerRequest] createBuyerCartOptimizerRequest (required):
+  Future<Response> createBuyerCartOptimizerWithHttpInfo(CreateBuyerCartOptimizerRequest createBuyerCartOptimizerRequest,) async {
+    // Verify required params are set.
+    if (createBuyerCartOptimizerRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBuyerCartOptimizerRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/cart-optimizer';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerCartOptimizerRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -681,8 +710,12 @@ class BuyerApi {
   }
 
   /// Cart optimizer: send a shopping list (one item per line, \"2 Charizard Base Set\") and get the cheapest delivered basket across sellers — one pick per line, items + each seller’s shipping with free-shipping thresholds applied. fewestPackages prefers fewer sellers. Nothing is added to the cart.
-  Future<CreateBuyerCartOptimizerResponse> createBuyerCartOptimizer() async {
-    final response = await createBuyerCartOptimizerWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateBuyerCartOptimizerRequest] createBuyerCartOptimizerRequest (required):
+  Future<CreateBuyerCartOptimizerResponse> createBuyerCartOptimizer(CreateBuyerCartOptimizerRequest createBuyerCartOptimizerRequest,) async {
+    final response = await createBuyerCartOptimizerWithHttpInfo(createBuyerCartOptimizerRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -701,19 +734,25 @@ class BuyerApi {
   /// Runs the real checkout cascade and returns the totals instead of charging. Nothing is purchased. `taxComplete: false` means there is no saved delivery address, so the total is a floor rather than a final figure. `shippingOptions` lists each seller’s shipping services; send `shippingServiceBySeller` to price a different speed (an id the seller does not offer to the destination is a 400). Optional body: `{ \"shippingServiceBySeller\": { \"<sellerUserId>\": \"<serviceId>\" } }` — omitted sellers get the cheapest service; `registryToken` prices it as a gift shipped to that registry. (No body JSON schema: existing callers POST with none.)
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createBuyerCartQuoteWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateBuyerCartQuoteRequest] createBuyerCartQuoteRequest:
+  Future<Response> createBuyerCartQuoteWithHttpInfo({ CreateBuyerCartQuoteRequest createBuyerCartQuoteRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/cart/quote';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerCartQuoteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -731,8 +770,12 @@ class BuyerApi {
   /// Price the cart, delivered — item, shipping, tax, total.
   ///
   /// Runs the real checkout cascade and returns the totals instead of charging. Nothing is purchased. `taxComplete: false` means there is no saved delivery address, so the total is a floor rather than a final figure. `shippingOptions` lists each seller’s shipping services; send `shippingServiceBySeller` to price a different speed (an id the seller does not offer to the destination is a 400). Optional body: `{ \"shippingServiceBySeller\": { \"<sellerUserId>\": \"<serviceId>\" } }` — omitted sellers get the cheapest service; `registryToken` prices it as a gift shipped to that registry. (No body JSON schema: existing callers POST with none.)
-  Future<CreateBuyerCartQuoteResponse> createBuyerCartQuote() async {
-    final response = await createBuyerCartQuoteWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateBuyerCartQuoteRequest] createBuyerCartQuoteRequest:
+  Future<CreateBuyerCartQuoteResponse> createBuyerCartQuote({ CreateBuyerCartQuoteRequest createBuyerCartQuoteRequest, }) async {
+    final response = await createBuyerCartQuoteWithHttpInfo( createBuyerCartQuoteRequest: createBuyerCartQuoteRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1166,10 +1209,15 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<Response> createBuyerCatalogListingRentalWithHttpInfo(String slug,) async {
+  ///
+  /// * [CreateBuyerCatalogListingRentalRequest] createBuyerCatalogListingRentalRequest (required):
+  Future<Response> createBuyerCatalogListingRentalWithHttpInfo(String slug, CreateBuyerCatalogListingRentalRequest createBuyerCatalogListingRentalRequest,) async {
     // Verify required params are set.
     if (slug == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
+    }
+    if (createBuyerCatalogListingRentalRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBuyerCatalogListingRentalRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -1177,14 +1225,14 @@ class BuyerApi {
       .replaceAll('{slug}', slug);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerCatalogListingRentalRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1204,8 +1252,10 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<CreateBuyerCatalogListingRentalResponse> createBuyerCatalogListingRental(String slug,) async {
-    final response = await createBuyerCatalogListingRentalWithHttpInfo(slug,);
+  ///
+  /// * [CreateBuyerCatalogListingRentalRequest] createBuyerCatalogListingRentalRequest (required):
+  Future<CreateBuyerCatalogListingRentalResponse> createBuyerCatalogListingRental(String slug, CreateBuyerCatalogListingRentalRequest createBuyerCatalogListingRentalRequest,) async {
+    final response = await createBuyerCatalogListingRentalWithHttpInfo(slug, createBuyerCatalogListingRentalRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1226,10 +1276,15 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<Response> createBuyerCatalogListingRentalQuoteWithHttpInfo(String slug,) async {
+  ///
+  /// * [CreateBuyerCatalogListingRentalRequest] createBuyerCatalogListingRentalRequest (required):
+  Future<Response> createBuyerCatalogListingRentalQuoteWithHttpInfo(String slug, CreateBuyerCatalogListingRentalRequest createBuyerCatalogListingRentalRequest,) async {
     // Verify required params are set.
     if (slug == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
+    }
+    if (createBuyerCatalogListingRentalRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBuyerCatalogListingRentalRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -1237,14 +1292,14 @@ class BuyerApi {
       .replaceAll('{slug}', slug);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerCatalogListingRentalRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1264,8 +1319,10 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<CreateBuyerCatalogListingRentalQuoteResponse> createBuyerCatalogListingRentalQuote(String slug,) async {
-    final response = await createBuyerCatalogListingRentalQuoteWithHttpInfo(slug,);
+  ///
+  /// * [CreateBuyerCatalogListingRentalRequest] createBuyerCatalogListingRentalRequest (required):
+  Future<CreateBuyerCatalogListingRentalQuoteResponse> createBuyerCatalogListingRentalQuote(String slug, CreateBuyerCatalogListingRentalRequest createBuyerCatalogListingRentalRequest,) async {
+    final response = await createBuyerCatalogListingRentalQuoteWithHttpInfo(slug, createBuyerCatalogListingRentalRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1286,7 +1343,9 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<Response> createBuyerCatalogListingVideoRequestWithHttpInfo(String slug,) async {
+  ///
+  /// * [CreateBuyerCatalogListingVideoRequestRequest] createBuyerCatalogListingVideoRequestRequest:
+  Future<Response> createBuyerCatalogListingVideoRequestWithHttpInfo(String slug, { CreateBuyerCatalogListingVideoRequestRequest createBuyerCatalogListingVideoRequestRequest, }) async {
     // Verify required params are set.
     if (slug == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
@@ -1297,14 +1356,14 @@ class BuyerApi {
       .replaceAll('{slug}', slug);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerCatalogListingVideoRequestRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1324,8 +1383,10 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<CreateBuyerCatalogListingVideoRequestResponse> createBuyerCatalogListingVideoRequest(String slug,) async {
-    final response = await createBuyerCatalogListingVideoRequestWithHttpInfo(slug,);
+  ///
+  /// * [CreateBuyerCatalogListingVideoRequestRequest] createBuyerCatalogListingVideoRequestRequest:
+  Future<CreateBuyerCatalogListingVideoRequestResponse> createBuyerCatalogListingVideoRequest(String slug, { CreateBuyerCatalogListingVideoRequestRequest createBuyerCatalogListingVideoRequestRequest, }) async {
+    final response = await createBuyerCatalogListingVideoRequestWithHttpInfo(slug,  createBuyerCatalogListingVideoRequestRequest: createBuyerCatalogListingVideoRequestRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1664,7 +1725,9 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<Response> createBuyerEventRsvpWithHttpInfo(String slug,) async {
+  ///
+  /// * [CreateBuyerEventRsvpRequest] createBuyerEventRsvpRequest:
+  Future<Response> createBuyerEventRsvpWithHttpInfo(String slug, { CreateBuyerEventRsvpRequest createBuyerEventRsvpRequest, }) async {
     // Verify required params are set.
     if (slug == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
@@ -1675,14 +1738,14 @@ class BuyerApi {
       .replaceAll('{slug}', slug);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerEventRsvpRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1702,8 +1765,10 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<CreateBuyerEventRsvpResponse> createBuyerEventRsvp(String slug,) async {
-    final response = await createBuyerEventRsvpWithHttpInfo(slug,);
+  ///
+  /// * [CreateBuyerEventRsvpRequest] createBuyerEventRsvpRequest:
+  Future<CreateBuyerEventRsvpResponse> createBuyerEventRsvp(String slug, { CreateBuyerEventRsvpRequest createBuyerEventRsvpRequest, }) async {
+    final response = await createBuyerEventRsvpWithHttpInfo(slug,  createBuyerEventRsvpRequest: createBuyerEventRsvpRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2304,7 +2369,9 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createBuyerLayawayPayWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateBuyerLayawayPayRequest] createBuyerLayawayPayRequest:
+  Future<Response> createBuyerLayawayPayWithHttpInfo(String id, { CreateBuyerLayawayPayRequest createBuyerLayawayPayRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -2315,14 +2382,14 @@ class BuyerApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerLayawayPayRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2342,8 +2409,10 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<BuyerLayawayResponse> createBuyerLayawayPay(String id,) async {
-    final response = await createBuyerLayawayPayWithHttpInfo(id,);
+  ///
+  /// * [CreateBuyerLayawayPayRequest] createBuyerLayawayPayRequest:
+  Future<BuyerLayawayResponse> createBuyerLayawayPay(String id, { CreateBuyerLayawayPayRequest createBuyerLayawayPayRequest, }) async {
+    final response = await createBuyerLayawayPayWithHttpInfo(id,  createBuyerLayawayPayRequest: createBuyerLayawayPayRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2544,15 +2613,88 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<Response> createBuyerListingTryOnWithHttpInfo(String slug,) async {
+  ///
+  /// * [CreateBuyerListingTryOnRequest] createBuyerListingTryOnRequest (required):
+  Future<Response> createBuyerListingTryOnWithHttpInfo(String slug, CreateBuyerListingTryOnRequest createBuyerListingTryOnRequest,) async {
     // Verify required params are set.
     if (slug == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
+    }
+    if (createBuyerListingTryOnRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBuyerListingTryOnRequest');
     }
 
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/listings/{slug}/try-on'
       .replaceAll('{slug}', slug);
+
+    // ignore: prefer_final_locals
+    Object postBody = createBuyerListingTryOnRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['BuyerOAuth'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Render an AI try-on of this listing on the buyer’s own photo (base64 `photo`, or `reuseLastPhoto`). `confirmSelfAdult` must be true: the photo is of the buyer and they are 18+. Wearables only; capped per day; 503 naming TRYON_API_KEY when no image model is configured.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] slug (required):
+  ///
+  /// * [CreateBuyerListingTryOnRequest] createBuyerListingTryOnRequest (required):
+  Future<CreateBuyerListingTryOnResponse> createBuyerListingTryOn(String slug, CreateBuyerListingTryOnRequest createBuyerListingTryOnRequest,) async {
+    final response = await createBuyerListingTryOnWithHttpInfo(slug, createBuyerListingTryOnRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateBuyerListingTryOnResponse',) as CreateBuyerListingTryOnResponse;
+    
+    }
+    return Future<CreateBuyerListingTryOnResponse>.value();
+  }
+
+  /// Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] clubId (required):
+  ///
+  /// * [String] rewardId (required):
+  Future<Response> createBuyerLoyaltyRewardRedeemWithHttpInfo(String clubId, String rewardId,) async {
+    // Verify required params are set.
+    if (clubId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: clubId');
+    }
+    if (rewardId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: rewardId');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/buyer/loyalty/{clubId}/rewards/{rewardId}/redeem'
+      .replaceAll('{clubId}', clubId)
+      .replaceAll('{rewardId}', rewardId);
 
     // ignore: prefer_final_locals
     Object postBody;
@@ -2577,13 +2719,15 @@ class BuyerApi {
     );
   }
 
-  /// Render an AI try-on of this listing on the buyer’s own photo (base64 `photo`, or `reuseLastPhoto`). `confirmSelfAdult` must be true: the photo is of the buyer and they are 18+. Wearables only; capped per day; 503 naming TRYON_API_KEY when no image model is configured.
+  /// Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.
   ///
   /// Parameters:
   ///
-  /// * [String] slug (required):
-  Future<CreateBuyerListingTryOnResponse> createBuyerListingTryOn(String slug,) async {
-    final response = await createBuyerListingTryOnWithHttpInfo(slug,);
+  /// * [String] clubId (required):
+  ///
+  /// * [String] rewardId (required):
+  Future<CreateBuyerLoyaltyRewardRedeemResponse> createBuyerLoyaltyRewardRedeem(String clubId, String rewardId,) async {
+    final response = await createBuyerLoyaltyRewardRedeemWithHttpInfo(clubId, rewardId,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2591,10 +2735,10 @@ class BuyerApi {
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
     if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateBuyerListingTryOnResponse',) as CreateBuyerListingTryOnResponse;
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateBuyerLoyaltyRewardRedeemResponse',) as CreateBuyerLoyaltyRewardRedeemResponse;
     
     }
-    return Future<CreateBuyerListingTryOnResponse>.value();
+    return Future<CreateBuyerLoyaltyRewardRedeemResponse>.value();
   }
 
   /// Place a fixed-price market bid. SPENDS MONEY: it fills against the lowest ask at or under your price and charges your saved card (plus the fast-ship premium when fastShip is set and it fills from vault stock). deliverTo vault keeps it in your Crossly vault; gradeWith sends a raw card to a Grading run first. Checked against this key’s spending controls; send an Idempotency-Key.
@@ -3093,19 +3237,25 @@ class BuyerApi {
   /// Reveal your current server seed and start a new one (optionally with your own client seed). Refused while an opening is awaiting payment.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createBuyerPackFairnessRotateWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateBuyerPackFairnessRotateRequest] createBuyerPackFairnessRotateRequest:
+  Future<Response> createBuyerPackFairnessRotateWithHttpInfo({ CreateBuyerPackFairnessRotateRequest createBuyerPackFairnessRotateRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/packs/fairness/rotate';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerPackFairnessRotateRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -3121,8 +3271,12 @@ class BuyerApi {
   }
 
   /// Reveal your current server seed and start a new one (optionally with your own client seed). Refused while an opening is awaiting payment.
-  Future<GetBuyerPackFairnessResponse> createBuyerPackFairnessRotate() async {
-    final response = await createBuyerPackFairnessRotateWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateBuyerPackFairnessRotateRequest] createBuyerPackFairnessRotateRequest:
+  Future<GetBuyerPackFairnessResponse> createBuyerPackFairnessRotate({ CreateBuyerPackFairnessRotateRequest createBuyerPackFairnessRotateRequest, }) async {
+    final response = await createBuyerPackFairnessRotateWithHttpInfo( createBuyerPackFairnessRotateRequest: createBuyerPackFairnessRotateRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -3143,10 +3297,15 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<Response> createBuyerPackOpenWithHttpInfo(String slug,) async {
+  ///
+  /// * [CreateBuyerPackOpenRequest] createBuyerPackOpenRequest (required):
+  Future<Response> createBuyerPackOpenWithHttpInfo(String slug, CreateBuyerPackOpenRequest createBuyerPackOpenRequest,) async {
     // Verify required params are set.
     if (slug == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
+    }
+    if (createBuyerPackOpenRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBuyerPackOpenRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -3154,14 +3313,14 @@ class BuyerApi {
       .replaceAll('{slug}', slug);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerPackOpenRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -3181,8 +3340,10 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<CreateBuyerPackOpenResponse> createBuyerPackOpen(String slug,) async {
-    final response = await createBuyerPackOpenWithHttpInfo(slug,);
+  ///
+  /// * [CreateBuyerPackOpenRequest] createBuyerPackOpenRequest (required):
+  Future<CreateBuyerPackOpenResponse> createBuyerPackOpen(String slug, CreateBuyerPackOpenRequest createBuyerPackOpenRequest,) async {
+    final response = await createBuyerPackOpenWithHttpInfo(slug, createBuyerPackOpenRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -3263,7 +3424,9 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] code (required):
-  Future<Response> createBuyerPassportClaimWithHttpInfo(String code,) async {
+  ///
+  /// * [CreateBuyerPassportClaimRequest] createBuyerPassportClaimRequest:
+  Future<Response> createBuyerPassportClaimWithHttpInfo(String code, { CreateBuyerPassportClaimRequest createBuyerPassportClaimRequest, }) async {
     // Verify required params are set.
     if (code == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: code');
@@ -3274,14 +3437,14 @@ class BuyerApi {
       .replaceAll('{code}', code);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerPassportClaimRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -3301,8 +3464,10 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] code (required):
-  Future<GetBuyerPassportResponse> createBuyerPassportClaim(String code,) async {
-    final response = await createBuyerPassportClaimWithHttpInfo(code,);
+  ///
+  /// * [CreateBuyerPassportClaimRequest] createBuyerPassportClaimRequest:
+  Future<GetBuyerPassportResponse> createBuyerPassportClaim(String code, { CreateBuyerPassportClaimRequest createBuyerPassportClaimRequest, }) async {
+    final response = await createBuyerPassportClaimWithHttpInfo(code,  createBuyerPassportClaimRequest: createBuyerPassportClaimRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -3383,10 +3548,15 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createBuyerPurchaseFitWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateBuyerPurchaseFitRequest] createBuyerPurchaseFitRequest (required):
+  Future<Response> createBuyerPurchaseFitWithHttpInfo(String id, CreateBuyerPurchaseFitRequest createBuyerPurchaseFitRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createBuyerPurchaseFitRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBuyerPurchaseFitRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -3394,14 +3564,14 @@ class BuyerApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerPurchaseFitRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -3421,8 +3591,10 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<BuyerResponse> createBuyerPurchaseFit(String id,) async {
-    final response = await createBuyerPurchaseFitWithHttpInfo(id,);
+  ///
+  /// * [CreateBuyerPurchaseFitRequest] createBuyerPurchaseFitRequest (required):
+  Future<BuyerResponse> createBuyerPurchaseFit(String id, CreateBuyerPurchaseFitRequest createBuyerPurchaseFitRequest,) async {
+    final response = await createBuyerPurchaseFitWithHttpInfo(id, createBuyerPurchaseFitRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -3499,19 +3671,25 @@ class BuyerApi {
   /// Start a gift registry (wedding, baby, birthday, housewarming, graduation, other). Items are added like any wishlist item; set shipAddressId to one of your saved addresses so guests can buy — they never see it.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createBuyerRegistryWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateBuyerRegistryRequest] createBuyerRegistryRequest:
+  Future<Response> createBuyerRegistryWithHttpInfo({ CreateBuyerRegistryRequest createBuyerRegistryRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/registries';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerRegistryRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -3527,8 +3705,12 @@ class BuyerApi {
   }
 
   /// Start a gift registry (wedding, baby, birthday, housewarming, graduation, other). Items are added like any wishlist item; set shipAddressId to one of your saved addresses so guests can buy — they never see it.
-  Future<CreateBuyerRegistryResponse> createBuyerRegistry() async {
-    final response = await createBuyerRegistryWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateBuyerRegistryRequest] createBuyerRegistryRequest:
+  Future<CreateBuyerRegistryResponse> createBuyerRegistry({ CreateBuyerRegistryRequest createBuyerRegistryRequest, }) async {
+    final response = await createBuyerRegistryWithHttpInfo( createBuyerRegistryRequest: createBuyerRegistryRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -3551,13 +3733,18 @@ class BuyerApi {
   /// * [String] id (required):
   ///
   /// * [String] giftId (required):
-  Future<Response> createBuyerRegistryGiftThankedWithHttpInfo(String id, String giftId,) async {
+  ///
+  /// * [CreateBuyerRegistryGiftThankedRequest] createBuyerRegistryGiftThankedRequest (required):
+  Future<Response> createBuyerRegistryGiftThankedWithHttpInfo(String id, String giftId, CreateBuyerRegistryGiftThankedRequest createBuyerRegistryGiftThankedRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
     }
     if (giftId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: giftId');
+    }
+    if (createBuyerRegistryGiftThankedRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBuyerRegistryGiftThankedRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -3566,14 +3753,14 @@ class BuyerApi {
       .replaceAll('{giftId}', giftId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerRegistryGiftThankedRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -3595,8 +3782,10 @@ class BuyerApi {
   /// * [String] id (required):
   ///
   /// * [String] giftId (required):
-  Future<CreateBuyerRegistryGiftThankedResponse> createBuyerRegistryGiftThanked(String id, String giftId,) async {
-    final response = await createBuyerRegistryGiftThankedWithHttpInfo(id, giftId,);
+  ///
+  /// * [CreateBuyerRegistryGiftThankedRequest] createBuyerRegistryGiftThankedRequest (required):
+  Future<CreateBuyerRegistryGiftThankedResponse> createBuyerRegistryGiftThanked(String id, String giftId, CreateBuyerRegistryGiftThankedRequest createBuyerRegistryGiftThankedRequest,) async {
+    final response = await createBuyerRegistryGiftThankedWithHttpInfo(id, giftId, createBuyerRegistryGiftThankedRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -3617,10 +3806,15 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createBuyerRentalArrivalPhotoWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateBuyerRentalArrivalPhotoRequest] createBuyerRentalArrivalPhotoRequest (required):
+  Future<Response> createBuyerRentalArrivalPhotoWithHttpInfo(String id, CreateBuyerRentalArrivalPhotoRequest createBuyerRentalArrivalPhotoRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createBuyerRentalArrivalPhotoRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBuyerRentalArrivalPhotoRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -3628,14 +3822,14 @@ class BuyerApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerRentalArrivalPhotoRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -3655,8 +3849,10 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<BuyerRentalResponse> createBuyerRentalArrivalPhoto(String id,) async {
-    final response = await createBuyerRentalArrivalPhotoWithHttpInfo(id,);
+  ///
+  /// * [CreateBuyerRentalArrivalPhotoRequest] createBuyerRentalArrivalPhotoRequest (required):
+  Future<BuyerRentalResponse> createBuyerRentalArrivalPhoto(String id, CreateBuyerRentalArrivalPhotoRequest createBuyerRentalArrivalPhotoRequest,) async {
+    final response = await createBuyerRentalArrivalPhotoWithHttpInfo(id, createBuyerRentalArrivalPhotoRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -3797,10 +3993,15 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createBuyerRentalClaimResponseWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateBuyerRentalClaimResponseRequest] createBuyerRentalClaimResponseRequest (required):
+  Future<Response> createBuyerRentalClaimResponseWithHttpInfo(String id, CreateBuyerRentalClaimResponseRequest createBuyerRentalClaimResponseRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createBuyerRentalClaimResponseRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBuyerRentalClaimResponseRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -3808,14 +4009,14 @@ class BuyerApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerRentalClaimResponseRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -3835,8 +4036,10 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<BuyerResponse> createBuyerRentalClaimResponse(String id,) async {
-    final response = await createBuyerRentalClaimResponseWithHttpInfo(id,);
+  ///
+  /// * [CreateBuyerRentalClaimResponseRequest] createBuyerRentalClaimResponseRequest (required):
+  Future<BuyerResponse> createBuyerRentalClaimResponse(String id, CreateBuyerRentalClaimResponseRequest createBuyerRentalClaimResponseRequest,) async {
+    final response = await createBuyerRentalClaimResponseWithHttpInfo(id, createBuyerRentalClaimResponseRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -3917,10 +4120,15 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createBuyerRentalExtensionWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateBuyerRentalExtensionRequest] createBuyerRentalExtensionRequest (required):
+  Future<Response> createBuyerRentalExtensionWithHttpInfo(String id, CreateBuyerRentalExtensionRequest createBuyerRentalExtensionRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createBuyerRentalExtensionRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBuyerRentalExtensionRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -3928,14 +4136,14 @@ class BuyerApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerRentalExtensionRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -3955,8 +4163,10 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateBuyerRentalExtensionResponse> createBuyerRentalExtension(String id,) async {
-    final response = await createBuyerRentalExtensionWithHttpInfo(id,);
+  ///
+  /// * [CreateBuyerRentalExtensionRequest] createBuyerRentalExtensionRequest (required):
+  Future<CreateBuyerRentalExtensionResponse> createBuyerRentalExtension(String id, CreateBuyerRentalExtensionRequest createBuyerRentalExtensionRequest,) async {
+    final response = await createBuyerRentalExtensionWithHttpInfo(id, createBuyerRentalExtensionRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -4091,7 +4301,9 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createBuyerRentalReturnShippedWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateBuyerRentalReturnShippedRequest] createBuyerRentalReturnShippedRequest:
+  Future<Response> createBuyerRentalReturnShippedWithHttpInfo(String id, { CreateBuyerRentalReturnShippedRequest createBuyerRentalReturnShippedRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -4102,14 +4314,14 @@ class BuyerApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerRentalReturnShippedRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -4129,8 +4341,10 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<BuyerRentalResponse> createBuyerRentalReturnShipped(String id,) async {
-    final response = await createBuyerRentalReturnShippedWithHttpInfo(id,);
+  ///
+  /// * [CreateBuyerRentalReturnShippedRequest] createBuyerRentalReturnShippedRequest:
+  Future<BuyerRentalResponse> createBuyerRentalReturnShipped(String id, { CreateBuyerRentalReturnShippedRequest createBuyerRentalReturnShippedRequest, }) async {
+    final response = await createBuyerRentalReturnShippedWithHttpInfo(id,  createBuyerRentalReturnShippedRequest: createBuyerRentalReturnShippedRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5014,10 +5228,15 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createBuyerVaultListWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateBuyerVaultListRequest] createBuyerVaultListRequest (required):
+  Future<Response> createBuyerVaultListWithHttpInfo(String id, CreateBuyerVaultListRequest createBuyerVaultListRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createBuyerVaultListRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBuyerVaultListRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -5025,14 +5244,14 @@ class BuyerApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerVaultListRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -5052,8 +5271,10 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateBuyerVaultListResponse> createBuyerVaultList(String id,) async {
-    final response = await createBuyerVaultListWithHttpInfo(id,);
+  ///
+  /// * [CreateBuyerVaultListRequest] createBuyerVaultListRequest (required):
+  Future<CreateBuyerVaultListResponse> createBuyerVaultList(String id, CreateBuyerVaultListRequest createBuyerVaultListRequest,) async {
+    final response = await createBuyerVaultListWithHttpInfo(id, createBuyerVaultListRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5134,7 +5355,9 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createBuyerVaultWithdrawWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateBuyerVaultWithdrawRequest] createBuyerVaultWithdrawRequest:
+  Future<Response> createBuyerVaultWithdrawWithHttpInfo(String id, { CreateBuyerVaultWithdrawRequest createBuyerVaultWithdrawRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -5145,14 +5368,14 @@ class BuyerApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerVaultWithdrawRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -5172,8 +5395,10 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateBuyerVaultWithdrawResponse> createBuyerVaultWithdraw(String id,) async {
-    final response = await createBuyerVaultWithdrawWithHttpInfo(id,);
+  ///
+  /// * [CreateBuyerVaultWithdrawRequest] createBuyerVaultWithdrawRequest:
+  Future<CreateBuyerVaultWithdrawResponse> createBuyerVaultWithdraw(String id, { CreateBuyerVaultWithdrawRequest createBuyerVaultWithdrawRequest, }) async {
+    final response = await createBuyerVaultWithdrawWithHttpInfo(id,  createBuyerVaultWithdrawRequest: createBuyerVaultWithdrawRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -8020,7 +8245,7 @@ class BuyerApi {
     return Future<GetBuyerCatalogListingPriceResponse>.value();
   }
 
-  /// Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.
+  /// Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and `policy`: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.
   ///
   /// Note: This method returns the HTTP [Response].
   ///
@@ -8060,7 +8285,7 @@ class BuyerApi {
     );
   }
 
-  /// Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.
+  /// Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and `policy`: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.
   ///
   /// Parameters:
   ///
@@ -8592,6 +8817,66 @@ class BuyerApi {
     return Future<GetBuyerGiftFinderOptionResponse>.value();
   }
 
+  /// Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> getBuyerGroupBuyShareLinkWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/buyer/group-buys/{id}/share-link'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['BuyerOAuth'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<GetBuyerGroupBuyShareLinkResponse> getBuyerGroupBuyShareLink(String id,) async {
+    final response = await getBuyerGroupBuyShareLinkWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetBuyerGroupBuyShareLinkResponse',) as GetBuyerGroupBuyShareLinkResponse;
+    
+    }
+    return Future<GetBuyerGroupBuyShareLinkResponse>.value();
+  }
+
   /// Your home in Crossly World (made on first read).
   ///
   /// Note: This method returns the HTTP [Response].
@@ -8636,6 +8921,52 @@ class BuyerApi {
     
     }
     return Future<BuyerHomeResponse>.value();
+  }
+
+  /// Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> getBuyerHomePetWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/buyer/home/pets';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['BuyerOAuth'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.
+  Future<GetBuyerHomePetResponse> getBuyerHomePet() async {
+    final response = await getBuyerHomePetWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetBuyerHomePetResponse',) as GetBuyerHomePetResponse;
+    
+    }
+    return Future<GetBuyerHomePetResponse>.value();
   }
 
   /// What you could place in your home: your items and delivered furniture.
@@ -9450,12 +9781,22 @@ class BuyerApi {
     return Future<GetBuyerLiveStreamAuctionResponse>.value();
   }
 
-  /// Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
+  /// A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getBuyerMarketPurchaseOptionWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] clubId (required):
+  Future<Response> getBuyerLoyaltyRewardWithHttpInfo(String clubId,) async {
+    // Verify required params are set.
+    if (clubId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: clubId');
+    }
+
     // ignore: prefer_const_declarations
-    final path = r'/v1/buyer/market/purchase-options';
+    final path = r'/v1/buyer/loyalty/{clubId}/rewards'
+      .replaceAll('{clubId}', clubId);
 
     // ignore: prefer_final_locals
     Object postBody;
@@ -9480,9 +9821,81 @@ class BuyerApi {
     );
   }
 
+  /// A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] clubId (required):
+  Future<GetBuyerLoyaltyRewardResponse> getBuyerLoyaltyReward(String clubId,) async {
+    final response = await getBuyerLoyaltyRewardWithHttpInfo(clubId,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetBuyerLoyaltyRewardResponse',) as GetBuyerLoyaltyRewardResponse;
+    
+    }
+    return Future<GetBuyerLoyaltyRewardResponse>.value();
+  }
+
   /// Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
-  Future<GetBuyerMarketPurchaseOptionResponse> getBuyerMarketPurchaseOption() async {
-    final response = await getBuyerMarketPurchaseOptionWithHttpInfo();
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] variantId (required):
+  ///
+  /// * [String] condition:
+  Future<Response> getBuyerMarketPurchaseOptionWithHttpInfo(String variantId, { String condition, }) async {
+    // Verify required params are set.
+    if (variantId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: variantId');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/buyer/market/purchase-options';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'variantId', variantId));
+    if (condition != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'condition', condition));
+    }
+
+    const authNames = <String>['BuyerOAuth'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
+  ///
+  /// Parameters:
+  ///
+  /// * [String] variantId (required):
+  ///
+  /// * [String] condition:
+  Future<GetBuyerMarketPurchaseOptionResponse> getBuyerMarketPurchaseOption(String variantId, { String condition, }) async {
+    final response = await getBuyerMarketPurchaseOptionWithHttpInfo(variantId,  condition: condition, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -9870,7 +10283,9 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] code (required):
-  Future<Response> getBuyerPassportWithHttpInfo(String code,) async {
+  ///
+  /// * [String] uid:
+  Future<Response> getBuyerPassportWithHttpInfo(String code, { String uid, }) async {
     // Verify required params are set.
     if (code == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: code');
@@ -9886,6 +10301,10 @@ class BuyerApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (uid != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'uid', uid));
+    }
 
     const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>[];
@@ -9908,8 +10327,10 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] code (required):
-  Future<GetBuyerPassportResponse> getBuyerPassport(String code,) async {
-    final response = await getBuyerPassportWithHttpInfo(code,);
+  ///
+  /// * [String] uid:
+  Future<GetBuyerPassportResponse> getBuyerPassport(String code, { String uid, }) async {
+    final response = await getBuyerPassportWithHttpInfo(code,  uid: uid, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -13662,7 +14083,21 @@ class BuyerApi {
   /// Shop-the-look tags on a story or lookbook photo: each tagged listing and where it sits on the image (x, y as fractions).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listBuyerHotspotsWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] targetType (required):
+  ///
+  /// * [String] targetId (required):
+  Future<Response> listBuyerHotspotsWithHttpInfo(String targetType, String targetId,) async {
+    // Verify required params are set.
+    if (targetType == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: targetType');
+    }
+    if (targetId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: targetId');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/hotspots';
 
@@ -13672,6 +14107,9 @@ class BuyerApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'targetType', targetType));
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'targetId', targetId));
 
     const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>[];
@@ -13690,8 +14128,14 @@ class BuyerApi {
   }
 
   /// Shop-the-look tags on a story or lookbook photo: each tagged listing and where it sits on the image (x, y as fractions).
-  Future<ListBuyerHotspotsResponse> listBuyerHotspots() async {
-    final response = await listBuyerHotspotsWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] targetType (required):
+  ///
+  /// * [String] targetId (required):
+  Future<ListBuyerHotspotsResponse> listBuyerHotspots(String targetType, String targetId,) async {
+    final response = await listBuyerHotspotsWithHttpInfo(targetType, targetId,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -14113,6 +14557,66 @@ class BuyerApi {
     
     }
     return Future<ListBuyerLoyaltyResponse>.value();
+  }
+
+  /// Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] clubId (required):
+  Future<Response> listBuyerLoyaltyPointsWithHttpInfo(String clubId,) async {
+    // Verify required params are set.
+    if (clubId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: clubId');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/buyer/loyalty/{clubId}/points'
+      .replaceAll('{clubId}', clubId);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['BuyerOAuth'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] clubId (required):
+  Future<ListBuyerLoyaltyPointsResponse> listBuyerLoyaltyPoints(String clubId,) async {
+    final response = await listBuyerLoyaltyPointsWithHttpInfo(clubId,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListBuyerLoyaltyPointsResponse',) as ListBuyerLoyaltyPointsResponse;
+    
+    }
+    return Future<ListBuyerLoyaltyPointsResponse>.value();
   }
 
   /// Your resting market bids.
@@ -14789,7 +15293,13 @@ class BuyerApi {
   /// Find a registry by its name or the registrant’s name. Current and recent registries only.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listBuyerRegistrySearchWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] q:
+  Future<Response> listBuyerRegistrySearchWithHttpInfo({ String q, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/registries/search';
 
@@ -14799,6 +15309,10 @@ class BuyerApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (q != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+    }
 
     const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>[];
@@ -14817,8 +15331,12 @@ class BuyerApi {
   }
 
   /// Find a registry by its name or the registrant’s name. Current and recent registries only.
-  Future<ListBuyerRegistrySearchResponse> listBuyerRegistrySearch() async {
-    final response = await listBuyerRegistrySearchWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] q:
+  Future<ListBuyerRegistrySearchResponse> listBuyerRegistrySearch({ String q, }) async {
+    final response = await listBuyerRegistrySearchWithHttpInfo( q: q, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -15016,22 +15534,12 @@ class BuyerApi {
     return Future<BuyerResponse3>.value();
   }
 
-  /// A store's live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
+  /// Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
   ///
   /// Note: This method returns the HTTP [Response].
-  ///
-  /// Parameters:
-  ///
-  /// * [String] slug (required):
-  Future<Response> listBuyerStoreListingsWithHttpInfo(String slug,) async {
-    // Verify required params are set.
-    if (slug == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
-    }
-
+  Future<Response> listBuyerStoreCreditWithHttpInfo() async {
     // ignore: prefer_const_declarations
-    final path = r'/v1/buyer/stores/{slug}/listings'
-      .replaceAll('{slug}', slug);
+    final path = r'/v1/buyer/store-credit';
 
     // ignore: prefer_final_locals
     Object postBody;
@@ -15056,13 +15564,126 @@ class BuyerApi {
     );
   }
 
+  /// Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
+  Future<ListBuyerStoreCreditResponse> listBuyerStoreCredit() async {
+    final response = await listBuyerStoreCreditWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListBuyerStoreCreditResponse',) as ListBuyerStoreCreditResponse;
+    
+    }
+    return Future<ListBuyerStoreCreditResponse>.value();
+  }
+
+  /// A store's live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] slug (required):
+  ///
+  /// * [String] tag:
+  ///
+  /// * [String] category:
+  ///
+  /// * [String] sub:
+  ///
+  /// * [String] q:
+  ///
+  /// * [String] sort:
+  ///
+  /// * [String] f:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [num] offset:
+  Future<Response> listBuyerStoreListingsWithHttpInfo(String slug, { String tag, String category, String sub, String q, String sort, String f, num limit, num offset, }) async {
+    // Verify required params are set.
+    if (slug == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/buyer/stores/{slug}/listings'
+      .replaceAll('{slug}', slug);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (tag != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'tag', tag));
+    }
+    if (category != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
+    }
+    if (sub != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'sub', sub));
+    }
+    if (q != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+    }
+    if (sort != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'sort', sort));
+    }
+    if (f != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'f', f));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
+    if (offset != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'offset', offset));
+    }
+
+    const authNames = <String>['BuyerOAuth'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
   /// A store's live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
   ///
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<ListBuyerStoreListingsResponse> listBuyerStoreListings(String slug,) async {
-    final response = await listBuyerStoreListingsWithHttpInfo(slug,);
+  ///
+  /// * [String] tag:
+  ///
+  /// * [String] category:
+  ///
+  /// * [String] sub:
+  ///
+  /// * [String] q:
+  ///
+  /// * [String] sort:
+  ///
+  /// * [String] f:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [num] offset:
+  Future<ListBuyerStoreListingsResponse> listBuyerStoreListings(String slug, { String tag, String category, String sub, String q, String sort, String f, num limit, num offset, }) async {
+    final response = await listBuyerStoreListingsWithHttpInfo(slug,  tag: tag, category: category, sub: sub, q: q, sort: sort, f: f, limit: limit, offset: offset, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -16679,10 +17300,15 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateBuyerBoardWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateBuyerBoardRequest] updateBuyerBoardRequest (required):
+  Future<Response> updateBuyerBoardWithHttpInfo(String id, UpdateBuyerBoardRequest updateBuyerBoardRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updateBuyerBoardRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateBuyerBoardRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -16690,14 +17316,14 @@ class BuyerApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateBuyerBoardRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -16717,8 +17343,10 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<BuyerResponse> updateBuyerBoard(String id,) async {
-    final response = await updateBuyerBoardWithHttpInfo(id,);
+  ///
+  /// * [UpdateBuyerBoardRequest] updateBuyerBoardRequest (required):
+  Future<BuyerResponse> updateBuyerBoard(String id, UpdateBuyerBoardRequest updateBuyerBoardRequest,) async {
+    final response = await updateBuyerBoardWithHttpInfo(id, updateBuyerBoardRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -16739,10 +17367,15 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateBuyerBoardLayoutWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateBuyerBoardLayoutRequest] updateBuyerBoardLayoutRequest (required):
+  Future<Response> updateBuyerBoardLayoutWithHttpInfo(String id, UpdateBuyerBoardLayoutRequest updateBuyerBoardLayoutRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updateBuyerBoardLayoutRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateBuyerBoardLayoutRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -16750,14 +17383,14 @@ class BuyerApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateBuyerBoardLayoutRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -16777,8 +17410,10 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<BuyerBoardResponse> updateBuyerBoardLayout(String id,) async {
-    final response = await updateBuyerBoardLayoutWithHttpInfo(id,);
+  ///
+  /// * [UpdateBuyerBoardLayoutRequest] updateBuyerBoardLayoutRequest (required):
+  Future<BuyerBoardResponse> updateBuyerBoardLayout(String id, UpdateBuyerBoardLayoutRequest updateBuyerBoardLayoutRequest,) async {
+    final response = await updateBuyerBoardLayoutWithHttpInfo(id, updateBuyerBoardLayoutRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -16795,19 +17430,28 @@ class BuyerApi {
   /// Show or hide yourself (by your public handle) on set leaderboards.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateBuyerCollectionSetLeaderboardWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateBuyerCollectionSetLeaderboardRequest] updateBuyerCollectionSetLeaderboardRequest (required):
+  Future<Response> updateBuyerCollectionSetLeaderboardWithHttpInfo(UpdateBuyerCollectionSetLeaderboardRequest updateBuyerCollectionSetLeaderboardRequest,) async {
+    // Verify required params are set.
+    if (updateBuyerCollectionSetLeaderboardRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateBuyerCollectionSetLeaderboardRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/collection/sets/leaderboard';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateBuyerCollectionSetLeaderboardRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -16823,8 +17467,12 @@ class BuyerApi {
   }
 
   /// Show or hide yourself (by your public handle) on set leaderboards.
-  Future<UpdateBuyerCollectionSetLeaderboardResponse> updateBuyerCollectionSetLeaderboard() async {
-    final response = await updateBuyerCollectionSetLeaderboardWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateBuyerCollectionSetLeaderboardRequest] updateBuyerCollectionSetLeaderboardRequest (required):
+  Future<UpdateBuyerCollectionSetLeaderboardResponse> updateBuyerCollectionSetLeaderboard(UpdateBuyerCollectionSetLeaderboardRequest updateBuyerCollectionSetLeaderboardRequest,) async {
+    final response = await updateBuyerCollectionSetLeaderboardWithHttpInfo(updateBuyerCollectionSetLeaderboardRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -17149,19 +17797,25 @@ class BuyerApi {
   /// Who may walk in (privacy), the lighting (theme), wallpaper/floor/mood decor and whether visitors see your vault wall values.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateBuyerHomeWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateBuyerHomeRequest] updateBuyerHomeRequest:
+  Future<Response> updateBuyerHomeWithHttpInfo({ UpdateBuyerHomeRequest updateBuyerHomeRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/home';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateBuyerHomeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -17177,8 +17831,12 @@ class BuyerApi {
   }
 
   /// Who may walk in (privacy), the lighting (theme), wallpaper/floor/mood decor and whether visitors see your vault wall values.
-  Future<BuyerHomeResponse> updateBuyerHome() async {
-    final response = await updateBuyerHomeWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateBuyerHomeRequest] updateBuyerHomeRequest:
+  Future<BuyerHomeResponse> updateBuyerHome({ UpdateBuyerHomeRequest updateBuyerHomeRequest, }) async {
+    final response = await updateBuyerHomeWithHttpInfo( updateBuyerHomeRequest: updateBuyerHomeRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -17195,19 +17853,25 @@ class BuyerApi {
   /// Set your co-builders (friends only, at most 4).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateBuyerHomeBuilderWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateBuyerHomeBuilderRequest] updateBuyerHomeBuilderRequest:
+  Future<Response> updateBuyerHomeBuilderWithHttpInfo({ UpdateBuyerHomeBuilderRequest updateBuyerHomeBuilderRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/home/builders';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateBuyerHomeBuilderRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -17223,8 +17887,12 @@ class BuyerApi {
   }
 
   /// Set your co-builders (friends only, at most 4).
-  Future<ListBuyerHomeBuildersResponse> updateBuyerHomeBuilder() async {
-    final response = await updateBuyerHomeBuilderWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateBuyerHomeBuilderRequest] updateBuyerHomeBuilderRequest:
+  Future<ListBuyerHomeBuildersResponse> updateBuyerHomeBuilder({ UpdateBuyerHomeBuilderRequest updateBuyerHomeBuilderRequest, }) async {
+    final response = await updateBuyerHomeBuilderWithHttpInfo( updateBuyerHomeBuilderRequest: updateBuyerHomeBuilderRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -17241,19 +17909,25 @@ class BuyerApi {
   /// Arrange your home: the whole layout, checked against what you own.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateBuyerHomeLayoutWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateBuyerHomeLayoutRequest] updateBuyerHomeLayoutRequest:
+  Future<Response> updateBuyerHomeLayoutWithHttpInfo({ UpdateBuyerHomeLayoutRequest updateBuyerHomeLayoutRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/home/layout';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateBuyerHomeLayoutRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -17269,8 +17943,12 @@ class BuyerApi {
   }
 
   /// Arrange your home: the whole layout, checked against what you own.
-  Future<BuyerHomeResponse> updateBuyerHomeLayout() async {
-    final response = await updateBuyerHomeLayoutWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateBuyerHomeLayoutRequest] updateBuyerHomeLayoutRequest:
+  Future<BuyerHomeResponse> updateBuyerHomeLayout({ UpdateBuyerHomeLayoutRequest updateBuyerHomeLayoutRequest, }) async {
+    final response = await updateBuyerHomeLayoutWithHttpInfo( updateBuyerHomeLayoutRequest: updateBuyerHomeLayoutRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -17282,6 +17960,62 @@ class BuyerApi {
     
     }
     return Future<BuyerHomeResponse>.value();
+  }
+
+  /// Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateBuyerHomePetActiveRequest] updateBuyerHomePetActiveRequest:
+  Future<Response> updateBuyerHomePetActiveWithHttpInfo({ UpdateBuyerHomePetActiveRequest updateBuyerHomePetActiveRequest, }) async {
+    // Verify required params are set.
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/buyer/home/pets/active';
+
+    // ignore: prefer_final_locals
+    Object postBody = updateBuyerHomePetActiveRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['BuyerOAuth'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PUT',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateBuyerHomePetActiveRequest] updateBuyerHomePetActiveRequest:
+  Future<UpdateBuyerHomePetActiveResponse> updateBuyerHomePetActive({ UpdateBuyerHomePetActiveRequest updateBuyerHomePetActiveRequest, }) async {
+    final response = await updateBuyerHomePetActiveWithHttpInfo( updateBuyerHomePetActiveRequest: updateBuyerHomePetActiveRequest, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateBuyerHomePetActiveResponse',) as UpdateBuyerHomePetActiveResponse;
+    
+    }
+    return Future<UpdateBuyerHomePetActiveResponse>.value();
   }
 
   /// Pause, resume or stop a hunt.
@@ -17475,7 +18209,9 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateBuyerRegistryWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateBuyerRegistryRequest] createBuyerRegistryRequest:
+  Future<Response> updateBuyerRegistryWithHttpInfo(String id, { CreateBuyerRegistryRequest createBuyerRegistryRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -17486,14 +18222,14 @@ class BuyerApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerRegistryRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -17513,8 +18249,10 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<BuyerRegistryResponse> updateBuyerRegistry(String id,) async {
-    final response = await updateBuyerRegistryWithHttpInfo(id,);
+  ///
+  /// * [CreateBuyerRegistryRequest] createBuyerRegistryRequest:
+  Future<BuyerRegistryResponse> updateBuyerRegistry(String id, { CreateBuyerRegistryRequest createBuyerRegistryRequest, }) async {
+    final response = await updateBuyerRegistryWithHttpInfo(id,  createBuyerRegistryRequest: createBuyerRegistryRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -17537,13 +18275,18 @@ class BuyerApi {
   /// * [String] id (required):
   ///
   /// * [String] platformListingId (required):
-  Future<Response> updateBuyerRegistryItemWithHttpInfo(String id, String platformListingId,) async {
+  ///
+  /// * [UpdateBuyerRegistryItemRequest] updateBuyerRegistryItemRequest (required):
+  Future<Response> updateBuyerRegistryItemWithHttpInfo(String id, String platformListingId, UpdateBuyerRegistryItemRequest updateBuyerRegistryItemRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
     }
     if (platformListingId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: platformListingId');
+    }
+    if (updateBuyerRegistryItemRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateBuyerRegistryItemRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -17552,14 +18295,14 @@ class BuyerApi {
       .replaceAll('{platformListingId}', platformListingId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateBuyerRegistryItemRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -17581,8 +18324,10 @@ class BuyerApi {
   /// * [String] id (required):
   ///
   /// * [String] platformListingId (required):
-  Future<UpdateBuyerRegistryItemResponse> updateBuyerRegistryItem(String id, String platformListingId,) async {
-    final response = await updateBuyerRegistryItemWithHttpInfo(id, platformListingId,);
+  ///
+  /// * [UpdateBuyerRegistryItemRequest] updateBuyerRegistryItemRequest (required):
+  Future<UpdateBuyerRegistryItemResponse> updateBuyerRegistryItem(String id, String platformListingId, UpdateBuyerRegistryItemRequest updateBuyerRegistryItemRequest,) async {
+    final response = await updateBuyerRegistryItemWithHttpInfo(id, platformListingId, updateBuyerRegistryItemRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

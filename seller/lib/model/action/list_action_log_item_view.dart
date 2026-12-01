@@ -270,42 +270,42 @@ class ListActionLogItemViewAreaEnum {
   String toJson() => value;
 
   static const settings = ListActionLogItemViewAreaEnum._(r'settings');
-  static const internal = ListActionLogItemViewAreaEnum._(r'internal');
   static const listings = ListActionLogItemViewAreaEnum._(r'listings');
+  static const automations = ListActionLogItemViewAreaEnum._(r'automations');
+  static const billing = ListActionLogItemViewAreaEnum._(r'billing');
+  static const business = ListActionLogItemViewAreaEnum._(r'business');
+  static const internal = ListActionLogItemViewAreaEnum._(r'internal');
   static const inventory = ListActionLogItemViewAreaEnum._(r'inventory');
   static const orders = ListActionLogItemViewAreaEnum._(r'orders');
   static const shipping = ListActionLogItemViewAreaEnum._(r'shipping');
   static const messages = ListActionLogItemViewAreaEnum._(r'messages');
-  static const automations = ListActionLogItemViewAreaEnum._(r'automations');
   static const connections = ListActionLogItemViewAreaEnum._(r'connections');
-  static const billing = ListActionLogItemViewAreaEnum._(r'billing');
   static const account = ListActionLogItemViewAreaEnum._(r'account');
   static const emails = ListActionLogItemViewAreaEnum._(r'emails');
   static const shopping = ListActionLogItemViewAreaEnum._(r'shopping');
   static const trading = ListActionLogItemViewAreaEnum._(r'trading');
   static const worlds = ListActionLogItemViewAreaEnum._(r'worlds');
   static const wallet = ListActionLogItemViewAreaEnum._(r'wallet');
-  static const business = ListActionLogItemViewAreaEnum._(r'business');
 
   /// List of all possible values in this [enum][ListActionLogItemViewAreaEnum].
   static const values = <ListActionLogItemViewAreaEnum>[
     settings,
-    internal,
     listings,
+    automations,
+    billing,
+    business,
+    internal,
     inventory,
     orders,
     shipping,
     messages,
-    automations,
     connections,
-    billing,
     account,
     emails,
     shopping,
     trading,
     worlds,
     wallet,
-    business,
   ];
 
   static ListActionLogItemViewAreaEnum fromJson(dynamic value) =>
@@ -338,22 +338,22 @@ class ListActionLogItemViewAreaEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'settings': return ListActionLogItemViewAreaEnum.settings;
-        case r'internal': return ListActionLogItemViewAreaEnum.internal;
         case r'listings': return ListActionLogItemViewAreaEnum.listings;
+        case r'automations': return ListActionLogItemViewAreaEnum.automations;
+        case r'billing': return ListActionLogItemViewAreaEnum.billing;
+        case r'business': return ListActionLogItemViewAreaEnum.business;
+        case r'internal': return ListActionLogItemViewAreaEnum.internal;
         case r'inventory': return ListActionLogItemViewAreaEnum.inventory;
         case r'orders': return ListActionLogItemViewAreaEnum.orders;
         case r'shipping': return ListActionLogItemViewAreaEnum.shipping;
         case r'messages': return ListActionLogItemViewAreaEnum.messages;
-        case r'automations': return ListActionLogItemViewAreaEnum.automations;
         case r'connections': return ListActionLogItemViewAreaEnum.connections;
-        case r'billing': return ListActionLogItemViewAreaEnum.billing;
         case r'account': return ListActionLogItemViewAreaEnum.account;
         case r'emails': return ListActionLogItemViewAreaEnum.emails;
         case r'shopping': return ListActionLogItemViewAreaEnum.shopping;
         case r'trading': return ListActionLogItemViewAreaEnum.trading;
         case r'worlds': return ListActionLogItemViewAreaEnum.worlds;
         case r'wallet': return ListActionLogItemViewAreaEnum.wallet;
-        case r'business': return ListActionLogItemViewAreaEnum.business;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

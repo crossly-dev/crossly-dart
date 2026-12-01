@@ -233,16 +233,16 @@ class GetVaultMarketOptionRfqResponseStatusEnum {
 
   String toJson() => value;
 
+  static const expired = GetVaultMarketOptionRfqResponseStatusEnum._(r'expired');
   static const cancelled = GetVaultMarketOptionRfqResponseStatusEnum._(r'cancelled');
   static const open = GetVaultMarketOptionRfqResponseStatusEnum._(r'open');
-  static const expired = GetVaultMarketOptionRfqResponseStatusEnum._(r'expired');
   static const filled = GetVaultMarketOptionRfqResponseStatusEnum._(r'filled');
 
   /// List of all possible values in this [enum][GetVaultMarketOptionRfqResponseStatusEnum].
   static const values = <GetVaultMarketOptionRfqResponseStatusEnum>[
+    expired,
     cancelled,
     open,
-    expired,
     filled,
   ];
 
@@ -275,9 +275,9 @@ class GetVaultMarketOptionRfqResponseStatusEnumTypeTransformer {
   GetVaultMarketOptionRfqResponseStatusEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'expired': return GetVaultMarketOptionRfqResponseStatusEnum.expired;
         case r'cancelled': return GetVaultMarketOptionRfqResponseStatusEnum.cancelled;
         case r'open': return GetVaultMarketOptionRfqResponseStatusEnum.open;
-        case r'expired': return GetVaultMarketOptionRfqResponseStatusEnum.expired;
         case r'filled': return GetVaultMarketOptionRfqResponseStatusEnum.filled;
         default:
           if (allowNull == false) {

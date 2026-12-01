@@ -32,7 +32,7 @@ Method | HTTP request | Description
 
 
 # **createProductionCandidateAccept**
-> CreateProductionCandidateAcceptResponse createProductionCandidateAccept(id)
+> CreateProductionCandidateAcceptResponse createProductionCandidateAccept(id, createProductionCandidateAcceptRequest)
 
 Accept a graduated design's production terms (edition size, cost, holder access).
 
@@ -48,9 +48,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = ProductionApi();
 final id = id_example; // String | 
+final createProductionCandidateAcceptRequest = CreateProductionCandidateAcceptRequest(); // CreateProductionCandidateAcceptRequest | 
 
 try {
-    final result = api_instance.createProductionCandidateAccept(id);
+    final result = api_instance.createProductionCandidateAccept(id, createProductionCandidateAcceptRequest);
     print(result);
 } catch (e) {
     print('Exception when calling ProductionApi->createProductionCandidateAccept: $e\n');
@@ -62,6 +63,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createProductionCandidateAcceptRequest** | **CreateProductionCandidateAcceptRequest**|  | 
 
 ### Return type
 
@@ -73,7 +75,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -126,7 +128,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createProductionCandidateVote**
-> CreateProductionCandidateVoteResponse createProductionCandidateVote(id)
+> CreateProductionCandidateVoteResponse createProductionCandidateVote(id, createProductionCandidateVoteRequest)
 
 Back (support: true) or un-back a design on the production ballot. One vote per person per design; voters must have bought on Crossly.
 
@@ -142,9 +144,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = ProductionApi();
 final id = id_example; // String | 
+final createProductionCandidateVoteRequest = CreateProductionCandidateVoteRequest(); // CreateProductionCandidateVoteRequest | 
 
 try {
-    final result = api_instance.createProductionCandidateVote(id);
+    final result = api_instance.createProductionCandidateVote(id, createProductionCandidateVoteRequest);
     print(result);
 } catch (e) {
     print('Exception when calling ProductionApi->createProductionCandidateVote: $e\n');
@@ -156,6 +159,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createProductionCandidateVoteRequest** | **CreateProductionCandidateVoteRequest**|  | [optional] 
 
 ### Return type
 
@@ -167,13 +171,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createProductionDesignBrief**
-> CreateProductionDesignSpecResponse createProductionDesignBrief(cosmeticId)
+> CreateProductionDesignSpecResponse createProductionDesignBrief(cosmeticId, createProductionDesignBriefRequest)
 
 Set a design's production brief (materials, finish, box, reference images).
 
@@ -189,9 +193,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = ProductionApi();
 final cosmeticId = cosmeticId_example; // String | 
+final createProductionDesignBriefRequest = CreateProductionDesignBriefRequest(); // CreateProductionDesignBriefRequest | 
 
 try {
-    final result = api_instance.createProductionDesignBrief(cosmeticId);
+    final result = api_instance.createProductionDesignBrief(cosmeticId, createProductionDesignBriefRequest);
     print(result);
 } catch (e) {
     print('Exception when calling ProductionApi->createProductionDesignBrief: $e\n');
@@ -203,6 +208,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **cosmeticId** | **String**|  | 
+ **createProductionDesignBriefRequest** | **CreateProductionDesignBriefRequest**|  | 
 
 ### Return type
 
@@ -214,13 +220,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createProductionDesignConsent**
-> CreateProductionDesignSpecResponse createProductionDesignConsent(cosmeticId)
+> CreateProductionDesignSpecResponse createProductionDesignConsent(cosmeticId, createProductionDesignConsentRequest)
 
 Opt a design in or out of physical production.
 
@@ -236,9 +242,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = ProductionApi();
 final cosmeticId = cosmeticId_example; // String | 
+final createProductionDesignConsentRequest = CreateProductionDesignConsentRequest(); // CreateProductionDesignConsentRequest | 
 
 try {
-    final result = api_instance.createProductionDesignConsent(cosmeticId);
+    final result = api_instance.createProductionDesignConsent(cosmeticId, createProductionDesignConsentRequest);
     print(result);
 } catch (e) {
     print('Exception when calling ProductionApi->createProductionDesignConsent: $e\n');
@@ -250,6 +257,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **cosmeticId** | **String**|  | 
+ **createProductionDesignConsentRequest** | **CreateProductionDesignConsentRequest**|  | 
 
 ### Return type
 
@@ -261,13 +269,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createProductionDesignSpec**
-> CreateProductionDesignSpecResponse createProductionDesignSpec(cosmeticId)
+> CreateProductionDesignSpecResponse createProductionDesignSpec(cosmeticId, createProductionDesignSpecRequest)
 
 Set a design's production spec (category, materials, complexity, packaging).
 
@@ -283,9 +291,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = ProductionApi();
 final cosmeticId = cosmeticId_example; // String | 
+final createProductionDesignSpecRequest = CreateProductionDesignSpecRequest(); // CreateProductionDesignSpecRequest | 
 
 try {
-    final result = api_instance.createProductionDesignSpec(cosmeticId);
+    final result = api_instance.createProductionDesignSpec(cosmeticId, createProductionDesignSpecRequest);
     print(result);
 } catch (e) {
     print('Exception when calling ProductionApi->createProductionDesignSpec: $e\n');
@@ -297,6 +306,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **cosmeticId** | **String**|  | 
+ **createProductionDesignSpecRequest** | **CreateProductionDesignSpecRequest**|  | 
 
 ### Return type
 
@@ -308,13 +318,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createProductionEstimate**
-> CreateProductionEstimateResponse createProductionEstimate()
+> CreateProductionEstimateResponse createProductionEstimate(createProductionEstimateRequest)
 
 Estimate a run's landed cost from a spec + edition size (overshoots for safety).
 
@@ -329,9 +339,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = ProductionApi();
+final createProductionEstimateRequest = CreateProductionEstimateRequest(); // CreateProductionEstimateRequest | 
 
 try {
-    final result = api_instance.createProductionEstimate();
+    final result = api_instance.createProductionEstimate(createProductionEstimateRequest);
     print(result);
 } catch (e) {
     print('Exception when calling ProductionApi->createProductionEstimate: $e\n');
@@ -339,7 +350,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createProductionEstimateRequest** | **CreateProductionEstimateRequest**|  | 
 
 ### Return type
 
@@ -351,13 +365,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createProductionRunPurchase**
-> CreateProductionRunPurchaseResponse createProductionRunPurchase(id)
+> CreateProductionRunPurchaseResponse createProductionRunPurchase(id, createProductionRunPurchaseRequest)
 
 Buy a limited-edition unit of a physical run (holder pricing applies).
 
@@ -373,9 +387,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = ProductionApi();
 final id = id_example; // String | 
+final createProductionRunPurchaseRequest = CreateProductionRunPurchaseRequest(); // CreateProductionRunPurchaseRequest | 
 
 try {
-    final result = api_instance.createProductionRunPurchase(id);
+    final result = api_instance.createProductionRunPurchase(id, createProductionRunPurchaseRequest);
     print(result);
 } catch (e) {
     print('Exception when calling ProductionApi->createProductionRunPurchase: $e\n');
@@ -387,6 +402,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createProductionRunPurchaseRequest** | **CreateProductionRunPurchaseRequest**|  | [optional] 
 
 ### Return type
 
@@ -398,7 +414,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -897,7 +913,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateProductionPo**
-> UpdateProductionPoResponse updateProductionPo(poId)
+> UpdateProductionPoResponse updateProductionPo(poId, updateProductionPoRequest)
 
 Ops: update a PO (supplier, freight, actuals, QC, status). Admin PAT only.
 
@@ -913,9 +929,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = ProductionApi();
 final poId = poId_example; // String | 
+final updateProductionPoRequest = UpdateProductionPoRequest(); // UpdateProductionPoRequest | 
 
 try {
-    final result = api_instance.updateProductionPo(poId);
+    final result = api_instance.updateProductionPo(poId, updateProductionPoRequest);
     print(result);
 } catch (e) {
     print('Exception when calling ProductionApi->updateProductionPo: $e\n');
@@ -927,6 +944,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **poId** | **String**|  | 
+ **updateProductionPoRequest** | **UpdateProductionPoRequest**|  | 
 
 ### Return type
 
@@ -938,7 +956,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

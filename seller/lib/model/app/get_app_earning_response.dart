@@ -15,30 +15,45 @@ class GetAppEarningResponse {
   GetAppEarningResponse({
     @required this.summary,
     this.ledger = const [],
+    this.store,
+    @required this.held,
   });
 
   GetAppEarningResponseSummary summary;
 
   List<GetAppEarningResponseLedger> ledger;
 
+  IdName store;
+
+  /// True while the app has no store: earnings keep accruing and wait here, never lost.
+  bool held;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetAppEarningResponse &&
      other.summary == summary &&
-     other.ledger == ledger;
+     other.ledger == ledger &&
+     other.store == store &&
+     other.held == held;
 
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
     (summary == null ? 0 : summary.hashCode) +
-    (ledger == null ? 0 : ledger.hashCode);
+    (ledger == null ? 0 : ledger.hashCode) +
+    (store == null ? 0 : store.hashCode) +
+    (held == null ? 0 : held.hashCode);
 
   @override
-  String toString() => 'GetAppEarningResponse[summary=$summary, ledger=$ledger]';
+  String toString() => 'GetAppEarningResponse[summary=$summary, ledger=$ledger, store=$store, held=$held]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'summary'] = summary;
       json[r'ledger'] = ledger;
+    if (store != null) {
+      json[r'store'] = store;
+    }
+      json[r'held'] = held;
     return json;
   }
 
@@ -51,6 +66,8 @@ class GetAppEarningResponse {
       return GetAppEarningResponse(
         summary: GetAppEarningResponseSummary.fromJson(json[r'summary']),
         ledger: GetAppEarningResponseLedger.listFromJson(json[r'ledger']),
+        store: IdName.fromJson(json[r'store']),
+        held: mapValueOfType<bool>(json, r'held'),
       );
     }
     return null;

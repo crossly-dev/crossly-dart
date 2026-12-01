@@ -19,19 +19,28 @@ class BrandDropsApi {
   /// Create a brand drop as a draft (name, dropAt in the future, optional description, cover image and Crossly platform-listing ids). Approved partners only (403 drop_partner_required); counts against your monthly allowance (403 drop_quota_exhausted).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createBrandDropWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateBrandDropRequest] createBrandDropRequest (required):
+  Future<Response> createBrandDropWithHttpInfo(CreateBrandDropRequest createBrandDropRequest,) async {
+    // Verify required params are set.
+    if (createBrandDropRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBrandDropRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/brand-drops';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBrandDropRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -47,8 +56,12 @@ class BrandDropsApi {
   }
 
   /// Create a brand drop as a draft (name, dropAt in the future, optional description, cover image and Crossly platform-listing ids). Approved partners only (403 drop_partner_required); counts against your monthly allowance (403 drop_quota_exhausted).
-  Future<BrandDropResponse> createBrandDrop() async {
-    final response = await createBrandDropWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateBrandDropRequest] createBrandDropRequest (required):
+  Future<BrandDropResponse> createBrandDrop(CreateBrandDropRequest createBrandDropRequest,) async {
+    final response = await createBrandDropWithHttpInfo(createBrandDropRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -231,7 +244,15 @@ class BrandDropsApi {
   /// Your brand drops, newest start time first. Filter with ?status=draft|pending_review|scheduled|live|sold_out|ended|cancelled. Empty when you are not a partner.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listBrandDropsWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] status:
+  ///
+  /// * [num] limit:
+  Future<Response> listBrandDropsWithHttpInfo({ String status, num limit, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/brand-drops';
 
@@ -241,6 +262,13 @@ class BrandDropsApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (status != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -259,8 +287,14 @@ class BrandDropsApi {
   }
 
   /// Your brand drops, newest start time first. Filter with ?status=draft|pending_review|scheduled|live|sold_out|ended|cancelled. Empty when you are not a partner.
-  Future<ListBrandDropsResponse> listBrandDrops() async {
-    final response = await listBrandDropsWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] status:
+  ///
+  /// * [num] limit:
+  Future<ListBrandDropsResponse> listBrandDrops({ String status, num limit, }) async {
+    final response = await listBrandDropsWithHttpInfo( status: status, limit: limit, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -281,7 +315,9 @@ class BrandDropsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateBrandDropWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateBrandDropRequest] updateBrandDropRequest:
+  Future<Response> updateBrandDropWithHttpInfo(String id, { UpdateBrandDropRequest updateBrandDropRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -292,14 +328,14 @@ class BrandDropsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateBrandDropRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -319,8 +355,10 @@ class BrandDropsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<BrandDropResponse> updateBrandDrop(String id,) async {
-    final response = await updateBrandDropWithHttpInfo(id,);
+  ///
+  /// * [UpdateBrandDropRequest] updateBrandDropRequest:
+  Future<BrandDropResponse> updateBrandDrop(String id, { UpdateBrandDropRequest updateBrandDropRequest, }) async {
+    final response = await updateBrandDropWithHttpInfo(id,  updateBrandDropRequest: updateBrandDropRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -341,10 +379,15 @@ class BrandDropsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateBrandDropListingWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateBrandDropListingRequest] updateBrandDropListingRequest (required):
+  Future<Response> updateBrandDropListingWithHttpInfo(String id, UpdateBrandDropListingRequest updateBrandDropListingRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updateBrandDropListingRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateBrandDropListingRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -352,14 +395,14 @@ class BrandDropsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateBrandDropListingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -379,8 +422,10 @@ class BrandDropsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListBrandDropListingsResponse> updateBrandDropListing(String id,) async {
-    final response = await updateBrandDropListingWithHttpInfo(id,);
+  ///
+  /// * [UpdateBrandDropListingRequest] updateBrandDropListingRequest (required):
+  Future<ListBrandDropListingsResponse> updateBrandDropListing(String id, UpdateBrandDropListingRequest updateBrandDropListingRequest,) async {
+    final response = await updateBrandDropListingWithHttpInfo(id, updateBrandDropListingRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

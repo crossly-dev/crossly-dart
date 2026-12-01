@@ -198,15 +198,15 @@ class ListWorkflowApprovalsItemStatusEnum {
 
   String toJson() => value;
 
-  static const pending = ListWorkflowApprovalsItemStatusEnum._(r'pending');
   static const expired = ListWorkflowApprovalsItemStatusEnum._(r'expired');
+  static const pending = ListWorkflowApprovalsItemStatusEnum._(r'pending');
   static const rejected = ListWorkflowApprovalsItemStatusEnum._(r'rejected');
   static const approved = ListWorkflowApprovalsItemStatusEnum._(r'approved');
 
   /// List of all possible values in this [enum][ListWorkflowApprovalsItemStatusEnum].
   static const values = <ListWorkflowApprovalsItemStatusEnum>[
-    pending,
     expired,
+    pending,
     rejected,
     approved,
   ];
@@ -240,8 +240,8 @@ class ListWorkflowApprovalsItemStatusEnumTypeTransformer {
   ListWorkflowApprovalsItemStatusEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'pending': return ListWorkflowApprovalsItemStatusEnum.pending;
         case r'expired': return ListWorkflowApprovalsItemStatusEnum.expired;
+        case r'pending': return ListWorkflowApprovalsItemStatusEnum.pending;
         case r'rejected': return ListWorkflowApprovalsItemStatusEnum.rejected;
         case r'approved': return ListWorkflowApprovalsItemStatusEnum.approved;
         default:

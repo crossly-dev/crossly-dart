@@ -16,7 +16,7 @@ class GetStorefrontRequirementResponse {
     @required this.data,
   });
 
-  GetStorefrontOnboardingResponseRequirements data;
+  GetStorefrontRequirementResponseData data;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetStorefrontRequirementResponse &&
@@ -43,7 +43,7 @@ class GetStorefrontRequirementResponse {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return GetStorefrontRequirementResponse(
-        data: GetStorefrontOnboardingResponseRequirements.fromJson(json[r'data']),
+        data: GetStorefrontRequirementResponseData.fromJson(json[r'data']),
       );
     }
     return null;

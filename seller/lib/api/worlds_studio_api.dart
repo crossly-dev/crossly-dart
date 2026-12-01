@@ -23,7 +23,9 @@ class WorldsStudioApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<Response> createWorldExperienceAssetMeshWithHttpInfo(String experienceId,) async {
+  ///
+  /// * [CreateWorldExperienceAssetMeshRequest] createWorldExperienceAssetMeshRequest:
+  Future<Response> createWorldExperienceAssetMeshWithHttpInfo(String experienceId, { CreateWorldExperienceAssetMeshRequest createWorldExperienceAssetMeshRequest, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -34,14 +36,14 @@ class WorldsStudioApi {
       .replaceAll('{experienceId}', experienceId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldExperienceAssetMeshRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -61,8 +63,10 @@ class WorldsStudioApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<CreateWorldExperienceAssetMeshResponse> createWorldExperienceAssetMesh(String experienceId,) async {
-    final response = await createWorldExperienceAssetMeshWithHttpInfo(experienceId,);
+  ///
+  /// * [CreateWorldExperienceAssetMeshRequest] createWorldExperienceAssetMeshRequest:
+  Future<CreateWorldExperienceAssetMeshResponse> createWorldExperienceAssetMesh(String experienceId, { CreateWorldExperienceAssetMeshRequest createWorldExperienceAssetMeshRequest, }) async {
+    final response = await createWorldExperienceAssetMeshWithHttpInfo(experienceId,  createWorldExperienceAssetMeshRequest: createWorldExperienceAssetMeshRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -83,7 +87,9 @@ class WorldsStudioApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<Response> createWorldExperienceAssetMeshCheckWithHttpInfo(String experienceId,) async {
+  ///
+  /// * [CreateWorldExperienceAssetMeshCheckRequest] createWorldExperienceAssetMeshCheckRequest:
+  Future<Response> createWorldExperienceAssetMeshCheckWithHttpInfo(String experienceId, { CreateWorldExperienceAssetMeshCheckRequest createWorldExperienceAssetMeshCheckRequest, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -94,14 +100,14 @@ class WorldsStudioApi {
       .replaceAll('{experienceId}', experienceId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldExperienceAssetMeshCheckRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -121,8 +127,10 @@ class WorldsStudioApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<CreateWorldExperienceAssetMeshCheckResponse> createWorldExperienceAssetMeshCheck(String experienceId,) async {
-    final response = await createWorldExperienceAssetMeshCheckWithHttpInfo(experienceId,);
+  ///
+  /// * [CreateWorldExperienceAssetMeshCheckRequest] createWorldExperienceAssetMeshCheckRequest:
+  Future<CreateWorldExperienceAssetMeshCheckResponse> createWorldExperienceAssetMeshCheck(String experienceId, { CreateWorldExperienceAssetMeshCheckRequest createWorldExperienceAssetMeshCheckRequest, }) async {
+    final response = await createWorldExperienceAssetMeshCheckWithHttpInfo(experienceId,  createWorldExperienceAssetMeshCheckRequest: createWorldExperienceAssetMeshCheckRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -145,7 +153,9 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<Response> createWorldExperiencePlaceAssistantWithHttpInfo(String experienceId, String placeId,) async {
+  ///
+  /// * [CreateWorldExperiencePlaceAssistantRequest] createWorldExperiencePlaceAssistantRequest:
+  Future<Response> createWorldExperiencePlaceAssistantWithHttpInfo(String experienceId, String placeId, { CreateWorldExperiencePlaceAssistantRequest createWorldExperiencePlaceAssistantRequest, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -160,14 +170,14 @@ class WorldsStudioApi {
       .replaceAll('{placeId}', placeId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldExperiencePlaceAssistantRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -189,8 +199,10 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<CreateWorldExperiencePlaceAssistantResponse> createWorldExperiencePlaceAssistant(String experienceId, String placeId,) async {
-    final response = await createWorldExperiencePlaceAssistantWithHttpInfo(experienceId, placeId,);
+  ///
+  /// * [CreateWorldExperiencePlaceAssistantRequest] createWorldExperiencePlaceAssistantRequest:
+  Future<CreateWorldExperiencePlaceAssistantResponse> createWorldExperiencePlaceAssistant(String experienceId, String placeId, { CreateWorldExperiencePlaceAssistantRequest createWorldExperiencePlaceAssistantRequest, }) async {
+    final response = await createWorldExperiencePlaceAssistantWithHttpInfo(experienceId, placeId,  createWorldExperiencePlaceAssistantRequest: createWorldExperiencePlaceAssistantRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -213,7 +225,9 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<Response> createWorldExperiencePlaceAssistantApplyWithHttpInfo(String experienceId, String placeId,) async {
+  ///
+  /// * [CreateWorldExperiencePlaceAssistantApplyRequest] createWorldExperiencePlaceAssistantApplyRequest:
+  Future<Response> createWorldExperiencePlaceAssistantApplyWithHttpInfo(String experienceId, String placeId, { CreateWorldExperiencePlaceAssistantApplyRequest createWorldExperiencePlaceAssistantApplyRequest, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -228,14 +242,14 @@ class WorldsStudioApi {
       .replaceAll('{placeId}', placeId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldExperiencePlaceAssistantApplyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -257,8 +271,10 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<CreateWorldExperiencePlaceAssistantApplyResponse> createWorldExperiencePlaceAssistantApply(String experienceId, String placeId,) async {
-    final response = await createWorldExperiencePlaceAssistantApplyWithHttpInfo(experienceId, placeId,);
+  ///
+  /// * [CreateWorldExperiencePlaceAssistantApplyRequest] createWorldExperiencePlaceAssistantApplyRequest:
+  Future<CreateWorldExperiencePlaceAssistantApplyResponse> createWorldExperiencePlaceAssistantApply(String experienceId, String placeId, { CreateWorldExperiencePlaceAssistantApplyRequest createWorldExperiencePlaceAssistantApplyRequest, }) async {
+    final response = await createWorldExperiencePlaceAssistantApplyWithHttpInfo(experienceId, placeId,  createWorldExperiencePlaceAssistantApplyRequest: createWorldExperiencePlaceAssistantApplyRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -281,7 +297,9 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<Response> createWorldExperiencePlaceStudioEditWithHttpInfo(String experienceId, String placeId,) async {
+  ///
+  /// * [CreateWorldExperiencePlaceStudioEditRequest] createWorldExperiencePlaceStudioEditRequest:
+  Future<Response> createWorldExperiencePlaceStudioEditWithHttpInfo(String experienceId, String placeId, { CreateWorldExperiencePlaceStudioEditRequest createWorldExperiencePlaceStudioEditRequest, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -296,14 +314,14 @@ class WorldsStudioApi {
       .replaceAll('{placeId}', placeId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldExperiencePlaceStudioEditRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -325,8 +343,10 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<CreateWorldExperiencePlaceStudioEditResponse> createWorldExperiencePlaceStudioEdit(String experienceId, String placeId,) async {
-    final response = await createWorldExperiencePlaceStudioEditWithHttpInfo(experienceId, placeId,);
+  ///
+  /// * [CreateWorldExperiencePlaceStudioEditRequest] createWorldExperiencePlaceStudioEditRequest:
+  Future<CreateWorldExperiencePlaceStudioEditResponse> createWorldExperiencePlaceStudioEdit(String experienceId, String placeId, { CreateWorldExperiencePlaceStudioEditRequest createWorldExperiencePlaceStudioEditRequest, }) async {
+    final response = await createWorldExperiencePlaceStudioEditWithHttpInfo(experienceId, placeId,  createWorldExperiencePlaceStudioEditRequest: createWorldExperiencePlaceStudioEditRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -349,7 +369,9 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<Response> createWorldExperiencePlaceStudioInsertAssetWithHttpInfo(String experienceId, String placeId,) async {
+  ///
+  /// * [CreateWorldExperiencePlaceStudioInsertAssetRequest] createWorldExperiencePlaceStudioInsertAssetRequest:
+  Future<Response> createWorldExperiencePlaceStudioInsertAssetWithHttpInfo(String experienceId, String placeId, { CreateWorldExperiencePlaceStudioInsertAssetRequest createWorldExperiencePlaceStudioInsertAssetRequest, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -364,14 +386,14 @@ class WorldsStudioApi {
       .replaceAll('{placeId}', placeId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldExperiencePlaceStudioInsertAssetRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -393,8 +415,10 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<CreateWorldExperiencePlaceStudioInsertAssetResponse> createWorldExperiencePlaceStudioInsertAsset(String experienceId, String placeId,) async {
-    final response = await createWorldExperiencePlaceStudioInsertAssetWithHttpInfo(experienceId, placeId,);
+  ///
+  /// * [CreateWorldExperiencePlaceStudioInsertAssetRequest] createWorldExperiencePlaceStudioInsertAssetRequest:
+  Future<CreateWorldExperiencePlaceStudioInsertAssetResponse> createWorldExperiencePlaceStudioInsertAsset(String experienceId, String placeId, { CreateWorldExperiencePlaceStudioInsertAssetRequest createWorldExperiencePlaceStudioInsertAssetRequest, }) async {
+    final response = await createWorldExperiencePlaceStudioInsertAssetWithHttpInfo(experienceId, placeId,  createWorldExperiencePlaceStudioInsertAssetRequest: createWorldExperiencePlaceStudioInsertAssetRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -553,7 +577,9 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<Response> createWorldExperiencePlaceStudioPublishWithHttpInfo(String experienceId, String placeId,) async {
+  ///
+  /// * [CreateWorldExperiencePlaceStudioPublishRequest] createWorldExperiencePlaceStudioPublishRequest:
+  Future<Response> createWorldExperiencePlaceStudioPublishWithHttpInfo(String experienceId, String placeId, { CreateWorldExperiencePlaceStudioPublishRequest createWorldExperiencePlaceStudioPublishRequest, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -568,14 +594,14 @@ class WorldsStudioApi {
       .replaceAll('{placeId}', placeId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldExperiencePlaceStudioPublishRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -597,8 +623,10 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<CreateWorldExperiencePlaceStudioPublishResponse> createWorldExperiencePlaceStudioPublish(String experienceId, String placeId,) async {
-    final response = await createWorldExperiencePlaceStudioPublishWithHttpInfo(experienceId, placeId,);
+  ///
+  /// * [CreateWorldExperiencePlaceStudioPublishRequest] createWorldExperiencePlaceStudioPublishRequest:
+  Future<CreateWorldExperiencePlaceStudioPublishResponse> createWorldExperiencePlaceStudioPublish(String experienceId, String placeId, { CreateWorldExperiencePlaceStudioPublishRequest createWorldExperiencePlaceStudioPublishRequest, }) async {
+    final response = await createWorldExperiencePlaceStudioPublishWithHttpInfo(experienceId, placeId,  createWorldExperiencePlaceStudioPublishRequest: createWorldExperiencePlaceStudioPublishRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -621,7 +649,9 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<Response> createWorldExperiencePlaceStudioScriptCommitWithHttpInfo(String experienceId, String placeId,) async {
+  ///
+  /// * [CreateWorldExperiencePlaceStudioScriptCommitRequest] createWorldExperiencePlaceStudioScriptCommitRequest:
+  Future<Response> createWorldExperiencePlaceStudioScriptCommitWithHttpInfo(String experienceId, String placeId, { CreateWorldExperiencePlaceStudioScriptCommitRequest createWorldExperiencePlaceStudioScriptCommitRequest, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -636,14 +666,14 @@ class WorldsStudioApi {
       .replaceAll('{placeId}', placeId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldExperiencePlaceStudioScriptCommitRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -665,8 +695,10 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<CreateWorldExperiencePlaceStudioScriptCommitResponse> createWorldExperiencePlaceStudioScriptCommit(String experienceId, String placeId,) async {
-    final response = await createWorldExperiencePlaceStudioScriptCommitWithHttpInfo(experienceId, placeId,);
+  ///
+  /// * [CreateWorldExperiencePlaceStudioScriptCommitRequest] createWorldExperiencePlaceStudioScriptCommitRequest:
+  Future<CreateWorldExperiencePlaceStudioScriptCommitResponse> createWorldExperiencePlaceStudioScriptCommit(String experienceId, String placeId, { CreateWorldExperiencePlaceStudioScriptCommitRequest createWorldExperiencePlaceStudioScriptCommitRequest, }) async {
+    final response = await createWorldExperiencePlaceStudioScriptCommitWithHttpInfo(experienceId, placeId,  createWorldExperiencePlaceStudioScriptCommitRequest: createWorldExperiencePlaceStudioScriptCommitRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -689,13 +721,18 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<Response> deleteWorldExperiencePlaceStudioScriptWithHttpInfo(String experienceId, String placeId,) async {
+  ///
+  /// * [String] nodePath (required):
+  Future<Response> deleteWorldExperiencePlaceStudioScriptWithHttpInfo(String experienceId, String placeId, String nodePath,) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
     }
     if (placeId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: placeId');
+    }
+    if (nodePath == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: nodePath');
     }
 
     // ignore: prefer_const_declarations
@@ -709,6 +746,8 @@ class WorldsStudioApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'nodePath', nodePath));
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -733,8 +772,10 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<DeleteWorldExperiencePlaceCollabScriptResponse> deleteWorldExperiencePlaceStudioScript(String experienceId, String placeId,) async {
-    final response = await deleteWorldExperiencePlaceStudioScriptWithHttpInfo(experienceId, placeId,);
+  ///
+  /// * [String] nodePath (required):
+  Future<DeleteWorldExperiencePlaceCollabScriptResponse> deleteWorldExperiencePlaceStudioScript(String experienceId, String placeId, String nodePath,) async {
+    final response = await deleteWorldExperiencePlaceStudioScriptWithHttpInfo(experienceId, placeId, nodePath,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -803,7 +844,15 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<Response> getWorldExperiencePlaceStudioFindWithHttpInfo(String experienceId, String placeId,) async {
+  ///
+  /// * [String] name:
+  ///
+  /// * [String] class_:
+  ///
+  /// * [String] tag:
+  ///
+  /// * [num] limit:
+  Future<Response> getWorldExperiencePlaceStudioFindWithHttpInfo(String experienceId, String placeId, { String name, String class_, String tag, num limit, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -823,6 +872,19 @@ class WorldsStudioApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (name != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'name', name));
+    }
+    if (class_ != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'class', class_));
+    }
+    if (tag != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'tag', tag));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -847,8 +909,16 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<GetWorldExperiencePlaceStudioFindResponse> getWorldExperiencePlaceStudioFind(String experienceId, String placeId,) async {
-    final response = await getWorldExperiencePlaceStudioFindWithHttpInfo(experienceId, placeId,);
+  ///
+  /// * [String] name:
+  ///
+  /// * [String] class_:
+  ///
+  /// * [String] tag:
+  ///
+  /// * [num] limit:
+  Future<GetWorldExperiencePlaceStudioFindResponse> getWorldExperiencePlaceStudioFind(String experienceId, String placeId, { String name, String class_, String tag, num limit, }) async {
+    final response = await getWorldExperiencePlaceStudioFindWithHttpInfo(experienceId, placeId,  name: name, class_: class_, tag: tag, limit: limit, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -871,7 +941,11 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<Response> getWorldExperiencePlaceStudioInstanceWithHttpInfo(String experienceId, String placeId,) async {
+  ///
+  /// * [String] nodePath:
+  ///
+  /// * [String] id:
+  Future<Response> getWorldExperiencePlaceStudioInstanceWithHttpInfo(String experienceId, String placeId, { String nodePath, String id, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -891,6 +965,13 @@ class WorldsStudioApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (nodePath != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'nodePath', nodePath));
+    }
+    if (id != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'id', id));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -915,8 +996,12 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<GetWorldExperiencePlaceStudioInstanceResponse> getWorldExperiencePlaceStudioInstance(String experienceId, String placeId,) async {
-    final response = await getWorldExperiencePlaceStudioInstanceWithHttpInfo(experienceId, placeId,);
+  ///
+  /// * [String] nodePath:
+  ///
+  /// * [String] id:
+  Future<GetWorldExperiencePlaceStudioInstanceResponse> getWorldExperiencePlaceStudioInstance(String experienceId, String placeId, { String nodePath, String id, }) async {
+    final response = await getWorldExperiencePlaceStudioInstanceWithHttpInfo(experienceId, placeId,  nodePath: nodePath, id: id, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -939,7 +1024,17 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<Response> getWorldExperiencePlaceStudioOutputWithHttpInfo(String experienceId, String placeId,) async {
+  ///
+  /// * [num] since:
+  ///
+  /// * [String] serverId:
+  ///
+  /// * [String] level:
+  ///
+  /// * [String] scope:
+  ///
+  /// * [num] limit:
+  Future<Response> getWorldExperiencePlaceStudioOutputWithHttpInfo(String experienceId, String placeId, { num since, String serverId, String level, String scope, num limit, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -959,6 +1054,22 @@ class WorldsStudioApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (since != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'since', since));
+    }
+    if (serverId != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'serverId', serverId));
+    }
+    if (level != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'level', level));
+    }
+    if (scope != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'scope', scope));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -983,8 +1094,18 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<GetWorldExperiencePlaceStudioOutputResponse> getWorldExperiencePlaceStudioOutput(String experienceId, String placeId,) async {
-    final response = await getWorldExperiencePlaceStudioOutputWithHttpInfo(experienceId, placeId,);
+  ///
+  /// * [num] since:
+  ///
+  /// * [String] serverId:
+  ///
+  /// * [String] level:
+  ///
+  /// * [String] scope:
+  ///
+  /// * [num] limit:
+  Future<GetWorldExperiencePlaceStudioOutputResponse> getWorldExperiencePlaceStudioOutput(String experienceId, String placeId, { num since, String serverId, String level, String scope, num limit, }) async {
+    final response = await getWorldExperiencePlaceStudioOutputWithHttpInfo(experienceId, placeId,  since: since, serverId: serverId, level: level, scope: scope, limit: limit, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1075,13 +1196,18 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<Response> getWorldExperiencePlaceStudioScriptWithHttpInfo(String experienceId, String placeId,) async {
+  ///
+  /// * [String] nodePath (required):
+  Future<Response> getWorldExperiencePlaceStudioScriptWithHttpInfo(String experienceId, String placeId, String nodePath,) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
     }
     if (placeId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: placeId');
+    }
+    if (nodePath == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: nodePath');
     }
 
     // ignore: prefer_const_declarations
@@ -1095,6 +1221,8 @@ class WorldsStudioApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'nodePath', nodePath));
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -1119,8 +1247,10 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<GetWorldExperiencePlaceStudioScriptResponse> getWorldExperiencePlaceStudioScript(String experienceId, String placeId,) async {
-    final response = await getWorldExperiencePlaceStudioScriptWithHttpInfo(experienceId, placeId,);
+  ///
+  /// * [String] nodePath (required):
+  Future<GetWorldExperiencePlaceStudioScriptResponse> getWorldExperiencePlaceStudioScript(String experienceId, String placeId, String nodePath,) async {
+    final response = await getWorldExperiencePlaceStudioScriptWithHttpInfo(experienceId, placeId, nodePath,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1143,7 +1273,13 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<Response> getWorldExperiencePlaceStudioSnapshotWithHttpInfo(String experienceId, String placeId,) async {
+  ///
+  /// * [String] nodePath:
+  ///
+  /// * [String] view:
+  ///
+  /// * [bool] labels:
+  Future<Response> getWorldExperiencePlaceStudioSnapshotWithHttpInfo(String experienceId, String placeId, { String nodePath, String view, bool labels, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -1163,6 +1299,16 @@ class WorldsStudioApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (nodePath != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'nodePath', nodePath));
+    }
+    if (view != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'view', view));
+    }
+    if (labels != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'labels', labels));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -1187,8 +1333,14 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<GetWorldExperiencePlaceStudioSnapshotResponse> getWorldExperiencePlaceStudioSnapshot(String experienceId, String placeId,) async {
-    final response = await getWorldExperiencePlaceStudioSnapshotWithHttpInfo(experienceId, placeId,);
+  ///
+  /// * [String] nodePath:
+  ///
+  /// * [String] view:
+  ///
+  /// * [bool] labels:
+  Future<GetWorldExperiencePlaceStudioSnapshotResponse> getWorldExperiencePlaceStudioSnapshot(String experienceId, String placeId, { String nodePath, String view, bool labels, }) async {
+    final response = await getWorldExperiencePlaceStudioSnapshotWithHttpInfo(experienceId, placeId,  nodePath: nodePath, view: view, labels: labels, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1211,7 +1363,11 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<Response> getWorldExperiencePlaceStudioTreeWithHttpInfo(String experienceId, String placeId,) async {
+  ///
+  /// * [String] nodePath:
+  ///
+  /// * [num] depth:
+  Future<Response> getWorldExperiencePlaceStudioTreeWithHttpInfo(String experienceId, String placeId, { String nodePath, num depth, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -1231,6 +1387,13 @@ class WorldsStudioApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (nodePath != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'nodePath', nodePath));
+    }
+    if (depth != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'depth', depth));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -1255,8 +1418,12 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<GetWorldExperiencePlaceStudioTreeResponse> getWorldExperiencePlaceStudioTree(String experienceId, String placeId,) async {
-    final response = await getWorldExperiencePlaceStudioTreeWithHttpInfo(experienceId, placeId,);
+  ///
+  /// * [String] nodePath:
+  ///
+  /// * [num] depth:
+  Future<GetWorldExperiencePlaceStudioTreeResponse> getWorldExperiencePlaceStudioTree(String experienceId, String placeId, { String nodePath, num depth, }) async {
+    final response = await getWorldExperiencePlaceStudioTreeWithHttpInfo(experienceId, placeId,  nodePath: nodePath, depth: depth, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1273,7 +1440,13 @@ class WorldsStudioApi {
   /// The engine's class table: insertable classes, services, and for ?name= one class with every property, its type, default and the exact JSON a place (and a studio edit) takes.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getWorldStudioClassWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] name:
+  Future<Response> getWorldStudioClassWithHttpInfo({ String name, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/studio/classes';
 
@@ -1283,6 +1456,10 @@ class WorldsStudioApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (name != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'name', name));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -1301,8 +1478,12 @@ class WorldsStudioApi {
   }
 
   /// The engine's class table: insertable classes, services, and for ?name= one class with every property, its type, default and the exact JSON a place (and a studio edit) takes.
-  Future<GetWorldStudioClassResponse> getWorldStudioClass() async {
-    final response = await getWorldStudioClassWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] name:
+  Future<GetWorldStudioClassResponse> getWorldStudioClass({ String name, }) async {
+    final response = await getWorldStudioClassWithHttpInfo( name: name, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1323,7 +1504,9 @@ class WorldsStudioApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<Response> listWorldExperienceAssetsWithHttpInfo(String experienceId,) async {
+  ///
+  /// * [num] limit:
+  Future<Response> listWorldExperienceAssetsWithHttpInfo(String experienceId, { num limit, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -1339,6 +1522,10 @@ class WorldsStudioApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -1361,8 +1548,10 @@ class WorldsStudioApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<ListWorldExperienceAssetsResponse> listWorldExperienceAssets(String experienceId,) async {
-    final response = await listWorldExperienceAssetsWithHttpInfo(experienceId,);
+  ///
+  /// * [num] limit:
+  Future<ListWorldExperienceAssetsResponse> listWorldExperienceAssets(String experienceId, { num limit, }) async {
+    final response = await listWorldExperienceAssetsWithHttpInfo(experienceId,  limit: limit, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1385,7 +1574,9 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<Response> updateWorldExperiencePlaceStudioScriptWithHttpInfo(String experienceId, String placeId,) async {
+  ///
+  /// * [UpdateWorldExperiencePlaceStudioScriptRequest] updateWorldExperiencePlaceStudioScriptRequest:
+  Future<Response> updateWorldExperiencePlaceStudioScriptWithHttpInfo(String experienceId, String placeId, { UpdateWorldExperiencePlaceStudioScriptRequest updateWorldExperiencePlaceStudioScriptRequest, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -1400,14 +1591,14 @@ class WorldsStudioApi {
       .replaceAll('{placeId}', placeId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWorldExperiencePlaceStudioScriptRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1429,8 +1620,10 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<UpdateWorldExperiencePlaceStudioScriptResponse> updateWorldExperiencePlaceStudioScript(String experienceId, String placeId,) async {
-    final response = await updateWorldExperiencePlaceStudioScriptWithHttpInfo(experienceId, placeId,);
+  ///
+  /// * [UpdateWorldExperiencePlaceStudioScriptRequest] updateWorldExperiencePlaceStudioScriptRequest:
+  Future<UpdateWorldExperiencePlaceStudioScriptResponse> updateWorldExperiencePlaceStudioScript(String experienceId, String placeId, { UpdateWorldExperiencePlaceStudioScriptRequest updateWorldExperiencePlaceStudioScriptRequest, }) async {
+    final response = await updateWorldExperiencePlaceStudioScriptWithHttpInfo(experienceId, placeId,  updateWorldExperiencePlaceStudioScriptRequest: updateWorldExperiencePlaceStudioScriptRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

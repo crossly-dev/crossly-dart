@@ -42,7 +42,7 @@ Method | HTTP request | Description
 
 
 # **createCosmAttestationAnchor**
-> CreateCosmAttestationAnchorResponse createCosmAttestationAnchor(id)
+> CreateCosmAttestationAnchorResponse createCosmAttestationAnchor(id, createCosmAttestationAnchorRequest)
 
 Record a signature for a commitment anchored BY HAND.
 
@@ -60,9 +60,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = COSMApi();
 final id = id_example; // String | 
+final createCosmAttestationAnchorRequest = CreateCosmAttestationAnchorRequest(); // CreateCosmAttestationAnchorRequest | 
 
 try {
-    final result = api_instance.createCosmAttestationAnchor(id);
+    final result = api_instance.createCosmAttestationAnchor(id, createCosmAttestationAnchorRequest);
     print(result);
 } catch (e) {
     print('Exception when calling COSMApi->createCosmAttestationAnchor: $e\n');
@@ -74,6 +75,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createCosmAttestationAnchorRequest** | **CreateCosmAttestationAnchorRequest**|  | 
 
 ### Return type
 
@@ -85,13 +87,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCosmAuction**
-> CreateCosmAuctionResponse createCosmAuction()
+> CreateCosmAuctionResponse createCosmAuction(createCosmAuctionRequest)
 
 List an owned cosmetic for COSM.
 
@@ -108,9 +110,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = COSMApi();
+final createCosmAuctionRequest = CreateCosmAuctionRequest(); // CreateCosmAuctionRequest | 
 
 try {
-    final result = api_instance.createCosmAuction();
+    final result = api_instance.createCosmAuction(createCosmAuctionRequest);
     print(result);
 } catch (e) {
     print('Exception when calling COSMApi->createCosmAuction: $e\n');
@@ -118,7 +121,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCosmAuctionRequest** | **CreateCosmAuctionRequest**|  | 
 
 ### Return type
 
@@ -130,13 +136,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCosmAuctionBuy**
-> CreateCosmFusionResponse createCosmAuctionBuy(id)
+> CreateCosmFusionResponse createCosmAuctionBuy(id, subjectIdRequest)
 
 Buy an open listing.
 
@@ -154,9 +160,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = COSMApi();
 final id = id_example; // String | 
+final subjectIdRequest = SubjectIdRequest(); // SubjectIdRequest | 
 
 try {
-    final result = api_instance.createCosmAuctionBuy(id);
+    final result = api_instance.createCosmAuctionBuy(id, subjectIdRequest);
     print(result);
 } catch (e) {
     print('Exception when calling COSMApi->createCosmAuctionBuy: $e\n');
@@ -168,6 +175,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **subjectIdRequest** | **SubjectIdRequest**|  | 
 
 ### Return type
 
@@ -179,13 +187,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCosmCosmeticBuy**
-> CreateCosmCosmeticBuyResponse createCosmCosmeticBuy(id)
+> CreateCosmCosmeticBuyResponse createCosmCosmeticBuy(id, subjectIdRequest)
 
 Buy an earned-tier cosmetic. The COSM is DESTROYED.
 
@@ -203,9 +211,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = COSMApi();
 final id = id_example; // String | 
+final subjectIdRequest = SubjectIdRequest(); // SubjectIdRequest | 
 
 try {
-    final result = api_instance.createCosmCosmeticBuy(id);
+    final result = api_instance.createCosmCosmeticBuy(id, subjectIdRequest);
     print(result);
 } catch (e) {
     print('Exception when calling COSMApi->createCosmCosmeticBuy: $e\n');
@@ -217,6 +226,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **subjectIdRequest** | **SubjectIdRequest**|  | 
 
 ### Return type
 
@@ -228,13 +238,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCosmCosmeticBuyCbx**
-> CreateCosmCosmeticBuyCbxResponse createCosmCosmeticBuyCbx(id)
+> CreateCosmCosmeticBuyCbxResponse createCosmCosmeticBuyCbx(id, createCosmCosmeticBuyCbxRequest)
 
 Buy a dollar-priced cosmetic, paying in CBX.
 
@@ -252,9 +262,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = COSMApi();
 final id = id_example; // String | 
+final createCosmCosmeticBuyCbxRequest = CreateCosmCosmeticBuyCbxRequest(); // CreateCosmCosmeticBuyCbxRequest | 
 
 try {
-    final result = api_instance.createCosmCosmeticBuyCbx(id);
+    final result = api_instance.createCosmCosmeticBuyCbx(id, createCosmCosmeticBuyCbxRequest);
     print(result);
 } catch (e) {
     print('Exception when calling COSMApi->createCosmCosmeticBuyCbx: $e\n');
@@ -266,6 +277,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createCosmCosmeticBuyCbxRequest** | **CreateCosmCosmeticBuyCbxRequest**|  | 
 
 ### Return type
 
@@ -277,13 +289,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCosmCosmeticClaim**
-> CreateCosmCosmeticClaimResponse createCosmCosmeticClaim(id)
+> CreateCosmCosmeticClaimResponse createCosmCosmeticClaim(id, subjectIdRequest)
 
 Claim a stake-exclusive cosmetic once tenure qualifies.
 
@@ -301,9 +313,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = COSMApi();
 final id = id_example; // String | 
+final subjectIdRequest = SubjectIdRequest(); // SubjectIdRequest | 
 
 try {
-    final result = api_instance.createCosmCosmeticClaim(id);
+    final result = api_instance.createCosmCosmeticClaim(id, subjectIdRequest);
     print(result);
 } catch (e) {
     print('Exception when calling COSMApi->createCosmCosmeticClaim: $e\n');
@@ -315,6 +328,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **subjectIdRequest** | **SubjectIdRequest**|  | 
 
 ### Return type
 
@@ -326,13 +340,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCosmFusion**
-> CreateCosmFusionResponse createCosmFusion(recipeId)
+> CreateCosmFusionResponse createCosmFusion(recipeId, subjectIdRequest)
 
 Fuse two cosmetics plus COSM into a rarer one.
 
@@ -350,9 +364,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = COSMApi();
 final recipeId = recipeId_example; // String | 
+final subjectIdRequest = SubjectIdRequest(); // SubjectIdRequest | 
 
 try {
-    final result = api_instance.createCosmFusion(recipeId);
+    final result = api_instance.createCosmFusion(recipeId, subjectIdRequest);
     print(result);
 } catch (e) {
     print('Exception when calling COSMApi->createCosmFusion: $e\n');
@@ -364,6 +379,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **recipeId** | **String**|  | 
+ **subjectIdRequest** | **SubjectIdRequest**|  | 
 
 ### Return type
 
@@ -375,13 +391,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCosmHandle**
-> CreateCosmHandleResponse createCosmHandle()
+> CreateCosmHandleResponse createCosmHandle(createCosmHandleRequest)
 
 Claim a vanity handle, burning COSM.
 
@@ -398,9 +414,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = COSMApi();
+final createCosmHandleRequest = CreateCosmHandleRequest(); // CreateCosmHandleRequest | 
 
 try {
-    final result = api_instance.createCosmHandle();
+    final result = api_instance.createCosmHandle(createCosmHandleRequest);
     print(result);
 } catch (e) {
     print('Exception when calling COSMApi->createCosmHandle: $e\n');
@@ -408,7 +425,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCosmHandleRequest** | **CreateCosmHandleRequest**|  | 
 
 ### Return type
 
@@ -420,13 +440,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCosmWithdrawal**
-> CreateCosmWithdrawalResponse createCosmWithdrawal()
+> CreateCosmWithdrawalResponse createCosmWithdrawal(createCosmWithdrawalRequest)
 
 Request a withdrawal to your own proven wallet. REFUSES today.
 
@@ -443,9 +463,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = COSMApi();
+final createCosmWithdrawalRequest = CreateCosmWithdrawalRequest(); // CreateCosmWithdrawalRequest | 
 
 try {
-    final result = api_instance.createCosmWithdrawal();
+    final result = api_instance.createCosmWithdrawal(createCosmWithdrawalRequest);
     print(result);
 } catch (e) {
     print('Exception when calling COSMApi->createCosmWithdrawal: $e\n');
@@ -453,7 +474,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCosmWithdrawalRequest** | **CreateCosmWithdrawalRequest**|  | 
 
 ### Return type
 
@@ -465,13 +489,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **deleteCosmHandle**
-> DeleteCosmHandleResponse deleteCosmHandle()
+> DeleteCosmHandleResponse deleteCosmHandle(deleteCosmHandleRequest)
 
 Release a handle. NOTHING IS REFUNDED.
 
@@ -488,9 +512,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = COSMApi();
+final deleteCosmHandleRequest = DeleteCosmHandleRequest(); // DeleteCosmHandleRequest | 
 
 try {
-    final result = api_instance.deleteCosmHandle();
+    final result = api_instance.deleteCosmHandle(deleteCosmHandleRequest);
     print(result);
 } catch (e) {
     print('Exception when calling COSMApi->deleteCosmHandle: $e\n');
@@ -498,7 +523,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **deleteCosmHandleRequest** | **DeleteCosmHandleRequest**|  | [optional] 
 
 ### Return type
 
@@ -510,13 +538,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **deleteCosmPeg**
-> DeleteCosmPegResponse deleteCosmPeg(listingId)
+> DeleteCosmPegResponse deleteCosmPeg(listingId, deleteCosmPegRequest)
 
 Stop repricing. The current ask stays where it is.
 
@@ -534,9 +562,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = COSMApi();
 final listingId = listingId_example; // String | 
+final deleteCosmPegRequest = DeleteCosmPegRequest(); // DeleteCosmPegRequest | 
 
 try {
-    final result = api_instance.deleteCosmPeg(listingId);
+    final result = api_instance.deleteCosmPeg(listingId, deleteCosmPegRequest);
     print(result);
 } catch (e) {
     print('Exception when calling COSMApi->deleteCosmPeg: $e\n');
@@ -548,6 +577,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **listingId** | **String**|  | 
+ **deleteCosmPegRequest** | **DeleteCosmPegRequest**|  | [optional] 
 
 ### Return type
 
@@ -559,13 +589,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getCosmAttestationProof**
-> GetCosmAttestationProofResponse getCosmAttestationProof(id)
+> GetCosmAttestationProofResponse getCosmAttestationProof(id, subjectId)
 
 A Merkle inclusion proof for one subject, against a published root.
 
@@ -583,9 +613,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = COSMApi();
 final id = id_example; // String | 
+final subjectId = subjectId_example; // String | 
 
 try {
-    final result = api_instance.getCosmAttestationProof(id);
+    final result = api_instance.getCosmAttestationProof(id, subjectId);
     print(result);
 } catch (e) {
     print('Exception when calling COSMApi->getCosmAttestationProof: $e\n');
@@ -597,6 +628,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **subjectId** | **String**|  | 
 
 ### Return type
 
@@ -659,7 +691,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getCosmBalance**
-> GetCosmBalanceResponse getCosmBalance()
+> GetCosmBalanceResponse getCosmBalance(subjectId)
 
 A subject's COSM balance and the earn rate in force.
 
@@ -676,9 +708,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = COSMApi();
+final subjectId = subjectId_example; // String | 
 
 try {
-    final result = api_instance.getCosmBalance();
+    final result = api_instance.getCosmBalance(subjectId);
     print(result);
 } catch (e) {
     print('Exception when calling COSMApi->getCosmBalance: $e\n');
@@ -686,7 +719,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subjectId** | **String**|  | 
 
 ### Return type
 
@@ -704,7 +740,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getCosmEmployeeFeeQuote**
-> GetCosmEmployeeFeeQuoteResponse getCosmEmployeeFeeQuote()
+> GetCosmEmployeeFeeQuoteResponse getCosmEmployeeFeeQuote(totalCents)
 
 What one shop-employee conversation will cost, in COSM.
 
@@ -721,9 +757,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = COSMApi();
+final totalCents = 8.14; // num | 
 
 try {
-    final result = api_instance.getCosmEmployeeFeeQuote();
+    final result = api_instance.getCosmEmployeeFeeQuote(totalCents);
     print(result);
 } catch (e) {
     print('Exception when calling COSMApi->getCosmEmployeeFeeQuote: $e\n');
@@ -731,7 +768,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **totalCents** | **num**|  | 
 
 ### Return type
 
@@ -798,7 +838,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getCosmStakeTenure**
-> GetCosmStakeTenureResponse getCosmStakeTenure()
+> GetCosmStakeTenureResponse getCosmStakeTenure(subjectId)
 
 How long a subject has held a stake continuously, in days.
 
@@ -815,9 +855,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = COSMApi();
+final subjectId = subjectId_example; // String | 
 
 try {
-    final result = api_instance.getCosmStakeTenure();
+    final result = api_instance.getCosmStakeTenure(subjectId);
     print(result);
 } catch (e) {
     print('Exception when calling COSMApi->getCosmStakeTenure: $e\n');
@@ -825,7 +866,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subjectId** | **String**|  | 
 
 ### Return type
 
@@ -888,7 +932,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listCosmAttestations**
-> ListCosmAttestationsResponse listCosmAttestations()
+> ListCosmAttestationsResponse listCosmAttestations(kind, limit)
 
 Published Merkle commitments. What you can check instead of trusting us.
 
@@ -905,9 +949,11 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = COSMApi();
+final kind = kind_example; // String | 
+final limit = 8.14; // num | 
 
 try {
-    final result = api_instance.listCosmAttestations();
+    final result = api_instance.listCosmAttestations(kind, limit);
     print(result);
 } catch (e) {
     print('Exception when calling COSMApi->listCosmAttestations: $e\n');
@@ -915,7 +961,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 
@@ -933,7 +983,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listCosmAuction**
-> ListCosmAuctionResponse listCosmAuction()
+> ListCosmAuctionResponse listCosmAuction(cosmeticId)
 
 Open auction listings, priced in COSM.
 
@@ -950,9 +1000,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = COSMApi();
+final cosmeticId = cosmeticId_example; // String | 
 
 try {
-    final result = api_instance.listCosmAuction();
+    final result = api_instance.listCosmAuction(cosmeticId);
     print(result);
 } catch (e) {
     print('Exception when calling COSMApi->listCosmAuction: $e\n');
@@ -960,7 +1011,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cosmeticId** | **String**|  | [optional] 
 
 ### Return type
 
@@ -978,7 +1032,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listCosmCosmetics**
-> ListCosmCosmeticsResponse listCosmCosmetics()
+> ListCosmCosmeticsResponse listCosmCosmetics(tier, slot)
 
 The cosmetics catalogue.
 
@@ -995,9 +1049,11 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = COSMApi();
+final tier = tier_example; // String | 
+final slot = slot_example; // String | 
 
 try {
-    final result = api_instance.listCosmCosmetics();
+    final result = api_instance.listCosmCosmetics(tier, slot);
     print(result);
 } catch (e) {
     print('Exception when calling COSMApi->listCosmCosmetics: $e\n');
@@ -1005,7 +1061,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tier** | **String**|  | [optional] 
+ **slot** | **String**|  | [optional] 
 
 ### Return type
 
@@ -1068,7 +1128,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listCosmInventory**
-> ListCosmInventoryResponse listCosmInventory()
+> ListCosmInventoryResponse listCosmInventory(subjectId)
 
 Cosmetics a subject holds.
 
@@ -1085,9 +1145,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = COSMApi();
+final subjectId = subjectId_example; // String | 
 
 try {
-    final result = api_instance.listCosmInventory();
+    final result = api_instance.listCosmInventory(subjectId);
     print(result);
 } catch (e) {
     print('Exception when calling COSMApi->listCosmInventory: $e\n');
@@ -1095,7 +1156,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subjectId** | **String**|  | 
 
 ### Return type
 
@@ -1113,7 +1177,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listCosmPegs**
-> ListCosmPegsResponse listCosmPegs()
+> ListCosmPegsResponse listCosmPegs(sellerUserId)
 
 CBX-pegged listings and why each last moved.
 
@@ -1130,9 +1194,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = COSMApi();
+final sellerUserId = sellerUserId_example; // String | 
 
 try {
-    final result = api_instance.listCosmPegs();
+    final result = api_instance.listCosmPegs(sellerUserId);
     print(result);
 } catch (e) {
     print('Exception when calling COSMApi->listCosmPegs: $e\n');
@@ -1140,7 +1205,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **sellerUserId** | **String**|  | 
 
 ### Return type
 
@@ -1248,7 +1316,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listCosmUnlocks**
-> ListCosmUnlocksResponse listCosmUnlocks()
+> ListCosmUnlocksResponse listCosmUnlocks(subjectId)
 
 Which spatial cosmetic values this subject may apply.
 
@@ -1265,9 +1333,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = COSMApi();
+final subjectId = subjectId_example; // String | 
 
 try {
-    final result = api_instance.listCosmUnlocks();
+    final result = api_instance.listCosmUnlocks(subjectId);
     print(result);
 } catch (e) {
     print('Exception when calling COSMApi->listCosmUnlocks: $e\n');
@@ -1275,7 +1344,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subjectId** | **String**|  | 
 
 ### Return type
 
@@ -1293,7 +1365,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listCosmWithdrawals**
-> ListCosmWithdrawalsResponse listCosmWithdrawals()
+> ListCosmWithdrawalsResponse listCosmWithdrawals(subjectId)
 
 Withdrawal history, and whether withdrawals are open at all.
 
@@ -1310,9 +1382,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = COSMApi();
+final subjectId = subjectId_example; // String | 
 
 try {
-    final result = api_instance.listCosmWithdrawals();
+    final result = api_instance.listCosmWithdrawals(subjectId);
     print(result);
 } catch (e) {
     print('Exception when calling COSMApi->listCosmWithdrawals: $e\n');
@@ -1320,7 +1393,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subjectId** | **String**|  | 
 
 ### Return type
 
@@ -1338,7 +1414,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateCosmCosmeticUnlock**
-> UpdateCosmCosmeticUnlockResponse updateCosmCosmeticUnlock(id)
+> UpdateCosmCosmeticUnlockResponse updateCosmCosmeticUnlock(id, updateCosmCosmeticUnlockRequest)
 
 Set (or clear) what a cosmetic unlocks spatially.
 
@@ -1356,9 +1432,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = COSMApi();
 final id = id_example; // String | 
+final updateCosmCosmeticUnlockRequest = UpdateCosmCosmeticUnlockRequest(); // UpdateCosmCosmeticUnlockRequest | 
 
 try {
-    final result = api_instance.updateCosmCosmeticUnlock(id);
+    final result = api_instance.updateCosmCosmeticUnlock(id, updateCosmCosmeticUnlockRequest);
     print(result);
 } catch (e) {
     print('Exception when calling COSMApi->updateCosmCosmeticUnlock: $e\n');
@@ -1370,6 +1447,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateCosmCosmeticUnlockRequest** | **UpdateCosmCosmeticUnlockRequest**|  | 
 
 ### Return type
 
@@ -1381,13 +1459,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateCosmPeg**
-> UpdateCosmPegResponse updateCosmPeg()
+> UpdateCosmPegResponse updateCosmPeg(updateCosmPegRequest)
 
 Set or update a CBX price peg. OFF unless you turn it on.
 
@@ -1404,9 +1482,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = COSMApi();
+final updateCosmPegRequest = UpdateCosmPegRequest(); // UpdateCosmPegRequest | 
 
 try {
-    final result = api_instance.updateCosmPeg();
+    final result = api_instance.updateCosmPeg(updateCosmPegRequest);
     print(result);
 } catch (e) {
     print('Exception when calling COSMApi->updateCosmPeg: $e\n');
@@ -1414,7 +1493,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateCosmPegRequest** | **UpdateCosmPegRequest**|  | 
 
 ### Return type
 
@@ -1426,7 +1508,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

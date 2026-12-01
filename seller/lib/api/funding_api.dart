@@ -19,19 +19,28 @@ class FundingApi {
   /// Apply for Crossly Funding. Decided at once on the checklist rules: approved opens your line (limit = 25% of 90 days of settled Crossly payouts), declined lists why, needs_review goes to a person.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createFundingApplyWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateFundingApplyRequest] createFundingApplyRequest (required):
+  Future<Response> createFundingApplyWithHttpInfo(CreateFundingApplyRequest createFundingApplyRequest,) async {
+    // Verify required params are set.
+    if (createFundingApplyRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createFundingApplyRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/funding/apply';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createFundingApplyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -47,8 +56,12 @@ class FundingApi {
   }
 
   /// Apply for Crossly Funding. Decided at once on the checklist rules: approved opens your line (limit = 25% of 90 days of settled Crossly payouts), declined lists why, needs_review goes to a person.
-  Future<CreateFundingApplyResponse> createFundingApply() async {
-    final response = await createFundingApplyWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateFundingApplyRequest] createFundingApplyRequest (required):
+  Future<CreateFundingApplyResponse> createFundingApply(CreateFundingApplyRequest createFundingApplyRequest,) async {
+    final response = await createFundingApplyWithHttpInfo(createFundingApplyRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -65,19 +78,28 @@ class FundingApi {
   /// Draw on your line for a supplier order. Send the supplier, the invoice (an uploaded invoiceFileId from POST /v1/funding/invoice-files, a reference, or a URL) and the APR from the quote you accepted (acceptedAprBps); refused if your rate changed. The advance is held as in-platform Crossly balance, never cash. Idempotent on idempotencyKey.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createFundingDrawWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateFundingDrawRequest] createFundingDrawRequest (required):
+  Future<Response> createFundingDrawWithHttpInfo(CreateFundingDrawRequest createFundingDrawRequest,) async {
+    // Verify required params are set.
+    if (createFundingDrawRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createFundingDrawRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/funding/draws';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createFundingDrawRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -93,8 +115,12 @@ class FundingApi {
   }
 
   /// Draw on your line for a supplier order. Send the supplier, the invoice (an uploaded invoiceFileId from POST /v1/funding/invoice-files, a reference, or a URL) and the APR from the quote you accepted (acceptedAprBps); refused if your rate changed. The advance is held as in-platform Crossly balance, never cash. Idempotent on idempotencyKey.
-  Future<CreateFundingDrawResponse> createFundingDraw() async {
-    final response = await createFundingDrawWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateFundingDrawRequest] createFundingDrawRequest (required):
+  Future<CreateFundingDrawResponse> createFundingDraw(CreateFundingDrawRequest createFundingDrawRequest,) async {
+    final response = await createFundingDrawWithHttpInfo(createFundingDrawRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -115,7 +141,9 @@ class FundingApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createFundingDrawApproveWithHttpInfo(String id,) async {
+  ///
+  /// * [NoteRequest] noteRequest:
+  Future<Response> createFundingDrawApproveWithHttpInfo(String id, { NoteRequest noteRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -126,14 +154,14 @@ class FundingApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = noteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -153,8 +181,10 @@ class FundingApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateFundingDrawRejectResponse> createFundingDrawApprove(String id,) async {
-    final response = await createFundingDrawApproveWithHttpInfo(id,);
+  ///
+  /// * [NoteRequest] noteRequest:
+  Future<CreateFundingDrawRejectResponse> createFundingDrawApprove(String id, { NoteRequest noteRequest, }) async {
+    final response = await createFundingDrawApproveWithHttpInfo(id,  noteRequest: noteRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -171,19 +201,28 @@ class FundingApi {
   /// The disclosure for a draw of amountCents: APR, the simple-interest fee for the full term, the total and the due date, plus your available headroom. Nothing is drawn.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createFundingDrawQuoteWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateFundingDrawQuoteRequest] createFundingDrawQuoteRequest (required):
+  Future<Response> createFundingDrawQuoteWithHttpInfo(CreateFundingDrawQuoteRequest createFundingDrawQuoteRequest,) async {
+    // Verify required params are set.
+    if (createFundingDrawQuoteRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createFundingDrawQuoteRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/funding/draws/quote';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createFundingDrawQuoteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -199,8 +238,12 @@ class FundingApi {
   }
 
   /// The disclosure for a draw of amountCents: APR, the simple-interest fee for the full term, the total and the due date, plus your available headroom. Nothing is drawn.
-  Future<CreateFundingDrawQuoteResponse> createFundingDrawQuote() async {
-    final response = await createFundingDrawQuoteWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateFundingDrawQuoteRequest] createFundingDrawQuoteRequest (required):
+  Future<CreateFundingDrawQuoteResponse> createFundingDrawQuote(CreateFundingDrawQuoteRequest createFundingDrawQuoteRequest,) async {
+    final response = await createFundingDrawQuoteWithHttpInfo(createFundingDrawQuoteRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -221,7 +264,9 @@ class FundingApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createFundingDrawRejectWithHttpInfo(String id,) async {
+  ///
+  /// * [NoteRequest] noteRequest:
+  Future<Response> createFundingDrawRejectWithHttpInfo(String id, { NoteRequest noteRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -232,14 +277,14 @@ class FundingApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = noteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -259,8 +304,10 @@ class FundingApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateFundingDrawRejectResponse> createFundingDrawReject(String id,) async {
-    final response = await createFundingDrawRejectWithHttpInfo(id,);
+  ///
+  /// * [NoteRequest] noteRequest:
+  Future<CreateFundingDrawRejectResponse> createFundingDrawReject(String id, { NoteRequest noteRequest, }) async {
+    final response = await createFundingDrawRejectWithHttpInfo(id,  noteRequest: noteRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -277,19 +324,28 @@ class FundingApi {
   /// Request a draw for an approved use. Refused by the spend controls, held for approval (stage requested — no debt until disbursed), or disbursed at once as restricted funding CBX. A DEBT with interest: show the disclosure first.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createFundingDrawUseWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateFundingDrawUseRequest] createFundingDrawUseRequest (required):
+  Future<Response> createFundingDrawUseWithHttpInfo(CreateFundingDrawUseRequest createFundingDrawUseRequest,) async {
+    // Verify required params are set.
+    if (createFundingDrawUseRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createFundingDrawUseRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/funding/draws/use';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createFundingDrawUseRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -305,8 +361,12 @@ class FundingApi {
   }
 
   /// Request a draw for an approved use. Refused by the spend controls, held for approval (stage requested — no debt until disbursed), or disbursed at once as restricted funding CBX. A DEBT with interest: show the disclosure first.
-  Future<CreateFundingDrawUseResponse> createFundingDrawUse() async {
-    final response = await createFundingDrawUseWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateFundingDrawUseRequest] createFundingDrawUseRequest (required):
+  Future<CreateFundingDrawUseResponse> createFundingDrawUse(CreateFundingDrawUseRequest createFundingDrawUseRequest,) async {
+    final response = await createFundingDrawUseWithHttpInfo(createFundingDrawUseRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -323,19 +383,28 @@ class FundingApi {
   /// Sign an upload for a supplier invoice: a PDF or image (application/pdf, image/jpeg, image/png, image/webp, image/heic) of at most 15 MB. PUT the bytes to uploadUrl with the same Content-Type and exactly contentLength bytes, then draw with invoiceFileId = file.id. Stored privately; one draw per file.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createFundingInvoiceFileWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateFundingInvoiceFileRequest] createFundingInvoiceFileRequest (required):
+  Future<Response> createFundingInvoiceFileWithHttpInfo(CreateFundingInvoiceFileRequest createFundingInvoiceFileRequest,) async {
+    // Verify required params are set.
+    if (createFundingInvoiceFileRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createFundingInvoiceFileRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/funding/invoice-files';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createFundingInvoiceFileRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -351,8 +420,12 @@ class FundingApi {
   }
 
   /// Sign an upload for a supplier invoice: a PDF or image (application/pdf, image/jpeg, image/png, image/webp, image/heic) of at most 15 MB. PUT the bytes to uploadUrl with the same Content-Type and exactly contentLength bytes, then draw with invoiceFileId = file.id. Stored privately; one draw per file.
-  Future<CreateFundingInvoiceFileResponse> createFundingInvoiceFile() async {
-    final response = await createFundingInvoiceFileWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateFundingInvoiceFileRequest] createFundingInvoiceFileRequest (required):
+  Future<CreateFundingInvoiceFileResponse> createFundingInvoiceFile(CreateFundingInvoiceFileRequest createFundingInvoiceFileRequest,) async {
+    final response = await createFundingInvoiceFileWithHttpInfo(createFundingInvoiceFileRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -369,19 +442,28 @@ class FundingApi {
   /// Pay an open invoice of your Crossly plan with restricted funding CBX (no card is charged; the invoice is marked paid). Idempotent per invoice.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createFundingPayCrosslyFeeWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateFundingPayCrosslyFeeRequest] createFundingPayCrosslyFeeRequest (required):
+  Future<Response> createFundingPayCrosslyFeeWithHttpInfo(CreateFundingPayCrosslyFeeRequest createFundingPayCrosslyFeeRequest,) async {
+    // Verify required params are set.
+    if (createFundingPayCrosslyFeeRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createFundingPayCrosslyFeeRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/funding/pay/crossly-fees';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createFundingPayCrosslyFeeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -397,8 +479,12 @@ class FundingApi {
   }
 
   /// Pay an open invoice of your Crossly plan with restricted funding CBX (no card is charged; the invoice is marked paid). Idempotent per invoice.
-  Future<CreateFundingPayCrosslyFeeResponse> createFundingPayCrosslyFee() async {
-    final response = await createFundingPayCrosslyFeeWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateFundingPayCrosslyFeeRequest] createFundingPayCrosslyFeeRequest (required):
+  Future<CreateFundingPayCrosslyFeeResponse> createFundingPayCrosslyFee(CreateFundingPayCrosslyFeeRequest createFundingPayCrosslyFeeRequest,) async {
+    final response = await createFundingPayCrosslyFeeWithHttpInfo(createFundingPayCrosslyFeeRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -415,19 +501,28 @@ class FundingApi {
   /// Top up your shipping wallet with restricted funding CBX; labels you buy are then debited from it. Idempotent on idempotencyKey. Refused when the spend controls forbid shipping labels or it is over your approval threshold with no approved draw.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createFundingPayShippingLabelWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateFundingPayShippingLabelRequest] createFundingPayShippingLabelRequest (required):
+  Future<Response> createFundingPayShippingLabelWithHttpInfo(CreateFundingPayShippingLabelRequest createFundingPayShippingLabelRequest,) async {
+    // Verify required params are set.
+    if (createFundingPayShippingLabelRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createFundingPayShippingLabelRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/funding/pay/shipping-labels';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createFundingPayShippingLabelRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -443,8 +538,12 @@ class FundingApi {
   }
 
   /// Top up your shipping wallet with restricted funding CBX; labels you buy are then debited from it. Idempotent on idempotencyKey. Refused when the spend controls forbid shipping labels or it is over your approval threshold with no approved draw.
-  Future<CreateFundingPayShippingLabelResponse> createFundingPayShippingLabel() async {
-    final response = await createFundingPayShippingLabelWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateFundingPayShippingLabelRequest] createFundingPayShippingLabelRequest (required):
+  Future<CreateFundingPayShippingLabelResponse> createFundingPayShippingLabel(CreateFundingPayShippingLabelRequest createFundingPayShippingLabelRequest,) async {
+    final response = await createFundingPayShippingLabelWithHttpInfo(createFundingPayShippingLabelRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -461,19 +560,28 @@ class FundingApi {
   /// Ship a stored Vault unit home and pay its fee (shipping, storage owed, early withdrawal) with restricted funding CBX instead of your card.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createFundingPayVaultFeeWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateFundingPayVaultFeeRequest] createFundingPayVaultFeeRequest (required):
+  Future<Response> createFundingPayVaultFeeWithHttpInfo(CreateFundingPayVaultFeeRequest createFundingPayVaultFeeRequest,) async {
+    // Verify required params are set.
+    if (createFundingPayVaultFeeRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createFundingPayVaultFeeRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/funding/pay/vault-fees';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createFundingPayVaultFeeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -489,8 +597,12 @@ class FundingApi {
   }
 
   /// Ship a stored Vault unit home and pay its fee (shipping, storage owed, early withdrawal) with restricted funding CBX instead of your card.
-  Future<CreateFundingPayVaultFeeResponse> createFundingPayVaultFee() async {
-    final response = await createFundingPayVaultFeeWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateFundingPayVaultFeeRequest] createFundingPayVaultFeeRequest (required):
+  Future<CreateFundingPayVaultFeeResponse> createFundingPayVaultFee(CreateFundingPayVaultFeeRequest createFundingPayVaultFeeRequest,) async {
+    final response = await createFundingPayVaultFeeWithHttpInfo(createFundingPayVaultFeeRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -507,19 +619,28 @@ class FundingApi {
   /// Stake earned CBX into the funding pool. Refused, with the reason, until the pool is live and staking is open.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createFundingPoolStakeWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateFundingPoolStakeRequest] createFundingPoolStakeRequest (required):
+  Future<Response> createFundingPoolStakeWithHttpInfo(CreateFundingPoolStakeRequest createFundingPoolStakeRequest,) async {
+    // Verify required params are set.
+    if (createFundingPoolStakeRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createFundingPoolStakeRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/funding/pool/stake';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createFundingPoolStakeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -535,8 +656,12 @@ class FundingApi {
   }
 
   /// Stake earned CBX into the funding pool. Refused, with the reason, until the pool is live and staking is open.
-  Future<CreateFundingPoolStakeResponse> createFundingPoolStake() async {
-    final response = await createFundingPoolStakeWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateFundingPoolStakeRequest] createFundingPoolStakeRequest (required):
+  Future<CreateFundingPoolStakeResponse> createFundingPoolStake(CreateFundingPoolStakeRequest createFundingPoolStakeRequest,) async {
+    final response = await createFundingPoolStakeWithHttpInfo(createFundingPoolStakeRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -553,19 +678,28 @@ class FundingApi {
   /// Queue an unstake. Paid first-in first-out once your lockup has passed.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createFundingPoolUnstakeWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateFundingPoolUnstakeRequest] createFundingPoolUnstakeRequest (required):
+  Future<Response> createFundingPoolUnstakeWithHttpInfo(CreateFundingPoolUnstakeRequest createFundingPoolUnstakeRequest,) async {
+    // Verify required params are set.
+    if (createFundingPoolUnstakeRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createFundingPoolUnstakeRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/funding/pool/unstake';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createFundingPoolUnstakeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -581,8 +715,12 @@ class FundingApi {
   }
 
   /// Queue an unstake. Paid first-in first-out once your lockup has passed.
-  Future<FundingPoolResponse> createFundingPoolUnstake() async {
-    final response = await createFundingPoolUnstakeWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateFundingPoolUnstakeRequest] createFundingPoolUnstakeRequest (required):
+  Future<FundingPoolResponse> createFundingPoolUnstake(CreateFundingPoolUnstakeRequest createFundingPoolUnstakeRequest,) async {
+    final response = await createFundingPoolUnstakeWithHttpInfo(createFundingPoolUnstakeRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -705,19 +843,28 @@ class FundingApi {
   /// Repay. source \"balance\" (default) takes it from your available Stripe payout balance and applies it at once. source \"card\" returns a PaymentIntent client secret to confirm with Stripe; source \"checkout\" returns checkoutUrl, a hosted Stripe Checkout page the seller pays on (no Stripe SDK needed). source \"cbx\" pays early from your EARNED CBX at the obligation rate (granted and funding CBX never repay a line) and applies at once. Card and checkout apply when the payment succeeds. Never more than you owe; idempotent on idempotencyKey.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createFundingRepayWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateFundingRepayRequest] createFundingRepayRequest (required):
+  Future<Response> createFundingRepayWithHttpInfo(CreateFundingRepayRequest createFundingRepayRequest,) async {
+    // Verify required params are set.
+    if (createFundingRepayRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createFundingRepayRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/funding/repay';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createFundingRepayRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -733,8 +880,12 @@ class FundingApi {
   }
 
   /// Repay. source \"balance\" (default) takes it from your available Stripe payout balance and applies it at once. source \"card\" returns a PaymentIntent client secret to confirm with Stripe; source \"checkout\" returns checkoutUrl, a hosted Stripe Checkout page the seller pays on (no Stripe SDK needed). source \"cbx\" pays early from your EARNED CBX at the obligation rate (granted and funding CBX never repay a line) and applies at once. Card and checkout apply when the payment succeeds. Never more than you owe; idempotent on idempotencyKey.
-  Future<CreateFundingRepayResponse> createFundingRepay() async {
-    final response = await createFundingRepayWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateFundingRepayRequest] createFundingRepayRequest (required):
+  Future<CreateFundingRepayResponse> createFundingRepay(CreateFundingRepayRequest createFundingRepayRequest,) async {
+    final response = await createFundingRepayWithHttpInfo(createFundingRepayRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -746,6 +897,62 @@ class FundingApi {
     
     }
     return Future<CreateFundingRepayResponse>.value();
+  }
+
+  /// Ask to be told when Crossly Funding opens (while the funding pool holds no capital). Idempotent: one entry per seller, the first ask keeps its place; requestedAmountCents (optional) is the amount you have in mind, never a limit. You are notified once, the first time the pool can lend.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateFundingWaitlistRequest] createFundingWaitlistRequest:
+  Future<Response> createFundingWaitlistWithHttpInfo({ CreateFundingWaitlistRequest createFundingWaitlistRequest, }) async {
+    // Verify required params are set.
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/funding/waitlist';
+
+    // ignore: prefer_final_locals
+    Object postBody = createFundingWaitlistRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Ask to be told when Crossly Funding opens (while the funding pool holds no capital). Idempotent: one entry per seller, the first ask keeps its place; requestedAmountCents (optional) is the amount you have in mind, never a limit. You are notified once, the first time the pool can lend.
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateFundingWaitlistRequest] createFundingWaitlistRequest:
+  Future<CreateFundingWaitlistResponse> createFundingWaitlist({ CreateFundingWaitlistRequest createFundingWaitlistRequest, }) async {
+    final response = await createFundingWaitlistWithHttpInfo( createFundingWaitlistRequest: createFundingWaitlistRequest, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateFundingWaitlistResponse',) as CreateFundingWaitlistResponse;
+    
+    }
+    return Future<CreateFundingWaitlistResponse>.value();
   }
 
   /// Remove a team member’s funding limit: they can no longer draw.
@@ -972,6 +1179,52 @@ class FundingApi {
     
     }
     return Future<GetFundingDrawInvoiceResponse>.value();
+  }
+
+  /// What your Crossly Funding line could advance against your open wholesale invoices: per invoice its balance due, the advance at the rate (80%), what the line can cover now within its headroom (earliest due first), and why not (overdue, no line, line unavailable, over headroom). Eligibility only: an advance cannot be drawn against an invoice yet. X-Storefront-Id narrows to one store.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> getFundingInvoiceAdvanceEligibilityWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/funding/invoice-advance-eligibility';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// What your Crossly Funding line could advance against your open wholesale invoices: per invoice its balance due, the advance at the rate (80%), what the line can cover now within its headroom (earliest due first), and why not (overdue, no line, line unavailable, over headroom). Eligibility only: an advance cannot be drawn against an invoice yet. X-Storefront-Id narrows to one store.
+  Future<GetFundingInvoiceAdvanceEligibilityResponse> getFundingInvoiceAdvanceEligibility() async {
+    final response = await getFundingInvoiceAdvanceEligibilityWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetFundingInvoiceAdvanceEligibilityResponse',) as GetFundingInvoiceAdvanceEligibilityResponse;
+    
+    }
+    return Future<GetFundingInvoiceAdvanceEligibilityResponse>.value();
   }
 
   /// Your line: limit, available, outstanding (principal + interest), APR, interest accrued since the last posting, the payoff figure, next due date, anything overdue, the per-draw schedule and your auto-repay share.
@@ -1345,7 +1598,13 @@ class FundingApi {
   /// Your funding payments to Crossly, newest first: the use, what it paid for, cents, status (pending, paid, failed) and the draw it was stamped against.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listFundingReceiptsWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [num] limit:
+  Future<Response> listFundingReceiptsWithHttpInfo({ num limit, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/funding/receipts';
 
@@ -1355,6 +1614,10 @@ class FundingApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -1373,8 +1636,12 @@ class FundingApi {
   }
 
   /// Your funding payments to Crossly, newest first: the use, what it paid for, cents, status (pending, paid, failed) and the draw it was stamped against.
-  Future<ListFundingReceiptsResponse> listFundingReceipts() async {
-    final response = await listFundingReceiptsWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [num] limit:
+  Future<ListFundingReceiptsResponse> listFundingReceipts({ num limit, }) async {
+    final response = await listFundingReceiptsWithHttpInfo( limit: limit, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1437,19 +1704,28 @@ class FundingApi {
   /// Set the share of each Crossly payout applied to what you owe: a whole percent from 10 to 100 (default 20). Never more than you owe is taken.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateFundingAutorepayWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateFundingAutorepayRequest] updateFundingAutorepayRequest (required):
+  Future<Response> updateFundingAutorepayWithHttpInfo(UpdateFundingAutorepayRequest updateFundingAutorepayRequest,) async {
+    // Verify required params are set.
+    if (updateFundingAutorepayRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateFundingAutorepayRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/funding/autorepay';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateFundingAutorepayRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1465,8 +1741,12 @@ class FundingApi {
   }
 
   /// Set the share of each Crossly payout applied to what you owe: a whole percent from 10 to 100 (default 20). Never more than you owe is taken.
-  Future<UpdateFundingAutorepayResponse> updateFundingAutorepay() async {
-    final response = await updateFundingAutorepayWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateFundingAutorepayRequest] updateFundingAutorepayRequest (required):
+  Future<UpdateFundingAutorepayResponse> updateFundingAutorepay(UpdateFundingAutorepayRequest updateFundingAutorepayRequest,) async {
+    final response = await updateFundingAutorepayWithHttpInfo(updateFundingAutorepayRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1483,19 +1763,28 @@ class FundingApi {
   /// Change your funding spend controls. Enforced at every spend: wholesale checkout, labels, ads, Crossly and Vault fees.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateFundingControlWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateFundingControlRequest] updateFundingControlRequest (required):
+  Future<Response> updateFundingControlWithHttpInfo(UpdateFundingControlRequest updateFundingControlRequest,) async {
+    // Verify required params are set.
+    if (updateFundingControlRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateFundingControlRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/funding/controls';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateFundingControlRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1511,8 +1800,12 @@ class FundingApi {
   }
 
   /// Change your funding spend controls. Enforced at every spend: wholesale checkout, labels, ads, Crossly and Vault fees.
-  Future<UpdateFundingControlResponse> updateFundingControl() async {
-    final response = await updateFundingControlWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateFundingControlRequest] updateFundingControlRequest (required):
+  Future<UpdateFundingControlResponse> updateFundingControl(UpdateFundingControlRequest updateFundingControlRequest,) async {
+    final response = await updateFundingControlWithHttpInfo(updateFundingControlRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1533,10 +1826,15 @@ class FundingApi {
   /// Parameters:
   ///
   /// * [String] memberUserId (required):
-  Future<Response> updateFundingMemberWithHttpInfo(String memberUserId,) async {
+  ///
+  /// * [UpdateFundingMemberRequest] updateFundingMemberRequest (required):
+  Future<Response> updateFundingMemberWithHttpInfo(String memberUserId, UpdateFundingMemberRequest updateFundingMemberRequest,) async {
     // Verify required params are set.
     if (memberUserId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: memberUserId');
+    }
+    if (updateFundingMemberRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateFundingMemberRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -1544,14 +1842,14 @@ class FundingApi {
       .replaceAll('{memberUserId}', memberUserId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateFundingMemberRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1571,8 +1869,10 @@ class FundingApi {
   /// Parameters:
   ///
   /// * [String] memberUserId (required):
-  Future<UpdateFundingMemberResponse> updateFundingMember(String memberUserId,) async {
-    final response = await updateFundingMemberWithHttpInfo(memberUserId,);
+  ///
+  /// * [UpdateFundingMemberRequest] updateFundingMemberRequest (required):
+  Future<UpdateFundingMemberResponse> updateFundingMember(String memberUserId, UpdateFundingMemberRequest updateFundingMemberRequest,) async {
+    final response = await updateFundingMemberWithHttpInfo(memberUserId, updateFundingMemberRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

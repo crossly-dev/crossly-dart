@@ -1,0 +1,162 @@
+//
+// AUTO-GENERATED FILE, DO NOT MODIFY!
+//
+// @dart=2.0
+
+// ignore_for_file: unused_element, unused_import
+// ignore_for_file: always_put_required_named_parameters_first
+// ignore_for_file: constant_identifier_names
+// ignore_for_file: lines_longer_than_80_chars
+
+part of openapi.api;
+
+class CreateFieldRuleRequestConditions {
+  /// Returns a new [CreateFieldRuleRequestConditions] instance.
+  CreateFieldRuleRequestConditions({
+    this.match,
+    this.items = const [],
+  });
+
+  CreateFieldRuleRequestConditionsMatchEnum match;
+
+  List<CreateFieldRuleRequestConditionsItems> items;
+
+  @override
+  bool operator ==(Object other) => identical(this, other) || other is CreateFieldRuleRequestConditions &&
+     other.match == match &&
+     other.items == items;
+
+  @override
+  int get hashCode =>
+  // ignore: unnecessary_parenthesis
+    (match == null ? 0 : match.hashCode) +
+    (items == null ? 0 : items.hashCode);
+
+  @override
+  String toString() => 'CreateFieldRuleRequestConditions[match=$match, items=$items]';
+
+  Map<String, dynamic> toJson() {
+    final json = <String, dynamic>{};
+    if (match != null) {
+      json[r'match'] = match;
+    }
+    if (items != null) {
+      json[r'items'] = items;
+    }
+    return json;
+  }
+
+  /// Returns a new [CreateFieldRuleRequestConditions] instance and imports its values from
+  /// [value] if it's a [Map], null otherwise.
+  // ignore: prefer_constructors_over_static_methods
+  static CreateFieldRuleRequestConditions fromJson(dynamic value) {
+    if (value is Map) {
+      final json = value.cast<String, dynamic>();
+      return CreateFieldRuleRequestConditions(
+        match: CreateFieldRuleRequestConditionsMatchEnum.fromJson(json[r'match']),
+        items: CreateFieldRuleRequestConditionsItems.listFromJson(json[r'items']),
+      );
+    }
+    return null;
+  }
+
+  static List<CreateFieldRuleRequestConditions> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
+    json is List && json.isNotEmpty
+      ? json.map(CreateFieldRuleRequestConditions.fromJson).toList(growable: true == growable)
+      : true == emptyIsNull ? null : <CreateFieldRuleRequestConditions>[];
+
+  static Map<String, CreateFieldRuleRequestConditions> mapFromJson(dynamic json) {
+    final map = <String, CreateFieldRuleRequestConditions>{};
+    if (json is Map && json.isNotEmpty) {
+      json
+        .cast<String, dynamic>()
+        .forEach((key, dynamic value) => map[key] = CreateFieldRuleRequestConditions.fromJson(value));
+    }
+    return map;
+  }
+
+  // maps a json object with a list of CreateFieldRuleRequestConditions-objects as value to a dart map
+  static Map<String, List<CreateFieldRuleRequestConditions>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+    final map = <String, List<CreateFieldRuleRequestConditions>>{};
+    if (json is Map && json.isNotEmpty) {
+      json
+        .cast<String, dynamic>()
+        .forEach((key, dynamic value) {
+          map[key] = CreateFieldRuleRequestConditions.listFromJson(
+            value,
+            emptyIsNull: emptyIsNull,
+            growable: growable,
+          );
+        });
+    }
+    return map;
+  }
+}
+
+
+class CreateFieldRuleRequestConditionsMatchEnum {
+  /// Instantiate a new enum with the provided [value].
+  const CreateFieldRuleRequestConditionsMatchEnum._(this.value);
+
+  /// The underlying value of this enum member.
+  final String value;
+
+  @override
+  String toString() => value ?? '';
+
+  String toJson() => value;
+
+  static const all = CreateFieldRuleRequestConditionsMatchEnum._(r'all');
+  static const any = CreateFieldRuleRequestConditionsMatchEnum._(r'any');
+
+  /// List of all possible values in this [enum][CreateFieldRuleRequestConditionsMatchEnum].
+  static const values = <CreateFieldRuleRequestConditionsMatchEnum>[
+    all,
+    any,
+  ];
+
+  static CreateFieldRuleRequestConditionsMatchEnum fromJson(dynamic value) =>
+    CreateFieldRuleRequestConditionsMatchEnumTypeTransformer().decode(value);
+
+  static List<CreateFieldRuleRequestConditionsMatchEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
+    json is List && json.isNotEmpty
+      ? json.map(CreateFieldRuleRequestConditionsMatchEnum.fromJson).toList(growable: true == growable)
+      : true == emptyIsNull ? null : <CreateFieldRuleRequestConditionsMatchEnum>[];
+}
+
+/// Transformation class that can [encode] an instance of [CreateFieldRuleRequestConditionsMatchEnum] to String,
+/// and [decode] dynamic data back to [CreateFieldRuleRequestConditionsMatchEnum].
+class CreateFieldRuleRequestConditionsMatchEnumTypeTransformer {
+  factory CreateFieldRuleRequestConditionsMatchEnumTypeTransformer() => _instance ??= const CreateFieldRuleRequestConditionsMatchEnumTypeTransformer._();
+
+  const CreateFieldRuleRequestConditionsMatchEnumTypeTransformer._();
+
+  String encode(CreateFieldRuleRequestConditionsMatchEnum data) => data.value;
+
+  /// Decodes a [dynamic value][data] to a CreateFieldRuleRequestConditionsMatchEnum.
+  ///
+  /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
+  /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
+  /// cannot be decoded successfully, then an [UnimplementedError] is thrown.
+  ///
+  /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
+  /// and users are still using an old app with the old code.
+  CreateFieldRuleRequestConditionsMatchEnum decode(dynamic data, {bool allowNull}) {
+    if (data != null) {
+      switch (data.toString()) {
+        case r'all': return CreateFieldRuleRequestConditionsMatchEnum.all;
+        case r'any': return CreateFieldRuleRequestConditionsMatchEnum.any;
+        default:
+          if (allowNull == false) {
+            throw ArgumentError('Unknown enum value to decode: $data');
+          }
+      }
+    }
+    return null;
+  }
+
+  /// Singleton [CreateFieldRuleRequestConditionsMatchEnumTypeTransformer] instance.
+  static CreateFieldRuleRequestConditionsMatchEnumTypeTransformer _instance;
+}
+
+

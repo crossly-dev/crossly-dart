@@ -19,19 +19,28 @@ class PATApi {
   /// Mint a new PAT. Full token returned ONCE — store it on the client.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createPatWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreatePatRequest] createPatRequest (required):
+  Future<Response> createPatWithHttpInfo(CreatePatRequest createPatRequest,) async {
+    // Verify required params are set.
+    if (createPatRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createPatRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/pat';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createPatRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -47,8 +56,12 @@ class PATApi {
   }
 
   /// Mint a new PAT. Full token returned ONCE — store it on the client.
-  Future<CreatePatResponse> createPat() async {
-    final response = await createPatWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreatePatRequest] createPatRequest (required):
+  Future<CreatePatResponse> createPat(CreatePatRequest createPatRequest,) async {
+    final response = await createPatWithHttpInfo(createPatRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -168,7 +181,7 @@ class PATApi {
     return Future<GetPatScopeResponse>.value();
   }
 
-  /// List the caller's PATs (preview only).
+  /// List the caller's PATs (preview only). Optional: q (name or prefix), scope, lastUsed (7d|30d|90d|never|stale), status (active|expired|revoked|all), page, pageSize.
   ///
   /// Note: This method returns the HTTP [Response].
   Future<Response> listPatWithHttpInfo() async {
@@ -198,7 +211,7 @@ class PATApi {
     );
   }
 
-  /// List the caller's PATs (preview only).
+  /// List the caller's PATs (preview only). Optional: q (name or prefix), scope, lastUsed (7d|30d|90d|never|stale), status (active|expired|revoked|all), page, pageSize.
   Future<ListPatResponse> listPat() async {
     final response = await listPatWithHttpInfo();
     if (response.statusCode >= HttpStatus.badRequest) {

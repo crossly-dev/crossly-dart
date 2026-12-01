@@ -111,7 +111,7 @@ class ListAppsItem {
 
   String termsUrl;
 
-  List<ListAppsItemDocsLinks> docsLinks;
+  List<LabelUrl> docsLinks;
 
   /// Live connections (grants not revoked).
   num installCount;
@@ -323,7 +323,7 @@ class ListAppsItem {
         supportUrl: mapValueOfType<String>(json, r'supportUrl'),
         privacyUrl: mapValueOfType<String>(json, r'privacyUrl'),
         termsUrl: mapValueOfType<String>(json, r'termsUrl'),
-        docsLinks: ListAppsItemDocsLinks.listFromJson(json[r'docsLinks']),
+        docsLinks: LabelUrl.listFromJson(json[r'docsLinks']),
         installCount: json[r'installCount'] == null
           ? null
           : num.parse(json[r'installCount'].toString()),

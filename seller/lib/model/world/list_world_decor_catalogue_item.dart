@@ -311,16 +311,16 @@ class ListWorldDecorCatalogueItemSurfaceEnum {
   String toJson() => value;
 
   static const home = ListWorldDecorCatalogueItemSurfaceEnum._(r'home');
-  static const street = ListWorldDecorCatalogueItemSurfaceEnum._(r'street');
   static const shop = ListWorldDecorCatalogueItemSurfaceEnum._(r'shop');
+  static const street = ListWorldDecorCatalogueItemSurfaceEnum._(r'street');
   static const avatar = ListWorldDecorCatalogueItemSurfaceEnum._(r'avatar');
   static const stall = ListWorldDecorCatalogueItemSurfaceEnum._(r'stall');
 
   /// List of all possible values in this [enum][ListWorldDecorCatalogueItemSurfaceEnum].
   static const values = <ListWorldDecorCatalogueItemSurfaceEnum>[
     home,
-    street,
     shop,
+    street,
     avatar,
     stall,
   ];
@@ -355,8 +355,8 @@ class ListWorldDecorCatalogueItemSurfaceEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'home': return ListWorldDecorCatalogueItemSurfaceEnum.home;
-        case r'street': return ListWorldDecorCatalogueItemSurfaceEnum.street;
         case r'shop': return ListWorldDecorCatalogueItemSurfaceEnum.shop;
+        case r'street': return ListWorldDecorCatalogueItemSurfaceEnum.street;
         case r'avatar': return ListWorldDecorCatalogueItemSurfaceEnum.avatar;
         case r'stall': return ListWorldDecorCatalogueItemSurfaceEnum.stall;
         default:

@@ -174,19 +174,25 @@ class AccountApi {
   /// Confirm again a deletion paused because the account was in use.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createAccountReconfirmDeletionWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAccountReconfirmDeletionRequest] createAccountReconfirmDeletionRequest:
+  Future<Response> createAccountReconfirmDeletionWithHttpInfo({ CreateAccountReconfirmDeletionRequest createAccountReconfirmDeletionRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/account/reconfirm-deletion';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createAccountReconfirmDeletionRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -202,8 +208,12 @@ class AccountApi {
   }
 
   /// Confirm again a deletion paused because the account was in use.
-  Future<CreateAccountReconfirmDeletionResponse> createAccountReconfirmDeletion() async {
-    final response = await createAccountReconfirmDeletionWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAccountReconfirmDeletionRequest] createAccountReconfirmDeletionRequest:
+  Future<CreateAccountReconfirmDeletionResponse> createAccountReconfirmDeletion({ CreateAccountReconfirmDeletionRequest createAccountReconfirmDeletionRequest, }) async {
+    final response = await createAccountReconfirmDeletionWithHttpInfo( createAccountReconfirmDeletionRequest: createAccountReconfirmDeletionRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -220,19 +230,25 @@ class AccountApi {
   /// Schedule account deletion after a grace period. Requires confirmEmail.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createAccountRequestDeletionWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAccountRequestDeletionRequest] createAccountRequestDeletionRequest:
+  Future<Response> createAccountRequestDeletionWithHttpInfo({ CreateAccountRequestDeletionRequest createAccountRequestDeletionRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/account/request-deletion';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createAccountRequestDeletionRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -248,8 +264,12 @@ class AccountApi {
   }
 
   /// Schedule account deletion after a grace period. Requires confirmEmail.
-  Future<CreateAccountRequestDeletionResponse> createAccountRequestDeletion() async {
-    final response = await createAccountRequestDeletionWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAccountRequestDeletionRequest] createAccountRequestDeletionRequest:
+  Future<CreateAccountRequestDeletionResponse> createAccountRequestDeletion({ CreateAccountRequestDeletionRequest createAccountRequestDeletionRequest, }) async {
+    final response = await createAccountRequestDeletionWithHttpInfo( createAccountRequestDeletionRequest: createAccountRequestDeletionRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -261,6 +281,65 @@ class AccountApi {
     
     }
     return Future<CreateAccountRequestDeletionResponse>.value();
+  }
+
+  /// Sign out several sessions at once.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAuthSessionSignOutRequest] createAuthSessionSignOutRequest (required):
+  Future<Response> createAuthSessionSignOutWithHttpInfo(CreateAuthSessionSignOutRequest createAuthSessionSignOutRequest,) async {
+    // Verify required params are set.
+    if (createAuthSessionSignOutRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAuthSessionSignOutRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/auth/sessions/sign-out';
+
+    // ignore: prefer_final_locals
+    Object postBody = createAuthSessionSignOutRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Sign out several sessions at once.
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAuthSessionSignOutRequest] createAuthSessionSignOutRequest (required):
+  Future<CreateAuthSessionSignOutResponse> createAuthSessionSignOut(CreateAuthSessionSignOutRequest createAuthSessionSignOutRequest,) async {
+    final response = await createAuthSessionSignOutWithHttpInfo(createAuthSessionSignOutRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAuthSessionSignOutResponse',) as CreateAuthSessionSignOutResponse;
+    
+    }
+    return Future<CreateAuthSessionSignOutResponse>.value();
   }
 
   /// Revoke all active browser sessions.
@@ -571,6 +650,98 @@ class AccountApi {
     return Future<GetAccountIdentityVerificationResponse>.value();
   }
 
+  /// Which notifications reach you, per event and channel (email, push, in-app).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> getAccountNotificationPreferenceWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/account/notification-preferences';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Which notifications reach you, per event and channel (email, push, in-app).
+  Future<GetAccountNotificationPreferenceResponse> getAccountNotificationPreference() async {
+    final response = await getAccountNotificationPreferenceWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAccountNotificationPreferenceResponse',) as GetAccountNotificationPreferenceResponse;
+    
+    }
+    return Future<GetAccountNotificationPreferenceResponse>.value();
+  }
+
+  /// How you sign in (Atlas): linked providers, password, passkeys, two-step.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> getAccountSignInIdentityWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/account/sign-in-identity';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// How you sign in (Atlas): linked providers, password, passkeys, two-step.
+  Future<GetAccountSignInIdentityResponse> getAccountSignInIdentity() async {
+    final response = await getAccountSignInIdentityWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAccountSignInIdentityResponse',) as GetAccountSignInIdentityResponse;
+    
+    }
+    return Future<GetAccountSignInIdentityResponse>.value();
+  }
+
   /// Identity check — authenticated user + PAT scopes + account state.
   ///
   /// Note: This method returns the HTTP [Response].
@@ -667,10 +838,28 @@ class AccountApi {
     return Future<GetMembershipResponse>.value();
   }
 
-  /// List active browser auth sessions.
+  /// List, search and filter your sign-in sessions.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listAuthSessionsWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] q:
+  ///
+  /// * [String] status:
+  ///
+  /// * [String] deviceType:
+  ///
+  /// * [String] from:
+  ///
+  /// * [String] to:
+  ///
+  /// * [int] page:
+  ///
+  /// * [int] limit:
+  Future<Response> listAuthSessionsWithHttpInfo({ String q, String status, String deviceType, String from, String to, int page, int limit, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/auth/sessions';
 
@@ -680,6 +869,28 @@ class AccountApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (q != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+    }
+    if (status != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+    }
+    if (deviceType != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'deviceType', deviceType));
+    }
+    if (from != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'from', from));
+    }
+    if (to != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'to', to));
+    }
+    if (page != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -697,9 +908,25 @@ class AccountApi {
     );
   }
 
-  /// List active browser auth sessions.
-  Future<ListAuthSessionsResponse> listAuthSessions() async {
-    final response = await listAuthSessionsWithHttpInfo();
+  /// List, search and filter your sign-in sessions.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] q:
+  ///
+  /// * [String] status:
+  ///
+  /// * [String] deviceType:
+  ///
+  /// * [String] from:
+  ///
+  /// * [String] to:
+  ///
+  /// * [int] page:
+  ///
+  /// * [int] limit:
+  Future<ListAuthSessionsResponse> listAuthSessions({ String q, String status, String deviceType, String from, String to, int page, int limit, }) async {
+    final response = await listAuthSessionsWithHttpInfo( q: q, status: status, deviceType: deviceType, from: from, to: to, page: page, limit: limit, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -713,7 +940,7 @@ class AccountApi {
     return Future<ListAuthSessionsResponse>.value();
   }
 
-  /// List third-party OAuth apps with access to this account.
+  /// List third-party OAuth apps with access to this account, each with its publisher (the store that owns it). Optional: q, scope, lastUsed (7d|30d|90d|never|stale), page, pageSize.
   ///
   /// Note: This method returns the HTTP [Response].
   Future<Response> listConnectedAppsWithHttpInfo() async {
@@ -743,7 +970,7 @@ class AccountApi {
     );
   }
 
-  /// List third-party OAuth apps with access to this account.
+  /// List third-party OAuth apps with access to this account, each with its publisher (the store that owns it). Optional: q, scope, lastUsed (7d|30d|90d|never|stale), page, pageSize.
   Future<ListConnectedAppsResponse> listConnectedApps() async {
     final response = await listConnectedAppsWithHttpInfo();
     if (response.statusCode >= HttpStatus.badRequest) {
@@ -757,5 +984,123 @@ class AccountApi {
     
     }
     return Future<ListConnectedAppsResponse>.value();
+  }
+
+  /// Turn notifications on or off per event and channel (email, push, in-app).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateAccountNotificationPreferenceRequest] updateAccountNotificationPreferenceRequest (required):
+  Future<Response> updateAccountNotificationPreferenceWithHttpInfo(UpdateAccountNotificationPreferenceRequest updateAccountNotificationPreferenceRequest,) async {
+    // Verify required params are set.
+    if (updateAccountNotificationPreferenceRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateAccountNotificationPreferenceRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/account/notification-preferences';
+
+    // ignore: prefer_final_locals
+    Object postBody = updateAccountNotificationPreferenceRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PUT',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Turn notifications on or off per event and channel (email, push, in-app).
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateAccountNotificationPreferenceRequest] updateAccountNotificationPreferenceRequest (required):
+  Future<GetAccountNotificationPreferenceResponse> updateAccountNotificationPreference(UpdateAccountNotificationPreferenceRequest updateAccountNotificationPreferenceRequest,) async {
+    final response = await updateAccountNotificationPreferenceWithHttpInfo(updateAccountNotificationPreferenceRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAccountNotificationPreferenceResponse',) as GetAccountNotificationPreferenceResponse;
+    
+    }
+    return Future<GetAccountNotificationPreferenceResponse>.value();
+  }
+
+  /// Set quiet hours and the daily or weekly digest, for you or for one store you work in.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateAccountNotificationPreference2Request] updateAccountNotificationPreference2Request (required):
+  Future<Response> updateAccountNotificationPreference2WithHttpInfo(UpdateAccountNotificationPreference2Request updateAccountNotificationPreference2Request,) async {
+    // Verify required params are set.
+    if (updateAccountNotificationPreference2Request == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateAccountNotificationPreference2Request');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/account/notification-preferences';
+
+    // ignore: prefer_final_locals
+    Object postBody = updateAccountNotificationPreference2Request;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PATCH',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Set quiet hours and the daily or weekly digest, for you or for one store you work in.
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateAccountNotificationPreference2Request] updateAccountNotificationPreference2Request (required):
+  Future<GetAccountNotificationPreferenceResponse> updateAccountNotificationPreference2(UpdateAccountNotificationPreference2Request updateAccountNotificationPreference2Request,) async {
+    final response = await updateAccountNotificationPreference2WithHttpInfo(updateAccountNotificationPreference2Request,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAccountNotificationPreferenceResponse',) as GetAccountNotificationPreferenceResponse;
+    
+    }
+    return Future<GetAccountNotificationPreferenceResponse>.value();
   }
 }

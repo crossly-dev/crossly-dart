@@ -131,8 +131,8 @@ class GetVaultMarketCallItemKindEnum {
 
   String toJson() => value;
 
-  static const open = GetVaultMarketCallItemKindEnum._(r'open');
   static const daily = GetVaultMarketCallItemKindEnum._(r'daily');
+  static const open = GetVaultMarketCallItemKindEnum._(r'open');
   static const buyIn = GetVaultMarketCallItemKindEnum._(r'buy_in');
   static const sellOff = GetVaultMarketCallItemKindEnum._(r'sell_off');
   static const reopen = GetVaultMarketCallItemKindEnum._(r'reopen');
@@ -140,8 +140,8 @@ class GetVaultMarketCallItemKindEnum {
 
   /// List of all possible values in this [enum][GetVaultMarketCallItemKindEnum].
   static const values = <GetVaultMarketCallItemKindEnum>[
-    open,
     daily,
+    open,
     buyIn,
     sellOff,
     reopen,
@@ -177,8 +177,8 @@ class GetVaultMarketCallItemKindEnumTypeTransformer {
   GetVaultMarketCallItemKindEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'open': return GetVaultMarketCallItemKindEnum.open;
         case r'daily': return GetVaultMarketCallItemKindEnum.daily;
+        case r'open': return GetVaultMarketCallItemKindEnum.open;
         case r'buy_in': return GetVaultMarketCallItemKindEnum.buyIn;
         case r'sell_off': return GetVaultMarketCallItemKindEnum.sellOff;
         case r'reopen': return GetVaultMarketCallItemKindEnum.reopen;

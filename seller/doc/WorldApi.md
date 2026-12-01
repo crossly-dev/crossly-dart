@@ -25,6 +25,9 @@ Method | HTTP request | Description
 [**createSpatialSceneUnpin**](WorldApi.md#createspatialsceneunpin) | **POST** /v1/spatial/scenes/{id}/unpin | Clear every pin in one of your rooms, so it arranges itself again.
 [**createSpatialSceneVisibility**](WorldApi.md#createspatialscenevisibility) | **POST** /v1/spatial/scenes/{id}/visibility | Make one of your rooms private, unlisted (anyone with the link) or public (in the lobby and searchable).
 [**createSpatialSceneWarehouseStock**](WorldApi.md#createspatialscenewarehousestock) | **POST** /v1/spatial/scenes/{id}/warehouse/stock | Put an inventory item (or unit) on a rack in one of your warehouse rooms.
+[**createSpatialStreetAdmissionAccept**](WorldApi.md#createspatialstreetadmissionaccept) | **POST** /v1/spatial/streets/admissions/{id}/accept | Accept a street admission: an application to a street your store owns, or an invitation to your store shop. Seats the shop.
+[**createSpatialStreetAdmissionDecline**](WorldApi.md#createspatialstreetadmissiondecline) | **POST** /v1/spatial/streets/admissions/{id}/decline | Decline a street admission: an application to a street your store owns, or an invitation to your store shop.
+[**createSpatialStreetAdmissionWithdraw**](WorldApi.md#createspatialstreetadmissionwithdraw) | **POST** /v1/spatial/streets/admissions/{id}/withdraw | Take back a street admission your store sent: its shop application, or an invitation from its street.
 [**createSpatialStreetApply**](WorldApi.md#createspatialstreetapply) | **POST** /v1/spatial/streets/{slug}/apply | Ask to open your shop on a street whose owner reviews applications.
 [**createSpatialStreetInvite**](WorldApi.md#createspatialstreetinvite) | **POST** /v1/spatial/streets/{slug}/invite | Invite a shop (by its slug) to open on a street you own.
 [**createWorldAttendantTestChat**](WorldApi.md#createworldattendanttestchat) | **POST** /v1/world/attendant/test-chat | One test answer from your AI attendant, on your own AI key (409 ai_key_required without one).
@@ -112,7 +115,7 @@ Method | HTTP request | Description
 [**createWorldStaffAssignmentRateWorker**](WorldApi.md#createworldstaffassignmentrateworker) | **POST** /v1/world/staff/assignments/{id}/rate-worker | Rate the worker of one of your seats.
 [**createWorldStaffPosting**](WorldApi.md#createworldstaffposting) | **POST** /v1/world/staff/postings | Post a job: a showroom, stall or convention, pay, recurrence and rules.
 [**createWorldStaffPostingStatus**](WorldApi.md#createworldstaffpostingstatus) | **POST** /v1/world/staff/postings/{id}/status | Open, pause or close a posting.
-[**createWorldStreetOwnedUpkeepPay**](WorldApi.md#createworldstreetownedupkeeppay) | **POST** /v1/world/streets/owned/{id}/upkeep/pay | Pay your street's upkeep forward.
+[**createWorldStreetOwnedUpkeepPay**](WorldApi.md#createworldstreetownedupkeeppay) | **POST** /v1/world/streets/owned/{id}/upkeep/pay | Pay your store's street upkeep forward.
 [**createWorldVenueBookingCancel**](WorldApi.md#createworldvenuebookingcancel) | **POST** /v1/world/venue-bookings/{id}/cancel | Cancel a hall rental: the whole rent back until 7 days before the first day, nothing after.
 [**createWorldWorkAssignmentRateEmployer**](WorldApi.md#createworldworkassignmentrateemployer) | **POST** /v1/world/work/assignments/{id}/rate-employer | Rate the employer of a public-job shift you worked: paid on time, job as described, conduct.
 [**createWorldWorkPostingApply**](WorldApi.md#createworldworkpostingapply) | **POST** /v1/world/work/postings/{id}/apply | Apply for a job.
@@ -218,8 +221,10 @@ Method | HTTP request | Description
 [**getWorldSpaceCanHost**](WorldApi.md#getworldspacecanhost) | **GET** /v1/world/spaces/can-host | Whether you may open a Space: sellers only, at most two active.
 [**getWorldStaffPosting**](WorldApi.md#getworldstaffposting) | **GET** /v1/world/staff/postings/{id} | One of your postings, with its shifts.
 [**getWorldStaffReputation**](WorldApi.md#getworldstaffreputation) | **GET** /v1/world/staff/reputation | Your employer reputation, rated by the people who worked your public jobs.
+[**getWorldStand**](WorldApi.md#getworldstand) | **GET** /v1/world/stands/{kind}/{id} | The stands of one of your places: kind plot (the showroom standing on it; none = no stands) or showroom. Same fields as /api/v1/world/stands/shop.
+[**getWorldStandShop**](WorldApi.md#getworldstandshop) | **GET** /v1/world/stands/shop | The stands of your shop (its primary showroom's visible fixtures, in order): index (what a drop's world.boothSpotIndex stores), name, display, units and capacity, whether another of your drops already stands there (takenBy) and priceCents (null: your own place costs nothing extra).
 [**getWorldStreetFund**](WorldApi.md#getworldstreetfund) | **GET** /v1/world/streets/{slug}/fund | A street's fund: the CBX property payments on its plots over the last four weeks, and the street events it unlocked.
-[**getWorldStreetOwned**](WorldApi.md#getworldstreetowned) | **GET** /v1/world/streets/owned/{id} | A street you own: tenants, applications, upkeep, look, fund.
+[**getWorldStreetOwned**](WorldApi.md#getworldstreetowned) | **GET** /v1/world/streets/owned/{id} | A street your store owns: tenants, applications, upkeep, look, fund, and the owning `store`.
 [**getWorldStreetTrespassBarrier**](WorldApi.md#getworldstreettrespassbarrier) | **GET** /v1/world/streets/{slug}/trespass-barriers | Plot numbers on the street you are trespassed from.
 [**getWorldTrialLeaderboard**](WorldApi.md#getworldtrialleaderboard) | **GET** /v1/world/trials/{course}/leaderboard | A Time Trials course's boards, as the board beside it in the Commons shows them: data.course, week, weekly (this week's ten fastest: rank, name, short, named, ms, at) and allTime (the ten fastest ever, each person once). A name shows only for somebody who chose to be seen by name in the world; everyone else is \"A player\". 404 for an unknown course; course 1 is commons-loop.
 [**getWorldTrialMine**](WorldApi.md#getworldtrialmine) | **GET** /v1/world/trials/mine | Your Hoverboard Time Trials bests: data.week (its Monday, YYYY-MM-DD, UTC) and courses, each with course (id, name, parMs, rings, lengthM), week (your best lap this week in ms, your place on the weekly board, laps finished, and the split at each ring) or null, and allTime (your best ever in ms, your place on the all-time board, when) or null. Laps are timed by Crossly from where it saw you ride in the world; nothing here writes one.
@@ -343,7 +348,7 @@ Method | HTTP request | Description
 [**updateWorldSpaceHolderGate**](WorldApi.md#updateworldspaceholdergate) | **PUT** /v1/world/spaces/{slug}/holder-gate | Make your Space holders-only: only holders of an NFT collection join it (others can look in). Send null to open it again. Returns `{ gate }`.
 [**updateWorldStaffPosting**](WorldApi.md#updateworldstaffposting) | **PUT** /v1/world/staff/postings/{id} | Replace a posting; its future unstaffed shifts are re-made.
 [**updateWorldStallBookingBooth**](WorldApi.md#updateworldstallbookingbooth) | **PUT** /v1/world/stalls/bookings/{id}/booth | Dress the booth of a stall you booked (decor you hold).
-[**updateWorldStreetOwnedTheme**](WorldApi.md#updateworldstreetownedtheme) | **PUT** /v1/world/streets/owned/{id}/theme | Set your street's theme.
+[**updateWorldStreetOwnedTheme**](WorldApi.md#updateworldstreetownedtheme) | **PUT** /v1/world/streets/owned/{id}/theme | Set your store's street theme.
 
 
 # **createGamePackBreak**
@@ -390,7 +395,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createGamePackBreakPick**
-> CreateGamePackBreakPickResponse createGamePackBreakPick(id)
+> CreateGamePackBreakPickResponse createGamePackBreakPick(id, createGamePackBreakPickRequest)
 
 Pick the pull you think is worth the most: every lowest open ask is revealed, and a win earns a fee-back coupon.
 
@@ -406,9 +411,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createGamePackBreakPickRequest = CreateGamePackBreakPickRequest(); // CreateGamePackBreakPickRequest | 
 
 try {
-    final result = api_instance.createGamePackBreakPick(id);
+    final result = api_instance.createGamePackBreakPick(id, createGamePackBreakPickRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createGamePackBreakPick: $e\n');
@@ -420,6 +426,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createGamePackBreakPickRequest** | **CreateGamePackBreakPickRequest**|  | [optional] 
 
 ### Return type
 
@@ -431,13 +438,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createShowroom**
-> CreateShowroomResponse createShowroom(storefrontId)
+> CreateShowroomResponse createShowroom(createShowroomRequest, storefrontId)
 
 Add a showroom. The first is included; an extra one has a monthly fee and is added in the dashboard (402 world_payment_failed here).
 
@@ -452,10 +459,11 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final createShowroomRequest = CreateShowroomRequest(); // CreateShowroomRequest | 
 final storefrontId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | Which store (else X-Storefront-Id, else your default store).
 
 try {
-    final result = api_instance.createShowroom(storefrontId);
+    final result = api_instance.createShowroom(createShowroomRequest, storefrontId);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createShowroom: $e\n');
@@ -466,6 +474,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **createShowroomRequest** | **CreateShowroomRequest**|  | 
  **storefrontId** | **String**| Which store (else X-Storefront-Id, else your default store). | [optional] 
 
 ### Return type
@@ -478,13 +487,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createShowroomPlacement**
-> CreateShowroomPlacementResponse createShowroomPlacement(id, storefrontId)
+> CreateShowroomPlacementResponse createShowroomPlacement(id, createShowroomPlacementRequest, storefrontId)
 
 Stand a showroom on a plot your store owns or rents (403 when it does not; 409 when another showroom stands there).
 
@@ -500,10 +509,11 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createShowroomPlacementRequest = CreateShowroomPlacementRequest(); // CreateShowroomPlacementRequest | 
 final storefrontId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | Which store (else X-Storefront-Id, else your default store).
 
 try {
-    final result = api_instance.createShowroomPlacement(id, storefrontId);
+    final result = api_instance.createShowroomPlacement(id, createShowroomPlacementRequest, storefrontId);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createShowroomPlacement: $e\n');
@@ -515,6 +525,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createShowroomPlacementRequest** | **CreateShowroomPlacementRequest**|  | 
  **storefrontId** | **String**| Which store (else X-Storefront-Id, else your default store). | [optional] 
 
 ### Return type
@@ -527,13 +538,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createSpatialInviteAccept**
-> CreateSpatialInviteAcceptResponse createSpatialInviteAccept()
+> CreateSpatialInviteAcceptResponse createSpatialInviteAccept(createOrderPackScanRequest)
 
 Redeem an invite code (dashes optional); returns the room it opens.
 
@@ -548,9 +559,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final createOrderPackScanRequest = CreateOrderPackScanRequest(); // CreateOrderPackScanRequest | 
 
 try {
-    final result = api_instance.createSpatialInviteAccept();
+    final result = api_instance.createSpatialInviteAccept(createOrderPackScanRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createSpatialInviteAccept: $e\n');
@@ -558,7 +570,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderPackScanRequest** | **CreateOrderPackScanRequest**|  | 
 
 ### Return type
 
@@ -570,7 +585,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -670,7 +685,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createSpatialSceneGrant**
-> CreateSpatialSceneGrantResponse createSpatialSceneGrant(id)
+> CreateSpatialSceneGrantResponse createSpatialSceneGrant(id, createSpatialSceneGrantRequest)
 
 Let a specific user into one of your rooms (visitor or staff), no code needed.
 
@@ -686,9 +701,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createSpatialSceneGrantRequest = CreateSpatialSceneGrantRequest(); // CreateSpatialSceneGrantRequest | 
 
 try {
-    final result = api_instance.createSpatialSceneGrant(id);
+    final result = api_instance.createSpatialSceneGrant(id, createSpatialSceneGrantRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createSpatialSceneGrant: $e\n');
@@ -700,6 +716,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createSpatialSceneGrantRequest** | **CreateSpatialSceneGrantRequest**|  | 
 
 ### Return type
 
@@ -711,13 +728,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createSpatialSceneInvite**
-> CreateSpatialSceneInviteResponse createSpatialSceneInvite(id)
+> CreateSpatialSceneInviteResponse createSpatialSceneInvite(id, createSpatialSceneInviteRequest)
 
 Mint an invite code to one of your rooms (visitor or staff, optional expiry in hours). The code is in this response only: just its hash is stored.
 
@@ -733,9 +750,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createSpatialSceneInviteRequest = CreateSpatialSceneInviteRequest(); // CreateSpatialSceneInviteRequest | 
 
 try {
-    final result = api_instance.createSpatialSceneInvite(id);
+    final result = api_instance.createSpatialSceneInvite(id, createSpatialSceneInviteRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createSpatialSceneInvite: $e\n');
@@ -747,6 +765,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createSpatialSceneInviteRequest** | **CreateSpatialSceneInviteRequest**|  | [optional] 
 
 ### Return type
 
@@ -758,13 +777,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createSpatialSceneNode**
-> CreateSpatialSceneNodeResponse createSpatialSceneNode(id)
+> CreateSpatialSceneNodeResponse createSpatialSceneNode(id, createSpatialSceneNodeRequest)
 
 Add a unit (rack, shelf, bin) to one of your warehouse rooms.
 
@@ -780,9 +799,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createSpatialSceneNodeRequest = CreateSpatialSceneNodeRequest(); // CreateSpatialSceneNodeRequest | 
 
 try {
-    final result = api_instance.createSpatialSceneNode(id);
+    final result = api_instance.createSpatialSceneNode(id, createSpatialSceneNodeRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createSpatialSceneNode: $e\n');
@@ -794,6 +814,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createSpatialSceneNodeRequest** | **CreateSpatialSceneNodeRequest**|  | 
 
 ### Return type
 
@@ -805,7 +826,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -907,7 +928,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createSpatialSceneShopPlace**
-> CreateSpatialSceneShopPlaceResponse createSpatialSceneShopPlace(id)
+> CreateSpatialSceneShopPlaceResponse createSpatialSceneShopPlace(id, createSpatialSceneShopPlaceRequest)
 
 Place an inventory item in a section and display of your shop room.
 
@@ -923,9 +944,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createSpatialSceneShopPlaceRequest = CreateSpatialSceneShopPlaceRequest(); // CreateSpatialSceneShopPlaceRequest | 
 
 try {
-    final result = api_instance.createSpatialSceneShopPlace(id);
+    final result = api_instance.createSpatialSceneShopPlace(id, createSpatialSceneShopPlaceRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createSpatialSceneShopPlace: $e\n');
@@ -937,6 +959,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createSpatialSceneShopPlaceRequest** | **CreateSpatialSceneShopPlaceRequest**|  | 
 
 ### Return type
 
@@ -948,7 +971,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1050,7 +1073,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createSpatialSceneWarehouseStock**
-> CreateSpatialScenePlaceResponse createSpatialSceneWarehouseStock(id)
+> CreateSpatialScenePlaceResponse createSpatialSceneWarehouseStock(id, createSpatialSceneWarehouseStockRequest)
 
 Put an inventory item (or unit) on a rack in one of your warehouse rooms.
 
@@ -1066,9 +1089,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createSpatialSceneWarehouseStockRequest = CreateSpatialSceneWarehouseStockRequest(); // CreateSpatialSceneWarehouseStockRequest | 
 
 try {
-    final result = api_instance.createSpatialSceneWarehouseStock(id);
+    final result = api_instance.createSpatialSceneWarehouseStock(id, createSpatialSceneWarehouseStockRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createSpatialSceneWarehouseStock: $e\n');
@@ -1080,10 +1104,152 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createSpatialSceneWarehouseStockRequest** | **CreateSpatialSceneWarehouseStockRequest**|  | 
 
 ### Return type
 
 **CreateSpatialScenePlaceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createSpatialStreetAdmissionAccept**
+> SpatialStreetAdmissionResponse createSpatialStreetAdmissionAccept(id)
+
+Accept a street admission: an application to a street your store owns, or an invitation to your store shop. Seats the shop.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = WorldApi();
+final id = id_example; // String | 
+
+try {
+    final result = api_instance.createSpatialStreetAdmissionAccept(id);
+    print(result);
+} catch (e) {
+    print('Exception when calling WorldApi->createSpatialStreetAdmissionAccept: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**SpatialStreetAdmissionResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createSpatialStreetAdmissionDecline**
+> SpatialStreetAdmissionResponse createSpatialStreetAdmissionDecline(id)
+
+Decline a street admission: an application to a street your store owns, or an invitation to your store shop.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = WorldApi();
+final id = id_example; // String | 
+
+try {
+    final result = api_instance.createSpatialStreetAdmissionDecline(id);
+    print(result);
+} catch (e) {
+    print('Exception when calling WorldApi->createSpatialStreetAdmissionDecline: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**SpatialStreetAdmissionResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createSpatialStreetAdmissionWithdraw**
+> SpatialStreetAdmissionResponse createSpatialStreetAdmissionWithdraw(id)
+
+Take back a street admission your store sent: its shop application, or an invitation from its street.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = WorldApi();
+final id = id_example; // String | 
+
+try {
+    final result = api_instance.createSpatialStreetAdmissionWithdraw(id);
+    print(result);
+} catch (e) {
+    print('Exception when calling WorldApi->createSpatialStreetAdmissionWithdraw: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**SpatialStreetAdmissionResponse**
 
 ### Authorization
 
@@ -1144,7 +1310,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createSpatialStreetInvite**
-> CreateSpatialStreetApplyResponse createSpatialStreetInvite(slug)
+> CreateSpatialStreetApplyResponse createSpatialStreetInvite(slug, createSpatialStreetInviteRequest)
 
 Invite a shop (by its slug) to open on a street you own.
 
@@ -1160,9 +1326,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final slug = slug_example; // String | 
+final createSpatialStreetInviteRequest = CreateSpatialStreetInviteRequest(); // CreateSpatialStreetInviteRequest | 
 
 try {
-    final result = api_instance.createSpatialStreetInvite(slug);
+    final result = api_instance.createSpatialStreetInvite(slug, createSpatialStreetInviteRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createSpatialStreetInvite: $e\n');
@@ -1174,6 +1341,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  | 
+ **createSpatialStreetInviteRequest** | **CreateSpatialStreetInviteRequest**|  | 
 
 ### Return type
 
@@ -1185,13 +1353,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldAttendantTestChat**
-> CreateWorldAttendantTestChatResponse createWorldAttendantTestChat()
+> CreateWorldAttendantTestChatResponse createWorldAttendantTestChat(createWorldAttendantTestChatRequest)
 
 One test answer from your AI attendant, on your own AI key (409 ai_key_required without one).
 
@@ -1206,9 +1374,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final createWorldAttendantTestChatRequest = CreateWorldAttendantTestChatRequest(); // CreateWorldAttendantTestChatRequest | 
 
 try {
-    final result = api_instance.createWorldAttendantTestChat();
+    final result = api_instance.createWorldAttendantTestChat(createWorldAttendantTestChatRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldAttendantTestChat: $e\n');
@@ -1216,7 +1385,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldAttendantTestChatRequest** | **CreateWorldAttendantTestChatRequest**|  | 
 
 ### Return type
 
@@ -1228,7 +1400,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1328,7 +1500,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldAvatarWearable**
-> CreateWorldAvatarWearableResponse createWorldAvatarWearable()
+> CreateWorldAvatarWearableResponse createWorldAvatarWearable(createWorldAvatarWearableRequest)
 
 Author a wearable for a body slot (a mesh profile and params, an asking price in COSM base units as a string). A submission: inactive until an operator approves it.
 
@@ -1343,9 +1515,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final createWorldAvatarWearableRequest = CreateWorldAvatarWearableRequest(); // CreateWorldAvatarWearableRequest | 
 
 try {
-    final result = api_instance.createWorldAvatarWearable();
+    final result = api_instance.createWorldAvatarWearable(createWorldAvatarWearableRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldAvatarWearable: $e\n');
@@ -1353,7 +1526,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldAvatarWearableRequest** | **CreateWorldAvatarWearableRequest**|  | [optional] 
 
 ### Return type
 
@@ -1365,7 +1541,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1508,7 +1684,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldConvention**
-> CreateWorldConventionResponse createWorldConvention()
+> CreateWorldConventionResponse createWorldConvention(createWorldConventionRequest)
 
 Host a convention in one of your rooms: title, dates, tables and how sellers get one (invite, free, a fee in cents, or a revenue share in basis points).
 
@@ -1523,9 +1699,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final createWorldConventionRequest = CreateWorldConventionRequest(); // CreateWorldConventionRequest | 
 
 try {
-    final result = api_instance.createWorldConvention();
+    final result = api_instance.createWorldConvention(createWorldConventionRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldConvention: $e\n');
@@ -1533,7 +1710,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldConventionRequest** | **CreateWorldConventionRequest**|  | [optional] 
 
 ### Return type
 
@@ -1545,13 +1725,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldConventionAccept**
-> CreateWorldConventionAcceptResponse createWorldConventionAccept(id)
+> CreateWorldConventionAcceptResponse createWorldConventionAccept(id, createWorldConventionAcceptRequest)
 
 Accept: your own invitation (no body), or, as host, an application (username).
 
@@ -1567,9 +1747,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createWorldConventionAcceptRequest = CreateWorldConventionAcceptRequest(); // CreateWorldConventionAcceptRequest | 
 
 try {
-    final result = api_instance.createWorldConventionAccept(id);
+    final result = api_instance.createWorldConventionAccept(id, createWorldConventionAcceptRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldConventionAccept: $e\n');
@@ -1581,6 +1762,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWorldConventionAcceptRequest** | **CreateWorldConventionAcceptRequest**|  | [optional] 
 
 ### Return type
 
@@ -1592,7 +1774,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1645,7 +1827,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldConventionBoothApply**
-> CreateWorldConventionBoothApplyResponse createWorldConventionBoothApply(id)
+> CreateWorldConventionBoothApplyResponse createWorldConventionBoothApply(id, createWorldConventionBoothApplyRequest)
 
 Apply for a booth tier (or book it at once in open mode): { tierId, note?, categories? }.
 
@@ -1661,9 +1843,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createWorldConventionBoothApplyRequest = CreateWorldConventionBoothApplyRequest(); // CreateWorldConventionBoothApplyRequest | 
 
 try {
-    final result = api_instance.createWorldConventionBoothApply(id);
+    final result = api_instance.createWorldConventionBoothApply(id, createWorldConventionBoothApplyRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldConventionBoothApply: $e\n');
@@ -1675,6 +1858,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWorldConventionBoothApplyRequest** | **CreateWorldConventionBoothApplyRequest**|  | [optional] 
 
 ### Return type
 
@@ -1686,13 +1870,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldConventionBoothFee**
-> CreateWorldConventionBoothFeeResponse createWorldConventionBoothFee(id)
+> CreateWorldConventionBoothFeeResponse createWorldConventionBoothFee(id, createWorldConventionBoothFeeRequest)
 
 Pay your booth fee to the organiser on a Worlds rail: { rail: \"cash\" | \"cbx\" }. Once per booth. Full-access token and Idempotency-Key required.
 
@@ -1708,9 +1892,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createWorldConventionBoothFeeRequest = CreateWorldConventionBoothFeeRequest(); // CreateWorldConventionBoothFeeRequest | 
 
 try {
-    final result = api_instance.createWorldConventionBoothFee(id);
+    final result = api_instance.createWorldConventionBoothFee(id, createWorldConventionBoothFeeRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldConventionBoothFee: $e\n');
@@ -1722,6 +1907,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWorldConventionBoothFeeRequest** | **CreateWorldConventionBoothFeeRequest**|  | [optional] 
 
 ### Return type
 
@@ -1733,13 +1919,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldConventionCheckIn**
-> CreateWorldConventionCheckInResponse createWorldConventionCheckIn(id)
+> CreateWorldConventionCheckInResponse createWorldConventionCheckIn(id, createWorldConventionCheckInRequest)
 
 Check in: the organiser names { exhibitorId }; an exhibitor checks themselves in with {}.
 
@@ -1755,9 +1941,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createWorldConventionCheckInRequest = CreateWorldConventionCheckInRequest(); // CreateWorldConventionCheckInRequest | 
 
 try {
-    final result = api_instance.createWorldConventionCheckIn(id);
+    final result = api_instance.createWorldConventionCheckIn(id, createWorldConventionCheckInRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldConventionCheckIn: $e\n');
@@ -1769,6 +1956,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWorldConventionCheckInRequest** | **CreateWorldConventionCheckInRequest**|  | [optional] 
 
 ### Return type
 
@@ -1780,13 +1968,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldConventionFull**
-> GetWorldConventionManageResponse createWorldConventionFull()
+> GetWorldConventionManageResponse createWorldConventionFull(createWorldConventionFullRequest)
 
 Create a convention in full: venue + days (rented and paid now on the rail), hours, theme, booth tiers and prices, application or open booking, seller limits, promotion. Full-access token and Idempotency-Key required.
 
@@ -1801,9 +1989,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final createWorldConventionFullRequest = CreateWorldConventionFullRequest(); // CreateWorldConventionFullRequest | 
 
 try {
-    final result = api_instance.createWorldConventionFull();
+    final result = api_instance.createWorldConventionFull(createWorldConventionFullRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldConventionFull: $e\n');
@@ -1811,7 +2000,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldConventionFullRequest** | **CreateWorldConventionFullRequest**|  | [optional] 
 
 ### Return type
 
@@ -1823,13 +2015,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldConventionInvite**
-> CreateWorldSpaceInviteResponse createWorldConventionInvite(id)
+> CreateWorldSpaceInviteResponse createWorldConventionInvite(id, createWorldConventionPaidRequest)
 
 Invite a seller (by shop handle) to a convention you host.
 
@@ -1845,9 +2037,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createWorldConventionPaidRequest = CreateWorldConventionPaidRequest(); // CreateWorldConventionPaidRequest | 
 
 try {
-    final result = api_instance.createWorldConventionInvite(id);
+    final result = api_instance.createWorldConventionInvite(id, createWorldConventionPaidRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldConventionInvite: $e\n');
@@ -1859,6 +2052,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWorldConventionPaidRequest** | **CreateWorldConventionPaidRequest**|  | [optional] 
 
 ### Return type
 
@@ -1870,13 +2064,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldConventionMessage**
-> CreateWorldConventionMessageResponse createWorldConventionMessage(id)
+> CreateWorldConventionMessageResponse createWorldConventionMessage(id, createWorldConventionMessageRequest)
 
 Send a convention message: { body, toUserId? }. The organiser writes to one seller or every seller; an exhibitor writes to the organiser.
 
@@ -1892,9 +2086,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createWorldConventionMessageRequest = CreateWorldConventionMessageRequest(); // CreateWorldConventionMessageRequest | 
 
 try {
-    final result = api_instance.createWorldConventionMessage(id);
+    final result = api_instance.createWorldConventionMessage(id, createWorldConventionMessageRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldConventionMessage: $e\n');
@@ -1906,6 +2101,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWorldConventionMessageRequest** | **CreateWorldConventionMessageRequest**|  | [optional] 
 
 ### Return type
 
@@ -1917,13 +2113,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldConventionPaid**
-> UpdateGroupBuyResponse createWorldConventionPaid(id)
+> DeleteLiveClipResponse createWorldConventionPaid(id, createWorldConventionPaidRequest)
 
 As host, record that a seller (username) paid their table fee off-platform. Moves no money.
 
@@ -1939,9 +2135,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createWorldConventionPaidRequest = CreateWorldConventionPaidRequest(); // CreateWorldConventionPaidRequest | 
 
 try {
-    final result = api_instance.createWorldConventionPaid(id);
+    final result = api_instance.createWorldConventionPaid(id, createWorldConventionPaidRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldConventionPaid: $e\n');
@@ -1953,10 +2150,11 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWorldConventionPaidRequest** | **CreateWorldConventionPaidRequest**|  | [optional] 
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1964,13 +2162,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldConventionSellerAssign**
-> CreateWorldConventionSellerAssignResponse createWorldConventionSellerAssign(id)
+> CreateWorldConventionSellerAssignResponse createWorldConventionSellerAssign(id, createWorldConventionSellerAssignRequest)
 
 Move an accepted seller to another booth of their tier (swaps with whoever is there): { exhibitorId, boothKey }.
 
@@ -1986,9 +2184,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createWorldConventionSellerAssignRequest = CreateWorldConventionSellerAssignRequest(); // CreateWorldConventionSellerAssignRequest | 
 
 try {
-    final result = api_instance.createWorldConventionSellerAssign(id);
+    final result = api_instance.createWorldConventionSellerAssign(id, createWorldConventionSellerAssignRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldConventionSellerAssign: $e\n');
@@ -2000,6 +2199,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWorldConventionSellerAssignRequest** | **CreateWorldConventionSellerAssignRequest**|  | [optional] 
 
 ### Return type
 
@@ -2011,13 +2211,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldConventionSellerDecide**
-> CreateWorldConventionBoothApplyResponse createWorldConventionSellerDecide(id)
+> CreateWorldConventionBoothApplyResponse createWorldConventionSellerDecide(id, createWorldConventionSellerDecideRequest)
 
 Approve (terms frozen, a booth assigned) or decline an application: { exhibitorId, decision }.
 
@@ -2033,9 +2233,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createWorldConventionSellerDecideRequest = CreateWorldConventionSellerDecideRequest(); // CreateWorldConventionSellerDecideRequest | 
 
 try {
-    final result = api_instance.createWorldConventionSellerDecide(id);
+    final result = api_instance.createWorldConventionSellerDecide(id, createWorldConventionSellerDecideRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldConventionSellerDecide: $e\n');
@@ -2047,6 +2248,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWorldConventionSellerDecideRequest** | **CreateWorldConventionSellerDecideRequest**|  | [optional] 
 
 ### Return type
 
@@ -2058,13 +2260,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldConventionWithdraw**
-> UpdateGroupBuyResponse createWorldConventionWithdraw(id)
+> DeleteLiveClipResponse createWorldConventionWithdraw(id, createWorldConventionWithdrawRequest)
 
 Withdraw your table or decline your invitation; as host, decline someone (username).
 
@@ -2080,9 +2282,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createWorldConventionWithdrawRequest = CreateWorldConventionWithdrawRequest(); // CreateWorldConventionWithdrawRequest | 
 
 try {
-    final result = api_instance.createWorldConventionWithdraw(id);
+    final result = api_instance.createWorldConventionWithdraw(id, createWorldConventionWithdrawRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldConventionWithdraw: $e\n');
@@ -2094,10 +2297,11 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWorldConventionWithdrawRequest** | **CreateWorldConventionWithdrawRequest**|  | [optional] 
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -2105,7 +2309,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2295,7 +2499,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldDecorDesign**
-> CreateWorldDecorDesignResponse createWorldDecorDesign()
+> CreateWorldDecorDesignResponse createWorldDecorDesign(createWorldDecorDesignRequest)
 
 Author a decor design (what it unlocks, a mesh profile and params, an asking price in COSM base units as a string). Inactive until an operator approves it.
 
@@ -2310,9 +2514,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final createWorldDecorDesignRequest = CreateWorldDecorDesignRequest(); // CreateWorldDecorDesignRequest | 
 
 try {
-    final result = api_instance.createWorldDecorDesign();
+    final result = api_instance.createWorldDecorDesign(createWorldDecorDesignRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldDecorDesign: $e\n');
@@ -2320,7 +2525,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldDecorDesignRequest** | **CreateWorldDecorDesignRequest**|  | [optional] 
 
 ### Return type
 
@@ -2332,7 +2540,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2385,7 +2593,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldDecorRetract**
-> CreateWorldDecorRetractResponse createWorldDecorRetract()
+> CreateWorldDecorRetractResponse createWorldDecorRetract(createWorldDecorRetractRequest)
 
 Take a placed decor piece back into your inventory; answers the inventory after.
 
@@ -2400,9 +2608,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final createWorldDecorRetractRequest = CreateWorldDecorRetractRequest(); // CreateWorldDecorRetractRequest | 
 
 try {
-    final result = api_instance.createWorldDecorRetract();
+    final result = api_instance.createWorldDecorRetract(createWorldDecorRetractRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldDecorRetract: $e\n');
@@ -2410,7 +2619,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldDecorRetractRequest** | **CreateWorldDecorRetractRequest**|  | [optional] 
 
 ### Return type
 
@@ -2422,7 +2634,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2573,7 +2785,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldGamePackage**
-> CreateWorldGamePackageResponse createWorldGamePackage()
+> CreateWorldGamePackageResponse createWorldGamePackage(createWorldGamePackageRequest)
 
 Submit a game package version for review: files as { path, base64 } (game.json, thumb.png, logic/, scene/, audio/, images/). Checked like the CLI, assets quarantined, the entry document dry-run, then reviewed by a person.
 
@@ -2588,9 +2800,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final createWorldGamePackageRequest = CreateWorldGamePackageRequest(); // CreateWorldGamePackageRequest | 
 
 try {
-    final result = api_instance.createWorldGamePackage();
+    final result = api_instance.createWorldGamePackage(createWorldGamePackageRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldGamePackage: $e\n');
@@ -2598,7 +2811,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldGamePackageRequest** | **CreateWorldGamePackageRequest**|  | [optional] 
 
 ### Return type
 
@@ -2610,13 +2826,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldGamePackageCheck**
-> CreateWorldGamePackageCheckResponse createWorldGamePackageCheck()
+> CreateWorldGamePackageCheckResponse createWorldGamePackageCheck(createTcgCreatorGameRequest)
 
 Validate a game package exactly as a submission is checked (the shared intake report, your version still free) without storing, uploading or queuing anything: world-kit validate for an agent. Same files body as submit.
 
@@ -2631,9 +2847,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final createTcgCreatorGameRequest = CreateTcgCreatorGameRequest(); // CreateTcgCreatorGameRequest | 
 
 try {
-    final result = api_instance.createWorldGamePackageCheck();
+    final result = api_instance.createWorldGamePackageCheck(createTcgCreatorGameRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldGamePackageCheck: $e\n');
@@ -2641,7 +2858,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createTcgCreatorGameRequest** | **CreateTcgCreatorGameRequest**|  | [optional] 
 
 ### Return type
 
@@ -2653,13 +2873,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldGamePackagePublish**
-> CreateWorldGamePackagePublishResponse createWorldGamePackagePublish(id)
+> CreateWorldGamePackagePublishResponse createWorldGamePackagePublish(id, createWorldGamePackagePublishRequest)
 
 Make an approved version the one every placed copy runs (rollback or roll-forward; running copies restart on it) and list the game again if it was unpublished. Body { version }. Starter seller plan or higher.
 
@@ -2675,9 +2895,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createWorldGamePackagePublishRequest = CreateWorldGamePackagePublishRequest(); // CreateWorldGamePackagePublishRequest | 
 
 try {
-    final result = api_instance.createWorldGamePackagePublish(id);
+    final result = api_instance.createWorldGamePackagePublish(id, createWorldGamePackagePublishRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldGamePackagePublish: $e\n');
@@ -2689,6 +2910,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWorldGamePackagePublishRequest** | **CreateWorldGamePackagePublishRequest**|  | [optional] 
 
 ### Return type
 
@@ -2700,7 +2922,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2849,7 +3071,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldGameRating**
-> CreateWorldGameRatingResponse createWorldGameRating(id)
+> CreateWorldGameRatingResponse createWorldGameRating(id, createWorldGameRatingRequest)
 
 Rate a game you played, 1 to 5 stars (rating again replaces it). Only players the runner recorded in that game can rate it.
 
@@ -2865,9 +3087,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createWorldGameRatingRequest = CreateWorldGameRatingRequest(); // CreateWorldGameRatingRequest | 
 
 try {
-    final result = api_instance.createWorldGameRating(id);
+    final result = api_instance.createWorldGameRating(id, createWorldGameRatingRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldGameRating: $e\n');
@@ -2879,6 +3102,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWorldGameRatingRequest** | **CreateWorldGameRatingRequest**|  | [optional] 
 
 ### Return type
 
@@ -2890,13 +3114,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldGameReport**
-> CreateWorldGameReportResponse createWorldGameReport(id)
+> CreateWorldGameReportResponse createWorldGameReport(id, createWorldGameReportRequest)
 
 Report a game: reason broken | unfair | offensive | scam | other, optional detail. Staff review it; the creator is told the reason, never who.
 
@@ -2912,9 +3136,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createWorldGameReportRequest = CreateWorldGameReportRequest(); // CreateWorldGameReportRequest | 
 
 try {
-    final result = api_instance.createWorldGameReport(id);
+    final result = api_instance.createWorldGameReport(id, createWorldGameReportRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldGameReport: $e\n');
@@ -2926,6 +3151,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWorldGameReportRequest** | **CreateWorldGameReportRequest**|  | [optional] 
 
 ### Return type
 
@@ -2937,7 +3163,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2992,7 +3218,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldGrailMatch**
-> CreateWorldGrailMatchResponse createWorldGrailMatch()
+> CreateWorldGrailMatchResponse createWorldGrailMatch(createWorldGrailMatchRequest)
 
 Grail glints: send the ids on show somewhere (listingIds -- listings.id, inventoryIds, skuIds -- catalogue market SKUs; up to 400 each) and get back data.listingIds / data.inventoryIds / data.skuIds: the ones that are things you already want -- an open bid, a watched or wishlisted listing (or one selling the same SKU), a market watch, or a card your deck is missing. Read-only.
 
@@ -3007,9 +3233,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final createWorldGrailMatchRequest = CreateWorldGrailMatchRequest(); // CreateWorldGrailMatchRequest | 
 
 try {
-    final result = api_instance.createWorldGrailMatch();
+    final result = api_instance.createWorldGrailMatch(createWorldGrailMatchRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldGrailMatch: $e\n');
@@ -3017,7 +3244,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldGrailMatchRequest** | **CreateWorldGrailMatchRequest**|  | [optional] 
 
 ### Return type
 
@@ -3029,13 +3259,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldHallLoan**
-> CreateWorldHallLoanResponse createWorldHallLoan()
+> CreateWorldHallLoanResponse createWorldHallLoan(createWorldHallLoanRequest)
 
 Lend a piece from your vault to this week's Hall of Grails exhibition: { vaultItemId, credit: 'name' | 'anonymous' }. It shows under your plaque until the exhibition ends; it stays in your vault (still listable and withdrawable), and stops showing if it leaves.
 
@@ -3050,9 +3280,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final createWorldHallLoanRequest = CreateWorldHallLoanRequest(); // CreateWorldHallLoanRequest | 
 
 try {
-    final result = api_instance.createWorldHallLoan();
+    final result = api_instance.createWorldHallLoan(createWorldHallLoanRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldHallLoan: $e\n');
@@ -3060,7 +3291,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldHallLoanRequest** | **CreateWorldHallLoanRequest**|  | [optional] 
 
 ### Return type
 
@@ -3072,13 +3306,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldHomeAsk**
-> CreateWorldHomeAskResponse createWorldHomeAsk(slug)
+> CreateWorldHomeAskResponse createWorldHomeAsk(slug, createWorldHomeAskRequest)
 
 Ask a home owner whether they would sell a piece you saw there (an item or a decor piece).
 
@@ -3094,9 +3328,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final slug = slug_example; // String | 
+final createWorldHomeAskRequest = CreateWorldHomeAskRequest(); // CreateWorldHomeAskRequest | 
 
 try {
-    final result = api_instance.createWorldHomeAsk(slug);
+    final result = api_instance.createWorldHomeAsk(slug, createWorldHomeAskRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldHomeAsk: $e\n');
@@ -3108,6 +3343,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  | 
+ **createWorldHomeAskRequest** | **CreateWorldHomeAskRequest**|  | [optional] 
 
 ### Return type
 
@@ -3119,13 +3355,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldHomeGuestbook**
-> CreateWorldHomeGuestbookResponse createWorldHomeGuestbook(slug)
+> CreateWorldHomeGuestbookResponse createWorldHomeGuestbook(slug, bodyRequest)
 
 Sign a home guestbook (one short line).
 
@@ -3141,9 +3377,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final slug = slug_example; // String | 
+final bodyRequest = BodyRequest(); // BodyRequest | 
 
 try {
-    final result = api_instance.createWorldHomeGuestbook(slug);
+    final result = api_instance.createWorldHomeGuestbook(slug, bodyRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldHomeGuestbook: $e\n');
@@ -3155,6 +3392,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  | 
+ **bodyRequest** | **BodyRequest**|  | [optional] 
 
 ### Return type
 
@@ -3166,13 +3404,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldHomeGuestbookReport**
-> CreateWorldGameReportResponse createWorldHomeGuestbookReport(slug, id)
+> CreateWorldGameReportResponse createWorldHomeGuestbookReport(slug, id, createWorldHomeGuestbookReportRequest)
 
 Report a guestbook entry to moderation.
 
@@ -3189,9 +3427,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldApi();
 final slug = slug_example; // String | 
 final id = id_example; // String | 
+final createWorldHomeGuestbookReportRequest = CreateWorldHomeGuestbookReportRequest(); // CreateWorldHomeGuestbookReportRequest | 
 
 try {
-    final result = api_instance.createWorldHomeGuestbookReport(slug, id);
+    final result = api_instance.createWorldHomeGuestbookReport(slug, id, createWorldHomeGuestbookReportRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldHomeGuestbookReport: $e\n');
@@ -3204,6 +3443,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  | 
  **id** | **String**|  | 
+ **createWorldHomeGuestbookReportRequest** | **CreateWorldHomeGuestbookReportRequest**|  | [optional] 
 
 ### Return type
 
@@ -3215,7 +3455,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3264,7 +3504,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldInteractiveAsset**
-> CreateWorldInteractiveAssetResponse createWorldInteractiveAsset()
+> CreateWorldInteractiveAssetResponse createWorldInteractiveAsset(createWorldInteractiveAssetRequest)
 
 Upload one asset: kind glb (4 MB), wav (4 MB) or png (1 MB), the file as base64; purpose product (your designs, the default) or game (Carnival Studio files such as badge icons). Answers its sha256 and the path to reference from MML.
 
@@ -3279,9 +3519,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final createWorldInteractiveAssetRequest = CreateWorldInteractiveAssetRequest(); // CreateWorldInteractiveAssetRequest | 
 
 try {
-    final result = api_instance.createWorldInteractiveAsset();
+    final result = api_instance.createWorldInteractiveAsset(createWorldInteractiveAssetRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldInteractiveAsset: $e\n');
@@ -3289,7 +3530,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldInteractiveAssetRequest** | **CreateWorldInteractiveAssetRequest**|  | [optional] 
 
 ### Return type
 
@@ -3301,13 +3545,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldInteractiveDesign**
-> GetWorldInteractiveDesignResponse createWorldInteractiveDesign()
+> GetWorldInteractiveDesignResponse createWorldInteractiveDesign(createWorldInteractiveDesignRequest)
 
 Create an interactive design: name, footprint (s, m, l or f), optional tint and description, an asking price in COSM base units (a string, six decimals) and optional max supply. Inactive until ops approve a submitted version.
 
@@ -3322,9 +3566,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final createWorldInteractiveDesignRequest = CreateWorldInteractiveDesignRequest(); // CreateWorldInteractiveDesignRequest | 
 
 try {
-    final result = api_instance.createWorldInteractiveDesign();
+    final result = api_instance.createWorldInteractiveDesign(createWorldInteractiveDesignRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldInteractiveDesign: $e\n');
@@ -3332,7 +3577,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldInteractiveDesignRequest** | **CreateWorldInteractiveDesignRequest**|  | [optional] 
 
 ### Return type
 
@@ -3344,7 +3592,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3491,7 +3739,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldInteractiveReset**
-> CreateWorldInteractiveResetResponse createWorldInteractiveReset()
+> CreateWorldInteractiveResetResponse createWorldInteractiveReset(createWorldInteractiveResetRequest)
 
 Wipe the stored state of an interactive piece standing in a place you own (a home or your boutique).
 
@@ -3506,9 +3754,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final createWorldInteractiveResetRequest = CreateWorldInteractiveResetRequest(); // CreateWorldInteractiveResetRequest | 
 
 try {
-    final result = api_instance.createWorldInteractiveReset();
+    final result = api_instance.createWorldInteractiveReset(createWorldInteractiveResetRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldInteractiveReset: $e\n');
@@ -3516,7 +3765,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldInteractiveResetRequest** | **CreateWorldInteractiveResetRequest**|  | [optional] 
 
 ### Return type
 
@@ -3528,13 +3780,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldJobAppraisalAnswer**
-> CreateWorldJobAppraisalAnswerResponse createWorldJobAppraisalAnswer(id)
+> CreateWorldJobAppraisalAnswerResponse createWorldJobAppraisalAnswer(id, createWorldJobAppraisalAnswerRequest)
 
 Answer a price check: your estimate of the item value in CENTS and an optional note. Moves no money; the asker may accept it.
 
@@ -3550,9 +3802,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createWorldJobAppraisalAnswerRequest = CreateWorldJobAppraisalAnswerRequest(); // CreateWorldJobAppraisalAnswerRequest | 
 
 try {
-    final result = api_instance.createWorldJobAppraisalAnswer(id);
+    final result = api_instance.createWorldJobAppraisalAnswer(id, createWorldJobAppraisalAnswerRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldJobAppraisalAnswer: $e\n');
@@ -3564,6 +3817,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWorldJobAppraisalAnswerRequest** | **CreateWorldJobAppraisalAnswerRequest**|  | 
 
 ### Return type
 
@@ -3575,7 +3829,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3675,7 +3929,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldMarketBuy**
-> CreateWorldMarketBuyResponse createWorldMarketBuy(kind, id)
+> CreateWorldMarketBuyResponse createWorldMarketBuy(kind, id, createWorldMarketBuyRequest)
 
 Buy a plot or a street.
 
@@ -3692,9 +3946,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldApi();
 final kind = kind_example; // String | 
 final id = id_example; // String | 
+final createWorldMarketBuyRequest = CreateWorldMarketBuyRequest(); // CreateWorldMarketBuyRequest | 
 
 try {
-    final result = api_instance.createWorldMarketBuy(kind, id);
+    final result = api_instance.createWorldMarketBuy(kind, id, createWorldMarketBuyRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldMarketBuy: $e\n');
@@ -3707,6 +3962,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **kind** | **String**|  | 
  **id** | **String**|  | 
+ **createWorldMarketBuyRequest** | **CreateWorldMarketBuyRequest**|  | [optional] 
 
 ### Return type
 
@@ -3718,13 +3974,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldMarketListing**
-> CreateWorldMarketListingResponse createWorldMarketListing()
+> CreateWorldMarketListingResponse createWorldMarketListing(createWorldMarketListingRequest)
 
 List a plot for sale or rent, or a street for sale.
 
@@ -3739,9 +3995,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final createWorldMarketListingRequest = CreateWorldMarketListingRequest(); // CreateWorldMarketListingRequest | 
 
 try {
-    final result = api_instance.createWorldMarketListing();
+    final result = api_instance.createWorldMarketListing(createWorldMarketListingRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldMarketListing: $e\n');
@@ -3749,7 +4006,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldMarketListingRequest** | **CreateWorldMarketListingRequest**|  | 
 
 ### Return type
 
@@ -3761,13 +4021,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldMarketPlotRent**
-> CreateWorldMarketPlotRentResponse createWorldMarketPlotRent(id)
+> CreateWorldMarketPlotRentResponse createWorldMarketPlotRent(id, createWorldMarketBuyRequest)
 
 Rent a plot offered for lease.
 
@@ -3783,9 +4043,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createWorldMarketBuyRequest = CreateWorldMarketBuyRequest(); // CreateWorldMarketBuyRequest | 
 
 try {
-    final result = api_instance.createWorldMarketPlotRent(id);
+    final result = api_instance.createWorldMarketPlotRent(id, createWorldMarketBuyRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldMarketPlotRent: $e\n');
@@ -3797,6 +4058,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWorldMarketBuyRequest** | **CreateWorldMarketBuyRequest**|  | [optional] 
 
 ### Return type
 
@@ -3808,7 +4070,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3951,7 +4213,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldPartyChat**
-> WorldResponse createWorldPartyChat(id)
+> WorldResponse createWorldPartyChat(id, createWorldPartyChatRequest)
 
 Say something in your party chat (up to 2000 characters).
 
@@ -3967,9 +4229,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createWorldPartyChatRequest = CreateWorldPartyChatRequest(); // CreateWorldPartyChatRequest | 
 
 try {
-    final result = api_instance.createWorldPartyChat(id);
+    final result = api_instance.createWorldPartyChat(id, createWorldPartyChatRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldPartyChat: $e\n');
@@ -3981,6 +4244,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWorldPartyChatRequest** | **CreateWorldPartyChatRequest**|  | [optional] 
 
 ### Return type
 
@@ -3992,13 +4256,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldPartyInvite**
-> CreateWorldPartyInviteResponse createWorldPartyInvite(id)
+> CreateWorldPartyInviteResponse createWorldPartyInvite(id, userIdRequest)
 
 Invite a friend (userId) to your party.
 
@@ -4014,9 +4278,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final userIdRequest = UserIdRequest(); // UserIdRequest | 
 
 try {
-    final result = api_instance.createWorldPartyInvite(id);
+    final result = api_instance.createWorldPartyInvite(id, userIdRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldPartyInvite: $e\n');
@@ -4028,6 +4293,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **userIdRequest** | **UserIdRequest**|  | [optional] 
 
 ### Return type
 
@@ -4039,7 +4305,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -4139,7 +4405,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldPartyKick**
-> CreateWorldPartyKickResponse createWorldPartyKick(id)
+> CreateWorldPartyKickResponse createWorldPartyKick(id, userIdRequest)
 
 As leader, remove a member (userId).
 
@@ -4155,9 +4421,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final userIdRequest = UserIdRequest(); // UserIdRequest | 
 
 try {
-    final result = api_instance.createWorldPartyKick(id);
+    final result = api_instance.createWorldPartyKick(id, userIdRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldPartyKick: $e\n');
@@ -4169,6 +4436,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **userIdRequest** | **UserIdRequest**|  | [optional] 
 
 ### Return type
 
@@ -4180,13 +4448,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldPartyLeader**
-> CreateWorldPartyLeaderResponse createWorldPartyLeader(id)
+> CreateWorldPartyLeaderResponse createWorldPartyLeader(id, userIdRequest)
 
 As leader, pass the lead to a member (userId).
 
@@ -4202,9 +4470,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final userIdRequest = UserIdRequest(); // UserIdRequest | 
 
 try {
-    final result = api_instance.createWorldPartyLeader(id);
+    final result = api_instance.createWorldPartyLeader(id, userIdRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldPartyLeader: $e\n');
@@ -4216,6 +4485,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **userIdRequest** | **UserIdRequest**|  | [optional] 
 
 ### Return type
 
@@ -4227,7 +4497,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -4280,7 +4550,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldPartyWishlist**
-> CreateWorldPartyWishlistResponse createWorldPartyWishlist(id)
+> CreateWorldPartyWishlistResponse createWorldPartyWishlist(id, createWorldPartyWishlistRequest)
 
 Add a listing (listingId, or its shop slug) to the party wishlist; answers the wishlist.
 
@@ -4296,9 +4566,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createWorldPartyWishlistRequest = CreateWorldPartyWishlistRequest(); // CreateWorldPartyWishlistRequest | 
 
 try {
-    final result = api_instance.createWorldPartyWishlist(id);
+    final result = api_instance.createWorldPartyWishlist(id, createWorldPartyWishlistRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldPartyWishlist: $e\n');
@@ -4310,6 +4581,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWorldPartyWishlistRequest** | **CreateWorldPartyWishlistRequest**|  | [optional] 
 
 ### Return type
 
@@ -4321,7 +4593,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -4425,7 +4697,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldPropertyPlotPhotoUploadUrl**
-> CreateWorldPropertyPlotPhotoUploadUrlResponse createWorldPropertyPlotPhotoUploadUrl(plotId)
+> CreateWorldPropertyPlotPhotoUploadUrlResponse createWorldPropertyPlotPhotoUploadUrl(plotId, createWorldPropertyPlotPhotoUploadUrlRequest)
 
 A presigned upload for a plot's photo (WebP/PNG/JPEG, up to 4 MB): PUT the image to uploadUrl with the same Content-Type and exact Content-Length, then store publicUrl with PUT .../photo.
 
@@ -4441,9 +4713,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final plotId = plotId_example; // String | 
+final createWorldPropertyPlotPhotoUploadUrlRequest = CreateWorldPropertyPlotPhotoUploadUrlRequest(); // CreateWorldPropertyPlotPhotoUploadUrlRequest | 
 
 try {
-    final result = api_instance.createWorldPropertyPlotPhotoUploadUrl(plotId);
+    final result = api_instance.createWorldPropertyPlotPhotoUploadUrl(plotId, createWorldPropertyPlotPhotoUploadUrlRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldPropertyPlotPhotoUploadUrl: $e\n');
@@ -4455,6 +4728,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **plotId** | **String**|  | 
+ **createWorldPropertyPlotPhotoUploadUrlRequest** | **CreateWorldPropertyPlotPhotoUploadUrlRequest**|  | 
 
 ### Return type
 
@@ -4466,13 +4740,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldPropertyPlotShowroom**
-> CreateWorldPropertyPlotShowroomResponse createWorldPropertyPlotShowroom(plotId)
+> CreateWorldPropertyPlotShowroomResponse createWorldPropertyPlotShowroom(plotId, createWorldPropertyPlotShowroomRequest)
 
 Stand one of your showrooms on a plot you own or rent.
 
@@ -4488,9 +4762,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final plotId = plotId_example; // String | 
+final createWorldPropertyPlotShowroomRequest = CreateWorldPropertyPlotShowroomRequest(); // CreateWorldPropertyPlotShowroomRequest | 
 
 try {
-    final result = api_instance.createWorldPropertyPlotShowroom(plotId);
+    final result = api_instance.createWorldPropertyPlotShowroom(plotId, createWorldPropertyPlotShowroomRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldPropertyPlotShowroom: $e\n');
@@ -4502,6 +4777,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **plotId** | **String**|  | 
+ **createWorldPropertyPlotShowroomRequest** | **CreateWorldPropertyPlotShowroomRequest**|  | 
 
 ### Return type
 
@@ -4513,13 +4789,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldPropertyTrespassed**
-> ListWorldPropertyTrespassedResponse createWorldPropertyTrespassed()
+> ListWorldPropertyTrespassedResponse createWorldPropertyTrespassed(createWorldPropertyTrespassedRequest)
 
 Ban someone owner-wide or from one showroom.
 
@@ -4534,9 +4810,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final createWorldPropertyTrespassedRequest = CreateWorldPropertyTrespassedRequest(); // CreateWorldPropertyTrespassedRequest | 
 
 try {
-    final result = api_instance.createWorldPropertyTrespassed();
+    final result = api_instance.createWorldPropertyTrespassed(createWorldPropertyTrespassedRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldPropertyTrespassed: $e\n');
@@ -4544,7 +4821,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldPropertyTrespassedRequest** | **CreateWorldPropertyTrespassedRequest**|  | 
 
 ### Return type
 
@@ -4556,13 +4836,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldSpace**
-> CreateWorldSpaceResponse createWorldSpace()
+> CreateWorldSpaceResponse createWorldSpace(createWorldSpaceRequest)
 
 Open a Space (sellers only, at most two): slug, name, venue, optional membership and about.
 
@@ -4577,9 +4857,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final createWorldSpaceRequest = CreateWorldSpaceRequest(); // CreateWorldSpaceRequest | 
 
 try {
-    final result = api_instance.createWorldSpace();
+    final result = api_instance.createWorldSpace(createWorldSpaceRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldSpace: $e\n');
@@ -4587,7 +4868,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldSpaceRequest** | **CreateWorldSpaceRequest**|  | 
 
 ### Return type
 
@@ -4599,13 +4883,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldSpaceEvent**
-> CreateWorldSpaceEventResponse createWorldSpaceEvent(slug)
+> CreateWorldSpaceEventResponse createWorldSpaceEvent(slug, createWorldSpaceEventRequest)
 
 As host or co-host, put an event on: title, kind, optional about, ISO start and end with offset.
 
@@ -4621,9 +4905,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final slug = slug_example; // String | 
+final createWorldSpaceEventRequest = CreateWorldSpaceEventRequest(); // CreateWorldSpaceEventRequest | 
 
 try {
-    final result = api_instance.createWorldSpaceEvent(slug);
+    final result = api_instance.createWorldSpaceEvent(slug, createWorldSpaceEventRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldSpaceEvent: $e\n');
@@ -4635,6 +4920,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  | 
+ **createWorldSpaceEventRequest** | **CreateWorldSpaceEventRequest**|  | 
 
 ### Return type
 
@@ -4646,13 +4932,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldSpaceEventRsvp**
-> CreateWorldSpaceEventRsvpResponse createWorldSpaceEventRsvp(slug, id)
+> CreateWorldSpaceEventRsvpResponse createWorldSpaceEventRsvp(slug, id, createWorldSpaceEventRsvpRequest)
 
 Say whether you are going to an event.
 
@@ -4669,9 +4955,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldApi();
 final slug = slug_example; // String | 
 final id = id_example; // String | 
+final createWorldSpaceEventRsvpRequest = CreateWorldSpaceEventRsvpRequest(); // CreateWorldSpaceEventRsvpRequest | 
 
 try {
-    final result = api_instance.createWorldSpaceEventRsvp(slug, id);
+    final result = api_instance.createWorldSpaceEventRsvp(slug, id, createWorldSpaceEventRsvpRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldSpaceEventRsvp: $e\n');
@@ -4684,6 +4971,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  | 
  **id** | **String**|  | 
+ **createWorldSpaceEventRsvpRequest** | **CreateWorldSpaceEventRsvpRequest**|  | 
 
 ### Return type
 
@@ -4695,13 +4983,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldSpaceInvite**
-> CreateWorldSpaceInviteResponse createWorldSpaceInvite(slug)
+> CreateWorldSpaceInviteResponse createWorldSpaceInvite(slug, userIdRequest)
 
 Invite somebody (userId) to a Space.
 
@@ -4717,9 +5005,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final slug = slug_example; // String | 
+final userIdRequest = UserIdRequest(); // UserIdRequest | 
 
 try {
-    final result = api_instance.createWorldSpaceInvite(slug);
+    final result = api_instance.createWorldSpaceInvite(slug, userIdRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldSpaceInvite: $e\n');
@@ -4731,6 +5020,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  | 
+ **userIdRequest** | **UserIdRequest**|  | 
 
 ### Return type
 
@@ -4742,7 +5032,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -4842,7 +5132,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldSpaceRequestByUserId**
-> CreateWorldSpaceRequestByUserIdResponse createWorldSpaceRequestByUserId(slug, userId)
+> CreateWorldSpaceRequestByUserIdResponse createWorldSpaceRequestByUserId(slug, userId, createWorldSpaceRequestByUserIdRequest)
 
 As host or co-host, accept or turn down a request to join.
 
@@ -4859,9 +5149,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldApi();
 final slug = slug_example; // String | 
 final userId = userId_example; // String | 
+final createWorldSpaceRequestByUserIdRequest = CreateWorldSpaceRequestByUserIdRequest(); // CreateWorldSpaceRequestByUserIdRequest | 
 
 try {
-    final result = api_instance.createWorldSpaceRequestByUserId(slug, userId);
+    final result = api_instance.createWorldSpaceRequestByUserId(slug, userId, createWorldSpaceRequestByUserIdRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldSpaceRequestByUserId: $e\n');
@@ -4874,6 +5165,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  | 
  **userId** | **String**|  | 
+ **createWorldSpaceRequestByUserIdRequest** | **CreateWorldSpaceRequestByUserIdRequest**|  | 
 
 ### Return type
 
@@ -4885,13 +5177,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldSpaceRole**
-> CreateWorldSpaceRoleResponse createWorldSpaceRole(slug)
+> CreateWorldSpaceRoleResponse createWorldSpaceRole(slug, createWorldSpaceRoleRequest)
 
 As host, make a member a co-host or back to a member.
 
@@ -4907,9 +5199,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final slug = slug_example; // String | 
+final createWorldSpaceRoleRequest = CreateWorldSpaceRoleRequest(); // CreateWorldSpaceRoleRequest | 
 
 try {
-    final result = api_instance.createWorldSpaceRole(slug);
+    final result = api_instance.createWorldSpaceRole(slug, createWorldSpaceRoleRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldSpaceRole: $e\n');
@@ -4921,6 +5214,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  | 
+ **createWorldSpaceRoleRequest** | **CreateWorldSpaceRoleRequest**|  | 
 
 ### Return type
 
@@ -4932,13 +5226,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldStaffApplicationDecide**
-> CreateWorldStaffApplicationDecideResponse createWorldStaffApplicationDecide(id)
+> CreateWorldStaffApplicationDecideResponse createWorldStaffApplicationDecide(id, createWorldStaffApplicationDecideRequest)
 
 Accept or decline an application.
 
@@ -4954,9 +5248,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createWorldStaffApplicationDecideRequest = CreateWorldStaffApplicationDecideRequest(); // CreateWorldStaffApplicationDecideRequest | 
 
 try {
-    final result = api_instance.createWorldStaffApplicationDecide(id);
+    final result = api_instance.createWorldStaffApplicationDecide(id, createWorldStaffApplicationDecideRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldStaffApplicationDecide: $e\n');
@@ -4968,6 +5263,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWorldStaffApplicationDecideRequest** | **CreateWorldStaffApplicationDecideRequest**|  | 
 
 ### Return type
 
@@ -4979,13 +5275,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldStaffAssignmentRateWorker**
-> CreateWorldStaffAssignmentRateWorkerResponse createWorldStaffAssignmentRateWorker(id)
+> CreateWorldStaffAssignmentRateWorkerResponse createWorldStaffAssignmentRateWorker(id, createWorldStaffAssignmentRateWorkerRequest)
 
 Rate the worker of one of your seats.
 
@@ -5001,9 +5297,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createWorldStaffAssignmentRateWorkerRequest = CreateWorldStaffAssignmentRateWorkerRequest(); // CreateWorldStaffAssignmentRateWorkerRequest | 
 
 try {
-    final result = api_instance.createWorldStaffAssignmentRateWorker(id);
+    final result = api_instance.createWorldStaffAssignmentRateWorker(id, createWorldStaffAssignmentRateWorkerRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldStaffAssignmentRateWorker: $e\n');
@@ -5015,6 +5312,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWorldStaffAssignmentRateWorkerRequest** | **CreateWorldStaffAssignmentRateWorkerRequest**|  | 
 
 ### Return type
 
@@ -5026,13 +5324,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldStaffPosting**
-> WorldStaffPostingResponse createWorldStaffPosting()
+> WorldStaffPostingResponse createWorldStaffPosting(createWorldStaffPostingRequest)
 
 Post a job: a showroom, stall or convention, pay, recurrence and rules.
 
@@ -5047,9 +5345,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final createWorldStaffPostingRequest = CreateWorldStaffPostingRequest(); // CreateWorldStaffPostingRequest | 
 
 try {
-    final result = api_instance.createWorldStaffPosting();
+    final result = api_instance.createWorldStaffPosting(createWorldStaffPostingRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldStaffPosting: $e\n');
@@ -5057,7 +5356,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldStaffPostingRequest** | **CreateWorldStaffPostingRequest**|  | 
 
 ### Return type
 
@@ -5069,13 +5371,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldStaffPostingStatus**
-> WorldStaffPostingResponse createWorldStaffPostingStatus(id)
+> WorldStaffPostingResponse createWorldStaffPostingStatus(id, createWorldStaffPostingStatusRequest)
 
 Open, pause or close a posting.
 
@@ -5091,9 +5393,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createWorldStaffPostingStatusRequest = CreateWorldStaffPostingStatusRequest(); // CreateWorldStaffPostingStatusRequest | 
 
 try {
-    final result = api_instance.createWorldStaffPostingStatus(id);
+    final result = api_instance.createWorldStaffPostingStatus(id, createWorldStaffPostingStatusRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldStaffPostingStatus: $e\n');
@@ -5105,6 +5408,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWorldStaffPostingStatusRequest** | **CreateWorldStaffPostingStatusRequest**|  | 
 
 ### Return type
 
@@ -5116,15 +5420,15 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldStreetOwnedUpkeepPay**
-> CreateWorldStreetOwnedUpkeepPayResponse createWorldStreetOwnedUpkeepPay(id)
+> CreateWorldStreetOwnedUpkeepPayResponse createWorldStreetOwnedUpkeepPay(id, createWorldStreetOwnedUpkeepPayRequest)
 
-Pay your street's upkeep forward.
+Pay your store's street upkeep forward.
 
 ### Example
 ```dart
@@ -5138,9 +5442,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createWorldStreetOwnedUpkeepPayRequest = CreateWorldStreetOwnedUpkeepPayRequest(); // CreateWorldStreetOwnedUpkeepPayRequest | 
 
 try {
-    final result = api_instance.createWorldStreetOwnedUpkeepPay(id);
+    final result = api_instance.createWorldStreetOwnedUpkeepPay(id, createWorldStreetOwnedUpkeepPayRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldStreetOwnedUpkeepPay: $e\n');
@@ -5152,6 +5457,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWorldStreetOwnedUpkeepPayRequest** | **CreateWorldStreetOwnedUpkeepPayRequest**|  | 
 
 ### Return type
 
@@ -5163,7 +5469,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -5216,7 +5522,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldWorkAssignmentRateEmployer**
-> CreateWorldStaffAssignmentRateWorkerResponse createWorldWorkAssignmentRateEmployer(id)
+> CreateWorldStaffAssignmentRateWorkerResponse createWorldWorkAssignmentRateEmployer(id, createWorldWorkAssignmentRateEmployerRequest)
 
 Rate the employer of a public-job shift you worked: paid on time, job as described, conduct.
 
@@ -5232,9 +5538,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createWorldWorkAssignmentRateEmployerRequest = CreateWorldWorkAssignmentRateEmployerRequest(); // CreateWorldWorkAssignmentRateEmployerRequest | 
 
 try {
-    final result = api_instance.createWorldWorkAssignmentRateEmployer(id);
+    final result = api_instance.createWorldWorkAssignmentRateEmployer(id, createWorldWorkAssignmentRateEmployerRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldWorkAssignmentRateEmployer: $e\n');
@@ -5246,6 +5553,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWorldWorkAssignmentRateEmployerRequest** | **CreateWorldWorkAssignmentRateEmployerRequest**|  | 
 
 ### Return type
 
@@ -5257,13 +5565,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldWorkPostingApply**
-> CreateWorldWorkPostingApplyResponse createWorldWorkPostingApply(id)
+> CreateWorldWorkPostingApplyResponse createWorldWorkPostingApply(id, createVideoRequestDeclineRequest)
 
 Apply for a job.
 
@@ -5279,9 +5587,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createVideoRequestDeclineRequest = CreateVideoRequestDeclineRequest(); // CreateVideoRequestDeclineRequest | 
 
 try {
-    final result = api_instance.createWorldWorkPostingApply(id);
+    final result = api_instance.createWorldWorkPostingApply(id, createVideoRequestDeclineRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->createWorldWorkPostingApply: $e\n');
@@ -5293,6 +5602,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVideoRequestDeclineRequest** | **CreateVideoRequestDeclineRequest**|  | [optional] 
 
 ### Return type
 
@@ -5304,7 +5614,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -5459,7 +5769,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **deleteSpatialSceneNode**
-> DeleteSpatialSceneNodeResponse deleteSpatialSceneNode(id)
+> DeleteSpatialSceneNodeResponse deleteSpatialSceneNode(id, deleteSpatialSceneNodeRequest)
 
 Remove units (by id, up to 500) from one of your warehouse rooms.
 
@@ -5475,9 +5785,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final deleteSpatialSceneNodeRequest = DeleteSpatialSceneNodeRequest(); // DeleteSpatialSceneNodeRequest | 
 
 try {
-    final result = api_instance.deleteSpatialSceneNode(id);
+    final result = api_instance.deleteSpatialSceneNode(id, deleteSpatialSceneNodeRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->deleteSpatialSceneNode: $e\n');
@@ -5489,6 +5800,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **deleteSpatialSceneNodeRequest** | **DeleteSpatialSceneNodeRequest**|  | 
 
 ### Return type
 
@@ -5500,13 +5812,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **deleteSpatialSceneWarehouseStock**
-> DeleteSpatialSceneGrantResponse deleteSpatialSceneWarehouseStock(id)
+> DeleteSpatialSceneGrantResponse deleteSpatialSceneWarehouseStock(id, deleteSpatialSceneWarehouseStockRequest)
 
 Take an inventory item (or unit) off its rack.
 
@@ -5522,9 +5834,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final deleteSpatialSceneWarehouseStockRequest = DeleteSpatialSceneWarehouseStockRequest(); // DeleteSpatialSceneWarehouseStockRequest | 
 
 try {
-    final result = api_instance.deleteSpatialSceneWarehouseStock(id);
+    final result = api_instance.deleteSpatialSceneWarehouseStock(id, deleteSpatialSceneWarehouseStockRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->deleteSpatialSceneWarehouseStock: $e\n');
@@ -5536,6 +5849,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **deleteSpatialSceneWarehouseStockRequest** | **DeleteSpatialSceneWarehouseStockRequest**|  | 
 
 ### Return type
 
@@ -5547,7 +5861,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -5742,7 +6056,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **deleteWorldGamePackage**
-> DeleteWorldGamePackageResponse deleteWorldGamePackage(id)
+> DeleteWorldGamePackageResponse deleteWorldGamePackage(id, deleteWorldExperienceRequest)
 
 Delete a Classic game: unpublished, then a tombstone restorable for 30 days.
 
@@ -5758,9 +6072,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final deleteWorldExperienceRequest = DeleteWorldExperienceRequest(); // DeleteWorldExperienceRequest | 
 
 try {
-    final result = api_instance.deleteWorldGamePackage(id);
+    final result = api_instance.deleteWorldGamePackage(id, deleteWorldExperienceRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->deleteWorldGamePackage: $e\n');
@@ -5772,6 +6087,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **deleteWorldExperienceRequest** | **DeleteWorldExperienceRequest**|  | [optional] 
 
 ### Return type
 
@@ -5783,7 +6099,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6222,7 +6538,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **deleteWorldPropertyTrespassed**
-> DeleteSpatialSceneGrantResponse deleteWorldPropertyTrespassed(userId)
+> DeleteSpatialSceneGrantResponse deleteWorldPropertyTrespassed(userId, place)
 
 Lift a ban.
 
@@ -6238,9 +6554,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final userId = userId_example; // String | 
+final place = place_example; // String | 
 
 try {
-    final result = api_instance.deleteWorldPropertyTrespassed(userId);
+    final result = api_instance.deleteWorldPropertyTrespassed(userId, place);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->deleteWorldPropertyTrespassed: $e\n');
@@ -6252,6 +6569,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **userId** | **String**|  | 
+ **place** | **String**|  | 
 
 ### Return type
 
@@ -8427,7 +8745,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getWorldGamePackageStat**
-> GetWorldGamePackageStatResponse getWorldGamePackageStat(id)
+> GetWorldGamePackageStatResponse getWorldGamePackageStat(id, days)
 
 Play stats for one of your Classic games: 30-day totals, the daily series the launcher ranks on (uniques, sessions, playtime, first-play bounces, D1/D7/D28), its ranking score, test impressions and players right now. ?days=1-90.
 
@@ -8443,9 +8761,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final days = 8.14; // num | 
 
 try {
-    final result = api_instance.getWorldGamePackageStat(id);
+    final result = api_instance.getWorldGamePackageStat(id, days);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->getWorldGamePackageStat: $e\n');
@@ -8457,6 +8776,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **days** | **num**|  | [optional] 
 
 ### Return type
 
@@ -8521,7 +8841,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getWorldGameTemplate**
-> GetWorldGameTemplateResponse getWorldGameTemplate(kind)
+> GetWorldGameTemplateResponse getWorldGameTemplate(kind, id, name)
 
 A fresh game package from a template (table, arena, object; collection is an NFT capability declaration), as { path, base64 } files: the world-kit init, for an agent with no local kit. ?id=my-game&name=My Game.
 
@@ -8537,9 +8857,11 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final kind = kind_example; // String | 
+final id = id_example; // String | 
+final name = name_example; // String | 
 
 try {
-    final result = api_instance.getWorldGameTemplate(kind);
+    final result = api_instance.getWorldGameTemplate(kind, id, name);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->getWorldGameTemplate: $e\n');
@@ -8551,6 +8873,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **kind** | **String**|  | 
+ **id** | **String**|  | [optional] 
+ **name** | **String**|  | [optional] 
 
 ### Return type
 
@@ -9974,6 +10298,104 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **getWorldStand**
+> GetWorldStandResponse getWorldStand(kind, id, storefrontId)
+
+The stands of one of your places: kind plot (the showroom standing on it; none = no stands) or showroom. Same fields as /api/v1/world/stands/shop.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = WorldApi();
+final kind = kind_example; // String | 
+final id = id_example; // String | 
+final storefrontId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | Which store (else X-Storefront-Id, else your default store).
+
+try {
+    final result = api_instance.getWorldStand(kind, id, storefrontId);
+    print(result);
+} catch (e) {
+    print('Exception when calling WorldApi->getWorldStand: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **String**|  | 
+ **id** | **String**|  | 
+ **storefrontId** | **String**| Which store (else X-Storefront-Id, else your default store). | [optional] 
+
+### Return type
+
+**GetWorldStandResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getWorldStandShop**
+> GetWorldStandResponse getWorldStandShop(storefrontId)
+
+The stands of your shop (its primary showroom's visible fixtures, in order): index (what a drop's world.boothSpotIndex stores), name, display, units and capacity, whether another of your drops already stands there (takenBy) and priceCents (null: your own place costs nothing extra).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = WorldApi();
+final storefrontId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | Which store (else X-Storefront-Id, else your default store).
+
+try {
+    final result = api_instance.getWorldStandShop(storefrontId);
+    print(result);
+} catch (e) {
+    print('Exception when calling WorldApi->getWorldStandShop: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **storefrontId** | **String**| Which store (else X-Storefront-Id, else your default store). | [optional] 
+
+### Return type
+
+**GetWorldStandResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **getWorldStreetFund**
 > GetWorldStreetFundResponse getWorldStreetFund(slug)
 
@@ -10024,7 +10446,7 @@ Name | Type | Description  | Notes
 # **getWorldStreetOwned**
 > GetWorldStreetOwnedResponse getWorldStreetOwned(id)
 
-A street you own: tenants, applications, upkeep, look, fund.
+A street your store owns: tenants, applications, upkeep, look, fund, and the owning `store`.
 
 ### Example
 ```dart
@@ -10206,7 +10628,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getWorldVenueQuote**
-> GetWorldVenueQuoteResponse getWorldVenueQuote(id)
+> GetWorldVenueQuoteResponse getWorldVenueQuote(id, startsOn, endsOn)
 
 What a hall costs for those days (startsOn, endsOn), the full-refund date, and whether it is free.
 
@@ -10222,9 +10644,11 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final startsOn = startsOn_example; // String | 
+final endsOn = endsOn_example; // String | 
 
 try {
-    final result = api_instance.getWorldVenueQuote(id);
+    final result = api_instance.getWorldVenueQuote(id, startsOn, endsOn);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->getWorldVenueQuote: $e\n');
@@ -10236,6 +10660,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **startsOn** | **String**|  | 
+ **endsOn** | **String**|  | 
 
 ### Return type
 
@@ -10468,7 +10894,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listShowroomItemSearch**
-> ListShowroomItemSearchResponse listShowroomItemSearch(id, storefrontId)
+> ListShowroomItemSearchResponse listShowroomItemSearch(id, storefrontId, q, brand, category, condition, listed)
 
 Search this store's in-stock items (title, brand, SKU) to put on a fixture or in a window slot; each with listed / passport / multi_unit badges.
 
@@ -10485,9 +10911,14 @@ import 'package:crossly/api.dart';
 final api_instance = WorldApi();
 final id = id_example; // String | 
 final storefrontId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | Which store (else X-Storefront-Id, else your default store).
+final q = q_example; // String | 
+final brand = brand_example; // String | 
+final category = category_example; // String | 
+final condition = condition_example; // String | 
+final listed = listed_example; // String | 
 
 try {
-    final result = api_instance.listShowroomItemSearch(id, storefrontId);
+    final result = api_instance.listShowroomItemSearch(id, storefrontId, q, brand, category, condition, listed);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->listShowroomItemSearch: $e\n');
@@ -10500,6 +10931,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
  **storefrontId** | **String**| Which store (else X-Storefront-Id, else your default store). | [optional] 
+ **q** | **String**|  | [optional] 
+ **brand** | **String**|  | [optional] 
+ **category** | **String**|  | [optional] 
+ **condition** | **String**|  | [optional] 
+ **listed** | **String**|  | [optional] 
 
 ### Return type
 
@@ -10654,7 +11090,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listSpatialSceneWarehouseUnplaced**
-> ListSpatialSceneWarehouseUnplacedResponse listSpatialSceneWarehouseUnplaced(id)
+> ListSpatialSceneWarehouseUnplacedResponse listSpatialSceneWarehouseUnplaced(id, q, limit)
 
 Stock not yet on a shelf in a warehouse room you can arrange (q filters by title).
 
@@ -10670,9 +11106,11 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final q = q_example; // String | 
+final limit = 8.14; // num | 
 
 try {
-    final result = api_instance.listSpatialSceneWarehouseUnplaced(id);
+    final result = api_instance.listSpatialSceneWarehouseUnplaced(id, q, limit);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->listSpatialSceneWarehouseUnplaced: $e\n');
@@ -10684,6 +11122,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **q** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 
@@ -11192,7 +11632,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWorldConventionMessages**
-> ListWorldConventionMessagesResponse listWorldConventionMessages(id)
+> ListWorldConventionMessagesResponse listWorldConventionMessages(id, with_)
 
 Convention messages you may read: the organiser all of them (?with=<userId> for one seller), an exhibitor theirs and the broadcasts.
 
@@ -11208,9 +11648,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final with_ = with__example; // String | 
 
 try {
-    final result = api_instance.listWorldConventionMessages(id);
+    final result = api_instance.listWorldConventionMessages(id, with_);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->listWorldConventionMessages: $e\n');
@@ -11222,6 +11663,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **with_** | **String**|  | [optional] 
 
 ### Return type
 
@@ -11593,7 +12035,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWorldDecorMarket**
-> ListWorldDecorMarketResponse listWorldDecorMarket()
+> ListWorldDecorMarketResponse listWorldDecorMarket(pair)
 
 Decor copies other people are reselling (asks in COSM); optional pair filter. Read only: listing and buying stay on crossly.net.
 
@@ -11608,9 +12050,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final pair = pair_example; // String | 
 
 try {
-    final result = api_instance.listWorldDecorMarket();
+    final result = api_instance.listWorldDecorMarket(pair);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->listWorldDecorMarket: $e\n');
@@ -11618,7 +12061,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **pair** | **String**|  | [optional] 
 
 ### Return type
 
@@ -12289,7 +12735,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWorldJobBoard**
-> ListWorldJobBoardResponse listWorldJobBoard()
+> ListWorldJobBoardResponse listWorldJobBoard(role, rail, basis, place, minPayCents, minEmployerRep, after, before, q, sort, limit)
 
 The public Job Board, filterable.
 
@@ -12304,9 +12750,20 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final role = role_example; // String | 
+final rail = rail_example; // String | 
+final basis = basis_example; // String | 
+final place = place_example; // String | 
+final minPayCents = 8.14; // num | 
+final minEmployerRep = 8.14; // num | 
+final after = after_example; // String | 
+final before = before_example; // String | 
+final q = q_example; // String | 
+final sort = sort_example; // String | 
+final limit = 8.14; // num | 
 
 try {
-    final result = api_instance.listWorldJobBoard();
+    final result = api_instance.listWorldJobBoard(role, rail, basis, place, minPayCents, minEmployerRep, after, before, q, sort, limit);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->listWorldJobBoard: $e\n');
@@ -12314,7 +12771,20 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **role** | **String**|  | [optional] 
+ **rail** | **String**|  | [optional] 
+ **basis** | **String**|  | [optional] 
+ **place** | **String**|  | [optional] 
+ **minPayCents** | **num**|  | [optional] 
+ **minEmployerRep** | **num**|  | [optional] 
+ **after** | **String**|  | [optional] 
+ **before** | **String**|  | [optional] 
+ **q** | **String**|  | [optional] 
+ **sort** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 
@@ -12375,7 +12845,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWorldMarket**
-> ListWorldMarketResponse listWorldMarket()
+> ListWorldMarketResponse listWorldMarket(kind, mode, street, theme, minPrice, maxPrice, size, traffic, sort, offset, limit)
 
 Plots and streets for sale or rent in the Worlds Market.
 
@@ -12390,9 +12860,20 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final kind = kind_example; // String | 
+final mode = mode_example; // String | 
+final street = street_example; // String | 
+final theme = theme_example; // String | 
+final minPrice = 8.14; // num | 
+final maxPrice = 8.14; // num | 
+final size = size_example; // String | 
+final traffic = traffic_example; // String | 
+final sort = sort_example; // String | 
+final offset = 8.14; // num | 
+final limit = 8.14; // num | 
 
 try {
-    final result = api_instance.listWorldMarket();
+    final result = api_instance.listWorldMarket(kind, mode, street, theme, minPrice, maxPrice, size, traffic, sort, offset, limit);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->listWorldMarket: $e\n');
@@ -12400,7 +12881,20 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **String**|  | [optional] 
+ **mode** | **String**|  | [optional] 
+ **street** | **String**|  | [optional] 
+ **theme** | **String**|  | [optional] 
+ **minPrice** | **num**|  | [optional] 
+ **maxPrice** | **num**|  | [optional] 
+ **size** | **String**|  | [optional] 
+ **traffic** | **String**|  | [optional] 
+ **sort** | **String**|  | [optional] 
+ **offset** | **num**|  | [optional] 
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 
@@ -12837,7 +13331,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWorldPromoted**
-> ListWorldPromotedResponse listWorldPromoted()
+> ListWorldPromotedResponse listWorldPromoted(kind, limit)
 
 Promoted places in Crossly World: boosted showrooms and conventions (Sponsored, labelled \"Promoted\"), with the token to send when one is opened.
 
@@ -12852,9 +13346,11 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final kind = kind_example; // String | 
+final limit = 8.14; // num | 
 
 try {
-    final result = api_instance.listWorldPromoted();
+    final result = api_instance.listWorldPromoted(kind, limit);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->listWorldPromoted: $e\n');
@@ -12862,7 +13358,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 
@@ -13052,7 +13552,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWorldProvenance**
-> ListWorldProvenanceResponse listWorldProvenance()
+> ListWorldProvenanceResponse listWorldProvenance(listingIds)
 
 Provenance trails: where in Crossly World your purchases were found, newest first (optionally ?listingIds=a,b -- platform listing ids). data: [{ platformListingId, slug (the listing public slug), kind (room | window | stall | space | drop | auction | worn | agent), place (its name, or null when gone), at, line -- e.g. \"Found at The Sneaker Vault, Oct 2026\" }]. Yours only.
 
@@ -13067,9 +13567,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final listingIds = listingIds_example; // String | 
 
 try {
-    final result = api_instance.listWorldProvenance();
+    final result = api_instance.listWorldProvenance(listingIds);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->listWorldProvenance: $e\n');
@@ -13077,7 +13578,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **listingIds** | **String**|  | [optional] 
 
 ### Return type
 
@@ -13271,7 +13775,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWorldSpaces**
-> ListWorldSpacesResponse listWorldSpaces()
+> ListWorldSpacesResponse listWorldSpaces(venue)
 
 The Spaces directory: seller-hosted clubs with a venue, members and events (optional venue filter).
 
@@ -13286,9 +13790,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final venue = venue_example; // String | 
 
 try {
-    final result = api_instance.listWorldSpaces();
+    final result = api_instance.listWorldSpaces(venue);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->listWorldSpaces: $e\n');
@@ -13296,7 +13801,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **venue** | **String**|  | [optional] 
 
 ### Return type
 
@@ -13314,7 +13822,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWorldStaffApplicants**
-> ListWorldStaffApplicantsResponse listWorldStaffApplicants()
+> ListWorldStaffApplicantsResponse listWorldStaffApplicants(postingId)
 
 Who applied to your postings, with their worker reputation.
 
@@ -13329,9 +13837,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final postingId = postingId_example; // String | 
 
 try {
-    final result = api_instance.listWorldStaffApplicants();
+    final result = api_instance.listWorldStaffApplicants(postingId);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->listWorldStaffApplicants: $e\n');
@@ -13339,7 +13848,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **postingId** | **String**|  | [optional] 
 
 ### Return type
 
@@ -13701,7 +14213,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWorldVenues**
-> ListWorldVenuesResponse listWorldVenues()
+> ListWorldVenuesResponse listWorldVenues(from, to)
 
 The Convention Center halls for rent: size, floor, booths, price per day, and the days already taken (from, to).
 
@@ -13716,9 +14228,11 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final from = from_example; // String | 
+final to = to_example; // String | 
 
 try {
-    final result = api_instance.listWorldVenues();
+    final result = api_instance.listWorldVenues(from, to);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->listWorldVenues: $e\n');
@@ -13726,7 +14240,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **String**|  | [optional] 
+ **to** | **String**|  | [optional] 
 
 ### Return type
 
@@ -13744,7 +14262,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateShowroom**
-> UpdateShowroomResponse updateShowroom(storefrontId)
+> UpdateShowroomResponse updateShowroom(updateShowroomRequest, storefrontId)
 
 Replace the whole showroom layout (room, fixtures, placements, settings). Validated as a whole: every item must be this store's, every pin must fit its fixture, no two pins share a slot. Send If-Match (or expectedVersion) to refuse with 409 version_conflict if it changed meanwhile.
 
@@ -13759,10 +14277,11 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final updateShowroomRequest = UpdateShowroomRequest(); // UpdateShowroomRequest | 
 final storefrontId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | Which store (else X-Storefront-Id, else your default store).
 
 try {
-    final result = api_instance.updateShowroom(storefrontId);
+    final result = api_instance.updateShowroom(updateShowroomRequest, storefrontId);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateShowroom: $e\n');
@@ -13773,6 +14292,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **updateShowroomRequest** | **UpdateShowroomRequest**|  | 
  **storefrontId** | **String**| Which store (else X-Storefront-Id, else your default store). | [optional] 
 
 ### Return type
@@ -13785,13 +14305,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateShowroom2**
-> UpdateShowroom2Response updateShowroom2(storefrontId)
+> UpdateShowroom2Response updateShowroom2(updateShowroom2Request, storefrontId)
 
 Apply showroom ops in order, all or nothing: place, move, remove, fill (from a category / tag / brand / collection / search, in price, age, value or title order), sort, clear, add_fixture, update_fixture, remove_fixture, set_room, set_settings. Idempotent; refusals name the op (details.opIndex) with codes slot_occupied, item_not_in_store, fixture_capacity, unknown_fixture, unknown_display, version_conflict.
 
@@ -13806,10 +14326,11 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final updateShowroom2Request = UpdateShowroom2Request(); // UpdateShowroom2Request | 
 final storefrontId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | Which store (else X-Storefront-Id, else your default store).
 
 try {
-    final result = api_instance.updateShowroom2(storefrontId);
+    final result = api_instance.updateShowroom2(updateShowroom2Request, storefrontId);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateShowroom2: $e\n');
@@ -13820,6 +14341,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **updateShowroom2Request** | **UpdateShowroom2Request**|  | 
  **storefrontId** | **String**| Which store (else X-Storefront-Id, else your default store). | [optional] 
 
 ### Return type
@@ -13832,13 +14354,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateShowroom3**
-> UpdateShowroom2Response updateShowroom3(id, storefrontId)
+> UpdateShowroom2Response updateShowroom3(id, updateShowroom2Request, storefrontId)
 
 Apply ops to one showroom in order, all or nothing (the same ops as PATCH /api/v1/showroom).
 
@@ -13854,10 +14376,11 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final updateShowroom2Request = UpdateShowroom2Request(); // UpdateShowroom2Request | 
 final storefrontId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | Which store (else X-Storefront-Id, else your default store).
 
 try {
-    final result = api_instance.updateShowroom3(id, storefrontId);
+    final result = api_instance.updateShowroom3(id, updateShowroom2Request, storefrontId);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateShowroom3: $e\n');
@@ -13869,6 +14392,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateShowroom2Request** | **UpdateShowroom2Request**|  | 
  **storefrontId** | **String**| Which store (else X-Storefront-Id, else your default store). | [optional] 
 
 ### Return type
@@ -13881,13 +14405,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateShowroomById**
-> UpdateShowroomResponse updateShowroomById(id, storefrontId)
+> UpdateShowroomResponse updateShowroomById(id, updateShowroomRequest, storefrontId)
 
 Replace one showroom's whole layout. If-Match (or expectedVersion) refuses with 409 version_conflict on a concurrent edit.
 
@@ -13903,10 +14427,11 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final updateShowroomRequest = UpdateShowroomRequest(); // UpdateShowroomRequest | 
 final storefrontId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | Which store (else X-Storefront-Id, else your default store).
 
 try {
-    final result = api_instance.updateShowroomById(id, storefrontId);
+    final result = api_instance.updateShowroomById(id, updateShowroomRequest, storefrontId);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateShowroomById: $e\n');
@@ -13918,6 +14443,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateShowroomRequest** | **UpdateShowroomRequest**|  | 
  **storefrontId** | **String**| Which store (else X-Storefront-Id, else your default store). | [optional] 
 
 ### Return type
@@ -13930,7 +14456,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -13983,7 +14509,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateSpatialSceneNode**
-> UpdateSpatialSceneNodeResponse updateSpatialSceneNode(id, nodeId)
+> UpdateSpatialSceneNodeResponse updateSpatialSceneNode(id, nodeId, updateSpatialSceneNodeRequest)
 
 Move a rack in one of your warehouse rooms (position in metres).
 
@@ -14000,9 +14526,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldApi();
 final id = id_example; // String | 
 final nodeId = nodeId_example; // String | 
+final updateSpatialSceneNodeRequest = UpdateSpatialSceneNodeRequest(); // UpdateSpatialSceneNodeRequest | 
 
 try {
-    final result = api_instance.updateSpatialSceneNode(id, nodeId);
+    final result = api_instance.updateSpatialSceneNode(id, nodeId, updateSpatialSceneNodeRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateSpatialSceneNode: $e\n');
@@ -14015,6 +14542,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
  **nodeId** | **String**|  | 
+ **updateSpatialSceneNodeRequest** | **UpdateSpatialSceneNodeRequest**|  | 
 
 ### Return type
 
@@ -14026,13 +14554,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateSpatialSceneSetting**
-> SpatialSceneResponse updateSpatialSceneSetting(id)
+> SpatialSceneResponse updateSpatialSceneSetting(id, updateSpatialSceneSettingRequest)
 
 How one of your rooms is laid out and lit: grouping and sort keys, theme, overlay and the arrival camera. Cosmetics and the shop layout have their own writers.
 
@@ -14048,9 +14576,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final updateSpatialSceneSettingRequest = UpdateSpatialSceneSettingRequest(); // UpdateSpatialSceneSettingRequest | 
 
 try {
-    final result = api_instance.updateSpatialSceneSetting(id);
+    final result = api_instance.updateSpatialSceneSetting(id, updateSpatialSceneSettingRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateSpatialSceneSetting: $e\n');
@@ -14062,6 +14591,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateSpatialSceneSettingRequest** | **UpdateSpatialSceneSettingRequest**|  | [optional] 
 
 ### Return type
 
@@ -14073,13 +14603,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateSpatialSceneShopLayout**
-> UpdateSpatialSceneShopLayoutResponse updateSpatialSceneShopLayout(id)
+> UpdateSpatialSceneShopLayoutResponse updateSpatialSceneShopLayout(id, updateSpatialSceneShopLayoutRequest)
 
 Save your shop room's sections and displays (validated server-side; the response is the stored layout).
 
@@ -14095,9 +14625,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final updateSpatialSceneShopLayoutRequest = UpdateSpatialSceneShopLayoutRequest(); // UpdateSpatialSceneShopLayoutRequest | 
 
 try {
-    final result = api_instance.updateSpatialSceneShopLayout(id);
+    final result = api_instance.updateSpatialSceneShopLayout(id, updateSpatialSceneShopLayoutRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateSpatialSceneShopLayout: $e\n');
@@ -14109,6 +14640,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateSpatialSceneShopLayoutRequest** | **UpdateSpatialSceneShopLayoutRequest**|  | 
 
 ### Return type
 
@@ -14120,13 +14652,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateSpatialSceneWindow**
-> UpdateSpatialSceneWindowResponse updateSpatialSceneWindow(id)
+> UpdateSpatialSceneWindowResponse updateSpatialSceneWindow(id, updateBrandDropListingRequest)
 
 Choose up to three of your live Crossly listings for the street window of your shop, in slot order. Picks that sell drop out and the newest fill in; an empty list goes back to newest first.
 
@@ -14142,9 +14674,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final updateBrandDropListingRequest = UpdateBrandDropListingRequest(); // UpdateBrandDropListingRequest | 
 
 try {
-    final result = api_instance.updateSpatialSceneWindow(id);
+    final result = api_instance.updateSpatialSceneWindow(id, updateBrandDropListingRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateSpatialSceneWindow: $e\n');
@@ -14156,6 +14689,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateBrandDropListingRequest** | **UpdateBrandDropListingRequest**|  | 
 
 ### Return type
 
@@ -14167,7 +14701,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -14220,7 +14754,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateSpatialStreetOwned**
-> SpatialStreetResponse updateSpatialStreetOwned(id)
+> SpatialStreetResponse updateSpatialStreetOwned(id, updateSpatialStreetOwnedRequest)
 
 Who may open a shop on a street you own (open, apply or invite).
 
@@ -14236,9 +14770,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final updateSpatialStreetOwnedRequest = UpdateSpatialStreetOwnedRequest(); // UpdateSpatialStreetOwnedRequest | 
 
 try {
-    final result = api_instance.updateSpatialStreetOwned(id);
+    final result = api_instance.updateSpatialStreetOwned(id, updateSpatialStreetOwnedRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateSpatialStreetOwned: $e\n');
@@ -14250,6 +14785,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateSpatialStreetOwnedRequest** | **UpdateSpatialStreetOwnedRequest**|  | 
 
 ### Return type
 
@@ -14261,13 +14797,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldAttendant**
-> UpdateWorldAttendantResponse updateWorldAttendant()
+> UpdateWorldAttendantResponse updateWorldAttendant(updateWorldAttendantRequest)
 
 Create or replace your AI attendant (BYOK: switching it on needs your AI key).
 
@@ -14282,9 +14818,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final updateWorldAttendantRequest = UpdateWorldAttendantRequest(); // UpdateWorldAttendantRequest | 
 
 try {
-    final result = api_instance.updateWorldAttendant();
+    final result = api_instance.updateWorldAttendant(updateWorldAttendantRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateWorldAttendant: $e\n');
@@ -14292,7 +14829,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldAttendantRequest** | **UpdateWorldAttendantRequest**|  | 
 
 ### Return type
 
@@ -14304,13 +14844,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldAvatarIdentity**
-> UpdateWorldAvatarIdentityResponse updateWorldAvatarIdentity()
+> UpdateWorldAvatarIdentityResponse updateWorldAvatarIdentity(updateWorldAvatarIdentityRequest)
 
 Choose named or anonymous. Rooms you are already in keep the old answer until you rejoin.
 
@@ -14325,9 +14865,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final updateWorldAvatarIdentityRequest = UpdateWorldAvatarIdentityRequest(); // UpdateWorldAvatarIdentityRequest | 
 
 try {
-    final result = api_instance.updateWorldAvatarIdentity();
+    final result = api_instance.updateWorldAvatarIdentity(updateWorldAvatarIdentityRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateWorldAvatarIdentity: $e\n');
@@ -14335,7 +14876,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldAvatarIdentityRequest** | **UpdateWorldAvatarIdentityRequest**|  | [optional] 
 
 ### Return type
 
@@ -14347,13 +14891,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldAvatarLook**
-> UpdateWorldAvatarLookResponse updateWorldAvatarLook()
+> UpdateWorldAvatarLookResponse updateWorldAvatarLook(updateWorldAvatarLookRequest)
 
 Save your world look to the account, so every device starts from it. look: null stays anonymous. appearance.outfit = { top, outer, bottom, shoes, hat } picks the basic outfit (GET /v1/world/avatar/basics).
 
@@ -14368,9 +14912,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final updateWorldAvatarLookRequest = UpdateWorldAvatarLookRequest(); // UpdateWorldAvatarLookRequest | 
 
 try {
-    final result = api_instance.updateWorldAvatarLook();
+    final result = api_instance.updateWorldAvatarLook(updateWorldAvatarLookRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateWorldAvatarLook: $e\n');
@@ -14378,7 +14923,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldAvatarLookRequest** | **UpdateWorldAvatarLookRequest**|  | [optional] 
 
 ### Return type
 
@@ -14390,7 +14938,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -14439,7 +14987,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldCapabilityWear**
-> GetWorldCapabilityWearResponse updateWorldCapabilityWear()
+> GetWorldCapabilityWearResponse updateWorldCapabilityWear(updateWorldCapabilityWearRequest)
 
 Wear a held token on an avatar slot (refId from GET /v1/world/capabilities), or pass refId null to take it off. Its collection must declare a wear capability for that slot.
 
@@ -14454,9 +15002,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final updateWorldCapabilityWearRequest = UpdateWorldCapabilityWearRequest(); // UpdateWorldCapabilityWearRequest | 
 
 try {
-    final result = api_instance.updateWorldCapabilityWear();
+    final result = api_instance.updateWorldCapabilityWear(updateWorldCapabilityWearRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateWorldCapabilityWear: $e\n');
@@ -14464,7 +15013,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldCapabilityWearRequest** | **UpdateWorldCapabilityWearRequest**|  | [optional] 
 
 ### Return type
 
@@ -14476,7 +15028,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -14531,7 +15083,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldControl**
-> GetWorldControlResponse updateWorldControl()
+> GetWorldControlResponse updateWorldControl(updateWorldControlRequest)
 
 Save your world controls settings to the account (any subset of prefs; out-of-range values take the default) and/or mark the controls tutorial seen.
 
@@ -14546,9 +15098,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final updateWorldControlRequest = UpdateWorldControlRequest(); // UpdateWorldControlRequest | 
 
 try {
-    final result = api_instance.updateWorldControl();
+    final result = api_instance.updateWorldControl(updateWorldControlRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateWorldControl: $e\n');
@@ -14556,7 +15109,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldControlRequest** | **UpdateWorldControlRequest**|  | [optional] 
 
 ### Return type
 
@@ -14568,13 +15124,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldConventionHall**
-> UpdateWorldConventionHallResponse updateWorldConventionHall(id)
+> UpdateWorldConventionHallResponse updateWorldConventionHall(id, updateWorldConventionHallRequest)
 
 Save the hall design: { doc, expectedVersion }. Refused on overlaps, narrow aisles, too many booths or a booth with a seller removed.
 
@@ -14590,9 +15146,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final updateWorldConventionHallRequest = UpdateWorldConventionHallRequest(); // UpdateWorldConventionHallRequest | 
 
 try {
-    final result = api_instance.updateWorldConventionHall(id);
+    final result = api_instance.updateWorldConventionHall(id, updateWorldConventionHallRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateWorldConventionHall: $e\n');
@@ -14604,6 +15161,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateWorldConventionHallRequest** | **UpdateWorldConventionHallRequest**|  | [optional] 
 
 ### Return type
 
@@ -14615,13 +15173,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldConventionMyBooth**
-> UpdateWorldConventionMyBoothResponse updateWorldConventionMyBooth(id)
+> UpdateWorldConventionMyBoothResponse updateWorldConventionMyBooth(id, updateBrandDropListingRequest)
 
 Pick what your booth shows: { listingIds } — any of your live listings, up to the tier’s capacity.
 
@@ -14637,9 +15195,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final updateBrandDropListingRequest = UpdateBrandDropListingRequest(); // UpdateBrandDropListingRequest | 
 
 try {
-    final result = api_instance.updateWorldConventionMyBooth(id);
+    final result = api_instance.updateWorldConventionMyBooth(id, updateBrandDropListingRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateWorldConventionMyBooth: $e\n');
@@ -14651,6 +15210,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateBrandDropListingRequest** | **UpdateBrandDropListingRequest**|  | [optional] 
 
 ### Return type
 
@@ -14662,13 +15222,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldConventionStatus**
-> UpdateWorldConventionStatusResponse updateWorldConventionStatus(id)
+> UpdateWorldConventionStatusResponse updateWorldConventionStatus(id, updateWorldConventionStatusRequest)
 
 Open, start, end or cancel a convention you host.
 
@@ -14684,9 +15244,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final updateWorldConventionStatusRequest = UpdateWorldConventionStatusRequest(); // UpdateWorldConventionStatusRequest | 
 
 try {
-    final result = api_instance.updateWorldConventionStatus(id);
+    final result = api_instance.updateWorldConventionStatus(id, updateWorldConventionStatusRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateWorldConventionStatus: $e\n');
@@ -14698,6 +15259,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateWorldConventionStatusRequest** | **UpdateWorldConventionStatusRequest**|  | [optional] 
 
 ### Return type
 
@@ -14709,13 +15271,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldCosmDesignChainAutoUnlock**
-> CreateCosmDesignerChainAutoUnlockResponse updateWorldCosmDesignChainAutoUnlock(id)
+> CreateCosmDesignerChainAutoUnlockResponse updateWorldCosmDesignChainAutoUnlock(id, enabledRequest)
 
 Opt one of your COSM designs in or out of the free chain unlock it earns when popular (on by default). Answers its popularity.
 
@@ -14731,9 +15293,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final enabledRequest = EnabledRequest(); // EnabledRequest | 
 
 try {
-    final result = api_instance.updateWorldCosmDesignChainAutoUnlock(id);
+    final result = api_instance.updateWorldCosmDesignChainAutoUnlock(id, enabledRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateWorldCosmDesignChainAutoUnlock: $e\n');
@@ -14745,6 +15308,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **enabledRequest** | **EnabledRequest**|  | [optional] 
 
 ### Return type
 
@@ -14756,7 +15320,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -14809,7 +15373,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldFitValueShare**
-> UpdateWorldFitValueShareResponse updateWorldFitValueShare()
+> UpdateWorldFitValueShareResponse updateWorldFitValueShare(updateWorldFitValueShareRequest)
 
 Whether people in a room can see what your outfit is worth.
 
@@ -14824,9 +15388,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final updateWorldFitValueShareRequest = UpdateWorldFitValueShareRequest(); // UpdateWorldFitValueShareRequest | 
 
 try {
-    final result = api_instance.updateWorldFitValueShare();
+    final result = api_instance.updateWorldFitValueShare(updateWorldFitValueShareRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateWorldFitValueShare: $e\n');
@@ -14834,7 +15399,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldFitValueShareRequest** | **UpdateWorldFitValueShareRequest**|  | [optional] 
 
 ### Return type
 
@@ -14846,13 +15414,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldHome**
-> WorldHomeResponse updateWorldHome()
+> WorldHomeResponse updateWorldHome(updateWorldHomeRequest)
 
 Your home: privacy (open, friends, private), theme, and wall, floor and mood decor you hold.
 
@@ -14867,9 +15435,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final updateWorldHomeRequest = UpdateWorldHomeRequest(); // UpdateWorldHomeRequest | 
 
 try {
-    final result = api_instance.updateWorldHome();
+    final result = api_instance.updateWorldHome(updateWorldHomeRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateWorldHome: $e\n');
@@ -14877,7 +15446,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldHomeRequest** | **UpdateWorldHomeRequest**|  | [optional] 
 
 ### Return type
 
@@ -14889,7 +15461,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -14942,7 +15514,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldHomeLayout**
-> WorldHomeResponse updateWorldHomeLayout()
+> WorldHomeResponse updateWorldHomeLayout(updateWorldHomeLayoutRequest)
 
 Arrange your home: the full layout (up to 200 pieces you own), validated server-side.
 
@@ -14957,9 +15529,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldApi();
+final updateWorldHomeLayoutRequest = UpdateWorldHomeLayoutRequest(); // UpdateWorldHomeLayoutRequest | 
 
 try {
-    final result = api_instance.updateWorldHomeLayout();
+    final result = api_instance.updateWorldHomeLayout(updateWorldHomeLayoutRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateWorldHomeLayout: $e\n');
@@ -14967,7 +15540,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldHomeLayoutRequest** | **UpdateWorldHomeLayoutRequest**|  | [optional] 
 
 ### Return type
 
@@ -14979,13 +15555,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldHomeLayoutBySlug**
-> WorldHomeResponse updateWorldHomeLayoutBySlug(slug)
+> WorldHomeResponse updateWorldHomeLayoutBySlug(slug, updateWorldHomeLayoutRequest)
 
 Rearrange a home you co-build (never adding the owner bought pieces).
 
@@ -15001,9 +15577,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final slug = slug_example; // String | 
+final updateWorldHomeLayoutRequest = UpdateWorldHomeLayoutRequest(); // UpdateWorldHomeLayoutRequest | 
 
 try {
-    final result = api_instance.updateWorldHomeLayoutBySlug(slug);
+    final result = api_instance.updateWorldHomeLayoutBySlug(slug, updateWorldHomeLayoutRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateWorldHomeLayoutBySlug: $e\n');
@@ -15015,6 +15592,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  | 
+ **updateWorldHomeLayoutRequest** | **UpdateWorldHomeLayoutRequest**|  | [optional] 
 
 ### Return type
 
@@ -15026,13 +15604,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldInteractiveDesignDraft**
-> UpdateWorldInteractiveDesignDraftResponse updateWorldInteractiveDesignDraft(id)
+> UpdateWorldInteractiveDesignDraftResponse updateWorldInteractiveDesignDraft(id, updateWorldInteractiveDesignDraftRequest)
 
 Save the draft MML source (up to 64 KB); the response carries its static check.
 
@@ -15048,9 +15626,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final updateWorldInteractiveDesignDraftRequest = UpdateWorldInteractiveDesignDraftRequest(); // UpdateWorldInteractiveDesignDraftRequest | 
 
 try {
-    final result = api_instance.updateWorldInteractiveDesignDraft(id);
+    final result = api_instance.updateWorldInteractiveDesignDraft(id, updateWorldInteractiveDesignDraftRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateWorldInteractiveDesignDraft: $e\n');
@@ -15062,6 +15641,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateWorldInteractiveDesignDraftRequest** | **UpdateWorldInteractiveDesignDraftRequest**|  | [optional] 
 
 ### Return type
 
@@ -15073,13 +15653,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldListingHoldersOnly**
-> UpdateWorldListingHoldersOnlyResponse updateWorldListingHoldersOnly(id)
+> UpdateWorldListingHoldersOnlyResponse updateWorldListingHoldersOnly(id, enabledRequest)
 
 Reserve one of your listings for holders of a collection you declared a holders_only perk for (or release it). Checkout refuses anybody else.
 
@@ -15095,9 +15675,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final enabledRequest = EnabledRequest(); // EnabledRequest | 
 
 try {
-    final result = api_instance.updateWorldListingHoldersOnly(id);
+    final result = api_instance.updateWorldListingHoldersOnly(id, enabledRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateWorldListingHoldersOnly: $e\n');
@@ -15109,6 +15690,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **enabledRequest** | **EnabledRequest**|  | [optional] 
 
 ### Return type
 
@@ -15120,7 +15702,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -15222,7 +15804,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldPropertyPlotPhoto**
-> UpdateWorldPropertyPlotPhotoResponse updateWorldPropertyPlotPhoto(plotId)
+> UpdateWorldPropertyPlotPhotoResponse updateWorldPropertyPlotPhoto(plotId, updateWorldPropertyPlotPhotoRequest)
 
 Store a plot's photo: an image of its frontage you uploaded through POST .../photo/upload-url, a render (buildKey must be the plot's current one) or an in-world capture.
 
@@ -15238,9 +15820,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final plotId = plotId_example; // String | 
+final updateWorldPropertyPlotPhotoRequest = UpdateWorldPropertyPlotPhotoRequest(); // UpdateWorldPropertyPlotPhotoRequest | 
 
 try {
-    final result = api_instance.updateWorldPropertyPlotPhoto(plotId);
+    final result = api_instance.updateWorldPropertyPlotPhoto(plotId, updateWorldPropertyPlotPhotoRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateWorldPropertyPlotPhoto: $e\n');
@@ -15252,6 +15835,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **plotId** | **String**|  | 
+ **updateWorldPropertyPlotPhotoRequest** | **UpdateWorldPropertyPlotPhotoRequest**|  | 
 
 ### Return type
 
@@ -15263,13 +15847,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldPropertyRenting**
-> UpdateWorldPropertyRentingResponse updateWorldPropertyRenting(leaseId)
+> UpdateWorldPropertyRentingResponse updateWorldPropertyRenting(leaseId, updateWorldPropertyRentingRequest)
 
 Turn weekly autopay on or off (card leases).
 
@@ -15285,9 +15869,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final leaseId = leaseId_example; // String | 
+final updateWorldPropertyRentingRequest = UpdateWorldPropertyRentingRequest(); // UpdateWorldPropertyRentingRequest | 
 
 try {
-    final result = api_instance.updateWorldPropertyRenting(leaseId);
+    final result = api_instance.updateWorldPropertyRenting(leaseId, updateWorldPropertyRentingRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateWorldPropertyRenting: $e\n');
@@ -15299,6 +15884,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **leaseId** | **String**|  | 
+ **updateWorldPropertyRentingRequest** | **UpdateWorldPropertyRentingRequest**|  | 
 
 ### Return type
 
@@ -15310,7 +15896,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -15410,7 +15996,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldSpace**
-> UpdateWorldSpaceResponse updateWorldSpace(slug)
+> UpdateWorldSpaceResponse updateWorldSpace(slug, updateWorldSpaceRequest)
 
 As host, change a Space name, about or membership.
 
@@ -15426,9 +16012,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final slug = slug_example; // String | 
+final updateWorldSpaceRequest = UpdateWorldSpaceRequest(); // UpdateWorldSpaceRequest | 
 
 try {
-    final result = api_instance.updateWorldSpace(slug);
+    final result = api_instance.updateWorldSpace(slug, updateWorldSpaceRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateWorldSpace: $e\n');
@@ -15440,6 +16027,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  | 
+ **updateWorldSpaceRequest** | **UpdateWorldSpaceRequest**|  | 
 
 ### Return type
 
@@ -15451,7 +16039,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -15504,7 +16092,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldStaffPosting**
-> WorldStaffPostingResponse updateWorldStaffPosting(id)
+> WorldStaffPostingResponse updateWorldStaffPosting(id, createWorldStaffPostingRequest)
 
 Replace a posting; its future unstaffed shifts are re-made.
 
@@ -15520,9 +16108,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final createWorldStaffPostingRequest = CreateWorldStaffPostingRequest(); // CreateWorldStaffPostingRequest | 
 
 try {
-    final result = api_instance.updateWorldStaffPosting(id);
+    final result = api_instance.updateWorldStaffPosting(id, createWorldStaffPostingRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateWorldStaffPosting: $e\n');
@@ -15534,6 +16123,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWorldStaffPostingRequest** | **CreateWorldStaffPostingRequest**|  | 
 
 ### Return type
 
@@ -15545,7 +16135,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -15598,9 +16188,9 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldStreetOwnedTheme**
-> UpdateWorldStreetOwnedThemeResponse updateWorldStreetOwnedTheme(id)
+> UpdateWorldStreetOwnedThemeResponse updateWorldStreetOwnedTheme(id, updateWorldStreetOwnedThemeRequest)
 
-Set your street's theme.
+Set your store's street theme.
 
 ### Example
 ```dart
@@ -15614,9 +16204,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldApi();
 final id = id_example; // String | 
+final updateWorldStreetOwnedThemeRequest = UpdateWorldStreetOwnedThemeRequest(); // UpdateWorldStreetOwnedThemeRequest | 
 
 try {
-    final result = api_instance.updateWorldStreetOwnedTheme(id);
+    final result = api_instance.updateWorldStreetOwnedTheme(id, updateWorldStreetOwnedThemeRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldApi->updateWorldStreetOwnedTheme: $e\n');
@@ -15628,6 +16219,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateWorldStreetOwnedThemeRequest** | **UpdateWorldStreetOwnedThemeRequest**|  | 
 
 ### Return type
 
@@ -15639,7 +16231,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

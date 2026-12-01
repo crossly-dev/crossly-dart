@@ -23,6 +23,7 @@ class GetBuyerCatalogListingRentalResponseData {
     @required this.requireApproval,
     @required this.available,
     this.returnPolicy,
+    this.policy,
     this.booked = const [],
     @required this.options,
     this.unitsFree = const {},
@@ -48,6 +49,8 @@ class GetBuyerCatalogListingRentalResponseData {
 
   String returnPolicy;
 
+  GetBuyerCatalogListingRentalResponseDataPolicy policy;
+
   List<GetBuyerCatalogListingRentalResponseDataBooked> booked;
 
   GetBuyerCatalogListingRentalResponseDataOptions options;
@@ -66,6 +69,7 @@ class GetBuyerCatalogListingRentalResponseData {
      other.requireApproval == requireApproval &&
      other.available == available &&
      other.returnPolicy == returnPolicy &&
+     other.policy == policy &&
      other.booked == booked &&
      other.options == options &&
      other.unitsFree == unitsFree;
@@ -83,12 +87,13 @@ class GetBuyerCatalogListingRentalResponseData {
     (requireApproval == null ? 0 : requireApproval.hashCode) +
     (available == null ? 0 : available.hashCode) +
     (returnPolicy == null ? 0 : returnPolicy.hashCode) +
+    (policy == null ? 0 : policy.hashCode) +
     (booked == null ? 0 : booked.hashCode) +
     (options == null ? 0 : options.hashCode) +
     (unitsFree == null ? 0 : unitsFree.hashCode);
 
   @override
-  String toString() => 'GetBuyerCatalogListingRentalResponseData[dailyCents=$dailyCents, weeklyCents=$weeklyCents, depositCents=$depositCents, minDays=$minDays, maxDays=$maxDays, bufferDays=$bufferDays, rentOnly=$rentOnly, requireApproval=$requireApproval, available=$available, returnPolicy=$returnPolicy, booked=$booked, options=$options, unitsFree=$unitsFree]';
+  String toString() => 'GetBuyerCatalogListingRentalResponseData[dailyCents=$dailyCents, weeklyCents=$weeklyCents, depositCents=$depositCents, minDays=$minDays, maxDays=$maxDays, bufferDays=$bufferDays, rentOnly=$rentOnly, requireApproval=$requireApproval, available=$available, returnPolicy=$returnPolicy, policy=$policy, booked=$booked, options=$options, unitsFree=$unitsFree]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -107,6 +112,9 @@ class GetBuyerCatalogListingRentalResponseData {
       json[r'available'] = available;
     if (returnPolicy != null) {
       json[r'returnPolicy'] = returnPolicy;
+    }
+    if (policy != null) {
+      json[r'policy'] = policy;
     }
       json[r'booked'] = booked;
       json[r'options'] = options;
@@ -143,6 +151,7 @@ class GetBuyerCatalogListingRentalResponseData {
         requireApproval: mapValueOfType<bool>(json, r'requireApproval'),
         available: mapValueOfType<bool>(json, r'available'),
         returnPolicy: mapValueOfType<String>(json, r'returnPolicy'),
+        policy: GetBuyerCatalogListingRentalResponseDataPolicy.fromJson(json[r'policy']),
         booked: GetBuyerCatalogListingRentalResponseDataBooked.listFromJson(json[r'booked']),
         options: GetBuyerCatalogListingRentalResponseDataOptions.fromJson(json[r'options']),
         unitsFree: mapValueOfType<Map<String, Object>>(json, r'unitsFree'),

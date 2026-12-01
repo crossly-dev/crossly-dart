@@ -76,7 +76,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createListingCommandComplete**
-> ListListingCommandsItem createListingCommandComplete(id)
+> ListListingCommandsItem createListingCommandComplete(id, createListingCommandCompleteRequest)
 
 Report a command done on the marketplace. relist: newExternalId when a new id was issued; refund_order: platformRefundId + amount (required); submit_tracking: trackingNumber/carrier as the marketplace holds them; message_buyer: platformMessageId.
 
@@ -92,9 +92,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = AppManagedListingsApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createListingCommandCompleteRequest = CreateListingCommandCompleteRequest(); // CreateListingCommandCompleteRequest | 
 
 try {
-    final result = api_instance.createListingCommandComplete(id);
+    final result = api_instance.createListingCommandComplete(id, createListingCommandCompleteRequest);
     print(result);
 } catch (e) {
     print('Exception when calling AppManagedListingsApi->createListingCommandComplete: $e\n');
@@ -106,6 +107,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createListingCommandCompleteRequest** | **CreateListingCommandCompleteRequest**|  | [optional] 
 
 ### Return type
 
@@ -117,13 +119,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createListingCommandFail**
-> ListListingCommandsItem createListingCommandFail(id)
+> ListListingCommandsItem createListingCommandFail(id, createListingCommandFailRequest)
 
 Report a command failed, with a reason the seller will see.
 
@@ -139,9 +141,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = AppManagedListingsApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createListingCommandFailRequest = CreateListingCommandFailRequest(); // CreateListingCommandFailRequest | 
 
 try {
-    final result = api_instance.createListingCommandFail(id);
+    final result = api_instance.createListingCommandFail(id, createListingCommandFailRequest);
     print(result);
 } catch (e) {
     print('Exception when calling AppManagedListingsApi->createListingCommandFail: $e\n');
@@ -153,6 +156,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createListingCommandFailRequest** | **CreateListingCommandFailRequest**|  | 
 
 ### Return type
 
@@ -164,13 +168,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createListingEvent**
-> CreateListingEventResponse createListingEvent(id)
+> CreateListingEventResponse createListingEvent(id, createListingEventRequest)
 
 Report a marketplace event (item.updated / ended / sold / relisted) for a listing your app manages.
 
@@ -188,9 +192,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = AppManagedListingsApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createListingEventRequest = CreateListingEventRequest(); // CreateListingEventRequest | 
 
 try {
-    final result = api_instance.createListingEvent(id);
+    final result = api_instance.createListingEvent(id, createListingEventRequest);
     print(result);
 } catch (e) {
     print('Exception when calling AppManagedListingsApi->createListingEvent: $e\n');
@@ -202,6 +207,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createListingEventRequest** | **CreateListingEventRequest**|  | 
 
 ### Return type
 
@@ -213,13 +219,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createListingEvent2**
-> CreateListingEvent2Response createListingEvent2()
+> CreateListingEvent2Response createListingEvent2(createListingEvent2Request)
 
 Report up to 100 marketplace events keyed by platform + externalId. One bad event never fails the rest.
 
@@ -234,9 +240,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = AppManagedListingsApi();
+final createListingEvent2Request = CreateListingEvent2Request(); // CreateListingEvent2Request | 
 
 try {
-    final result = api_instance.createListingEvent2();
+    final result = api_instance.createListingEvent2(createListingEvent2Request);
     print(result);
 } catch (e) {
     print('Exception when calling AppManagedListingsApi->createListingEvent2: $e\n');
@@ -244,7 +251,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingEvent2Request** | **CreateListingEvent2Request**|  | 
 
 ### Return type
 
@@ -256,13 +266,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createListingLink**
-> CreateListingLinkResponse createListingLink()
+> CreateListingLinkResponse createListingLink(createListingLinkRequest)
 
 Link a live marketplace listing your app already manages into Crossly (no re-listing). Idempotent.
 
@@ -279,9 +289,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = AppManagedListingsApi();
+final createListingLinkRequest = CreateListingLinkRequest(); // CreateListingLinkRequest | 
 
 try {
-    final result = api_instance.createListingLink();
+    final result = api_instance.createListingLink(createListingLinkRequest);
     print(result);
 } catch (e) {
     print('Exception when calling AppManagedListingsApi->createListingLink: $e\n');
@@ -289,7 +300,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingLinkRequest** | **CreateListingLinkRequest**|  | 
 
 ### Return type
 
@@ -301,13 +315,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createListingLinkBulk**
-> CreateListingLinkBulkResponse createListingLinkBulk()
+> CreateListingLinkBulkResponse createListingLinkBulk(createListingLinkBulkRequest)
 
 Link up to 100 live marketplace listings. Each item succeeds or fails on its own; re-sending is safe.
 
@@ -322,9 +336,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = AppManagedListingsApi();
+final createListingLinkBulkRequest = CreateListingLinkBulkRequest(); // CreateListingLinkBulkRequest | 
 
 try {
-    final result = api_instance.createListingLinkBulk();
+    final result = api_instance.createListingLinkBulk(createListingLinkBulkRequest);
     print(result);
 } catch (e) {
     print('Exception when calling AppManagedListingsApi->createListingLinkBulk: $e\n');
@@ -332,7 +347,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingLinkBulkRequest** | **CreateListingLinkBulkRequest**|  | 
 
 ### Return type
 
@@ -344,13 +362,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createListingPlatformReclone**
-> CreateListingPlatformRecloneResponse createListingPlatformReclone(id, platform)
+> CreateListingPlatformRecloneResponse createListingPlatformReclone(id, platform, createListingPlatformRecloneRequest)
 
 End this marketplace item and relist it under Crossly. Requires consent: true.
 
@@ -369,9 +387,10 @@ import 'package:crossly/api.dart';
 final api_instance = AppManagedListingsApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
 final platform = platform_example; // String | 
+final createListingPlatformRecloneRequest = CreateListingPlatformRecloneRequest(); // CreateListingPlatformRecloneRequest | 
 
 try {
-    final result = api_instance.createListingPlatformReclone(id, platform);
+    final result = api_instance.createListingPlatformReclone(id, platform, createListingPlatformRecloneRequest);
     print(result);
 } catch (e) {
     print('Exception when calling AppManagedListingsApi->createListingPlatformReclone: $e\n');
@@ -384,6 +403,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
  **platform** | **String**|  | 
+ **createListingPlatformRecloneRequest** | **CreateListingPlatformRecloneRequest**|  | [optional] 
 
 ### Return type
 
@@ -395,7 +415,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -499,7 +519,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createListingPlatformTakeOver**
-> CreateListingPlatformTakeOverResponse createListingPlatformTakeOver(id, platform)
+> CreateListingPlatformTakeOverResponse createListingPlatformTakeOver(id, platform, createOrderTakeOverRequest)
 
 Take over an app-managed item: Crossly acts on the marketplace itself (needs your own connection).
 
@@ -518,9 +538,10 @@ import 'package:crossly/api.dart';
 final api_instance = AppManagedListingsApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
 final platform = platform_example; // String | 
+final createOrderTakeOverRequest = CreateOrderTakeOverRequest(); // CreateOrderTakeOverRequest | 
 
 try {
-    final result = api_instance.createListingPlatformTakeOver(id, platform);
+    final result = api_instance.createListingPlatformTakeOver(id, platform, createOrderTakeOverRequest);
     print(result);
 } catch (e) {
     print('Exception when calling AppManagedListingsApi->createListingPlatformTakeOver: $e\n');
@@ -533,6 +554,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
  **platform** | **String**|  | 
+ **createOrderTakeOverRequest** | **CreateOrderTakeOverRequest**|  | [optional] 
 
 ### Return type
 
@@ -544,7 +566,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -597,7 +619,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderEvent**
-> CreateOrderEventResponse createOrderEvent()
+> CreateOrderEventResponse createOrderEvent(createOrderEventRequest)
 
 Report up to 100 order events (shipped, cancelled, refunded, delivered) keyed by platform + platformOrderId. Each completes the matching open order command. One bad event never fails the rest.
 
@@ -612,9 +634,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = AppManagedListingsApi();
+final createOrderEventRequest = CreateOrderEventRequest(); // CreateOrderEventRequest | 
 
 try {
-    final result = api_instance.createOrderEvent();
+    final result = api_instance.createOrderEvent(createOrderEventRequest);
     print(result);
 } catch (e) {
     print('Exception when calling AppManagedListingsApi->createOrderEvent: $e\n');
@@ -622,7 +645,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderEventRequest** | **CreateOrderEventRequest**|  | 
 
 ### Return type
 
@@ -634,13 +660,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderTakeOver**
-> CreateOrderTakeOverResponse createOrderTakeOver(id)
+> CreateOrderTakeOverResponse createOrderTakeOver(id, createOrderTakeOverRequest)
 
 Take over the app-managed item behind an order; its actions then go through your own connection.
 
@@ -656,9 +682,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = AppManagedListingsApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createOrderTakeOverRequest = CreateOrderTakeOverRequest(); // CreateOrderTakeOverRequest | 
 
 try {
-    final result = api_instance.createOrderTakeOver(id);
+    final result = api_instance.createOrderTakeOver(id, createOrderTakeOverRequest);
     print(result);
 } catch (e) {
     print('Exception when calling AppManagedListingsApi->createOrderTakeOver: $e\n');
@@ -670,6 +697,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createOrderTakeOverRequest** | **CreateOrderTakeOverRequest**|  | [optional] 
 
 ### Return type
 
@@ -681,7 +709,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

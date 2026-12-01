@@ -160,14 +160,14 @@ class StorefrontResponse3DataDraftFooterLayoutEnum {
   String toJson() => value;
 
   static const columns = StorefrontResponse3DataDraftFooterLayoutEnum._(r'columns');
-  static const minimal = StorefrontResponse3DataDraftFooterLayoutEnum._(r'minimal');
   static const centered = StorefrontResponse3DataDraftFooterLayoutEnum._(r'centered');
+  static const minimal = StorefrontResponse3DataDraftFooterLayoutEnum._(r'minimal');
 
   /// List of all possible values in this [enum][StorefrontResponse3DataDraftFooterLayoutEnum].
   static const values = <StorefrontResponse3DataDraftFooterLayoutEnum>[
     columns,
-    minimal,
     centered,
+    minimal,
   ];
 
   static StorefrontResponse3DataDraftFooterLayoutEnum fromJson(dynamic value) =>
@@ -200,8 +200,8 @@ class StorefrontResponse3DataDraftFooterLayoutEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'columns': return StorefrontResponse3DataDraftFooterLayoutEnum.columns;
-        case r'minimal': return StorefrontResponse3DataDraftFooterLayoutEnum.minimal;
         case r'centered': return StorefrontResponse3DataDraftFooterLayoutEnum.centered;
+        case r'minimal': return StorefrontResponse3DataDraftFooterLayoutEnum.minimal;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

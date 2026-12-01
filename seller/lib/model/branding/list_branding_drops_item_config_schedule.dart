@@ -136,14 +136,14 @@ class ListBrandingDropsItemConfigScheduleLeftoversEnum {
 
   String toJson() => value;
 
-  static const close = ListBrandingDropsItemConfigScheduleLeftoversEnum._(r'close');
   static const relist = ListBrandingDropsItemConfigScheduleLeftoversEnum._(r'relist');
+  static const close = ListBrandingDropsItemConfigScheduleLeftoversEnum._(r'close');
   static const waitlistNext = ListBrandingDropsItemConfigScheduleLeftoversEnum._(r'waitlist_next');
 
   /// List of all possible values in this [enum][ListBrandingDropsItemConfigScheduleLeftoversEnum].
   static const values = <ListBrandingDropsItemConfigScheduleLeftoversEnum>[
-    close,
     relist,
+    close,
     waitlistNext,
   ];
 
@@ -176,8 +176,8 @@ class ListBrandingDropsItemConfigScheduleLeftoversEnumTypeTransformer {
   ListBrandingDropsItemConfigScheduleLeftoversEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'close': return ListBrandingDropsItemConfigScheduleLeftoversEnum.close;
         case r'relist': return ListBrandingDropsItemConfigScheduleLeftoversEnum.relist;
+        case r'close': return ListBrandingDropsItemConfigScheduleLeftoversEnum.close;
         case r'waitlist_next': return ListBrandingDropsItemConfigScheduleLeftoversEnum.waitlistNext;
         default:
           if (allowNull == false) {

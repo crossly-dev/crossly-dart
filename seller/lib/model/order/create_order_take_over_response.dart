@@ -245,15 +245,15 @@ class CreateOrderTakeOverResponseEbayModelEnum {
 
   String toJson() => value;
 
-  static const trading = CreateOrderTakeOverResponseEbayModelEnum._(r'trading');
   static const unknown = CreateOrderTakeOverResponseEbayModelEnum._(r'unknown');
+  static const trading = CreateOrderTakeOverResponseEbayModelEnum._(r'trading');
   static const inventoryOwn = CreateOrderTakeOverResponseEbayModelEnum._(r'inventory_own');
   static const inventoryForeign = CreateOrderTakeOverResponseEbayModelEnum._(r'inventory_foreign');
 
   /// List of all possible values in this [enum][CreateOrderTakeOverResponseEbayModelEnum].
   static const values = <CreateOrderTakeOverResponseEbayModelEnum>[
-    trading,
     unknown,
+    trading,
     inventoryOwn,
     inventoryForeign,
   ];
@@ -287,8 +287,8 @@ class CreateOrderTakeOverResponseEbayModelEnumTypeTransformer {
   CreateOrderTakeOverResponseEbayModelEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'trading': return CreateOrderTakeOverResponseEbayModelEnum.trading;
         case r'unknown': return CreateOrderTakeOverResponseEbayModelEnum.unknown;
+        case r'trading': return CreateOrderTakeOverResponseEbayModelEnum.trading;
         case r'inventory_own': return CreateOrderTakeOverResponseEbayModelEnum.inventoryOwn;
         case r'inventory_foreign': return CreateOrderTakeOverResponseEbayModelEnum.inventoryForeign;
         default:

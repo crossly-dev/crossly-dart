@@ -36,7 +36,7 @@ class CreateCreatorCardSetPublishResponseData {
 
   String publishedAt;
 
-  CreateCreatorCardSetPublishResponseDataSubmitted submitted;
+  CreateCreatorCardGamePublishResponseDataSubmitted submitted;
 
   String gameId;
 
@@ -114,7 +114,7 @@ class CreateCreatorCardSetPublishResponseData {
         updatedAt: mapValueOfType<String>(json, r'updatedAt'),
         check: CreatorCardSetResponseDataCheck.fromJson(json[r'check']),
         publishedAt: mapValueOfType<String>(json, r'publishedAt'),
-        submitted: CreateCreatorCardSetPublishResponseDataSubmitted.fromJson(json[r'submitted']),
+        submitted: CreateCreatorCardGamePublishResponseDataSubmitted.fromJson(json[r'submitted']),
         gameId: mapValueOfType<String>(json, r'gameId'),
         setCode: mapValueOfType<String>(json, r'setCode'),
         publishedVersion: json[r'publishedVersion'] == null

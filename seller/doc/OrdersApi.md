@@ -11,20 +11,28 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createLiveShipmentLabel**](OrdersApi.md#createliveshipmentlabel) | **POST** /v1/live-shipments/{id}/label | Buy ONE label for a show box, rated for all its orders packed together; every order takes its tracking and the buyer’s extra postage is refunded.
 [**createLiveShipmentShip**](OrdersApi.md#createliveshipmentship) | **POST** /v1/live-shipments/{id}/ship | Ship a show box with your own label: every order is marked shipped with this tracking and the buyer’s extra postage is refunded.
+[**createOrderBulkCancel**](OrdersApi.md#createorderbulkcancel) | **POST** /v1/orders/bulk-cancel | Check (confirm false, the default) or cancel (confirm true) up to 100 orders. Answers eligible and ineligible orders with the reason; on confirm only the eligible ones are cancelled. Crossly-marketplace orders refund the buyer and also need orders:refund.
 [**createOrderBulkDelete**](OrdersApi.md#createorderbulkdelete) | **POST** /v1/orders/bulk-delete | Bulk soft- or hard-delete orders by id.
 [**createOrderBulkExport**](OrdersApi.md#createorderbulkexport) | **POST** /v1/orders/bulk-export | Bulk export selected orders as CSV.
+[**createOrderBulkMarkCompleted**](OrdersApi.md#createorderbulkmarkcompleted) | **POST** /v1/orders/bulk-mark-completed | Mark orders completed. Per-order results; closed or unshipped orders (other than local pickup) are skipped with the reason.
+[**createOrderBulkMarkDelivered**](OrdersApi.md#createorderbulkmarkdelivered) | **POST** /v1/orders/bulk-mark-delivered | Mark shipped orders delivered (fires order.delivered once each). Per-order results; closed or unshipped orders are skipped with the reason.
 [**createOrderBulkMarkDisputed**](OrdersApi.md#createorderbulkmarkdisputed) | **POST** /v1/orders/bulk-mark-disputed | Bulk mark orders as disputed with a shared reason.
 [**createOrderBulkMarkShipped**](OrdersApi.md#createorderbulkmarkshipped) | **POST** /v1/orders/bulk-mark-shipped | Bulk flip status=shipped, clear the reserved-stock marker, and notify each platform.
+[**createOrderBulkMessage**](OrdersApi.md#createorderbulkmessage) | **POST** /v1/orders/bulk-message | Message the buyers of up to 100 orders: one body or saved reply (templateId), {buyer} {item} {price} {tracking} filled per order, sent on each order's channel or its existing conversation. Per-order results.
 [**createOrderBulkPackingSlip**](OrdersApi.md#createorderbulkpackingslip) | **POST** /v1/orders/bulk-packing-slips | Bulk packing slips PDF.
+[**createOrderBulkReprintLabel**](OrdersApi.md#createorderbulkreprintlabel) | **POST** /v1/orders/bulk-reprint-labels | One PDF of the selected orders' existing shipping labels in one paper size (4x6, letter, a4, native). Buys nothing.
 [**createOrderCancel**](OrdersApi.md#createordercancel) | **POST** /v1/orders/{id}/cancel | Cancel an order before it ships. Crossly-marketplace orders refund the buyer (also needs orders:refund) and restock; crossposted orders go to the marketplace, or fail not_supported_on_platform (recordOnly: true records a cancel made on the marketplace). Fires order.cancelled.
+[**createOrderCancelRequestRespond**](OrdersApi.md#createordercancelrequestrespond) | **POST** /v1/orders/{id}/cancel-request/respond | Approve or decline the buyer's cancel request. Approve cancels the order on the marketplace (Crossly-marketplace orders refund the buyer: also needs orders:refund) and restocks; decline is recorded and nextStep says to decline it on the marketplace, which Crossly cannot do there yet.
 [**createOrderCorrectTracking**](OrdersApi.md#createordercorrecttracking) | **POST** /v1/orders/{id}/correct-tracking | Correct a wrong tracking number the marketplace already holds.
 [**createOrderDispute**](OrdersApi.md#createorderdispute) | **POST** /v1/orders/{id}/dispute | Flag an order as disputed.
 [**createOrderImport**](OrdersApi.md#createorderimport) | **POST** /v1/orders/import | Manually (re-)pull one or more connected platforms' order history for a day-window.
 [**createOrderLabel**](OrdersApi.md#createorderlabel) | **POST** /v1/orders/{id}/label | Purchase a Crossly Shipping label. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
+[**createOrderLabelPrint**](OrdersApi.md#createorderlabelprint) | **POST** /v1/orders/{id}/label/print | Send the label to your print agent: mode agent (jobId), pdf (url, reason no_agent | offline | not_capable) or skipped (already_printed; pass reprint true to print again).
 [**createOrderLabelVoid**](OrdersApi.md#createorderlabelvoid) | **POST** /v1/orders/{id}/label/void | Void a Crossly Shipping label and refund it to the shipping wallet.
 [**createOrderLinkListing**](OrdersApi.md#createorderlinklisting) | **POST** /v1/orders/{id}/link-listing | Link an unmatched sale to one of your listings (marks it sold, delists it elsewhere).
 [**createOrderMessage**](OrdersApi.md#createordermessage) | **POST** /v1/orders/{id}/message | Message the order's buyer on the marketplace.
 [**createOrderOrderChat**](OrdersApi.md#createorderorderchat) | **POST** /v1/orders/{id}/order-chat | Send a message to the order's buyer chat on the marketplace. Mirrored into the Crossly inbox.
+[**createOrderPackScan**](OrdersApi.md#createorderpackscan) | **POST** /v1/orders/{id}/pack-scan | Check a scanned item against the order being packed (a SKU, custom label, item id, unit serial or passport code; a matching unit is attached to the order): ok true with matchedBy (sku | custom_label | item_id | serial | passport), expectedQuantity and, for a unit, unit { unitId, serial, passportCode, unitsPacked }; or ok false, a blocking refusal, with reason (wrong_item | no_item | unit_unavailable | order_complete) and the expected item.
 [**createOrderPickup**](OrdersApi.md#createorderpickup) | **POST** /v1/orders/pickups | Book a carrier pickup for labelled orders (one carrier per pickup; window at least an hour, up to 14 days ahead).
 [**createOrderPickupLabel**](OrdersApi.md#createorderpickuplabel) | **POST** /v1/orders/{id}/pickup-label | Buy the carrier label for a Crossly order the buyer collects from a pickup point (debits your shipping wallet). 402 when the wallet is short. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
 [**createOrderPlatformLabelPackage**](OrdersApi.md#createorderplatformlabelpackage) | **POST** /v1/orders/{id}/platform-label/package | Save the package (weight oz, box inches) the marketplace prices the label from.
@@ -38,6 +46,7 @@ Method | HTTP request | Description
 [**createOrderRefundById**](OrdersApi.md#createorderrefundbyid) | **POST** /v1/orders/{id}/refunds | Refund an order, in full or in part. `amount` is dollars; omit it for everything left (or the line items' value). Crossly-marketplace orders refund the buyer's card; crossposted orders refund through the marketplace, or fail not_supported_on_platform. Never refunds past the order (refund_exceeds_remaining). The same request twice refunds once: send an Idempotency-Key (without one, the body is the key). A partial refund keeps the order's status. What the platform takes (full/partial, its own reason keys, a comment) is GET /v1/orders/{id}/refund-options; a request outside it fails partial_refund_unsupported, invalid_refund_reason or refund_exceeds_item_amount. Fires order.refunded.
 [**createOrderRefundResolve**](OrdersApi.md#createorderrefundresolve) | **POST** /v1/orders/{id}/refunds/{refundId}/resolve | Settle an `unverified` refund (one Crossly could not confirm with the marketplace after its request was interrupted) once you have checked the marketplace: succeeded (with the amount actually refunded, dollars) or failed (nothing moved; the same Idempotency-Key can then try again). Crossly-marketplace refunds are confirmed by support instead.
 [**createOrderScanForm**](OrdersApi.md#createorderscanform) | **POST** /v1/orders/scan-forms | Create SCAN forms (one per carrier account and ship-from address) for labels the carrier has not scanned yet.
+[**createOrderShipGroupLabel**](OrdersApi.md#createordershipgrouplabel) | **POST** /v1/orders/ship-groups/{key}/label | Buy ONE label for a ship-together group (rateId from POST /v1/orders/{leadOrderId}/rates) and put its tracking on every member, telling each member's marketplace. refundShipping refunds Crossly buyers the shipping the combined label did not use (needs orders:refund).
 [**createOrderTracking**](OrdersApi.md#createordertracking) | **POST** /v1/orders/{id}/tracking | Submit tracking number + carrier and notify the platform.
 [**createOrderWhatnotLabel**](OrdersApi.md#createorderwhatnotlabel) | **POST** /v1/orders/{id}/whatnot/label | Generate the Whatnot shipping label and record it on the order.
 [**createOrderWhatnotPackage**](OrdersApi.md#createorderwhatnotpackage) | **POST** /v1/orders/{id}/whatnot/package | Save a Whatnot shipment package (weight oz, box inches).
@@ -54,14 +63,17 @@ Method | HTTP request | Description
 [**createRentalReleaseDeposit**](OrdersApi.md#createrentalreleasedeposit) | **POST** /v1/rentals/{id}/release-deposit | Release the deposit now, without a claim.
 [**createRentalReturned**](OrdersApi.md#createrentalreturned) | **POST** /v1/rentals/{id}/returned | Mark a rental back with you. You then have 3 days to claim damage before the deposit goes back.
 [**createRentalShipped**](OrdersApi.md#createrentalshipped) | **POST** /v1/rentals/{id}/shipped | Mark a booked rental shipped, with at least 2 photos of its condition as it leaves (URLs you uploaded) — the evidence any later claim is judged against.
+[**getDeviceScale**](OrdersApi.md#getdevicescale) | **GET** /v1/devices/scale | Read your USB postal scale: ok true with weightOz and stable, or ok false with reason (no_agent | not_capable | offline | failed | timeout).
 [**getOrder**](OrdersApi.md#getorder) | **GET** /v1/orders/{id} | Get one order, with its sale price, fees, SKU and line items.
 [**getOrderCancelEligibility**](OrdersApi.md#getordercanceleligibility) | **GET** /v1/orders/{id}/cancel-eligibility | Whether this order can be cancelled, and which reason codes the marketplace accepts.
+[**getOrderCancelRequest**](OrdersApi.md#getordercancelrequest) | **GET** /v1/orders/{id}/cancel-request | The buyer's cancel request on this order (state, deadline to answer, what the buyer gets back), or null.
 [**getOrderCount**](OrdersApi.md#getordercount) | **GET** /v1/orders/counts | Tab badge counts by status.
 [**getOrderDeliveryPhoto**](OrdersApi.md#getorderdeliveryphoto) | **GET** /v1/orders/{id}/delivery-photo | The courier's delivery photo for this order, pulled automatically, with where it came from.
 [**getOrderEvidence**](OrdersApi.md#getorderevidence) | **GET** /v1/orders/{id}/evidence | Everything recorded about how this order was packed and how it arrived.
 [**getOrderLabelPrint**](OrdersApi.md#getorderlabelprint) | **GET** /v1/orders/{id}/label/print | The order's shipping label as a PDF sized for printing (cropped, upright, fitted).
 [**getOrderOrderChat**](OrdersApi.md#getorderorderchat) | **GET** /v1/orders/{id}/order-chat | The order's buyer chat thread on the marketplace (separate from listing comments): { orderId, platform, messages: [{ id, sender (buyer|seller|platform), body, sentAt, attachments? }], canSend }, oldest message first.
 [**getOrderPackingSlip**](OrdersApi.md#getorderpackingslip) | **GET** /v1/orders/{id}/packing-slip | Single-order packing slip PDF.
+[**getOrderPickList**](OrdersApi.md#getorderpicklist) | **GET** /v1/orders/pick-list | The items to pull for a batch of orders, grouped by storage bin: groups[{bin, lines[{orderId, orderNumber, platform, title, sku, quantity, buyer}]}], orderCount, itemCount. orderIds (comma list, at most 500) or every order still to ship; storefrontId for one store; format=pdf for the printable list.
 [**getOrderPlatformLabelOption**](OrdersApi.md#getorderplatformlabeloption) | **GET** /v1/orders/{id}/platform-label/options | What buying a marketplace label offers for this order (weight tiers, mailbox state).
 [**getOrderPlatformLabelPackingSlip**](OrdersApi.md#getorderplatformlabelpackingslip) | **GET** /v1/orders/{id}/platform-label/packing-slip | A fresh link to the marketplace's own packing slip PDF.
 [**getOrderPlatformLabelState**](OrdersApi.md#getorderplatformlabelstate) | **GET** /v1/orders/{id}/platform-label/state | The marketplace's shipment for an order (package, label, tracking). Records a label found on it.
@@ -70,22 +82,31 @@ Method | HTTP request | Description
 [**getOrderRefundOption**](OrdersApi.md#getorderrefundoption) | **GET** /v1/orders/{id}/refund-options | What a refund on this order may be, from the platform's declared capability: whether Crossly can refund it at all, full and/or partial, what a partial is measured against (total = what the buyer paid, item = the item price only), whether it may precede shipment, the platform's own reason keys (when listed, a refund's reason must be one of them), whether a comment is sent, whether the refund IS cancelling the sale (cancelsSale: Mercari, full only), whether the window closes when the order completes (untilCompleted; windowClosed = it has) and a one-line note on what the platform does not allow.
 [**getOrderSalesTax**](OrdersApi.md#getordersalestax) | **GET** /v1/orders/{id}/sales-tax | Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
 [**getOrderScanForm**](OrdersApi.md#getorderscanform) | **GET** /v1/orders/scan-forms/{id} | One SCAN form; a queued form is re-read from the carrier and its PDF appears once built.
+[**getOrderShipGroup**](OrdersApi.md#getordershipgroup) | **GET** /v1/orders/ship-groups/{key} | One ship-together group. 404 once a member shipped or was cancelled.
 [**getOrderShipment**](OrdersApi.md#getordershipment) | **GET** /v1/orders/{id}/shipments | List the parcels an order shipped in.
+[**getOrderShippingProtection**](OrdersApi.md#getordershippingprotection) | **GET** /v1/orders/{id}/shipping-protection | Insurance, signature and customs starting values for a Crossly Shipping label.
+[**getOrderSuggestedParcel**](OrdersApi.md#getordersuggestedparcel) | **GET** /v1/orders/{id}/suggested-parcel | The suggested parcel for this order: source (learned | box | item | none), presetId, presetName, lengthIn, widthIn, heightIn, weightOz, sampleSize.
 [**getOrderWhatnotPackingSlip**](OrdersApi.md#getorderwhatnotpackingslip) | **GET** /v1/orders/{id}/whatnot/packing-slip | A fresh link to Whatnot's packing slip PDF.
 [**getOrderWhatnotShipment**](OrdersApi.md#getorderwhatnotshipment) | **GET** /v1/orders/{id}/whatnot/shipment | Whatnot shipment for an order (package, label, tracking). Records a label found on it.
 [**getRental**](OrdersApi.md#getrental) | **GET** /v1/rentals/{id} | One rental: its timeline, both sides’ condition photos, payments, extensions and what can be done next.
 [**getRentalCalendar**](OrdersApi.md#getrentalcalendar) | **GET** /v1/rentals/calendar | Every rentable item’s bookings (per unit), turnaround buffers and blackouts between two dates (≤ 93 days).
+[**getRentalInventory**](OrdersApi.md#getrentalinventory) | **GET** /v1/rentals/inventory/{inventoryItemId} | An inventory item’s rentals: units out with a renter now (reserved on the item), upcoming bookings and returns waiting for inspection.
 [**listLayaways**](OrdersApi.md#listlayaways) | **GET** /v1/layaways | Your items on layaway (active and paid off). Do not ship an active one: its order moves to needs_fulfillment when paid in full.
 [**listLiveShipments**](OrdersApi.md#listliveshipments) | **GET** /v1/live-shipments | Your show boxes: every buyer’s orders from one live show, to ship together.
+[**listLiveStreamVaultFulfilment**](OrdersApi.md#listlivestreamvaultfulfilment) | **GET** /v1/live-streams/{id}/vault-fulfilment | A show’s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it, waits for its ship fee or shipped it, and the tracking.
+[**listOrderCancelRequests**](OrdersApi.md#listordercancelrequests) | **GET** /v1/orders/cancel-requests | Buyer cancel requests still waiting on you, newest first.
 [**listOrderPickupReady**](OrdersApi.md#listorderpickupready) | **GET** /v1/orders/pickup-ready | Orders with a purchased Crossly Shipping label a courier can collect or a SCAN form can cover, grouped by carrier.
 [**listOrderPickups**](OrdersApi.md#listorderpickups) | **GET** /v1/orders/pickups | Booked carrier pickups, newest first.
 [**listOrderRefunds**](OrdersApi.md#listorderrefunds) | **GET** /v1/orders/{id}/refunds | Every refund requested on this order through the API or a cancel, newest first (amounts in dollars).
 [**listOrderScanForms**](OrdersApi.md#listorderscanforms) | **GET** /v1/orders/scan-forms | SCAN forms, newest first.
+[**listOrderShipGroups**](OrdersApi.md#listordershipgroups) | **GET** /v1/orders/ship-groups | Unshipped orders that go to the same buyer at the same address (any marketplace), grouped so they can ship as one parcel with one label. Biggest group first.
 [**listOrderUnits**](OrdersApi.md#listorderunits) | **GET** /v1/orders/{id}/units | List the identified units that shipped on an order.
 [**listOrders**](OrdersApi.md#listorders) | **GET** /v1/orders | List orders, each with its sale price, fees, SKU and line items.
 [**listRentalHistory**](OrdersApi.md#listrentalhistory) | **GET** /v1/rentals/history | Active rentals and history, filtered by view, status, dates, item or a search.
 [**listRentals**](OrdersApi.md#listrentals) | **GET** /v1/rentals | Rentals of your items, with the ship-to and the outbound label.
 [**updateOrder**](OrdersApi.md#updateorder) | **PATCH** /v1/orders/{id} | Update order (status, notes, tracking).
+[**updateOrderAssignee**](OrdersApi.md#updateorderassignee) | **PATCH** /v1/orders/assignee | Assign many orders to a teammate, round robin across several, or unassign them (null).
+[**updateOrderAssigneeById**](OrdersApi.md#updateorderassigneebyid) | **PATCH** /v1/orders/{id}/assignee | Assign one order to a teammate, or unassign it (null).
 
 
 # **createLiveShipmentLabel**
@@ -136,7 +157,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createLiveShipmentShip**
-> CreateLiveShipmentShipResponse createLiveShipmentShip(id)
+> CreateLiveShipmentShipResponse createLiveShipmentShip(id, createLiveShipmentShipRequest)
 
 Ship a show box with your own label: every order is marked shipped with this tracking and the buyer’s extra postage is refunded.
 
@@ -152,9 +173,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = OrdersApi();
 final id = id_example; // String | 
+final createLiveShipmentShipRequest = CreateLiveShipmentShipRequest(); // CreateLiveShipmentShipRequest | 
 
 try {
-    final result = api_instance.createLiveShipmentShip(id);
+    final result = api_instance.createLiveShipmentShip(id, createLiveShipmentShipRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->createLiveShipmentShip: $e\n');
@@ -166,6 +188,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createLiveShipmentShipRequest** | **CreateLiveShipmentShipRequest**|  | 
 
 ### Return type
 
@@ -177,13 +200,60 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createOrderBulkCancel**
+> CreateOrderBulkCancelResponse createOrderBulkCancel(createOrderBulkCancelRequest)
+
+Check (confirm false, the default) or cancel (confirm true) up to 100 orders. Answers eligible and ineligible orders with the reason; on confirm only the eligible ones are cancelled. Crossly-marketplace orders refund the buyer and also need orders:refund.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+final createOrderBulkCancelRequest = CreateOrderBulkCancelRequest(); // CreateOrderBulkCancelRequest | 
+
+try {
+    final result = api_instance.createOrderBulkCancel(createOrderBulkCancelRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->createOrderBulkCancel: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkCancelRequest** | **CreateOrderBulkCancelRequest**|  | 
+
+### Return type
+
+**CreateOrderBulkCancelResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderBulkDelete**
-> CreateOrderBulkDeleteResponse createOrderBulkDelete()
+> CreateOrderBulkDeleteResponse createOrderBulkDelete(createOrderBulkDeleteRequest)
 
 Bulk soft- or hard-delete orders by id.
 
@@ -198,9 +268,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = OrdersApi();
+final createOrderBulkDeleteRequest = CreateOrderBulkDeleteRequest(); // CreateOrderBulkDeleteRequest | 
 
 try {
-    final result = api_instance.createOrderBulkDelete();
+    final result = api_instance.createOrderBulkDelete(createOrderBulkDeleteRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->createOrderBulkDelete: $e\n');
@@ -208,7 +279,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkDeleteRequest** | **CreateOrderBulkDeleteRequest**|  | 
 
 ### Return type
 
@@ -220,13 +294,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderBulkExport**
-> String createOrderBulkExport()
+> String createOrderBulkExport(createOrderBulkExportRequest)
 
 Bulk export selected orders as CSV.
 
@@ -241,9 +315,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = OrdersApi();
+final createOrderBulkExportRequest = CreateOrderBulkExportRequest(); // CreateOrderBulkExportRequest | 
 
 try {
-    final result = api_instance.createOrderBulkExport();
+    final result = api_instance.createOrderBulkExport(createOrderBulkExportRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->createOrderBulkExport: $e\n');
@@ -251,7 +326,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkExportRequest** | **CreateOrderBulkExportRequest**|  | 
 
 ### Return type
 
@@ -263,13 +341,107 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: text/csv, application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createOrderBulkMarkCompleted**
+> CreateOrderBulkMarkCompletedResponse createOrderBulkMarkCompleted(createOrderBulkExportRequest)
+
+Mark orders completed. Per-order results; closed or unshipped orders (other than local pickup) are skipped with the reason.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+final createOrderBulkExportRequest = CreateOrderBulkExportRequest(); // CreateOrderBulkExportRequest | 
+
+try {
+    final result = api_instance.createOrderBulkMarkCompleted(createOrderBulkExportRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->createOrderBulkMarkCompleted: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkExportRequest** | **CreateOrderBulkExportRequest**|  | 
+
+### Return type
+
+**CreateOrderBulkMarkCompletedResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createOrderBulkMarkDelivered**
+> CreateOrderBulkMarkCompletedResponse createOrderBulkMarkDelivered(createOrderBulkExportRequest)
+
+Mark shipped orders delivered (fires order.delivered once each). Per-order results; closed or unshipped orders are skipped with the reason.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+final createOrderBulkExportRequest = CreateOrderBulkExportRequest(); // CreateOrderBulkExportRequest | 
+
+try {
+    final result = api_instance.createOrderBulkMarkDelivered(createOrderBulkExportRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->createOrderBulkMarkDelivered: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkExportRequest** | **CreateOrderBulkExportRequest**|  | 
+
+### Return type
+
+**CreateOrderBulkMarkCompletedResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderBulkMarkDisputed**
-> UpdatedResponse createOrderBulkMarkDisputed()
+> UpdatedResponse createOrderBulkMarkDisputed(createOrderBulkMarkDisputedRequest)
 
 Bulk mark orders as disputed with a shared reason.
 
@@ -284,9 +456,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = OrdersApi();
+final createOrderBulkMarkDisputedRequest = CreateOrderBulkMarkDisputedRequest(); // CreateOrderBulkMarkDisputedRequest | 
 
 try {
-    final result = api_instance.createOrderBulkMarkDisputed();
+    final result = api_instance.createOrderBulkMarkDisputed(createOrderBulkMarkDisputedRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->createOrderBulkMarkDisputed: $e\n');
@@ -294,7 +467,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkMarkDisputedRequest** | **CreateOrderBulkMarkDisputedRequest**|  | 
 
 ### Return type
 
@@ -306,13 +482,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderBulkMarkShipped**
-> CreateOrderBulkMarkShippedResponse createOrderBulkMarkShipped()
+> CreateOrderBulkMarkShippedResponse createOrderBulkMarkShipped(createOrderBulkMarkShippedRequest)
 
 Bulk flip status=shipped, clear the reserved-stock marker, and notify each platform.
 
@@ -327,9 +503,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = OrdersApi();
+final createOrderBulkMarkShippedRequest = CreateOrderBulkMarkShippedRequest(); // CreateOrderBulkMarkShippedRequest | 
 
 try {
-    final result = api_instance.createOrderBulkMarkShipped();
+    final result = api_instance.createOrderBulkMarkShipped(createOrderBulkMarkShippedRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->createOrderBulkMarkShipped: $e\n');
@@ -337,7 +514,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkMarkShippedRequest** | **CreateOrderBulkMarkShippedRequest**|  | 
 
 ### Return type
 
@@ -349,13 +529,60 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createOrderBulkMessage**
+> CreateOrderBulkMessageResponse createOrderBulkMessage(createOrderBulkMessageRequest)
+
+Message the buyers of up to 100 orders: one body or saved reply (templateId), {buyer} {item} {price} {tracking} filled per order, sent on each order's channel or its existing conversation. Per-order results.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+final createOrderBulkMessageRequest = CreateOrderBulkMessageRequest(); // CreateOrderBulkMessageRequest | 
+
+try {
+    final result = api_instance.createOrderBulkMessage(createOrderBulkMessageRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->createOrderBulkMessage: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkMessageRequest** | **CreateOrderBulkMessageRequest**|  | 
+
+### Return type
+
+**CreateOrderBulkMessageResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderBulkPackingSlip**
-> MultipartFile createOrderBulkPackingSlip()
+> MultipartFile createOrderBulkPackingSlip(createOrderBulkExportRequest)
 
 Bulk packing slips PDF.
 
@@ -370,9 +597,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = OrdersApi();
+final createOrderBulkExportRequest = CreateOrderBulkExportRequest(); // CreateOrderBulkExportRequest | 
 
 try {
-    final result = api_instance.createOrderBulkPackingSlip();
+    final result = api_instance.createOrderBulkPackingSlip(createOrderBulkExportRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->createOrderBulkPackingSlip: $e\n');
@@ -380,7 +608,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkExportRequest** | **CreateOrderBulkExportRequest**|  | 
 
 ### Return type
 
@@ -392,13 +623,60 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/pdf, application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createOrderBulkReprintLabel**
+> MultipartFile createOrderBulkReprintLabel(createOrderBulkReprintLabelRequest)
+
+One PDF of the selected orders' existing shipping labels in one paper size (4x6, letter, a4, native). Buys nothing.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+final createOrderBulkReprintLabelRequest = CreateOrderBulkReprintLabelRequest(); // CreateOrderBulkReprintLabelRequest | 
+
+try {
+    final result = api_instance.createOrderBulkReprintLabel(createOrderBulkReprintLabelRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->createOrderBulkReprintLabel: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkReprintLabelRequest** | **CreateOrderBulkReprintLabelRequest**|  | 
+
+### Return type
+
+**MultipartFile**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/pdf, application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderCancel**
-> CreateOrderCancelResponse createOrderCancel(id)
+> CreateOrderCancelResponse createOrderCancel(id, createOrderCancelRequest)
 
 Cancel an order before it ships. Crossly-marketplace orders refund the buyer (also needs orders:refund) and restock; crossposted orders go to the marketplace, or fail not_supported_on_platform (recordOnly: true records a cancel made on the marketplace). Fires order.cancelled.
 
@@ -414,9 +692,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = OrdersApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createOrderCancelRequest = CreateOrderCancelRequest(); // CreateOrderCancelRequest | 
 
 try {
-    final result = api_instance.createOrderCancel(id);
+    final result = api_instance.createOrderCancel(id, createOrderCancelRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->createOrderCancel: $e\n');
@@ -428,6 +707,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createOrderCancelRequest** | **CreateOrderCancelRequest**|  | [optional] 
 
 ### Return type
 
@@ -439,13 +719,62 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createOrderCancelRequestRespond**
+> CreateOrderCancelRequestRespondResponse createOrderCancelRequestRespond(id, createOrderCancelRequestRespondRequest)
+
+Approve or decline the buyer's cancel request. Approve cancels the order on the marketplace (Crossly-marketplace orders refund the buyer: also needs orders:refund) and restocks; decline is recorded and nextStep says to decline it on the marketplace, which Crossly cannot do there yet.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createOrderCancelRequestRespondRequest = CreateOrderCancelRequestRespondRequest(); // CreateOrderCancelRequestRespondRequest | 
+
+try {
+    final result = api_instance.createOrderCancelRequestRespond(id, createOrderCancelRequestRespondRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->createOrderCancelRequestRespond: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **createOrderCancelRequestRespondRequest** | **CreateOrderCancelRequestRespondRequest**|  | [optional] 
+
+### Return type
+
+**CreateOrderCancelRequestRespondResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderCorrectTracking**
-> CreateOrderCorrectTrackingResponse createOrderCorrectTracking(id)
+> CreateOrderCorrectTrackingResponse createOrderCorrectTracking(id, createOrderCorrectTrackingRequest)
 
 Correct a wrong tracking number the marketplace already holds.
 
@@ -463,9 +792,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = OrdersApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createOrderCorrectTrackingRequest = CreateOrderCorrectTrackingRequest(); // CreateOrderCorrectTrackingRequest | 
 
 try {
-    final result = api_instance.createOrderCorrectTracking(id);
+    final result = api_instance.createOrderCorrectTracking(id, createOrderCorrectTrackingRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->createOrderCorrectTracking: $e\n');
@@ -477,6 +807,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createOrderCorrectTrackingRequest** | **CreateOrderCorrectTrackingRequest**|  | [optional] 
 
 ### Return type
 
@@ -488,13 +819,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderDispute**
-> CreateOrderDisputeResponse createOrderDispute(id)
+> CreateOrderDisputeResponse createOrderDispute(id, createOrderDisputeRequest)
 
 Flag an order as disputed.
 
@@ -510,9 +841,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = OrdersApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createOrderDisputeRequest = CreateOrderDisputeRequest(); // CreateOrderDisputeRequest | 
 
 try {
-    final result = api_instance.createOrderDispute(id);
+    final result = api_instance.createOrderDispute(id, createOrderDisputeRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->createOrderDispute: $e\n');
@@ -524,6 +856,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createOrderDisputeRequest** | **CreateOrderDisputeRequest**|  | 
 
 ### Return type
 
@@ -535,13 +868,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderImport**
-> CreateOrderImportResponse createOrderImport()
+> CreateOrderImportResponse createOrderImport(createOrderImportRequest)
 
 Manually (re-)pull one or more connected platforms' order history for a day-window.
 
@@ -556,9 +889,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = OrdersApi();
+final createOrderImportRequest = CreateOrderImportRequest(); // CreateOrderImportRequest | 
 
 try {
-    final result = api_instance.createOrderImport();
+    final result = api_instance.createOrderImport(createOrderImportRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->createOrderImport: $e\n');
@@ -566,7 +900,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderImportRequest** | **CreateOrderImportRequest**|  | 
 
 ### Return type
 
@@ -578,13 +915,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderLabel**
-> CreateOrderLabelResponse createOrderLabel(id)
+> CreateOrderLabelResponse createOrderLabel(id, createOrderLabelRequest)
 
 Purchase a Crossly Shipping label. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
 
@@ -600,9 +937,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = OrdersApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createOrderLabelRequest = CreateOrderLabelRequest(); // CreateOrderLabelRequest | 
 
 try {
-    final result = api_instance.createOrderLabel(id);
+    final result = api_instance.createOrderLabel(id, createOrderLabelRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->createOrderLabel: $e\n');
@@ -614,6 +952,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createOrderLabelRequest** | **CreateOrderLabelRequest**|  | 
 
 ### Return type
 
@@ -625,7 +964,56 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createOrderLabelPrint**
+> CreateOrderLabelPrintResponse createOrderLabelPrint(id, createOrderLabelPrintRequest)
+
+Send the label to your print agent: mode agent (jobId), pdf (url, reason no_agent | offline | not_capable) or skipped (already_printed; pass reprint true to print again).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createOrderLabelPrintRequest = CreateOrderLabelPrintRequest(); // CreateOrderLabelPrintRequest | 
+
+try {
+    final result = api_instance.createOrderLabelPrint(id, createOrderLabelPrintRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->createOrderLabelPrint: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **createOrderLabelPrintRequest** | **CreateOrderLabelPrintRequest**|  | [optional] 
+
+### Return type
+
+**CreateOrderLabelPrintResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -680,7 +1068,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderLinkListing**
-> CreateOrderLinkListingResponse createOrderLinkListing(id)
+> CreateOrderLinkListingResponse createOrderLinkListing(id, createOrderLinkListingRequest)
 
 Link an unmatched sale to one of your listings (marks it sold, delists it elsewhere).
 
@@ -698,9 +1086,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = OrdersApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createOrderLinkListingRequest = CreateOrderLinkListingRequest(); // CreateOrderLinkListingRequest | 
 
 try {
-    final result = api_instance.createOrderLinkListing(id);
+    final result = api_instance.createOrderLinkListing(id, createOrderLinkListingRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->createOrderLinkListing: $e\n');
@@ -712,6 +1101,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createOrderLinkListingRequest** | **CreateOrderLinkListingRequest**|  | 
 
 ### Return type
 
@@ -723,13 +1113,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderMessage**
-> CreateOrderMessageResponse createOrderMessage(id)
+> CreateOrderMessageResponse createOrderMessage(id, createOrderMessageRequest)
 
 Message the order's buyer on the marketplace.
 
@@ -745,9 +1135,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = OrdersApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createOrderMessageRequest = CreateOrderMessageRequest(); // CreateOrderMessageRequest | 
 
 try {
-    final result = api_instance.createOrderMessage(id);
+    final result = api_instance.createOrderMessage(id, createOrderMessageRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->createOrderMessage: $e\n');
@@ -759,6 +1150,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createOrderMessageRequest** | **CreateOrderMessageRequest**|  | 
 
 ### Return type
 
@@ -770,7 +1162,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -824,8 +1216,57 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **createOrderPackScan**
+> CreateOrderPackScanResponse createOrderPackScan(id, createOrderPackScanRequest)
+
+Check a scanned item against the order being packed (a SKU, custom label, item id, unit serial or passport code; a matching unit is attached to the order): ok true with matchedBy (sku | custom_label | item_id | serial | passport), expectedQuantity and, for a unit, unit { unitId, serial, passportCode, unitsPacked }; or ok false, a blocking refusal, with reason (wrong_item | no_item | unit_unavailable | order_complete) and the expected item.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createOrderPackScanRequest = CreateOrderPackScanRequest(); // CreateOrderPackScanRequest | 
+
+try {
+    final result = api_instance.createOrderPackScan(id, createOrderPackScanRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->createOrderPackScan: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **createOrderPackScanRequest** | **CreateOrderPackScanRequest**|  | [optional] 
+
+### Return type
+
+**CreateOrderPackScanResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **createOrderPickup**
-> CreateOrderPickupResponse createOrderPickup()
+> CreateOrderPickupResponse createOrderPickup(createOrderPickupRequest)
 
 Book a carrier pickup for labelled orders (one carrier per pickup; window at least an hour, up to 14 days ahead).
 
@@ -840,9 +1281,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = OrdersApi();
+final createOrderPickupRequest = CreateOrderPickupRequest(); // CreateOrderPickupRequest | 
 
 try {
-    final result = api_instance.createOrderPickup();
+    final result = api_instance.createOrderPickup(createOrderPickupRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->createOrderPickup: $e\n');
@@ -850,7 +1292,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderPickupRequest** | **CreateOrderPickupRequest**|  | 
 
 ### Return type
 
@@ -862,13 +1307,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderPickupLabel**
-> CreateOrderPickupLabelResponse createOrderPickupLabel(id)
+> CreateOrderPickupLabelResponse createOrderPickupLabel(id, createOrderPickupLabelRequest)
 
 Buy the carrier label for a Crossly order the buyer collects from a pickup point (debits your shipping wallet). 402 when the wallet is short. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
 
@@ -884,9 +1329,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = OrdersApi();
 final id = id_example; // String | 
+final createOrderPickupLabelRequest = CreateOrderPickupLabelRequest(); // CreateOrderPickupLabelRequest | 
 
 try {
-    final result = api_instance.createOrderPickupLabel(id);
+    final result = api_instance.createOrderPickupLabel(id, createOrderPickupLabelRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->createOrderPickupLabel: $e\n');
@@ -898,6 +1344,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createOrderPickupLabelRequest** | **CreateOrderPickupLabelRequest**|  | [optional] 
 
 ### Return type
 
@@ -909,7 +1356,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1197,9 +1644,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderRate**
-> CreateOrderRateResponse createOrderRate(id)
+> CreateOrderRateResponse createOrderRate(id, createOrderRateRequest)
 
 Crossly Shipping rate quote for an order.
+
+Optional add-ons, priced into every quoted rate and carried by the label bought from one: `insurance` ({ amountCents }, null = none), `signature` (none | standard | adult) and, for a label that crosses a border, `customs` ({ contentsType, items[{ description, quantity, valueCents, hsCode?, originCountry, weightOz? }], eelPfc? }). Omitted fields follow the store’s rules; GET /v1/orders/{id}/shipping-protection returns the starting values.
 
 ### Example
 ```dart
@@ -1213,9 +1662,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = OrdersApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createOrderRateRequest = CreateOrderRateRequest(); // CreateOrderRateRequest | 
 
 try {
-    final result = api_instance.createOrderRate(id);
+    final result = api_instance.createOrderRate(id, createOrderRateRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->createOrderRate: $e\n');
@@ -1227,6 +1677,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createOrderRateRequest** | **CreateOrderRateRequest**|  | 
 
 ### Return type
 
@@ -1238,13 +1689,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderRefund**
-> CreateOrderRefundResponse createOrderRefund(id)
+> CreateOrderRefundResponse createOrderRefund(id, createOrderRefundRequest)
 
 DEPRECATED: use POST /v1/orders/{id}/refunds. Full or partial refund (amount in dollars). Same idempotency and cap as /refunds: the same request twice refunds once (Idempotency-Key, else the body), never past what the buyer paid.
 
@@ -1260,9 +1711,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = OrdersApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createOrderRefundRequest = CreateOrderRefundRequest(); // CreateOrderRefundRequest | 
 
 try {
-    final result = api_instance.createOrderRefund(id);
+    final result = api_instance.createOrderRefund(id, createOrderRefundRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->createOrderRefund: $e\n');
@@ -1274,6 +1726,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createOrderRefundRequest** | **CreateOrderRefundRequest**|  | [optional] 
 
 ### Return type
 
@@ -1285,13 +1738,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderRefundById**
-> CreateOrderRefundByIdResponse createOrderRefundById(id)
+> CreateOrderRefundByIdResponse createOrderRefundById(id, createOrderRefundByIdRequest)
 
 Refund an order, in full or in part. `amount` is dollars; omit it for everything left (or the line items' value). Crossly-marketplace orders refund the buyer's card; crossposted orders refund through the marketplace, or fail not_supported_on_platform. Never refunds past the order (refund_exceeds_remaining). The same request twice refunds once: send an Idempotency-Key (without one, the body is the key). A partial refund keeps the order's status. What the platform takes (full/partial, its own reason keys, a comment) is GET /v1/orders/{id}/refund-options; a request outside it fails partial_refund_unsupported, invalid_refund_reason or refund_exceeds_item_amount. Fires order.refunded.
 
@@ -1307,9 +1760,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = OrdersApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createOrderRefundByIdRequest = CreateOrderRefundByIdRequest(); // CreateOrderRefundByIdRequest | 
 
 try {
-    final result = api_instance.createOrderRefundById(id);
+    final result = api_instance.createOrderRefundById(id, createOrderRefundByIdRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->createOrderRefundById: $e\n');
@@ -1321,6 +1775,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createOrderRefundByIdRequest** | **CreateOrderRefundByIdRequest**|  | [optional] 
 
 ### Return type
 
@@ -1332,13 +1787,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderRefundResolve**
-> ListOrderRefundsItem createOrderRefundResolve(id, refundId)
+> ListOrderRefundsItem createOrderRefundResolve(id, refundId, createOrderRefundResolveRequest)
 
 Settle an `unverified` refund (one Crossly could not confirm with the marketplace after its request was interrupted) once you have checked the marketplace: succeeded (with the amount actually refunded, dollars) or failed (nothing moved; the same Idempotency-Key can then try again). Crossly-marketplace refunds are confirmed by support instead.
 
@@ -1355,9 +1810,10 @@ import 'package:crossly/api.dart';
 final api_instance = OrdersApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
 final refundId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createOrderRefundResolveRequest = CreateOrderRefundResolveRequest(); // CreateOrderRefundResolveRequest | 
 
 try {
-    final result = api_instance.createOrderRefundResolve(id, refundId);
+    final result = api_instance.createOrderRefundResolve(id, refundId, createOrderRefundResolveRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->createOrderRefundResolve: $e\n');
@@ -1370,6 +1826,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
  **refundId** | **String**|  | 
+ **createOrderRefundResolveRequest** | **CreateOrderRefundResolveRequest**|  | [optional] 
 
 ### Return type
 
@@ -1381,13 +1838,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderScanForm**
-> CreateOrderScanFormResponse createOrderScanForm()
+> CreateOrderScanFormResponse createOrderScanForm(createOrderScanFormRequest)
 
 Create SCAN forms (one per carrier account and ship-from address) for labels the carrier has not scanned yet.
 
@@ -1402,9 +1859,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = OrdersApi();
+final createOrderScanFormRequest = CreateOrderScanFormRequest(); // CreateOrderScanFormRequest | 
 
 try {
-    final result = api_instance.createOrderScanForm();
+    final result = api_instance.createOrderScanForm(createOrderScanFormRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->createOrderScanForm: $e\n');
@@ -1412,7 +1870,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderScanFormRequest** | **CreateOrderScanFormRequest**|  | [optional] 
 
 ### Return type
 
@@ -1424,13 +1885,62 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createOrderShipGroupLabel**
+> CreateOrderShipGroupLabelResponse createOrderShipGroupLabel(key, createOrderShipGroupLabelRequest)
+
+Buy ONE label for a ship-together group (rateId from POST /v1/orders/{leadOrderId}/rates) and put its tracking on every member, telling each member's marketplace. refundShipping refunds Crossly buyers the shipping the combined label did not use (needs orders:refund).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+final key = key_example; // String | The group key from GET /v1/orders/ship-groups (a-… or b-…).
+final createOrderShipGroupLabelRequest = CreateOrderShipGroupLabelRequest(); // CreateOrderShipGroupLabelRequest | 
+
+try {
+    final result = api_instance.createOrderShipGroupLabel(key, createOrderShipGroupLabelRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->createOrderShipGroupLabel: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **key** | **String**| The group key from GET /v1/orders/ship-groups (a-… or b-…). | 
+ **createOrderShipGroupLabelRequest** | **CreateOrderShipGroupLabelRequest**|  | [optional] 
+
+### Return type
+
+**CreateOrderShipGroupLabelResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderTracking**
-> CreateOrderTrackingResponse createOrderTracking(id)
+> CreateOrderTrackingResponse createOrderTracking(id, createOrderTrackingRequest)
 
 Submit tracking number + carrier and notify the platform.
 
@@ -1446,9 +1956,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = OrdersApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createOrderTrackingRequest = CreateOrderTrackingRequest(); // CreateOrderTrackingRequest | 
 
 try {
-    final result = api_instance.createOrderTracking(id);
+    final result = api_instance.createOrderTracking(id, createOrderTrackingRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->createOrderTracking: $e\n');
@@ -1460,6 +1971,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createOrderTrackingRequest** | **CreateOrderTrackingRequest**|  | 
 
 ### Return type
 
@@ -1471,13 +1983,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderWhatnotLabel**
-> CreateOrderWhatnotLabelResponse createOrderWhatnotLabel(id)
+> CreateOrderWhatnotLabelResponse createOrderWhatnotLabel(id, createOrderWhatnotLabelRequest)
 
 Generate the Whatnot shipping label and record it on the order.
 
@@ -1493,9 +2005,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = OrdersApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createOrderWhatnotLabelRequest = CreateOrderWhatnotLabelRequest(); // CreateOrderWhatnotLabelRequest | 
 
 try {
-    final result = api_instance.createOrderWhatnotLabel(id);
+    final result = api_instance.createOrderWhatnotLabel(id, createOrderWhatnotLabelRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->createOrderWhatnotLabel: $e\n');
@@ -1507,6 +2020,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createOrderWhatnotLabelRequest** | **CreateOrderWhatnotLabelRequest**|  | [optional] 
 
 ### Return type
 
@@ -1518,13 +2032,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderWhatnotPackage**
-> GetOrderWhatnotShipmentResponse createOrderWhatnotPackage(id)
+> GetOrderWhatnotShipmentResponse createOrderWhatnotPackage(id, createOrderWhatnotPackageRequest)
 
 Save a Whatnot shipment package (weight oz, box inches).
 
@@ -1540,9 +2054,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = OrdersApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createOrderWhatnotPackageRequest = CreateOrderWhatnotPackageRequest(); // CreateOrderWhatnotPackageRequest | 
 
 try {
-    final result = api_instance.createOrderWhatnotPackage(id);
+    final result = api_instance.createOrderWhatnotPackage(id, createOrderWhatnotPackageRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->createOrderWhatnotPackage: $e\n');
@@ -1554,6 +2069,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createOrderWhatnotPackageRequest** | **CreateOrderWhatnotPackageRequest**|  | 
 
 ### Return type
 
@@ -1565,13 +2081,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createOrderWhatnotPackageQuote**
-> CreateOrderWhatnotPackageQuoteResponse createOrderWhatnotPackageQuote(id)
+> CreateOrderWhatnotPackageQuoteResponse createOrderWhatnotPackageQuote(id, createOrderWhatnotPackageRequest)
 
 Quote what a Whatnot package change costs (cents).
 
@@ -1587,9 +2103,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = OrdersApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createOrderWhatnotPackageRequest = CreateOrderWhatnotPackageRequest(); // CreateOrderWhatnotPackageRequest | 
 
 try {
-    final result = api_instance.createOrderWhatnotPackageQuote(id);
+    final result = api_instance.createOrderWhatnotPackageQuote(id, createOrderWhatnotPackageRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->createOrderWhatnotPackageQuote: $e\n');
@@ -1601,6 +2118,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createOrderWhatnotPackageRequest** | **CreateOrderWhatnotPackageRequest**|  | 
 
 ### Return type
 
@@ -1612,7 +2130,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1712,7 +2230,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createRentalClaim**
-> RentalResponse createRentalClaim(id)
+> RentalResponse createRentalClaim(id, createRentalClaimRequest)
 
 Claim part or all of the deposit (cents, a note, photo URLs): within 3 days of the return, or 14 days after the end if it never came back.
 
@@ -1728,9 +2246,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = OrdersApi();
 final id = id_example; // String | 
+final createRentalClaimRequest = CreateRentalClaimRequest(); // CreateRentalClaimRequest | 
 
 try {
-    final result = api_instance.createRentalClaim(id);
+    final result = api_instance.createRentalClaim(id, createRentalClaimRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->createRentalClaim: $e\n');
@@ -1742,6 +2261,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createRentalClaimRequest** | **CreateRentalClaimRequest**|  | 
 
 ### Return type
 
@@ -1753,7 +2273,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1853,7 +2373,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createRentalExtensionDecide**
-> CreateRentalExtensionDecideResponse createRentalExtensionDecide(id, extensionId)
+> CreateRentalExtensionDecideResponse createRentalExtensionDecide(id, extensionId, createRentalExtensionDecideRequest)
 
 Approve or decline a renter’s request for more days.
 
@@ -1870,9 +2390,10 @@ import 'package:crossly/api.dart';
 final api_instance = OrdersApi();
 final id = id_example; // String | 
 final extensionId = extensionId_example; // String | 
+final createRentalExtensionDecideRequest = CreateRentalExtensionDecideRequest(); // CreateRentalExtensionDecideRequest | 
 
 try {
-    final result = api_instance.createRentalExtensionDecide(id, extensionId);
+    final result = api_instance.createRentalExtensionDecide(id, extensionId, createRentalExtensionDecideRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->createRentalExtensionDecide: $e\n');
@@ -1885,6 +2406,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
  **extensionId** | **String**|  | 
+ **createRentalExtensionDecideRequest** | **CreateRentalExtensionDecideRequest**|  | 
 
 ### Return type
 
@@ -1896,13 +2418,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createRentalInspect**
-> RentalResponse createRentalInspect(id)
+> RentalResponse createRentalInspect(id, createRentalInspectRequest)
 
 Record the return inspection: the checklist, photos, and optionally release the deposit.
 
@@ -1918,9 +2440,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = OrdersApi();
 final id = id_example; // String | 
+final createRentalInspectRequest = CreateRentalInspectRequest(); // CreateRentalInspectRequest | 
 
 try {
-    final result = api_instance.createRentalInspect(id);
+    final result = api_instance.createRentalInspect(id, createRentalInspectRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->createRentalInspect: $e\n');
@@ -1932,6 +2455,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createRentalInspectRequest** | **CreateRentalInspectRequest**|  | [optional] 
 
 ### Return type
 
@@ -1943,7 +2467,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2137,7 +2661,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createRentalShipped**
-> RentalResponse createRentalShipped(id)
+> RentalResponse createRentalShipped(id, createRentalShippedRequest)
 
 Mark a booked rental shipped, with at least 2 photos of its condition as it leaves (URLs you uploaded) — the evidence any later claim is judged against.
 
@@ -2153,9 +2677,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = OrdersApi();
 final id = id_example; // String | 
+final createRentalShippedRequest = CreateRentalShippedRequest(); // CreateRentalShippedRequest | 
 
 try {
-    final result = api_instance.createRentalShipped(id);
+    final result = api_instance.createRentalShipped(id, createRentalShippedRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->createRentalShipped: $e\n');
@@ -2167,10 +2692,60 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createRentalShippedRequest** | **CreateRentalShippedRequest**|  | [optional] 
 
 ### Return type
 
 **RentalResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getDeviceScale**
+> GetDeviceScaleResponse getDeviceScale(agentId, timeoutMs)
+
+Read your USB postal scale: ok true with weightOz and stable, or ok false with reason (no_agent | not_capable | offline | failed | timeout).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+final agentId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final timeoutMs = 56; // int | 
+
+try {
+    final result = api_instance.getDeviceScale(agentId, timeoutMs);
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->getDeviceScale: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **agentId** | **String**|  | [optional] 
+ **timeoutMs** | **int**|  | [optional] 
+
+### Return type
+
+**GetDeviceScaleResponse**
 
 ### Authorization
 
@@ -2188,7 +2763,7 @@ Name | Type | Description  | Notes
 
 Get one order, with its sale price, fees, SKU and line items.
 
-Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null.
+Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer's business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
 
 ### Example
 ```dart
@@ -2267,6 +2842,53 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetOrderCancelEligibilityResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getOrderCancelRequest**
+> GetOrderCancelRequestResponse getOrderCancelRequest(id)
+
+The buyer's cancel request on this order (state, deadline to answer, what the buyer gets back), or null.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+
+try {
+    final result = api_instance.getOrderCancelRequest(id);
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->getOrderCancelRequest: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**GetOrderCancelRequestResponse**
 
 ### Authorization
 
@@ -2564,6 +3186,57 @@ Name | Type | Description  | Notes
 
  - **Content-Type**: Not defined
  - **Accept**: application/pdf, application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getOrderPickList**
+> GetOrderPickListResponse getOrderPickList(orderIds, format, storefrontId)
+
+The items to pull for a batch of orders, grouped by storage bin: groups[{bin, lines[{orderId, orderNumber, platform, title, sku, quantity, buyer}]}], orderCount, itemCount. orderIds (comma list, at most 500) or every order still to ship; storefrontId for one store; format=pdf for the printable list.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+final orderIds = orderIds_example; // String | 
+final format = format_example; // String | 
+final storefrontId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+
+try {
+    final result = api_instance.getOrderPickList(orderIds, format, storefrontId);
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->getOrderPickList: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orderIds** | **String**|  | [optional] 
+ **format** | **String**|  | [optional] 
+ **storefrontId** | **String**|  | [optional] 
+
+### Return type
+
+**GetOrderPickListResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
@@ -2943,6 +3616,53 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **getOrderShipGroup**
+> GetOrderShipGroupResponse getOrderShipGroup(key)
+
+One ship-together group. 404 once a member shipped or was cancelled.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+final key = key_example; // String | The group key from GET /v1/orders/ship-groups (a-… or b-…).
+
+try {
+    final result = api_instance.getOrderShipGroup(key);
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->getOrderShipGroup: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **key** | **String**| The group key from GET /v1/orders/ship-groups (a-… or b-…). | 
+
+### Return type
+
+**GetOrderShipGroupResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **getOrderShipment**
 > GetOrderShipmentResponse getOrderShipment(id)
 
@@ -2980,6 +3700,102 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetOrderShipmentResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getOrderShippingProtection**
+> GetOrderShippingProtectionResponse getOrderShippingProtection(id)
+
+Insurance, signature and customs starting values for a Crossly Shipping label.
+
+The store’s protection rules (insure orders over an amount, require a signature over an amount) applied to this order’s total, whether the label crosses a border and, when it does, the order’s lines as customs items. Send any of insurance / signature / customs on POST /v1/orders/{id}/rates to change them; the quoted rates include the add-on cost and the label bought from one carries them.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+
+try {
+    final result = api_instance.getOrderShippingProtection(id);
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->getOrderShippingProtection: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**GetOrderShippingProtectionResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getOrderSuggestedParcel**
+> GetOrderSuggestedParcelResponse getOrderSuggestedParcel(id)
+
+The suggested parcel for this order: source (learned | box | item | none), presetId, presetName, lengthIn, widthIn, heightIn, weightOz, sampleSize.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+
+try {
+    final result = api_instance.getOrderSuggestedParcel(id);
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->getOrderSuggestedParcel: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**GetOrderSuggestedParcelResponse**
 
 ### Authorization
 
@@ -3134,7 +3950,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getRentalCalendar**
-> GetRentalCalendarResponse getRentalCalendar()
+> GetRentalCalendarResponse getRentalCalendar(from, to, platformListingId)
 
 Every rentable item’s bookings (per unit), turnaround buffers and blackouts between two dates (≤ 93 days).
 
@@ -3149,9 +3965,12 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = OrdersApi();
+final from = from_example; // String | 
+final to = to_example; // String | 
+final platformListingId = platformListingId_example; // String | 
 
 try {
-    final result = api_instance.getRentalCalendar();
+    final result = api_instance.getRentalCalendar(from, to, platformListingId);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->getRentalCalendar: $e\n');
@@ -3159,11 +3978,63 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **String**|  | 
+ **to** | **String**|  | 
+ **platformListingId** | **String**|  | [optional] 
 
 ### Return type
 
 **GetRentalCalendarResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getRentalInventory**
+> GetRentalInventoryResponse getRentalInventory(inventoryItemId)
+
+An inventory item’s rentals: units out with a renter now (reserved on the item), upcoming bookings and returns waiting for inspection.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+final inventoryItemId = inventoryItemId_example; // String | 
+
+try {
+    final result = api_instance.getRentalInventory(inventoryItemId);
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->getRentalInventory: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inventoryItemId** | **String**|  | 
+
+### Return type
+
+**GetRentalInventoryResponse**
 
 ### Authorization
 
@@ -3220,7 +4091,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listLiveShipments**
-> ListLiveShipmentsResponse listLiveShipments()
+> ListLiveShipmentsResponse listLiveShipments(streamId, status)
 
 Your show boxes: every buyer’s orders from one live show, to ship together.
 
@@ -3235,12 +4106,108 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = OrdersApi();
+final streamId = streamId_example; // String | 
+final status = status_example; // String | 
 
 try {
-    final result = api_instance.listLiveShipments();
+    final result = api_instance.listLiveShipments(streamId, status);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->listLiveShipments: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **streamId** | **String**|  | [optional] 
+ **status** | **String**|  | [optional] 
+
+### Return type
+
+**ListLiveShipmentsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listLiveStreamVaultFulfilment**
+> ListLiveStreamVaultFulfilmentResponse listLiveStreamVaultFulfilment(id)
+
+A show’s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it, waits for its ship fee or shipped it, and the tracking.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+final id = id_example; // String | 
+
+try {
+    final result = api_instance.listLiveStreamVaultFulfilment(id);
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->listLiveStreamVaultFulfilment: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**ListLiveStreamVaultFulfilmentResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listOrderCancelRequests**
+> ListOrderCancelRequestsResponse listOrderCancelRequests()
+
+Buyer cancel requests still waiting on you, newest first.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+
+try {
+    final result = api_instance.listOrderCancelRequests();
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->listOrderCancelRequests: $e\n');
 }
 ```
 
@@ -3249,7 +4216,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**ListLiveShipmentsResponse**
+**ListOrderCancelRequestsResponse**
 
 ### Authorization
 
@@ -3438,6 +4405,49 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **listOrderShipGroups**
+> ListOrderShipGroupsResponse listOrderShipGroups()
+
+Unshipped orders that go to the same buyer at the same address (any marketplace), grouped so they can ship as one parcel with one label. Biggest group first.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+
+try {
+    final result = api_instance.listOrderShipGroups();
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->listOrderShipGroups: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListOrderShipGroupsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **listOrderUnits**
 > ListOrderUnitsResponse listOrderUnits(id)
 
@@ -3488,11 +4498,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listOrders**
-> ListOrdersResponse listOrders(page, limit, status, platform, channel, details, unlinked, updatedSince)
+> ListOrdersResponse listOrders(page, limit, status, platform, channel, details, unlinked, orderNumber, updatedSince, assignee)
 
 List orders, each with its sale price, fees, SKU and line items.
 
-Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null.
+Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer's business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
 
 ### Example
 ```dart
@@ -3512,10 +4522,12 @@ final platform = platform_example; // String |
 final channel = channel_example; // String | Only orders sold through this business channel (e.g. wholesale).
 final details = details_example; // String | pending = only orders whose sale details (price, buyer) have not loaded yet.
 final unlinked = unlinked_example; // String | 1 or true = only orders whose sale is not linked to any listing (an orphan sale).
+final orderNumber = orderNumber_example; // String | Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId).
 final updatedSince = 2013-10-20T19:20:30+01:00; // DateTime | Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes.
+final assignee = assignee_example; // String | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
 
 try {
-    final result = api_instance.listOrders(page, limit, status, platform, channel, details, unlinked, updatedSince);
+    final result = api_instance.listOrders(page, limit, status, platform, channel, details, unlinked, orderNumber, updatedSince, assignee);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->listOrders: $e\n');
@@ -3533,7 +4545,9 @@ Name | Type | Description  | Notes
  **channel** | **String**| Only orders sold through this business channel (e.g. wholesale). | [optional] 
  **details** | **String**| pending = only orders whose sale details (price, buyer) have not loaded yet. | [optional] 
  **unlinked** | **String**| 1 or true = only orders whose sale is not linked to any listing (an orphan sale). | [optional] 
+ **orderNumber** | **String**| Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId). | [optional] 
  **updatedSince** | **DateTime**| Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes. | [optional] 
+ **assignee** | **String**| Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id. | [optional] 
 
 ### Return type
 
@@ -3551,7 +4565,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listRentalHistory**
-> ListRentalHistoryResponse listRentalHistory()
+> ListRentalHistoryResponse listRentalHistory(view, status, q, from, to, platformListingId, limit, offset)
 
 Active rentals and history, filtered by view, status, dates, item or a search.
 
@@ -3566,9 +4580,17 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = OrdersApi();
+final view = view_example; // String | 
+final status = []; // List<String> | 
+final q = q_example; // String | 
+final from = from_example; // String | 
+final to = to_example; // String | 
+final platformListingId = platformListingId_example; // String | 
+final limit = 8.14; // num | 
+final offset = 8.14; // num | 
 
 try {
-    final result = api_instance.listRentalHistory();
+    final result = api_instance.listRentalHistory(view, status, q, from, to, platformListingId, limit, offset);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->listRentalHistory: $e\n');
@@ -3576,7 +4598,17 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **view** | **String**|  | [optional] 
+ **status** | **List<String>**|  | [optional] [default to const []]
+ **q** | **String**|  | [optional] 
+ **from** | **String**|  | [optional] 
+ **to** | **String**|  | [optional] 
+ **platformListingId** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
+ **offset** | **num**|  | [optional] 
 
 ### Return type
 
@@ -3637,7 +4669,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateOrder**
-> UpdateOrderResponse updateOrder(id)
+> UpdateOrderResponse updateOrder(id, updateOrderRequest)
 
 Update order (status, notes, tracking).
 
@@ -3653,9 +4685,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = OrdersApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final updateOrderRequest = UpdateOrderRequest(); // UpdateOrderRequest | 
 
 try {
-    final result = api_instance.updateOrder(id);
+    final result = api_instance.updateOrder(id, updateOrderRequest);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->updateOrder: $e\n');
@@ -3667,10 +4700,101 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateOrderRequest** | **UpdateOrderRequest**|  | 
 
 ### Return type
 
 **UpdateOrderResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateOrderAssignee**
+> UpdateOrderAssigneeResponse updateOrderAssignee()
+
+Assign many orders to a teammate, round robin across several, or unassign them (null).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+
+try {
+    final result = api_instance.updateOrderAssignee();
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->updateOrderAssignee: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**UpdateOrderAssigneeResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateOrderAssigneeById**
+> UpdateOrderAssigneeByIdResponse updateOrderAssigneeById(id)
+
+Assign one order to a teammate, or unassign it (null).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+final id = id_example; // String | 
+
+try {
+    final result = api_instance.updateOrderAssigneeById(id);
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->updateOrderAssigneeById: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**UpdateOrderAssigneeByIdResponse**
 
 ### Authorization
 

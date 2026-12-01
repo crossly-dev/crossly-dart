@@ -181,14 +181,14 @@ class ListWorldParentalChildrenItemControlsChatEnum {
 
   String toJson() => value;
 
-  static const friends = ListWorldParentalChildrenItemControlsChatEnum._(r'friends');
   static const off = ListWorldParentalChildrenItemControlsChatEnum._(r'off');
+  static const friends = ListWorldParentalChildrenItemControlsChatEnum._(r'friends');
   static const on_ = ListWorldParentalChildrenItemControlsChatEnum._(r'on');
 
   /// List of all possible values in this [enum][ListWorldParentalChildrenItemControlsChatEnum].
   static const values = <ListWorldParentalChildrenItemControlsChatEnum>[
-    friends,
     off,
+    friends,
     on_,
   ];
 
@@ -221,8 +221,8 @@ class ListWorldParentalChildrenItemControlsChatEnumTypeTransformer {
   ListWorldParentalChildrenItemControlsChatEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'friends': return ListWorldParentalChildrenItemControlsChatEnum.friends;
         case r'off': return ListWorldParentalChildrenItemControlsChatEnum.off;
+        case r'friends': return ListWorldParentalChildrenItemControlsChatEnum.friends;
         case r'on': return ListWorldParentalChildrenItemControlsChatEnum.on_;
         default:
           if (allowNull == false) {

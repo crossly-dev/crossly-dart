@@ -18,14 +18,14 @@ class CreateProductionCandidateAcceptResponseCandidate {
     @required this.updatedAt,
     @required this.status,
     this.retailPriceCents,
+    @required this.merchantId,
+    this.unitCostCents,
     this.acceptedAt,
     this.completedAt,
     this.creatorUserId,
     @required this.cosmeticId,
-    @required this.merchantId,
     @required this.creatorSubjectId,
     this.editionSize,
-    this.unitCostCents,
     this.runCostCents,
     @required this.designerRoyaltyBps,
     @required this.fundingAtEligibleCents,
@@ -49,6 +49,10 @@ class CreateProductionCandidateAcceptResponseCandidate {
 
   num retailPriceCents;
 
+  String merchantId;
+
+  num unitCostCents;
+
   DateTime acceptedAt;
 
   DateTime completedAt;
@@ -57,13 +61,9 @@ class CreateProductionCandidateAcceptResponseCandidate {
 
   String cosmeticId;
 
-  String merchantId;
-
   String creatorSubjectId;
 
   num editionSize;
-
-  num unitCostCents;
 
   num runCostCents;
 
@@ -94,14 +94,14 @@ class CreateProductionCandidateAcceptResponseCandidate {
      other.updatedAt == updatedAt &&
      other.status == status &&
      other.retailPriceCents == retailPriceCents &&
+     other.merchantId == merchantId &&
+     other.unitCostCents == unitCostCents &&
      other.acceptedAt == acceptedAt &&
      other.completedAt == completedAt &&
      other.creatorUserId == creatorUserId &&
      other.cosmeticId == cosmeticId &&
-     other.merchantId == merchantId &&
      other.creatorSubjectId == creatorSubjectId &&
      other.editionSize == editionSize &&
-     other.unitCostCents == unitCostCents &&
      other.runCostCents == runCostCents &&
      other.designerRoyaltyBps == designerRoyaltyBps &&
      other.fundingAtEligibleCents == fundingAtEligibleCents &&
@@ -122,14 +122,14 @@ class CreateProductionCandidateAcceptResponseCandidate {
     (updatedAt == null ? 0 : updatedAt.hashCode) +
     (status == null ? 0 : status.hashCode) +
     (retailPriceCents == null ? 0 : retailPriceCents.hashCode) +
+    (merchantId == null ? 0 : merchantId.hashCode) +
+    (unitCostCents == null ? 0 : unitCostCents.hashCode) +
     (acceptedAt == null ? 0 : acceptedAt.hashCode) +
     (completedAt == null ? 0 : completedAt.hashCode) +
     (creatorUserId == null ? 0 : creatorUserId.hashCode) +
     (cosmeticId == null ? 0 : cosmeticId.hashCode) +
-    (merchantId == null ? 0 : merchantId.hashCode) +
     (creatorSubjectId == null ? 0 : creatorSubjectId.hashCode) +
     (editionSize == null ? 0 : editionSize.hashCode) +
-    (unitCostCents == null ? 0 : unitCostCents.hashCode) +
     (runCostCents == null ? 0 : runCostCents.hashCode) +
     (designerRoyaltyBps == null ? 0 : designerRoyaltyBps.hashCode) +
     (fundingAtEligibleCents == null ? 0 : fundingAtEligibleCents.hashCode) +
@@ -143,7 +143,7 @@ class CreateProductionCandidateAcceptResponseCandidate {
     (declineReason == null ? 0 : declineReason.hashCode);
 
   @override
-  String toString() => 'CreateProductionCandidateAcceptResponseCandidate[id=$id, createdAt=$createdAt, updatedAt=$updatedAt, status=$status, retailPriceCents=$retailPriceCents, acceptedAt=$acceptedAt, completedAt=$completedAt, creatorUserId=$creatorUserId, cosmeticId=$cosmeticId, merchantId=$merchantId, creatorSubjectId=$creatorSubjectId, editionSize=$editionSize, unitCostCents=$unitCostCents, runCostCents=$runCostCents, designerRoyaltyBps=$designerRoyaltyBps, fundingAtEligibleCents=$fundingAtEligibleCents, distinctHoldersAtEligible=$distinctHoldersAtEligible, holderPriority=$holderPriority, holderPriceCents=$holderPriceCents, designBrief=$designBrief, spec=$spec, ipClearedAt=$ipClearedAt, greenlitAt=$greenlitAt, declineReason=$declineReason]';
+  String toString() => 'CreateProductionCandidateAcceptResponseCandidate[id=$id, createdAt=$createdAt, updatedAt=$updatedAt, status=$status, retailPriceCents=$retailPriceCents, merchantId=$merchantId, unitCostCents=$unitCostCents, acceptedAt=$acceptedAt, completedAt=$completedAt, creatorUserId=$creatorUserId, cosmeticId=$cosmeticId, creatorSubjectId=$creatorSubjectId, editionSize=$editionSize, runCostCents=$runCostCents, designerRoyaltyBps=$designerRoyaltyBps, fundingAtEligibleCents=$fundingAtEligibleCents, distinctHoldersAtEligible=$distinctHoldersAtEligible, holderPriority=$holderPriority, holderPriceCents=$holderPriceCents, designBrief=$designBrief, spec=$spec, ipClearedAt=$ipClearedAt, greenlitAt=$greenlitAt, declineReason=$declineReason]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -153,6 +153,10 @@ class CreateProductionCandidateAcceptResponseCandidate {
       json[r'status'] = status;
     if (retailPriceCents != null) {
       json[r'retailPriceCents'] = retailPriceCents;
+    }
+      json[r'merchantId'] = merchantId;
+    if (unitCostCents != null) {
+      json[r'unitCostCents'] = unitCostCents;
     }
     if (acceptedAt != null) {
       json[r'acceptedAt'] = acceptedAt.toUtc().toIso8601String();
@@ -164,13 +168,9 @@ class CreateProductionCandidateAcceptResponseCandidate {
       json[r'creatorUserId'] = creatorUserId;
     }
       json[r'cosmeticId'] = cosmeticId;
-      json[r'merchantId'] = merchantId;
       json[r'creatorSubjectId'] = creatorSubjectId;
     if (editionSize != null) {
       json[r'editionSize'] = editionSize;
-    }
-    if (unitCostCents != null) {
-      json[r'unitCostCents'] = unitCostCents;
     }
     if (runCostCents != null) {
       json[r'runCostCents'] = runCostCents;
@@ -214,18 +214,18 @@ class CreateProductionCandidateAcceptResponseCandidate {
         retailPriceCents: json[r'retailPriceCents'] == null
           ? null
           : num.parse(json[r'retailPriceCents'].toString()),
+        merchantId: mapValueOfType<String>(json, r'merchantId'),
+        unitCostCents: json[r'unitCostCents'] == null
+          ? null
+          : num.parse(json[r'unitCostCents'].toString()),
         acceptedAt: mapDateTime(json, r'acceptedAt', ''),
         completedAt: mapDateTime(json, r'completedAt', ''),
         creatorUserId: mapValueOfType<String>(json, r'creatorUserId'),
         cosmeticId: mapValueOfType<String>(json, r'cosmeticId'),
-        merchantId: mapValueOfType<String>(json, r'merchantId'),
         creatorSubjectId: mapValueOfType<String>(json, r'creatorSubjectId'),
         editionSize: json[r'editionSize'] == null
           ? null
           : num.parse(json[r'editionSize'].toString()),
-        unitCostCents: json[r'unitCostCents'] == null
-          ? null
-          : num.parse(json[r'unitCostCents'].toString()),
         runCostCents: json[r'runCostCents'] == null
           ? null
           : num.parse(json[r'runCostCents'].toString()),

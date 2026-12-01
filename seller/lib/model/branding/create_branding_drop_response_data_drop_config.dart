@@ -23,6 +23,7 @@ class CreateBrandingDropResponseDataDropConfig {
     this.promotion = const {},
     this.fulfilment = const {},
     this.after = const {},
+    this.release = const {},
     this.world,
   });
 
@@ -46,6 +47,9 @@ class CreateBrandingDropResponseDataDropConfig {
 
   Map<String, Object> after;
 
+  /// Drop everywhere: the other marketplaces it releases on (shared branding/drop-release.ts).
+  Map<String, Object> release;
+
   Map<String, Object> world;
 
   @override
@@ -60,6 +64,7 @@ class CreateBrandingDropResponseDataDropConfig {
      other.promotion == promotion &&
      other.fulfilment == fulfilment &&
      other.after == after &&
+     other.release == release &&
      other.world == world;
 
   @override
@@ -75,10 +80,11 @@ class CreateBrandingDropResponseDataDropConfig {
     (promotion == null ? 0 : promotion.hashCode) +
     (fulfilment == null ? 0 : fulfilment.hashCode) +
     (after == null ? 0 : after.hashCode) +
+    (release == null ? 0 : release.hashCode) +
     (world == null ? 0 : world.hashCode);
 
   @override
-  String toString() => 'CreateBrandingDropResponseDataDropConfig[what=$what, where=$where, format=$format, access=$access, limits=$limits, pricing=$pricing, schedule=$schedule, promotion=$promotion, fulfilment=$fulfilment, after=$after, world=$world]';
+  String toString() => 'CreateBrandingDropResponseDataDropConfig[what=$what, where=$where, format=$format, access=$access, limits=$limits, pricing=$pricing, schedule=$schedule, promotion=$promotion, fulfilment=$fulfilment, after=$after, release=$release, world=$world]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -92,6 +98,7 @@ class CreateBrandingDropResponseDataDropConfig {
       json[r'promotion'] = promotion;
       json[r'fulfilment'] = fulfilment;
       json[r'after'] = after;
+      json[r'release'] = release;
     if (world != null) {
       json[r'world'] = world;
     }
@@ -115,6 +122,7 @@ class CreateBrandingDropResponseDataDropConfig {
         promotion: mapValueOfType<Map<String, Object>>(json, r'promotion'),
         fulfilment: mapValueOfType<Map<String, Object>>(json, r'fulfilment'),
         after: mapValueOfType<Map<String, Object>>(json, r'after'),
+        release: mapValueOfType<Map<String, Object>>(json, r'release'),
         world: mapValueOfType<Map<String, Object>>(json, r'world'),
       );
     }

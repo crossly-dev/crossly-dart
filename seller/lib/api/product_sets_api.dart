@@ -19,19 +19,28 @@ class ProductSetsApi {
   /// Create a product set (filters, explicit picks, or both).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createProductSetWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateProductSetRequest] createProductSetRequest (required):
+  Future<Response> createProductSetWithHttpInfo(CreateProductSetRequest createProductSetRequest,) async {
+    // Verify required params are set.
+    if (createProductSetRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createProductSetRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/product-sets';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createProductSetRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -47,8 +56,12 @@ class ProductSetsApi {
   }
 
   /// Create a product set (filters, explicit picks, or both).
-  Future<ListProductSetsItem> createProductSet() async {
-    final response = await createProductSetWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateProductSetRequest] createProductSetRequest (required):
+  Future<ListProductSetsItem> createProductSet(CreateProductSetRequest createProductSetRequest,) async {
+    final response = await createProductSetWithHttpInfo(createProductSetRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -69,10 +82,15 @@ class ProductSetsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createProductSetBulkWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateProductSetBulkRequest] createProductSetBulkRequest (required):
+  Future<Response> createProductSetBulkWithHttpInfo(String id, CreateProductSetBulkRequest createProductSetBulkRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createProductSetBulkRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createProductSetBulkRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -80,14 +98,14 @@ class ProductSetsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createProductSetBulkRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -107,8 +125,10 @@ class ProductSetsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateProductSetBulkResponse> createProductSetBulk(String id,) async {
-    final response = await createProductSetBulkWithHttpInfo(id,);
+  ///
+  /// * [CreateProductSetBulkRequest] createProductSetBulkRequest (required):
+  Future<CreateProductSetBulkResponse> createProductSetBulk(String id, CreateProductSetBulkRequest createProductSetBulkRequest,) async {
+    final response = await createProductSetBulkWithHttpInfo(id, createProductSetBulkRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -129,10 +149,15 @@ class ProductSetsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createProductSetMemberWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateProductSetMemberRequest] createProductSetMemberRequest (required):
+  Future<Response> createProductSetMemberWithHttpInfo(String id, CreateProductSetMemberRequest createProductSetMemberRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createProductSetMemberRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createProductSetMemberRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -140,14 +165,14 @@ class ProductSetsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createProductSetMemberRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -167,8 +192,10 @@ class ProductSetsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListProductSetsItem> createProductSetMember(String id,) async {
-    final response = await createProductSetMemberWithHttpInfo(id,);
+  ///
+  /// * [CreateProductSetMemberRequest] createProductSetMemberRequest (required):
+  Future<ListProductSetsItem> createProductSetMember(String id, CreateProductSetMemberRequest createProductSetMemberRequest,) async {
+    final response = await createProductSetMemberWithHttpInfo(id, createProductSetMemberRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -430,10 +457,15 @@ class ProductSetsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateProductSetWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateProductSetRequest] updateProductSetRequest (required):
+  Future<Response> updateProductSetWithHttpInfo(String id, UpdateProductSetRequest updateProductSetRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updateProductSetRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateProductSetRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -441,14 +473,14 @@ class ProductSetsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateProductSetRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -468,8 +500,10 @@ class ProductSetsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListProductSetsItem> updateProductSet(String id,) async {
-    final response = await updateProductSetWithHttpInfo(id,);
+  ///
+  /// * [UpdateProductSetRequest] updateProductSetRequest (required):
+  Future<ListProductSetsItem> updateProductSet(String id, UpdateProductSetRequest updateProductSetRequest,) async {
+    final response = await updateProductSetWithHttpInfo(id, updateProductSetRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

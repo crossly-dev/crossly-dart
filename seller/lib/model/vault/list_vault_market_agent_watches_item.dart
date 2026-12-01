@@ -335,16 +335,16 @@ class ListVaultMarketAgentWatchesItemStatusEnum {
 
   String toJson() => value;
 
+  static const expired = ListVaultMarketAgentWatchesItemStatusEnum._(r'expired');
   static const live = ListVaultMarketAgentWatchesItemStatusEnum._(r'live');
   static const cancelled = ListVaultMarketAgentWatchesItemStatusEnum._(r'cancelled');
-  static const expired = ListVaultMarketAgentWatchesItemStatusEnum._(r'expired');
   static const fired = ListVaultMarketAgentWatchesItemStatusEnum._(r'fired');
 
   /// List of all possible values in this [enum][ListVaultMarketAgentWatchesItemStatusEnum].
   static const values = <ListVaultMarketAgentWatchesItemStatusEnum>[
+    expired,
     live,
     cancelled,
-    expired,
     fired,
   ];
 
@@ -377,9 +377,9 @@ class ListVaultMarketAgentWatchesItemStatusEnumTypeTransformer {
   ListVaultMarketAgentWatchesItemStatusEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'expired': return ListVaultMarketAgentWatchesItemStatusEnum.expired;
         case r'live': return ListVaultMarketAgentWatchesItemStatusEnum.live;
         case r'cancelled': return ListVaultMarketAgentWatchesItemStatusEnum.cancelled;
-        case r'expired': return ListVaultMarketAgentWatchesItemStatusEnum.expired;
         case r'fired': return ListVaultMarketAgentWatchesItemStatusEnum.fired;
         default:
           if (allowNull == false) {

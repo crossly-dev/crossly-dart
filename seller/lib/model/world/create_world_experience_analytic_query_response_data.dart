@@ -21,7 +21,7 @@ class CreateWorldExperienceAnalyticQueryResponseData {
     this.series = const [],
   });
 
-  FromTo2 range;
+  CreateListingTagRenameRequest range;
 
   String name;
 
@@ -75,7 +75,7 @@ class CreateWorldExperienceAnalyticQueryResponseData {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return CreateWorldExperienceAnalyticQueryResponseData(
-        range: FromTo2.fromJson(json[r'range']),
+        range: CreateListingTagRenameRequest.fromJson(json[r'range']),
         name: mapValueOfType<String>(json, r'name'),
         agg: CreateWorldExperienceAnalyticQueryResponseDataAggEnum.fromJson(json[r'agg']),
         interval: mapValueOfType<String>(json, r'interval'),

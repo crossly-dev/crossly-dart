@@ -17,10 +17,8 @@ class PenaltyRepStrikesToBlock {
     @required this.strikesToBlock,
   });
 
-  /// Tenths of a star taken off the worker's reputation for a no-show.
   num penaltyRep;
 
-  /// After this many no-shows for this employer, the worker is put on the posting's blacklist. 0 = never.
   num strikesToBlock;
 
   @override

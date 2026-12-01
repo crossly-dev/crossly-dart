@@ -25,6 +25,7 @@ class GetFundingLineResponseData {
     this.overdue,
     this.schedule = const [],
     @required this.autorepayPct,
+    @required this.lateRules,
   });
 
   String merchantId;
@@ -53,6 +54,8 @@ class GetFundingLineResponseData {
 
   num autorepayPct;
 
+  GetFundingLineResponseDataLateRules lateRules;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetFundingLineResponseData &&
      other.merchantId == merchantId &&
@@ -66,7 +69,8 @@ class GetFundingLineResponseData {
      other.nextDue == nextDue &&
      other.overdue == overdue &&
      other.schedule == schedule &&
-     other.autorepayPct == autorepayPct;
+     other.autorepayPct == autorepayPct &&
+     other.lateRules == lateRules;
 
   @override
   int get hashCode =>
@@ -82,10 +86,11 @@ class GetFundingLineResponseData {
     (nextDue == null ? 0 : nextDue.hashCode) +
     (overdue == null ? 0 : overdue.hashCode) +
     (schedule == null ? 0 : schedule.hashCode) +
-    (autorepayPct == null ? 0 : autorepayPct.hashCode);
+    (autorepayPct == null ? 0 : autorepayPct.hashCode) +
+    (lateRules == null ? 0 : lateRules.hashCode);
 
   @override
-  String toString() => 'GetFundingLineResponseData[merchantId=$merchantId, line=$line, outstandingCents=$outstandingCents, principalOutstandingCents=$principalOutstandingCents, interestOutstandingCents=$interestOutstandingCents, accruedInterestCents=$accruedInterestCents, payoffCents=$payoffCents, utilizationBps=$utilizationBps, nextDue=$nextDue, overdue=$overdue, schedule=$schedule, autorepayPct=$autorepayPct]';
+  String toString() => 'GetFundingLineResponseData[merchantId=$merchantId, line=$line, outstandingCents=$outstandingCents, principalOutstandingCents=$principalOutstandingCents, interestOutstandingCents=$interestOutstandingCents, accruedInterestCents=$accruedInterestCents, payoffCents=$payoffCents, utilizationBps=$utilizationBps, nextDue=$nextDue, overdue=$overdue, schedule=$schedule, autorepayPct=$autorepayPct, lateRules=$lateRules]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -107,6 +112,7 @@ class GetFundingLineResponseData {
     }
       json[r'schedule'] = schedule;
       json[r'autorepayPct'] = autorepayPct;
+      json[r'lateRules'] = lateRules;
     return json;
   }
 
@@ -143,6 +149,7 @@ class GetFundingLineResponseData {
         autorepayPct: json[r'autorepayPct'] == null
           ? null
           : num.parse(json[r'autorepayPct'].toString()),
+        lateRules: GetFundingLineResponseDataLateRules.fromJson(json[r'lateRules']),
       );
     }
     return null;

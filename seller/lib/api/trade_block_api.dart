@@ -79,19 +79,28 @@ class TradeBlockApi {
   /// Author a Trade Evolution recipe (a graded item or pair that, when swapped, unlocks a cosmetic you designed). Born unreviewed until ops approves.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createTradeBlockEvolutionRecipeWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateTradeBlockEvolutionRecipeRequest] createTradeBlockEvolutionRecipeRequest (required):
+  Future<Response> createTradeBlockEvolutionRecipeWithHttpInfo(CreateTradeBlockEvolutionRecipeRequest createTradeBlockEvolutionRecipeRequest,) async {
+    // Verify required params are set.
+    if (createTradeBlockEvolutionRecipeRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createTradeBlockEvolutionRecipeRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/trade-block/evolution-recipes';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createTradeBlockEvolutionRecipeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -107,8 +116,12 @@ class TradeBlockApi {
   }
 
   /// Author a Trade Evolution recipe (a graded item or pair that, when swapped, unlocks a cosmetic you designed). Born unreviewed until ops approves.
-  Future<CreateTradeBlockEvolutionRecipeResponse> createTradeBlockEvolutionRecipe() async {
-    final response = await createTradeBlockEvolutionRecipeWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateTradeBlockEvolutionRecipeRequest] createTradeBlockEvolutionRecipeRequest (required):
+  Future<CreateTradeBlockEvolutionRecipeResponse> createTradeBlockEvolutionRecipe(CreateTradeBlockEvolutionRecipeRequest createTradeBlockEvolutionRecipeRequest,) async {
+    final response = await createTradeBlockEvolutionRecipeWithHttpInfo(createTradeBlockEvolutionRecipeRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -129,10 +142,15 @@ class TradeBlockApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createTradeBlockOfferRespondWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateTradeBlockOfferRespondRequest] createTradeBlockOfferRespondRequest (required):
+  Future<Response> createTradeBlockOfferRespondWithHttpInfo(String id, CreateTradeBlockOfferRespondRequest createTradeBlockOfferRespondRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createTradeBlockOfferRespondRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createTradeBlockOfferRespondRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -140,14 +158,14 @@ class TradeBlockApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createTradeBlockOfferRespondRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -167,8 +185,10 @@ class TradeBlockApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateTradeBlockOfferRespondResponse> createTradeBlockOfferRespond(String id,) async {
-    final response = await createTradeBlockOfferRespondWithHttpInfo(id,);
+  ///
+  /// * [CreateTradeBlockOfferRespondRequest] createTradeBlockOfferRespondRequest (required):
+  Future<CreateTradeBlockOfferRespondResponse> createTradeBlockOfferRespond(String id, CreateTradeBlockOfferRespondRequest createTradeBlockOfferRespondRequest,) async {
+    final response = await createTradeBlockOfferRespondWithHttpInfo(id, createTradeBlockOfferRespondRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -249,10 +269,15 @@ class TradeBlockApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createTradeBlockPostOfferWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateTradeBlockPostOfferRequest] createTradeBlockPostOfferRequest (required):
+  Future<Response> createTradeBlockPostOfferWithHttpInfo(String id, CreateTradeBlockPostOfferRequest createTradeBlockPostOfferRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createTradeBlockPostOfferRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createTradeBlockPostOfferRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -260,14 +285,14 @@ class TradeBlockApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createTradeBlockPostOfferRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -287,8 +312,10 @@ class TradeBlockApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<IdResponse> createTradeBlockPostOffer(String id,) async {
-    final response = await createTradeBlockPostOfferWithHttpInfo(id,);
+  ///
+  /// * [CreateTradeBlockPostOfferRequest] createTradeBlockPostOfferRequest (required):
+  Future<IdResponse> createTradeBlockPostOffer(String id, CreateTradeBlockPostOfferRequest createTradeBlockPostOfferRequest,) async {
+    final response = await createTradeBlockPostOfferWithHttpInfo(id, createTradeBlockPostOfferRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -305,19 +332,28 @@ class TradeBlockApi {
   /// Author a set-completion recipe (a set of items that, once assembled through trading, unlocks a set-master cosmetic you designed). Born unreviewed until ops approves.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createTradeBlockSetRecipeWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateTradeBlockSetRecipeRequest] createTradeBlockSetRecipeRequest (required):
+  Future<Response> createTradeBlockSetRecipeWithHttpInfo(CreateTradeBlockSetRecipeRequest createTradeBlockSetRecipeRequest,) async {
+    // Verify required params are set.
+    if (createTradeBlockSetRecipeRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createTradeBlockSetRecipeRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/trade-block/set-recipes';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createTradeBlockSetRecipeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -333,8 +369,12 @@ class TradeBlockApi {
   }
 
   /// Author a set-completion recipe (a set of items that, once assembled through trading, unlocks a set-master cosmetic you designed). Born unreviewed until ops approves.
-  Future<CreateTradeBlockSetRecipeResponse> createTradeBlockSetRecipe() async {
-    final response = await createTradeBlockSetRecipeWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateTradeBlockSetRecipeRequest] createTradeBlockSetRecipeRequest (required):
+  Future<CreateTradeBlockSetRecipeResponse> createTradeBlockSetRecipe(CreateTradeBlockSetRecipeRequest createTradeBlockSetRecipeRequest,) async {
+    final response = await createTradeBlockSetRecipeWithHttpInfo(createTradeBlockSetRecipeRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

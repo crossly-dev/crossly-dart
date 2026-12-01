@@ -18,13 +18,13 @@ class CreateWeb3OrderResponseOrder {
     @required this.updatedAt,
     this.userId,
     @required this.status,
-    @required this.quantity,
-    this.inventoryItemId,
     @required this.currency,
-    this.bundle,
-    this.lastCheckedAt,
     this.storefrontId,
     @required this.kind,
+    @required this.quantity,
+    this.inventoryItemId,
+    this.bundle,
+    this.lastCheckedAt,
     @required this.marketplace,
     this.tokenId,
     this.externalUrl,
@@ -59,19 +59,19 @@ class CreateWeb3OrderResponseOrder {
 
   CreateWeb3OrderResponseOrderStatusEnum status;
 
-  num quantity;
-
-  String inventoryItemId;
-
   String currency;
-
-  List<CreateWeb3OrderResponseOrderBundle> bundle;
-
-  DateTime lastCheckedAt;
 
   String storefrontId;
 
   CreateWeb3OrderResponseOrderKindEnum kind;
+
+  num quantity;
+
+  String inventoryItemId;
+
+  List<CreateWeb3OrderResponseOrderBundle> bundle;
+
+  DateTime lastCheckedAt;
 
   String marketplace;
 
@@ -124,13 +124,13 @@ class CreateWeb3OrderResponseOrder {
      other.updatedAt == updatedAt &&
      other.userId == userId &&
      other.status == status &&
-     other.quantity == quantity &&
-     other.inventoryItemId == inventoryItemId &&
      other.currency == currency &&
-     other.bundle == bundle &&
-     other.lastCheckedAt == lastCheckedAt &&
      other.storefrontId == storefrontId &&
      other.kind == kind &&
+     other.quantity == quantity &&
+     other.inventoryItemId == inventoryItemId &&
+     other.bundle == bundle &&
+     other.lastCheckedAt == lastCheckedAt &&
      other.marketplace == marketplace &&
      other.tokenId == tokenId &&
      other.externalUrl == externalUrl &&
@@ -162,13 +162,13 @@ class CreateWeb3OrderResponseOrder {
     (updatedAt == null ? 0 : updatedAt.hashCode) +
     (userId == null ? 0 : userId.hashCode) +
     (status == null ? 0 : status.hashCode) +
-    (quantity == null ? 0 : quantity.hashCode) +
-    (inventoryItemId == null ? 0 : inventoryItemId.hashCode) +
     (currency == null ? 0 : currency.hashCode) +
-    (bundle == null ? 0 : bundle.hashCode) +
-    (lastCheckedAt == null ? 0 : lastCheckedAt.hashCode) +
     (storefrontId == null ? 0 : storefrontId.hashCode) +
     (kind == null ? 0 : kind.hashCode) +
+    (quantity == null ? 0 : quantity.hashCode) +
+    (inventoryItemId == null ? 0 : inventoryItemId.hashCode) +
+    (bundle == null ? 0 : bundle.hashCode) +
+    (lastCheckedAt == null ? 0 : lastCheckedAt.hashCode) +
     (marketplace == null ? 0 : marketplace.hashCode) +
     (tokenId == null ? 0 : tokenId.hashCode) +
     (externalUrl == null ? 0 : externalUrl.hashCode) +
@@ -193,7 +193,7 @@ class CreateWeb3OrderResponseOrder {
     (reservedFor == null ? 0 : reservedFor.hashCode);
 
   @override
-  String toString() => 'CreateWeb3OrderResponseOrder[id=$id, createdAt=$createdAt, updatedAt=$updatedAt, userId=$userId, status=$status, quantity=$quantity, inventoryItemId=$inventoryItemId, currency=$currency, bundle=$bundle, lastCheckedAt=$lastCheckedAt, storefrontId=$storefrontId, kind=$kind, marketplace=$marketplace, tokenId=$tokenId, externalUrl=$externalUrl, chain=$chain, contract=$contract, orderHash=$orderHash, walletId=$walletId, maker=$maker, priceWei=$priceWei, endPriceWei=$endPriceWei, startTime=$startTime, endTime=$endTime, signature=$signature, statusReason=$statusReason, itemName=$itemName, itemImage=$itemImage, collectionName=$collectionName, taker=$taker, filledTx=$filledTx, filledAt=$filledAt, criteria=$criteria, reservedFor=$reservedFor]';
+  String toString() => 'CreateWeb3OrderResponseOrder[id=$id, createdAt=$createdAt, updatedAt=$updatedAt, userId=$userId, status=$status, currency=$currency, storefrontId=$storefrontId, kind=$kind, quantity=$quantity, inventoryItemId=$inventoryItemId, bundle=$bundle, lastCheckedAt=$lastCheckedAt, marketplace=$marketplace, tokenId=$tokenId, externalUrl=$externalUrl, chain=$chain, contract=$contract, orderHash=$orderHash, walletId=$walletId, maker=$maker, priceWei=$priceWei, endPriceWei=$endPriceWei, startTime=$startTime, endTime=$endTime, signature=$signature, statusReason=$statusReason, itemName=$itemName, itemImage=$itemImage, collectionName=$collectionName, taker=$taker, filledTx=$filledTx, filledAt=$filledAt, criteria=$criteria, reservedFor=$reservedFor]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -204,21 +204,21 @@ class CreateWeb3OrderResponseOrder {
       json[r'userId'] = userId;
     }
       json[r'status'] = status;
+      json[r'currency'] = currency;
+    if (storefrontId != null) {
+      json[r'storefrontId'] = storefrontId;
+    }
+      json[r'kind'] = kind;
       json[r'quantity'] = quantity;
     if (inventoryItemId != null) {
       json[r'inventoryItemId'] = inventoryItemId;
     }
-      json[r'currency'] = currency;
     if (bundle != null) {
       json[r'bundle'] = bundle;
     }
     if (lastCheckedAt != null) {
       json[r'lastCheckedAt'] = lastCheckedAt.toUtc().toIso8601String();
     }
-    if (storefrontId != null) {
-      json[r'storefrontId'] = storefrontId;
-    }
-      json[r'kind'] = kind;
       json[r'marketplace'] = marketplace;
     if (tokenId != null) {
       json[r'tokenId'] = tokenId;
@@ -282,15 +282,15 @@ class CreateWeb3OrderResponseOrder {
         updatedAt: mapDateTime(json, r'updatedAt', ''),
         userId: mapValueOfType<String>(json, r'userId'),
         status: CreateWeb3OrderResponseOrderStatusEnum.fromJson(json[r'status']),
+        currency: mapValueOfType<String>(json, r'currency'),
+        storefrontId: mapValueOfType<String>(json, r'storefrontId'),
+        kind: CreateWeb3OrderResponseOrderKindEnum.fromJson(json[r'kind']),
         quantity: json[r'quantity'] == null
           ? null
           : num.parse(json[r'quantity'].toString()),
         inventoryItemId: mapValueOfType<String>(json, r'inventoryItemId'),
-        currency: mapValueOfType<String>(json, r'currency'),
         bundle: CreateWeb3OrderResponseOrderBundle.listFromJson(json[r'bundle']),
         lastCheckedAt: mapDateTime(json, r'lastCheckedAt', ''),
-        storefrontId: mapValueOfType<String>(json, r'storefrontId'),
-        kind: CreateWeb3OrderResponseOrderKindEnum.fromJson(json[r'kind']),
         marketplace: mapValueOfType<String>(json, r'marketplace'),
         tokenId: mapValueOfType<String>(json, r'tokenId'),
         externalUrl: mapValueOfType<String>(json, r'externalUrl'),
@@ -364,17 +364,17 @@ class CreateWeb3OrderResponseOrderStatusEnum {
 
   String toJson() => value;
 
+  static const expired = CreateWeb3OrderResponseOrderStatusEnum._(r'expired');
   static const cancelled = CreateWeb3OrderResponseOrderStatusEnum._(r'cancelled');
   static const open = CreateWeb3OrderResponseOrderStatusEnum._(r'open');
-  static const expired = CreateWeb3OrderResponseOrderStatusEnum._(r'expired');
   static const filled = CreateWeb3OrderResponseOrderStatusEnum._(r'filled');
   static const invalid = CreateWeb3OrderResponseOrderStatusEnum._(r'invalid');
 
   /// List of all possible values in this [enum][CreateWeb3OrderResponseOrderStatusEnum].
   static const values = <CreateWeb3OrderResponseOrderStatusEnum>[
+    expired,
     cancelled,
     open,
-    expired,
     filled,
     invalid,
   ];
@@ -408,9 +408,9 @@ class CreateWeb3OrderResponseOrderStatusEnumTypeTransformer {
   CreateWeb3OrderResponseOrderStatusEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'expired': return CreateWeb3OrderResponseOrderStatusEnum.expired;
         case r'cancelled': return CreateWeb3OrderResponseOrderStatusEnum.cancelled;
         case r'open': return CreateWeb3OrderResponseOrderStatusEnum.open;
-        case r'expired': return CreateWeb3OrderResponseOrderStatusEnum.expired;
         case r'filled': return CreateWeb3OrderResponseOrderStatusEnum.filled;
         case r'invalid': return CreateWeb3OrderResponseOrderStatusEnum.invalid;
         default:
@@ -440,18 +440,18 @@ class CreateWeb3OrderResponseOrderKindEnum {
 
   String toJson() => value;
 
+  static const listing = CreateWeb3OrderResponseOrderKindEnum._(r'listing');
   static const bundle = CreateWeb3OrderResponseOrderKindEnum._(r'bundle');
   static const offer = CreateWeb3OrderResponseOrderKindEnum._(r'offer');
-  static const listing = CreateWeb3OrderResponseOrderKindEnum._(r'listing');
   static const privateListing = CreateWeb3OrderResponseOrderKindEnum._(r'private_listing');
   static const collectionOffer = CreateWeb3OrderResponseOrderKindEnum._(r'collection_offer');
   static const traitOffer = CreateWeb3OrderResponseOrderKindEnum._(r'trait_offer');
 
   /// List of all possible values in this [enum][CreateWeb3OrderResponseOrderKindEnum].
   static const values = <CreateWeb3OrderResponseOrderKindEnum>[
+    listing,
     bundle,
     offer,
-    listing,
     privateListing,
     collectionOffer,
     traitOffer,
@@ -486,9 +486,9 @@ class CreateWeb3OrderResponseOrderKindEnumTypeTransformer {
   CreateWeb3OrderResponseOrderKindEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'listing': return CreateWeb3OrderResponseOrderKindEnum.listing;
         case r'bundle': return CreateWeb3OrderResponseOrderKindEnum.bundle;
         case r'offer': return CreateWeb3OrderResponseOrderKindEnum.offer;
-        case r'listing': return CreateWeb3OrderResponseOrderKindEnum.listing;
         case r'private_listing': return CreateWeb3OrderResponseOrderKindEnum.privateListing;
         case r'collection_offer': return CreateWeb3OrderResponseOrderKindEnum.collectionOffer;
         case r'trait_offer': return CreateWeb3OrderResponseOrderKindEnum.traitOffer;

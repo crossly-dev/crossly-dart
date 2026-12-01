@@ -197,22 +197,22 @@ class ListWorldExperienceActivityItemViaEnum {
 
   String toJson() => value;
 
+  static const api = ListWorldExperienceActivityItemViaEnum._(r'api');
   static const system = ListWorldExperienceActivityItemViaEnum._(r'system');
   static const package = ListWorldExperienceActivityItemViaEnum._(r'package');
-  static const api = ListWorldExperienceActivityItemViaEnum._(r'api');
+  static const mcp = ListWorldExperienceActivityItemViaEnum._(r'mcp');
   static const studio = ListWorldExperienceActivityItemViaEnum._(r'studio');
   static const assistant = ListWorldExperienceActivityItemViaEnum._(r'assistant');
-  static const mcp = ListWorldExperienceActivityItemViaEnum._(r'mcp');
   static const cli = ListWorldExperienceActivityItemViaEnum._(r'cli');
 
   /// List of all possible values in this [enum][ListWorldExperienceActivityItemViaEnum].
   static const values = <ListWorldExperienceActivityItemViaEnum>[
+    api,
     system,
     package,
-    api,
+    mcp,
     studio,
     assistant,
-    mcp,
     cli,
   ];
 
@@ -245,12 +245,12 @@ class ListWorldExperienceActivityItemViaEnumTypeTransformer {
   ListWorldExperienceActivityItemViaEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'api': return ListWorldExperienceActivityItemViaEnum.api;
         case r'system': return ListWorldExperienceActivityItemViaEnum.system;
         case r'package': return ListWorldExperienceActivityItemViaEnum.package;
-        case r'api': return ListWorldExperienceActivityItemViaEnum.api;
+        case r'mcp': return ListWorldExperienceActivityItemViaEnum.mcp;
         case r'studio': return ListWorldExperienceActivityItemViaEnum.studio;
         case r'assistant': return ListWorldExperienceActivityItemViaEnum.assistant;
-        case r'mcp': return ListWorldExperienceActivityItemViaEnum.mcp;
         case r'cli': return ListWorldExperienceActivityItemViaEnum.cli;
         default:
           if (allowNull == false) {

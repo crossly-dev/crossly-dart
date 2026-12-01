@@ -19,19 +19,25 @@ class LookbooksApi {
   /// Create a lookbook. Pass templateId (classic, editorial, hero, magazine, drop, sale, postcard) to start it from a template styled with your storefront brand kit.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createLookbookWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateLookbookRequest] createLookbookRequest:
+  Future<Response> createLookbookWithHttpInfo({ CreateLookbookRequest createLookbookRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/lookbooks';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createLookbookRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -47,8 +53,12 @@ class LookbooksApi {
   }
 
   /// Create a lookbook. Pass templateId (classic, editorial, hero, magazine, drop, sale, postcard) to start it from a template styled with your storefront brand kit.
-  Future<CreateLookbookResponse> createLookbook() async {
-    final response = await createLookbookWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateLookbookRequest] createLookbookRequest:
+  Future<CreateLookbookResponse> createLookbook({ CreateLookbookRequest createLookbookRequest, }) async {
+    final response = await createLookbookWithHttpInfo( createLookbookRequest: createLookbookRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -65,19 +75,25 @@ class LookbooksApi {
   /// Email a lookbook to customers now or at scheduledAt. Audience kind subscribers | all | repeat | segment {filters} | handles {handles}; only people with marketing consent who have not unsubscribed receive it.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createLookbookCampaignWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateLookbookCampaignRequest] createLookbookCampaignRequest:
+  Future<Response> createLookbookCampaignWithHttpInfo({ CreateLookbookCampaignRequest createLookbookCampaignRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/lookbook-campaigns';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createLookbookCampaignRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -93,8 +109,12 @@ class LookbooksApi {
   }
 
   /// Email a lookbook to customers now or at scheduledAt. Audience kind subscribers | all | repeat | segment {filters} | handles {handles}; only people with marketing consent who have not unsubscribed receive it.
-  Future<LookbookCampaignResponse> createLookbookCampaign() async {
-    final response = await createLookbookCampaignWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateLookbookCampaignRequest] createLookbookCampaignRequest:
+  Future<LookbookCampaignResponse> createLookbookCampaign({ CreateLookbookCampaignRequest createLookbookCampaignRequest, }) async {
+    final response = await createLookbookCampaignWithHttpInfo( createLookbookCampaignRequest: createLookbookCampaignRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -171,19 +191,25 @@ class LookbooksApi {
   /// Preview a lookbook email campaign without sending: how many of the audience can receive it (opted in, not suppressed) and the rendered HTML/text.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createLookbookCampaignPreviewWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateLookbookCampaignRequest] createLookbookCampaignRequest:
+  Future<Response> createLookbookCampaignPreviewWithHttpInfo({ CreateLookbookCampaignRequest createLookbookCampaignRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/lookbook-campaigns/preview';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createLookbookCampaignRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -199,8 +225,12 @@ class LookbooksApi {
   }
 
   /// Preview a lookbook email campaign without sending: how many of the audience can receive it (opted in, not suppressed) and the rendered HTML/text.
-  Future<CreateLookbookCampaignPreviewResponse> createLookbookCampaignPreview() async {
-    final response = await createLookbookCampaignPreviewWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateLookbookCampaignRequest] createLookbookCampaignRequest:
+  Future<CreateLookbookCampaignPreviewResponse> createLookbookCampaignPreview({ CreateLookbookCampaignRequest createLookbookCampaignRequest, }) async {
+    final response = await createLookbookCampaignPreviewWithHttpInfo( createLookbookCampaignRequest: createLookbookCampaignRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -221,7 +251,9 @@ class LookbooksApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createLookbookShareLinkWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateLookbookShareLinkRequest] createLookbookShareLinkRequest:
+  Future<Response> createLookbookShareLinkWithHttpInfo(String id, { CreateLookbookShareLinkRequest createLookbookShareLinkRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -232,14 +264,14 @@ class LookbooksApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createLookbookShareLinkRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -259,8 +291,10 @@ class LookbooksApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateLookbookShareLinkResponse> createLookbookShareLink(String id,) async {
-    final response = await createLookbookShareLinkWithHttpInfo(id,);
+  ///
+  /// * [CreateLookbookShareLinkRequest] createLookbookShareLinkRequest:
+  Future<CreateLookbookShareLinkResponse> createLookbookShareLink(String id, { CreateLookbookShareLinkRequest createLookbookShareLinkRequest, }) async {
+    final response = await createLookbookShareLinkWithHttpInfo(id,  createLookbookShareLinkRequest: createLookbookShareLinkRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -277,19 +311,25 @@ class LookbooksApi {
   /// Draft a printed lookbook mailing (beta): renders the print-ready PDF with bleed and estimates the cost from your per-piece price. Mails nothing until confirmed.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createPrintMailJobWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreatePrintMailJobRequest] createPrintMailJobRequest:
+  Future<Response> createPrintMailJobWithHttpInfo({ CreatePrintMailJobRequest createPrintMailJobRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/print-mail/jobs';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createPrintMailJobRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -305,8 +345,12 @@ class LookbooksApi {
   }
 
   /// Draft a printed lookbook mailing (beta): renders the print-ready PDF with bleed and estimates the cost from your per-piece price. Mails nothing until confirmed.
-  Future<CreatePrintMailJobResponse> createPrintMailJob() async {
-    final response = await createPrintMailJobWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreatePrintMailJobRequest] createPrintMailJobRequest:
+  Future<CreatePrintMailJobResponse> createPrintMailJob({ CreatePrintMailJobRequest createPrintMailJobRequest, }) async {
+    final response = await createPrintMailJobWithHttpInfo( createPrintMailJobRequest: createPrintMailJobRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -327,7 +371,9 @@ class LookbooksApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createPrintMailJobConfirmWithHttpInfo(String id,) async {
+  ///
+  /// * [CreatePrintMailJobConfirmRequest] createPrintMailJobConfirmRequest:
+  Future<Response> createPrintMailJobConfirmWithHttpInfo(String id, { CreatePrintMailJobConfirmRequest createPrintMailJobConfirmRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -338,14 +384,14 @@ class LookbooksApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createPrintMailJobConfirmRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -365,8 +411,10 @@ class LookbooksApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreatePrintMailJobConfirmResponse> createPrintMailJobConfirm(String id,) async {
-    final response = await createPrintMailJobConfirmWithHttpInfo(id,);
+  ///
+  /// * [CreatePrintMailJobConfirmRequest] createPrintMailJobConfirmRequest:
+  Future<CreatePrintMailJobConfirmResponse> createPrintMailJobConfirm(String id, { CreatePrintMailJobConfirmRequest createPrintMailJobConfirmRequest, }) async {
+    final response = await createPrintMailJobConfirmWithHttpInfo(id,  createPrintMailJobConfirmRequest: createPrintMailJobConfirmRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -553,7 +601,13 @@ class LookbooksApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> listLookbookCampaignRecipientsWithHttpInfo(String id,) async {
+  ///
+  /// * [num] page:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [String] status:
+  Future<Response> listLookbookCampaignRecipientsWithHttpInfo(String id, { num page, num limit, String status, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -569,6 +623,16 @@ class LookbooksApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (page != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
+    if (status != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -591,8 +655,14 @@ class LookbooksApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListLookbookCampaignRecipientsResponse> listLookbookCampaignRecipients(String id,) async {
-    final response = await listLookbookCampaignRecipientsWithHttpInfo(id,);
+  ///
+  /// * [num] page:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [String] status:
+  Future<ListLookbookCampaignRecipientsResponse> listLookbookCampaignRecipients(String id, { num page, num limit, String status, }) async {
+    final response = await listLookbookCampaignRecipientsWithHttpInfo(id,  page: page, limit: limit, status: status, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -609,7 +679,13 @@ class LookbooksApi {
   /// Your lookbook campaigns, newest first, with sent / failed / skipped / opened / clicked / bounced / unsubscribed counts.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listLookbookCampaignsWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] collectionId:
+  Future<Response> listLookbookCampaignsWithHttpInfo({ String collectionId, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/lookbook-campaigns';
 
@@ -619,6 +695,10 @@ class LookbooksApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (collectionId != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'collectionId', collectionId));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -637,8 +717,12 @@ class LookbooksApi {
   }
 
   /// Your lookbook campaigns, newest first, with sent / failed / skipped / opened / clicked / bounced / unsubscribed counts.
-  Future<ListLookbookCampaignsResponse> listLookbookCampaigns() async {
-    final response = await listLookbookCampaignsWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] collectionId:
+  Future<ListLookbookCampaignsResponse> listLookbookCampaigns({ String collectionId, }) async {
+    final response = await listLookbookCampaignsWithHttpInfo( collectionId: collectionId, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -744,6 +828,70 @@ class LookbooksApi {
     return Future<ListPrintMailJobsResponse>.value();
   }
 
+  /// Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices = wholesale invoices and quotes, receipts = other buyer notices, sent from this address instead of from Crossly.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [UpdateEmailProviderUsRequest] updateEmailProviderUsRequest:
+  Future<Response> updateEmailProviderUsWithHttpInfo(String id, { UpdateEmailProviderUsRequest updateEmailProviderUsRequest, }) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/email-providers/{id}/uses'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody = updateEmailProviderUsRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PUT',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices = wholesale invoices and quotes, receipts = other buyer notices, sent from this address instead of from Crossly.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [UpdateEmailProviderUsRequest] updateEmailProviderUsRequest:
+  Future<UpdateEmailProviderUsResponse> updateEmailProviderUs(String id, { UpdateEmailProviderUsRequest updateEmailProviderUsRequest, }) async {
+    final response = await updateEmailProviderUsWithHttpInfo(id,  updateEmailProviderUsRequest: updateEmailProviderUsRequest, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateEmailProviderUsResponse',) as UpdateEmailProviderUsResponse;
+    
+    }
+    return Future<UpdateEmailProviderUsResponse>.value();
+  }
+
   /// Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
   ///
   /// Note: This method returns the HTTP [Response].
@@ -751,7 +899,9 @@ class LookbooksApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateLookbookDesignWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateLookbookDesignRequest] updateLookbookDesignRequest:
+  Future<Response> updateLookbookDesignWithHttpInfo(String id, { UpdateLookbookDesignRequest updateLookbookDesignRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -762,14 +912,14 @@ class LookbooksApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateLookbookDesignRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -789,8 +939,10 @@ class LookbooksApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<UpdateLookbookDesignResponse> updateLookbookDesign(String id,) async {
-    final response = await updateLookbookDesignWithHttpInfo(id,);
+  ///
+  /// * [UpdateLookbookDesignRequest] updateLookbookDesignRequest:
+  Future<UpdateLookbookDesignResponse> updateLookbookDesign(String id, { UpdateLookbookDesignRequest updateLookbookDesignRequest, }) async {
+    final response = await updateLookbookDesignWithHttpInfo(id,  updateLookbookDesignRequest: updateLookbookDesignRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

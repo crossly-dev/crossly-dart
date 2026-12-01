@@ -110,22 +110,22 @@ class GetAnalyticProgramResponseDataBreakdownColumnsKindEnum {
   String toJson() => value;
 
   static const date = GetAnalyticProgramResponseDataBreakdownColumnsKindEnum._(r'date');
+  static const text = GetAnalyticProgramResponseDataBreakdownColumnsKindEnum._(r'text');
   static const days = GetAnalyticProgramResponseDataBreakdownColumnsKindEnum._(r'days');
   static const count = GetAnalyticProgramResponseDataBreakdownColumnsKindEnum._(r'count');
   static const rate = GetAnalyticProgramResponseDataBreakdownColumnsKindEnum._(r'rate');
   static const cents = GetAnalyticProgramResponseDataBreakdownColumnsKindEnum._(r'cents');
   static const ratio = GetAnalyticProgramResponseDataBreakdownColumnsKindEnum._(r'ratio');
-  static const text = GetAnalyticProgramResponseDataBreakdownColumnsKindEnum._(r'text');
 
   /// List of all possible values in this [enum][GetAnalyticProgramResponseDataBreakdownColumnsKindEnum].
   static const values = <GetAnalyticProgramResponseDataBreakdownColumnsKindEnum>[
     date,
+    text,
     days,
     count,
     rate,
     cents,
     ratio,
-    text,
   ];
 
   static GetAnalyticProgramResponseDataBreakdownColumnsKindEnum fromJson(dynamic value) =>
@@ -158,12 +158,12 @@ class GetAnalyticProgramResponseDataBreakdownColumnsKindEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'date': return GetAnalyticProgramResponseDataBreakdownColumnsKindEnum.date;
+        case r'text': return GetAnalyticProgramResponseDataBreakdownColumnsKindEnum.text;
         case r'days': return GetAnalyticProgramResponseDataBreakdownColumnsKindEnum.days;
         case r'count': return GetAnalyticProgramResponseDataBreakdownColumnsKindEnum.count;
         case r'rate': return GetAnalyticProgramResponseDataBreakdownColumnsKindEnum.rate;
         case r'cents': return GetAnalyticProgramResponseDataBreakdownColumnsKindEnum.cents;
         case r'ratio': return GetAnalyticProgramResponseDataBreakdownColumnsKindEnum.ratio;
-        case r'text': return GetAnalyticProgramResponseDataBreakdownColumnsKindEnum.text;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

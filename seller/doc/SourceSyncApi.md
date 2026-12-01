@@ -204,7 +204,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateSourceSync**
-> ListSourceSyncItem updateSourceSync(platform)
+> ListSourceSyncItem updateSourceSync(platform, updateSourceSyncRequest)
 
 Update a store's source-sync settings: on/off, source-owned fields, deletion handling, auto-export channels.
 
@@ -220,9 +220,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = SourceSyncApi();
 final platform = platform_example; // String | 
+final updateSourceSyncRequest = UpdateSourceSyncRequest(); // UpdateSourceSyncRequest | 
 
 try {
-    final result = api_instance.updateSourceSync(platform);
+    final result = api_instance.updateSourceSync(platform, updateSourceSyncRequest);
     print(result);
 } catch (e) {
     print('Exception when calling SourceSyncApi->updateSourceSync: $e\n');
@@ -234,6 +235,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **String**|  | 
+ **updateSourceSyncRequest** | **UpdateSourceSyncRequest**|  | [optional] 
 
 ### Return type
 
@@ -245,7 +247,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

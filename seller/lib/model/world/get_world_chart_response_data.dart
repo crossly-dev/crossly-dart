@@ -213,8 +213,8 @@ class GetWorldChartResponseDataGenreEnum {
 
   static const shopping = GetWorldChartResponseDataGenreEnum._(r'shopping');
   static const other = GetWorldChartResponseDataGenreEnum._(r'other');
-  static const strategy = GetWorldChartResponseDataGenreEnum._(r'strategy');
   static const social = GetWorldChartResponseDataGenreEnum._(r'social');
+  static const strategy = GetWorldChartResponseDataGenreEnum._(r'strategy');
   static const hangout = GetWorldChartResponseDataGenreEnum._(r'hangout');
   static const simulation = GetWorldChartResponseDataGenreEnum._(r'simulation');
   static const obby = GetWorldChartResponseDataGenreEnum._(r'obby');
@@ -228,8 +228,8 @@ class GetWorldChartResponseDataGenreEnum {
   static const values = <GetWorldChartResponseDataGenreEnum>[
     shopping,
     other,
-    strategy,
     social,
+    strategy,
     hangout,
     simulation,
     obby,
@@ -271,8 +271,8 @@ class GetWorldChartResponseDataGenreEnumTypeTransformer {
       switch (data.toString()) {
         case r'shopping': return GetWorldChartResponseDataGenreEnum.shopping;
         case r'other': return GetWorldChartResponseDataGenreEnum.other;
-        case r'strategy': return GetWorldChartResponseDataGenreEnum.strategy;
         case r'social': return GetWorldChartResponseDataGenreEnum.social;
+        case r'strategy': return GetWorldChartResponseDataGenreEnum.strategy;
         case r'hangout': return GetWorldChartResponseDataGenreEnum.hangout;
         case r'simulation': return GetWorldChartResponseDataGenreEnum.simulation;
         case r'obby': return GetWorldChartResponseDataGenreEnum.obby;

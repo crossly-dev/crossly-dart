@@ -258,7 +258,31 @@ class PayoutApi {
   /// What one platform nets at a given price, after fees and shipping.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getPayoutEstimateWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] platform (required):
+  ///   The platform id (e.g. ebay, poshmark).
+  ///
+  /// * [num] priceCents (required):
+  ///   The sale price, in cents.
+  ///
+  /// * [num] shippingCents:
+  ///   Shipping charged or paid, in cents.
+  ///
+  /// * [String] shippingPaidBy:
+  ///
+  /// * [num] weightOz:
+  ///   Package weight in ounces, for platforms whose label cost depends on it.
+  Future<Response> getPayoutEstimateWithHttpInfo(String platform, num priceCents, { num shippingCents, String shippingPaidBy, num weightOz, }) async {
+    // Verify required params are set.
+    if (platform == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
+    }
+    if (priceCents == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: priceCents');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/payout/estimate';
 
@@ -268,6 +292,18 @@ class PayoutApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'platform', platform));
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'priceCents', priceCents));
+    if (shippingCents != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'shippingCents', shippingCents));
+    }
+    if (shippingPaidBy != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'shippingPaidBy', shippingPaidBy));
+    }
+    if (weightOz != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'weightOz', weightOz));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -286,8 +322,24 @@ class PayoutApi {
   }
 
   /// What one platform nets at a given price, after fees and shipping.
-  Future<GetPayoutEstimateResponse> getPayoutEstimate() async {
-    final response = await getPayoutEstimateWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] platform (required):
+  ///   The platform id (e.g. ebay, poshmark).
+  ///
+  /// * [num] priceCents (required):
+  ///   The sale price, in cents.
+  ///
+  /// * [num] shippingCents:
+  ///   Shipping charged or paid, in cents.
+  ///
+  /// * [String] shippingPaidBy:
+  ///
+  /// * [num] weightOz:
+  ///   Package weight in ounces, for platforms whose label cost depends on it.
+  Future<GetPayoutEstimateResponse> getPayoutEstimate(String platform, num priceCents, { num shippingCents, String shippingPaidBy, num weightOz, }) async {
+    final response = await getPayoutEstimateWithHttpInfo(platform, priceCents,  shippingCents: shippingCents, shippingPaidBy: shippingPaidBy, weightOz: weightOz, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

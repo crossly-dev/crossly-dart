@@ -25,10 +25,15 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] sceneId (required):
-  Future<Response> createSpatialAuctionRoomBidWithHttpInfo(String sceneId,) async {
+  ///
+  /// * [CreateSpatialAuctionRoomBidRequest] createSpatialAuctionRoomBidRequest (required):
+  Future<Response> createSpatialAuctionRoomBidWithHttpInfo(String sceneId, CreateSpatialAuctionRoomBidRequest createSpatialAuctionRoomBidRequest,) async {
     // Verify required params are set.
     if (sceneId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: sceneId');
+    }
+    if (createSpatialAuctionRoomBidRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSpatialAuctionRoomBidRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -36,14 +41,14 @@ class BuyerApi {
       .replaceAll('{sceneId}', sceneId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createSpatialAuctionRoomBidRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -65,8 +70,10 @@ class BuyerApi {
   /// Parameters:
   ///
   /// * [String] sceneId (required):
-  Future<CreateSpatialAuctionRoomBidResponse> createSpatialAuctionRoomBid(String sceneId,) async {
-    final response = await createSpatialAuctionRoomBidWithHttpInfo(sceneId,);
+  ///
+  /// * [CreateSpatialAuctionRoomBidRequest] createSpatialAuctionRoomBidRequest (required):
+  Future<CreateSpatialAuctionRoomBidResponse> createSpatialAuctionRoomBid(String sceneId, CreateSpatialAuctionRoomBidRequest createSpatialAuctionRoomBidRequest,) async {
+    final response = await createSpatialAuctionRoomBidWithHttpInfo(sceneId, createSpatialAuctionRoomBidRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

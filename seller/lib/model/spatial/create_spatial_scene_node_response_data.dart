@@ -19,8 +19,8 @@ class CreateSpatialSceneNodeResponseData {
     @required this.updatedAt,
     this.label,
     @required this.sort,
-    @required this.sceneId,
     this.parentId,
+    @required this.sceneId,
     @required this.unitKey,
     this.segment,
   });
@@ -37,9 +37,9 @@ class CreateSpatialSceneNodeResponseData {
 
   num sort;
 
-  String sceneId;
-
   String parentId;
+
+  String sceneId;
 
   String unitKey;
 
@@ -53,8 +53,8 @@ class CreateSpatialSceneNodeResponseData {
      other.updatedAt == updatedAt &&
      other.label == label &&
      other.sort == sort &&
-     other.sceneId == sceneId &&
      other.parentId == parentId &&
+     other.sceneId == sceneId &&
      other.unitKey == unitKey &&
      other.segment == segment;
 
@@ -67,13 +67,13 @@ class CreateSpatialSceneNodeResponseData {
     (updatedAt == null ? 0 : updatedAt.hashCode) +
     (label == null ? 0 : label.hashCode) +
     (sort == null ? 0 : sort.hashCode) +
-    (sceneId == null ? 0 : sceneId.hashCode) +
     (parentId == null ? 0 : parentId.hashCode) +
+    (sceneId == null ? 0 : sceneId.hashCode) +
     (unitKey == null ? 0 : unitKey.hashCode) +
     (segment == null ? 0 : segment.hashCode);
 
   @override
-  String toString() => 'CreateSpatialSceneNodeResponseData[transform=$transform, id=$id, createdAt=$createdAt, updatedAt=$updatedAt, label=$label, sort=$sort, sceneId=$sceneId, parentId=$parentId, unitKey=$unitKey, segment=$segment]';
+  String toString() => 'CreateSpatialSceneNodeResponseData[transform=$transform, id=$id, createdAt=$createdAt, updatedAt=$updatedAt, label=$label, sort=$sort, parentId=$parentId, sceneId=$sceneId, unitKey=$unitKey, segment=$segment]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -85,10 +85,10 @@ class CreateSpatialSceneNodeResponseData {
       json[r'label'] = label;
     }
       json[r'sort'] = sort;
-      json[r'sceneId'] = sceneId;
     if (parentId != null) {
       json[r'parentId'] = parentId;
     }
+      json[r'sceneId'] = sceneId;
       json[r'unitKey'] = unitKey;
     if (segment != null) {
       json[r'segment'] = segment;
@@ -111,8 +111,8 @@ class CreateSpatialSceneNodeResponseData {
         sort: json[r'sort'] == null
           ? null
           : num.parse(json[r'sort'].toString()),
-        sceneId: mapValueOfType<String>(json, r'sceneId'),
         parentId: mapValueOfType<String>(json, r'parentId'),
+        sceneId: mapValueOfType<String>(json, r'sceneId'),
         unitKey: mapValueOfType<String>(json, r'unitKey'),
         segment: mapValueOfType<String>(json, r'segment'),
       );

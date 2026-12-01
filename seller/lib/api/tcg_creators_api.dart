@@ -19,19 +19,28 @@ class TCGCreatorsApi {
   /// Submit a card-game package version for review: game.json, cards.json, rules/game.js, thumb.png, art/_*.png as { path, base64 }. Checked, conformance-run, art quarantined, then reviewed by a person.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createTcgCreatorGameWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateTcgCreatorGameRequest] createTcgCreatorGameRequest (required):
+  Future<Response> createTcgCreatorGameWithHttpInfo(CreateTcgCreatorGameRequest createTcgCreatorGameRequest,) async {
+    // Verify required params are set.
+    if (createTcgCreatorGameRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createTcgCreatorGameRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/creator/games';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createTcgCreatorGameRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -47,8 +56,12 @@ class TCGCreatorsApi {
   }
 
   /// Submit a card-game package version for review: game.json, cards.json, rules/game.js, thumb.png, art/_*.png as { path, base64 }. Checked, conformance-run, art quarantined, then reviewed by a person.
-  Future<CreateTcgCreatorGameResponse> createTcgCreatorGame() async {
-    final response = await createTcgCreatorGameWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateTcgCreatorGameRequest] createTcgCreatorGameRequest (required):
+  Future<CreateTcgCreatorGameResponse> createTcgCreatorGame(CreateTcgCreatorGameRequest createTcgCreatorGameRequest,) async {
+    final response = await createTcgCreatorGameWithHttpInfo(createTcgCreatorGameRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -65,19 +78,28 @@ class TCGCreatorsApi {
   /// Check a card-game package exactly as a submission is checked -- the static report and bot games played against your rules in the sandbox -- storing nothing. Files as { path, base64 }.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createTcgCreatorGameCheckWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateTcgCreatorGameRequest] createTcgCreatorGameRequest (required):
+  Future<Response> createTcgCreatorGameCheckWithHttpInfo(CreateTcgCreatorGameRequest createTcgCreatorGameRequest,) async {
+    // Verify required params are set.
+    if (createTcgCreatorGameRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createTcgCreatorGameRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/creator/games/check';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createTcgCreatorGameRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -93,8 +115,12 @@ class TCGCreatorsApi {
   }
 
   /// Check a card-game package exactly as a submission is checked -- the static report and bot games played against your rules in the sandbox -- storing nothing. Files as { path, base64 }.
-  Future<CreateTcgCreatorGameCheckResponse> createTcgCreatorGameCheck() async {
-    final response = await createTcgCreatorGameCheckWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateTcgCreatorGameRequest] createTcgCreatorGameRequest (required):
+  Future<CreateTcgCreatorGameCheckResponse> createTcgCreatorGameCheck(CreateTcgCreatorGameRequest createTcgCreatorGameRequest,) async {
+    final response = await createTcgCreatorGameCheckWithHttpInfo(createTcgCreatorGameRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -183,7 +209,9 @@ class TCGCreatorsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createTcgCreatorGameStarterWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateTcgCreatorGameStarterRequest] createTcgCreatorGameStarterRequest:
+  Future<Response> createTcgCreatorGameStarterWithHttpInfo(String id, { CreateTcgCreatorGameStarterRequest createTcgCreatorGameStarterRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -194,14 +222,14 @@ class TCGCreatorsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createTcgCreatorGameStarterRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -221,8 +249,10 @@ class TCGCreatorsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateTcgStarterResponse> createTcgCreatorGameStarter(String id,) async {
-    final response = await createTcgCreatorGameStarterWithHttpInfo(id,);
+  ///
+  /// * [CreateTcgCreatorGameStarterRequest] createTcgCreatorGameStarterRequest:
+  Future<CreateTcgStarterResponse> createTcgCreatorGameStarter(String id, { CreateTcgCreatorGameStarterRequest createTcgCreatorGameStarterRequest, }) async {
+    final response = await createTcgCreatorGameStarterWithHttpInfo(id,  createTcgCreatorGameStarterRequest: createTcgCreatorGameStarterRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

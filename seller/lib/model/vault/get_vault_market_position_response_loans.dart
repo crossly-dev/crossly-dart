@@ -15,6 +15,7 @@ class GetVaultMarketPositionResponseLoans {
   GetVaultMarketPositionResponseLoans({
     @required this.id,
     @required this.status,
+    @required this.aprBps,
     this.closedAt,
     @required this.openedAt,
     @required this.vaultItemId,
@@ -24,7 +25,6 @@ class GetVaultMarketPositionResponseLoans {
     @required this.feesPaidCents,
     @required this.latePenaltyPaidCents,
     @required this.lenderUserId,
-    @required this.aprBps,
     @required this.markCentsAtOpen,
     @required this.feesAccruedCents,
     @required this.lenderStorageCents,
@@ -37,6 +37,8 @@ class GetVaultMarketPositionResponseLoans {
   String id;
 
   String status;
+
+  num aprBps;
 
   DateTime closedAt;
 
@@ -56,8 +58,6 @@ class GetVaultMarketPositionResponseLoans {
 
   String lenderUserId;
 
-  num aprBps;
-
   num markCentsAtOpen;
 
   String feesAccruedCents;
@@ -76,6 +76,7 @@ class GetVaultMarketPositionResponseLoans {
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketPositionResponseLoans &&
      other.id == id &&
      other.status == status &&
+     other.aprBps == aprBps &&
      other.closedAt == closedAt &&
      other.openedAt == openedAt &&
      other.vaultItemId == vaultItemId &&
@@ -85,7 +86,6 @@ class GetVaultMarketPositionResponseLoans {
      other.feesPaidCents == feesPaidCents &&
      other.latePenaltyPaidCents == latePenaltyPaidCents &&
      other.lenderUserId == lenderUserId &&
-     other.aprBps == aprBps &&
      other.markCentsAtOpen == markCentsAtOpen &&
      other.feesAccruedCents == feesAccruedCents &&
      other.lenderStorageCents == lenderStorageCents &&
@@ -99,6 +99,7 @@ class GetVaultMarketPositionResponseLoans {
   // ignore: unnecessary_parenthesis
     (id == null ? 0 : id.hashCode) +
     (status == null ? 0 : status.hashCode) +
+    (aprBps == null ? 0 : aprBps.hashCode) +
     (closedAt == null ? 0 : closedAt.hashCode) +
     (openedAt == null ? 0 : openedAt.hashCode) +
     (vaultItemId == null ? 0 : vaultItemId.hashCode) +
@@ -108,7 +109,6 @@ class GetVaultMarketPositionResponseLoans {
     (feesPaidCents == null ? 0 : feesPaidCents.hashCode) +
     (latePenaltyPaidCents == null ? 0 : latePenaltyPaidCents.hashCode) +
     (lenderUserId == null ? 0 : lenderUserId.hashCode) +
-    (aprBps == null ? 0 : aprBps.hashCode) +
     (markCentsAtOpen == null ? 0 : markCentsAtOpen.hashCode) +
     (feesAccruedCents == null ? 0 : feesAccruedCents.hashCode) +
     (lenderStorageCents == null ? 0 : lenderStorageCents.hashCode) +
@@ -118,12 +118,13 @@ class GetVaultMarketPositionResponseLoans {
     (latePenaltyAccruedCents == null ? 0 : latePenaltyAccruedCents.hashCode);
 
   @override
-  String toString() => 'GetVaultMarketPositionResponseLoans[id=$id, status=$status, closedAt=$closedAt, openedAt=$openedAt, vaultItemId=$vaultItemId, holderAccountId=$holderAccountId, positionId=$positionId, bookKey=$bookKey, feesPaidCents=$feesPaidCents, latePenaltyPaidCents=$latePenaltyPaidCents, lenderUserId=$lenderUserId, aprBps=$aprBps, markCentsAtOpen=$markCentsAtOpen, feesAccruedCents=$feesAccruedCents, lenderStorageCents=$lenderStorageCents, recalledAt=$recalledAt, recallDueAt=$recallDueAt, returnedVaultItemId=$returnedVaultItemId, latePenaltyAccruedCents=$latePenaltyAccruedCents]';
+  String toString() => 'GetVaultMarketPositionResponseLoans[id=$id, status=$status, aprBps=$aprBps, closedAt=$closedAt, openedAt=$openedAt, vaultItemId=$vaultItemId, holderAccountId=$holderAccountId, positionId=$positionId, bookKey=$bookKey, feesPaidCents=$feesPaidCents, latePenaltyPaidCents=$latePenaltyPaidCents, lenderUserId=$lenderUserId, markCentsAtOpen=$markCentsAtOpen, feesAccruedCents=$feesAccruedCents, lenderStorageCents=$lenderStorageCents, recalledAt=$recalledAt, recallDueAt=$recallDueAt, returnedVaultItemId=$returnedVaultItemId, latePenaltyAccruedCents=$latePenaltyAccruedCents]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'id'] = id;
       json[r'status'] = status;
+      json[r'aprBps'] = aprBps;
     if (closedAt != null) {
       json[r'closedAt'] = closedAt.toUtc().toIso8601String();
     }
@@ -137,7 +138,6 @@ class GetVaultMarketPositionResponseLoans {
       json[r'feesPaidCents'] = feesPaidCents;
       json[r'latePenaltyPaidCents'] = latePenaltyPaidCents;
       json[r'lenderUserId'] = lenderUserId;
-      json[r'aprBps'] = aprBps;
       json[r'markCentsAtOpen'] = markCentsAtOpen;
       json[r'feesAccruedCents'] = feesAccruedCents;
       json[r'lenderStorageCents'] = lenderStorageCents;
@@ -163,6 +163,9 @@ class GetVaultMarketPositionResponseLoans {
       return GetVaultMarketPositionResponseLoans(
         id: mapValueOfType<String>(json, r'id'),
         status: mapValueOfType<String>(json, r'status'),
+        aprBps: json[r'aprBps'] == null
+          ? null
+          : num.parse(json[r'aprBps'].toString()),
         closedAt: mapDateTime(json, r'closedAt', ''),
         openedAt: mapDateTime(json, r'openedAt', ''),
         vaultItemId: mapValueOfType<String>(json, r'vaultItemId'),
@@ -176,9 +179,6 @@ class GetVaultMarketPositionResponseLoans {
           ? null
           : num.parse(json[r'latePenaltyPaidCents'].toString()),
         lenderUserId: mapValueOfType<String>(json, r'lenderUserId'),
-        aprBps: json[r'aprBps'] == null
-          ? null
-          : num.parse(json[r'aprBps'].toString()),
         markCentsAtOpen: json[r'markCentsAtOpen'] == null
           ? null
           : num.parse(json[r'markCentsAtOpen'].toString()),

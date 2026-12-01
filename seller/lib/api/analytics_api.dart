@@ -19,19 +19,28 @@ class AnalyticsApi {
   /// Start a listing experiment. split: 2-4 live platform listings observed over the same window; sequential: one platform listing, before vs after changeAt (optionally applying a new price).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createAnalyticExperimentWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAnalyticExperimentRequest] createAnalyticExperimentRequest (required):
+  Future<Response> createAnalyticExperimentWithHttpInfo(CreateAnalyticExperimentRequest createAnalyticExperimentRequest,) async {
+    // Verify required params are set.
+    if (createAnalyticExperimentRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAnalyticExperimentRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/experiments';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createAnalyticExperimentRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -47,8 +56,12 @@ class AnalyticsApi {
   }
 
   /// Start a listing experiment. split: 2-4 live platform listings observed over the same window; sequential: one platform listing, before vs after changeAt (optionally applying a new price).
-  Future<AnalyticExperimentResponse> createAnalyticExperiment() async {
-    final response = await createAnalyticExperimentWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAnalyticExperimentRequest] createAnalyticExperimentRequest (required):
+  Future<AnalyticExperimentResponse> createAnalyticExperiment(CreateAnalyticExperimentRequest createAnalyticExperimentRequest,) async {
+    final response = await createAnalyticExperimentWithHttpInfo(createAnalyticExperimentRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -70,10 +83,15 @@ class AnalyticsApi {
   ///
   /// * [String] id (required):
   ///   The experiment id (a uuid; any other id is a 404).
-  Future<Response> createAnalyticExperimentDeclareWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateAnalyticExperimentDeclareRequest] createAnalyticExperimentDeclareRequest (required):
+  Future<Response> createAnalyticExperimentDeclareWithHttpInfo(String id, CreateAnalyticExperimentDeclareRequest createAnalyticExperimentDeclareRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createAnalyticExperimentDeclareRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAnalyticExperimentDeclareRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -81,14 +99,14 @@ class AnalyticsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createAnalyticExperimentDeclareRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -109,8 +127,10 @@ class AnalyticsApi {
   ///
   /// * [String] id (required):
   ///   The experiment id (a uuid; any other id is a 404).
-  Future<AnalyticExperimentResponse> createAnalyticExperimentDeclare(String id,) async {
-    final response = await createAnalyticExperimentDeclareWithHttpInfo(id,);
+  ///
+  /// * [CreateAnalyticExperimentDeclareRequest] createAnalyticExperimentDeclareRequest (required):
+  Future<AnalyticExperimentResponse> createAnalyticExperimentDeclare(String id, CreateAnalyticExperimentDeclareRequest createAnalyticExperimentDeclareRequest,) async {
+    final response = await createAnalyticExperimentDeclareWithHttpInfo(id, createAnalyticExperimentDeclareRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -186,6 +206,52 @@ class AnalyticsApi {
     return Future<AnalyticExperimentResponse>.value();
   }
 
+  /// Set a goal: metric (profit, revenue, units_sold, listings_created, sell_through), period (week, month, quarter, year) and targetValue in the metric unit (integer cents, a count, or a fraction 0-1 for sell_through).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> createAnalyticGoalWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/analytics/goals';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Set a goal: metric (profit, revenue, units_sold, listings_created, sell_through), period (week, month, quarter, year) and targetValue in the metric unit (integer cents, a count, or a fraction 0-1 for sell_through).
+  Future<CreateAnalyticGoalResponse> createAnalyticGoal() async {
+    final response = await createAnalyticGoalWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAnalyticGoalResponse',) as CreateAnalyticGoalResponse;
+    
+    }
+    return Future<CreateAnalyticGoalResponse>.value();
+  }
+
   /// Delete an experiment. The listings are untouched.
   ///
   /// Note: This method returns the HTTP [Response].
@@ -248,12 +314,74 @@ class AnalyticsApi {
     return Future<DeleteStoryResponse>.value();
   }
 
-  /// Monthly P&L + per-platform breakdown for a calendar year.
+  /// Delete a goal.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getAnalyticBookkeepingWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///   The goal id (a uuid; any other id is a 404).
+  Future<Response> deleteAnalyticGoalWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
     // ignore: prefer_const_declarations
-    final path = r'/v1/analytics/bookkeeping';
+    final path = r'/v1/analytics/goals/{id}'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'DELETE',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Delete a goal.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///   The goal id (a uuid; any other id is a 404).
+  Future<DeleteStoryResponse> deleteAnalyticGoal(String id,) async {
+    final response = await deleteAnalyticGoalWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteStoryResponse',) as DeleteStoryResponse;
+    
+    }
+    return Future<DeleteStoryResponse>.value();
+  }
+
+  /// Automation impact: runs, touches, attributed orders and net profit, offers accepted and cost per workflow.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> getAnalyticAutomationWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/analytics/automation';
 
     // ignore: prefer_final_locals
     Object postBody;
@@ -278,9 +406,221 @@ class AnalyticsApi {
     );
   }
 
+  /// Automation impact: runs, touches, attributed orders and net profit, offers accepted and cost per workflow.
+  Future<GetAnalyticAutomationResponse> getAnalyticAutomation() async {
+    final response = await getAnalyticAutomationWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticAutomationResponse',) as GetAnalyticAutomationResponse;
+    
+    }
+    return Future<GetAnalyticAutomationResponse>.value();
+  }
+
+  /// One workflow's automation impact with a daily series.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] workflowId (required):
+  Future<Response> getAnalyticAutomationByWorkflowIdWithHttpInfo(String workflowId,) async {
+    // Verify required params are set.
+    if (workflowId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: workflowId');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/analytics/automation/{workflowId}'
+      .replaceAll('{workflowId}', workflowId);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// One workflow's automation impact with a daily series.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] workflowId (required):
+  Future<GetAnalyticAutomationByWorkflowIdResponse> getAnalyticAutomationByWorkflowId(String workflowId,) async {
+    final response = await getAnalyticAutomationByWorkflowIdWithHttpInfo(workflowId,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticAutomationByWorkflowIdResponse',) as GetAnalyticAutomationByWorkflowIdResponse;
+    
+    }
+    return Future<GetAnalyticAutomationByWorkflowIdResponse>.value();
+  }
+
+  /// How your sell-through (90 days), days to sell, take rate and average offer discount compare with similar sellers (same marketplace, top-level category and size band): your value, the cohort p25 / p50 / p75 and the share of the cohort you beat, overall, per marketplace and per category. A cohort under 20 sellers is hidden. Empty with sharing false when you opted out.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> getAnalyticBenchmarkWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/analytics/benchmarks';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// How your sell-through (90 days), days to sell, take rate and average offer discount compare with similar sellers (same marketplace, top-level category and size band): your value, the cohort p25 / p50 / p75 and the share of the cohort you beat, overall, per marketplace and per category. A cohort under 20 sellers is hidden. Empty with sharing false when you opted out.
+  Future<GetAnalyticBenchmarkResponse> getAnalyticBenchmark() async {
+    final response = await getAnalyticBenchmarkWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticBenchmarkResponse',) as GetAnalyticBenchmarkResponse;
+    
+    }
+    return Future<GetAnalyticBenchmarkResponse>.value();
+  }
+
+  /// Whether your numbers are shared, anonymously, in seller benchmarks (default on).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> getAnalyticBenchmarkSharingWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/analytics/benchmarks/sharing';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Whether your numbers are shared, anonymously, in seller benchmarks (default on).
+  Future<GetAnalyticBenchmarkSharingResponse> getAnalyticBenchmarkSharing() async {
+    final response = await getAnalyticBenchmarkSharingWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticBenchmarkSharingResponse',) as GetAnalyticBenchmarkSharingResponse;
+    
+    }
+    return Future<GetAnalyticBenchmarkSharingResponse>.value();
+  }
+
   /// Monthly P&L + per-platform breakdown for a calendar year.
-  Future<GetAnalyticBookkeepingResponse> getAnalyticBookkeeping() async {
-    final response = await getAnalyticBookkeepingWithHttpInfo();
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [num] year:
+  Future<Response> getAnalyticBookkeepingWithHttpInfo({ num year, }) async {
+    // Verify required params are set.
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/analytics/bookkeeping';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (year != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'year', year));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Monthly P&L + per-platform breakdown for a calendar year.
+  ///
+  /// Parameters:
+  ///
+  /// * [num] year:
+  Future<GetAnalyticBookkeepingResponse> getAnalyticBookkeeping({ num year, }) async {
+    final response = await getAnalyticBookkeepingWithHttpInfo( year: year, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -458,7 +798,21 @@ class AnalyticsApi {
   /// Composite dashboard: KPIs + breakdowns + recent activity.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getAnalyticDashboardWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] range:
+  ///
+  /// * [String] startDate:
+  ///
+  /// * [String] endDate:
+  ///
+  /// * [String] labels:
+  ///
+  /// * [String] tz:
+  Future<Response> getAnalyticDashboardWithHttpInfo({ String range, String startDate, String endDate, String labels, String tz, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/dashboard';
 
@@ -468,6 +822,22 @@ class AnalyticsApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (range != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'range', range));
+    }
+    if (startDate != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'startDate', startDate));
+    }
+    if (endDate != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'endDate', endDate));
+    }
+    if (labels != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'labels', labels));
+    }
+    if (tz != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'tz', tz));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -486,8 +856,20 @@ class AnalyticsApi {
   }
 
   /// Composite dashboard: KPIs + breakdowns + recent activity.
-  Future<GetAnalyticDashboardResponse> getAnalyticDashboard() async {
-    final response = await getAnalyticDashboardWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] range:
+  ///
+  /// * [String] startDate:
+  ///
+  /// * [String] endDate:
+  ///
+  /// * [String] labels:
+  ///
+  /// * [String] tz:
+  Future<GetAnalyticDashboardResponse> getAnalyticDashboard({ String range, String startDate, String endDate, String labels, String tz, }) async {
+    final response = await getAnalyticDashboardWithHttpInfo( range: range, startDate: startDate, endDate: endDate, labels: labels, tz: tz, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -641,6 +1023,130 @@ class AnalyticsApi {
     
     }
     return Future<GetAnalyticExperimentByIdResponse>.value();
+  }
+
+  /// Your store's goals: a target for net profit, net sales, units sold, listings or sell-through per week, month, quarter or year.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] scope:
+  ///   'store' (default): the store X-Storefront-Id names, else your default store. 'all': every store's goals, each naming its store in storefrontId (the account owner or an admin teammate only).
+  Future<Response> getAnalyticGoalWithHttpInfo({ String scope, }) async {
+    // Verify required params are set.
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/analytics/goals';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (scope != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'scope', scope));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Your store's goals: a target for net profit, net sales, units sold, listings or sell-through per week, month, quarter or year.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] scope:
+  ///   'store' (default): the store X-Storefront-Id names, else your default store. 'all': every store's goals, each naming its store in storefrontId (the account owner or an admin teammate only).
+  Future<GetAnalyticGoalResponse> getAnalyticGoal({ String scope, }) async {
+    final response = await getAnalyticGoalWithHttpInfo( scope: scope, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticGoalResponse',) as GetAnalyticGoalResponse;
+    
+    }
+    return Future<GetAnalyticGoalResponse>.value();
+  }
+
+  /// Each active goal this period: actual to date, where you should be by now (straight line and by your usual day-of-week pattern), the projection and ahead / on_pace / behind / achieved.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] scope:
+  ///   'store' (default): the store X-Storefront-Id names, else your default store. 'all': every store's goals, each naming its store in storefrontId (the account owner or an admin teammate only).
+  Future<Response> getAnalyticGoalProgressWithHttpInfo({ String scope, }) async {
+    // Verify required params are set.
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/analytics/goals/progress';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (scope != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'scope', scope));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Each active goal this period: actual to date, where you should be by now (straight line and by your usual day-of-week pattern), the projection and ahead / on_pace / behind / achieved.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] scope:
+  ///   'store' (default): the store X-Storefront-Id names, else your default store. 'all': every store's goals, each naming its store in storefrontId (the account owner or an admin teammate only).
+  Future<GetAnalyticGoalProgressResponse> getAnalyticGoalProgress({ String scope, }) async {
+    final response = await getAnalyticGoalProgressWithHttpInfo( scope: scope, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticGoalProgressResponse',) as GetAnalyticGoalProgressResponse;
+    
+    }
+    return Future<GetAnalyticGoalProgressResponse>.value();
   }
 
   /// Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
@@ -807,7 +1313,19 @@ class AnalyticsApi {
   /// Per-item P&L for sold inventory.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getAnalyticItemWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [num] page:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [String] sortBy:
+  ///
+  /// * [String] sortOrder:
+  Future<Response> getAnalyticItemWithHttpInfo({ num page, num limit, String sortBy, String sortOrder, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/items';
 
@@ -817,6 +1335,19 @@ class AnalyticsApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (page != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
+    if (sortBy != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'sortBy', sortBy));
+    }
+    if (sortOrder != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'sortOrder', sortOrder));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -835,8 +1366,18 @@ class AnalyticsApi {
   }
 
   /// Per-item P&L for sold inventory.
-  Future<GetAnalyticItemResponse> getAnalyticItem() async {
-    final response = await getAnalyticItemWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [num] page:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [String] sortBy:
+  ///
+  /// * [String] sortOrder:
+  Future<GetAnalyticItemResponse> getAnalyticItem({ num page, num limit, String sortBy, String sortOrder, }) async {
+    final response = await getAnalyticItemWithHttpInfo( page: page, limit: limit, sortBy: sortBy, sortOrder: sortOrder, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1270,6 +1811,167 @@ class AnalyticsApi {
     
     }
     return Future<GetAnalyticMarketplaceByPlatformResponse>.value();
+  }
+
+  /// Offers analytics: offers received and sent, accept rate, average offer vs ask, conversion to a sale, sales and net profit from offers and the discount given, with a series, a split by marketplace, by who answered (you, a workflow, a rule, a detected-event policy, the marketplace) and by discount band, and the band that earns the most per offer.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] range:
+  ///   Reporting window. Default 30d. custom needs from and to.
+  ///
+  /// * [String] from:
+  ///   YYYY-MM-DD, inclusive, in tz. Only with range=custom.
+  ///
+  /// * [String] to:
+  ///   YYYY-MM-DD, inclusive, in tz. Only with range=custom.
+  ///
+  /// * [String] compare:
+  ///   Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo).
+  ///
+  /// * [String] cmpFrom:
+  ///   YYYY-MM-DD. Only with compare=custom.
+  ///
+  /// * [String] cmpTo:
+  ///   YYYY-MM-DD. Only with compare=custom.
+  ///
+  /// * [String] labels:
+  ///   Comma-separated inventory labels (any of them).
+  ///
+  /// * [String] platforms:
+  ///   Comma-separated platform ids.
+  ///
+  /// * [String] category:
+  ///   Canonical main-category key.
+  ///
+  /// * [String] brand:
+  ///   Brand name.
+  ///
+  /// * [String] tz:
+  ///   IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
+  ///
+  /// * [String] platform:
+  ///   Only this marketplace (a platform id, e.g. ebay, poshmark).
+  Future<Response> getAnalyticOfferWithHttpInfo({ String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String platform, }) async {
+    // Verify required params are set.
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/analytics/offers';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (range != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'range', range));
+    }
+    if (from != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'from', from));
+    }
+    if (to != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'to', to));
+    }
+    if (compare != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'compare', compare));
+    }
+    if (cmpFrom != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'cmpFrom', cmpFrom));
+    }
+    if (cmpTo != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'cmpTo', cmpTo));
+    }
+    if (labels != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'labels', labels));
+    }
+    if (platforms != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'platforms', platforms));
+    }
+    if (category != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
+    }
+    if (brand != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'brand', brand));
+    }
+    if (tz != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'tz', tz));
+    }
+    if (platform != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'platform', platform));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Offers analytics: offers received and sent, accept rate, average offer vs ask, conversion to a sale, sales and net profit from offers and the discount given, with a series, a split by marketplace, by who answered (you, a workflow, a rule, a detected-event policy, the marketplace) and by discount band, and the band that earns the most per offer.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] range:
+  ///   Reporting window. Default 30d. custom needs from and to.
+  ///
+  /// * [String] from:
+  ///   YYYY-MM-DD, inclusive, in tz. Only with range=custom.
+  ///
+  /// * [String] to:
+  ///   YYYY-MM-DD, inclusive, in tz. Only with range=custom.
+  ///
+  /// * [String] compare:
+  ///   Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo).
+  ///
+  /// * [String] cmpFrom:
+  ///   YYYY-MM-DD. Only with compare=custom.
+  ///
+  /// * [String] cmpTo:
+  ///   YYYY-MM-DD. Only with compare=custom.
+  ///
+  /// * [String] labels:
+  ///   Comma-separated inventory labels (any of them).
+  ///
+  /// * [String] platforms:
+  ///   Comma-separated platform ids.
+  ///
+  /// * [String] category:
+  ///   Canonical main-category key.
+  ///
+  /// * [String] brand:
+  ///   Brand name.
+  ///
+  /// * [String] tz:
+  ///   IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
+  ///
+  /// * [String] platform:
+  ///   Only this marketplace (a platform id, e.g. ebay, poshmark).
+  Future<GetAnalyticOfferResponse> getAnalyticOffer({ String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String platform, }) async {
+    final response = await getAnalyticOfferWithHttpInfo( range: range, from: from, to: to, compare: compare, cmpFrom: cmpFrom, cmpTo: cmpTo, labels: labels, platforms: platforms, category: category, brand: brand, tz: tz, platform: platform, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticOfferResponse',) as GetAnalyticOfferResponse;
+    
+    }
+    return Future<GetAnalyticOfferResponse>.value();
   }
 
   /// KPIs with deltas (net sales, net profit, units, ASP, margin, sell-through, median days to sell, active listings, take rate), the trend series, by-marketplace split, top categories, brands and items, sell-through cohort, data health and insights.
@@ -1776,7 +2478,7 @@ class AnalyticsApi {
   ///   IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
   ///
   /// * [String] dim:
-  ///   category = main category; subcategory = main > sub; brand; condition; size; source = where you acquired it; department; priceBand = ask in <$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand = days live at sale or now (<7, 7-30, 30-90, 90+).
+  ///   category = main category; subcategory = main > sub; brand; condition; size; source = where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand = ask in <$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand = days live at sale or now (<7, 7-30, 30-90, 90+); label = inventory label and tag = listing or item tag (a sale counts under each one it carries); buyer_region = where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through).
   ///
   /// * [String] sort:
   ///   Default netSales.
@@ -1905,7 +2607,7 @@ class AnalyticsApi {
   ///   IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
   ///
   /// * [String] dim:
-  ///   category = main category; subcategory = main > sub; brand; condition; size; source = where you acquired it; department; priceBand = ask in <$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand = days live at sale or now (<7, 7-30, 30-90, 90+).
+  ///   category = main category; subcategory = main > sub; brand; condition; size; source = where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand = ask in <$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand = days live at sale or now (<7, 7-30, 30-90, 90+); label = inventory label and tag = listing or item tag (a sale counts under each one it carries); buyer_region = where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through).
   ///
   /// * [String] sort:
   ///   Default netSales.
@@ -1940,7 +2642,7 @@ class AnalyticsApi {
   /// Parameters:
   ///
   /// * [String] dim (required):
-  ///   One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand. category = main category; subcategory = main > sub; brand; condition; size; source = where you acquired it; department; priceBand = ask in <$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand = days live at sale or now (<7, 7-30, 30-90, 90+).
+  ///   One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand, label, tag, buyer_region. category = main category; subcategory = main > sub; brand; condition; size; source = where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand = ask in <$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand = days live at sale or now (<7, 7-30, 30-90, 90+); label = inventory label and tag = listing or item tag (a sale counts under each one it carries); buyer_region = where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through).
   ///
   /// * [String] key (required):
   ///   The segment key from a segments row (URL-encoded). A key with no data in scope is a 404.
@@ -2053,7 +2755,7 @@ class AnalyticsApi {
   /// Parameters:
   ///
   /// * [String] dim (required):
-  ///   One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand. category = main category; subcategory = main > sub; brand; condition; size; source = where you acquired it; department; priceBand = ask in <$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand = days live at sale or now (<7, 7-30, 30-90, 90+).
+  ///   One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand, label, tag, buyer_region. category = main category; subcategory = main > sub; brand; condition; size; source = where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand = ask in <$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand = days live at sale or now (<7, 7-30, 30-90, 90+); label = inventory label and tag = listing or item tag (a sale counts under each one it carries); buyer_region = where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through).
   ///
   /// * [String] key (required):
   ///   The segment key from a segments row (URL-encoded). A key with no data in scope is a 404.
@@ -2355,6 +3057,65 @@ class AnalyticsApi {
     return Future<ListInsightByPlatformResponse>.value();
   }
 
+  /// Turn sharing your numbers in the anonymous seller benchmarks on or off. Off: your numbers leave every cohort and you see no benchmarks.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateAnalyticBenchmarkSharingRequest] updateAnalyticBenchmarkSharingRequest (required):
+  Future<Response> updateAnalyticBenchmarkSharingWithHttpInfo(UpdateAnalyticBenchmarkSharingRequest updateAnalyticBenchmarkSharingRequest,) async {
+    // Verify required params are set.
+    if (updateAnalyticBenchmarkSharingRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateAnalyticBenchmarkSharingRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/analytics/benchmarks/sharing';
+
+    // ignore: prefer_final_locals
+    Object postBody = updateAnalyticBenchmarkSharingRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PUT',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Turn sharing your numbers in the anonymous seller benchmarks on or off. Off: your numbers leave every cohort and you see no benchmarks.
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateAnalyticBenchmarkSharingRequest] updateAnalyticBenchmarkSharingRequest (required):
+  Future<GetAnalyticBenchmarkSharingResponse> updateAnalyticBenchmarkSharing(UpdateAnalyticBenchmarkSharingRequest updateAnalyticBenchmarkSharingRequest,) async {
+    final response = await updateAnalyticBenchmarkSharingWithHttpInfo(updateAnalyticBenchmarkSharingRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticBenchmarkSharingResponse',) as GetAnalyticBenchmarkSharingResponse;
+    
+    }
+    return Future<GetAnalyticBenchmarkSharingResponse>.value();
+  }
+
   /// Rename an experiment or change its hypothesis, notes or planned end.
   ///
   /// Note: This method returns the HTTP [Response].
@@ -2363,14 +3124,83 @@ class AnalyticsApi {
   ///
   /// * [String] id (required):
   ///   The experiment id (a uuid; any other id is a 404).
-  Future<Response> updateAnalyticExperimentWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateAnalyticExperimentRequest] updateAnalyticExperimentRequest (required):
+  Future<Response> updateAnalyticExperimentWithHttpInfo(String id, UpdateAnalyticExperimentRequest updateAnalyticExperimentRequest,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updateAnalyticExperimentRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateAnalyticExperimentRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/analytics/experiments/{id}'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody = updateAnalyticExperimentRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PATCH',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Rename an experiment or change its hypothesis, notes or planned end.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///   The experiment id (a uuid; any other id is a 404).
+  ///
+  /// * [UpdateAnalyticExperimentRequest] updateAnalyticExperimentRequest (required):
+  Future<AnalyticExperimentResponse> updateAnalyticExperiment(String id, UpdateAnalyticExperimentRequest updateAnalyticExperimentRequest,) async {
+    final response = await updateAnalyticExperimentWithHttpInfo(id, updateAnalyticExperimentRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'AnalyticExperimentResponse',) as AnalyticExperimentResponse;
+    
+    }
+    return Future<AnalyticExperimentResponse>.value();
+  }
+
+  /// Change a goal’s target or start date, pause it (active false) or resume it.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///   The goal id (a uuid; any other id is a 404).
+  Future<Response> updateAnalyticGoalWithHttpInfo(String id,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
     }
 
     // ignore: prefer_const_declarations
-    final path = r'/v1/analytics/experiments/{id}'
+    final path = r'/v1/analytics/goals/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
@@ -2396,14 +3226,14 @@ class AnalyticsApi {
     );
   }
 
-  /// Rename an experiment or change its hypothesis, notes or planned end.
+  /// Change a goal’s target or start date, pause it (active false) or resume it.
   ///
   /// Parameters:
   ///
   /// * [String] id (required):
-  ///   The experiment id (a uuid; any other id is a 404).
-  Future<AnalyticExperimentResponse> updateAnalyticExperiment(String id,) async {
-    final response = await updateAnalyticExperimentWithHttpInfo(id,);
+  ///   The goal id (a uuid; any other id is a 404).
+  Future<CreateAnalyticGoalResponse> updateAnalyticGoal(String id,) async {
+    final response = await updateAnalyticGoalWithHttpInfo(id,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2411,9 +3241,9 @@ class AnalyticsApi {
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
     if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'AnalyticExperimentResponse',) as AnalyticExperimentResponse;
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAnalyticGoalResponse',) as CreateAnalyticGoalResponse;
     
     }
-    return Future<AnalyticExperimentResponse>.value();
+    return Future<CreateAnalyticGoalResponse>.value();
   }
 }

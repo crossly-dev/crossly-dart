@@ -23,15 +23,19 @@ class ListProductFeedsItemFormatsItem {
 
   String toJson() => value;
 
+  static const json = ListProductFeedsItemFormatsItem._(r'json');
+  static const csv = ListProductFeedsItemFormatsItem._(r'csv');
   static const xml = ListProductFeedsItemFormatsItem._(r'xml');
   static const tsv = ListProductFeedsItemFormatsItem._(r'tsv');
-  static const csv = ListProductFeedsItemFormatsItem._(r'csv');
+  static const atom = ListProductFeedsItemFormatsItem._(r'atom');
 
   /// List of all possible values in this [enum][ListProductFeedsItemFormatsItem].
   static const values = <ListProductFeedsItemFormatsItem>[
+    json,
+    csv,
     xml,
     tsv,
-    csv,
+    atom,
   ];
 
   static ListProductFeedsItemFormatsItem fromJson(dynamic value) =>
@@ -63,9 +67,11 @@ class ListProductFeedsItemFormatsItemTypeTransformer {
   ListProductFeedsItemFormatsItem decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'json': return ListProductFeedsItemFormatsItem.json;
+        case r'csv': return ListProductFeedsItemFormatsItem.csv;
         case r'xml': return ListProductFeedsItemFormatsItem.xml;
         case r'tsv': return ListProductFeedsItemFormatsItem.tsv;
-        case r'csv': return ListProductFeedsItemFormatsItem.csv;
+        case r'atom': return ListProductFeedsItemFormatsItem.atom;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

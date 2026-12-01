@@ -1,0 +1,95 @@
+//
+// AUTO-GENERATED FILE, DO NOT MODIFY!
+//
+// @dart=2.0
+
+// ignore_for_file: unused_element, unused_import
+// ignore_for_file: always_put_required_named_parameters_first
+// ignore_for_file: constant_identifier_names
+// ignore_for_file: lines_longer_than_80_chars
+
+part of openapi.api;
+
+class UpdateCustomerFlagRequest {
+  /// Returns a new [UpdateCustomerFlagRequest] instance.
+  UpdateCustomerFlagRequest({
+    this.vip,
+    this.problem,
+  });
+
+  bool vip;
+
+  bool problem;
+
+  @override
+  bool operator ==(Object other) => identical(this, other) || other is UpdateCustomerFlagRequest &&
+     other.vip == vip &&
+     other.problem == problem;
+
+  @override
+  int get hashCode =>
+  // ignore: unnecessary_parenthesis
+    (vip == null ? 0 : vip.hashCode) +
+    (problem == null ? 0 : problem.hashCode);
+
+  @override
+  String toString() => 'UpdateCustomerFlagRequest[vip=$vip, problem=$problem]';
+
+  Map<String, dynamic> toJson() {
+    final json = <String, dynamic>{};
+    if (vip != null) {
+      json[r'vip'] = vip;
+    }
+    if (problem != null) {
+      json[r'problem'] = problem;
+    }
+    return json;
+  }
+
+  /// Returns a new [UpdateCustomerFlagRequest] instance and imports its values from
+  /// [value] if it's a [Map], null otherwise.
+  // ignore: prefer_constructors_over_static_methods
+  static UpdateCustomerFlagRequest fromJson(dynamic value) {
+    if (value is Map) {
+      final json = value.cast<String, dynamic>();
+      return UpdateCustomerFlagRequest(
+        vip: mapValueOfType<bool>(json, r'vip'),
+        problem: mapValueOfType<bool>(json, r'problem'),
+      );
+    }
+    return null;
+  }
+
+  static List<UpdateCustomerFlagRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
+    json is List && json.isNotEmpty
+      ? json.map(UpdateCustomerFlagRequest.fromJson).toList(growable: true == growable)
+      : true == emptyIsNull ? null : <UpdateCustomerFlagRequest>[];
+
+  static Map<String, UpdateCustomerFlagRequest> mapFromJson(dynamic json) {
+    final map = <String, UpdateCustomerFlagRequest>{};
+    if (json is Map && json.isNotEmpty) {
+      json
+        .cast<String, dynamic>()
+        .forEach((key, dynamic value) => map[key] = UpdateCustomerFlagRequest.fromJson(value));
+    }
+    return map;
+  }
+
+  // maps a json object with a list of UpdateCustomerFlagRequest-objects as value to a dart map
+  static Map<String, List<UpdateCustomerFlagRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+    final map = <String, List<UpdateCustomerFlagRequest>>{};
+    if (json is Map && json.isNotEmpty) {
+      json
+        .cast<String, dynamic>()
+        .forEach((key, dynamic value) {
+          map[key] = UpdateCustomerFlagRequest.listFromJson(
+            value,
+            emptyIsNull: emptyIsNull,
+            growable: growable,
+          );
+        });
+    }
+    return map;
+  }
+}
+

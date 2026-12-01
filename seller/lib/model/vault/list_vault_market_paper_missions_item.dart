@@ -175,13 +175,13 @@ class ListVaultMarketPaperMissionsItemKeyEnum {
 
   String toJson() => value;
 
+  static const roundTrip = ListVaultMarketPaperMissionsItemKeyEnum._(r'round_trip');
   static const firstFill = ListVaultMarketPaperMissionsItemKeyEnum._(r'first_fill');
   static const readMark = ListVaultMarketPaperMissionsItemKeyEnum._(r'read_mark');
   static const bidBelow = ListVaultMarketPaperMissionsItemKeyEnum._(r'bid_below');
   static const makerFill = ListVaultMarketPaperMissionsItemKeyEnum._(r'maker_fill');
   static const instantExit = ListVaultMarketPaperMissionsItemKeyEnum._(r'instant_exit');
   static const priceWatch = ListVaultMarketPaperMissionsItemKeyEnum._(r'price_watch');
-  static const roundTrip = ListVaultMarketPaperMissionsItemKeyEnum._(r'round_trip');
   static const miniSet = ListVaultMarketPaperMissionsItemKeyEnum._(r'mini_set');
   static const shareFirst = ListVaultMarketPaperMissionsItemKeyEnum._(r'share_first');
   static const shareQueue = ListVaultMarketPaperMissionsItemKeyEnum._(r'share_queue');
@@ -190,13 +190,13 @@ class ListVaultMarketPaperMissionsItemKeyEnum {
 
   /// List of all possible values in this [enum][ListVaultMarketPaperMissionsItemKeyEnum].
   static const values = <ListVaultMarketPaperMissionsItemKeyEnum>[
+    roundTrip,
     firstFill,
     readMark,
     bidBelow,
     makerFill,
     instantExit,
     priceWatch,
-    roundTrip,
     miniSet,
     shareFirst,
     shareQueue,
@@ -233,13 +233,13 @@ class ListVaultMarketPaperMissionsItemKeyEnumTypeTransformer {
   ListVaultMarketPaperMissionsItemKeyEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'round_trip': return ListVaultMarketPaperMissionsItemKeyEnum.roundTrip;
         case r'first_fill': return ListVaultMarketPaperMissionsItemKeyEnum.firstFill;
         case r'read_mark': return ListVaultMarketPaperMissionsItemKeyEnum.readMark;
         case r'bid_below': return ListVaultMarketPaperMissionsItemKeyEnum.bidBelow;
         case r'maker_fill': return ListVaultMarketPaperMissionsItemKeyEnum.makerFill;
         case r'instant_exit': return ListVaultMarketPaperMissionsItemKeyEnum.instantExit;
         case r'price_watch': return ListVaultMarketPaperMissionsItemKeyEnum.priceWatch;
-        case r'round_trip': return ListVaultMarketPaperMissionsItemKeyEnum.roundTrip;
         case r'mini_set': return ListVaultMarketPaperMissionsItemKeyEnum.miniSet;
         case r'share_first': return ListVaultMarketPaperMissionsItemKeyEnum.shareFirst;
         case r'share_queue': return ListVaultMarketPaperMissionsItemKeyEnum.shareQueue;

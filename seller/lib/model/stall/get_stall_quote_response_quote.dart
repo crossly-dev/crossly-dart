@@ -171,14 +171,14 @@ class GetStallQuoteResponseQuoteBoothKindEnum {
 
   String toJson() => value;
 
-  static const booth = GetStallQuoteResponseQuoteBoothKindEnum._(r'booth');
   static const cart = GetStallQuoteResponseQuoteBoothKindEnum._(r'cart');
+  static const booth = GetStallQuoteResponseQuoteBoothKindEnum._(r'booth');
   static const pavilion = GetStallQuoteResponseQuoteBoothKindEnum._(r'pavilion');
 
   /// List of all possible values in this [enum][GetStallQuoteResponseQuoteBoothKindEnum].
   static const values = <GetStallQuoteResponseQuoteBoothKindEnum>[
-    booth,
     cart,
+    booth,
     pavilion,
   ];
 
@@ -211,8 +211,8 @@ class GetStallQuoteResponseQuoteBoothKindEnumTypeTransformer {
   GetStallQuoteResponseQuoteBoothKindEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'booth': return GetStallQuoteResponseQuoteBoothKindEnum.booth;
         case r'cart': return GetStallQuoteResponseQuoteBoothKindEnum.cart;
+        case r'booth': return GetStallQuoteResponseQuoteBoothKindEnum.booth;
         case r'pavilion': return GetStallQuoteResponseQuoteBoothKindEnum.pavilion;
         default:
           if (allowNull == false) {

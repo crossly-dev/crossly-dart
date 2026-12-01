@@ -23,7 +23,7 @@ class GetAnalyticDashboardResponseSellThroughCohort {
     @required this.delta,
   });
 
-  FromTo2 window;
+  CreateListingTagRenameRequest window;
 
   num maturityDays;
 
@@ -37,7 +37,7 @@ class GetAnalyticDashboardResponseSellThroughCohort {
 
   GetAnalyticDashboardResponseSellThroughCohortPrev prev;
 
-  GetAnalyticOverviewResponseDataKpisNetSalesDelta delta;
+  GetAnalyticOfferResponseDataKpisOffersDelta delta;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetAnalyticDashboardResponseSellThroughCohort &&
@@ -89,7 +89,7 @@ class GetAnalyticDashboardResponseSellThroughCohort {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return GetAnalyticDashboardResponseSellThroughCohort(
-        window: FromTo2.fromJson(json[r'window']),
+        window: CreateListingTagRenameRequest.fromJson(json[r'window']),
         maturityDays: json[r'maturityDays'] == null
           ? null
           : num.parse(json[r'maturityDays'].toString()),
@@ -106,7 +106,7 @@ class GetAnalyticDashboardResponseSellThroughCohort {
           ? null
           : num.parse(json[r'immature'].toString()),
         prev: GetAnalyticDashboardResponseSellThroughCohortPrev.fromJson(json[r'prev']),
-        delta: GetAnalyticOverviewResponseDataKpisNetSalesDelta.fromJson(json[r'delta']),
+        delta: GetAnalyticOfferResponseDataKpisOffersDelta.fromJson(json[r'delta']),
       );
     }
     return null;

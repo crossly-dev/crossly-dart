@@ -23,11 +23,11 @@ class GetSearchResponseParsedTypesItem {
 
   String toJson() => value;
 
+  static const sales = GetSearchResponseParsedTypesItem._(r'sales');
   static const listings = GetSearchResponseParsedTypesItem._(r'listings');
   static const inventory = GetSearchResponseParsedTypesItem._(r'inventory');
   static const orders = GetSearchResponseParsedTypesItem._(r'orders');
   static const offers = GetSearchResponseParsedTypesItem._(r'offers');
-  static const sales = GetSearchResponseParsedTypesItem._(r'sales');
   static const conversations = GetSearchResponseParsedTypesItem._(r'conversations');
   static const returns = GetSearchResponseParsedTypesItem._(r'returns');
   static const customers = GetSearchResponseParsedTypesItem._(r'customers');
@@ -35,11 +35,11 @@ class GetSearchResponseParsedTypesItem {
 
   /// List of all possible values in this [enum][GetSearchResponseParsedTypesItem].
   static const values = <GetSearchResponseParsedTypesItem>[
+    sales,
     listings,
     inventory,
     orders,
     offers,
-    sales,
     conversations,
     returns,
     customers,
@@ -75,11 +75,11 @@ class GetSearchResponseParsedTypesItemTypeTransformer {
   GetSearchResponseParsedTypesItem decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'sales': return GetSearchResponseParsedTypesItem.sales;
         case r'listings': return GetSearchResponseParsedTypesItem.listings;
         case r'inventory': return GetSearchResponseParsedTypesItem.inventory;
         case r'orders': return GetSearchResponseParsedTypesItem.orders;
         case r'offers': return GetSearchResponseParsedTypesItem.offers;
-        case r'sales': return GetSearchResponseParsedTypesItem.sales;
         case r'conversations': return GetSearchResponseParsedTypesItem.conversations;
         case r'returns': return GetSearchResponseParsedTypesItem.returns;
         case r'customers': return GetSearchResponseParsedTypesItem.customers;

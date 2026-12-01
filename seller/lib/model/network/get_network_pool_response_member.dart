@@ -15,8 +15,8 @@ class GetNetworkPoolResponseMember {
   GetNetworkPoolResponseMember({
     @required this.id,
     @required this.userId,
-    @required this.platforms,
     @required this.joinedAt,
+    @required this.platforms,
     @required this.shareEnabled,
     @required this.followEnabled,
     @required this.likeEnabled,
@@ -30,9 +30,9 @@ class GetNetworkPoolResponseMember {
 
   String userId;
 
-  String platforms;
-
   DateTime joinedAt;
+
+  String platforms;
 
   bool shareEnabled;
 
@@ -52,8 +52,8 @@ class GetNetworkPoolResponseMember {
   bool operator ==(Object other) => identical(this, other) || other is GetNetworkPoolResponseMember &&
      other.id == id &&
      other.userId == userId &&
-     other.platforms == platforms &&
      other.joinedAt == joinedAt &&
+     other.platforms == platforms &&
      other.shareEnabled == shareEnabled &&
      other.followEnabled == followEnabled &&
      other.likeEnabled == likeEnabled &&
@@ -67,8 +67,8 @@ class GetNetworkPoolResponseMember {
   // ignore: unnecessary_parenthesis
     (id == null ? 0 : id.hashCode) +
     (userId == null ? 0 : userId.hashCode) +
-    (platforms == null ? 0 : platforms.hashCode) +
     (joinedAt == null ? 0 : joinedAt.hashCode) +
+    (platforms == null ? 0 : platforms.hashCode) +
     (shareEnabled == null ? 0 : shareEnabled.hashCode) +
     (followEnabled == null ? 0 : followEnabled.hashCode) +
     (likeEnabled == null ? 0 : likeEnabled.hashCode) +
@@ -78,14 +78,14 @@ class GetNetworkPoolResponseMember {
     (flaggedUntil == null ? 0 : flaggedUntil.hashCode);
 
   @override
-  String toString() => 'GetNetworkPoolResponseMember[id=$id, userId=$userId, platforms=$platforms, joinedAt=$joinedAt, shareEnabled=$shareEnabled, followEnabled=$followEnabled, likeEnabled=$likeEnabled, lastEngagementAt=$lastEngagementAt, engagementsPerformed=$engagementsPerformed, engagementsReceived=$engagementsReceived, flaggedUntil=$flaggedUntil]';
+  String toString() => 'GetNetworkPoolResponseMember[id=$id, userId=$userId, joinedAt=$joinedAt, platforms=$platforms, shareEnabled=$shareEnabled, followEnabled=$followEnabled, likeEnabled=$likeEnabled, lastEngagementAt=$lastEngagementAt, engagementsPerformed=$engagementsPerformed, engagementsReceived=$engagementsReceived, flaggedUntil=$flaggedUntil]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'id'] = id;
       json[r'userId'] = userId;
-      json[r'platforms'] = platforms;
       json[r'joinedAt'] = joinedAt.toUtc().toIso8601String();
+      json[r'platforms'] = platforms;
       json[r'shareEnabled'] = shareEnabled;
       json[r'followEnabled'] = followEnabled;
       json[r'likeEnabled'] = likeEnabled;
@@ -109,8 +109,8 @@ class GetNetworkPoolResponseMember {
       return GetNetworkPoolResponseMember(
         id: mapValueOfType<String>(json, r'id'),
         userId: mapValueOfType<String>(json, r'userId'),
-        platforms: mapValueOfType<String>(json, r'platforms'),
         joinedAt: mapDateTime(json, r'joinedAt', ''),
+        platforms: mapValueOfType<String>(json, r'platforms'),
         shareEnabled: mapValueOfType<bool>(json, r'shareEnabled'),
         followEnabled: mapValueOfType<bool>(json, r'followEnabled'),
         likeEnabled: mapValueOfType<bool>(json, r'likeEnabled'),

@@ -23,7 +23,9 @@ class GradingApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createGradingRunReserveWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateGradingRunReserveRequest] createGradingRunReserveRequest:
+  Future<Response> createGradingRunReserveWithHttpInfo(String id, { CreateGradingRunReserveRequest createGradingRunReserveRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -34,14 +36,14 @@ class GradingApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createGradingRunReserveRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -61,8 +63,10 @@ class GradingApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<IdResponse> createGradingRunReserve(String id,) async {
-    final response = await createGradingRunReserveWithHttpInfo(id,);
+  ///
+  /// * [CreateGradingRunReserveRequest] createGradingRunReserveRequest:
+  Future<IdResponse> createGradingRunReserve(String id, { CreateGradingRunReserveRequest createGradingRunReserveRequest, }) async {
+    final response = await createGradingRunReserveWithHttpInfo(id,  createGradingRunReserveRequest: createGradingRunReserveRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -143,7 +147,9 @@ class GradingApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createGradingSubmissionShippedWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateGradingSubmissionShippedRequest] createGradingSubmissionShippedRequest:
+  Future<Response> createGradingSubmissionShippedWithHttpInfo(String id, { CreateGradingSubmissionShippedRequest createGradingSubmissionShippedRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -154,14 +160,14 @@ class GradingApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createGradingSubmissionShippedRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -181,8 +187,10 @@ class GradingApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<OkResponse> createGradingSubmissionShipped(String id,) async {
-    final response = await createGradingSubmissionShippedWithHttpInfo(id,);
+  ///
+  /// * [CreateGradingSubmissionShippedRequest] createGradingSubmissionShippedRequest:
+  Future<OkResponse> createGradingSubmissionShipped(String id, { CreateGradingSubmissionShippedRequest createGradingSubmissionShippedRequest, }) async {
+    final response = await createGradingSubmissionShippedWithHttpInfo(id,  createGradingSubmissionShippedRequest: createGradingSubmissionShippedRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -199,19 +207,25 @@ class GradingApi {
   /// Look a cert number up with its grader. found=false when the grader has no record.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createGradingVerifyCertWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateGradingVerifyCertRequest] createGradingVerifyCertRequest:
+  Future<Response> createGradingVerifyCertWithHttpInfo({ CreateGradingVerifyCertRequest createGradingVerifyCertRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/grading/verify-cert';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createGradingVerifyCertRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -227,8 +241,12 @@ class GradingApi {
   }
 
   /// Look a cert number up with its grader. found=false when the grader has no record.
-  Future<CreateGradingVerifyCertResponse> createGradingVerifyCert() async {
-    final response = await createGradingVerifyCertWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateGradingVerifyCertRequest] createGradingVerifyCertRequest:
+  Future<CreateGradingVerifyCertResponse> createGradingVerifyCert({ CreateGradingVerifyCertRequest createGradingVerifyCertRequest, }) async {
+    final response = await createGradingVerifyCertWithHttpInfo( createGradingVerifyCertRequest: createGradingVerifyCertRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -245,19 +263,25 @@ class GradingApi {
   /// Start a grading submission: cards (vault units or inventory items) to one grader at one service. Priced from the price book; vault units are held. Nothing is charged until you pay.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createVaultMarketGradingOrderWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketGradingOrderRequest] createVaultMarketGradingOrderRequest:
+  Future<Response> createVaultMarketGradingOrderWithHttpInfo({ CreateVaultMarketGradingOrderRequest createVaultMarketGradingOrderRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/grading/orders';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketGradingOrderRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -273,8 +297,12 @@ class GradingApi {
   }
 
   /// Start a grading submission: cards (vault units or inventory items) to one grader at one service. Priced from the price book; vault units are held. Nothing is charged until you pay.
-  Future<CreateVaultMarketGradingOrderResponse> createVaultMarketGradingOrder() async {
-    final response = await createVaultMarketGradingOrderWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketGradingOrderRequest] createVaultMarketGradingOrderRequest:
+  Future<CreateVaultMarketGradingOrderResponse> createVaultMarketGradingOrder({ CreateVaultMarketGradingOrderRequest createVaultMarketGradingOrderRequest, }) async {
+    final response = await createVaultMarketGradingOrderWithHttpInfo( createVaultMarketGradingOrderRequest: createVaultMarketGradingOrderRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -355,7 +383,9 @@ class GradingApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketGradingOrderPayWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultMarketGradingOrderPayRequest] createVaultMarketGradingOrderPayRequest:
+  Future<Response> createVaultMarketGradingOrderPayWithHttpInfo(String id, { CreateVaultMarketGradingOrderPayRequest createVaultMarketGradingOrderPayRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -366,14 +396,14 @@ class GradingApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketGradingOrderPayRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -393,8 +423,10 @@ class GradingApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateVaultMarketGradingOrderPayResponse> createVaultMarketGradingOrderPay(String id,) async {
-    final response = await createVaultMarketGradingOrderPayWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultMarketGradingOrderPayRequest] createVaultMarketGradingOrderPayRequest:
+  Future<CreateVaultMarketGradingOrderPayResponse> createVaultMarketGradingOrderPay(String id, { CreateVaultMarketGradingOrderPayRequest createVaultMarketGradingOrderPayRequest, }) async {
+    final response = await createVaultMarketGradingOrderPayWithHttpInfo(id,  createVaultMarketGradingOrderPayRequest: createVaultMarketGradingOrderPayRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -415,7 +447,9 @@ class GradingApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketGradingOrderPayConfirmWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultMarketGradingOrderPayConfirmRequest] createVaultMarketGradingOrderPayConfirmRequest:
+  Future<Response> createVaultMarketGradingOrderPayConfirmWithHttpInfo(String id, { CreateVaultMarketGradingOrderPayConfirmRequest createVaultMarketGradingOrderPayConfirmRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -426,14 +460,14 @@ class GradingApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketGradingOrderPayConfirmRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -453,8 +487,10 @@ class GradingApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<StatusResponse> createVaultMarketGradingOrderPayConfirm(String id,) async {
-    final response = await createVaultMarketGradingOrderPayConfirmWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultMarketGradingOrderPayConfirmRequest] createVaultMarketGradingOrderPayConfirmRequest:
+  Future<StatusResponse> createVaultMarketGradingOrderPayConfirm(String id, { CreateVaultMarketGradingOrderPayConfirmRequest createVaultMarketGradingOrderPayConfirmRequest, }) async {
+    final response = await createVaultMarketGradingOrderPayConfirmWithHttpInfo(id,  createVaultMarketGradingOrderPayConfirmRequest: createVaultMarketGradingOrderPayConfirmRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -512,6 +548,52 @@ class GradingApi {
     
     }
     return Future<GetGradingPriceBookResponse>.value();
+  }
+
+  /// Your grading defaults: defaultGrader (null = ask each time), defaultMissMode (roll_over | release, if a run does not fill), defaultReturnMode (always vault: every graded card goes into your vault) and defaultPrescreen.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> getGradingSettingWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/grading/settings';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Your grading defaults: defaultGrader (null = ask each time), defaultMissMode (roll_over | release, if a run does not fill), defaultReturnMode (always vault: every graded card goes into your vault) and defaultPrescreen.
+  Future<GetGradingSettingResponse> getGradingSetting() async {
+    final response = await getGradingSettingWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetGradingSettingResponse',) as GetGradingSettingResponse;
+    
+    }
+    return Future<GetGradingSettingResponse>.value();
   }
 
   /// Worth grading? Raw value vs what each grade is worth at each grader, against the cost. Never predicts the grade.
@@ -791,7 +873,13 @@ class GradingApi {
   /// What you can send to grading: raw units already in your vault and inventory items, each with a declared value to start from and the reason when one cannot go.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listVaultMarketGradingCandidatesWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] q:
+  Future<Response> listVaultMarketGradingCandidatesWithHttpInfo({ String q, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/grading/candidates';
 
@@ -801,6 +889,10 @@ class GradingApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (q != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -819,8 +911,12 @@ class GradingApi {
   }
 
   /// What you can send to grading: raw units already in your vault and inventory items, each with a declared value to start from and the reason when one cannot go.
-  Future<ListVaultMarketGradingCandidatesResponse> listVaultMarketGradingCandidates() async {
-    final response = await listVaultMarketGradingCandidatesWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] q:
+  Future<ListVaultMarketGradingCandidatesResponse> listVaultMarketGradingCandidates({ String q, }) async {
+    final response = await listVaultMarketGradingCandidatesWithHttpInfo( q: q, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -837,7 +933,29 @@ class GradingApi {
   /// Your grading submissions, newest first. Filter by status, active, grader, tier and dates; q searches the number, card names and cert numbers.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listVaultMarketGradingOrdersWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] status:
+  ///
+  /// * [String] active:
+  ///
+  /// * [String] grader:
+  ///
+  /// * [String] tier:
+  ///
+  /// * [String] q:
+  ///
+  /// * [String] from:
+  ///
+  /// * [String] to:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [num] offset:
+  Future<Response> listVaultMarketGradingOrdersWithHttpInfo({ String status, String active, String grader, String tier, String q, String from, String to, num limit, num offset, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/grading/orders';
 
@@ -847,6 +965,34 @@ class GradingApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (status != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+    }
+    if (active != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'active', active));
+    }
+    if (grader != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'grader', grader));
+    }
+    if (tier != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'tier', tier));
+    }
+    if (q != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+    }
+    if (from != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'from', from));
+    }
+    if (to != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'to', to));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
+    if (offset != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'offset', offset));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -865,8 +1011,28 @@ class GradingApi {
   }
 
   /// Your grading submissions, newest first. Filter by status, active, grader, tier and dates; q searches the number, card names and cert numbers.
-  Future<ListVaultMarketGradingOrdersResponse> listVaultMarketGradingOrders() async {
-    final response = await listVaultMarketGradingOrdersWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] status:
+  ///
+  /// * [String] active:
+  ///
+  /// * [String] grader:
+  ///
+  /// * [String] tier:
+  ///
+  /// * [String] q:
+  ///
+  /// * [String] from:
+  ///
+  /// * [String] to:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [num] offset:
+  Future<ListVaultMarketGradingOrdersResponse> listVaultMarketGradingOrders({ String status, String active, String grader, String tier, String q, String from, String to, num limit, num offset, }) async {
+    final response = await listVaultMarketGradingOrdersWithHttpInfo( status: status, active: active, grader: grader, tier: tier, q: q, from: from, to: to, limit: limit, offset: offset, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -878,5 +1044,61 @@ class GradingApi {
     
     }
     return Future<ListVaultMarketGradingOrdersResponse>.value();
+  }
+
+  /// Change your grading defaults (any of defaultGrader, defaultMissMode, defaultPrescreen; defaultReturnMode is always vault, and an old \"return\" is saved as vault). Logged to Activity. Returns the saved defaults.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateGradingSettingRequest] updateGradingSettingRequest:
+  Future<Response> updateGradingSettingWithHttpInfo({ UpdateGradingSettingRequest updateGradingSettingRequest, }) async {
+    // Verify required params are set.
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/grading/settings';
+
+    // ignore: prefer_final_locals
+    Object postBody = updateGradingSettingRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PUT',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Change your grading defaults (any of defaultGrader, defaultMissMode, defaultPrescreen; defaultReturnMode is always vault, and an old \"return\" is saved as vault). Logged to Activity. Returns the saved defaults.
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateGradingSettingRequest] updateGradingSettingRequest:
+  Future<GetGradingSettingResponse> updateGradingSetting({ UpdateGradingSettingRequest updateGradingSettingRequest, }) async {
+    final response = await updateGradingSettingWithHttpInfo( updateGradingSettingRequest: updateGradingSettingRequest, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetGradingSettingResponse',) as GetGradingSettingResponse;
+    
+    }
+    return Future<GetGradingSettingResponse>.value();
   }
 }

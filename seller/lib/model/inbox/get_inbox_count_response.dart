@@ -16,6 +16,7 @@ class GetInboxCountResponse {
     @required this.unread,
     @required this.needsReply,
     @required this.openOffers,
+    @required this.triage,
   });
 
   GetInboxCountResponseUnread unread;
@@ -25,27 +26,32 @@ class GetInboxCountResponse {
   /// Live offers (open, not past their deadline).
   num openOffers;
 
+  GetInboxCountResponseTriage triage;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetInboxCountResponse &&
      other.unread == unread &&
      other.needsReply == needsReply &&
-     other.openOffers == openOffers;
+     other.openOffers == openOffers &&
+     other.triage == triage;
 
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
     (unread == null ? 0 : unread.hashCode) +
     (needsReply == null ? 0 : needsReply.hashCode) +
-    (openOffers == null ? 0 : openOffers.hashCode);
+    (openOffers == null ? 0 : openOffers.hashCode) +
+    (triage == null ? 0 : triage.hashCode);
 
   @override
-  String toString() => 'GetInboxCountResponse[unread=$unread, needsReply=$needsReply, openOffers=$openOffers]';
+  String toString() => 'GetInboxCountResponse[unread=$unread, needsReply=$needsReply, openOffers=$openOffers, triage=$triage]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'unread'] = unread;
       json[r'needsReply'] = needsReply;
       json[r'openOffers'] = openOffers;
+      json[r'triage'] = triage;
     return json;
   }
 
@@ -61,6 +67,7 @@ class GetInboxCountResponse {
         openOffers: json[r'openOffers'] == null
           ? null
           : num.parse(json[r'openOffers'].toString()),
+        triage: GetInboxCountResponseTriage.fromJson(json[r'triage']),
       );
     }
     return null;

@@ -231,14 +231,14 @@ class ListStallMineItemQuoteModeEnum {
 
   String toJson() => value;
 
-  static const both = ListStallMineItemQuoteModeEnum._(r'both');
   static const share = ListStallMineItemQuoteModeEnum._(r'share');
+  static const both = ListStallMineItemQuoteModeEnum._(r'both');
   static const rent = ListStallMineItemQuoteModeEnum._(r'rent');
 
   /// List of all possible values in this [enum][ListStallMineItemQuoteModeEnum].
   static const values = <ListStallMineItemQuoteModeEnum>[
-    both,
     share,
+    both,
     rent,
   ];
 
@@ -271,8 +271,8 @@ class ListStallMineItemQuoteModeEnumTypeTransformer {
   ListStallMineItemQuoteModeEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'both': return ListStallMineItemQuoteModeEnum.both;
         case r'share': return ListStallMineItemQuoteModeEnum.share;
+        case r'both': return ListStallMineItemQuoteModeEnum.both;
         case r'rent': return ListStallMineItemQuoteModeEnum.rent;
         default:
           if (allowNull == false) {

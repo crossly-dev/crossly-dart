@@ -14,16 +14,21 @@ Method | HTTP request | Description
 [**createAccountLogoutAll**](AccountApi.md#createaccountlogoutall) | **POST** /v1/account/logout-all | Revoke every browser auth session for this user.
 [**createAccountReconfirmDeletion**](AccountApi.md#createaccountreconfirmdeletion) | **POST** /v1/account/reconfirm-deletion | Confirm again a deletion paused because the account was in use.
 [**createAccountRequestDeletion**](AccountApi.md#createaccountrequestdeletion) | **POST** /v1/account/request-deletion | Schedule account deletion after a grace period. Requires confirmEmail.
+[**createAuthSessionSignOut**](AccountApi.md#createauthsessionsignout) | **POST** /v1/auth/sessions/sign-out | Sign out several sessions at once.
 [**deleteAuthSession**](AccountApi.md#deleteauthsession) | **DELETE** /v1/auth/sessions | Revoke all active browser sessions.
 [**deleteAuthSessionBySessionId**](AccountApi.md#deleteauthsessionbysessionid) | **DELETE** /v1/auth/sessions/{sessionId} | Revoke a single browser session by id.
 [**deleteConnectedApp**](AccountApi.md#deleteconnectedapp) | **DELETE** /v1/connected-apps/{grantId} | Disconnect a third-party app. Its tokens stop working immediately.
 [**getAccountClosureChecklist**](AccountApi.md#getaccountclosurechecklist) | **GET** /v1/account/closure-checklist | What closing the account will and will not do, before you request it.
 [**getAccountDeletionStatus**](AccountApi.md#getaccountdeletionstatus) | **GET** /v1/account/deletion-status | Get the currently-pending deletion request, if any.
 [**getAccountIdentityVerification**](AccountApi.md#getaccountidentityverification) | **GET** /v1/account/identity-verification | Your identity verification: one status for the whole account, read by every feature that needs ID.
+[**getAccountNotificationPreference**](AccountApi.md#getaccountnotificationpreference) | **GET** /v1/account/notification-preferences | Which notifications reach you, per event and channel (email, push, in-app).
+[**getAccountSignInIdentity**](AccountApi.md#getaccountsigninidentity) | **GET** /v1/account/sign-in-identity | How you sign in (Atlas): linked providers, password, passkeys, two-step.
 [**getMe**](AccountApi.md#getme) | **GET** /v1/me | Identity check — authenticated user + PAT scopes + account state.
 [**getMembership**](AccountApi.md#getmembership) | **GET** /v1/membership | The caller's Crossly One membership status and benefits.
-[**listAuthSessions**](AccountApi.md#listauthsessions) | **GET** /v1/auth/sessions | List active browser auth sessions.
-[**listConnectedApps**](AccountApi.md#listconnectedapps) | **GET** /v1/connected-apps | List third-party OAuth apps with access to this account.
+[**listAuthSessions**](AccountApi.md#listauthsessions) | **GET** /v1/auth/sessions | List, search and filter your sign-in sessions.
+[**listConnectedApps**](AccountApi.md#listconnectedapps) | **GET** /v1/connected-apps | List third-party OAuth apps with access to this account, each with its publisher (the store that owns it). Optional: q, scope, lastUsed (7d|30d|90d|never|stale), page, pageSize.
+[**updateAccountNotificationPreference**](AccountApi.md#updateaccountnotificationpreference) | **PUT** /v1/account/notification-preferences | Turn notifications on or off per event and channel (email, push, in-app).
+[**updateAccountNotificationPreference2**](AccountApi.md#updateaccountnotificationpreference2) | **PATCH** /v1/account/notification-preferences | Set quiet hours and the daily or weekly digest, for you or for one store you work in.
 
 
 # **createAccountCancelDeletion**
@@ -162,7 +167,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createAccountReconfirmDeletion**
-> CreateAccountReconfirmDeletionResponse createAccountReconfirmDeletion()
+> CreateAccountReconfirmDeletionResponse createAccountReconfirmDeletion(createAccountReconfirmDeletionRequest)
 
 Confirm again a deletion paused because the account was in use.
 
@@ -177,9 +182,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = AccountApi();
+final createAccountReconfirmDeletionRequest = CreateAccountReconfirmDeletionRequest(); // CreateAccountReconfirmDeletionRequest | 
 
 try {
-    final result = api_instance.createAccountReconfirmDeletion();
+    final result = api_instance.createAccountReconfirmDeletion(createAccountReconfirmDeletionRequest);
     print(result);
 } catch (e) {
     print('Exception when calling AccountApi->createAccountReconfirmDeletion: $e\n');
@@ -187,7 +193,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAccountReconfirmDeletionRequest** | **CreateAccountReconfirmDeletionRequest**|  | [optional] 
 
 ### Return type
 
@@ -199,13 +208,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createAccountRequestDeletion**
-> CreateAccountRequestDeletionResponse createAccountRequestDeletion()
+> CreateAccountRequestDeletionResponse createAccountRequestDeletion(createAccountRequestDeletionRequest)
 
 Schedule account deletion after a grace period. Requires confirmEmail.
 
@@ -220,9 +229,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = AccountApi();
+final createAccountRequestDeletionRequest = CreateAccountRequestDeletionRequest(); // CreateAccountRequestDeletionRequest | 
 
 try {
-    final result = api_instance.createAccountRequestDeletion();
+    final result = api_instance.createAccountRequestDeletion(createAccountRequestDeletionRequest);
     print(result);
 } catch (e) {
     print('Exception when calling AccountApi->createAccountRequestDeletion: $e\n');
@@ -230,7 +240,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAccountRequestDeletionRequest** | **CreateAccountRequestDeletionRequest**|  | [optional] 
 
 ### Return type
 
@@ -242,7 +255,54 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createAuthSessionSignOut**
+> CreateAuthSessionSignOutResponse createAuthSessionSignOut(createAuthSessionSignOutRequest)
+
+Sign out several sessions at once.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = AccountApi();
+final createAuthSessionSignOutRequest = CreateAuthSessionSignOutRequest(); // CreateAuthSessionSignOutRequest | 
+
+try {
+    final result = api_instance.createAuthSessionSignOut(createAuthSessionSignOutRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling AccountApi->createAuthSessionSignOut: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAuthSessionSignOutRequest** | **CreateAuthSessionSignOutRequest**|  | 
+
+### Return type
+
+**CreateAuthSessionSignOutResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -515,6 +575,92 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **getAccountNotificationPreference**
+> GetAccountNotificationPreferenceResponse getAccountNotificationPreference()
+
+Which notifications reach you, per event and channel (email, push, in-app).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = AccountApi();
+
+try {
+    final result = api_instance.getAccountNotificationPreference();
+    print(result);
+} catch (e) {
+    print('Exception when calling AccountApi->getAccountNotificationPreference: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetAccountNotificationPreferenceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getAccountSignInIdentity**
+> GetAccountSignInIdentityResponse getAccountSignInIdentity()
+
+How you sign in (Atlas): linked providers, password, passkeys, two-step.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = AccountApi();
+
+try {
+    final result = api_instance.getAccountSignInIdentity();
+    print(result);
+} catch (e) {
+    print('Exception when calling AccountApi->getAccountSignInIdentity: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetAccountSignInIdentityResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **getMe**
 > GetMeResponse getMe()
 
@@ -604,9 +750,9 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listAuthSessions**
-> ListAuthSessionsResponse listAuthSessions()
+> ListAuthSessionsResponse listAuthSessions(q, status, deviceType, from, to, page, limit)
 
-List active browser auth sessions.
+List, search and filter your sign-in sessions.
 
 ### Example
 ```dart
@@ -619,9 +765,16 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = AccountApi();
+final q = q_example; // String | 
+final status = status_example; // String | 
+final deviceType = deviceType_example; // String | 
+final from = from_example; // String | 
+final to = to_example; // String | 
+final page = 56; // int | 
+final limit = 56; // int | 
 
 try {
-    final result = api_instance.listAuthSessions();
+    final result = api_instance.listAuthSessions(q, status, deviceType, from, to, page, limit);
     print(result);
 } catch (e) {
     print('Exception when calling AccountApi->listAuthSessions: $e\n');
@@ -629,7 +782,16 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **String**|  | [optional] 
+ **status** | **String**|  | [optional] 
+ **deviceType** | **String**|  | [optional] 
+ **from** | **String**|  | [optional] 
+ **to** | **String**|  | [optional] 
+ **page** | **int**|  | [optional] 
+ **limit** | **int**|  | [optional] 
 
 ### Return type
 
@@ -649,7 +811,7 @@ This endpoint does not need any parameter.
 # **listConnectedApps**
 > ListConnectedAppsResponse listConnectedApps()
 
-List third-party OAuth apps with access to this account.
+List third-party OAuth apps with access to this account, each with its publisher (the store that owns it). Optional: q, scope, lastUsed (7d|30d|90d|never|stale), page, pageSize.
 
 ### Example
 ```dart
@@ -685,6 +847,100 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateAccountNotificationPreference**
+> GetAccountNotificationPreferenceResponse updateAccountNotificationPreference(updateAccountNotificationPreferenceRequest)
+
+Turn notifications on or off per event and channel (email, push, in-app).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = AccountApi();
+final updateAccountNotificationPreferenceRequest = UpdateAccountNotificationPreferenceRequest(); // UpdateAccountNotificationPreferenceRequest | 
+
+try {
+    final result = api_instance.updateAccountNotificationPreference(updateAccountNotificationPreferenceRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling AccountApi->updateAccountNotificationPreference: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateAccountNotificationPreferenceRequest** | **UpdateAccountNotificationPreferenceRequest**|  | 
+
+### Return type
+
+**GetAccountNotificationPreferenceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateAccountNotificationPreference2**
+> GetAccountNotificationPreferenceResponse updateAccountNotificationPreference2(updateAccountNotificationPreference2Request)
+
+Set quiet hours and the daily or weekly digest, for you or for one store you work in.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = AccountApi();
+final updateAccountNotificationPreference2Request = UpdateAccountNotificationPreference2Request(); // UpdateAccountNotificationPreference2Request | 
+
+try {
+    final result = api_instance.updateAccountNotificationPreference2(updateAccountNotificationPreference2Request);
+    print(result);
+} catch (e) {
+    print('Exception when calling AccountApi->updateAccountNotificationPreference2: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateAccountNotificationPreference2Request** | **UpdateAccountNotificationPreference2Request**|  | 
+
+### Return type
+
+**GetAccountNotificationPreferenceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

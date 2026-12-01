@@ -19,14 +19,14 @@ class GetWholesaleProfileResponseData {
     this.storefrontId,
     this.minOrderQuantity,
     @required this.sellerUserId,
-    this.minOrderCents,
     this.contactEmail,
+    this.minOrderCents,
     this.tagline,
     this.logoUrl,
     this.bannerUrl,
     this.returnPolicy,
-    this.returnPresetId,
     this.shippingPresetId,
+    this.returnPresetId,
     this.paymentPresetId,
     @required this.requiresBusinessVerification,
     this.directoryCategories = const [],
@@ -67,9 +67,9 @@ class GetWholesaleProfileResponseData {
 
   String sellerUserId;
 
-  num minOrderCents;
-
   String contactEmail;
+
+  num minOrderCents;
 
   String tagline;
 
@@ -79,9 +79,9 @@ class GetWholesaleProfileResponseData {
 
   String returnPolicy;
 
-  String returnPresetId;
-
   String shippingPresetId;
+
+  String returnPresetId;
 
   String paymentPresetId;
 
@@ -143,14 +143,14 @@ class GetWholesaleProfileResponseData {
      other.storefrontId == storefrontId &&
      other.minOrderQuantity == minOrderQuantity &&
      other.sellerUserId == sellerUserId &&
-     other.minOrderCents == minOrderCents &&
      other.contactEmail == contactEmail &&
+     other.minOrderCents == minOrderCents &&
      other.tagline == tagline &&
      other.logoUrl == logoUrl &&
      other.bannerUrl == bannerUrl &&
      other.returnPolicy == returnPolicy &&
-     other.returnPresetId == returnPresetId &&
      other.shippingPresetId == shippingPresetId &&
+     other.returnPresetId == returnPresetId &&
      other.paymentPresetId == paymentPresetId &&
      other.requiresBusinessVerification == requiresBusinessVerification &&
      other.directoryCategories == directoryCategories &&
@@ -187,14 +187,14 @@ class GetWholesaleProfileResponseData {
     (storefrontId == null ? 0 : storefrontId.hashCode) +
     (minOrderQuantity == null ? 0 : minOrderQuantity.hashCode) +
     (sellerUserId == null ? 0 : sellerUserId.hashCode) +
-    (minOrderCents == null ? 0 : minOrderCents.hashCode) +
     (contactEmail == null ? 0 : contactEmail.hashCode) +
+    (minOrderCents == null ? 0 : minOrderCents.hashCode) +
     (tagline == null ? 0 : tagline.hashCode) +
     (logoUrl == null ? 0 : logoUrl.hashCode) +
     (bannerUrl == null ? 0 : bannerUrl.hashCode) +
     (returnPolicy == null ? 0 : returnPolicy.hashCode) +
-    (returnPresetId == null ? 0 : returnPresetId.hashCode) +
     (shippingPresetId == null ? 0 : shippingPresetId.hashCode) +
+    (returnPresetId == null ? 0 : returnPresetId.hashCode) +
     (paymentPresetId == null ? 0 : paymentPresetId.hashCode) +
     (requiresBusinessVerification == null ? 0 : requiresBusinessVerification.hashCode) +
     (directoryCategories == null ? 0 : directoryCategories.hashCode) +
@@ -223,7 +223,7 @@ class GetWholesaleProfileResponseData {
     (invoiceSettingsResolved == null ? 0 : invoiceSettingsResolved.hashCode);
 
   @override
-  String toString() => 'GetWholesaleProfileResponseData[id=$id, createdAt=$createdAt, updatedAt=$updatedAt, storefrontId=$storefrontId, minOrderQuantity=$minOrderQuantity, sellerUserId=$sellerUserId, minOrderCents=$minOrderCents, contactEmail=$contactEmail, tagline=$tagline, logoUrl=$logoUrl, bannerUrl=$bannerUrl, returnPolicy=$returnPolicy, returnPresetId=$returnPresetId, shippingPresetId=$shippingPresetId, paymentPresetId=$paymentPresetId, requiresBusinessVerification=$requiresBusinessVerification, directoryCategories=$directoryCategories, shipsFromRegion=$shipsFromRegion, directoryBlurb=$directoryBlurb, casePack=$casePack, leadTimeDays=$leadTimeDays, priceVisibility=$priceVisibility, maxPerOrder=$maxPerOrder, backorder=$backorder, companyName=$companyName, shipsFrom=$shipsFrom, paymentTermsOffered=$paymentTermsOffered, directoryListed=$directoryListed, invoicingEnabled=$invoicingEnabled, invoiceSettings=$invoiceSettings, brandsCarried=$brandsCarried, yearFounded=$yearFounded, minFirstOrderCents=$minFirstOrderCents, minReorderCents=$minReorderCents, buyerRequirements=$buyerRequirements, tradeRewardsBps=$tradeRewardsBps, acceptsFunding=$acceptsFunding, saved=$saved, legacyStoreless=$legacyStoreless, invoiceSettingsResolved=$invoiceSettingsResolved]';
+  String toString() => 'GetWholesaleProfileResponseData[id=$id, createdAt=$createdAt, updatedAt=$updatedAt, storefrontId=$storefrontId, minOrderQuantity=$minOrderQuantity, sellerUserId=$sellerUserId, contactEmail=$contactEmail, minOrderCents=$minOrderCents, tagline=$tagline, logoUrl=$logoUrl, bannerUrl=$bannerUrl, returnPolicy=$returnPolicy, shippingPresetId=$shippingPresetId, returnPresetId=$returnPresetId, paymentPresetId=$paymentPresetId, requiresBusinessVerification=$requiresBusinessVerification, directoryCategories=$directoryCategories, shipsFromRegion=$shipsFromRegion, directoryBlurb=$directoryBlurb, casePack=$casePack, leadTimeDays=$leadTimeDays, priceVisibility=$priceVisibility, maxPerOrder=$maxPerOrder, backorder=$backorder, companyName=$companyName, shipsFrom=$shipsFrom, paymentTermsOffered=$paymentTermsOffered, directoryListed=$directoryListed, invoicingEnabled=$invoicingEnabled, invoiceSettings=$invoiceSettings, brandsCarried=$brandsCarried, yearFounded=$yearFounded, minFirstOrderCents=$minFirstOrderCents, minReorderCents=$minReorderCents, buyerRequirements=$buyerRequirements, tradeRewardsBps=$tradeRewardsBps, acceptsFunding=$acceptsFunding, saved=$saved, legacyStoreless=$legacyStoreless, invoiceSettingsResolved=$invoiceSettingsResolved]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -237,11 +237,11 @@ class GetWholesaleProfileResponseData {
       json[r'minOrderQuantity'] = minOrderQuantity;
     }
       json[r'sellerUserId'] = sellerUserId;
-    if (minOrderCents != null) {
-      json[r'minOrderCents'] = minOrderCents;
-    }
     if (contactEmail != null) {
       json[r'contactEmail'] = contactEmail;
+    }
+    if (minOrderCents != null) {
+      json[r'minOrderCents'] = minOrderCents;
     }
     if (tagline != null) {
       json[r'tagline'] = tagline;
@@ -255,11 +255,11 @@ class GetWholesaleProfileResponseData {
     if (returnPolicy != null) {
       json[r'returnPolicy'] = returnPolicy;
     }
-    if (returnPresetId != null) {
-      json[r'returnPresetId'] = returnPresetId;
-    }
     if (shippingPresetId != null) {
       json[r'shippingPresetId'] = shippingPresetId;
+    }
+    if (returnPresetId != null) {
+      json[r'returnPresetId'] = returnPresetId;
     }
     if (paymentPresetId != null) {
       json[r'paymentPresetId'] = paymentPresetId;
@@ -337,16 +337,16 @@ class GetWholesaleProfileResponseData {
           ? null
           : num.parse(json[r'minOrderQuantity'].toString()),
         sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
+        contactEmail: mapValueOfType<String>(json, r'contactEmail'),
         minOrderCents: json[r'minOrderCents'] == null
           ? null
           : num.parse(json[r'minOrderCents'].toString()),
-        contactEmail: mapValueOfType<String>(json, r'contactEmail'),
         tagline: mapValueOfType<String>(json, r'tagline'),
         logoUrl: mapValueOfType<String>(json, r'logoUrl'),
         bannerUrl: mapValueOfType<String>(json, r'bannerUrl'),
         returnPolicy: mapValueOfType<String>(json, r'returnPolicy'),
-        returnPresetId: mapValueOfType<String>(json, r'returnPresetId'),
         shippingPresetId: mapValueOfType<String>(json, r'shippingPresetId'),
+        returnPresetId: mapValueOfType<String>(json, r'returnPresetId'),
         paymentPresetId: mapValueOfType<String>(json, r'paymentPresetId'),
         requiresBusinessVerification: mapValueOfType<bool>(json, r'requiresBusinessVerification'),
         directoryCategories: json[r'directoryCategories'] is List

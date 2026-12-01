@@ -15,6 +15,8 @@ class GetBookTransactionResponseDataRows {
   GetBookTransactionResponseDataRows({
     @required this.id,
     @required this.date,
+    @required this.saleDate,
+    @required this.entry,
     @required this.platform,
     this.orderId,
     this.title,
@@ -34,11 +36,18 @@ class GetBookTransactionResponseDataRows {
     @required this.taxCollectedCents,
     @required this.currency,
     @required this.netCents,
+    this.storeId,
   });
 
   String id;
 
+  /// The day this entry is booked on (the method's recognition date).
   String date;
+
+  /// The day the sale happened (local), whatever the method.
+  String saleDate;
+
+  GetBookTransactionResponseDataRowsEntryEnum entry;
 
   String platform;
 
@@ -80,10 +89,15 @@ class GetBookTransactionResponseDataRows {
 
   num netCents;
 
+  /// The store it sold in; null/absent = the default store (books/stores.ts storeIdOfSale).
+  String storeId;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetBookTransactionResponseDataRows &&
      other.id == id &&
      other.date == date &&
+     other.saleDate == saleDate &&
+     other.entry == entry &&
      other.platform == platform &&
      other.orderId == orderId &&
      other.title == title &&
@@ -102,13 +116,16 @@ class GetBookTransactionResponseDataRows {
      other.appShareCents == appShareCents &&
      other.taxCollectedCents == taxCollectedCents &&
      other.currency == currency &&
-     other.netCents == netCents;
+     other.netCents == netCents &&
+     other.storeId == storeId;
 
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
     (id == null ? 0 : id.hashCode) +
     (date == null ? 0 : date.hashCode) +
+    (saleDate == null ? 0 : saleDate.hashCode) +
+    (entry == null ? 0 : entry.hashCode) +
     (platform == null ? 0 : platform.hashCode) +
     (orderId == null ? 0 : orderId.hashCode) +
     (title == null ? 0 : title.hashCode) +
@@ -127,15 +144,18 @@ class GetBookTransactionResponseDataRows {
     (appShareCents == null ? 0 : appShareCents.hashCode) +
     (taxCollectedCents == null ? 0 : taxCollectedCents.hashCode) +
     (currency == null ? 0 : currency.hashCode) +
-    (netCents == null ? 0 : netCents.hashCode);
+    (netCents == null ? 0 : netCents.hashCode) +
+    (storeId == null ? 0 : storeId.hashCode);
 
   @override
-  String toString() => 'GetBookTransactionResponseDataRows[id=$id, date=$date, platform=$platform, orderId=$orderId, title=$title, status=$status, money=$money, grossCents=$grossCents, refundedCents=$refundedCents, keptCents=$keptCents, feeCents=$feeCents, feeSource=$feeSource, shippingCostCents=$shippingCostCents, shippingChargedCents=$shippingChargedCents, cogsCents=$cogsCents, cogsKnown=$cogsKnown, fullyRefunded=$fullyRefunded, appShareCents=$appShareCents, taxCollectedCents=$taxCollectedCents, currency=$currency, netCents=$netCents]';
+  String toString() => 'GetBookTransactionResponseDataRows[id=$id, date=$date, saleDate=$saleDate, entry=$entry, platform=$platform, orderId=$orderId, title=$title, status=$status, money=$money, grossCents=$grossCents, refundedCents=$refundedCents, keptCents=$keptCents, feeCents=$feeCents, feeSource=$feeSource, shippingCostCents=$shippingCostCents, shippingChargedCents=$shippingChargedCents, cogsCents=$cogsCents, cogsKnown=$cogsKnown, fullyRefunded=$fullyRefunded, appShareCents=$appShareCents, taxCollectedCents=$taxCollectedCents, currency=$currency, netCents=$netCents, storeId=$storeId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'id'] = id;
       json[r'date'] = date;
+      json[r'saleDate'] = saleDate;
+      json[r'entry'] = entry;
       json[r'platform'] = platform;
     if (orderId != null) {
       json[r'orderId'] = orderId;
@@ -161,6 +181,9 @@ class GetBookTransactionResponseDataRows {
       json[r'taxCollectedCents'] = taxCollectedCents;
       json[r'currency'] = currency;
       json[r'netCents'] = netCents;
+    if (storeId != null) {
+      json[r'storeId'] = storeId;
+    }
     return json;
   }
 
@@ -173,6 +196,8 @@ class GetBookTransactionResponseDataRows {
       return GetBookTransactionResponseDataRows(
         id: mapValueOfType<String>(json, r'id'),
         date: mapValueOfType<String>(json, r'date'),
+        saleDate: mapValueOfType<String>(json, r'saleDate'),
+        entry: GetBookTransactionResponseDataRowsEntryEnum.fromJson(json[r'entry']),
         platform: mapValueOfType<String>(json, r'platform'),
         orderId: mapValueOfType<String>(json, r'orderId'),
         title: mapValueOfType<String>(json, r'title'),
@@ -212,6 +237,7 @@ class GetBookTransactionResponseDataRows {
         netCents: json[r'netCents'] == null
           ? null
           : num.parse(json[r'netCents'].toString()),
+        storeId: mapValueOfType<String>(json, r'storeId'),
       );
     }
     return null;
@@ -249,6 +275,73 @@ class GetBookTransactionResponseDataRows {
     return map;
   }
 }
+
+
+class GetBookTransactionResponseDataRowsEntryEnum {
+  /// Instantiate a new enum with the provided [value].
+  const GetBookTransactionResponseDataRowsEntryEnum._(this.value);
+
+  /// The underlying value of this enum member.
+  final String value;
+
+  @override
+  String toString() => value ?? '';
+
+  String toJson() => value;
+
+  static const sale = GetBookTransactionResponseDataRowsEntryEnum._(r'sale');
+  static const refund = GetBookTransactionResponseDataRowsEntryEnum._(r'refund');
+
+  /// List of all possible values in this [enum][GetBookTransactionResponseDataRowsEntryEnum].
+  static const values = <GetBookTransactionResponseDataRowsEntryEnum>[
+    sale,
+    refund,
+  ];
+
+  static GetBookTransactionResponseDataRowsEntryEnum fromJson(dynamic value) =>
+    GetBookTransactionResponseDataRowsEntryEnumTypeTransformer().decode(value);
+
+  static List<GetBookTransactionResponseDataRowsEntryEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
+    json is List && json.isNotEmpty
+      ? json.map(GetBookTransactionResponseDataRowsEntryEnum.fromJson).toList(growable: true == growable)
+      : true == emptyIsNull ? null : <GetBookTransactionResponseDataRowsEntryEnum>[];
+}
+
+/// Transformation class that can [encode] an instance of [GetBookTransactionResponseDataRowsEntryEnum] to String,
+/// and [decode] dynamic data back to [GetBookTransactionResponseDataRowsEntryEnum].
+class GetBookTransactionResponseDataRowsEntryEnumTypeTransformer {
+  factory GetBookTransactionResponseDataRowsEntryEnumTypeTransformer() => _instance ??= const GetBookTransactionResponseDataRowsEntryEnumTypeTransformer._();
+
+  const GetBookTransactionResponseDataRowsEntryEnumTypeTransformer._();
+
+  String encode(GetBookTransactionResponseDataRowsEntryEnum data) => data.value;
+
+  /// Decodes a [dynamic value][data] to a GetBookTransactionResponseDataRowsEntryEnum.
+  ///
+  /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
+  /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
+  /// cannot be decoded successfully, then an [UnimplementedError] is thrown.
+  ///
+  /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
+  /// and users are still using an old app with the old code.
+  GetBookTransactionResponseDataRowsEntryEnum decode(dynamic data, {bool allowNull}) {
+    if (data != null) {
+      switch (data.toString()) {
+        case r'sale': return GetBookTransactionResponseDataRowsEntryEnum.sale;
+        case r'refund': return GetBookTransactionResponseDataRowsEntryEnum.refund;
+        default:
+          if (allowNull == false) {
+            throw ArgumentError('Unknown enum value to decode: $data');
+          }
+      }
+    }
+    return null;
+  }
+
+  /// Singleton [GetBookTransactionResponseDataRowsEntryEnumTypeTransformer] instance.
+  static GetBookTransactionResponseDataRowsEntryEnumTypeTransformer _instance;
+}
+
 
 
 class GetBookTransactionResponseDataRowsStatusEnum {

@@ -21,6 +21,7 @@ class ListEmailEventsItem {
     this.detail,
     @required this.createdAt,
     this.candidates = const [],
+    this.detectedEventId,
   });
 
   String id;
@@ -32,7 +33,7 @@ class ListEmailEventsItem {
   /// What the email said, for the card line (\"Possible sale on Grailed: <title>, $15\").
   String title;
 
-  ListEmailEventsItemPrice price;
+  AmountCurrency price;
 
   String detail;
 
@@ -40,6 +41,9 @@ class ListEmailEventsItem {
 
   /// The seller's listings it could be about. One = obvious; several = the seller picks.
   List<ListEmailEventsItemCandidates> candidates;
+
+  /// The detected event the email was reported as (email_events.detected_event_id): the card's \"Open in History\".
+  String detectedEventId;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListEmailEventsItem &&
@@ -50,7 +54,8 @@ class ListEmailEventsItem {
      other.price == price &&
      other.detail == detail &&
      other.createdAt == createdAt &&
-     other.candidates == candidates;
+     other.candidates == candidates &&
+     other.detectedEventId == detectedEventId;
 
   @override
   int get hashCode =>
@@ -62,10 +67,11 @@ class ListEmailEventsItem {
     (price == null ? 0 : price.hashCode) +
     (detail == null ? 0 : detail.hashCode) +
     (createdAt == null ? 0 : createdAt.hashCode) +
-    (candidates == null ? 0 : candidates.hashCode);
+    (candidates == null ? 0 : candidates.hashCode) +
+    (detectedEventId == null ? 0 : detectedEventId.hashCode);
 
   @override
-  String toString() => 'ListEmailEventsItem[id=$id, platform=$platform, event=$event, title=$title, price=$price, detail=$detail, createdAt=$createdAt, candidates=$candidates]';
+  String toString() => 'ListEmailEventsItem[id=$id, platform=$platform, event=$event, title=$title, price=$price, detail=$detail, createdAt=$createdAt, candidates=$candidates, detectedEventId=$detectedEventId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -87,6 +93,9 @@ class ListEmailEventsItem {
     }
       json[r'createdAt'] = createdAt;
       json[r'candidates'] = candidates;
+    if (detectedEventId != null) {
+      json[r'detectedEventId'] = detectedEventId;
+    }
     return json;
   }
 
@@ -101,10 +110,11 @@ class ListEmailEventsItem {
         platform: mapValueOfType<String>(json, r'platform'),
         event: mapValueOfType<String>(json, r'event'),
         title: mapValueOfType<String>(json, r'title'),
-        price: ListEmailEventsItemPrice.fromJson(json[r'price']),
+        price: AmountCurrency.fromJson(json[r'price']),
         detail: mapValueOfType<String>(json, r'detail'),
         createdAt: mapValueOfType<String>(json, r'createdAt'),
         candidates: ListEmailEventsItemCandidates.listFromJson(json[r'candidates']),
+        detectedEventId: mapValueOfType<String>(json, r'detectedEventId'),
       );
     }
     return null;

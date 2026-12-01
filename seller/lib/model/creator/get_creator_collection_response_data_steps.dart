@@ -142,16 +142,16 @@ class GetCreatorCollectionResponseDataStepsStateEnum {
   static const skipped = GetCreatorCollectionResponseDataStepsStateEnum._(r'skipped');
   static const current = GetCreatorCollectionResponseDataStepsStateEnum._(r'current');
   static const failed = GetCreatorCollectionResponseDataStepsStateEnum._(r'failed');
-  static const done = GetCreatorCollectionResponseDataStepsStateEnum._(r'done');
   static const upcoming = GetCreatorCollectionResponseDataStepsStateEnum._(r'upcoming');
+  static const done = GetCreatorCollectionResponseDataStepsStateEnum._(r'done');
 
   /// List of all possible values in this [enum][GetCreatorCollectionResponseDataStepsStateEnum].
   static const values = <GetCreatorCollectionResponseDataStepsStateEnum>[
     skipped,
     current,
     failed,
-    done,
     upcoming,
+    done,
   ];
 
   static GetCreatorCollectionResponseDataStepsStateEnum fromJson(dynamic value) =>
@@ -186,8 +186,8 @@ class GetCreatorCollectionResponseDataStepsStateEnumTypeTransformer {
         case r'skipped': return GetCreatorCollectionResponseDataStepsStateEnum.skipped;
         case r'current': return GetCreatorCollectionResponseDataStepsStateEnum.current;
         case r'failed': return GetCreatorCollectionResponseDataStepsStateEnum.failed;
-        case r'done': return GetCreatorCollectionResponseDataStepsStateEnum.done;
         case r'upcoming': return GetCreatorCollectionResponseDataStepsStateEnum.upcoming;
+        case r'done': return GetCreatorCollectionResponseDataStepsStateEnum.done;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

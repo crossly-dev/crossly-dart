@@ -15,25 +15,31 @@ class ListListingsItemPricing {
   ListListingsItemPricing({
     this.avgAsking,
     this.avgSale,
+    this.byPlatform,
   });
 
   ListListingsItemPricingAvgAsking avgAsking;
 
   ListListingsItemPricingAvgAsking avgSale;
 
+  /// The asking price per marketplace (the dashboard grid's pinned \"<platform> price\" columns, shared listings-grid-layout.ts). Only when the caller asks for it (`rowPricingFor` opts.byPlatform): the public v1 list keeps its two averages.
+  List<ListListingsItemPricingByPlatform> byPlatform;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListListingsItemPricing &&
      other.avgAsking == avgAsking &&
-     other.avgSale == avgSale;
+     other.avgSale == avgSale &&
+     other.byPlatform == byPlatform;
 
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
     (avgAsking == null ? 0 : avgAsking.hashCode) +
-    (avgSale == null ? 0 : avgSale.hashCode);
+    (avgSale == null ? 0 : avgSale.hashCode) +
+    (byPlatform == null ? 0 : byPlatform.hashCode);
 
   @override
-  String toString() => 'ListListingsItemPricing[avgAsking=$avgAsking, avgSale=$avgSale]';
+  String toString() => 'ListListingsItemPricing[avgAsking=$avgAsking, avgSale=$avgSale, byPlatform=$byPlatform]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -42,6 +48,9 @@ class ListListingsItemPricing {
     }
     if (avgSale != null) {
       json[r'avgSale'] = avgSale;
+    }
+    if (byPlatform != null) {
+      json[r'byPlatform'] = byPlatform;
     }
     return json;
   }
@@ -55,6 +64,7 @@ class ListListingsItemPricing {
       return ListListingsItemPricing(
         avgAsking: ListListingsItemPricingAvgAsking.fromJson(json[r'avgAsking']),
         avgSale: ListListingsItemPricingAvgAsking.fromJson(json[r'avgSale']),
+        byPlatform: ListListingsItemPricingByPlatform.listFromJson(json[r'byPlatform']),
       );
     }
     return null;

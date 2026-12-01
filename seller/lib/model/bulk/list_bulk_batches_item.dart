@@ -19,6 +19,7 @@ class ListBulkBatchesItem {
     @required this.userId,
     @required this.status,
     this.lastError,
+    @required this.stage,
     this.startedAt,
     this.finishedAt,
     @required this.totalItems,
@@ -28,7 +29,6 @@ class ListBulkBatchesItem {
     @required this.vertical,
     this.preset,
     @required this.identifyRoute,
-    @required this.stage,
     this.destinations = const [],
     @required this.resolvedItems,
   });
@@ -44,6 +44,8 @@ class ListBulkBatchesItem {
   String status;
 
   String lastError;
+
+  String stage;
 
   DateTime startedAt;
 
@@ -63,8 +65,6 @@ class ListBulkBatchesItem {
 
   String identifyRoute;
 
-  String stage;
-
   List<String> destinations;
 
   num resolvedItems;
@@ -77,6 +77,7 @@ class ListBulkBatchesItem {
      other.userId == userId &&
      other.status == status &&
      other.lastError == lastError &&
+     other.stage == stage &&
      other.startedAt == startedAt &&
      other.finishedAt == finishedAt &&
      other.totalItems == totalItems &&
@@ -86,7 +87,6 @@ class ListBulkBatchesItem {
      other.vertical == vertical &&
      other.preset == preset &&
      other.identifyRoute == identifyRoute &&
-     other.stage == stage &&
      other.destinations == destinations &&
      other.resolvedItems == resolvedItems;
 
@@ -99,6 +99,7 @@ class ListBulkBatchesItem {
     (userId == null ? 0 : userId.hashCode) +
     (status == null ? 0 : status.hashCode) +
     (lastError == null ? 0 : lastError.hashCode) +
+    (stage == null ? 0 : stage.hashCode) +
     (startedAt == null ? 0 : startedAt.hashCode) +
     (finishedAt == null ? 0 : finishedAt.hashCode) +
     (totalItems == null ? 0 : totalItems.hashCode) +
@@ -108,12 +109,11 @@ class ListBulkBatchesItem {
     (vertical == null ? 0 : vertical.hashCode) +
     (preset == null ? 0 : preset.hashCode) +
     (identifyRoute == null ? 0 : identifyRoute.hashCode) +
-    (stage == null ? 0 : stage.hashCode) +
     (destinations == null ? 0 : destinations.hashCode) +
     (resolvedItems == null ? 0 : resolvedItems.hashCode);
 
   @override
-  String toString() => 'ListBulkBatchesItem[id=$id, mode=$mode, createdAt=$createdAt, userId=$userId, status=$status, lastError=$lastError, startedAt=$startedAt, finishedAt=$finishedAt, totalItems=$totalItems, failedItems=$failedItems, backSourceImageUrl=$backSourceImageUrl, backFlipAxis=$backFlipAxis, vertical=$vertical, preset=$preset, identifyRoute=$identifyRoute, stage=$stage, destinations=$destinations, resolvedItems=$resolvedItems]';
+  String toString() => 'ListBulkBatchesItem[id=$id, mode=$mode, createdAt=$createdAt, userId=$userId, status=$status, lastError=$lastError, stage=$stage, startedAt=$startedAt, finishedAt=$finishedAt, totalItems=$totalItems, failedItems=$failedItems, backSourceImageUrl=$backSourceImageUrl, backFlipAxis=$backFlipAxis, vertical=$vertical, preset=$preset, identifyRoute=$identifyRoute, destinations=$destinations, resolvedItems=$resolvedItems]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -125,6 +125,7 @@ class ListBulkBatchesItem {
     if (lastError != null) {
       json[r'lastError'] = lastError;
     }
+      json[r'stage'] = stage;
     if (startedAt != null) {
       json[r'startedAt'] = startedAt.toUtc().toIso8601String();
     }
@@ -144,7 +145,6 @@ class ListBulkBatchesItem {
       json[r'preset'] = preset;
     }
       json[r'identifyRoute'] = identifyRoute;
-      json[r'stage'] = stage;
       json[r'destinations'] = destinations;
       json[r'resolvedItems'] = resolvedItems;
     return json;
@@ -163,6 +163,7 @@ class ListBulkBatchesItem {
         userId: mapValueOfType<String>(json, r'userId'),
         status: mapValueOfType<String>(json, r'status'),
         lastError: mapValueOfType<String>(json, r'lastError'),
+        stage: mapValueOfType<String>(json, r'stage'),
         startedAt: mapDateTime(json, r'startedAt', ''),
         finishedAt: mapDateTime(json, r'finishedAt', ''),
         totalItems: json[r'totalItems'] == null
@@ -176,7 +177,6 @@ class ListBulkBatchesItem {
         vertical: mapValueOfType<String>(json, r'vertical'),
         preset: mapValueOfType<String>(json, r'preset'),
         identifyRoute: mapValueOfType<String>(json, r'identifyRoute'),
-        stage: mapValueOfType<String>(json, r'stage'),
         destinations: json[r'destinations'] is List
           ? (json[r'destinations'] as List).cast<String>()
           : null,

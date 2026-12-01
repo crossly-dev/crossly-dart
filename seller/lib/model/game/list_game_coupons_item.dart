@@ -148,14 +148,14 @@ class ListGameCouponsItemStatusEnum {
 
   String toJson() => value;
 
-  static const live = ListGameCouponsItemStatusEnum._(r'live');
   static const expired = ListGameCouponsItemStatusEnum._(r'expired');
+  static const live = ListGameCouponsItemStatusEnum._(r'live');
   static const redeemed = ListGameCouponsItemStatusEnum._(r'redeemed');
 
   /// List of all possible values in this [enum][ListGameCouponsItemStatusEnum].
   static const values = <ListGameCouponsItemStatusEnum>[
-    live,
     expired,
+    live,
     redeemed,
   ];
 
@@ -188,8 +188,8 @@ class ListGameCouponsItemStatusEnumTypeTransformer {
   ListGameCouponsItemStatusEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'live': return ListGameCouponsItemStatusEnum.live;
         case r'expired': return ListGameCouponsItemStatusEnum.expired;
+        case r'live': return ListGameCouponsItemStatusEnum.live;
         case r'redeemed': return ListGameCouponsItemStatusEnum.redeemed;
         default:
           if (allowNull == false) {

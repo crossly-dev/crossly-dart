@@ -28,9 +28,9 @@ class AnalyticExperimentResponseData {
     @required this.id,
     @required this.name,
     @required this.status,
+    @required this.kind,
     @required this.field,
     this.startedAt,
-    @required this.kind,
     @required this.verdict,
     @required this.primaryMetric,
     @required this.daysRunning,
@@ -67,11 +67,11 @@ class AnalyticExperimentResponseData {
 
   AnalyticExperimentResponseDataStatusEnum status;
 
+  AnalyticExperimentResponseDataKindEnum kind;
+
   AnalyticExperimentResponseDataFieldEnum field;
 
   String startedAt;
-
-  AnalyticExperimentResponseDataKindEnum kind;
 
   AnalyticExperimentResponseDataVerdictEnum verdict;
 
@@ -98,9 +98,9 @@ class AnalyticExperimentResponseData {
      other.id == id &&
      other.name == name &&
      other.status == status &&
+     other.kind == kind &&
      other.field == field &&
      other.startedAt == startedAt &&
-     other.kind == kind &&
      other.verdict == verdict &&
      other.primaryMetric == primaryMetric &&
      other.daysRunning == daysRunning &&
@@ -124,16 +124,16 @@ class AnalyticExperimentResponseData {
     (id == null ? 0 : id.hashCode) +
     (name == null ? 0 : name.hashCode) +
     (status == null ? 0 : status.hashCode) +
+    (kind == null ? 0 : kind.hashCode) +
     (field == null ? 0 : field.hashCode) +
     (startedAt == null ? 0 : startedAt.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
     (verdict == null ? 0 : verdict.hashCode) +
     (primaryMetric == null ? 0 : primaryMetric.hashCode) +
     (daysRunning == null ? 0 : daysRunning.hashCode) +
     (winnerLabel == null ? 0 : winnerLabel.hashCode);
 
   @override
-  String toString() => 'AnalyticExperimentResponseData[hypothesis=$hypothesis, notes=$notes, plannedEndAt=$plannedEndAt, stoppedAt=$stoppedAt, conclusion=$conclusion, winnerArmId=$winnerArmId, caveat=$caveat, arms=$arms, primary=$primary, guardrails=$guardrails, daily=$daily, recommendation=$recommendation, id=$id, name=$name, status=$status, field=$field, startedAt=$startedAt, kind=$kind, verdict=$verdict, primaryMetric=$primaryMetric, daysRunning=$daysRunning, winnerLabel=$winnerLabel]';
+  String toString() => 'AnalyticExperimentResponseData[hypothesis=$hypothesis, notes=$notes, plannedEndAt=$plannedEndAt, stoppedAt=$stoppedAt, conclusion=$conclusion, winnerArmId=$winnerArmId, caveat=$caveat, arms=$arms, primary=$primary, guardrails=$guardrails, daily=$daily, recommendation=$recommendation, id=$id, name=$name, status=$status, kind=$kind, field=$field, startedAt=$startedAt, verdict=$verdict, primaryMetric=$primaryMetric, daysRunning=$daysRunning, winnerLabel=$winnerLabel]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -166,11 +166,11 @@ class AnalyticExperimentResponseData {
       json[r'id'] = id;
       json[r'name'] = name;
       json[r'status'] = status;
+      json[r'kind'] = kind;
       json[r'field'] = field;
     if (startedAt != null) {
       json[r'startedAt'] = startedAt;
     }
-      json[r'kind'] = kind;
       json[r'verdict'] = verdict;
       json[r'primaryMetric'] = primaryMetric;
       json[r'daysRunning'] = daysRunning;
@@ -202,9 +202,9 @@ class AnalyticExperimentResponseData {
         id: mapValueOfType<String>(json, r'id'),
         name: mapValueOfType<String>(json, r'name'),
         status: AnalyticExperimentResponseDataStatusEnum.fromJson(json[r'status']),
+        kind: AnalyticExperimentResponseDataKindEnum.fromJson(json[r'kind']),
         field: AnalyticExperimentResponseDataFieldEnum.fromJson(json[r'field']),
         startedAt: mapValueOfType<String>(json, r'startedAt'),
-        kind: AnalyticExperimentResponseDataKindEnum.fromJson(json[r'kind']),
         verdict: AnalyticExperimentResponseDataVerdictEnum.fromJson(json[r'verdict']),
         primaryMetric: AnalyticExperimentResponseDataPrimaryMetricEnum.fromJson(json[r'primaryMetric']),
         daysRunning: json[r'daysRunning'] == null
@@ -390,6 +390,73 @@ class AnalyticExperimentResponseDataStatusEnumTypeTransformer {
 
 
 
+class AnalyticExperimentResponseDataKindEnum {
+  /// Instantiate a new enum with the provided [value].
+  const AnalyticExperimentResponseDataKindEnum._(this.value);
+
+  /// The underlying value of this enum member.
+  final String value;
+
+  @override
+  String toString() => value ?? '';
+
+  String toJson() => value;
+
+  static const split = AnalyticExperimentResponseDataKindEnum._(r'split');
+  static const sequential = AnalyticExperimentResponseDataKindEnum._(r'sequential');
+
+  /// List of all possible values in this [enum][AnalyticExperimentResponseDataKindEnum].
+  static const values = <AnalyticExperimentResponseDataKindEnum>[
+    split,
+    sequential,
+  ];
+
+  static AnalyticExperimentResponseDataKindEnum fromJson(dynamic value) =>
+    AnalyticExperimentResponseDataKindEnumTypeTransformer().decode(value);
+
+  static List<AnalyticExperimentResponseDataKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
+    json is List && json.isNotEmpty
+      ? json.map(AnalyticExperimentResponseDataKindEnum.fromJson).toList(growable: true == growable)
+      : true == emptyIsNull ? null : <AnalyticExperimentResponseDataKindEnum>[];
+}
+
+/// Transformation class that can [encode] an instance of [AnalyticExperimentResponseDataKindEnum] to String,
+/// and [decode] dynamic data back to [AnalyticExperimentResponseDataKindEnum].
+class AnalyticExperimentResponseDataKindEnumTypeTransformer {
+  factory AnalyticExperimentResponseDataKindEnumTypeTransformer() => _instance ??= const AnalyticExperimentResponseDataKindEnumTypeTransformer._();
+
+  const AnalyticExperimentResponseDataKindEnumTypeTransformer._();
+
+  String encode(AnalyticExperimentResponseDataKindEnum data) => data.value;
+
+  /// Decodes a [dynamic value][data] to a AnalyticExperimentResponseDataKindEnum.
+  ///
+  /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
+  /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
+  /// cannot be decoded successfully, then an [UnimplementedError] is thrown.
+  ///
+  /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
+  /// and users are still using an old app with the old code.
+  AnalyticExperimentResponseDataKindEnum decode(dynamic data, {bool allowNull}) {
+    if (data != null) {
+      switch (data.toString()) {
+        case r'split': return AnalyticExperimentResponseDataKindEnum.split;
+        case r'sequential': return AnalyticExperimentResponseDataKindEnum.sequential;
+        default:
+          if (allowNull == false) {
+            throw ArgumentError('Unknown enum value to decode: $data');
+          }
+      }
+    }
+    return null;
+  }
+
+  /// Singleton [AnalyticExperimentResponseDataKindEnumTypeTransformer] instance.
+  static AnalyticExperimentResponseDataKindEnumTypeTransformer _instance;
+}
+
+
+
 class AnalyticExperimentResponseDataFieldEnum {
   /// Instantiate a new enum with the provided [value].
   const AnalyticExperimentResponseDataFieldEnum._(this.value);
@@ -471,73 +538,6 @@ class AnalyticExperimentResponseDataFieldEnumTypeTransformer {
 
   /// Singleton [AnalyticExperimentResponseDataFieldEnumTypeTransformer] instance.
   static AnalyticExperimentResponseDataFieldEnumTypeTransformer _instance;
-}
-
-
-
-class AnalyticExperimentResponseDataKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const AnalyticExperimentResponseDataKindEnum._(this.value);
-
-  /// The underlying value of this enum member.
-  final String value;
-
-  @override
-  String toString() => value ?? '';
-
-  String toJson() => value;
-
-  static const split = AnalyticExperimentResponseDataKindEnum._(r'split');
-  static const sequential = AnalyticExperimentResponseDataKindEnum._(r'sequential');
-
-  /// List of all possible values in this [enum][AnalyticExperimentResponseDataKindEnum].
-  static const values = <AnalyticExperimentResponseDataKindEnum>[
-    split,
-    sequential,
-  ];
-
-  static AnalyticExperimentResponseDataKindEnum fromJson(dynamic value) =>
-    AnalyticExperimentResponseDataKindEnumTypeTransformer().decode(value);
-
-  static List<AnalyticExperimentResponseDataKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(AnalyticExperimentResponseDataKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <AnalyticExperimentResponseDataKindEnum>[];
-}
-
-/// Transformation class that can [encode] an instance of [AnalyticExperimentResponseDataKindEnum] to String,
-/// and [decode] dynamic data back to [AnalyticExperimentResponseDataKindEnum].
-class AnalyticExperimentResponseDataKindEnumTypeTransformer {
-  factory AnalyticExperimentResponseDataKindEnumTypeTransformer() => _instance ??= const AnalyticExperimentResponseDataKindEnumTypeTransformer._();
-
-  const AnalyticExperimentResponseDataKindEnumTypeTransformer._();
-
-  String encode(AnalyticExperimentResponseDataKindEnum data) => data.value;
-
-  /// Decodes a [dynamic value][data] to a AnalyticExperimentResponseDataKindEnum.
-  ///
-  /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
-  /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
-  /// cannot be decoded successfully, then an [UnimplementedError] is thrown.
-  ///
-  /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
-  /// and users are still using an old app with the old code.
-  AnalyticExperimentResponseDataKindEnum decode(dynamic data, {bool allowNull}) {
-    if (data != null) {
-      switch (data.toString()) {
-        case r'split': return AnalyticExperimentResponseDataKindEnum.split;
-        case r'sequential': return AnalyticExperimentResponseDataKindEnum.sequential;
-        default:
-          if (allowNull == false) {
-            throw ArgumentError('Unknown enum value to decode: $data');
-          }
-      }
-    }
-    return null;
-  }
-
-  /// Singleton [AnalyticExperimentResponseDataKindEnumTypeTransformer] instance.
-  static AnalyticExperimentResponseDataKindEnumTypeTransformer _instance;
 }
 
 

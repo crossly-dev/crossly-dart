@@ -155,8 +155,8 @@ class CreateWorldExperienceCollaboratorResponseDataRoleEnum {
   String toJson() => value;
 
   static const owner = CreateWorldExperienceCollaboratorResponseDataRoleEnum._(r'owner');
-  static const admin = CreateWorldExperienceCollaboratorResponseDataRoleEnum._(r'admin');
   static const editor = CreateWorldExperienceCollaboratorResponseDataRoleEnum._(r'editor');
+  static const admin = CreateWorldExperienceCollaboratorResponseDataRoleEnum._(r'admin');
   static const scripter = CreateWorldExperienceCollaboratorResponseDataRoleEnum._(r'scripter');
   static const builder = CreateWorldExperienceCollaboratorResponseDataRoleEnum._(r'builder');
   static const tester = CreateWorldExperienceCollaboratorResponseDataRoleEnum._(r'tester');
@@ -165,8 +165,8 @@ class CreateWorldExperienceCollaboratorResponseDataRoleEnum {
   /// List of all possible values in this [enum][CreateWorldExperienceCollaboratorResponseDataRoleEnum].
   static const values = <CreateWorldExperienceCollaboratorResponseDataRoleEnum>[
     owner,
-    admin,
     editor,
+    admin,
     scripter,
     builder,
     tester,
@@ -203,8 +203,8 @@ class CreateWorldExperienceCollaboratorResponseDataRoleEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'owner': return CreateWorldExperienceCollaboratorResponseDataRoleEnum.owner;
-        case r'admin': return CreateWorldExperienceCollaboratorResponseDataRoleEnum.admin;
         case r'editor': return CreateWorldExperienceCollaboratorResponseDataRoleEnum.editor;
+        case r'admin': return CreateWorldExperienceCollaboratorResponseDataRoleEnum.admin;
         case r'scripter': return CreateWorldExperienceCollaboratorResponseDataRoleEnum.scripter;
         case r'builder': return CreateWorldExperienceCollaboratorResponseDataRoleEnum.builder;
         case r'tester': return CreateWorldExperienceCollaboratorResponseDataRoleEnum.tester;

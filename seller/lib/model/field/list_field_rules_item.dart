@@ -20,9 +20,9 @@ class ListFieldRulesItem {
     @required this.userId,
     @required this.platform,
     this.accountSlot,
+    @required this.enabled,
     @required this.position,
     @required this.target,
-    @required this.enabled,
     this.targetKey,
     @required this.stopAfter,
   });
@@ -41,11 +41,11 @@ class ListFieldRulesItem {
 
   num accountSlot;
 
+  bool enabled;
+
   num position;
 
   String target;
-
-  bool enabled;
 
   String targetKey;
 
@@ -60,9 +60,9 @@ class ListFieldRulesItem {
      other.userId == userId &&
      other.platform == platform &&
      other.accountSlot == accountSlot &&
+     other.enabled == enabled &&
      other.position == position &&
      other.target == target &&
-     other.enabled == enabled &&
      other.targetKey == targetKey &&
      other.stopAfter == stopAfter;
 
@@ -76,14 +76,14 @@ class ListFieldRulesItem {
     (userId == null ? 0 : userId.hashCode) +
     (platform == null ? 0 : platform.hashCode) +
     (accountSlot == null ? 0 : accountSlot.hashCode) +
+    (enabled == null ? 0 : enabled.hashCode) +
     (position == null ? 0 : position.hashCode) +
     (target == null ? 0 : target.hashCode) +
-    (enabled == null ? 0 : enabled.hashCode) +
     (targetKey == null ? 0 : targetKey.hashCode) +
     (stopAfter == null ? 0 : stopAfter.hashCode);
 
   @override
-  String toString() => 'ListFieldRulesItem[id=$id, name=$name, createdAt=$createdAt, updatedAt=$updatedAt, userId=$userId, platform=$platform, accountSlot=$accountSlot, position=$position, target=$target, enabled=$enabled, targetKey=$targetKey, stopAfter=$stopAfter]';
+  String toString() => 'ListFieldRulesItem[id=$id, name=$name, createdAt=$createdAt, updatedAt=$updatedAt, userId=$userId, platform=$platform, accountSlot=$accountSlot, enabled=$enabled, position=$position, target=$target, targetKey=$targetKey, stopAfter=$stopAfter]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -96,9 +96,9 @@ class ListFieldRulesItem {
     if (accountSlot != null) {
       json[r'accountSlot'] = accountSlot;
     }
+      json[r'enabled'] = enabled;
       json[r'position'] = position;
       json[r'target'] = target;
-      json[r'enabled'] = enabled;
     if (targetKey != null) {
       json[r'targetKey'] = targetKey;
     }
@@ -122,11 +122,11 @@ class ListFieldRulesItem {
         accountSlot: json[r'accountSlot'] == null
           ? null
           : num.parse(json[r'accountSlot'].toString()),
+        enabled: mapValueOfType<bool>(json, r'enabled'),
         position: json[r'position'] == null
           ? null
           : num.parse(json[r'position'].toString()),
         target: mapValueOfType<String>(json, r'target'),
-        enabled: mapValueOfType<bool>(json, r'enabled'),
         targetKey: mapValueOfType<String>(json, r'targetKey'),
         stopAfter: mapValueOfType<bool>(json, r'stopAfter'),
       );

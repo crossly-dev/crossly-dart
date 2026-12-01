@@ -185,16 +185,16 @@ class GetWorldGameMineResponseDataTimelineStateEnum {
   static const skipped = GetWorldGameMineResponseDataTimelineStateEnum._(r'skipped');
   static const current = GetWorldGameMineResponseDataTimelineStateEnum._(r'current');
   static const failed = GetWorldGameMineResponseDataTimelineStateEnum._(r'failed');
-  static const done = GetWorldGameMineResponseDataTimelineStateEnum._(r'done');
   static const upcoming = GetWorldGameMineResponseDataTimelineStateEnum._(r'upcoming');
+  static const done = GetWorldGameMineResponseDataTimelineStateEnum._(r'done');
 
   /// List of all possible values in this [enum][GetWorldGameMineResponseDataTimelineStateEnum].
   static const values = <GetWorldGameMineResponseDataTimelineStateEnum>[
     skipped,
     current,
     failed,
-    done,
     upcoming,
+    done,
   ];
 
   static GetWorldGameMineResponseDataTimelineStateEnum fromJson(dynamic value) =>
@@ -229,8 +229,8 @@ class GetWorldGameMineResponseDataTimelineStateEnumTypeTransformer {
         case r'skipped': return GetWorldGameMineResponseDataTimelineStateEnum.skipped;
         case r'current': return GetWorldGameMineResponseDataTimelineStateEnum.current;
         case r'failed': return GetWorldGameMineResponseDataTimelineStateEnum.failed;
-        case r'done': return GetWorldGameMineResponseDataTimelineStateEnum.done;
         case r'upcoming': return GetWorldGameMineResponseDataTimelineStateEnum.upcoming;
+        case r'done': return GetWorldGameMineResponseDataTimelineStateEnum.done;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

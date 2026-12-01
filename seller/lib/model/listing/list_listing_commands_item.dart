@@ -198,9 +198,9 @@ class ListListingCommandsItemTypeEnum {
 
   String toJson() => value;
 
+  static const relist = ListListingCommandsItemTypeEnum._(r'relist');
   static const delist = ListListingCommandsItemTypeEnum._(r'delist');
   static const update = ListListingCommandsItemTypeEnum._(r'update');
-  static const relist = ListListingCommandsItemTypeEnum._(r'relist');
   static const submitTracking = ListListingCommandsItemTypeEnum._(r'submit_tracking');
   static const removeTracking = ListListingCommandsItemTypeEnum._(r'remove_tracking');
   static const cancelOrder = ListListingCommandsItemTypeEnum._(r'cancel_order');
@@ -209,9 +209,9 @@ class ListListingCommandsItemTypeEnum {
 
   /// List of all possible values in this [enum][ListListingCommandsItemTypeEnum].
   static const values = <ListListingCommandsItemTypeEnum>[
+    relist,
     delist,
     update,
-    relist,
     submitTracking,
     removeTracking,
     cancelOrder,
@@ -248,9 +248,9 @@ class ListListingCommandsItemTypeEnumTypeTransformer {
   ListListingCommandsItemTypeEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'relist': return ListListingCommandsItemTypeEnum.relist;
         case r'delist': return ListListingCommandsItemTypeEnum.delist;
         case r'update': return ListListingCommandsItemTypeEnum.update;
-        case r'relist': return ListListingCommandsItemTypeEnum.relist;
         case r'submit_tracking': return ListListingCommandsItemTypeEnum.submitTracking;
         case r'remove_tracking': return ListListingCommandsItemTypeEnum.removeTracking;
         case r'cancel_order': return ListListingCommandsItemTypeEnum.cancelOrder;
@@ -283,20 +283,20 @@ class ListListingCommandsItemStateEnum {
 
   String toJson() => value;
 
+  static const expired = ListListingCommandsItemStateEnum._(r'expired');
   static const pending = ListListingCommandsItemStateEnum._(r'pending');
   static const completed = ListListingCommandsItemStateEnum._(r'completed');
   static const cancelled = ListListingCommandsItemStateEnum._(r'cancelled');
   static const failed = ListListingCommandsItemStateEnum._(r'failed');
-  static const expired = ListListingCommandsItemStateEnum._(r'expired');
   static const acked = ListListingCommandsItemStateEnum._(r'acked');
 
   /// List of all possible values in this [enum][ListListingCommandsItemStateEnum].
   static const values = <ListListingCommandsItemStateEnum>[
+    expired,
     pending,
     completed,
     cancelled,
     failed,
-    expired,
     acked,
   ];
 
@@ -329,11 +329,11 @@ class ListListingCommandsItemStateEnumTypeTransformer {
   ListListingCommandsItemStateEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'expired': return ListListingCommandsItemStateEnum.expired;
         case r'pending': return ListListingCommandsItemStateEnum.pending;
         case r'completed': return ListListingCommandsItemStateEnum.completed;
         case r'cancelled': return ListListingCommandsItemStateEnum.cancelled;
         case r'failed': return ListListingCommandsItemStateEnum.failed;
-        case r'expired': return ListListingCommandsItemStateEnum.expired;
         case r'acked': return ListListingCommandsItemStateEnum.acked;
         default:
           if (allowNull == false) {

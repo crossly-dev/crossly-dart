@@ -141,9 +141,11 @@ class ListDetectedEventEventsItemActionsTypeEnum {
 
   String toJson() => value;
 
-  static const ignore = ListDetectedEventEventsItemActionsTypeEnum._(r'ignore');
+  static const share = ListDetectedEventEventsItemActionsTypeEnum._(r'share');
   static const relist = ListDetectedEventEventsItemActionsTypeEnum._(r'relist');
+  static const ignore = ListDetectedEventEventsItemActionsTypeEnum._(r'ignore');
   static const cancelOrder = ListDetectedEventEventsItemActionsTypeEnum._(r'cancel_order');
+  static const notify = ListDetectedEventEventsItemActionsTypeEnum._(r'notify');
   static const ask = ListDetectedEventEventsItemActionsTypeEnum._(r'ask');
   static const recordSale = ListDetectedEventEventsItemActionsTypeEnum._(r'record_sale');
   static const voidSale = ListDetectedEventEventsItemActionsTypeEnum._(r'void_sale');
@@ -167,7 +169,6 @@ class ListDetectedEventEventsItemActionsTypeEnum {
   static const revertRemoteChange = ListDetectedEventEventsItemActionsTypeEnum._(r'revert_remote_change');
   static const markEnded = ListDetectedEventEventsItemActionsTypeEnum._(r'mark_ended');
   static const recordPlatformChange = ListDetectedEventEventsItemActionsTypeEnum._(r'record_platform_change');
-  static const share = ListDetectedEventEventsItemActionsTypeEnum._(r'share');
   static const applyOrderEvent = ListDetectedEventEventsItemActionsTypeEnum._(r'apply_order_event');
   static const acceptCancelRequest = ListDetectedEventEventsItemActionsTypeEnum._(r'accept_cancel_request');
   static const declineCancelRequest = ListDetectedEventEventsItemActionsTypeEnum._(r'decline_cancel_request');
@@ -186,15 +187,16 @@ class ListDetectedEventEventsItemActionsTypeEnum {
   static const awaitConfirmation = ListDetectedEventEventsItemActionsTypeEnum._(r'await_confirmation');
   static const fireAutomation = ListDetectedEventEventsItemActionsTypeEnum._(r'fire_automation');
   static const outboundWebhook = ListDetectedEventEventsItemActionsTypeEnum._(r'outbound_webhook');
-  static const notify = ListDetectedEventEventsItemActionsTypeEnum._(r'notify');
   static const confirmJob = ListDetectedEventEventsItemActionsTypeEnum._(r'confirm_job');
   static const logOnly = ListDetectedEventEventsItemActionsTypeEnum._(r'log_only');
 
   /// List of all possible values in this [enum][ListDetectedEventEventsItemActionsTypeEnum].
   static const values = <ListDetectedEventEventsItemActionsTypeEnum>[
-    ignore,
+    share,
     relist,
+    ignore,
     cancelOrder,
+    notify,
     ask,
     recordSale,
     voidSale,
@@ -218,7 +220,6 @@ class ListDetectedEventEventsItemActionsTypeEnum {
     revertRemoteChange,
     markEnded,
     recordPlatformChange,
-    share,
     applyOrderEvent,
     acceptCancelRequest,
     declineCancelRequest,
@@ -237,7 +238,6 @@ class ListDetectedEventEventsItemActionsTypeEnum {
     awaitConfirmation,
     fireAutomation,
     outboundWebhook,
-    notify,
     confirmJob,
     logOnly,
   ];
@@ -271,9 +271,11 @@ class ListDetectedEventEventsItemActionsTypeEnumTypeTransformer {
   ListDetectedEventEventsItemActionsTypeEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'ignore': return ListDetectedEventEventsItemActionsTypeEnum.ignore;
+        case r'share': return ListDetectedEventEventsItemActionsTypeEnum.share;
         case r'relist': return ListDetectedEventEventsItemActionsTypeEnum.relist;
+        case r'ignore': return ListDetectedEventEventsItemActionsTypeEnum.ignore;
         case r'cancel_order': return ListDetectedEventEventsItemActionsTypeEnum.cancelOrder;
+        case r'notify': return ListDetectedEventEventsItemActionsTypeEnum.notify;
         case r'ask': return ListDetectedEventEventsItemActionsTypeEnum.ask;
         case r'record_sale': return ListDetectedEventEventsItemActionsTypeEnum.recordSale;
         case r'void_sale': return ListDetectedEventEventsItemActionsTypeEnum.voidSale;
@@ -297,7 +299,6 @@ class ListDetectedEventEventsItemActionsTypeEnumTypeTransformer {
         case r'revert_remote_change': return ListDetectedEventEventsItemActionsTypeEnum.revertRemoteChange;
         case r'mark_ended': return ListDetectedEventEventsItemActionsTypeEnum.markEnded;
         case r'record_platform_change': return ListDetectedEventEventsItemActionsTypeEnum.recordPlatformChange;
-        case r'share': return ListDetectedEventEventsItemActionsTypeEnum.share;
         case r'apply_order_event': return ListDetectedEventEventsItemActionsTypeEnum.applyOrderEvent;
         case r'accept_cancel_request': return ListDetectedEventEventsItemActionsTypeEnum.acceptCancelRequest;
         case r'decline_cancel_request': return ListDetectedEventEventsItemActionsTypeEnum.declineCancelRequest;
@@ -316,7 +317,6 @@ class ListDetectedEventEventsItemActionsTypeEnumTypeTransformer {
         case r'await_confirmation': return ListDetectedEventEventsItemActionsTypeEnum.awaitConfirmation;
         case r'fire_automation': return ListDetectedEventEventsItemActionsTypeEnum.fireAutomation;
         case r'outbound_webhook': return ListDetectedEventEventsItemActionsTypeEnum.outboundWebhook;
-        case r'notify': return ListDetectedEventEventsItemActionsTypeEnum.notify;
         case r'confirm_job': return ListDetectedEventEventsItemActionsTypeEnum.confirmJob;
         case r'log_only': return ListDetectedEventEventsItemActionsTypeEnum.logOnly;
         default:

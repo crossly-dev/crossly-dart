@@ -27,7 +27,7 @@ class GetWorldExperienceNotificationReportResponseData {
 
   num suppressed;
 
-  List<GetWorldExperienceNotificationReportResponseDataByReason> byReason;
+  List<CreateListingBulkAutomationResponseDataSkippedWhy> byReason;
 
   List<GetWorldExperienceNotificationReportResponseDataByTemplate> byTemplate;
 
@@ -82,7 +82,7 @@ class GetWorldExperienceNotificationReportResponseData {
         suppressed: json[r'suppressed'] == null
           ? null
           : num.parse(json[r'suppressed'].toString()),
-        byReason: GetWorldExperienceNotificationReportResponseDataByReason.listFromJson(json[r'byReason']),
+        byReason: CreateListingBulkAutomationResponseDataSkippedWhy.listFromJson(json[r'byReason']),
         byTemplate: GetWorldExperienceNotificationReportResponseDataByTemplate.listFromJson(json[r'byTemplate']),
         optedIn: json[r'optedIn'] == null
           ? null

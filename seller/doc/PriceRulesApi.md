@@ -154,7 +154,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updatePriceRule**
-> ListPriceRulesItem updatePriceRule()
+> ListPriceRulesItem updatePriceRule(updatePriceRuleRequest)
 
 Create or replace the price rule for a platform (and optional account / category).
 
@@ -169,9 +169,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = PriceRulesApi();
+final updatePriceRuleRequest = UpdatePriceRuleRequest(); // UpdatePriceRuleRequest | 
 
 try {
-    final result = api_instance.updatePriceRule();
+    final result = api_instance.updatePriceRule(updatePriceRuleRequest);
     print(result);
 } catch (e) {
     print('Exception when calling PriceRulesApi->updatePriceRule: $e\n');
@@ -179,7 +180,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updatePriceRuleRequest** | **UpdatePriceRuleRequest**|  | 
 
 ### Return type
 
@@ -191,13 +195,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updatePriceRuleById**
-> ListPriceRulesItem updatePriceRuleById(id)
+> ListPriceRulesItem updatePriceRuleById(id, updatePriceRuleByIdRequest)
 
 Update a price rule.
 
@@ -213,9 +217,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = PriceRulesApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final updatePriceRuleByIdRequest = UpdatePriceRuleByIdRequest(); // UpdatePriceRuleByIdRequest | 
 
 try {
-    final result = api_instance.updatePriceRuleById(id);
+    final result = api_instance.updatePriceRuleById(id, updatePriceRuleByIdRequest);
     print(result);
 } catch (e) {
     print('Exception when calling PriceRulesApi->updatePriceRuleById: $e\n');
@@ -227,6 +232,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updatePriceRuleByIdRequest** | **UpdatePriceRuleByIdRequest**|  | 
 
 ### Return type
 
@@ -238,7 +244,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

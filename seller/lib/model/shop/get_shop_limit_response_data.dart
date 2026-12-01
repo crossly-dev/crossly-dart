@@ -206,15 +206,15 @@ class GetShopLimitResponseDataTierEnum {
   String toJson() => value;
 
   static const new_ = GetShopLimitResponseDataTierEnum._(r'new');
-  static const building = GetShopLimitResponseDataTierEnum._(r'building');
   static const established = GetShopLimitResponseDataTierEnum._(r'established');
+  static const building = GetShopLimitResponseDataTierEnum._(r'building');
   static const trusted = GetShopLimitResponseDataTierEnum._(r'trusted');
 
   /// List of all possible values in this [enum][GetShopLimitResponseDataTierEnum].
   static const values = <GetShopLimitResponseDataTierEnum>[
     new_,
-    building,
     established,
+    building,
     trusted,
   ];
 
@@ -248,8 +248,8 @@ class GetShopLimitResponseDataTierEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'new': return GetShopLimitResponseDataTierEnum.new_;
-        case r'building': return GetShopLimitResponseDataTierEnum.building;
         case r'established': return GetShopLimitResponseDataTierEnum.established;
+        case r'building': return GetShopLimitResponseDataTierEnum.building;
         case r'trusted': return GetShopLimitResponseDataTierEnum.trusted;
         default:
           if (allowNull == false) {

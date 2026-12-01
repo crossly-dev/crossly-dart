@@ -733,19 +733,28 @@ class VaultMarketsApi {
   /// Place a block buy for an entity: one order booked to the first sub-account in `plan` (it pays from its custodian account), split across every sub-account in the plan at the average price, fees included, once it is done and the custodian confirmed each payment. Each share's cash moves between the entity's own custodian accounts; its units move only after that settles. Every sub-account must be one you may trade, and its share must fit its limits.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createVaultMarketBlockWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketBlockRequest] createVaultMarketBlockRequest (required):
+  Future<Response> createVaultMarketBlockWithHttpInfo(CreateVaultMarketBlockRequest createVaultMarketBlockRequest,) async {
+    // Verify required params are set.
+    if (createVaultMarketBlockRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketBlockRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/blocks';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketBlockRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -761,8 +770,12 @@ class VaultMarketsApi {
   }
 
   /// Place a block buy for an entity: one order booked to the first sub-account in `plan` (it pays from its custodian account), split across every sub-account in the plan at the average price, fees included, once it is done and the custodian confirmed each payment. Each share's cash moves between the entity's own custodian accounts; its units move only after that settles. Every sub-account must be one you may trade, and its share must fit its limits.
-  Future<ListVaultMarketBlocksItem> createVaultMarketBlock() async {
-    final response = await createVaultMarketBlockWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketBlockRequest] createVaultMarketBlockRequest (required):
+  Future<ListVaultMarketBlocksItem> createVaultMarketBlock(CreateVaultMarketBlockRequest createVaultMarketBlockRequest,) async {
+    final response = await createVaultMarketBlockWithHttpInfo(createVaultMarketBlockRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1143,19 +1156,28 @@ class VaultMarketsApi {
   /// Link a partner exchange account to your account (or to a firm sub-account you manage, `subaccountId`) so Crossly can show its positions: `accountRef` (the account id there) and `code` (the one-time link code it gave you). The partner must confirm the code; the code is never stored. Read-only: Crossly never trades on it.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createVaultMarketDcmLinkWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketDcmLinkRequest] createVaultMarketDcmLinkRequest (required):
+  Future<Response> createVaultMarketDcmLinkWithHttpInfo(CreateVaultMarketDcmLinkRequest createVaultMarketDcmLinkRequest,) async {
+    // Verify required params are set.
+    if (createVaultMarketDcmLinkRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketDcmLinkRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/dcm/link';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketDcmLinkRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1171,8 +1193,12 @@ class VaultMarketsApi {
   }
 
   /// Link a partner exchange account to your account (or to a firm sub-account you manage, `subaccountId`) so Crossly can show its positions: `accountRef` (the account id there) and `code` (the one-time link code it gave you). The partner must confirm the code; the code is never stored. Read-only: Crossly never trades on it.
-  Future<CreateVaultMarketDcmLinkResponse> createVaultMarketDcmLink() async {
-    final response = await createVaultMarketDcmLinkWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketDcmLinkRequest] createVaultMarketDcmLinkRequest (required):
+  Future<CreateVaultMarketDcmLinkResponse> createVaultMarketDcmLink(CreateVaultMarketDcmLinkRequest createVaultMarketDcmLinkRequest,) async {
+    final response = await createVaultMarketDcmLinkWithHttpInfo(createVaultMarketDcmLinkRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1189,19 +1215,25 @@ class VaultMarketsApi {
   /// Unlink the partner exchange account from your account (or the firm sub-account `subaccountId`): Crossly stops reading it and its hedges leave portfolio margin.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createVaultMarketDcmUnlinkWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketDcmUnlinkRequest] createVaultMarketDcmUnlinkRequest:
+  Future<Response> createVaultMarketDcmUnlinkWithHttpInfo({ CreateVaultMarketDcmUnlinkRequest createVaultMarketDcmUnlinkRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/dcm/unlink';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketDcmUnlinkRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1217,8 +1249,12 @@ class VaultMarketsApi {
   }
 
   /// Unlink the partner exchange account from your account (or the firm sub-account `subaccountId`): Crossly stops reading it and its hedges leave portfolio margin.
-  Future<CreateVaultMarketDcmUnlinkResponse> createVaultMarketDcmUnlink() async {
-    final response = await createVaultMarketDcmUnlinkWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketDcmUnlinkRequest] createVaultMarketDcmUnlinkRequest:
+  Future<CreateVaultMarketDcmUnlinkResponse> createVaultMarketDcmUnlink({ CreateVaultMarketDcmUnlinkRequest createVaultMarketDcmUnlinkRequest, }) async {
+    final response = await createVaultMarketDcmUnlinkWithHttpInfo( createVaultMarketDcmUnlinkRequest: createVaultMarketDcmUnlinkRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1571,19 +1607,28 @@ class VaultMarketsApi {
   /// Open an entity account: you become its admin and the custodian partner starts KYB (its own flow; Crossly keeps only its reference). Needs a verified ID and the custodian (503 names what is missing).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createVaultMarketEntityWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketEntityRequest] createVaultMarketEntityRequest (required):
+  Future<Response> createVaultMarketEntityWithHttpInfo(CreateVaultMarketEntityRequest createVaultMarketEntityRequest,) async {
+    // Verify required params are set.
+    if (createVaultMarketEntityRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketEntityRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/entities';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketEntityRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1599,8 +1644,12 @@ class VaultMarketsApi {
   }
 
   /// Open an entity account: you become its admin and the custodian partner starts KYB (its own flow; Crossly keeps only its reference). Needs a verified ID and the custodian (503 names what is missing).
-  Future<CreateVaultMarketEntityResponse> createVaultMarketEntity() async {
-    final response = await createVaultMarketEntityWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketEntityRequest] createVaultMarketEntityRequest (required):
+  Future<CreateVaultMarketEntityResponse> createVaultMarketEntity(CreateVaultMarketEntityRequest createVaultMarketEntityRequest,) async {
+    final response = await createVaultMarketEntityWithHttpInfo(createVaultMarketEntityRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1681,10 +1730,15 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketEntityHaltWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultMarketEntityHaltRequest] createVaultMarketEntityHaltRequest (required):
+  Future<Response> createVaultMarketEntityHaltWithHttpInfo(String id, CreateVaultMarketEntityHaltRequest createVaultMarketEntityHaltRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createVaultMarketEntityHaltRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketEntityHaltRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -1692,14 +1746,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketEntityHaltRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1719,8 +1773,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateVaultMarketEntityHaltResponse> createVaultMarketEntityHalt(String id,) async {
-    final response = await createVaultMarketEntityHaltWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultMarketEntityHaltRequest] createVaultMarketEntityHaltRequest (required):
+  Future<CreateVaultMarketEntityHaltResponse> createVaultMarketEntityHalt(String id, CreateVaultMarketEntityHaltRequest createVaultMarketEntityHaltRequest,) async {
+    final response = await createVaultMarketEntityHaltWithHttpInfo(id, createVaultMarketEntityHaltRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1809,10 +1865,15 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketEntityInvitationWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWorldSpaceRequestByUserIdRequest] createWorldSpaceRequestByUserIdRequest (required):
+  Future<Response> createVaultMarketEntityInvitationWithHttpInfo(String id, CreateWorldSpaceRequestByUserIdRequest createWorldSpaceRequestByUserIdRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createWorldSpaceRequestByUserIdRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorldSpaceRequestByUserIdRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -1820,14 +1881,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldSpaceRequestByUserIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1847,8 +1908,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetVaultMarketEntityResponse> createVaultMarketEntityInvitation(String id,) async {
-    final response = await createVaultMarketEntityInvitationWithHttpInfo(id,);
+  ///
+  /// * [CreateWorldSpaceRequestByUserIdRequest] createWorldSpaceRequestByUserIdRequest (required):
+  Future<GetVaultMarketEntityResponse> createVaultMarketEntityInvitation(String id, CreateWorldSpaceRequestByUserIdRequest createWorldSpaceRequestByUserIdRequest,) async {
+    final response = await createVaultMarketEntityInvitationWithHttpInfo(id, createWorldSpaceRequestByUserIdRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1929,10 +1992,15 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketEntityMemberWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultMarketEntityMemberRequest] createVaultMarketEntityMemberRequest (required):
+  Future<Response> createVaultMarketEntityMemberWithHttpInfo(String id, CreateVaultMarketEntityMemberRequest createVaultMarketEntityMemberRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createVaultMarketEntityMemberRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketEntityMemberRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -1940,14 +2008,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketEntityMemberRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1967,8 +2035,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetVaultMarketEntityByIdResponse> createVaultMarketEntityMember(String id,) async {
-    final response = await createVaultMarketEntityMemberWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultMarketEntityMemberRequest] createVaultMarketEntityMemberRequest (required):
+  Future<GetVaultMarketEntityByIdResponse> createVaultMarketEntityMember(String id, CreateVaultMarketEntityMemberRequest createVaultMarketEntityMemberRequest,) async {
+    final response = await createVaultMarketEntityMemberWithHttpInfo(id, createVaultMarketEntityMemberRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1989,10 +2059,15 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketEntitySubaccountWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultMarketEntitySubaccountRequest] createVaultMarketEntitySubaccountRequest (required):
+  Future<Response> createVaultMarketEntitySubaccountWithHttpInfo(String id, CreateVaultMarketEntitySubaccountRequest createVaultMarketEntitySubaccountRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createVaultMarketEntitySubaccountRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketEntitySubaccountRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -2000,14 +2075,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketEntitySubaccountRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2027,8 +2102,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetVaultMarketEntityByIdResponse> createVaultMarketEntitySubaccount(String id,) async {
-    final response = await createVaultMarketEntitySubaccountWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultMarketEntitySubaccountRequest] createVaultMarketEntitySubaccountRequest (required):
+  Future<GetVaultMarketEntityByIdResponse> createVaultMarketEntitySubaccount(String id, CreateVaultMarketEntitySubaccountRequest createVaultMarketEntitySubaccountRequest,) async {
+    final response = await createVaultMarketEntitySubaccountWithHttpInfo(id, createVaultMarketEntitySubaccountRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2385,19 +2462,25 @@ class VaultMarketsApi {
   /// Start Grade to Vault on one item (`source` inventory or vault_unit). With `runId` the grading slot is booked at once (free; your saved card is charged only if the run locks). Nothing is listed until you confirm a price after the grade.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createVaultMarketGradeToVaultWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketGradeToVaultRequest] createVaultMarketGradeToVaultRequest:
+  Future<Response> createVaultMarketGradeToVaultWithHttpInfo({ CreateVaultMarketGradeToVaultRequest createVaultMarketGradeToVaultRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/grade-to-vault';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketGradeToVaultRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2413,8 +2496,12 @@ class VaultMarketsApi {
   }
 
   /// Start Grade to Vault on one item (`source` inventory or vault_unit). With `runId` the grading slot is booked at once (free; your saved card is charged only if the run locks). Nothing is listed until you confirm a price after the grade.
-  Future<ListVaultMarketGradeToVaultItem> createVaultMarketGradeToVault() async {
-    final response = await createVaultMarketGradeToVaultWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketGradeToVaultRequest] createVaultMarketGradeToVaultRequest:
+  Future<ListVaultMarketGradeToVaultItem> createVaultMarketGradeToVault({ CreateVaultMarketGradeToVaultRequest createVaultMarketGradeToVaultRequest, }) async {
+    final response = await createVaultMarketGradeToVaultWithHttpInfo( createVaultMarketGradeToVaultRequest: createVaultMarketGradeToVaultRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2435,7 +2522,9 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketGradeToVaultBookWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultMarketGradeToVaultBookRequest] createVaultMarketGradeToVaultBookRequest:
+  Future<Response> createVaultMarketGradeToVaultBookWithHttpInfo(String id, { CreateVaultMarketGradeToVaultBookRequest createVaultMarketGradeToVaultBookRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -2446,14 +2535,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketGradeToVaultBookRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2473,8 +2562,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListVaultMarketGradeToVaultItem> createVaultMarketGradeToVaultBook(String id,) async {
-    final response = await createVaultMarketGradeToVaultBookWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultMarketGradeToVaultBookRequest] createVaultMarketGradeToVaultBookRequest:
+  Future<ListVaultMarketGradeToVaultItem> createVaultMarketGradeToVaultBook(String id, { CreateVaultMarketGradeToVaultBookRequest createVaultMarketGradeToVaultBookRequest, }) async {
+    final response = await createVaultMarketGradeToVaultBookWithHttpInfo(id,  createVaultMarketGradeToVaultBookRequest: createVaultMarketGradeToVaultBookRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2615,7 +2706,9 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketGradeToVaultListWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultMarketGradeToVaultListRequest] createVaultMarketGradeToVaultListRequest:
+  Future<Response> createVaultMarketGradeToVaultListWithHttpInfo(String id, { CreateVaultMarketGradeToVaultListRequest createVaultMarketGradeToVaultListRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -2626,14 +2719,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketGradeToVaultListRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2653,8 +2746,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListVaultMarketGradeToVaultItem> createVaultMarketGradeToVaultList(String id,) async {
-    final response = await createVaultMarketGradeToVaultListWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultMarketGradeToVaultListRequest] createVaultMarketGradeToVaultListRequest:
+  Future<ListVaultMarketGradeToVaultItem> createVaultMarketGradeToVaultList(String id, { CreateVaultMarketGradeToVaultListRequest createVaultMarketGradeToVaultListRequest, }) async {
+    final response = await createVaultMarketGradeToVaultListWithHttpInfo(id,  createVaultMarketGradeToVaultListRequest: createVaultMarketGradeToVaultListRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2675,7 +2770,9 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketGradeToVaultShippedWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateGradingSubmissionShippedRequest] createGradingSubmissionShippedRequest:
+  Future<Response> createVaultMarketGradeToVaultShippedWithHttpInfo(String id, { CreateGradingSubmissionShippedRequest createGradingSubmissionShippedRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -2686,14 +2783,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createGradingSubmissionShippedRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2713,8 +2810,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListVaultMarketGradeToVaultItem> createVaultMarketGradeToVaultShipped(String id,) async {
-    final response = await createVaultMarketGradeToVaultShippedWithHttpInfo(id,);
+  ///
+  /// * [CreateGradingSubmissionShippedRequest] createGradingSubmissionShippedRequest:
+  Future<ListVaultMarketGradeToVaultItem> createVaultMarketGradeToVaultShipped(String id, { CreateGradingSubmissionShippedRequest createGradingSubmissionShippedRequest, }) async {
+    final response = await createVaultMarketGradeToVaultShippedWithHttpInfo(id,  createGradingSubmissionShippedRequest: createGradingSubmissionShippedRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -4961,19 +5060,28 @@ class VaultMarketsApi {
   /// Place a strategy: 2 to 4 legs on one underlying with ratios, a quantity (units, three decimals) and ONE signed net limit per unit (+ the most you pay, - the least credit you take). Margined on the combined scenario loss of all its legs; matched against the combo book, then the legs' own books; every leg fills at once or none does. Crossly venue only (409 combos_self_venue_only on the partner venue).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createVaultMarketOptionComboWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketOptionComboRequest] createVaultMarketOptionComboRequest (required):
+  Future<Response> createVaultMarketOptionComboWithHttpInfo(CreateVaultMarketOptionComboRequest createVaultMarketOptionComboRequest,) async {
+    // Verify required params are set.
+    if (createVaultMarketOptionComboRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketOptionComboRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/options/combos';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketOptionComboRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -4989,8 +5097,12 @@ class VaultMarketsApi {
   }
 
   /// Place a strategy: 2 to 4 legs on one underlying with ratios, a quantity (units, three decimals) and ONE signed net limit per unit (+ the most you pay, - the least credit you take). Margined on the combined scenario loss of all its legs; matched against the combo book, then the legs' own books; every leg fills at once or none does. Crossly venue only (409 combos_self_venue_only on the partner venue).
-  Future<CreateVaultMarketOptionComboResponse> createVaultMarketOptionCombo() async {
-    final response = await createVaultMarketOptionComboWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketOptionComboRequest] createVaultMarketOptionComboRequest (required):
+  Future<CreateVaultMarketOptionComboResponse> createVaultMarketOptionCombo(CreateVaultMarketOptionComboRequest createVaultMarketOptionComboRequest,) async {
+    final response = await createVaultMarketOptionComboWithHttpInfo(createVaultMarketOptionComboRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5353,19 +5465,28 @@ class VaultMarketsApi {
   /// Write a covered call: lock a stored vault unit (`vaultItemId`) as collateral and sell up to one call on its own key (`contractId`, `quantity` <= 1) at a price or an implied vol. The unit cannot be sold, moved, lent or withdrawn until the call is bought back or expires; if assigned you pay cash, or the unit sells at the vault auction to cover.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createVaultMarketOptionCoveredCallWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketOptionCoveredCallRequest] createVaultMarketOptionCoveredCallRequest (required):
+  Future<Response> createVaultMarketOptionCoveredCallWithHttpInfo(CreateVaultMarketOptionCoveredCallRequest createVaultMarketOptionCoveredCallRequest,) async {
+    // Verify required params are set.
+    if (createVaultMarketOptionCoveredCallRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketOptionCoveredCallRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/options/covered-calls';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketOptionCoveredCallRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -5381,8 +5502,12 @@ class VaultMarketsApi {
   }
 
   /// Write a covered call: lock a stored vault unit (`vaultItemId`) as collateral and sell up to one call on its own key (`contractId`, `quantity` <= 1) at a price or an implied vol. The unit cannot be sold, moved, lent or withdrawn until the call is bought back or expires; if assigned you pay cash, or the unit sells at the vault auction to cover.
-  Future<CreateVaultMarketOptionCoveredCallResponse> createVaultMarketOptionCoveredCall() async {
-    final response = await createVaultMarketOptionCoveredCallWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketOptionCoveredCallRequest] createVaultMarketOptionCoveredCallRequest (required):
+  Future<CreateVaultMarketOptionCoveredCallResponse> createVaultMarketOptionCoveredCall(CreateVaultMarketOptionCoveredCallRequest createVaultMarketOptionCoveredCallRequest,) async {
+    final response = await createVaultMarketOptionCoveredCallWithHttpInfo(createVaultMarketOptionCoveredCallRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5597,19 +5722,28 @@ class VaultMarketsApi {
   /// Place an options order: `contractId`, `side`, `quantity` in contracts (three decimals), a `priceCents` or an `iv` (`quoteMode`), `tif` gtc / gtd (with `expiresAt`) / ioc, `postOnly`. Idempotent on `clientOrderId`. On the Crossly venue it matches price-time with self-trade prevention after a scenario-margin check; on the partner venue it routes to the partner (accept its `termsVersion`). `subaccountId` trades for a firm sub-account you may trade.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createVaultMarketOptionOrderWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketOptionOrderRequest] createVaultMarketOptionOrderRequest (required):
+  Future<Response> createVaultMarketOptionOrderWithHttpInfo(CreateVaultMarketOptionOrderRequest createVaultMarketOptionOrderRequest,) async {
+    // Verify required params are set.
+    if (createVaultMarketOptionOrderRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketOptionOrderRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/options/orders';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketOptionOrderRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -5625,8 +5759,12 @@ class VaultMarketsApi {
   }
 
   /// Place an options order: `contractId`, `side`, `quantity` in contracts (three decimals), a `priceCents` or an `iv` (`quoteMode`), `tif` gtc / gtd (with `expiresAt`) / ioc, `postOnly`. Idempotent on `clientOrderId`. On the Crossly venue it matches price-time with self-trade prevention after a scenario-margin check; on the partner venue it routes to the partner (accept its `termsVersion`). `subaccountId` trades for a firm sub-account you may trade.
-  Future<CreateVaultMarketOptionOrderResponse> createVaultMarketOptionOrder() async {
-    final response = await createVaultMarketOptionOrderWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketOptionOrderRequest] createVaultMarketOptionOrderRequest (required):
+  Future<CreateVaultMarketOptionOrderResponse> createVaultMarketOptionOrder(CreateVaultMarketOptionOrderRequest createVaultMarketOptionOrderRequest,) async {
+    final response = await createVaultMarketOptionOrderWithHttpInfo(createVaultMarketOptionOrderRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5901,19 +6039,28 @@ class VaultMarketsApi {
   /// Price a ticket without placing it: give a price per contract or an implied vol (`quoteMode`), get the other back, the premium and fee, the Greeks for your size, the payoff at expiry and the margin it would need on your account (authoritative on the Crossly venue, an estimate when the partner clears). A bad entry is reported, not thrown.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createVaultMarketOptionQuoteWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketOptionQuoteRequest] createVaultMarketOptionQuoteRequest (required):
+  Future<Response> createVaultMarketOptionQuoteWithHttpInfo(CreateVaultMarketOptionQuoteRequest createVaultMarketOptionQuoteRequest,) async {
+    // Verify required params are set.
+    if (createVaultMarketOptionQuoteRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketOptionQuoteRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/options/quote';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketOptionQuoteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -5929,8 +6076,12 @@ class VaultMarketsApi {
   }
 
   /// Price a ticket without placing it: give a price per contract or an implied vol (`quoteMode`), get the other back, the premium and fee, the Greeks for your size, the payoff at expiry and the margin it would need on your account (authoritative on the Crossly venue, an estimate when the partner clears). A bad entry is reported, not thrown.
-  Future<CreateVaultMarketOptionQuoteResponse> createVaultMarketOptionQuote() async {
-    final response = await createVaultMarketOptionQuoteWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketOptionQuoteRequest] createVaultMarketOptionQuoteRequest (required):
+  Future<CreateVaultMarketOptionQuoteResponse> createVaultMarketOptionQuote(CreateVaultMarketOptionQuoteRequest createVaultMarketOptionQuoteRequest,) async {
+    final response = await createVaultMarketOptionQuoteWithHttpInfo(createVaultMarketOptionQuoteRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -6233,19 +6384,28 @@ class VaultMarketsApi {
   /// Roll a position to another contract as one strategy order at one net price (+ you pay, - you receive): the close and the open fill together or not at all. `practice` rolls a practice position.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createVaultMarketOptionRollWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketOptionRollRequest] createVaultMarketOptionRollRequest (required):
+  Future<Response> createVaultMarketOptionRollWithHttpInfo(CreateVaultMarketOptionRollRequest createVaultMarketOptionRollRequest,) async {
+    // Verify required params are set.
+    if (createVaultMarketOptionRollRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketOptionRollRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/options/roll';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketOptionRollRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -6261,8 +6421,12 @@ class VaultMarketsApi {
   }
 
   /// Roll a position to another contract as one strategy order at one net price (+ you pay, - you receive): the close and the open fill together or not at all. `practice` rolls a practice position.
-  Future<CreateVaultMarketOptionRollResponse> createVaultMarketOptionRoll() async {
-    final response = await createVaultMarketOptionRollWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketOptionRollRequest] createVaultMarketOptionRollRequest (required):
+  Future<CreateVaultMarketOptionRollResponse> createVaultMarketOptionRoll(CreateVaultMarketOptionRollRequest createVaultMarketOptionRollRequest,) async {
+    final response = await createVaultMarketOptionRollWithHttpInfo(createVaultMarketOptionRollRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -6449,7 +6613,9 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketP2pLoanRefiAuctionWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultMarketP2pLoanRefiAuctionRequest] createVaultMarketP2pLoanRefiAuctionRequest:
+  Future<Response> createVaultMarketP2pLoanRefiAuctionWithHttpInfo(String id, { CreateVaultMarketP2pLoanRefiAuctionRequest createVaultMarketP2pLoanRefiAuctionRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -6460,14 +6626,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketP2pLoanRefiAuctionRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -6487,8 +6653,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetVaultMarketP2pLoanResponse> createVaultMarketP2pLoanRefiAuction(String id,) async {
-    final response = await createVaultMarketP2pLoanRefiAuctionWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultMarketP2pLoanRefiAuctionRequest] createVaultMarketP2pLoanRefiAuctionRequest:
+  Future<GetVaultMarketP2pLoanResponse> createVaultMarketP2pLoanRefiAuction(String id, { CreateVaultMarketP2pLoanRefiAuctionRequest createVaultMarketP2pLoanRefiAuctionRequest, }) async {
+    final response = await createVaultMarketP2pLoanRefiAuctionWithHttpInfo(id,  createVaultMarketP2pLoanRefiAuctionRequest: createVaultMarketP2pLoanRefiAuctionRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -6569,7 +6737,9 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketP2pLoanRefinanceWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultMarketP2pLoanRefinanceRequest] createVaultMarketP2pLoanRefinanceRequest:
+  Future<Response> createVaultMarketP2pLoanRefinanceWithHttpInfo(String id, { CreateVaultMarketP2pLoanRefinanceRequest createVaultMarketP2pLoanRefinanceRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -6580,14 +6750,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketP2pLoanRefinanceRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -6607,8 +6777,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetVaultMarketP2pLoanResponse> createVaultMarketP2pLoanRefinance(String id,) async {
-    final response = await createVaultMarketP2pLoanRefinanceWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultMarketP2pLoanRefinanceRequest] createVaultMarketP2pLoanRefinanceRequest:
+  Future<GetVaultMarketP2pLoanResponse> createVaultMarketP2pLoanRefinance(String id, { CreateVaultMarketP2pLoanRefinanceRequest createVaultMarketP2pLoanRefinanceRequest, }) async {
+    final response = await createVaultMarketP2pLoanRefinanceWithHttpInfo(id,  createVaultMarketP2pLoanRefinanceRequest: createVaultMarketP2pLoanRefinanceRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -6629,7 +6801,9 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketP2pLoanRepayWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultMarketP2pLoanRepayRequest] createVaultMarketP2pLoanRepayRequest:
+  Future<Response> createVaultMarketP2pLoanRepayWithHttpInfo(String id, { CreateVaultMarketP2pLoanRepayRequest createVaultMarketP2pLoanRepayRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -6640,14 +6814,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketP2pLoanRepayRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -6667,8 +6841,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetVaultMarketP2pLoanResponse> createVaultMarketP2pLoanRepay(String id,) async {
-    final response = await createVaultMarketP2pLoanRepayWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultMarketP2pLoanRepayRequest] createVaultMarketP2pLoanRepayRequest:
+  Future<GetVaultMarketP2pLoanResponse> createVaultMarketP2pLoanRepay(String id, { CreateVaultMarketP2pLoanRepayRequest createVaultMarketP2pLoanRepayRequest, }) async {
+    final response = await createVaultMarketP2pLoanRepayWithHttpInfo(id,  createVaultMarketP2pLoanRepayRequest: createVaultMarketP2pLoanRepayRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -6685,19 +6861,28 @@ class VaultMarketsApi {
   /// Offer to lend: `principalCents` per loan at `aprBps` a year against an item (`bookKey`) or one unit (`vaultItemId`), for up to `maxLoans` loans, lasting `expiresInDays` (default 90). Nothing is held: the custodian pays from your own account when a borrower takes it. Needs a verified ID, an active account and the current lending terms.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createVaultMarketP2pOfferWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketP2pOfferRequest] createVaultMarketP2pOfferRequest (required):
+  Future<Response> createVaultMarketP2pOfferWithHttpInfo(CreateVaultMarketP2pOfferRequest createVaultMarketP2pOfferRequest,) async {
+    // Verify required params are set.
+    if (createVaultMarketP2pOfferRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketP2pOfferRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/p2p/offers';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketP2pOfferRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -6713,8 +6898,12 @@ class VaultMarketsApi {
   }
 
   /// Offer to lend: `principalCents` per loan at `aprBps` a year against an item (`bookKey`) or one unit (`vaultItemId`), for up to `maxLoans` loans, lasting `expiresInDays` (default 90). Nothing is held: the custodian pays from your own account when a borrower takes it. Needs a verified ID, an active account and the current lending terms.
-  Future<ListVaultMarketP2pOffersItem> createVaultMarketP2pOffer() async {
-    final response = await createVaultMarketP2pOfferWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketP2pOfferRequest] createVaultMarketP2pOfferRequest (required):
+  Future<ListVaultMarketP2pOffersItem> createVaultMarketP2pOffer(CreateVaultMarketP2pOfferRequest createVaultMarketP2pOfferRequest,) async {
+    final response = await createVaultMarketP2pOfferWithHttpInfo(createVaultMarketP2pOfferRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -6795,10 +6984,15 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketP2pOfferTakeWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultMarketP2pOfferTakeRequest] createVaultMarketP2pOfferTakeRequest (required):
+  Future<Response> createVaultMarketP2pOfferTakeWithHttpInfo(String id, CreateVaultMarketP2pOfferTakeRequest createVaultMarketP2pOfferTakeRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createVaultMarketP2pOfferTakeRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketP2pOfferTakeRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -6806,14 +7000,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketP2pOfferTakeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -6833,8 +7027,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetVaultMarketP2pLoanResponse> createVaultMarketP2pOfferTake(String id,) async {
-    final response = await createVaultMarketP2pOfferTakeWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultMarketP2pOfferTakeRequest] createVaultMarketP2pOfferTakeRequest (required):
+  Future<GetVaultMarketP2pLoanResponse> createVaultMarketP2pOfferTake(String id, CreateVaultMarketP2pOfferTakeRequest createVaultMarketP2pOfferTakeRequest,) async {
+    final response = await createVaultMarketP2pOfferTakeWithHttpInfo(id, createVaultMarketP2pOfferTakeRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -7247,19 +7443,28 @@ class VaultMarketsApi {
   /// Admin: put a firm sub-account under portfolio margin. Needs VAULT_LEVERAGE_VENUE, your ID, an ECP-attested entity that passed KYB, and the minimum equity. Its positions are then margined on the whole account, recalculated every 5 minutes; calls and auctions are unchanged. Audited.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createVaultMarketPortfolioMarginEnrollWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketPortfolioMarginLeaveRequest] createVaultMarketPortfolioMarginLeaveRequest (required):
+  Future<Response> createVaultMarketPortfolioMarginEnrollWithHttpInfo(CreateVaultMarketPortfolioMarginLeaveRequest createVaultMarketPortfolioMarginLeaveRequest,) async {
+    // Verify required params are set.
+    if (createVaultMarketPortfolioMarginLeaveRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketPortfolioMarginLeaveRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/portfolio-margin/enroll';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketPortfolioMarginLeaveRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -7275,8 +7480,12 @@ class VaultMarketsApi {
   }
 
   /// Admin: put a firm sub-account under portfolio margin. Needs VAULT_LEVERAGE_VENUE, your ID, an ECP-attested entity that passed KYB, and the minimum equity. Its positions are then margined on the whole account, recalculated every 5 minutes; calls and auctions are unchanged. Audited.
-  Future<CreateVaultMarketPortfolioMarginEnrollResponse> createVaultMarketPortfolioMarginEnroll() async {
-    final response = await createVaultMarketPortfolioMarginEnrollWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketPortfolioMarginLeaveRequest] createVaultMarketPortfolioMarginLeaveRequest (required):
+  Future<CreateVaultMarketPortfolioMarginEnrollResponse> createVaultMarketPortfolioMarginEnroll(CreateVaultMarketPortfolioMarginLeaveRequest createVaultMarketPortfolioMarginLeaveRequest,) async {
+    final response = await createVaultMarketPortfolioMarginEnrollWithHttpInfo(createVaultMarketPortfolioMarginLeaveRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -7293,19 +7502,28 @@ class VaultMarketsApi {
   /// Admin: take a firm sub-account off portfolio margin. Each position is then held to its own tier floors again and may be called at once. Audited.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createVaultMarketPortfolioMarginLeaveWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketPortfolioMarginLeaveRequest] createVaultMarketPortfolioMarginLeaveRequest (required):
+  Future<Response> createVaultMarketPortfolioMarginLeaveWithHttpInfo(CreateVaultMarketPortfolioMarginLeaveRequest createVaultMarketPortfolioMarginLeaveRequest,) async {
+    // Verify required params are set.
+    if (createVaultMarketPortfolioMarginLeaveRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketPortfolioMarginLeaveRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/portfolio-margin/leave';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketPortfolioMarginLeaveRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -7321,8 +7539,12 @@ class VaultMarketsApi {
   }
 
   /// Admin: take a firm sub-account off portfolio margin. Each position is then held to its own tier floors again and may be called at once. Audited.
-  Future<CreateVaultMarketPortfolioMarginLeaveResponse> createVaultMarketPortfolioMarginLeave() async {
-    final response = await createVaultMarketPortfolioMarginLeaveWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketPortfolioMarginLeaveRequest] createVaultMarketPortfolioMarginLeaveRequest (required):
+  Future<CreateVaultMarketPortfolioMarginLeaveResponse> createVaultMarketPortfolioMarginLeave(CreateVaultMarketPortfolioMarginLeaveRequest createVaultMarketPortfolioMarginLeaveRequest,) async {
+    final response = await createVaultMarketPortfolioMarginLeaveWithHttpInfo(createVaultMarketPortfolioMarginLeaveRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -9283,19 +9505,28 @@ class VaultMarketsApi {
   /// Place an order on a vault book: limit, market (protected, IOC), stop or stop-limit; GTC, GTD, IOC or FOK; post-only; an iceberg `displayQuantity`; a TWAP or VWAP algo over a window. Idempotent on `clientOrderId`. `subaccountId` trades for a firm sub-account you may trade (your role, its KYB, its limits, no firm halt; buys pay from its custodian account and land in it).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createVaultMarketProOrderWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketProOrderRequest] createVaultMarketProOrderRequest (required):
+  Future<Response> createVaultMarketProOrderWithHttpInfo(CreateVaultMarketProOrderRequest createVaultMarketProOrderRequest,) async {
+    // Verify required params are set.
+    if (createVaultMarketProOrderRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketProOrderRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/pro/orders';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketProOrderRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -9311,8 +9542,12 @@ class VaultMarketsApi {
   }
 
   /// Place an order on a vault book: limit, market (protected, IOC), stop or stop-limit; GTC, GTD, IOC or FOK; post-only; an iceberg `displayQuantity`; a TWAP or VWAP algo over a window. Idempotent on `clientOrderId`. `subaccountId` trades for a firm sub-account you may trade (your role, its KYB, its limits, no firm halt; buys pay from its custodian account and land in it).
-  Future<CreateVaultMarketProOrderResponse> createVaultMarketProOrder() async {
-    final response = await createVaultMarketProOrderWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketProOrderRequest] createVaultMarketProOrderRequest (required):
+  Future<CreateVaultMarketProOrderResponse> createVaultMarketProOrder(CreateVaultMarketProOrderRequest createVaultMarketProOrderRequest,) async {
+    final response = await createVaultMarketProOrderWithHttpInfo(createVaultMarketProOrderRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -9389,19 +9624,25 @@ class VaultMarketsApi {
   /// Cancel every open order, or every one on a book key. Returns `{ cancelled }`.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createVaultMarketProOrderCancelAllWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketProOrderCancelAllRequest] createVaultMarketProOrderCancelAllRequest:
+  Future<Response> createVaultMarketProOrderCancelAllWithHttpInfo({ CreateVaultMarketProOrderCancelAllRequest createVaultMarketProOrderCancelAllRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/pro/orders/cancel-all';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketProOrderCancelAllRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -9417,8 +9658,12 @@ class VaultMarketsApi {
   }
 
   /// Cancel every open order, or every one on a book key. Returns `{ cancelled }`.
-  Future<CreateVaultMarketProOrderCancelAllResponse> createVaultMarketProOrderCancelAll() async {
-    final response = await createVaultMarketProOrderCancelAllWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketProOrderCancelAllRequest] createVaultMarketProOrderCancelAllRequest:
+  Future<CreateVaultMarketProOrderCancelAllResponse> createVaultMarketProOrderCancelAll({ CreateVaultMarketProOrderCancelAllRequest createVaultMarketProOrderCancelAllRequest, }) async {
+    final response = await createVaultMarketProOrderCancelAllWithHttpInfo( createVaultMarketProOrderCancelAllRequest: createVaultMarketProOrderCancelAllRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -10191,19 +10436,28 @@ class VaultMarketsApi {
   /// Start auto-invest: `amountCents` ($5-$10,000) `every` week or month into `seriesIds` (equal weights) or `targets` (seriesId + weightBps summing to 10,000) or a `basketId` (with `rebalance` to keep your own shares on its weights). Whole shares only; the rest rolls over. Offerings are subscribed at their price; trading books are bought at the best ask up to `maxPremiumBps` over the indicative value. `practice` runs it on paper.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createVaultMarketShareAutoInvestWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketShareAutoInvestRequest] createVaultMarketShareAutoInvestRequest (required):
+  Future<Response> createVaultMarketShareAutoInvestWithHttpInfo(CreateVaultMarketShareAutoInvestRequest createVaultMarketShareAutoInvestRequest,) async {
+    // Verify required params are set.
+    if (createVaultMarketShareAutoInvestRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketShareAutoInvestRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/shares/auto-invest';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketShareAutoInvestRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -10219,8 +10473,12 @@ class VaultMarketsApi {
   }
 
   /// Start auto-invest: `amountCents` ($5-$10,000) `every` week or month into `seriesIds` (equal weights) or `targets` (seriesId + weightBps summing to 10,000) or a `basketId` (with `rebalance` to keep your own shares on its weights). Whole shares only; the rest rolls over. Offerings are subscribed at their price; trading books are bought at the best ask up to `maxPremiumBps` over the indicative value. `practice` runs it on paper.
-  Future<ListVaultMarketShareAutoInvestItem> createVaultMarketShareAutoInvest() async {
-    final response = await createVaultMarketShareAutoInvestWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketShareAutoInvestRequest] createVaultMarketShareAutoInvestRequest (required):
+  Future<ListVaultMarketShareAutoInvestItem> createVaultMarketShareAutoInvest(CreateVaultMarketShareAutoInvestRequest createVaultMarketShareAutoInvestRequest,) async {
+    final response = await createVaultMarketShareAutoInvestWithHttpInfo(createVaultMarketShareAutoInvestRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -10301,10 +10559,15 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketShareAutoInvestUpdateWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultMarketShareAutoInvestUpdateRequest] createVaultMarketShareAutoInvestUpdateRequest (required):
+  Future<Response> createVaultMarketShareAutoInvestUpdateWithHttpInfo(String id, CreateVaultMarketShareAutoInvestUpdateRequest createVaultMarketShareAutoInvestUpdateRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createVaultMarketShareAutoInvestUpdateRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketShareAutoInvestUpdateRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -10312,14 +10575,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketShareAutoInvestUpdateRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -10339,8 +10602,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListVaultMarketShareAutoInvestItem> createVaultMarketShareAutoInvestUpdate(String id,) async {
-    final response = await createVaultMarketShareAutoInvestUpdateWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultMarketShareAutoInvestUpdateRequest] createVaultMarketShareAutoInvestUpdateRequest (required):
+  Future<ListVaultMarketShareAutoInvestItem> createVaultMarketShareAutoInvestUpdate(String id, CreateVaultMarketShareAutoInvestUpdateRequest createVaultMarketShareAutoInvestUpdateRequest,) async {
+    final response = await createVaultMarketShareAutoInvestUpdateWithHttpInfo(id, createVaultMarketShareAutoInvestUpdateRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -10361,10 +10626,15 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketShareBasketBuyWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultMarketShareBasketBuyRequest] createVaultMarketShareBasketBuyRequest (required):
+  Future<Response> createVaultMarketShareBasketBuyWithHttpInfo(String id, CreateVaultMarketShareBasketBuyRequest createVaultMarketShareBasketBuyRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createVaultMarketShareBasketBuyRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketShareBasketBuyRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -10372,14 +10642,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketShareBasketBuyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -10399,8 +10669,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateVaultMarketShareBasketBuyResponse> createVaultMarketShareBasketBuy(String id,) async {
-    final response = await createVaultMarketShareBasketBuyWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultMarketShareBasketBuyRequest] createVaultMarketShareBasketBuyRequest (required):
+  Future<CreateVaultMarketShareBasketBuyResponse> createVaultMarketShareBasketBuy(String id, CreateVaultMarketShareBasketBuyRequest createVaultMarketShareBasketBuyRequest,) async {
+    final response = await createVaultMarketShareBasketBuyWithHttpInfo(id, createVaultMarketShareBasketBuyRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -10481,10 +10753,15 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketShareBuyoutVoteWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultMarketShareBuyoutVoteRequest] createVaultMarketShareBuyoutVoteRequest (required):
+  Future<Response> createVaultMarketShareBuyoutVoteWithHttpInfo(String id, CreateVaultMarketShareBuyoutVoteRequest createVaultMarketShareBuyoutVoteRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createVaultMarketShareBuyoutVoteRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketShareBuyoutVoteRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -10492,14 +10769,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketShareBuyoutVoteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -10519,8 +10796,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateVaultMarketShareBuyoutFundResponse> createVaultMarketShareBuyoutVote(String id,) async {
-    final response = await createVaultMarketShareBuyoutVoteWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultMarketShareBuyoutVoteRequest] createVaultMarketShareBuyoutVoteRequest (required):
+  Future<CreateVaultMarketShareBuyoutFundResponse> createVaultMarketShareBuyoutVote(String id, CreateVaultMarketShareBuyoutVoteRequest createVaultMarketShareBuyoutVoteRequest,) async {
+    final response = await createVaultMarketShareBuyoutVoteWithHttpInfo(id, createVaultMarketShareBuyoutVoteRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -10823,19 +11102,28 @@ class VaultMarketsApi {
   /// Open or update your investor account at the venue: accept the current investor terms (`acceptTerms`), and state accredited status or your annual income and net worth for the Reg A+ limit. Needs a verified ID.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createVaultMarketShareInvestorWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketShareInvestorRequest] createVaultMarketShareInvestorRequest (required):
+  Future<Response> createVaultMarketShareInvestorWithHttpInfo(CreateVaultMarketShareInvestorRequest createVaultMarketShareInvestorRequest,) async {
+    // Verify required params are set.
+    if (createVaultMarketShareInvestorRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketShareInvestorRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/shares/investor';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketShareInvestorRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -10851,8 +11139,12 @@ class VaultMarketsApi {
   }
 
   /// Open or update your investor account at the venue: accept the current investor terms (`acceptTerms`), and state accredited status or your annual income and net worth for the Reg A+ limit. Needs a verified ID.
-  Future<GetVaultMarketShareInvestorResponse> createVaultMarketShareInvestor() async {
-    final response = await createVaultMarketShareInvestorWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketShareInvestorRequest] createVaultMarketShareInvestorRequest (required):
+  Future<GetVaultMarketShareInvestorResponse> createVaultMarketShareInvestor(CreateVaultMarketShareInvestorRequest createVaultMarketShareInvestorRequest,) async {
+    final response = await createVaultMarketShareInvestorWithHttpInfo(createVaultMarketShareInvestorRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -11039,10 +11331,15 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketSharePaperSeryOrderWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultMarketShareSeryOrderRequest] createVaultMarketShareSeryOrderRequest (required):
+  Future<Response> createVaultMarketSharePaperSeryOrderWithHttpInfo(String id, CreateVaultMarketShareSeryOrderRequest createVaultMarketShareSeryOrderRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createVaultMarketShareSeryOrderRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketShareSeryOrderRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -11050,14 +11347,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketShareSeryOrderRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -11077,8 +11374,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateVaultMarketSharePaperSeryOrderResponse> createVaultMarketSharePaperSeryOrder(String id,) async {
-    final response = await createVaultMarketSharePaperSeryOrderWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultMarketShareSeryOrderRequest] createVaultMarketShareSeryOrderRequest (required):
+  Future<CreateVaultMarketSharePaperSeryOrderResponse> createVaultMarketSharePaperSeryOrder(String id, CreateVaultMarketShareSeryOrderRequest createVaultMarketShareSeryOrderRequest,) async {
+    final response = await createVaultMarketSharePaperSeryOrderWithHttpInfo(id, createVaultMarketShareSeryOrderRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -11099,10 +11398,15 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketSharePaperSerySubscribeWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultMarketSharePaperSerySubscribeRequest] createVaultMarketSharePaperSerySubscribeRequest (required):
+  Future<Response> createVaultMarketSharePaperSerySubscribeWithHttpInfo(String id, CreateVaultMarketSharePaperSerySubscribeRequest createVaultMarketSharePaperSerySubscribeRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createVaultMarketSharePaperSerySubscribeRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketSharePaperSerySubscribeRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -11110,14 +11414,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketSharePaperSerySubscribeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -11137,8 +11441,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetVaultMarketSharePaperResponse> createVaultMarketSharePaperSerySubscribe(String id,) async {
-    final response = await createVaultMarketSharePaperSerySubscribeWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultMarketSharePaperSerySubscribeRequest] createVaultMarketSharePaperSerySubscribeRequest (required):
+  Future<GetVaultMarketSharePaperResponse> createVaultMarketSharePaperSerySubscribe(String id, CreateVaultMarketSharePaperSerySubscribeRequest createVaultMarketSharePaperSerySubscribeRequest,) async {
+    final response = await createVaultMarketSharePaperSerySubscribeWithHttpInfo(id, createVaultMarketSharePaperSerySubscribeRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -11159,10 +11465,15 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketShareRoomHideWithHttpInfo(String id,) async {
+  ///
+  /// * [ReasonRequest] reasonRequest (required):
+  Future<Response> createVaultMarketShareRoomHideWithHttpInfo(String id, ReasonRequest reasonRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (reasonRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: reasonRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -11170,14 +11481,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = reasonRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -11197,8 +11508,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateVaultMarketShareRoomHideResponse> createVaultMarketShareRoomHide(String id,) async {
-    final response = await createVaultMarketShareRoomHideWithHttpInfo(id,);
+  ///
+  /// * [ReasonRequest] reasonRequest (required):
+  Future<CreateVaultMarketShareRoomHideResponse> createVaultMarketShareRoomHide(String id, ReasonRequest reasonRequest,) async {
+    final response = await createVaultMarketShareRoomHideWithHttpInfo(id, reasonRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -11215,19 +11528,28 @@ class VaultMarketsApi {
   /// Propose a Vault Shares series for one of your units (`vaultItemId`), keeping `retainedShares` (0-50%), with an optional minimum raise, offering length (7-60 days) and reserve. Ops then qualify it, attach the offering circular and open the offering. With no venue it is a practice series. Pass `requestId` to make a retry safe.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createVaultMarketShareSeryWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketShareSeryRequest] createVaultMarketShareSeryRequest (required):
+  Future<Response> createVaultMarketShareSeryWithHttpInfo(CreateVaultMarketShareSeryRequest createVaultMarketShareSeryRequest,) async {
+    // Verify required params are set.
+    if (createVaultMarketShareSeryRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketShareSeryRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/shares/series';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketShareSeryRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -11243,8 +11565,12 @@ class VaultMarketsApi {
   }
 
   /// Propose a Vault Shares series for one of your units (`vaultItemId`), keeping `retainedShares` (0-50%), with an optional minimum raise, offering length (7-60 days) and reserve. Ops then qualify it, attach the offering circular and open the offering. With no venue it is a practice series. Pass `requestId` to make a retry safe.
-  Future<ListVaultMarketShareSeriesItem> createVaultMarketShareSery() async {
-    final response = await createVaultMarketShareSeryWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketShareSeryRequest] createVaultMarketShareSeryRequest (required):
+  Future<ListVaultMarketShareSeriesItem> createVaultMarketShareSery(CreateVaultMarketShareSeryRequest createVaultMarketShareSeryRequest,) async {
+    final response = await createVaultMarketShareSeryWithHttpInfo(createVaultMarketShareSeryRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -11265,10 +11591,15 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketShareSeryBuyoutWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultMarketShareSeryBuyoutRequest] createVaultMarketShareSeryBuyoutRequest (required):
+  Future<Response> createVaultMarketShareSeryBuyoutWithHttpInfo(String id, CreateVaultMarketShareSeryBuyoutRequest createVaultMarketShareSeryBuyoutRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createVaultMarketShareSeryBuyoutRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketShareSeryBuyoutRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -11276,14 +11607,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketShareSeryBuyoutRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -11303,8 +11634,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateVaultMarketShareBuyoutFundResponse> createVaultMarketShareSeryBuyout(String id,) async {
-    final response = await createVaultMarketShareSeryBuyoutWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultMarketShareSeryBuyoutRequest] createVaultMarketShareSeryBuyoutRequest (required):
+  Future<CreateVaultMarketShareBuyoutFundResponse> createVaultMarketShareSeryBuyout(String id, CreateVaultMarketShareSeryBuyoutRequest createVaultMarketShareSeryBuyoutRequest,) async {
+    final response = await createVaultMarketShareSeryBuyoutWithHttpInfo(id, createVaultMarketShareSeryBuyoutRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -11325,10 +11658,15 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketShareSeryGiftWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultMarketShareSeryGiftRequest] createVaultMarketShareSeryGiftRequest (required):
+  Future<Response> createVaultMarketShareSeryGiftWithHttpInfo(String id, CreateVaultMarketShareSeryGiftRequest createVaultMarketShareSeryGiftRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createVaultMarketShareSeryGiftRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketShareSeryGiftRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -11336,14 +11674,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketShareSeryGiftRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -11363,8 +11701,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListVaultMarketShareGiftsItem> createVaultMarketShareSeryGift(String id,) async {
-    final response = await createVaultMarketShareSeryGiftWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultMarketShareSeryGiftRequest] createVaultMarketShareSeryGiftRequest (required):
+  Future<ListVaultMarketShareGiftsItem> createVaultMarketShareSeryGift(String id, CreateVaultMarketShareSeryGiftRequest createVaultMarketShareSeryGiftRequest,) async {
+    final response = await createVaultMarketShareSeryGiftWithHttpInfo(id, createVaultMarketShareSeryGiftRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -11385,10 +11725,15 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketShareSeryOrderWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultMarketShareSeryOrderRequest] createVaultMarketShareSeryOrderRequest (required):
+  Future<Response> createVaultMarketShareSeryOrderWithHttpInfo(String id, CreateVaultMarketShareSeryOrderRequest createVaultMarketShareSeryOrderRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createVaultMarketShareSeryOrderRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketShareSeryOrderRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -11396,14 +11741,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketShareSeryOrderRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -11423,8 +11768,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListVaultMarketShareOrdersItem> createVaultMarketShareSeryOrder(String id,) async {
-    final response = await createVaultMarketShareSeryOrderWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultMarketShareSeryOrderRequest] createVaultMarketShareSeryOrderRequest (required):
+  Future<ListVaultMarketShareOrdersItem> createVaultMarketShareSeryOrder(String id, CreateVaultMarketShareSeryOrderRequest createVaultMarketShareSeryOrderRequest,) async {
+    final response = await createVaultMarketShareSeryOrderWithHttpInfo(id, createVaultMarketShareSeryOrderRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -11445,7 +11792,9 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketShareSeryRecombineWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultMarketShareSeryRecombineRequest] createVaultMarketShareSeryRecombineRequest:
+  Future<Response> createVaultMarketShareSeryRecombineWithHttpInfo(String id, { CreateVaultMarketShareSeryRecombineRequest createVaultMarketShareSeryRecombineRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -11456,14 +11805,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketShareSeryRecombineRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -11483,8 +11832,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateVaultMarketShareSeryRecombineResponse> createVaultMarketShareSeryRecombine(String id,) async {
-    final response = await createVaultMarketShareSeryRecombineWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultMarketShareSeryRecombineRequest] createVaultMarketShareSeryRecombineRequest:
+  Future<CreateVaultMarketShareSeryRecombineResponse> createVaultMarketShareSeryRecombine(String id, { CreateVaultMarketShareSeryRecombineRequest createVaultMarketShareSeryRecombineRequest, }) async {
+    final response = await createVaultMarketShareSeryRecombineWithHttpInfo(id,  createVaultMarketShareSeryRecombineRequest: createVaultMarketShareSeryRecombineRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -11505,10 +11856,15 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketShareSeryRoomWithHttpInfo(String id,) async {
+  ///
+  /// * [BodyRequest] bodyRequest (required):
+  Future<Response> createVaultMarketShareSeryRoomWithHttpInfo(String id, BodyRequest bodyRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (bodyRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: bodyRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -11516,14 +11872,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = bodyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -11543,8 +11899,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateVaultMarketShareSeryRoomResponse> createVaultMarketShareSeryRoom(String id,) async {
-    final response = await createVaultMarketShareSeryRoomWithHttpInfo(id,);
+  ///
+  /// * [BodyRequest] bodyRequest (required):
+  Future<CreateVaultMarketShareSeryRoomResponse> createVaultMarketShareSeryRoom(String id, BodyRequest bodyRequest,) async {
+    final response = await createVaultMarketShareSeryRoomWithHttpInfo(id, bodyRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -11565,10 +11923,15 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketShareSerySubscribeWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultMarketShareSerySubscribeRequest] createVaultMarketShareSerySubscribeRequest (required):
+  Future<Response> createVaultMarketShareSerySubscribeWithHttpInfo(String id, CreateVaultMarketShareSerySubscribeRequest createVaultMarketShareSerySubscribeRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createVaultMarketShareSerySubscribeRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketShareSerySubscribeRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -11576,14 +11939,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketShareSerySubscribeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -11603,8 +11966,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListVaultMarketShareSubscriptionsItem> createVaultMarketShareSerySubscribe(String id,) async {
-    final response = await createVaultMarketShareSerySubscribeWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultMarketShareSerySubscribeRequest] createVaultMarketShareSerySubscribeRequest (required):
+  Future<ListVaultMarketShareSubscriptionsItem> createVaultMarketShareSerySubscribe(String id, CreateVaultMarketShareSerySubscribeRequest createVaultMarketShareSerySubscribeRequest,) async {
+    final response = await createVaultMarketShareSerySubscribeWithHttpInfo(id, createVaultMarketShareSerySubscribeRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -11625,7 +11990,9 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketShareSeryUnwatchWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultMarketShareSeryUnwatchRequest] createVaultMarketShareSeryUnwatchRequest:
+  Future<Response> createVaultMarketShareSeryUnwatchWithHttpInfo(String id, { CreateVaultMarketShareSeryUnwatchRequest createVaultMarketShareSeryUnwatchRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -11636,14 +12003,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketShareSeryUnwatchRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -11663,8 +12030,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateVaultMarketShareSeryWatchResponse> createVaultMarketShareSeryUnwatch(String id,) async {
-    final response = await createVaultMarketShareSeryUnwatchWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultMarketShareSeryUnwatchRequest] createVaultMarketShareSeryUnwatchRequest:
+  Future<CreateVaultMarketShareSeryWatchResponse> createVaultMarketShareSeryUnwatch(String id, { CreateVaultMarketShareSeryUnwatchRequest createVaultMarketShareSeryUnwatchRequest, }) async {
+    final response = await createVaultMarketShareSeryUnwatchWithHttpInfo(id,  createVaultMarketShareSeryUnwatchRequest: createVaultMarketShareSeryUnwatchRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -11685,10 +12054,15 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketShareSeryUpdateWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultMarketShareSeryUpdateRequest] createVaultMarketShareSeryUpdateRequest (required):
+  Future<Response> createVaultMarketShareSeryUpdateWithHttpInfo(String id, CreateVaultMarketShareSeryUpdateRequest createVaultMarketShareSeryUpdateRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createVaultMarketShareSeryUpdateRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketShareSeryUpdateRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -11696,14 +12070,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketShareSeryUpdateRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -11723,8 +12097,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<IdResponse> createVaultMarketShareSeryUpdate(String id,) async {
-    final response = await createVaultMarketShareSeryUpdateWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultMarketShareSeryUpdateRequest] createVaultMarketShareSeryUpdateRequest (required):
+  Future<IdResponse> createVaultMarketShareSeryUpdate(String id, CreateVaultMarketShareSeryUpdateRequest createVaultMarketShareSeryUpdateRequest,) async {
+    final response = await createVaultMarketShareSeryUpdateWithHttpInfo(id, createVaultMarketShareSeryUpdateRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -11745,10 +12121,15 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketShareSeryWatchWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultMarketShareSeryWatchRequest] createVaultMarketShareSeryWatchRequest (required):
+  Future<Response> createVaultMarketShareSeryWatchWithHttpInfo(String id, CreateVaultMarketShareSeryWatchRequest createVaultMarketShareSeryWatchRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createVaultMarketShareSeryWatchRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketShareSeryWatchRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -11756,14 +12137,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketShareSeryWatchRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -11783,8 +12164,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateVaultMarketShareSeryWatchResponse> createVaultMarketShareSeryWatch(String id,) async {
-    final response = await createVaultMarketShareSeryWatchWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultMarketShareSeryWatchRequest] createVaultMarketShareSeryWatchRequest (required):
+  Future<CreateVaultMarketShareSeryWatchResponse> createVaultMarketShareSeryWatch(String id, CreateVaultMarketShareSeryWatchRequest createVaultMarketShareSeryWatchRequest,) async {
+    final response = await createVaultMarketShareSeryWatchWithHttpInfo(id, createVaultMarketShareSeryWatchRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -11925,7 +12308,9 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketShareViewingBookWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultMarketShareViewingBookRequest] createVaultMarketShareViewingBookRequest:
+  Future<Response> createVaultMarketShareViewingBookWithHttpInfo(String id, { CreateVaultMarketShareViewingBookRequest createVaultMarketShareViewingBookRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -11936,14 +12321,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketShareViewingBookRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -11963,8 +12348,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateVaultMarketShareViewingBookResponse> createVaultMarketShareViewingBook(String id,) async {
-    final response = await createVaultMarketShareViewingBookWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultMarketShareViewingBookRequest] createVaultMarketShareViewingBookRequest:
+  Future<CreateVaultMarketShareViewingBookResponse> createVaultMarketShareViewingBook(String id, { CreateVaultMarketShareViewingBookRequest createVaultMarketShareViewingBookRequest, }) async {
+    final response = await createVaultMarketShareViewingBookWithHttpInfo(id,  createVaultMarketShareViewingBookRequest: createVaultMarketShareViewingBookRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -12091,7 +12478,9 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketSupplyBatchLabelWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultMarketSupplyBatchLabelRequest] createVaultMarketSupplyBatchLabelRequest:
+  Future<Response> createVaultMarketSupplyBatchLabelWithHttpInfo(String id, { CreateVaultMarketSupplyBatchLabelRequest createVaultMarketSupplyBatchLabelRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -12102,14 +12491,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketSupplyBatchLabelRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -12129,8 +12518,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetVaultMarketSupplyBatchResponse> createVaultMarketSupplyBatchLabel(String id,) async {
-    final response = await createVaultMarketSupplyBatchLabelWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultMarketSupplyBatchLabelRequest] createVaultMarketSupplyBatchLabelRequest:
+  Future<GetVaultMarketSupplyBatchResponse> createVaultMarketSupplyBatchLabel(String id, { CreateVaultMarketSupplyBatchLabelRequest createVaultMarketSupplyBatchLabelRequest, }) async {
+    final response = await createVaultMarketSupplyBatchLabelWithHttpInfo(id,  createVaultMarketSupplyBatchLabelRequest: createVaultMarketSupplyBatchLabelRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -12207,19 +12598,28 @@ class VaultMarketsApi {
   /// Send inventory items matched to a catalogue variant to the vault as one box: each becomes an inbound vault unit, and the box gets one prepaid inbound label (a PDF to print). Optional: auto-list each unit in the vault book at a share of the mark once stored, and lend when idle. Items that cannot go say why. Crosslisted listings stay live.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createVaultMarketSupplySendWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketSupplySendRequest] createVaultMarketSupplySendRequest (required):
+  Future<Response> createVaultMarketSupplySendWithHttpInfo(CreateVaultMarketSupplySendRequest createVaultMarketSupplySendRequest,) async {
+    // Verify required params are set.
+    if (createVaultMarketSupplySendRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketSupplySendRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/supply/send';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketSupplySendRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -12235,8 +12635,12 @@ class VaultMarketsApi {
   }
 
   /// Send inventory items matched to a catalogue variant to the vault as one box: each becomes an inbound vault unit, and the box gets one prepaid inbound label (a PDF to print). Optional: auto-list each unit in the vault book at a share of the mark once stored, and lend when idle. Items that cannot go say why. Crosslisted listings stay live.
-  Future<CreateVaultMarketSupplySendResponse> createVaultMarketSupplySend() async {
-    final response = await createVaultMarketSupplySendWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketSupplySendRequest] createVaultMarketSupplySendRequest (required):
+  Future<CreateVaultMarketSupplySendResponse> createVaultMarketSupplySend(CreateVaultMarketSupplySendRequest createVaultMarketSupplySendRequest,) async {
+    final response = await createVaultMarketSupplySendWithHttpInfo(createVaultMarketSupplySendRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -12253,19 +12657,28 @@ class VaultMarketsApi {
   /// Send inventory items to the vault: `method: label` (one box on a prepaid label) or `dropoff` at a partner (`partnerId`, from the finder; you get a counter code). Each item can carry its declared value; `insured` insures the box for it.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createVaultMarketSupplySendInWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketSupplySendInRequest] createVaultMarketSupplySendInRequest (required):
+  Future<Response> createVaultMarketSupplySendInWithHttpInfo(CreateVaultMarketSupplySendInRequest createVaultMarketSupplySendInRequest,) async {
+    // Verify required params are set.
+    if (createVaultMarketSupplySendInRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketSupplySendInRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/supply/send-in';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketSupplySendInRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -12281,8 +12694,12 @@ class VaultMarketsApi {
   }
 
   /// Send inventory items to the vault: `method: label` (one box on a prepaid label) or `dropoff` at a partner (`partnerId`, from the finder; you get a counter code). Each item can carry its declared value; `insured` insures the box for it.
-  Future<CreateVaultMarketSupplySendInResponse> createVaultMarketSupplySendIn() async {
-    final response = await createVaultMarketSupplySendInWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketSupplySendInRequest] createVaultMarketSupplySendInRequest (required):
+  Future<CreateVaultMarketSupplySendInResponse> createVaultMarketSupplySendIn(CreateVaultMarketSupplySendInRequest createVaultMarketSupplySendInRequest,) async {
+    final response = await createVaultMarketSupplySendInWithHttpInfo(createVaultMarketSupplySendInRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -12797,19 +13214,28 @@ class VaultMarketsApi {
   /// Issue an insurance or appraisal statement for a day: frozen with the sha256 of its record, sealed in the Crossly audit chain, with a public verify link. preparedFor and policyRef are printed on it and never shown on verify. Moves no money.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createVaultMarketValuationStatementWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketValuationStatementRequest] createVaultMarketValuationStatementRequest (required):
+  Future<Response> createVaultMarketValuationStatementWithHttpInfo(CreateVaultMarketValuationStatementRequest createVaultMarketValuationStatementRequest,) async {
+    // Verify required params are set.
+    if (createVaultMarketValuationStatementRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultMarketValuationStatementRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/valuation-statements';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketValuationStatementRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -12825,8 +13251,12 @@ class VaultMarketsApi {
   }
 
   /// Issue an insurance or appraisal statement for a day: frozen with the sha256 of its record, sealed in the Crossly audit chain, with a public verify link. preparedFor and policyRef are printed on it and never shown on verify. Moves no money.
-  Future<CreateVaultMarketValuationStatementResponse> createVaultMarketValuationStatement() async {
-    final response = await createVaultMarketValuationStatementWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketValuationStatementRequest] createVaultMarketValuationStatementRequest (required):
+  Future<CreateVaultMarketValuationStatementResponse> createVaultMarketValuationStatement(CreateVaultMarketValuationStatementRequest createVaultMarketValuationStatementRequest,) async {
+    final response = await createVaultMarketValuationStatementWithHttpInfo(createVaultMarketValuationStatementRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -12889,19 +13319,25 @@ class VaultMarketsApi {
   /// Mint a widget token for one phone (`deviceName`, `installId`); minting again with the same pair replaces that phone token. The token reads the widget summary and nothing else, and is returned once. At most five phones.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createVaultMarketWidgetTokenWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketWidgetTokenRequest] createVaultMarketWidgetTokenRequest:
+  Future<Response> createVaultMarketWidgetTokenWithHttpInfo({ CreateVaultMarketWidgetTokenRequest createVaultMarketWidgetTokenRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/widget/tokens';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultMarketWidgetTokenRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -12917,8 +13353,12 @@ class VaultMarketsApi {
   }
 
   /// Mint a widget token for one phone (`deviceName`, `installId`); minting again with the same pair replaces that phone token. The token reads the widget summary and nothing else, and is returned once. At most five phones.
-  Future<CreateVaultMarketWidgetTokenResponse> createVaultMarketWidgetToken() async {
-    final response = await createVaultMarketWidgetTokenWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultMarketWidgetTokenRequest] createVaultMarketWidgetTokenRequest:
+  Future<CreateVaultMarketWidgetTokenResponse> createVaultMarketWidgetToken({ CreateVaultMarketWidgetTokenRequest createVaultMarketWidgetTokenRequest, }) async {
+    final response = await createVaultMarketWidgetTokenWithHttpInfo( createVaultMarketWidgetTokenRequest: createVaultMarketWidgetTokenRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -12939,7 +13379,9 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultReceiptTokenConfirmWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultReceiptTokenConfirmRequest] createVaultReceiptTokenConfirmRequest:
+  Future<Response> createVaultReceiptTokenConfirmWithHttpInfo(String id, { CreateVaultReceiptTokenConfirmRequest createVaultReceiptTokenConfirmRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -12950,14 +13392,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultReceiptTokenConfirmRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -12977,8 +13419,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateVaultReceiptTokenConfirmResponse> createVaultReceiptTokenConfirm(String id,) async {
-    final response = await createVaultReceiptTokenConfirmWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultReceiptTokenConfirmRequest] createVaultReceiptTokenConfirmRequest:
+  Future<CreateVaultReceiptTokenConfirmResponse> createVaultReceiptTokenConfirm(String id, { CreateVaultReceiptTokenConfirmRequest createVaultReceiptTokenConfirmRequest, }) async {
+    final response = await createVaultReceiptTokenConfirmWithHttpInfo(id,  createVaultReceiptTokenConfirmRequest: createVaultReceiptTokenConfirmRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -12995,19 +13439,28 @@ class VaultMarketsApi {
   /// Send one unit (`vaultItemId`) warehouse receipt to one of your verified Solana wallets (`wallet`) as a token, accepting the current terms (`acceptTerms`). Returns a base64 transaction already signed by the new mint and the receipts authority: your wallet pays the rent and must sign and send it within about two minutes, then call confirm. Nothing is minted until it does. Needs a verified ID; the unit must be stored, unpledged, not lent and not for sale.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createVaultReceiptTokenExportWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultReceiptTokenExportRequest] createVaultReceiptTokenExportRequest (required):
+  Future<Response> createVaultReceiptTokenExportWithHttpInfo(CreateVaultReceiptTokenExportRequest createVaultReceiptTokenExportRequest,) async {
+    // Verify required params are set.
+    if (createVaultReceiptTokenExportRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultReceiptTokenExportRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault/receipt-tokens/export';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultReceiptTokenExportRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -13023,8 +13476,12 @@ class VaultMarketsApi {
   }
 
   /// Send one unit (`vaultItemId`) warehouse receipt to one of your verified Solana wallets (`wallet`) as a token, accepting the current terms (`acceptTerms`). Returns a base64 transaction already signed by the new mint and the receipts authority: your wallet pays the rent and must sign and send it within about two minutes, then call confirm. Nothing is minted until it does. Needs a verified ID; the unit must be stored, unpledged, not lent and not for sale.
-  Future<CreateVaultReceiptTokenExportResponse> createVaultReceiptTokenExport() async {
-    final response = await createVaultReceiptTokenExportWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultReceiptTokenExportRequest] createVaultReceiptTokenExportRequest (required):
+  Future<CreateVaultReceiptTokenExportResponse> createVaultReceiptTokenExport(CreateVaultReceiptTokenExportRequest createVaultReceiptTokenExportRequest,) async {
+    final response = await createVaultReceiptTokenExportWithHttpInfo(createVaultReceiptTokenExportRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -13045,10 +13502,15 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultReceiptTokenRedeemWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultReceiptTokenRedeemRequest] createVaultReceiptTokenRedeemRequest (required):
+  Future<Response> createVaultReceiptTokenRedeemWithHttpInfo(String id, CreateVaultReceiptTokenRedeemRequest createVaultReceiptTokenRedeemRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createVaultReceiptTokenRedeemRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultReceiptTokenRedeemRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -13056,14 +13518,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultReceiptTokenRedeemRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -13083,8 +13545,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateVaultReceiptTokenRedeemResponse> createVaultReceiptTokenRedeem(String id,) async {
-    final response = await createVaultReceiptTokenRedeemWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultReceiptTokenRedeemRequest] createVaultReceiptTokenRedeemRequest (required):
+  Future<CreateVaultReceiptTokenRedeemResponse> createVaultReceiptTokenRedeem(String id, CreateVaultReceiptTokenRedeemRequest createVaultReceiptTokenRedeemRequest,) async {
+    final response = await createVaultReceiptTokenRedeemWithHttpInfo(id, createVaultReceiptTokenRedeemRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -13105,7 +13569,9 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultReceiptTokenRedeemConfirmWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVaultReceiptTokenConfirmRequest] createVaultReceiptTokenConfirmRequest:
+  Future<Response> createVaultReceiptTokenRedeemConfirmWithHttpInfo(String id, { CreateVaultReceiptTokenConfirmRequest createVaultReceiptTokenConfirmRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -13116,14 +13582,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultReceiptTokenConfirmRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -13143,8 +13609,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateVaultReceiptTokenRedeemConfirmResponse> createVaultReceiptTokenRedeemConfirm(String id,) async {
-    final response = await createVaultReceiptTokenRedeemConfirmWithHttpInfo(id,);
+  ///
+  /// * [CreateVaultReceiptTokenConfirmRequest] createVaultReceiptTokenConfirmRequest:
+  Future<CreateVaultReceiptTokenRedeemConfirmResponse> createVaultReceiptTokenRedeemConfirm(String id, { CreateVaultReceiptTokenConfirmRequest createVaultReceiptTokenConfirmRequest, }) async {
+    final response = await createVaultReceiptTokenRedeemConfirmWithHttpInfo(id,  createVaultReceiptTokenConfirmRequest: createVaultReceiptTokenConfirmRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -13161,19 +13629,28 @@ class VaultMarketsApi {
   /// Put one of your verified Solana wallets (`wallet`) on the receipt-token allow-list so it can hold and receive receipt tokens. Returns a base64 transaction already signed by the receipts authority: the wallet pays the small rent (about 0.001 SOL) and must sign and send it within about two minutes. Needs a verified ID and a wallet that passes the sanctions screen.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createVaultReceiptTokenWalletAllowWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultReceiptTokenRedeemRequest] createVaultReceiptTokenRedeemRequest (required):
+  Future<Response> createVaultReceiptTokenWalletAllowWithHttpInfo(CreateVaultReceiptTokenRedeemRequest createVaultReceiptTokenRedeemRequest,) async {
+    // Verify required params are set.
+    if (createVaultReceiptTokenRedeemRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVaultReceiptTokenRedeemRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault/receipt-tokens/wallets/allow';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVaultReceiptTokenRedeemRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -13189,8 +13666,12 @@ class VaultMarketsApi {
   }
 
   /// Put one of your verified Solana wallets (`wallet`) on the receipt-token allow-list so it can hold and receive receipt tokens. Returns a base64 transaction already signed by the receipts authority: the wallet pays the small rent (about 0.001 SOL) and must sign and send it within about two minutes. Needs a verified ID and a wallet that passes the sanctions screen.
-  Future<CreateVaultReceiptTokenWalletAllowResponse> createVaultReceiptTokenWalletAllow() async {
-    final response = await createVaultReceiptTokenWalletAllowWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateVaultReceiptTokenRedeemRequest] createVaultReceiptTokenRedeemRequest (required):
+  Future<CreateVaultReceiptTokenWalletAllowResponse> createVaultReceiptTokenWalletAllow(CreateVaultReceiptTokenRedeemRequest createVaultReceiptTokenRedeemRequest,) async {
+    final response = await createVaultReceiptTokenWalletAllowWithHttpInfo(createVaultReceiptTokenRedeemRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -17564,10 +18045,17 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<Response> getVaultMarketIndexFeedFundingWithHttpInfo(String slug,) async {
+  ///
+  /// * [num] premiumBps (required):
+  ///
+  /// * [num] interestBps:
+  Future<Response> getVaultMarketIndexFeedFundingWithHttpInfo(String slug, num premiumBps, { num interestBps, }) async {
     // Verify required params are set.
     if (slug == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
+    }
+    if (premiumBps == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: premiumBps');
     }
 
     // ignore: prefer_const_declarations
@@ -17580,6 +18068,11 @@ class VaultMarketsApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'premiumBps', premiumBps));
+    if (interestBps != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'interestBps', interestBps));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -17602,8 +18095,12 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<GetVaultMarketIndexFeedFundingResponse> getVaultMarketIndexFeedFunding(String slug,) async {
-    final response = await getVaultMarketIndexFeedFundingWithHttpInfo(slug,);
+  ///
+  /// * [num] premiumBps (required):
+  ///
+  /// * [num] interestBps:
+  Future<GetVaultMarketIndexFeedFundingResponse> getVaultMarketIndexFeedFunding(String slug, num premiumBps, { num interestBps, }) async {
+    final response = await getVaultMarketIndexFeedFundingWithHttpInfo(slug, premiumBps,  interestBps: interestBps, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -17624,7 +18121,9 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<Response> getVaultMarketIndexFeedSettlementWithHttpInfo(String slug,) async {
+  ///
+  /// * [num] days:
+  Future<Response> getVaultMarketIndexFeedSettlementWithHttpInfo(String slug, { num days, }) async {
     // Verify required params are set.
     if (slug == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
@@ -17640,6 +18139,10 @@ class VaultMarketsApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (days != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'days', days));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -17662,8 +18165,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<GetVaultMarketIndexFeedSettlementResponse> getVaultMarketIndexFeedSettlement(String slug,) async {
-    final response = await getVaultMarketIndexFeedSettlementWithHttpInfo(slug,);
+  ///
+  /// * [num] days:
+  Future<GetVaultMarketIndexFeedSettlementResponse> getVaultMarketIndexFeedSettlement(String slug, { num days, }) async {
+    final response = await getVaultMarketIndexFeedSettlementWithHttpInfo(slug,  days: days, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -21893,7 +22398,16 @@ class VaultMarketsApi {
   /// A server-sent event stream for up to 50 markets (`markets`=id,id): `ready`, then `pm_depth`, `pm_trades`, `pm_probability`, `pm_status` and `pm_settlement`, each carrying its marketId.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getVaultMarketPredictionStreamWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] markets (required):
+  Future<Response> getVaultMarketPredictionStreamWithHttpInfo(String markets,) async {
+    // Verify required params are set.
+    if (markets == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: markets');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/predictions/stream';
 
@@ -21903,6 +22417,8 @@ class VaultMarketsApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'markets', markets));
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -21921,8 +22437,12 @@ class VaultMarketsApi {
   }
 
   /// A server-sent event stream for up to 50 markets (`markets`=id,id): `ready`, then `pm_depth`, `pm_trades`, `pm_probability`, `pm_status` and `pm_settlement`, each carrying its marketId.
-  Future<String> getVaultMarketPredictionStream() async {
-    final response = await getVaultMarketPredictionStreamWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] markets (required):
+  Future<String> getVaultMarketPredictionStream(String markets,) async {
+    final response = await getVaultMarketPredictionStreamWithHttpInfo(markets,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -22335,7 +22855,16 @@ class VaultMarketsApi {
   /// A long-lived text/event-stream for a book key: `snapshot` first, then `depth`, `trades`, `mark` and `halt` events as they change.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getVaultMarketProStreamWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] bookKey (required):
+  Future<Response> getVaultMarketProStreamWithHttpInfo(String bookKey,) async {
+    // Verify required params are set.
+    if (bookKey == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: bookKey');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/pro/stream';
 
@@ -22345,6 +22874,8 @@ class VaultMarketsApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'bookKey', bookKey));
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -22363,8 +22894,12 @@ class VaultMarketsApi {
   }
 
   /// A long-lived text/event-stream for a book key: `snapshot` first, then `depth`, `trades`, `mark` and `halt` events as they change.
-  Future<String> getVaultMarketProStream() async {
-    final response = await getVaultMarketProStreamWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] bookKey (required):
+  Future<String> getVaultMarketProStream(String bookKey,) async {
+    final response = await getVaultMarketProStreamWithHttpInfo(bookKey,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -27401,7 +27936,13 @@ class VaultMarketsApi {
   /// Your Grade to Vault flows, newest first, each brought up to date: its step, the grading submission, the unit, the grade, the market for it, and the ask once listed. `live=1` for those still going.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listVaultMarketGradeToVaultWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] live:
+  Future<Response> listVaultMarketGradeToVaultWithHttpInfo({ String live, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/grade-to-vault';
 
@@ -27411,6 +27952,10 @@ class VaultMarketsApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (live != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'live', live));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -27429,8 +27974,12 @@ class VaultMarketsApi {
   }
 
   /// Your Grade to Vault flows, newest first, each brought up to date: its step, the grading submission, the unit, the grade, the market for it, and the ask once listed. `live=1` for those still going.
-  Future<ListVaultMarketGradeToVaultResponse> listVaultMarketGradeToVault() async {
-    final response = await listVaultMarketGradeToVaultWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] live:
+  Future<ListVaultMarketGradeToVaultResponse> listVaultMarketGradeToVault({ String live, }) async {
+    final response = await listVaultMarketGradeToVaultWithHttpInfo( live: live, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -27534,6 +28083,52 @@ class VaultMarketsApi {
     
     }
     return Future<ListVaultMarketHallLendersResponse>.value();
+  }
+
+  /// Your vault holdings a live show or a drop can sell straight from the vault: each unit with what it is worth (`valueCents`, `valueSource`), the Crossly listing of its inventory item (`platformListingId`, `listingId`, `priceCents`) and, when it cannot go on the block yet, why (`blocked`: not_sent_in | not_on_shelf | no_crossly_listing). Put one in a lineup with PUT /api/v1/live-streams/:id/lineup `fromVault`, or POST /api/v1/live-streams/next/lineup.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> listVaultMarketHoldingSellSourcesWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/vault-markets/holdings/sell-sources';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Your vault holdings a live show or a drop can sell straight from the vault: each unit with what it is worth (`valueCents`, `valueSource`), the Crossly listing of its inventory item (`platformListingId`, `listingId`, `priceCents`) and, when it cannot go on the block yet, why (`blocked`: not_sent_in | not_on_shelf | no_crossly_listing). Put one in a lineup with PUT /api/v1/live-streams/:id/lineup `fromVault`, or POST /api/v1/live-streams/next/lineup.
+  Future<ListVaultMarketHoldingSellSourcesResponse> listVaultMarketHoldingSellSources() async {
+    final response = await listVaultMarketHoldingSellSourcesWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListVaultMarketHoldingSellSourcesResponse',) as ListVaultMarketHoldingSellSourcesResponse;
+    
+    }
+    return Future<ListVaultMarketHoldingSellSourcesResponse>.value();
   }
 
   /// Everything you own in the Crossly vault, newest activity first: each unit with its status (inbound, stored, listed, withdraw_requested…) and situation (lent, pledged, in_grading…), what it is worth (`valueCents` with `valueSource` mark | last_sale | declared | none), declared and insured value, storage owed, its open ask, the deposit toggles when you sent it in, and what you may do with it now (`actions`). Units sold or shipped home in the last 90 days have `past: true`. `meta` carries the totals (units, value, declared, insured, storage owed), your recent boxes and their labels, the ship-home prices and the lending gate.
@@ -29937,7 +30532,15 @@ class VaultMarketsApi {
   /// Vault drop-off partners near a `postalCode`, optionally offering a `service`: address, hours and services.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listVaultMarketPartnerFinderWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] postalCode:
+  ///
+  /// * [String] service:
+  Future<Response> listVaultMarketPartnerFinderWithHttpInfo({ String postalCode, String service, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/partners/finder';
 
@@ -29947,6 +30550,13 @@ class VaultMarketsApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (postalCode != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'postalCode', postalCode));
+    }
+    if (service != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'service', service));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -29965,8 +30575,14 @@ class VaultMarketsApi {
   }
 
   /// Vault drop-off partners near a `postalCode`, optionally offering a `service`: address, hours and services.
-  Future<ListVaultMarketPartnerFinderResponse> listVaultMarketPartnerFinder() async {
-    final response = await listVaultMarketPartnerFinderWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] postalCode:
+  ///
+  /// * [String] service:
+  Future<ListVaultMarketPartnerFinderResponse> listVaultMarketPartnerFinder({ String postalCode, String service, }) async {
+    final response = await listVaultMarketPartnerFinderWithHttpInfo( postalCode: postalCode, service: service, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -32395,7 +33011,13 @@ class VaultMarketsApi {
   /// What each item's declared value starts at, by your insurance rule (market, cost or price). `inventoryItemIds` comma-separated.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listVaultMarketSupplyDeclaredValuesWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] inventoryItemIds:
+  Future<Response> listVaultMarketSupplyDeclaredValuesWithHttpInfo({ String inventoryItemIds, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/supply/declared-values';
 
@@ -32405,6 +33027,10 @@ class VaultMarketsApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (inventoryItemIds != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'inventoryItemIds', inventoryItemIds));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -32423,8 +33049,12 @@ class VaultMarketsApi {
   }
 
   /// What each item's declared value starts at, by your insurance rule (market, cost or price). `inventoryItemIds` comma-separated.
-  Future<ListVaultMarketSupplyDeclaredValuesResponse> listVaultMarketSupplyDeclaredValues() async {
-    final response = await listVaultMarketSupplyDeclaredValuesWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] inventoryItemIds:
+  Future<ListVaultMarketSupplyDeclaredValuesResponse> listVaultMarketSupplyDeclaredValues({ String inventoryItemIds, }) async {
+    final response = await listVaultMarketSupplyDeclaredValuesWithHttpInfo( inventoryItemIds: inventoryItemIds, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -32441,7 +33071,13 @@ class VaultMarketsApi {
   /// Your units sent to the vault, newest first, each with its state and its key's Instant Exit line (\"Instant Exit now: $X (N% of mark)\" or \"No market yet\"). Filter with `inventoryItemIds` (comma-separated).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listVaultMarketSupplyDepositsWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] inventoryItemIds:
+  Future<Response> listVaultMarketSupplyDepositsWithHttpInfo({ String inventoryItemIds, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/supply/deposits';
 
@@ -32451,6 +33087,10 @@ class VaultMarketsApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (inventoryItemIds != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'inventoryItemIds', inventoryItemIds));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -32469,8 +33109,12 @@ class VaultMarketsApi {
   }
 
   /// Your units sent to the vault, newest first, each with its state and its key's Instant Exit line (\"Instant Exit now: $X (N% of mark)\" or \"No market yet\"). Filter with `inventoryItemIds` (comma-separated).
-  Future<ListVaultMarketSupplyDepositsResponse> listVaultMarketSupplyDeposits() async {
-    final response = await listVaultMarketSupplyDepositsWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] inventoryItemIds:
+  Future<ListVaultMarketSupplyDepositsResponse> listVaultMarketSupplyDeposits({ String inventoryItemIds, }) async {
+    final response = await listVaultMarketSupplyDepositsWithHttpInfo( inventoryItemIds: inventoryItemIds, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -32487,7 +33131,15 @@ class VaultMarketsApi {
   /// Can these inventory items (`inventoryItemIds`, comma-separated, or every item linked to `listingId`) be sent to the vault now? Each says why not.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listVaultMarketSupplyEligibilityWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] inventoryItemIds:
+  ///
+  /// * [String] listingId:
+  Future<Response> listVaultMarketSupplyEligibilityWithHttpInfo({ String inventoryItemIds, String listingId, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/supply/eligibility';
 
@@ -32497,6 +33149,13 @@ class VaultMarketsApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (inventoryItemIds != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'inventoryItemIds', inventoryItemIds));
+    }
+    if (listingId != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'listingId', listingId));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -32515,8 +33174,14 @@ class VaultMarketsApi {
   }
 
   /// Can these inventory items (`inventoryItemIds`, comma-separated, or every item linked to `listingId`) be sent to the vault now? Each says why not.
-  Future<ListVaultMarketSupplyEligibilityResponse> listVaultMarketSupplyEligibility() async {
-    final response = await listVaultMarketSupplyEligibilityWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] inventoryItemIds:
+  ///
+  /// * [String] listingId:
+  Future<ListVaultMarketSupplyEligibilityResponse> listVaultMarketSupplyEligibility({ String inventoryItemIds, String listingId, }) async {
+    final response = await listVaultMarketSupplyEligibilityWithHttpInfo( inventoryItemIds: inventoryItemIds, listingId: listingId, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -33177,19 +33842,28 @@ class VaultMarketsApi {
   /// Set up or change Auto-buy with payouts: `shareBps` (1–50%) and the whole want list in order, each with an optional `maxPriceCents` (fee included).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateVaultMarketAutoBuyWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateVaultMarketAutoBuyRequest] updateVaultMarketAutoBuyRequest (required):
+  Future<Response> updateVaultMarketAutoBuyWithHttpInfo(UpdateVaultMarketAutoBuyRequest updateVaultMarketAutoBuyRequest,) async {
+    // Verify required params are set.
+    if (updateVaultMarketAutoBuyRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateVaultMarketAutoBuyRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/auto-buy';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateVaultMarketAutoBuyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -33205,8 +33879,12 @@ class VaultMarketsApi {
   }
 
   /// Set up or change Auto-buy with payouts: `shareBps` (1–50%) and the whole want list in order, each with an optional `maxPriceCents` (fee included).
-  Future<UpdateVaultMarketAutoBuyResponse> updateVaultMarketAutoBuy() async {
-    final response = await updateVaultMarketAutoBuyWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateVaultMarketAutoBuyRequest] updateVaultMarketAutoBuyRequest (required):
+  Future<UpdateVaultMarketAutoBuyResponse> updateVaultMarketAutoBuy(UpdateVaultMarketAutoBuyRequest updateVaultMarketAutoBuyRequest,) async {
+    final response = await updateVaultMarketAutoBuyWithHttpInfo(updateVaultMarketAutoBuyRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -33227,10 +33905,15 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] orderId (required):
-  Future<Response> updateVaultMarketBlockAllocationWithHttpInfo(String orderId,) async {
+  ///
+  /// * [UpdateVaultMarketBlockAllocationRequest] updateVaultMarketBlockAllocationRequest (required):
+  Future<Response> updateVaultMarketBlockAllocationWithHttpInfo(String orderId, UpdateVaultMarketBlockAllocationRequest updateVaultMarketBlockAllocationRequest,) async {
     // Verify required params are set.
     if (orderId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: orderId');
+    }
+    if (updateVaultMarketBlockAllocationRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateVaultMarketBlockAllocationRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -33238,14 +33921,14 @@ class VaultMarketsApi {
       .replaceAll('{orderId}', orderId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateVaultMarketBlockAllocationRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -33265,8 +33948,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] orderId (required):
-  Future<ListVaultMarketBlocksItem> updateVaultMarketBlockAllocation(String orderId,) async {
-    final response = await updateVaultMarketBlockAllocationWithHttpInfo(orderId,);
+  ///
+  /// * [UpdateVaultMarketBlockAllocationRequest] updateVaultMarketBlockAllocationRequest (required):
+  Future<ListVaultMarketBlocksItem> updateVaultMarketBlockAllocation(String orderId, UpdateVaultMarketBlockAllocationRequest updateVaultMarketBlockAllocationRequest,) async {
+    final response = await updateVaultMarketBlockAllocationWithHttpInfo(orderId, updateVaultMarketBlockAllocationRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -33441,7 +34126,9 @@ class VaultMarketsApi {
   /// * [String] id (required):
   ///
   /// * [String] memberId (required):
-  Future<Response> updateVaultMarketEntityMemberWithHttpInfo(String id, String memberId,) async {
+  ///
+  /// * [UpdateVaultMarketEntityMemberRequest] updateVaultMarketEntityMemberRequest:
+  Future<Response> updateVaultMarketEntityMemberWithHttpInfo(String id, String memberId, { UpdateVaultMarketEntityMemberRequest updateVaultMarketEntityMemberRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -33456,14 +34143,14 @@ class VaultMarketsApi {
       .replaceAll('{memberId}', memberId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateVaultMarketEntityMemberRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -33485,8 +34172,10 @@ class VaultMarketsApi {
   /// * [String] id (required):
   ///
   /// * [String] memberId (required):
-  Future<GetVaultMarketEntityByIdResponse> updateVaultMarketEntityMember(String id, String memberId,) async {
-    final response = await updateVaultMarketEntityMemberWithHttpInfo(id, memberId,);
+  ///
+  /// * [UpdateVaultMarketEntityMemberRequest] updateVaultMarketEntityMemberRequest:
+  Future<GetVaultMarketEntityByIdResponse> updateVaultMarketEntityMember(String id, String memberId, { UpdateVaultMarketEntityMemberRequest updateVaultMarketEntityMemberRequest, }) async {
+    final response = await updateVaultMarketEntityMemberWithHttpInfo(id, memberId,  updateVaultMarketEntityMemberRequest: updateVaultMarketEntityMemberRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -33509,13 +34198,18 @@ class VaultMarketsApi {
   /// * [String] id (required):
   ///
   /// * [String] subId (required):
-  Future<Response> updateVaultMarketEntitySubaccountLimitWithHttpInfo(String id, String subId,) async {
+  ///
+  /// * [UpdateVaultMarketEntitySubaccountLimitRequest] updateVaultMarketEntitySubaccountLimitRequest (required):
+  Future<Response> updateVaultMarketEntitySubaccountLimitWithHttpInfo(String id, String subId, UpdateVaultMarketEntitySubaccountLimitRequest updateVaultMarketEntitySubaccountLimitRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
     }
     if (subId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: subId');
+    }
+    if (updateVaultMarketEntitySubaccountLimitRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateVaultMarketEntitySubaccountLimitRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -33524,14 +34218,14 @@ class VaultMarketsApi {
       .replaceAll('{subId}', subId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateVaultMarketEntitySubaccountLimitRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -33553,8 +34247,10 @@ class VaultMarketsApi {
   /// * [String] id (required):
   ///
   /// * [String] subId (required):
-  Future<GetVaultMarketEntityByIdResponse> updateVaultMarketEntitySubaccountLimit(String id, String subId,) async {
-    final response = await updateVaultMarketEntitySubaccountLimitWithHttpInfo(id, subId,);
+  ///
+  /// * [UpdateVaultMarketEntitySubaccountLimitRequest] updateVaultMarketEntitySubaccountLimitRequest (required):
+  Future<GetVaultMarketEntityByIdResponse> updateVaultMarketEntitySubaccountLimit(String id, String subId, UpdateVaultMarketEntitySubaccountLimitRequest updateVaultMarketEntitySubaccountLimitRequest,) async {
+    final response = await updateVaultMarketEntitySubaccountLimitWithHttpInfo(id, subId, updateVaultMarketEntitySubaccountLimitRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -33575,10 +34271,15 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateVaultMarketEntityUsdElectionWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateVaultMarketEntityUsdElectionRequest] updateVaultMarketEntityUsdElectionRequest (required):
+  Future<Response> updateVaultMarketEntityUsdElectionWithHttpInfo(String id, UpdateVaultMarketEntityUsdElectionRequest updateVaultMarketEntityUsdElectionRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updateVaultMarketEntityUsdElectionRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateVaultMarketEntityUsdElectionRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -33586,14 +34287,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateVaultMarketEntityUsdElectionRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -33613,8 +34314,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetVaultMarketEntityByIdResponse> updateVaultMarketEntityUsdElection(String id,) async {
-    final response = await updateVaultMarketEntityUsdElectionWithHttpInfo(id,);
+  ///
+  /// * [UpdateVaultMarketEntityUsdElectionRequest] updateVaultMarketEntityUsdElectionRequest (required):
+  Future<GetVaultMarketEntityByIdResponse> updateVaultMarketEntityUsdElection(String id, UpdateVaultMarketEntityUsdElectionRequest updateVaultMarketEntityUsdElectionRequest,) async {
+    final response = await updateVaultMarketEntityUsdElectionWithHttpInfo(id, updateVaultMarketEntityUsdElectionRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -33847,10 +34550,15 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] inventoryItemId (required):
-  Future<Response> updateVaultMarketItemSellFromWithHttpInfo(String inventoryItemId,) async {
+  ///
+  /// * [UpdateVaultMarketItemSellFromRequest] updateVaultMarketItemSellFromRequest (required):
+  Future<Response> updateVaultMarketItemSellFromWithHttpInfo(String inventoryItemId, UpdateVaultMarketItemSellFromRequest updateVaultMarketItemSellFromRequest,) async {
     // Verify required params are set.
     if (inventoryItemId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: inventoryItemId');
+    }
+    if (updateVaultMarketItemSellFromRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateVaultMarketItemSellFromRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -33858,14 +34566,14 @@ class VaultMarketsApi {
       .replaceAll('{inventoryItemId}', inventoryItemId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateVaultMarketItemSellFromRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -33885,8 +34593,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] inventoryItemId (required):
-  Future<GetVaultMarketItemLocationResponse> updateVaultMarketItemSellFrom(String inventoryItemId,) async {
-    final response = await updateVaultMarketItemSellFromWithHttpInfo(inventoryItemId,);
+  ///
+  /// * [UpdateVaultMarketItemSellFromRequest] updateVaultMarketItemSellFromRequest (required):
+  Future<GetVaultMarketItemLocationResponse> updateVaultMarketItemSellFrom(String inventoryItemId, UpdateVaultMarketItemSellFromRequest updateVaultMarketItemSellFromRequest,) async {
+    final response = await updateVaultMarketItemSellFromWithHttpInfo(inventoryItemId, updateVaultMarketItemSellFromRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -34179,19 +34889,25 @@ class VaultMarketsApi {
   /// Your drop-off partnership's finder profile: postal code, opening hours, services and whether you are listed.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateVaultMarketPartnerMeWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateVaultMarketPartnerMeRequest] updateVaultMarketPartnerMeRequest:
+  Future<Response> updateVaultMarketPartnerMeWithHttpInfo({ UpdateVaultMarketPartnerMeRequest updateVaultMarketPartnerMeRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/partners/me';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateVaultMarketPartnerMeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -34207,8 +34923,12 @@ class VaultMarketsApi {
   }
 
   /// Your drop-off partnership's finder profile: postal code, opening hours, services and whether you are listed.
-  Future<UpdateVaultMarketPartnerMeResponse> updateVaultMarketPartnerMe() async {
-    final response = await updateVaultMarketPartnerMeWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateVaultMarketPartnerMeRequest] updateVaultMarketPartnerMeRequest:
+  Future<UpdateVaultMarketPartnerMeResponse> updateVaultMarketPartnerMe({ UpdateVaultMarketPartnerMeRequest updateVaultMarketPartnerMeRequest, }) async {
+    final response = await updateVaultMarketPartnerMeWithHttpInfo( updateVaultMarketPartnerMeRequest: updateVaultMarketPartnerMeRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -34663,19 +35383,25 @@ class VaultMarketsApi {
   /// Change your vault defaults; send only the fields you change.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateVaultMarketSettingWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateVaultMarketSettingRequest] updateVaultMarketSettingRequest:
+  Future<Response> updateVaultMarketSettingWithHttpInfo({ UpdateVaultMarketSettingRequest updateVaultMarketSettingRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/settings';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateVaultMarketSettingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -34691,8 +35417,12 @@ class VaultMarketsApi {
   }
 
   /// Change your vault defaults; send only the fields you change.
-  Future<GetVaultMarketSettingResponse> updateVaultMarketSetting() async {
-    final response = await updateVaultMarketSettingWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateVaultMarketSettingRequest] updateVaultMarketSettingRequest:
+  Future<GetVaultMarketSettingResponse> updateVaultMarketSetting({ UpdateVaultMarketSettingRequest updateVaultMarketSettingRequest, }) async {
+    final response = await updateVaultMarketSettingWithHttpInfo( updateVaultMarketSettingRequest: updateVaultMarketSettingRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -34773,10 +35503,15 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateVaultMarketSupplyDepositWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateVaultMarketSupplyDepositRequest] updateVaultMarketSupplyDepositRequest (required):
+  Future<Response> updateVaultMarketSupplyDepositWithHttpInfo(String id, UpdateVaultMarketSupplyDepositRequest updateVaultMarketSupplyDepositRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updateVaultMarketSupplyDepositRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateVaultMarketSupplyDepositRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -34784,14 +35519,14 @@ class VaultMarketsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateVaultMarketSupplyDepositRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -34811,8 +35546,10 @@ class VaultMarketsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<UpdateVaultMarketSupplyDepositResponse> updateVaultMarketSupplyDeposit(String id,) async {
-    final response = await updateVaultMarketSupplyDepositWithHttpInfo(id,);
+  ///
+  /// * [UpdateVaultMarketSupplyDepositRequest] updateVaultMarketSupplyDepositRequest (required):
+  Future<UpdateVaultMarketSupplyDepositResponse> updateVaultMarketSupplyDeposit(String id, UpdateVaultMarketSupplyDepositRequest updateVaultMarketSupplyDepositRequest,) async {
+    final response = await updateVaultMarketSupplyDepositWithHttpInfo(id, updateVaultMarketSupplyDepositRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

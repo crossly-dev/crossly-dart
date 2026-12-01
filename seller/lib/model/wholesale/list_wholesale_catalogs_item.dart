@@ -22,17 +22,17 @@ class ListWholesaleCatalogsItem {
     @required this.createdAt,
     @required this.updatedAt,
     this.description,
-    this.listedAt,
     @required this.slug,
     this.storefrontId,
+    this.listedAt,
     this.minOrderQuantity,
     @required this.sellerUserId,
+    @required this.visibility,
     this.coverImageUrl,
     this.minOrderCents,
     @required this.listed,
-    @required this.visibility,
-    this.returnPresetId,
     this.shippingPresetId,
+    this.returnPresetId,
     this.paymentPresetId,
     @required this.autoApprove,
     @required this.requiresBusinessVerification,
@@ -67,15 +67,17 @@ class ListWholesaleCatalogsItem {
 
   String description;
 
-  DateTime listedAt;
-
   String slug;
 
   String storefrontId;
 
+  DateTime listedAt;
+
   num minOrderQuantity;
 
   String sellerUserId;
+
+  String visibility;
 
   String coverImageUrl;
 
@@ -83,11 +85,9 @@ class ListWholesaleCatalogsItem {
 
   bool listed;
 
-  String visibility;
+  String shippingPresetId;
 
   String returnPresetId;
-
-  String shippingPresetId;
 
   String paymentPresetId;
 
@@ -128,17 +128,17 @@ class ListWholesaleCatalogsItem {
      other.createdAt == createdAt &&
      other.updatedAt == updatedAt &&
      other.description == description &&
-     other.listedAt == listedAt &&
      other.slug == slug &&
      other.storefrontId == storefrontId &&
+     other.listedAt == listedAt &&
      other.minOrderQuantity == minOrderQuantity &&
      other.sellerUserId == sellerUserId &&
+     other.visibility == visibility &&
      other.coverImageUrl == coverImageUrl &&
      other.minOrderCents == minOrderCents &&
      other.listed == listed &&
-     other.visibility == visibility &&
-     other.returnPresetId == returnPresetId &&
      other.shippingPresetId == shippingPresetId &&
+     other.returnPresetId == returnPresetId &&
      other.paymentPresetId == paymentPresetId &&
      other.autoApprove == autoApprove &&
      other.requiresBusinessVerification == requiresBusinessVerification &&
@@ -166,17 +166,17 @@ class ListWholesaleCatalogsItem {
     (createdAt == null ? 0 : createdAt.hashCode) +
     (updatedAt == null ? 0 : updatedAt.hashCode) +
     (description == null ? 0 : description.hashCode) +
-    (listedAt == null ? 0 : listedAt.hashCode) +
     (slug == null ? 0 : slug.hashCode) +
     (storefrontId == null ? 0 : storefrontId.hashCode) +
+    (listedAt == null ? 0 : listedAt.hashCode) +
     (minOrderQuantity == null ? 0 : minOrderQuantity.hashCode) +
     (sellerUserId == null ? 0 : sellerUserId.hashCode) +
+    (visibility == null ? 0 : visibility.hashCode) +
     (coverImageUrl == null ? 0 : coverImageUrl.hashCode) +
     (minOrderCents == null ? 0 : minOrderCents.hashCode) +
     (listed == null ? 0 : listed.hashCode) +
-    (visibility == null ? 0 : visibility.hashCode) +
-    (returnPresetId == null ? 0 : returnPresetId.hashCode) +
     (shippingPresetId == null ? 0 : shippingPresetId.hashCode) +
+    (returnPresetId == null ? 0 : returnPresetId.hashCode) +
     (paymentPresetId == null ? 0 : paymentPresetId.hashCode) +
     (autoApprove == null ? 0 : autoApprove.hashCode) +
     (requiresBusinessVerification == null ? 0 : requiresBusinessVerification.hashCode) +
@@ -193,7 +193,7 @@ class ListWholesaleCatalogsItem {
     (restockEta == null ? 0 : restockEta.hashCode);
 
   @override
-  String toString() => 'ListWholesaleCatalogsItem[itemCount=$itemCount, grantCount=$grantCount, pendingRequests=$pendingRequests, id=$id, name=$name, active=$active, createdAt=$createdAt, updatedAt=$updatedAt, description=$description, listedAt=$listedAt, slug=$slug, storefrontId=$storefrontId, minOrderQuantity=$minOrderQuantity, sellerUserId=$sellerUserId, coverImageUrl=$coverImageUrl, minOrderCents=$minOrderCents, listed=$listed, visibility=$visibility, returnPresetId=$returnPresetId, shippingPresetId=$shippingPresetId, paymentPresetId=$paymentPresetId, autoApprove=$autoApprove, requiresBusinessVerification=$requiresBusinessVerification, directoryCategories=$directoryCategories, shipsFromRegion=$shipsFromRegion, directoryBlurb=$directoryBlurb, boostedUntil=$boostedUntil, casePack=$casePack, leadTimeDays=$leadTimeDays, verifiedOnly=$verifiedOnly, priceVisibility=$priceVisibility, maxPerOrder=$maxPerOrder, backorder=$backorder, restockEta=$restockEta]';
+  String toString() => 'ListWholesaleCatalogsItem[itemCount=$itemCount, grantCount=$grantCount, pendingRequests=$pendingRequests, id=$id, name=$name, active=$active, createdAt=$createdAt, updatedAt=$updatedAt, description=$description, slug=$slug, storefrontId=$storefrontId, listedAt=$listedAt, minOrderQuantity=$minOrderQuantity, sellerUserId=$sellerUserId, visibility=$visibility, coverImageUrl=$coverImageUrl, minOrderCents=$minOrderCents, listed=$listed, shippingPresetId=$shippingPresetId, returnPresetId=$returnPresetId, paymentPresetId=$paymentPresetId, autoApprove=$autoApprove, requiresBusinessVerification=$requiresBusinessVerification, directoryCategories=$directoryCategories, shipsFromRegion=$shipsFromRegion, directoryBlurb=$directoryBlurb, boostedUntil=$boostedUntil, casePack=$casePack, leadTimeDays=$leadTimeDays, verifiedOnly=$verifiedOnly, priceVisibility=$priceVisibility, maxPerOrder=$maxPerOrder, backorder=$backorder, restockEta=$restockEta]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -208,17 +208,18 @@ class ListWholesaleCatalogsItem {
     if (description != null) {
       json[r'description'] = description;
     }
-    if (listedAt != null) {
-      json[r'listedAt'] = listedAt.toUtc().toIso8601String();
-    }
       json[r'slug'] = slug;
     if (storefrontId != null) {
       json[r'storefrontId'] = storefrontId;
+    }
+    if (listedAt != null) {
+      json[r'listedAt'] = listedAt.toUtc().toIso8601String();
     }
     if (minOrderQuantity != null) {
       json[r'minOrderQuantity'] = minOrderQuantity;
     }
       json[r'sellerUserId'] = sellerUserId;
+      json[r'visibility'] = visibility;
     if (coverImageUrl != null) {
       json[r'coverImageUrl'] = coverImageUrl;
     }
@@ -226,12 +227,11 @@ class ListWholesaleCatalogsItem {
       json[r'minOrderCents'] = minOrderCents;
     }
       json[r'listed'] = listed;
-      json[r'visibility'] = visibility;
-    if (returnPresetId != null) {
-      json[r'returnPresetId'] = returnPresetId;
-    }
     if (shippingPresetId != null) {
       json[r'shippingPresetId'] = shippingPresetId;
+    }
+    if (returnPresetId != null) {
+      json[r'returnPresetId'] = returnPresetId;
     }
     if (paymentPresetId != null) {
       json[r'paymentPresetId'] = paymentPresetId;
@@ -294,21 +294,21 @@ class ListWholesaleCatalogsItem {
         createdAt: mapDateTime(json, r'createdAt', ''),
         updatedAt: mapDateTime(json, r'updatedAt', ''),
         description: mapValueOfType<String>(json, r'description'),
-        listedAt: mapDateTime(json, r'listedAt', ''),
         slug: mapValueOfType<String>(json, r'slug'),
         storefrontId: mapValueOfType<String>(json, r'storefrontId'),
+        listedAt: mapDateTime(json, r'listedAt', ''),
         minOrderQuantity: json[r'minOrderQuantity'] == null
           ? null
           : num.parse(json[r'minOrderQuantity'].toString()),
         sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
+        visibility: mapValueOfType<String>(json, r'visibility'),
         coverImageUrl: mapValueOfType<String>(json, r'coverImageUrl'),
         minOrderCents: json[r'minOrderCents'] == null
           ? null
           : num.parse(json[r'minOrderCents'].toString()),
         listed: mapValueOfType<bool>(json, r'listed'),
-        visibility: mapValueOfType<String>(json, r'visibility'),
-        returnPresetId: mapValueOfType<String>(json, r'returnPresetId'),
         shippingPresetId: mapValueOfType<String>(json, r'shippingPresetId'),
+        returnPresetId: mapValueOfType<String>(json, r'returnPresetId'),
         paymentPresetId: mapValueOfType<String>(json, r'paymentPresetId'),
         autoApprove: mapValueOfType<String>(json, r'autoApprove'),
         requiresBusinessVerification: mapValueOfType<bool>(json, r'requiresBusinessVerification'),

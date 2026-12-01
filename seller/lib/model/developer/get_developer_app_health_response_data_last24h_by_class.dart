@@ -15,42 +15,42 @@ class GetDeveloperAppHealthResponseDataLast24hByClass {
   GetDeveloperAppHealthResponseDataLast24hByClass({
     @required this.n2xx,
     @required this.n3xx,
-    @required this.n4xx,
     @required this.n5xx,
+    @required this.n4xx,
   });
 
   num n2xx;
 
   num n3xx;
 
-  num n4xx;
-
   num n5xx;
+
+  num n4xx;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetDeveloperAppHealthResponseDataLast24hByClass &&
      other.n2xx == n2xx &&
      other.n3xx == n3xx &&
-     other.n4xx == n4xx &&
-     other.n5xx == n5xx;
+     other.n5xx == n5xx &&
+     other.n4xx == n4xx;
 
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
     (n2xx == null ? 0 : n2xx.hashCode) +
     (n3xx == null ? 0 : n3xx.hashCode) +
-    (n4xx == null ? 0 : n4xx.hashCode) +
-    (n5xx == null ? 0 : n5xx.hashCode);
+    (n5xx == null ? 0 : n5xx.hashCode) +
+    (n4xx == null ? 0 : n4xx.hashCode);
 
   @override
-  String toString() => 'GetDeveloperAppHealthResponseDataLast24hByClass[n2xx=$n2xx, n3xx=$n3xx, n4xx=$n4xx, n5xx=$n5xx]';
+  String toString() => 'GetDeveloperAppHealthResponseDataLast24hByClass[n2xx=$n2xx, n3xx=$n3xx, n5xx=$n5xx, n4xx=$n4xx]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'2xx'] = n2xx;
       json[r'3xx'] = n3xx;
-      json[r'4xx'] = n4xx;
       json[r'5xx'] = n5xx;
+      json[r'4xx'] = n4xx;
     return json;
   }
 
@@ -67,12 +67,12 @@ class GetDeveloperAppHealthResponseDataLast24hByClass {
         n3xx: json[r'3xx'] == null
           ? null
           : num.parse(json[r'3xx'].toString()),
-        n4xx: json[r'4xx'] == null
-          ? null
-          : num.parse(json[r'4xx'].toString()),
         n5xx: json[r'5xx'] == null
           ? null
           : num.parse(json[r'5xx'].toString()),
+        n4xx: json[r'4xx'] == null
+          ? null
+          : num.parse(json[r'4xx'].toString()),
       );
     }
     return null;

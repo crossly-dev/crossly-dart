@@ -14,26 +14,35 @@ class CreatePlatformAccountHistoryImportRequest {
   /// Returns a new [CreatePlatformAccountHistoryImportRequest] instance.
   CreatePlatformAccountHistoryImportRequest({
     this.days,
+    this.accountId,
   });
 
   /// null = All time (no limit); 0 = None; a positive integer = days.
   int days;
 
+  /// The platform account to save it on (GET /api/v1/connections). Omitted = every pending account.
+  String accountId;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreatePlatformAccountHistoryImportRequest &&
-     other.days == days;
+     other.days == days &&
+     other.accountId == accountId;
 
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
-    (days == null ? 0 : days.hashCode);
+    (days == null ? 0 : days.hashCode) +
+    (accountId == null ? 0 : accountId.hashCode);
 
   @override
-  String toString() => 'CreatePlatformAccountHistoryImportRequest[days=$days]';
+  String toString() => 'CreatePlatformAccountHistoryImportRequest[days=$days, accountId=$accountId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'days'] = days == null ? null : days;
+    if (accountId != null) {
+      json[r'accountId'] = accountId;
+    }
     return json;
   }
 
@@ -45,6 +54,7 @@ class CreatePlatformAccountHistoryImportRequest {
       final json = value.cast<String, dynamic>();
       return CreatePlatformAccountHistoryImportRequest(
         days: mapValueOfType<int>(json, r'days'),
+        accountId: mapValueOfType<String>(json, r'accountId'),
       );
     }
     return null;

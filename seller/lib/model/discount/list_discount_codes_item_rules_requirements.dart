@@ -21,6 +21,7 @@ class ListDiscountCodesItemRulesRequirements {
     this.loyaltyTierMinId,
     @required this.verifiedTradeBuyer,
     @required this.channel,
+    this.segmentId,
   });
 
   num minSubtotalCents;
@@ -40,6 +41,9 @@ class ListDiscountCodesItemRulesRequirements {
 
   ListDiscountCodesItemRulesRequirementsChannelEnum channel;
 
+  /// A store segment id (Hub → Marketing → Audiences): only people in that segment may use the code.
+  String segmentId;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListDiscountCodesItemRulesRequirements &&
      other.minSubtotalCents == minSubtotalCents &&
@@ -49,7 +53,8 @@ class ListDiscountCodesItemRulesRequirements {
      other.mustFollowStore == mustFollowStore &&
      other.loyaltyTierMinId == loyaltyTierMinId &&
      other.verifiedTradeBuyer == verifiedTradeBuyer &&
-     other.channel == channel;
+     other.channel == channel &&
+     other.segmentId == segmentId;
 
   @override
   int get hashCode =>
@@ -61,10 +66,11 @@ class ListDiscountCodesItemRulesRequirements {
     (mustFollowStore == null ? 0 : mustFollowStore.hashCode) +
     (loyaltyTierMinId == null ? 0 : loyaltyTierMinId.hashCode) +
     (verifiedTradeBuyer == null ? 0 : verifiedTradeBuyer.hashCode) +
-    (channel == null ? 0 : channel.hashCode);
+    (channel == null ? 0 : channel.hashCode) +
+    (segmentId == null ? 0 : segmentId.hashCode);
 
   @override
-  String toString() => 'ListDiscountCodesItemRulesRequirements[minSubtotalCents=$minSubtotalCents, minItemCount=$minItemCount, firstOrderOnly=$firstOrderOnly, returningOnly=$returningOnly, mustFollowStore=$mustFollowStore, loyaltyTierMinId=$loyaltyTierMinId, verifiedTradeBuyer=$verifiedTradeBuyer, channel=$channel]';
+  String toString() => 'ListDiscountCodesItemRulesRequirements[minSubtotalCents=$minSubtotalCents, minItemCount=$minItemCount, firstOrderOnly=$firstOrderOnly, returningOnly=$returningOnly, mustFollowStore=$mustFollowStore, loyaltyTierMinId=$loyaltyTierMinId, verifiedTradeBuyer=$verifiedTradeBuyer, channel=$channel, segmentId=$segmentId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -78,6 +84,9 @@ class ListDiscountCodesItemRulesRequirements {
     }
       json[r'verifiedTradeBuyer'] = verifiedTradeBuyer;
       json[r'channel'] = channel;
+    if (segmentId != null) {
+      json[r'segmentId'] = segmentId;
+    }
     return json;
   }
 
@@ -100,6 +109,7 @@ class ListDiscountCodesItemRulesRequirements {
         loyaltyTierMinId: mapValueOfType<String>(json, r'loyaltyTierMinId'),
         verifiedTradeBuyer: mapValueOfType<bool>(json, r'verifiedTradeBuyer'),
         channel: ListDiscountCodesItemRulesRequirementsChannelEnum.fromJson(json[r'channel']),
+        segmentId: mapValueOfType<String>(json, r'segmentId'),
       );
     }
     return null;

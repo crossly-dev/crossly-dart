@@ -15,30 +15,42 @@ class CreateSourcingReceiptResponse {
   CreateSourcingReceiptResponse({
     @required this.ok,
     @required this.count,
+    @required this.loggedAt,
+    @required this.sourcingLogRef,
   });
 
   bool ok;
 
   num count;
 
+  String loggedAt;
+
+  String sourcingLogRef;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateSourcingReceiptResponse &&
      other.ok == ok &&
-     other.count == count;
+     other.count == count &&
+     other.loggedAt == loggedAt &&
+     other.sourcingLogRef == sourcingLogRef;
 
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
     (ok == null ? 0 : ok.hashCode) +
-    (count == null ? 0 : count.hashCode);
+    (count == null ? 0 : count.hashCode) +
+    (loggedAt == null ? 0 : loggedAt.hashCode) +
+    (sourcingLogRef == null ? 0 : sourcingLogRef.hashCode);
 
   @override
-  String toString() => 'CreateSourcingReceiptResponse[ok=$ok, count=$count]';
+  String toString() => 'CreateSourcingReceiptResponse[ok=$ok, count=$count, loggedAt=$loggedAt, sourcingLogRef=$sourcingLogRef]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'ok'] = ok;
       json[r'count'] = count;
+      json[r'loggedAt'] = loggedAt;
+      json[r'sourcingLogRef'] = sourcingLogRef;
     return json;
   }
 
@@ -53,6 +65,8 @@ class CreateSourcingReceiptResponse {
         count: json[r'count'] == null
           ? null
           : num.parse(json[r'count'].toString()),
+        loggedAt: mapValueOfType<String>(json, r'loggedAt'),
+        sourcingLogRef: mapValueOfType<String>(json, r'sourcingLogRef'),
       );
     }
     return null;

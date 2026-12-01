@@ -134,23 +134,23 @@ class GetShowroomCatalogResponseDataHoldersKindEnum {
   String toJson() => value;
 
   static const table = GetShowroomCatalogResponseDataHoldersKindEnum._(r'table');
+  static const bin = GetShowroomCatalogResponseDataHoldersKindEnum._(r'bin');
   static const case_ = GetShowroomCatalogResponseDataHoldersKindEnum._(r'case');
+  static const shelf = GetShowroomCatalogResponseDataHoldersKindEnum._(r'shelf');
   static const wall = GetShowroomCatalogResponseDataHoldersKindEnum._(r'wall');
   static const plinth = GetShowroomCatalogResponseDataHoldersKindEnum._(r'plinth');
-  static const shelf = GetShowroomCatalogResponseDataHoldersKindEnum._(r'shelf');
   static const rack = GetShowroomCatalogResponseDataHoldersKindEnum._(r'rack');
-  static const bin = GetShowroomCatalogResponseDataHoldersKindEnum._(r'bin');
   static const mannequin = GetShowroomCatalogResponseDataHoldersKindEnum._(r'mannequin');
 
   /// List of all possible values in this [enum][GetShowroomCatalogResponseDataHoldersKindEnum].
   static const values = <GetShowroomCatalogResponseDataHoldersKindEnum>[
     table,
+    bin,
     case_,
+    shelf,
     wall,
     plinth,
-    shelf,
     rack,
-    bin,
     mannequin,
   ];
 
@@ -184,12 +184,12 @@ class GetShowroomCatalogResponseDataHoldersKindEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'table': return GetShowroomCatalogResponseDataHoldersKindEnum.table;
+        case r'bin': return GetShowroomCatalogResponseDataHoldersKindEnum.bin;
         case r'case': return GetShowroomCatalogResponseDataHoldersKindEnum.case_;
+        case r'shelf': return GetShowroomCatalogResponseDataHoldersKindEnum.shelf;
         case r'wall': return GetShowroomCatalogResponseDataHoldersKindEnum.wall;
         case r'plinth': return GetShowroomCatalogResponseDataHoldersKindEnum.plinth;
-        case r'shelf': return GetShowroomCatalogResponseDataHoldersKindEnum.shelf;
         case r'rack': return GetShowroomCatalogResponseDataHoldersKindEnum.rack;
-        case r'bin': return GetShowroomCatalogResponseDataHoldersKindEnum.bin;
         case r'mannequin': return GetShowroomCatalogResponseDataHoldersKindEnum.mannequin;
         default:
           if (allowNull == false) {

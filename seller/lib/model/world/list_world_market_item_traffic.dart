@@ -104,15 +104,15 @@ class ListWorldMarketItemTrafficBandEnum {
 
   String toJson() => value;
 
-  static const quiet = ListWorldMarketItemTrafficBandEnum._(r'quiet');
-  static const steady = ListWorldMarketItemTrafficBandEnum._(r'steady');
   static const busy = ListWorldMarketItemTrafficBandEnum._(r'busy');
+  static const steady = ListWorldMarketItemTrafficBandEnum._(r'steady');
+  static const quiet = ListWorldMarketItemTrafficBandEnum._(r'quiet');
 
   /// List of all possible values in this [enum][ListWorldMarketItemTrafficBandEnum].
   static const values = <ListWorldMarketItemTrafficBandEnum>[
-    quiet,
-    steady,
     busy,
+    steady,
+    quiet,
   ];
 
   static ListWorldMarketItemTrafficBandEnum fromJson(dynamic value) =>
@@ -144,9 +144,9 @@ class ListWorldMarketItemTrafficBandEnumTypeTransformer {
   ListWorldMarketItemTrafficBandEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'quiet': return ListWorldMarketItemTrafficBandEnum.quiet;
-        case r'steady': return ListWorldMarketItemTrafficBandEnum.steady;
         case r'busy': return ListWorldMarketItemTrafficBandEnum.busy;
+        case r'steady': return ListWorldMarketItemTrafficBandEnum.steady;
+        case r'quiet': return ListWorldMarketItemTrafficBandEnum.quiet;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

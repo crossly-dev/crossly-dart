@@ -118,9 +118,9 @@ class CreateListingLinkResponseManagementAttentionTypeEnum {
 
   String toJson() => value;
 
+  static const relist = CreateListingLinkResponseManagementAttentionTypeEnum._(r'relist');
   static const delist = CreateListingLinkResponseManagementAttentionTypeEnum._(r'delist');
   static const update = CreateListingLinkResponseManagementAttentionTypeEnum._(r'update');
-  static const relist = CreateListingLinkResponseManagementAttentionTypeEnum._(r'relist');
   static const submitTracking = CreateListingLinkResponseManagementAttentionTypeEnum._(r'submit_tracking');
   static const removeTracking = CreateListingLinkResponseManagementAttentionTypeEnum._(r'remove_tracking');
   static const cancelOrder = CreateListingLinkResponseManagementAttentionTypeEnum._(r'cancel_order');
@@ -129,9 +129,9 @@ class CreateListingLinkResponseManagementAttentionTypeEnum {
 
   /// List of all possible values in this [enum][CreateListingLinkResponseManagementAttentionTypeEnum].
   static const values = <CreateListingLinkResponseManagementAttentionTypeEnum>[
+    relist,
     delist,
     update,
-    relist,
     submitTracking,
     removeTracking,
     cancelOrder,
@@ -168,9 +168,9 @@ class CreateListingLinkResponseManagementAttentionTypeEnumTypeTransformer {
   CreateListingLinkResponseManagementAttentionTypeEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'relist': return CreateListingLinkResponseManagementAttentionTypeEnum.relist;
         case r'delist': return CreateListingLinkResponseManagementAttentionTypeEnum.delist;
         case r'update': return CreateListingLinkResponseManagementAttentionTypeEnum.update;
-        case r'relist': return CreateListingLinkResponseManagementAttentionTypeEnum.relist;
         case r'submit_tracking': return CreateListingLinkResponseManagementAttentionTypeEnum.submitTracking;
         case r'remove_tracking': return CreateListingLinkResponseManagementAttentionTypeEnum.removeTracking;
         case r'cancel_order': return CreateListingLinkResponseManagementAttentionTypeEnum.cancelOrder;
@@ -203,20 +203,20 @@ class CreateListingLinkResponseManagementAttentionStateEnum {
 
   String toJson() => value;
 
+  static const expired = CreateListingLinkResponseManagementAttentionStateEnum._(r'expired');
   static const pending = CreateListingLinkResponseManagementAttentionStateEnum._(r'pending');
   static const completed = CreateListingLinkResponseManagementAttentionStateEnum._(r'completed');
   static const cancelled = CreateListingLinkResponseManagementAttentionStateEnum._(r'cancelled');
   static const failed = CreateListingLinkResponseManagementAttentionStateEnum._(r'failed');
-  static const expired = CreateListingLinkResponseManagementAttentionStateEnum._(r'expired');
   static const acked = CreateListingLinkResponseManagementAttentionStateEnum._(r'acked');
 
   /// List of all possible values in this [enum][CreateListingLinkResponseManagementAttentionStateEnum].
   static const values = <CreateListingLinkResponseManagementAttentionStateEnum>[
+    expired,
     pending,
     completed,
     cancelled,
     failed,
-    expired,
     acked,
   ];
 
@@ -249,11 +249,11 @@ class CreateListingLinkResponseManagementAttentionStateEnumTypeTransformer {
   CreateListingLinkResponseManagementAttentionStateEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'expired': return CreateListingLinkResponseManagementAttentionStateEnum.expired;
         case r'pending': return CreateListingLinkResponseManagementAttentionStateEnum.pending;
         case r'completed': return CreateListingLinkResponseManagementAttentionStateEnum.completed;
         case r'cancelled': return CreateListingLinkResponseManagementAttentionStateEnum.cancelled;
         case r'failed': return CreateListingLinkResponseManagementAttentionStateEnum.failed;
-        case r'expired': return CreateListingLinkResponseManagementAttentionStateEnum.expired;
         case r'acked': return CreateListingLinkResponseManagementAttentionStateEnum.acked;
         default:
           if (allowNull == false) {

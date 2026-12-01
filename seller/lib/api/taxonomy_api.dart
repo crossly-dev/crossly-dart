@@ -432,10 +432,10 @@ class TaxonomyApi {
   ///
   /// * [String] q:
   ///
-  /// * [String] path:
+  /// * [String] nodePath:
   ///
   /// * [int] limit:
-  Future<Response> listCategorySearchWithHttpInfo({ String q, String path, int limit, }) async {
+  Future<Response> listCategorySearchWithHttpInfo({ String q, String nodePath, int limit, }) async {
     // Verify required params are set.
 
     // ignore: prefer_const_declarations
@@ -451,8 +451,8 @@ class TaxonomyApi {
     if (q != null) {
       queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
     }
-    if (path != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'path', path));
+    if (nodePath != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'nodePath', nodePath));
     }
     if (limit != null) {
       queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
@@ -482,11 +482,11 @@ class TaxonomyApi {
   ///
   /// * [String] q:
   ///
-  /// * [String] path:
+  /// * [String] nodePath:
   ///
   /// * [int] limit:
-  Future<ListCategorySearchResponse> listCategorySearch({ String q, String path, int limit, }) async {
-    final response = await listCategorySearchWithHttpInfo( q: q, path: path, limit: limit, );
+  Future<ListCategorySearchResponse> listCategorySearch({ String q, String nodePath, int limit, }) async {
+    final response = await listCategorySearchWithHttpInfo( q: q, nodePath: nodePath, limit: limit, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

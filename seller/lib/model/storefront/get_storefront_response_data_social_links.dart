@@ -13,24 +13,24 @@ part of openapi.api;
 class GetStorefrontResponseDataSocialLinks {
   /// Returns a new [GetStorefrontResponseDataSocialLinks] instance.
   GetStorefrontResponseDataSocialLinks({
+    this.facebook,
     this.website,
     this.x,
-    this.facebook,
-    this.tiktok,
     this.instagram,
+    this.tiktok,
     this.youtube,
     this.pinterest,
   });
+
+  String facebook;
 
   String website;
 
   String x;
 
-  String facebook;
+  String instagram;
 
   String tiktok;
-
-  String instagram;
 
   String youtube;
 
@@ -38,44 +38,44 @@ class GetStorefrontResponseDataSocialLinks {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetStorefrontResponseDataSocialLinks &&
+     other.facebook == facebook &&
      other.website == website &&
      other.x == x &&
-     other.facebook == facebook &&
-     other.tiktok == tiktok &&
      other.instagram == instagram &&
+     other.tiktok == tiktok &&
      other.youtube == youtube &&
      other.pinterest == pinterest;
 
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
+    (facebook == null ? 0 : facebook.hashCode) +
     (website == null ? 0 : website.hashCode) +
     (x == null ? 0 : x.hashCode) +
-    (facebook == null ? 0 : facebook.hashCode) +
-    (tiktok == null ? 0 : tiktok.hashCode) +
     (instagram == null ? 0 : instagram.hashCode) +
+    (tiktok == null ? 0 : tiktok.hashCode) +
     (youtube == null ? 0 : youtube.hashCode) +
     (pinterest == null ? 0 : pinterest.hashCode);
 
   @override
-  String toString() => 'GetStorefrontResponseDataSocialLinks[website=$website, x=$x, facebook=$facebook, tiktok=$tiktok, instagram=$instagram, youtube=$youtube, pinterest=$pinterest]';
+  String toString() => 'GetStorefrontResponseDataSocialLinks[facebook=$facebook, website=$website, x=$x, instagram=$instagram, tiktok=$tiktok, youtube=$youtube, pinterest=$pinterest]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
+    if (facebook != null) {
+      json[r'facebook'] = facebook;
+    }
     if (website != null) {
       json[r'website'] = website;
     }
     if (x != null) {
       json[r'x'] = x;
     }
-    if (facebook != null) {
-      json[r'facebook'] = facebook;
+    if (instagram != null) {
+      json[r'instagram'] = instagram;
     }
     if (tiktok != null) {
       json[r'tiktok'] = tiktok;
-    }
-    if (instagram != null) {
-      json[r'instagram'] = instagram;
     }
     if (youtube != null) {
       json[r'youtube'] = youtube;
@@ -93,11 +93,11 @@ class GetStorefrontResponseDataSocialLinks {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return GetStorefrontResponseDataSocialLinks(
+        facebook: mapValueOfType<String>(json, r'facebook'),
         website: mapValueOfType<String>(json, r'website'),
         x: mapValueOfType<String>(json, r'x'),
-        facebook: mapValueOfType<String>(json, r'facebook'),
-        tiktok: mapValueOfType<String>(json, r'tiktok'),
         instagram: mapValueOfType<String>(json, r'instagram'),
+        tiktok: mapValueOfType<String>(json, r'tiktok'),
         youtube: mapValueOfType<String>(json, r'youtube'),
         pinterest: mapValueOfType<String>(json, r'pinterest'),
       );

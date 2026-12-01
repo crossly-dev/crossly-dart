@@ -264,14 +264,14 @@ class GetCreatorEarningReconcileResponseLinesRailEnum {
 
   String toJson() => value;
 
-  static const cosm = GetCreatorEarningReconcileResponseLinesRailEnum._(r'cosm');
   static const cash = GetCreatorEarningReconcileResponseLinesRailEnum._(r'cash');
+  static const cosm = GetCreatorEarningReconcileResponseLinesRailEnum._(r'cosm');
   static const cbx = GetCreatorEarningReconcileResponseLinesRailEnum._(r'cbx');
 
   /// List of all possible values in this [enum][GetCreatorEarningReconcileResponseLinesRailEnum].
   static const values = <GetCreatorEarningReconcileResponseLinesRailEnum>[
-    cosm,
     cash,
+    cosm,
     cbx,
   ];
 
@@ -304,8 +304,8 @@ class GetCreatorEarningReconcileResponseLinesRailEnumTypeTransformer {
   GetCreatorEarningReconcileResponseLinesRailEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'cosm': return GetCreatorEarningReconcileResponseLinesRailEnum.cosm;
         case r'cash': return GetCreatorEarningReconcileResponseLinesRailEnum.cash;
+        case r'cosm': return GetCreatorEarningReconcileResponseLinesRailEnum.cosm;
         case r'cbx': return GetCreatorEarningReconcileResponseLinesRailEnum.cbx;
         default:
           if (allowNull == false) {

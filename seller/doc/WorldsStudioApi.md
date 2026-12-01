@@ -34,7 +34,7 @@ Method | HTTP request | Description
 
 
 # **createWorldExperienceAssetMesh**
-> CreateWorldExperienceAssetMeshResponse createWorldExperienceAssetMesh(experienceId)
+> CreateWorldExperienceAssetMeshResponse createWorldExperienceAssetMesh(experienceId, createWorldExperienceAssetMeshRequest)
 
 Import a .glb (base64) as a MeshPart: safety parse + budgets, stored on the Crossly CDN, a phone LOD over 5k triangles, collision Box or convex Hull. Returns the asset and the MeshPart node; with placeId it is inserted into that place through its co-editing session.
 
@@ -50,9 +50,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsStudioApi();
 final experienceId = experienceId_example; // String | 
+final createWorldExperienceAssetMeshRequest = CreateWorldExperienceAssetMeshRequest(); // CreateWorldExperienceAssetMeshRequest | 
 
 try {
-    final result = api_instance.createWorldExperienceAssetMesh(experienceId);
+    final result = api_instance.createWorldExperienceAssetMesh(experienceId, createWorldExperienceAssetMeshRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsStudioApi->createWorldExperienceAssetMesh: $e\n');
@@ -64,6 +65,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createWorldExperienceAssetMeshRequest** | **CreateWorldExperienceAssetMeshRequest**|  | [optional] 
 
 ### Return type
 
@@ -75,13 +77,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceAssetMeshCheck**
-> CreateWorldExperienceAssetMeshCheckResponse createWorldExperienceAssetMeshCheck(experienceId)
+> CreateWorldExperienceAssetMeshCheckResponse createWorldExperienceAssetMeshCheck(experienceId, createWorldExperienceAssetMeshCheckRequest)
 
 Check a .glb (base64) for import without storing it: the budget report per device, plain-English errors with a fix list, whether a phone LOD will be made, mesh bounds and hull points.
 
@@ -97,9 +99,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsStudioApi();
 final experienceId = experienceId_example; // String | 
+final createWorldExperienceAssetMeshCheckRequest = CreateWorldExperienceAssetMeshCheckRequest(); // CreateWorldExperienceAssetMeshCheckRequest | 
 
 try {
-    final result = api_instance.createWorldExperienceAssetMeshCheck(experienceId);
+    final result = api_instance.createWorldExperienceAssetMeshCheck(experienceId, createWorldExperienceAssetMeshCheckRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsStudioApi->createWorldExperienceAssetMeshCheck: $e\n');
@@ -111,6 +114,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createWorldExperienceAssetMeshCheckRequest** | **CreateWorldExperienceAssetMeshCheckRequest**|  | [optional] 
 
 ### Return type
 
@@ -122,13 +126,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperiencePlaceAssistant**
-> CreateWorldExperiencePlaceAssistantResponse createWorldExperiencePlaceAssistant(experienceId, placeId)
+> CreateWorldExperiencePlaceAssistantResponse createWorldExperiencePlaceAssistant(experienceId, placeId, createWorldExperiencePlaceAssistantRequest)
 
 Ask the Studio Assistant (mode explain | edit | build): returns an explanation and a proposed change set (scripts, inserts, edits) checked against your role and linted. Nothing is applied.
 
@@ -145,9 +149,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsStudioApi();
 final experienceId = experienceId_example; // String | 
 final placeId = placeId_example; // String | 
+final createWorldExperiencePlaceAssistantRequest = CreateWorldExperiencePlaceAssistantRequest(); // CreateWorldExperiencePlaceAssistantRequest | 
 
 try {
-    final result = api_instance.createWorldExperiencePlaceAssistant(experienceId, placeId);
+    final result = api_instance.createWorldExperiencePlaceAssistant(experienceId, placeId, createWorldExperiencePlaceAssistantRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsStudioApi->createWorldExperiencePlaceAssistant: $e\n');
@@ -160,6 +165,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **placeId** | **String**|  | 
+ **createWorldExperiencePlaceAssistantRequest** | **CreateWorldExperiencePlaceAssistantRequest**|  | [optional] 
 
 ### Return type
 
@@ -171,13 +177,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperiencePlaceAssistantApply**
-> CreateWorldExperiencePlaceAssistantApplyResponse createWorldExperiencePlaceAssistantApply(experienceId, placeId)
+> CreateWorldExperiencePlaceAssistantApplyResponse createWorldExperiencePlaceAssistantApply(experienceId, placeId, createWorldExperiencePlaceAssistantApplyRequest)
 
 Apply accepted Assistant changes to the place as one co-editing batch (activity via assistant, revertible). Re-checked against the place as it is now.
 
@@ -194,9 +200,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsStudioApi();
 final experienceId = experienceId_example; // String | 
 final placeId = placeId_example; // String | 
+final createWorldExperiencePlaceAssistantApplyRequest = CreateWorldExperiencePlaceAssistantApplyRequest(); // CreateWorldExperiencePlaceAssistantApplyRequest | 
 
 try {
-    final result = api_instance.createWorldExperiencePlaceAssistantApply(experienceId, placeId);
+    final result = api_instance.createWorldExperiencePlaceAssistantApply(experienceId, placeId, createWorldExperiencePlaceAssistantApplyRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsStudioApi->createWorldExperiencePlaceAssistantApply: $e\n');
@@ -209,6 +216,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **placeId** | **String**|  | 
+ **createWorldExperiencePlaceAssistantApplyRequest** | **CreateWorldExperiencePlaceAssistantApplyRequest**|  | [optional] 
 
 ### Return type
 
@@ -220,13 +228,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperiencePlaceStudioEdit**
-> CreateWorldExperiencePlaceStudioEditResponse createWorldExperiencePlaceStudioEdit(experienceId, placeId)
+> CreateWorldExperiencePlaceStudioEditResponse createWorldExperiencePlaceStudioEdit(experienceId, placeId, createWorldExperiencePlaceStudioEditRequest)
 
 Apply set / insert / move / delete steps by path as ONE batch through Team Create (live in every open Studio, one revertible activity entry). All-or-nothing: any bad step refuses the batch with every problem listed.
 
@@ -243,9 +251,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsStudioApi();
 final experienceId = experienceId_example; // String | 
 final placeId = placeId_example; // String | 
+final createWorldExperiencePlaceStudioEditRequest = CreateWorldExperiencePlaceStudioEditRequest(); // CreateWorldExperiencePlaceStudioEditRequest | 
 
 try {
-    final result = api_instance.createWorldExperiencePlaceStudioEdit(experienceId, placeId);
+    final result = api_instance.createWorldExperiencePlaceStudioEdit(experienceId, placeId, createWorldExperiencePlaceStudioEditRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsStudioApi->createWorldExperiencePlaceStudioEdit: $e\n');
@@ -258,6 +267,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **placeId** | **String**|  | 
+ **createWorldExperiencePlaceStudioEditRequest** | **CreateWorldExperiencePlaceStudioEditRequest**|  | [optional] 
 
 ### Return type
 
@@ -269,13 +279,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperiencePlaceStudioInsertAsset**
-> CreateWorldExperiencePlaceStudioInsertAssetResponse createWorldExperiencePlaceStudioInsertAsset(experienceId, placeId)
+> CreateWorldExperiencePlaceStudioInsertAssetResponse createWorldExperiencePlaceStudioInsertAsset(experienceId, placeId, createWorldExperiencePlaceStudioInsertAssetRequest)
 
 Insert a Toolbox asset under a path (default Workspace; ServerScripts for scripts). Paid assets need the experience owner's licence.
 
@@ -292,9 +302,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsStudioApi();
 final experienceId = experienceId_example; // String | 
 final placeId = placeId_example; // String | 
+final createWorldExperiencePlaceStudioInsertAssetRequest = CreateWorldExperiencePlaceStudioInsertAssetRequest(); // CreateWorldExperiencePlaceStudioInsertAssetRequest | 
 
 try {
-    final result = api_instance.createWorldExperiencePlaceStudioInsertAsset(experienceId, placeId);
+    final result = api_instance.createWorldExperiencePlaceStudioInsertAsset(experienceId, placeId, createWorldExperiencePlaceStudioInsertAssetRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsStudioApi->createWorldExperiencePlaceStudioInsertAsset: $e\n');
@@ -307,6 +318,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **placeId** | **String**|  | 
+ **createWorldExperiencePlaceStudioInsertAssetRequest** | **CreateWorldExperiencePlaceStudioInsertAssetRequest**|  | [optional] 
 
 ### Return type
 
@@ -318,7 +330,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -422,7 +434,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperiencePlaceStudioPublish**
-> CreateWorldExperiencePlaceStudioPublishResponse createWorldExperiencePlaceStudioPublish(experienceId, placeId)
+> CreateWorldExperiencePlaceStudioPublishResponse createWorldExperiencePlaceStudioPublish(experienceId, placeId, createWorldExperiencePlaceStudioPublishRequest)
 
 Prepare a publish from the live session: checks, details, rating answers, access. Never submits and never acknowledges the money review — the person does (or submit_worlds_publish).
 
@@ -439,9 +451,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsStudioApi();
 final experienceId = experienceId_example; // String | 
 final placeId = placeId_example; // String | 
+final createWorldExperiencePlaceStudioPublishRequest = CreateWorldExperiencePlaceStudioPublishRequest(); // CreateWorldExperiencePlaceStudioPublishRequest | 
 
 try {
-    final result = api_instance.createWorldExperiencePlaceStudioPublish(experienceId, placeId);
+    final result = api_instance.createWorldExperiencePlaceStudioPublish(experienceId, placeId, createWorldExperiencePlaceStudioPublishRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsStudioApi->createWorldExperiencePlaceStudioPublish: $e\n');
@@ -454,6 +467,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **placeId** | **String**|  | 
+ **createWorldExperiencePlaceStudioPublishRequest** | **CreateWorldExperiencePlaceStudioPublishRequest**|  | [optional] 
 
 ### Return type
 
@@ -465,13 +479,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperiencePlaceStudioScriptCommit**
-> CreateWorldExperiencePlaceStudioScriptCommitResponse createWorldExperiencePlaceStudioScriptCommit(experienceId, placeId)
+> CreateWorldExperiencePlaceStudioScriptCommitResponse createWorldExperiencePlaceStudioScriptCommit(experienceId, placeId, createWorldExperiencePlaceStudioScriptCommitRequest)
 
 Commit your draft with a three-way merge onto the script as it is now (collaborators' edits kept). 409 merge_conflict carries merged text with conflict blocks and theirs.
 
@@ -488,9 +502,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsStudioApi();
 final experienceId = experienceId_example; // String | 
 final placeId = placeId_example; // String | 
+final createWorldExperiencePlaceStudioScriptCommitRequest = CreateWorldExperiencePlaceStudioScriptCommitRequest(); // CreateWorldExperiencePlaceStudioScriptCommitRequest | 
 
 try {
-    final result = api_instance.createWorldExperiencePlaceStudioScriptCommit(experienceId, placeId);
+    final result = api_instance.createWorldExperiencePlaceStudioScriptCommit(experienceId, placeId, createWorldExperiencePlaceStudioScriptCommitRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsStudioApi->createWorldExperiencePlaceStudioScriptCommit: $e\n');
@@ -503,6 +518,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **placeId** | **String**|  | 
+ **createWorldExperiencePlaceStudioScriptCommitRequest** | **CreateWorldExperiencePlaceStudioScriptCommitRequest**|  | [optional] 
 
 ### Return type
 
@@ -514,13 +530,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **deleteWorldExperiencePlaceStudioScript**
-> DeleteWorldExperiencePlaceCollabScriptResponse deleteWorldExperiencePlaceStudioScript(experienceId, placeId)
+> DeleteWorldExperiencePlaceCollabScriptResponse deleteWorldExperiencePlaceStudioScript(experienceId, placeId, nodePath)
 
 Discard your draft of a script.
 
@@ -537,9 +553,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsStudioApi();
 final experienceId = experienceId_example; // String | 
 final placeId = placeId_example; // String | 
+final nodePath = nodePath_example; // String | 
 
 try {
-    final result = api_instance.deleteWorldExperiencePlaceStudioScript(experienceId, placeId);
+    final result = api_instance.deleteWorldExperiencePlaceStudioScript(experienceId, placeId, nodePath);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsStudioApi->deleteWorldExperiencePlaceStudioScript: $e\n');
@@ -552,6 +569,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **placeId** | **String**|  | 
+ **nodePath** | **String**|  | 
 
 ### Return type
 
@@ -612,7 +630,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getWorldExperiencePlaceStudioFind**
-> GetWorldExperiencePlaceStudioFindResponse getWorldExperiencePlaceStudioFind(experienceId, placeId)
+> GetWorldExperiencePlaceStudioFindResponse getWorldExperiencePlaceStudioFind(experienceId, placeId, name, class_, tag, limit)
 
 Find instances by name (contains), exact class and/or tag.
 
@@ -629,9 +647,13 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsStudioApi();
 final experienceId = experienceId_example; // String | 
 final placeId = placeId_example; // String | 
+final name = name_example; // String | 
+final class_ = class__example; // String | 
+final tag = tag_example; // String | 
+final limit = 8.14; // num | 
 
 try {
-    final result = api_instance.getWorldExperiencePlaceStudioFind(experienceId, placeId);
+    final result = api_instance.getWorldExperiencePlaceStudioFind(experienceId, placeId, name, class_, tag, limit);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsStudioApi->getWorldExperiencePlaceStudioFind: $e\n');
@@ -644,6 +666,10 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **placeId** | **String**|  | 
+ **name** | **String**|  | [optional] 
+ **class_** | **String**|  | [optional] 
+ **tag** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 
@@ -661,7 +687,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getWorldExperiencePlaceStudioInstance**
-> GetWorldExperiencePlaceStudioInstanceResponse getWorldExperiencePlaceStudioInstance(experienceId, placeId)
+> GetWorldExperiencePlaceStudioInstanceResponse getWorldExperiencePlaceStudioInstance(experienceId, placeId, nodePath, id)
 
 One instance by path (or session id): class, properties, attributes, tags, children. Script source is read with …/studio/script.
 
@@ -678,9 +704,11 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsStudioApi();
 final experienceId = experienceId_example; // String | 
 final placeId = placeId_example; // String | 
+final nodePath = nodePath_example; // String | 
+final id = id_example; // String | 
 
 try {
-    final result = api_instance.getWorldExperiencePlaceStudioInstance(experienceId, placeId);
+    final result = api_instance.getWorldExperiencePlaceStudioInstance(experienceId, placeId, nodePath, id);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsStudioApi->getWorldExperiencePlaceStudioInstance: $e\n');
@@ -693,6 +721,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **placeId** | **String**|  | 
+ **nodePath** | **String**|  | [optional] 
+ **id** | **String**|  | [optional] 
 
 ### Return type
 
@@ -710,7 +740,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getWorldExperiencePlaceStudioOutput**
-> GetWorldExperiencePlaceStudioOutputResponse getWorldExperiencePlaceStudioOutput(experienceId, placeId)
+> GetWorldExperiencePlaceStudioOutputResponse getWorldExperiencePlaceStudioOutput(experienceId, placeId, since, serverId, level, scope, limit)
 
 Server Output (print, warnings, errors) after a cursor: every line of cloud tests, errors of live servers (scope=all). Kept 24 hours.
 
@@ -727,9 +757,14 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsStudioApi();
 final experienceId = experienceId_example; // String | 
 final placeId = placeId_example; // String | 
+final since = 8.14; // num | 
+final serverId = serverId_example; // String | 
+final level = level_example; // String | 
+final scope = scope_example; // String | 
+final limit = 8.14; // num | 
 
 try {
-    final result = api_instance.getWorldExperiencePlaceStudioOutput(experienceId, placeId);
+    final result = api_instance.getWorldExperiencePlaceStudioOutput(experienceId, placeId, since, serverId, level, scope, limit);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsStudioApi->getWorldExperiencePlaceStudioOutput: $e\n');
@@ -742,6 +777,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **placeId** | **String**|  | 
+ **since** | **num**|  | [optional] 
+ **serverId** | **String**|  | [optional] 
+ **level** | **String**|  | [optional] 
+ **scope** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 
@@ -808,7 +848,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getWorldExperiencePlaceStudioScript**
-> GetWorldExperiencePlaceStudioScriptResponse getWorldExperiencePlaceStudioScript(experienceId, placeId)
+> GetWorldExperiencePlaceStudioScriptResponse getWorldExperiencePlaceStudioScript(experienceId, placeId, nodePath)
 
 A script's current source, your draft of it (if any, with whether someone committed since) and the lint of each.
 
@@ -825,9 +865,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsStudioApi();
 final experienceId = experienceId_example; // String | 
 final placeId = placeId_example; // String | 
+final nodePath = nodePath_example; // String | 
 
 try {
-    final result = api_instance.getWorldExperiencePlaceStudioScript(experienceId, placeId);
+    final result = api_instance.getWorldExperiencePlaceStudioScript(experienceId, placeId, nodePath);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsStudioApi->getWorldExperiencePlaceStudioScript: $e\n');
@@ -840,6 +881,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **placeId** | **String**|  | 
+ **nodePath** | **String**|  | 
 
 ### Return type
 
@@ -857,7 +899,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getWorldExperiencePlaceStudioSnapshot**
-> GetWorldExperiencePlaceStudioSnapshotResponse getWorldExperiencePlaceStudioSnapshot(experienceId, placeId)
+> GetWorldExperiencePlaceStudioSnapshotResponse getWorldExperiencePlaceStudioSnapshot(experienceId, placeId, nodePath, view, labels)
 
 A plan (top) or front drawing of the parts under a path as SVG, with bounds, spawns and unanchored parts that will fall.
 
@@ -874,9 +916,12 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsStudioApi();
 final experienceId = experienceId_example; // String | 
 final placeId = placeId_example; // String | 
+final nodePath = nodePath_example; // String | 
+final view = view_example; // String | 
+final labels = true; // bool | 
 
 try {
-    final result = api_instance.getWorldExperiencePlaceStudioSnapshot(experienceId, placeId);
+    final result = api_instance.getWorldExperiencePlaceStudioSnapshot(experienceId, placeId, nodePath, view, labels);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsStudioApi->getWorldExperiencePlaceStudioSnapshot: $e\n');
@@ -889,6 +934,9 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **placeId** | **String**|  | 
+ **nodePath** | **String**|  | [optional] 
+ **view** | **String**|  | [optional] 
+ **labels** | **bool**|  | [optional] 
 
 ### Return type
 
@@ -906,7 +954,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getWorldExperiencePlaceStudioTree**
-> GetWorldExperiencePlaceStudioTreeResponse getWorldExperiencePlaceStudioTree(experienceId, placeId)
+> GetWorldExperiencePlaceStudioTreeResponse getWorldExperiencePlaceStudioTree(experienceId, placeId, nodePath, depth)
 
 The live instance tree (what every open Studio shows) by dotted path, depth levels down (default 3, max 12).
 
@@ -923,9 +971,11 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsStudioApi();
 final experienceId = experienceId_example; // String | 
 final placeId = placeId_example; // String | 
+final nodePath = nodePath_example; // String | 
+final depth = 8.14; // num | 
 
 try {
-    final result = api_instance.getWorldExperiencePlaceStudioTree(experienceId, placeId);
+    final result = api_instance.getWorldExperiencePlaceStudioTree(experienceId, placeId, nodePath, depth);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsStudioApi->getWorldExperiencePlaceStudioTree: $e\n');
@@ -938,6 +988,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **placeId** | **String**|  | 
+ **nodePath** | **String**|  | [optional] 
+ **depth** | **num**|  | [optional] 
 
 ### Return type
 
@@ -955,7 +1007,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getWorldStudioClass**
-> GetWorldStudioClassResponse getWorldStudioClass()
+> GetWorldStudioClassResponse getWorldStudioClass(name)
 
 The engine's class table: insertable classes, services, and for ?name= one class with every property, its type, default and the exact JSON a place (and a studio edit) takes.
 
@@ -970,9 +1022,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldsStudioApi();
+final name = name_example; // String | 
 
 try {
-    final result = api_instance.getWorldStudioClass();
+    final result = api_instance.getWorldStudioClass(name);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsStudioApi->getWorldStudioClass: $e\n');
@@ -980,7 +1033,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **name** | **String**|  | [optional] 
 
 ### Return type
 
@@ -998,7 +1054,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWorldExperienceAssets**
-> ListWorldExperienceAssetsResponse listWorldExperienceAssets(experienceId)
+> ListWorldExperienceAssetsResponse listWorldExperienceAssets(experienceId, limit)
 
 Meshes imported into this experience, newest first: paths, phone LOD, bounds, hull size, budget report, moderation (pending until a reviewed publish uses them) and a URL you can load now.
 
@@ -1014,9 +1070,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsStudioApi();
 final experienceId = experienceId_example; // String | 
+final limit = 8.14; // num | 
 
 try {
-    final result = api_instance.listWorldExperienceAssets(experienceId);
+    final result = api_instance.listWorldExperienceAssets(experienceId, limit);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsStudioApi->listWorldExperienceAssets: $e\n');
@@ -1028,6 +1085,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 
@@ -1045,7 +1103,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperiencePlaceStudioScript**
-> UpdateWorldExperiencePlaceStudioScriptResponse updateWorldExperiencePlaceStudioScript(experienceId, placeId)
+> UpdateWorldExperiencePlaceStudioScriptResponse updateWorldExperiencePlaceStudioScript(experienceId, placeId, updateWorldExperiencePlaceStudioScriptRequest)
 
 Save your draft of a script (the place does not change until you commit). Returns lint and the diff from the current source.
 
@@ -1062,9 +1120,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsStudioApi();
 final experienceId = experienceId_example; // String | 
 final placeId = placeId_example; // String | 
+final updateWorldExperiencePlaceStudioScriptRequest = UpdateWorldExperiencePlaceStudioScriptRequest(); // UpdateWorldExperiencePlaceStudioScriptRequest | 
 
 try {
-    final result = api_instance.updateWorldExperiencePlaceStudioScript(experienceId, placeId);
+    final result = api_instance.updateWorldExperiencePlaceStudioScript(experienceId, placeId, updateWorldExperiencePlaceStudioScriptRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsStudioApi->updateWorldExperiencePlaceStudioScript: $e\n');
@@ -1077,6 +1136,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **placeId** | **String**|  | 
+ **updateWorldExperiencePlaceStudioScriptRequest** | **UpdateWorldExperiencePlaceStudioScriptRequest**|  | [optional] 
 
 ### Return type
 
@@ -1088,7 +1148,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

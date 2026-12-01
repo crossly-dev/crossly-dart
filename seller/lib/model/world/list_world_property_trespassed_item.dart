@@ -142,13 +142,13 @@ class ListWorldPropertyTrespassedItemScopeEnum {
 
   String toJson() => value;
 
-  static const place = ListWorldPropertyTrespassedItemScopeEnum._(r'place');
   static const owner = ListWorldPropertyTrespassedItemScopeEnum._(r'owner');
+  static const place = ListWorldPropertyTrespassedItemScopeEnum._(r'place');
 
   /// List of all possible values in this [enum][ListWorldPropertyTrespassedItemScopeEnum].
   static const values = <ListWorldPropertyTrespassedItemScopeEnum>[
-    place,
     owner,
+    place,
   ];
 
   static ListWorldPropertyTrespassedItemScopeEnum fromJson(dynamic value) =>
@@ -180,8 +180,8 @@ class ListWorldPropertyTrespassedItemScopeEnumTypeTransformer {
   ListWorldPropertyTrespassedItemScopeEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'place': return ListWorldPropertyTrespassedItemScopeEnum.place;
         case r'owner': return ListWorldPropertyTrespassedItemScopeEnum.owner;
+        case r'place': return ListWorldPropertyTrespassedItemScopeEnum.place;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

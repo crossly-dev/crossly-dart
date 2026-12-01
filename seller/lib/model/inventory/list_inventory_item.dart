@@ -20,7 +20,9 @@ class ListInventoryItem {
     @required this.userId,
     @required this.status,
     this.notes,
+    this.storefrontId,
     @required this.source_,
+    this.images = const [],
     this.sku,
     @required this.quantity,
     @required this.quantityAvailable,
@@ -39,7 +41,6 @@ class ListInventoryItem {
     this.sizeSystem,
     this.color = const [],
     @required this.defaultTitle,
-    this.images = const [],
     this.videoUrl,
     this.provenanceReceiptId,
     this.tags = const [],
@@ -48,6 +49,7 @@ class ListInventoryItem {
     this.warehouseLocation,
     this.storageBin,
     this.storageNote,
+    this.locationId,
     this.marketSkuId,
     this.marketVariantId,
     this.gradeKey,
@@ -59,6 +61,11 @@ class ListInventoryItem {
     this.supplier,
     this.priceFloorCents,
     @required this.floorIsNet,
+    this.reorderPoint,
+    this.parLevel,
+    this.preferredSupplier,
+    this.reorderAlertedAt,
+    @required this.isKit,
     this.acquiredAt,
     this.acquiredSource,
     this.weightLb,
@@ -66,7 +73,10 @@ class ListInventoryItem {
     this.dimensionLIn,
     this.dimensionWIn,
     this.dimensionHIn,
+    this.parcelSource,
     this.allowanceAppId,
+    this.assigneeMemberId,
+    this.consignorId,
     this.category,
   });
 
@@ -84,7 +94,11 @@ class ListInventoryItem {
 
   String notes;
 
+  String storefrontId;
+
   String source_;
+
+  List<String> images;
 
   String sku;
 
@@ -122,8 +136,6 @@ class ListInventoryItem {
 
   String defaultTitle;
 
-  List<String> images;
-
   String videoUrl;
 
   String provenanceReceiptId;
@@ -139,6 +151,8 @@ class ListInventoryItem {
   String storageBin;
 
   String storageNote;
+
+  String locationId;
 
   String marketSkuId;
 
@@ -162,6 +176,16 @@ class ListInventoryItem {
 
   bool floorIsNet;
 
+  num reorderPoint;
+
+  num parLevel;
+
+  String preferredSupplier;
+
+  DateTime reorderAlertedAt;
+
+  bool isKit;
+
   DateTime acquiredAt;
 
   String acquiredSource;
@@ -176,7 +200,13 @@ class ListInventoryItem {
 
   String dimensionHIn;
 
+  String parcelSource;
+
   String allowanceAppId;
+
+  String assigneeMemberId;
+
+  String consignorId;
 
   MainSub category;
 
@@ -189,7 +219,9 @@ class ListInventoryItem {
      other.userId == userId &&
      other.status == status &&
      other.notes == notes &&
+     other.storefrontId == storefrontId &&
      other.source_ == source_ &&
+     other.images == images &&
      other.sku == sku &&
      other.quantity == quantity &&
      other.quantityAvailable == quantityAvailable &&
@@ -208,7 +240,6 @@ class ListInventoryItem {
      other.sizeSystem == sizeSystem &&
      other.color == color &&
      other.defaultTitle == defaultTitle &&
-     other.images == images &&
      other.videoUrl == videoUrl &&
      other.provenanceReceiptId == provenanceReceiptId &&
      other.tags == tags &&
@@ -217,6 +248,7 @@ class ListInventoryItem {
      other.warehouseLocation == warehouseLocation &&
      other.storageBin == storageBin &&
      other.storageNote == storageNote &&
+     other.locationId == locationId &&
      other.marketSkuId == marketSkuId &&
      other.marketVariantId == marketVariantId &&
      other.gradeKey == gradeKey &&
@@ -228,6 +260,11 @@ class ListInventoryItem {
      other.supplier == supplier &&
      other.priceFloorCents == priceFloorCents &&
      other.floorIsNet == floorIsNet &&
+     other.reorderPoint == reorderPoint &&
+     other.parLevel == parLevel &&
+     other.preferredSupplier == preferredSupplier &&
+     other.reorderAlertedAt == reorderAlertedAt &&
+     other.isKit == isKit &&
      other.acquiredAt == acquiredAt &&
      other.acquiredSource == acquiredSource &&
      other.weightLb == weightLb &&
@@ -235,7 +272,10 @@ class ListInventoryItem {
      other.dimensionLIn == dimensionLIn &&
      other.dimensionWIn == dimensionWIn &&
      other.dimensionHIn == dimensionHIn &&
+     other.parcelSource == parcelSource &&
      other.allowanceAppId == allowanceAppId &&
+     other.assigneeMemberId == assigneeMemberId &&
+     other.consignorId == consignorId &&
      other.category == category;
 
   @override
@@ -248,7 +288,9 @@ class ListInventoryItem {
     (userId == null ? 0 : userId.hashCode) +
     (status == null ? 0 : status.hashCode) +
     (notes == null ? 0 : notes.hashCode) +
+    (storefrontId == null ? 0 : storefrontId.hashCode) +
     (source_ == null ? 0 : source_.hashCode) +
+    (images == null ? 0 : images.hashCode) +
     (sku == null ? 0 : sku.hashCode) +
     (quantity == null ? 0 : quantity.hashCode) +
     (quantityAvailable == null ? 0 : quantityAvailable.hashCode) +
@@ -267,7 +309,6 @@ class ListInventoryItem {
     (sizeSystem == null ? 0 : sizeSystem.hashCode) +
     (color == null ? 0 : color.hashCode) +
     (defaultTitle == null ? 0 : defaultTitle.hashCode) +
-    (images == null ? 0 : images.hashCode) +
     (videoUrl == null ? 0 : videoUrl.hashCode) +
     (provenanceReceiptId == null ? 0 : provenanceReceiptId.hashCode) +
     (tags == null ? 0 : tags.hashCode) +
@@ -276,6 +317,7 @@ class ListInventoryItem {
     (warehouseLocation == null ? 0 : warehouseLocation.hashCode) +
     (storageBin == null ? 0 : storageBin.hashCode) +
     (storageNote == null ? 0 : storageNote.hashCode) +
+    (locationId == null ? 0 : locationId.hashCode) +
     (marketSkuId == null ? 0 : marketSkuId.hashCode) +
     (marketVariantId == null ? 0 : marketVariantId.hashCode) +
     (gradeKey == null ? 0 : gradeKey.hashCode) +
@@ -287,6 +329,11 @@ class ListInventoryItem {
     (supplier == null ? 0 : supplier.hashCode) +
     (priceFloorCents == null ? 0 : priceFloorCents.hashCode) +
     (floorIsNet == null ? 0 : floorIsNet.hashCode) +
+    (reorderPoint == null ? 0 : reorderPoint.hashCode) +
+    (parLevel == null ? 0 : parLevel.hashCode) +
+    (preferredSupplier == null ? 0 : preferredSupplier.hashCode) +
+    (reorderAlertedAt == null ? 0 : reorderAlertedAt.hashCode) +
+    (isKit == null ? 0 : isKit.hashCode) +
     (acquiredAt == null ? 0 : acquiredAt.hashCode) +
     (acquiredSource == null ? 0 : acquiredSource.hashCode) +
     (weightLb == null ? 0 : weightLb.hashCode) +
@@ -294,11 +341,14 @@ class ListInventoryItem {
     (dimensionLIn == null ? 0 : dimensionLIn.hashCode) +
     (dimensionWIn == null ? 0 : dimensionWIn.hashCode) +
     (dimensionHIn == null ? 0 : dimensionHIn.hashCode) +
+    (parcelSource == null ? 0 : parcelSource.hashCode) +
     (allowanceAppId == null ? 0 : allowanceAppId.hashCode) +
+    (assigneeMemberId == null ? 0 : assigneeMemberId.hashCode) +
+    (consignorId == null ? 0 : consignorId.hashCode) +
     (category == null ? 0 : category.hashCode);
 
   @override
-  String toString() => 'ListInventoryItem[id=$id, brand=$brand, createdAt=$createdAt, updatedAt=$updatedAt, userId=$userId, status=$status, notes=$notes, source_=$source_, sku=$sku, quantity=$quantity, quantityAvailable=$quantityAvailable, quantityReserved=$quantityReserved, wholesaleReserve=$wholesaleReserve, quantitySold=$quantitySold, originalPrice=$originalPrice, condition=$condition, size=$size, material=$material, style=$style, pattern=$pattern, department=$department, gender=$gender, itemType=$itemType, sizeSystem=$sizeSystem, color=$color, defaultTitle=$defaultTitle, images=$images, videoUrl=$videoUrl, provenanceReceiptId=$provenanceReceiptId, tags=$tags, labels=$labels, customLabel=$customLabel, warehouseLocation=$warehouseLocation, storageBin=$storageBin, storageNote=$storageNote, marketSkuId=$marketSkuId, marketVariantId=$marketVariantId, gradeKey=$gradeKey, vaultSellFrom=$vaultSellFrom, grading=$grading, firstListedAt=$firstListedAt, includeTaxInLanded=$includeTaxInLanded, costBasisCents=$costBasisCents, supplier=$supplier, priceFloorCents=$priceFloorCents, floorIsNet=$floorIsNet, acquiredAt=$acquiredAt, acquiredSource=$acquiredSource, weightLb=$weightLb, weightOz=$weightOz, dimensionLIn=$dimensionLIn, dimensionWIn=$dimensionWIn, dimensionHIn=$dimensionHIn, allowanceAppId=$allowanceAppId, category=$category]';
+  String toString() => 'ListInventoryItem[id=$id, brand=$brand, createdAt=$createdAt, updatedAt=$updatedAt, userId=$userId, status=$status, notes=$notes, storefrontId=$storefrontId, source_=$source_, images=$images, sku=$sku, quantity=$quantity, quantityAvailable=$quantityAvailable, quantityReserved=$quantityReserved, wholesaleReserve=$wholesaleReserve, quantitySold=$quantitySold, originalPrice=$originalPrice, condition=$condition, size=$size, material=$material, style=$style, pattern=$pattern, department=$department, gender=$gender, itemType=$itemType, sizeSystem=$sizeSystem, color=$color, defaultTitle=$defaultTitle, videoUrl=$videoUrl, provenanceReceiptId=$provenanceReceiptId, tags=$tags, labels=$labels, customLabel=$customLabel, warehouseLocation=$warehouseLocation, storageBin=$storageBin, storageNote=$storageNote, locationId=$locationId, marketSkuId=$marketSkuId, marketVariantId=$marketVariantId, gradeKey=$gradeKey, vaultSellFrom=$vaultSellFrom, grading=$grading, firstListedAt=$firstListedAt, includeTaxInLanded=$includeTaxInLanded, costBasisCents=$costBasisCents, supplier=$supplier, priceFloorCents=$priceFloorCents, floorIsNet=$floorIsNet, reorderPoint=$reorderPoint, parLevel=$parLevel, preferredSupplier=$preferredSupplier, reorderAlertedAt=$reorderAlertedAt, isKit=$isKit, acquiredAt=$acquiredAt, acquiredSource=$acquiredSource, weightLb=$weightLb, weightOz=$weightOz, dimensionLIn=$dimensionLIn, dimensionWIn=$dimensionWIn, dimensionHIn=$dimensionHIn, parcelSource=$parcelSource, allowanceAppId=$allowanceAppId, assigneeMemberId=$assigneeMemberId, consignorId=$consignorId, category=$category]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -313,7 +363,11 @@ class ListInventoryItem {
     if (notes != null) {
       json[r'notes'] = notes;
     }
+    if (storefrontId != null) {
+      json[r'storefrontId'] = storefrontId;
+    }
       json[r'source'] = source_;
+      json[r'images'] = images;
     if (sku != null) {
       json[r'sku'] = sku;
     }
@@ -354,7 +408,6 @@ class ListInventoryItem {
     }
       json[r'color'] = color;
       json[r'defaultTitle'] = defaultTitle;
-      json[r'images'] = images;
     if (videoUrl != null) {
       json[r'videoUrl'] = videoUrl;
     }
@@ -374,6 +427,9 @@ class ListInventoryItem {
     }
     if (storageNote != null) {
       json[r'storageNote'] = storageNote;
+    }
+    if (locationId != null) {
+      json[r'locationId'] = locationId;
     }
     if (marketSkuId != null) {
       json[r'marketSkuId'] = marketSkuId;
@@ -404,6 +460,19 @@ class ListInventoryItem {
       json[r'priceFloorCents'] = priceFloorCents;
     }
       json[r'floorIsNet'] = floorIsNet;
+    if (reorderPoint != null) {
+      json[r'reorderPoint'] = reorderPoint;
+    }
+    if (parLevel != null) {
+      json[r'parLevel'] = parLevel;
+    }
+    if (preferredSupplier != null) {
+      json[r'preferredSupplier'] = preferredSupplier;
+    }
+    if (reorderAlertedAt != null) {
+      json[r'reorderAlertedAt'] = reorderAlertedAt.toUtc().toIso8601String();
+    }
+      json[r'isKit'] = isKit;
     if (acquiredAt != null) {
       json[r'acquiredAt'] = acquiredAt.toUtc().toIso8601String();
     }
@@ -425,8 +494,17 @@ class ListInventoryItem {
     if (dimensionHIn != null) {
       json[r'dimensionHIn'] = dimensionHIn;
     }
+    if (parcelSource != null) {
+      json[r'parcelSource'] = parcelSource;
+    }
     if (allowanceAppId != null) {
       json[r'allowanceAppId'] = allowanceAppId;
+    }
+    if (assigneeMemberId != null) {
+      json[r'assigneeMemberId'] = assigneeMemberId;
+    }
+    if (consignorId != null) {
+      json[r'consignorId'] = consignorId;
     }
     if (category != null) {
       json[r'category'] = category;
@@ -448,7 +526,11 @@ class ListInventoryItem {
         userId: mapValueOfType<String>(json, r'userId'),
         status: mapValueOfType<String>(json, r'status'),
         notes: mapValueOfType<String>(json, r'notes'),
+        storefrontId: mapValueOfType<String>(json, r'storefrontId'),
         source_: mapValueOfType<String>(json, r'source'),
+        images: json[r'images'] is List
+          ? (json[r'images'] as List).cast<String>()
+          : null,
         sku: mapValueOfType<String>(json, r'sku'),
         quantity: json[r'quantity'] == null
           ? null
@@ -479,9 +561,6 @@ class ListInventoryItem {
           ? (json[r'color'] as List).cast<String>()
           : null,
         defaultTitle: mapValueOfType<String>(json, r'defaultTitle'),
-        images: json[r'images'] is List
-          ? (json[r'images'] as List).cast<String>()
-          : null,
         videoUrl: mapValueOfType<String>(json, r'videoUrl'),
         provenanceReceiptId: mapValueOfType<String>(json, r'provenanceReceiptId'),
         tags: json[r'tags'] is List
@@ -494,6 +573,7 @@ class ListInventoryItem {
         warehouseLocation: mapValueOfType<String>(json, r'warehouseLocation'),
         storageBin: mapValueOfType<String>(json, r'storageBin'),
         storageNote: mapValueOfType<String>(json, r'storageNote'),
+        locationId: mapValueOfType<String>(json, r'locationId'),
         marketSkuId: mapValueOfType<String>(json, r'marketSkuId'),
         marketVariantId: mapValueOfType<String>(json, r'marketVariantId'),
         gradeKey: mapValueOfType<String>(json, r'gradeKey'),
@@ -509,6 +589,15 @@ class ListInventoryItem {
           ? null
           : num.parse(json[r'priceFloorCents'].toString()),
         floorIsNet: mapValueOfType<bool>(json, r'floorIsNet'),
+        reorderPoint: json[r'reorderPoint'] == null
+          ? null
+          : num.parse(json[r'reorderPoint'].toString()),
+        parLevel: json[r'parLevel'] == null
+          ? null
+          : num.parse(json[r'parLevel'].toString()),
+        preferredSupplier: mapValueOfType<String>(json, r'preferredSupplier'),
+        reorderAlertedAt: mapDateTime(json, r'reorderAlertedAt', ''),
+        isKit: mapValueOfType<bool>(json, r'isKit'),
         acquiredAt: mapDateTime(json, r'acquiredAt', ''),
         acquiredSource: mapValueOfType<String>(json, r'acquiredSource'),
         weightLb: mapValueOfType<String>(json, r'weightLb'),
@@ -516,7 +605,10 @@ class ListInventoryItem {
         dimensionLIn: mapValueOfType<String>(json, r'dimensionLIn'),
         dimensionWIn: mapValueOfType<String>(json, r'dimensionWIn'),
         dimensionHIn: mapValueOfType<String>(json, r'dimensionHIn'),
+        parcelSource: mapValueOfType<String>(json, r'parcelSource'),
         allowanceAppId: mapValueOfType<String>(json, r'allowanceAppId'),
+        assigneeMemberId: mapValueOfType<String>(json, r'assigneeMemberId'),
+        consignorId: mapValueOfType<String>(json, r'consignorId'),
         category: MainSub.fromJson(json[r'category']),
       );
     }

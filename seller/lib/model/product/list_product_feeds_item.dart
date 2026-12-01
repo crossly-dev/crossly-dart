@@ -14,18 +14,23 @@ class ListProductFeedsItem {
   /// Returns a new [ListProductFeedsItem] instance.
   ListProductFeedsItem({
     @required this.id,
+    this.storefrontId,
     @required this.channel,
     @required this.channelLabel,
+    @required this.kind,
     @required this.name,
     @required this.format,
     this.formats = const [],
+    @required this.formatLabels,
     @required this.enabled,
     @required this.url,
     @required this.urls,
     @required this.destination,
+    @required this.recommendedSchedule,
     @required this.filters,
     @required this.settings,
     this.tokenRotatedAt,
+    this.previousUrlExpiresAt,
     this.lastFetchedAt,
     this.lastFetchedBy,
     @required this.fetchCount,
@@ -37,9 +42,13 @@ class ListProductFeedsItem {
 
   String id;
 
+  String storefrontId;
+
   ListProductFeedsItemChannelEnum channel;
 
   String channelLabel;
+
+  ListProductFeedsItemKindEnum kind;
 
   String name;
 
@@ -47,19 +56,26 @@ class ListProductFeedsItem {
 
   List<ListProductFeedsItemFormatsItem> formats;
 
+  ListProductFeedsItemFormatLabels formatLabels;
+
   bool enabled;
 
   String url;
 
-  ListProductFeedsItemUrls urls;
+  ListProductFeedsItemFormatLabels urls;
 
   String destination;
+
+  String recommendedSchedule;
 
   ListProductFeedsItemFilters filters;
 
   ListProductFeedsItemSettings settings;
 
   String tokenRotatedAt;
+
+  /// While the previous URL still answers (a rotation's grace window), its end.
+  String previousUrlExpiresAt;
 
   String lastFetchedAt;
 
@@ -78,18 +94,23 @@ class ListProductFeedsItem {
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListProductFeedsItem &&
      other.id == id &&
+     other.storefrontId == storefrontId &&
      other.channel == channel &&
      other.channelLabel == channelLabel &&
+     other.kind == kind &&
      other.name == name &&
      other.format == format &&
      other.formats == formats &&
+     other.formatLabels == formatLabels &&
      other.enabled == enabled &&
      other.url == url &&
      other.urls == urls &&
      other.destination == destination &&
+     other.recommendedSchedule == recommendedSchedule &&
      other.filters == filters &&
      other.settings == settings &&
      other.tokenRotatedAt == tokenRotatedAt &&
+     other.previousUrlExpiresAt == previousUrlExpiresAt &&
      other.lastFetchedAt == lastFetchedAt &&
      other.lastFetchedBy == lastFetchedBy &&
      other.fetchCount == fetchCount &&
@@ -102,18 +123,23 @@ class ListProductFeedsItem {
   int get hashCode =>
   // ignore: unnecessary_parenthesis
     (id == null ? 0 : id.hashCode) +
+    (storefrontId == null ? 0 : storefrontId.hashCode) +
     (channel == null ? 0 : channel.hashCode) +
     (channelLabel == null ? 0 : channelLabel.hashCode) +
+    (kind == null ? 0 : kind.hashCode) +
     (name == null ? 0 : name.hashCode) +
     (format == null ? 0 : format.hashCode) +
     (formats == null ? 0 : formats.hashCode) +
+    (formatLabels == null ? 0 : formatLabels.hashCode) +
     (enabled == null ? 0 : enabled.hashCode) +
     (url == null ? 0 : url.hashCode) +
     (urls == null ? 0 : urls.hashCode) +
     (destination == null ? 0 : destination.hashCode) +
+    (recommendedSchedule == null ? 0 : recommendedSchedule.hashCode) +
     (filters == null ? 0 : filters.hashCode) +
     (settings == null ? 0 : settings.hashCode) +
     (tokenRotatedAt == null ? 0 : tokenRotatedAt.hashCode) +
+    (previousUrlExpiresAt == null ? 0 : previousUrlExpiresAt.hashCode) +
     (lastFetchedAt == null ? 0 : lastFetchedAt.hashCode) +
     (lastFetchedBy == null ? 0 : lastFetchedBy.hashCode) +
     (fetchCount == null ? 0 : fetchCount.hashCode) +
@@ -123,24 +149,33 @@ class ListProductFeedsItem {
     (updatedAt == null ? 0 : updatedAt.hashCode);
 
   @override
-  String toString() => 'ListProductFeedsItem[id=$id, channel=$channel, channelLabel=$channelLabel, name=$name, format=$format, formats=$formats, enabled=$enabled, url=$url, urls=$urls, destination=$destination, filters=$filters, settings=$settings, tokenRotatedAt=$tokenRotatedAt, lastFetchedAt=$lastFetchedAt, lastFetchedBy=$lastFetchedBy, fetchCount=$fetchCount, lastItemCount=$lastItemCount, lastStats=$lastStats, createdAt=$createdAt, updatedAt=$updatedAt]';
+  String toString() => 'ListProductFeedsItem[id=$id, storefrontId=$storefrontId, channel=$channel, channelLabel=$channelLabel, kind=$kind, name=$name, format=$format, formats=$formats, formatLabels=$formatLabels, enabled=$enabled, url=$url, urls=$urls, destination=$destination, recommendedSchedule=$recommendedSchedule, filters=$filters, settings=$settings, tokenRotatedAt=$tokenRotatedAt, previousUrlExpiresAt=$previousUrlExpiresAt, lastFetchedAt=$lastFetchedAt, lastFetchedBy=$lastFetchedBy, fetchCount=$fetchCount, lastItemCount=$lastItemCount, lastStats=$lastStats, createdAt=$createdAt, updatedAt=$updatedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'id'] = id;
+    if (storefrontId != null) {
+      json[r'storefrontId'] = storefrontId;
+    }
       json[r'channel'] = channel;
       json[r'channelLabel'] = channelLabel;
+      json[r'kind'] = kind;
       json[r'name'] = name;
       json[r'format'] = format;
       json[r'formats'] = formats;
+      json[r'formatLabels'] = formatLabels;
       json[r'enabled'] = enabled;
       json[r'url'] = url;
       json[r'urls'] = urls;
       json[r'destination'] = destination;
+      json[r'recommendedSchedule'] = recommendedSchedule;
       json[r'filters'] = filters;
       json[r'settings'] = settings;
     if (tokenRotatedAt != null) {
       json[r'tokenRotatedAt'] = tokenRotatedAt;
+    }
+    if (previousUrlExpiresAt != null) {
+      json[r'previousUrlExpiresAt'] = previousUrlExpiresAt;
     }
     if (lastFetchedAt != null) {
       json[r'lastFetchedAt'] = lastFetchedAt;
@@ -168,18 +203,23 @@ class ListProductFeedsItem {
       final json = value.cast<String, dynamic>();
       return ListProductFeedsItem(
         id: mapValueOfType<String>(json, r'id'),
+        storefrontId: mapValueOfType<String>(json, r'storefrontId'),
         channel: ListProductFeedsItemChannelEnum.fromJson(json[r'channel']),
         channelLabel: mapValueOfType<String>(json, r'channelLabel'),
+        kind: ListProductFeedsItemKindEnum.fromJson(json[r'kind']),
         name: mapValueOfType<String>(json, r'name'),
         format: ListProductFeedsItemFormatEnum.fromJson(json[r'format']),
         formats: ListProductFeedsItemFormatsItem.listFromJson(json[r'formats']),
+        formatLabels: ListProductFeedsItemFormatLabels.fromJson(json[r'formatLabels']),
         enabled: mapValueOfType<bool>(json, r'enabled'),
         url: mapValueOfType<String>(json, r'url'),
-        urls: ListProductFeedsItemUrls.fromJson(json[r'urls']),
+        urls: ListProductFeedsItemFormatLabels.fromJson(json[r'urls']),
         destination: mapValueOfType<String>(json, r'destination'),
+        recommendedSchedule: mapValueOfType<String>(json, r'recommendedSchedule'),
         filters: ListProductFeedsItemFilters.fromJson(json[r'filters']),
         settings: ListProductFeedsItemSettings.fromJson(json[r'settings']),
         tokenRotatedAt: mapValueOfType<String>(json, r'tokenRotatedAt'),
+        previousUrlExpiresAt: mapValueOfType<String>(json, r'previousUrlExpiresAt'),
         lastFetchedAt: mapValueOfType<String>(json, r'lastFetchedAt'),
         lastFetchedBy: mapValueOfType<String>(json, r'lastFetchedBy'),
         fetchCount: json[r'fetchCount'] == null
@@ -242,15 +282,27 @@ class ListProductFeedsItemChannelEnum {
 
   String toJson() => value;
 
+  static const json = ListProductFeedsItemChannelEnum._(r'json');
   static const google = ListProductFeedsItemChannelEnum._(r'google');
-  static const meta = ListProductFeedsItemChannelEnum._(r'meta');
+  static const csv = ListProductFeedsItemChannelEnum._(r'csv');
   static const tiktok = ListProductFeedsItemChannelEnum._(r'tiktok');
+  static const meta = ListProductFeedsItemChannelEnum._(r'meta');
+  static const pinterest = ListProductFeedsItemChannelEnum._(r'pinterest');
+  static const bing = ListProductFeedsItemChannelEnum._(r'bing');
+  static const snapchat = ListProductFeedsItemChannelEnum._(r'snapchat');
+  static const rss = ListProductFeedsItemChannelEnum._(r'rss');
 
   /// List of all possible values in this [enum][ListProductFeedsItemChannelEnum].
   static const values = <ListProductFeedsItemChannelEnum>[
+    json,
     google,
-    meta,
+    csv,
     tiktok,
+    meta,
+    pinterest,
+    bing,
+    snapchat,
+    rss,
   ];
 
   static ListProductFeedsItemChannelEnum fromJson(dynamic value) =>
@@ -282,9 +334,15 @@ class ListProductFeedsItemChannelEnumTypeTransformer {
   ListProductFeedsItemChannelEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'json': return ListProductFeedsItemChannelEnum.json;
         case r'google': return ListProductFeedsItemChannelEnum.google;
-        case r'meta': return ListProductFeedsItemChannelEnum.meta;
+        case r'csv': return ListProductFeedsItemChannelEnum.csv;
         case r'tiktok': return ListProductFeedsItemChannelEnum.tiktok;
+        case r'meta': return ListProductFeedsItemChannelEnum.meta;
+        case r'pinterest': return ListProductFeedsItemChannelEnum.pinterest;
+        case r'bing': return ListProductFeedsItemChannelEnum.bing;
+        case r'snapchat': return ListProductFeedsItemChannelEnum.snapchat;
+        case r'rss': return ListProductFeedsItemChannelEnum.rss;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');
@@ -296,6 +354,73 @@ class ListProductFeedsItemChannelEnumTypeTransformer {
 
   /// Singleton [ListProductFeedsItemChannelEnumTypeTransformer] instance.
   static ListProductFeedsItemChannelEnumTypeTransformer _instance;
+}
+
+
+
+class ListProductFeedsItemKindEnum {
+  /// Instantiate a new enum with the provided [value].
+  const ListProductFeedsItemKindEnum._(this.value);
+
+  /// The underlying value of this enum member.
+  final String value;
+
+  @override
+  String toString() => value ?? '';
+
+  String toJson() => value;
+
+  static const marketplace = ListProductFeedsItemKindEnum._(r'marketplace');
+  static const generic = ListProductFeedsItemKindEnum._(r'generic');
+
+  /// List of all possible values in this [enum][ListProductFeedsItemKindEnum].
+  static const values = <ListProductFeedsItemKindEnum>[
+    marketplace,
+    generic,
+  ];
+
+  static ListProductFeedsItemKindEnum fromJson(dynamic value) =>
+    ListProductFeedsItemKindEnumTypeTransformer().decode(value);
+
+  static List<ListProductFeedsItemKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
+    json is List && json.isNotEmpty
+      ? json.map(ListProductFeedsItemKindEnum.fromJson).toList(growable: true == growable)
+      : true == emptyIsNull ? null : <ListProductFeedsItemKindEnum>[];
+}
+
+/// Transformation class that can [encode] an instance of [ListProductFeedsItemKindEnum] to String,
+/// and [decode] dynamic data back to [ListProductFeedsItemKindEnum].
+class ListProductFeedsItemKindEnumTypeTransformer {
+  factory ListProductFeedsItemKindEnumTypeTransformer() => _instance ??= const ListProductFeedsItemKindEnumTypeTransformer._();
+
+  const ListProductFeedsItemKindEnumTypeTransformer._();
+
+  String encode(ListProductFeedsItemKindEnum data) => data.value;
+
+  /// Decodes a [dynamic value][data] to a ListProductFeedsItemKindEnum.
+  ///
+  /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
+  /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
+  /// cannot be decoded successfully, then an [UnimplementedError] is thrown.
+  ///
+  /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
+  /// and users are still using an old app with the old code.
+  ListProductFeedsItemKindEnum decode(dynamic data, {bool allowNull}) {
+    if (data != null) {
+      switch (data.toString()) {
+        case r'marketplace': return ListProductFeedsItemKindEnum.marketplace;
+        case r'generic': return ListProductFeedsItemKindEnum.generic;
+        default:
+          if (allowNull == false) {
+            throw ArgumentError('Unknown enum value to decode: $data');
+          }
+      }
+    }
+    return null;
+  }
+
+  /// Singleton [ListProductFeedsItemKindEnumTypeTransformer] instance.
+  static ListProductFeedsItemKindEnumTypeTransformer _instance;
 }
 
 
@@ -312,15 +437,19 @@ class ListProductFeedsItemFormatEnum {
 
   String toJson() => value;
 
+  static const json = ListProductFeedsItemFormatEnum._(r'json');
+  static const csv = ListProductFeedsItemFormatEnum._(r'csv');
   static const xml = ListProductFeedsItemFormatEnum._(r'xml');
   static const tsv = ListProductFeedsItemFormatEnum._(r'tsv');
-  static const csv = ListProductFeedsItemFormatEnum._(r'csv');
+  static const atom = ListProductFeedsItemFormatEnum._(r'atom');
 
   /// List of all possible values in this [enum][ListProductFeedsItemFormatEnum].
   static const values = <ListProductFeedsItemFormatEnum>[
+    json,
+    csv,
     xml,
     tsv,
-    csv,
+    atom,
   ];
 
   static ListProductFeedsItemFormatEnum fromJson(dynamic value) =>
@@ -352,9 +481,11 @@ class ListProductFeedsItemFormatEnumTypeTransformer {
   ListProductFeedsItemFormatEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'json': return ListProductFeedsItemFormatEnum.json;
+        case r'csv': return ListProductFeedsItemFormatEnum.csv;
         case r'xml': return ListProductFeedsItemFormatEnum.xml;
         case r'tsv': return ListProductFeedsItemFormatEnum.tsv;
-        case r'csv': return ListProductFeedsItemFormatEnum.csv;
+        case r'atom': return ListProductFeedsItemFormatEnum.atom;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

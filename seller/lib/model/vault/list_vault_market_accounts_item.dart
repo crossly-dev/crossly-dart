@@ -206,16 +206,16 @@ class ListVaultMarketAccountsItemRoleEnum {
   static const viewer = ListVaultMarketAccountsItemRoleEnum._(r'viewer');
   static const trader = ListVaultMarketAccountsItemRoleEnum._(r'trader');
   static const admin = ListVaultMarketAccountsItemRoleEnum._(r'admin');
-  static const risk = ListVaultMarketAccountsItemRoleEnum._(r'risk');
   static const ops = ListVaultMarketAccountsItemRoleEnum._(r'ops');
+  static const risk = ListVaultMarketAccountsItemRoleEnum._(r'risk');
 
   /// List of all possible values in this [enum][ListVaultMarketAccountsItemRoleEnum].
   static const values = <ListVaultMarketAccountsItemRoleEnum>[
     viewer,
     trader,
     admin,
-    risk,
     ops,
+    risk,
   ];
 
   static ListVaultMarketAccountsItemRoleEnum fromJson(dynamic value) =>
@@ -250,8 +250,8 @@ class ListVaultMarketAccountsItemRoleEnumTypeTransformer {
         case r'viewer': return ListVaultMarketAccountsItemRoleEnum.viewer;
         case r'trader': return ListVaultMarketAccountsItemRoleEnum.trader;
         case r'admin': return ListVaultMarketAccountsItemRoleEnum.admin;
-        case r'risk': return ListVaultMarketAccountsItemRoleEnum.risk;
         case r'ops': return ListVaultMarketAccountsItemRoleEnum.ops;
+        case r'risk': return ListVaultMarketAccountsItemRoleEnum.risk;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

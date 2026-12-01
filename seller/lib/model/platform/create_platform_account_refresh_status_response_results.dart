@@ -25,6 +25,7 @@ class CreatePlatformAccountRefreshStatusResponseResults {
 
   String status;
 
+  /// A probe ran and the platform answered (false: no healthcheck action, archived, or the call never got through).
   bool checked;
 
   @override

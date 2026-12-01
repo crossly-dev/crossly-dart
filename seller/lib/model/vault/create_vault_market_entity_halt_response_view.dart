@@ -133,16 +133,16 @@ class CreateVaultMarketEntityHaltResponseViewMyRoleEnum {
   static const viewer = CreateVaultMarketEntityHaltResponseViewMyRoleEnum._(r'viewer');
   static const trader = CreateVaultMarketEntityHaltResponseViewMyRoleEnum._(r'trader');
   static const admin = CreateVaultMarketEntityHaltResponseViewMyRoleEnum._(r'admin');
-  static const risk = CreateVaultMarketEntityHaltResponseViewMyRoleEnum._(r'risk');
   static const ops = CreateVaultMarketEntityHaltResponseViewMyRoleEnum._(r'ops');
+  static const risk = CreateVaultMarketEntityHaltResponseViewMyRoleEnum._(r'risk');
 
   /// List of all possible values in this [enum][CreateVaultMarketEntityHaltResponseViewMyRoleEnum].
   static const values = <CreateVaultMarketEntityHaltResponseViewMyRoleEnum>[
     viewer,
     trader,
     admin,
-    risk,
     ops,
+    risk,
   ];
 
   static CreateVaultMarketEntityHaltResponseViewMyRoleEnum fromJson(dynamic value) =>
@@ -177,8 +177,8 @@ class CreateVaultMarketEntityHaltResponseViewMyRoleEnumTypeTransformer {
         case r'viewer': return CreateVaultMarketEntityHaltResponseViewMyRoleEnum.viewer;
         case r'trader': return CreateVaultMarketEntityHaltResponseViewMyRoleEnum.trader;
         case r'admin': return CreateVaultMarketEntityHaltResponseViewMyRoleEnum.admin;
-        case r'risk': return CreateVaultMarketEntityHaltResponseViewMyRoleEnum.risk;
         case r'ops': return CreateVaultMarketEntityHaltResponseViewMyRoleEnum.ops;
+        case r'risk': return CreateVaultMarketEntityHaltResponseViewMyRoleEnum.risk;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

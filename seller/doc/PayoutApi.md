@@ -214,7 +214,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getPayoutEstimate**
-> GetPayoutEstimateResponse getPayoutEstimate()
+> GetPayoutEstimateResponse getPayoutEstimate(platform, priceCents, shippingCents, shippingPaidBy, weightOz)
 
 What one platform nets at a given price, after fees and shipping.
 
@@ -229,9 +229,14 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = PayoutApi();
+final platform = platform_example; // String | The platform id (e.g. ebay, poshmark).
+final priceCents = 8.14; // num | The sale price, in cents.
+final shippingCents = 8.14; // num | Shipping charged or paid, in cents.
+final shippingPaidBy = shippingPaidBy_example; // String | 
+final weightOz = 8.14; // num | Package weight in ounces, for platforms whose label cost depends on it.
 
 try {
-    final result = api_instance.getPayoutEstimate();
+    final result = api_instance.getPayoutEstimate(platform, priceCents, shippingCents, shippingPaidBy, weightOz);
     print(result);
 } catch (e) {
     print('Exception when calling PayoutApi->getPayoutEstimate: $e\n');
@@ -239,7 +244,14 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **platform** | **String**| The platform id (e.g. ebay, poshmark). | 
+ **priceCents** | **num**| The sale price, in cents. | 
+ **shippingCents** | **num**| Shipping charged or paid, in cents. | [optional] 
+ **shippingPaidBy** | **String**|  | [optional] 
+ **weightOz** | **num**| Package weight in ounces, for platforms whose label cost depends on it. | [optional] 
 
 ### Return type
 

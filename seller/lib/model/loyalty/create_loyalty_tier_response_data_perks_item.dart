@@ -37,6 +37,7 @@ class CreateLoyaltyTierResponseDataPerksItem {
     this.itemId,
     this.eventId,
     this.bonusBps,
+    this.days,
   });
 
   String type;
@@ -87,6 +88,8 @@ class CreateLoyaltyTierResponseDataPerksItem {
 
   num bonusBps;
 
+  num days;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateLoyaltyTierResponseDataPerksItem &&
      other.type == type &&
@@ -112,7 +115,8 @@ class CreateLoyaltyTierResponseDataPerksItem {
      other.minutes == minutes &&
      other.itemId == itemId &&
      other.eventId == eventId &&
-     other.bonusBps == bonusBps;
+     other.bonusBps == bonusBps &&
+     other.days == days;
 
   @override
   int get hashCode =>
@@ -140,10 +144,11 @@ class CreateLoyaltyTierResponseDataPerksItem {
     (minutes == null ? 0 : minutes.hashCode) +
     (itemId == null ? 0 : itemId.hashCode) +
     (eventId == null ? 0 : eventId.hashCode) +
-    (bonusBps == null ? 0 : bonusBps.hashCode);
+    (bonusBps == null ? 0 : bonusBps.hashCode) +
+    (days == null ? 0 : days.hashCode);
 
   @override
-  String toString() => 'CreateLoyaltyTierResponseDataPerksItem[type=$type, percentBps=$percentBps, id=$id, scope=$scope, amountCents=$amountCents, minSubtotalCents=$minSubtotalCents, hours=$hours, listingIds=$listingIds, tag=$tag, catalogId=$catalogId, groupId=$groupId, collectionId=$collectionId, quantity=$quantity, multiplierBps=$multiplierBps, cents=$cents, cadence=$cadence, validDays=$validDays, windowDays=$windowDays, depositBps=$depositBps, weeks=$weeks, minutes=$minutes, itemId=$itemId, eventId=$eventId, bonusBps=$bonusBps]';
+  String toString() => 'CreateLoyaltyTierResponseDataPerksItem[type=$type, percentBps=$percentBps, id=$id, scope=$scope, amountCents=$amountCents, minSubtotalCents=$minSubtotalCents, hours=$hours, listingIds=$listingIds, tag=$tag, catalogId=$catalogId, groupId=$groupId, collectionId=$collectionId, quantity=$quantity, multiplierBps=$multiplierBps, cents=$cents, cadence=$cadence, validDays=$validDays, windowDays=$windowDays, depositBps=$depositBps, weeks=$weeks, minutes=$minutes, itemId=$itemId, eventId=$eventId, bonusBps=$bonusBps, days=$days]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -215,6 +220,9 @@ class CreateLoyaltyTierResponseDataPerksItem {
     if (bonusBps != null) {
       json[r'bonusBps'] = bonusBps;
     }
+    if (days != null) {
+      json[r'days'] = days;
+    }
     return json;
   }
 
@@ -277,6 +285,9 @@ class CreateLoyaltyTierResponseDataPerksItem {
         bonusBps: json[r'bonusBps'] == null
           ? null
           : num.parse(json[r'bonusBps'].toString()),
+        days: json[r'days'] == null
+          ? null
+          : num.parse(json[r'days'].toString()),
       );
     }
     return null;

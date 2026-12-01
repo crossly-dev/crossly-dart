@@ -102,20 +102,20 @@ class CreateMagicScanResponsePhotoIdentifierIdentifierNamespaceEnum {
 
   String toJson() => value;
 
+  static const discogs = CreateMagicScanResponsePhotoIdentifierIdentifierNamespaceEnum._(r'discogs');
+  static const tcgplayer = CreateMagicScanResponsePhotoIdentifierIdentifierNamespaceEnum._(r'tcgplayer');
   static const gtin = CreateMagicScanResponsePhotoIdentifierIdentifierNamespaceEnum._(r'gtin');
   static const styleCode = CreateMagicScanResponsePhotoIdentifierIdentifierNamespaceEnum._(r'style_code');
   static const legoSet = CreateMagicScanResponsePhotoIdentifierIdentifierNamespaceEnum._(r'lego_set');
-  static const tcgplayer = CreateMagicScanResponsePhotoIdentifierIdentifierNamespaceEnum._(r'tcgplayer');
-  static const discogs = CreateMagicScanResponsePhotoIdentifierIdentifierNamespaceEnum._(r'discogs');
   static const asin = CreateMagicScanResponsePhotoIdentifierIdentifierNamespaceEnum._(r'asin');
 
   /// List of all possible values in this [enum][CreateMagicScanResponsePhotoIdentifierIdentifierNamespaceEnum].
   static const values = <CreateMagicScanResponsePhotoIdentifierIdentifierNamespaceEnum>[
+    discogs,
+    tcgplayer,
     gtin,
     styleCode,
     legoSet,
-    tcgplayer,
-    discogs,
     asin,
   ];
 
@@ -148,11 +148,11 @@ class CreateMagicScanResponsePhotoIdentifierIdentifierNamespaceEnumTypeTransform
   CreateMagicScanResponsePhotoIdentifierIdentifierNamespaceEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'discogs': return CreateMagicScanResponsePhotoIdentifierIdentifierNamespaceEnum.discogs;
+        case r'tcgplayer': return CreateMagicScanResponsePhotoIdentifierIdentifierNamespaceEnum.tcgplayer;
         case r'gtin': return CreateMagicScanResponsePhotoIdentifierIdentifierNamespaceEnum.gtin;
         case r'style_code': return CreateMagicScanResponsePhotoIdentifierIdentifierNamespaceEnum.styleCode;
         case r'lego_set': return CreateMagicScanResponsePhotoIdentifierIdentifierNamespaceEnum.legoSet;
-        case r'tcgplayer': return CreateMagicScanResponsePhotoIdentifierIdentifierNamespaceEnum.tcgplayer;
-        case r'discogs': return CreateMagicScanResponsePhotoIdentifierIdentifierNamespaceEnum.discogs;
         case r'asin': return CreateMagicScanResponsePhotoIdentifierIdentifierNamespaceEnum.asin;
         default:
           if (allowNull == false) {

@@ -189,18 +189,18 @@ class GetVaultReceiptTokenByMintResponseStatusEnum {
 
   String toJson() => value;
 
-  static const pending = GetVaultReceiptTokenByMintResponseStatusEnum._(r'pending');
-  static const live = GetVaultReceiptTokenByMintResponseStatusEnum._(r'live');
   static const expired = GetVaultReceiptTokenByMintResponseStatusEnum._(r'expired');
+  static const live = GetVaultReceiptTokenByMintResponseStatusEnum._(r'live');
+  static const pending = GetVaultReceiptTokenByMintResponseStatusEnum._(r'pending');
   static const conflict = GetVaultReceiptTokenByMintResponseStatusEnum._(r'conflict');
   static const frozen = GetVaultReceiptTokenByMintResponseStatusEnum._(r'frozen');
   static const burned = GetVaultReceiptTokenByMintResponseStatusEnum._(r'burned');
 
   /// List of all possible values in this [enum][GetVaultReceiptTokenByMintResponseStatusEnum].
   static const values = <GetVaultReceiptTokenByMintResponseStatusEnum>[
-    pending,
-    live,
     expired,
+    live,
+    pending,
     conflict,
     frozen,
     burned,
@@ -235,9 +235,9 @@ class GetVaultReceiptTokenByMintResponseStatusEnumTypeTransformer {
   GetVaultReceiptTokenByMintResponseStatusEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'pending': return GetVaultReceiptTokenByMintResponseStatusEnum.pending;
-        case r'live': return GetVaultReceiptTokenByMintResponseStatusEnum.live;
         case r'expired': return GetVaultReceiptTokenByMintResponseStatusEnum.expired;
+        case r'live': return GetVaultReceiptTokenByMintResponseStatusEnum.live;
+        case r'pending': return GetVaultReceiptTokenByMintResponseStatusEnum.pending;
         case r'conflict': return GetVaultReceiptTokenByMintResponseStatusEnum.conflict;
         case r'frozen': return GetVaultReceiptTokenByMintResponseStatusEnum.frozen;
         case r'burned': return GetVaultReceiptTokenByMintResponseStatusEnum.burned;

@@ -24,6 +24,14 @@ class ListConnectedAppsItem {
     this.developerName,
     @required this.developerEmail,
     this.revShareBps,
+    this.publisherName,
+    this.tagline,
+    this.slug,
+    @required this.listed,
+    @required this.verified,
+    this.supportUrl,
+    this.privacyUrl,
+    this.termsUrl,
   });
 
   String grantId;
@@ -49,6 +57,24 @@ class ListConnectedAppsItem {
   /// The share of take-home THIS install agreed to (frozen at consent), not the app's current terms. Null = free.
   num revShareBps;
 
+  /// Who publishes it (spec DV2 \"by publisher\"): the store that owns the app (drizzle/1320), else its developer's display name for an app still waiting for a store.
+  String publisherName;
+
+  /// \"About this app\" (spec DV2): the directory profile when it is listed, else these facts in a dialog.
+  String tagline;
+
+  String slug;
+
+  bool listed;
+
+  bool verified;
+
+  String supportUrl;
+
+  String privacyUrl;
+
+  String termsUrl;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListConnectedAppsItem &&
      other.grantId == grantId &&
@@ -61,7 +87,15 @@ class ListConnectedAppsItem {
      other.homepageUrl == homepageUrl &&
      other.developerName == developerName &&
      other.developerEmail == developerEmail &&
-     other.revShareBps == revShareBps;
+     other.revShareBps == revShareBps &&
+     other.publisherName == publisherName &&
+     other.tagline == tagline &&
+     other.slug == slug &&
+     other.listed == listed &&
+     other.verified == verified &&
+     other.supportUrl == supportUrl &&
+     other.privacyUrl == privacyUrl &&
+     other.termsUrl == termsUrl;
 
   @override
   int get hashCode =>
@@ -76,10 +110,18 @@ class ListConnectedAppsItem {
     (homepageUrl == null ? 0 : homepageUrl.hashCode) +
     (developerName == null ? 0 : developerName.hashCode) +
     (developerEmail == null ? 0 : developerEmail.hashCode) +
-    (revShareBps == null ? 0 : revShareBps.hashCode);
+    (revShareBps == null ? 0 : revShareBps.hashCode) +
+    (publisherName == null ? 0 : publisherName.hashCode) +
+    (tagline == null ? 0 : tagline.hashCode) +
+    (slug == null ? 0 : slug.hashCode) +
+    (listed == null ? 0 : listed.hashCode) +
+    (verified == null ? 0 : verified.hashCode) +
+    (supportUrl == null ? 0 : supportUrl.hashCode) +
+    (privacyUrl == null ? 0 : privacyUrl.hashCode) +
+    (termsUrl == null ? 0 : termsUrl.hashCode);
 
   @override
-  String toString() => 'ListConnectedAppsItem[grantId=$grantId, scopes=$scopes, connectedAt=$connectedAt, lastUsedAt=$lastUsedAt, appId=$appId, appName=$appName, appDescription=$appDescription, homepageUrl=$homepageUrl, developerName=$developerName, developerEmail=$developerEmail, revShareBps=$revShareBps]';
+  String toString() => 'ListConnectedAppsItem[grantId=$grantId, scopes=$scopes, connectedAt=$connectedAt, lastUsedAt=$lastUsedAt, appId=$appId, appName=$appName, appDescription=$appDescription, homepageUrl=$homepageUrl, developerName=$developerName, developerEmail=$developerEmail, revShareBps=$revShareBps, publisherName=$publisherName, tagline=$tagline, slug=$slug, listed=$listed, verified=$verified, supportUrl=$supportUrl, privacyUrl=$privacyUrl, termsUrl=$termsUrl]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -103,6 +145,26 @@ class ListConnectedAppsItem {
       json[r'developerEmail'] = developerEmail;
     if (revShareBps != null) {
       json[r'revShareBps'] = revShareBps;
+    }
+    if (publisherName != null) {
+      json[r'publisherName'] = publisherName;
+    }
+    if (tagline != null) {
+      json[r'tagline'] = tagline;
+    }
+    if (slug != null) {
+      json[r'slug'] = slug;
+    }
+      json[r'listed'] = listed;
+      json[r'verified'] = verified;
+    if (supportUrl != null) {
+      json[r'supportUrl'] = supportUrl;
+    }
+    if (privacyUrl != null) {
+      json[r'privacyUrl'] = privacyUrl;
+    }
+    if (termsUrl != null) {
+      json[r'termsUrl'] = termsUrl;
     }
     return json;
   }
@@ -129,6 +191,14 @@ class ListConnectedAppsItem {
         revShareBps: json[r'revShareBps'] == null
           ? null
           : num.parse(json[r'revShareBps'].toString()),
+        publisherName: mapValueOfType<String>(json, r'publisherName'),
+        tagline: mapValueOfType<String>(json, r'tagline'),
+        slug: mapValueOfType<String>(json, r'slug'),
+        listed: mapValueOfType<bool>(json, r'listed'),
+        verified: mapValueOfType<bool>(json, r'verified'),
+        supportUrl: mapValueOfType<String>(json, r'supportUrl'),
+        privacyUrl: mapValueOfType<String>(json, r'privacyUrl'),
+        termsUrl: mapValueOfType<String>(json, r'termsUrl'),
       );
     }
     return null;

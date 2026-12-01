@@ -34,7 +34,7 @@ class ListCustomersItem {
 
   String displayName;
 
-  ListCustomersItemBestRating bestRating;
+  GetCustomerResolveResponseBestRating bestRating;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListCustomersItem &&
@@ -97,7 +97,7 @@ class ListCustomersItem {
           : num.parse(json[r'totalSpent'].toString()),
         avatarUrl: mapValueOfType<String>(json, r'avatarUrl'),
         displayName: mapValueOfType<String>(json, r'displayName'),
-        bestRating: ListCustomersItemBestRating.fromJson(json[r'bestRating']),
+        bestRating: GetCustomerResolveResponseBestRating.fromJson(json[r'bestRating']),
       );
     }
     return null;

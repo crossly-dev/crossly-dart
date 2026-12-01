@@ -111,14 +111,14 @@ class ListWorldGameMineItemFlagsModerationEnum {
 
   String toJson() => value;
 
-  static const unlisted = ListWorldGameMineItemFlagsModerationEnum._(r'unlisted');
   static const ok = ListWorldGameMineItemFlagsModerationEnum._(r'ok');
+  static const unlisted = ListWorldGameMineItemFlagsModerationEnum._(r'unlisted');
   static const takenDown = ListWorldGameMineItemFlagsModerationEnum._(r'taken_down');
 
   /// List of all possible values in this [enum][ListWorldGameMineItemFlagsModerationEnum].
   static const values = <ListWorldGameMineItemFlagsModerationEnum>[
-    unlisted,
     ok,
+    unlisted,
     takenDown,
   ];
 
@@ -151,8 +151,8 @@ class ListWorldGameMineItemFlagsModerationEnumTypeTransformer {
   ListWorldGameMineItemFlagsModerationEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'unlisted': return ListWorldGameMineItemFlagsModerationEnum.unlisted;
         case r'ok': return ListWorldGameMineItemFlagsModerationEnum.ok;
+        case r'unlisted': return ListWorldGameMineItemFlagsModerationEnum.unlisted;
         case r'taken_down': return ListWorldGameMineItemFlagsModerationEnum.takenDown;
         default:
           if (allowNull == false) {

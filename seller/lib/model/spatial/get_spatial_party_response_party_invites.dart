@@ -144,19 +144,19 @@ class GetSpatialPartyResponsePartyInvitesStatusEnum {
 
   String toJson() => value;
 
+  static const expired = GetSpatialPartyResponsePartyInvitesStatusEnum._(r'expired');
   static const pending = GetSpatialPartyResponsePartyInvitesStatusEnum._(r'pending');
   static const cancelled = GetSpatialPartyResponsePartyInvitesStatusEnum._(r'cancelled');
   static const accepted = GetSpatialPartyResponsePartyInvitesStatusEnum._(r'accepted');
   static const declined = GetSpatialPartyResponsePartyInvitesStatusEnum._(r'declined');
-  static const expired = GetSpatialPartyResponsePartyInvitesStatusEnum._(r'expired');
 
   /// List of all possible values in this [enum][GetSpatialPartyResponsePartyInvitesStatusEnum].
   static const values = <GetSpatialPartyResponsePartyInvitesStatusEnum>[
+    expired,
     pending,
     cancelled,
     accepted,
     declined,
-    expired,
   ];
 
   static GetSpatialPartyResponsePartyInvitesStatusEnum fromJson(dynamic value) =>
@@ -188,11 +188,11 @@ class GetSpatialPartyResponsePartyInvitesStatusEnumTypeTransformer {
   GetSpatialPartyResponsePartyInvitesStatusEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'expired': return GetSpatialPartyResponsePartyInvitesStatusEnum.expired;
         case r'pending': return GetSpatialPartyResponsePartyInvitesStatusEnum.pending;
         case r'cancelled': return GetSpatialPartyResponsePartyInvitesStatusEnum.cancelled;
         case r'accepted': return GetSpatialPartyResponsePartyInvitesStatusEnum.accepted;
         case r'declined': return GetSpatialPartyResponsePartyInvitesStatusEnum.declined;
-        case r'expired': return GetSpatialPartyResponsePartyInvitesStatusEnum.expired;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

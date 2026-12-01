@@ -24,6 +24,7 @@ class CreateInventoryCsvImportResponse {
     @required this.skippedOverLimit,
     @required this.capacity,
     @required this.dryRun,
+    this.rows,
   });
 
   List<CreateInventoryCsvImportResponseProblems> problems;
@@ -48,10 +49,13 @@ class CreateInventoryCsvImportResponse {
   /// New rows left out because the monthly item limit was reached.
   num skippedOverLimit;
 
-  CreateInventoryCsvImportResponseCapacity capacity;
+  CreateImportCompetitorResponseCapacity capacity;
 
   /// True when nothing was written — a preview pass.
   bool dryRun;
+
+  /// Per-row outcome, in file order — only when the caller asked (`withRows`).
+  List<CreateInventoryCsvImportResponseRows> rows;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateInventoryCsvImportResponse &&
@@ -65,7 +69,8 @@ class CreateInventoryCsvImportResponse {
      other.listingsCreated == listingsCreated &&
      other.skippedOverLimit == skippedOverLimit &&
      other.capacity == capacity &&
-     other.dryRun == dryRun;
+     other.dryRun == dryRun &&
+     other.rows == rows;
 
   @override
   int get hashCode =>
@@ -80,10 +85,11 @@ class CreateInventoryCsvImportResponse {
     (listingsCreated == null ? 0 : listingsCreated.hashCode) +
     (skippedOverLimit == null ? 0 : skippedOverLimit.hashCode) +
     (capacity == null ? 0 : capacity.hashCode) +
-    (dryRun == null ? 0 : dryRun.hashCode);
+    (dryRun == null ? 0 : dryRun.hashCode) +
+    (rows == null ? 0 : rows.hashCode);
 
   @override
-  String toString() => 'CreateInventoryCsvImportResponse[problems=$problems, problemCount=$problemCount, maxRows=$maxRows, created=$created, updated=$updated, usable=$usable, totalRows=$totalRows, listingsCreated=$listingsCreated, skippedOverLimit=$skippedOverLimit, capacity=$capacity, dryRun=$dryRun]';
+  String toString() => 'CreateInventoryCsvImportResponse[problems=$problems, problemCount=$problemCount, maxRows=$maxRows, created=$created, updated=$updated, usable=$usable, totalRows=$totalRows, listingsCreated=$listingsCreated, skippedOverLimit=$skippedOverLimit, capacity=$capacity, dryRun=$dryRun, rows=$rows]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -98,6 +104,9 @@ class CreateInventoryCsvImportResponse {
       json[r'skippedOverLimit'] = skippedOverLimit;
       json[r'capacity'] = capacity;
       json[r'dryRun'] = dryRun;
+    if (rows != null) {
+      json[r'rows'] = rows;
+    }
     return json;
   }
 
@@ -133,8 +142,9 @@ class CreateInventoryCsvImportResponse {
         skippedOverLimit: json[r'skippedOverLimit'] == null
           ? null
           : num.parse(json[r'skippedOverLimit'].toString()),
-        capacity: CreateInventoryCsvImportResponseCapacity.fromJson(json[r'capacity']),
+        capacity: CreateImportCompetitorResponseCapacity.fromJson(json[r'capacity']),
         dryRun: mapValueOfType<bool>(json, r'dryRun'),
+        rows: CreateInventoryCsvImportResponseRows.listFromJson(json[r'rows']),
       );
     }
     return null;

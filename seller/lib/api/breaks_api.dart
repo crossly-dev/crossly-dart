@@ -19,19 +19,28 @@ class BreaksApi {
   /// Start a break on one of your listings: pick (buyers choose a spot) or random (drawn). The seed is committed now and revealed at the draw.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createBreakWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateBreakRequest] createBreakRequest (required):
+  Future<Response> createBreakWithHttpInfo(CreateBreakRequest createBreakRequest,) async {
+    // Verify required params are set.
+    if (createBreakRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBreakRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/breaks';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBreakRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -47,8 +56,12 @@ class BreaksApi {
   }
 
   /// Start a break on one of your listings: pick (buyers choose a spot) or random (drawn). The seed is committed now and revealed at the draw.
-  Future<CreateBreakResponse> createBreak() async {
-    final response = await createBreakWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateBreakRequest] createBreakRequest (required):
+  Future<CreateBreakResponse> createBreak(CreateBreakRequest createBreakRequest,) async {
+    final response = await createBreakWithHttpInfo(createBreakRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -107,7 +120,7 @@ class BreaksApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<UpdateGroupBuyResponse> createBreakCancel(String id,) async {
+  Future<DeleteLiveClipResponse> createBreakCancel(String id,) async {
     final response = await createBreakCancelWithHttpInfo(id,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
@@ -116,10 +129,10 @@ class BreaksApi {
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
     if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateGroupBuyResponse',) as UpdateGroupBuyResponse;
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteLiveClipResponse',) as DeleteLiveClipResponse;
     
     }
-    return Future<UpdateGroupBuyResponse>.value();
+    return Future<DeleteLiveClipResponse>.value();
   }
 
   /// Draw a sold-out random break: assigns spots from the committed seed and reveals it.
@@ -227,7 +240,7 @@ class BreaksApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<UpdateGroupBuyResponse> createBreakOpened(String id,) async {
+  Future<DeleteLiveClipResponse> createBreakOpened(String id,) async {
     final response = await createBreakOpenedWithHttpInfo(id,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
@@ -236,10 +249,10 @@ class BreaksApi {
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
     if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateGroupBuyResponse',) as UpdateGroupBuyResponse;
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteLiveClipResponse',) as DeleteLiveClipResponse;
     
     }
-    return Future<UpdateGroupBuyResponse>.value();
+    return Future<DeleteLiveClipResponse>.value();
   }
 
   /// Record what a spot pulled.
@@ -251,13 +264,18 @@ class BreaksApi {
   /// * [String] id (required):
   ///
   /// * [String] spotId (required):
-  Future<Response> createBreakSpotHitWithHttpInfo(String id, String spotId,) async {
+  ///
+  /// * [CreateBreakSpotHitRequest] createBreakSpotHitRequest (required):
+  Future<Response> createBreakSpotHitWithHttpInfo(String id, String spotId, CreateBreakSpotHitRequest createBreakSpotHitRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
     }
     if (spotId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: spotId');
+    }
+    if (createBreakSpotHitRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBreakSpotHitRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -266,14 +284,14 @@ class BreaksApi {
       .replaceAll('{spotId}', spotId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBreakSpotHitRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -295,8 +313,10 @@ class BreaksApi {
   /// * [String] id (required):
   ///
   /// * [String] spotId (required):
-  Future<UpdateGroupBuyResponse> createBreakSpotHit(String id, String spotId,) async {
-    final response = await createBreakSpotHitWithHttpInfo(id, spotId,);
+  ///
+  /// * [CreateBreakSpotHitRequest] createBreakSpotHitRequest (required):
+  Future<DeleteLiveClipResponse> createBreakSpotHit(String id, String spotId, CreateBreakSpotHitRequest createBreakSpotHitRequest,) async {
+    final response = await createBreakSpotHitWithHttpInfo(id, spotId, createBreakSpotHitRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -304,10 +324,10 @@ class BreaksApi {
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
     if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateGroupBuyResponse',) as UpdateGroupBuyResponse;
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteLiveClipResponse',) as DeleteLiveClipResponse;
     
     }
-    return Future<UpdateGroupBuyResponse>.value();
+    return Future<DeleteLiveClipResponse>.value();
   }
 
   /// A break’s board with every spot, its buyer and its hits.

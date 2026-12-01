@@ -19,19 +19,28 @@ class AIApi {
   /// Taxonomy guess from a single image URL.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createAiCategorizeWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAiCategorizeRequest] createAiCategorizeRequest (required):
+  Future<Response> createAiCategorizeWithHttpInfo(CreateAiCategorizeRequest createAiCategorizeRequest,) async {
+    // Verify required params are set.
+    if (createAiCategorizeRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAiCategorizeRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/categorize';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createAiCategorizeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -47,8 +56,12 @@ class AIApi {
   }
 
   /// Taxonomy guess from a single image URL.
-  Future<CreateAiCategorizeResponse> createAiCategorize() async {
-    final response = await createAiCategorizeWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAiCategorizeRequest] createAiCategorizeRequest (required):
+  Future<CreateAiCategorizeResponse> createAiCategorize(CreateAiCategorizeRequest createAiCategorizeRequest,) async {
+    final response = await createAiCategorizeWithHttpInfo(createAiCategorizeRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -65,19 +78,28 @@ class AIApi {
   /// Taxonomy guess from a single base64 image.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createAiCategorizeFromImageWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAiExtractReceiptRequest] createAiExtractReceiptRequest (required):
+  Future<Response> createAiCategorizeFromImageWithHttpInfo(CreateAiExtractReceiptRequest createAiExtractReceiptRequest,) async {
+    // Verify required params are set.
+    if (createAiExtractReceiptRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAiExtractReceiptRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/categorize-from-image';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createAiExtractReceiptRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -93,8 +115,12 @@ class AIApi {
   }
 
   /// Taxonomy guess from a single base64 image.
-  Future<CreateAiCategorizeResponse> createAiCategorizeFromImage() async {
-    final response = await createAiCategorizeFromImageWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAiExtractReceiptRequest] createAiExtractReceiptRequest (required):
+  Future<CreateAiCategorizeResponse> createAiCategorizeFromImage(CreateAiExtractReceiptRequest createAiExtractReceiptRequest,) async {
+    final response = await createAiCategorizeFromImageWithHttpInfo(createAiExtractReceiptRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -108,22 +134,87 @@ class AIApi {
     return Future<CreateAiCategorizeResponse>.value();
   }
 
-  /// SEO-rewrite a listing description.
+  /// Draft store copy (ads, branding, policy wording, lookbook copy) from the facts you give, on your AI key.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createAiEnhanceDescriptionWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAiCopyRequest] createAiCopyRequest:
+  Future<Response> createAiCopyWithHttpInfo({ CreateAiCopyRequest createAiCopyRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
-    final path = r'/v1/ai/enhance-description';
+    final path = r'/v1/ai/copy';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createAiCopyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Draft store copy (ads, branding, policy wording, lookbook copy) from the facts you give, on your AI key.
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAiCopyRequest] createAiCopyRequest:
+  Future<CreateAiCopyResponse> createAiCopy({ CreateAiCopyRequest createAiCopyRequest, }) async {
+    final response = await createAiCopyWithHttpInfo( createAiCopyRequest: createAiCopyRequest, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAiCopyResponse',) as CreateAiCopyResponse;
+    
+    }
+    return Future<CreateAiCopyResponse>.value();
+  }
+
+  /// SEO-rewrite a listing description.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAiEnhanceDescriptionRequest] createAiEnhanceDescriptionRequest (required):
+  Future<Response> createAiEnhanceDescriptionWithHttpInfo(CreateAiEnhanceDescriptionRequest createAiEnhanceDescriptionRequest,) async {
+    // Verify required params are set.
+    if (createAiEnhanceDescriptionRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAiEnhanceDescriptionRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/ai/enhance-description';
+
+    // ignore: prefer_final_locals
+    Object postBody = createAiEnhanceDescriptionRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -139,8 +230,12 @@ class AIApi {
   }
 
   /// SEO-rewrite a listing description.
-  Future<CreateAiEnhanceDescriptionResponse> createAiEnhanceDescription() async {
-    final response = await createAiEnhanceDescriptionWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAiEnhanceDescriptionRequest] createAiEnhanceDescriptionRequest (required):
+  Future<CreateAiEnhanceDescriptionResponse> createAiEnhanceDescription(CreateAiEnhanceDescriptionRequest createAiEnhanceDescriptionRequest,) async {
+    final response = await createAiEnhanceDescriptionWithHttpInfo(createAiEnhanceDescriptionRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -157,19 +252,28 @@ class AIApi {
   /// Rewrite title + description + tags in one call.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createAiEnhanceListingWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAiEnhanceListingRequest] createAiEnhanceListingRequest (required):
+  Future<Response> createAiEnhanceListingWithHttpInfo(CreateAiEnhanceListingRequest createAiEnhanceListingRequest,) async {
+    // Verify required params are set.
+    if (createAiEnhanceListingRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAiEnhanceListingRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/enhance-listing';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createAiEnhanceListingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -185,8 +289,12 @@ class AIApi {
   }
 
   /// Rewrite title + description + tags in one call.
-  Future<CreateAiEnhanceListingResponse> createAiEnhanceListing() async {
-    final response = await createAiEnhanceListingWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAiEnhanceListingRequest] createAiEnhanceListingRequest (required):
+  Future<CreateAiEnhanceListingResponse> createAiEnhanceListing(CreateAiEnhanceListingRequest createAiEnhanceListingRequest,) async {
+    final response = await createAiEnhanceListingWithHttpInfo(createAiEnhanceListingRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -203,19 +311,28 @@ class AIApi {
   /// SEO-rewrite a listing title.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createAiEnhanceTitleWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAiEnhanceTitleRequest] createAiEnhanceTitleRequest (required):
+  Future<Response> createAiEnhanceTitleWithHttpInfo(CreateAiEnhanceTitleRequest createAiEnhanceTitleRequest,) async {
+    // Verify required params are set.
+    if (createAiEnhanceTitleRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAiEnhanceTitleRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/enhance-title';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createAiEnhanceTitleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -231,8 +348,12 @@ class AIApi {
   }
 
   /// SEO-rewrite a listing title.
-  Future<CreateAiEnhanceTitleResponse> createAiEnhanceTitle() async {
-    final response = await createAiEnhanceTitleWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAiEnhanceTitleRequest] createAiEnhanceTitleRequest (required):
+  Future<CreateAiEnhanceTitleResponse> createAiEnhanceTitle(CreateAiEnhanceTitleRequest createAiEnhanceTitleRequest,) async {
+    final response = await createAiEnhanceTitleWithHttpInfo(createAiEnhanceTitleRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -249,19 +370,28 @@ class AIApi {
   /// Structured data extraction from a receipt photo.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createAiExtractReceiptWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAiExtractReceiptRequest] createAiExtractReceiptRequest (required):
+  Future<Response> createAiExtractReceiptWithHttpInfo(CreateAiExtractReceiptRequest createAiExtractReceiptRequest,) async {
+    // Verify required params are set.
+    if (createAiExtractReceiptRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAiExtractReceiptRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/extract-receipt';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createAiExtractReceiptRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -277,8 +407,12 @@ class AIApi {
   }
 
   /// Structured data extraction from a receipt photo.
-  Future<CreateAiExtractReceiptResponse> createAiExtractReceipt() async {
-    final response = await createAiExtractReceiptWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAiExtractReceiptRequest] createAiExtractReceiptRequest (required):
+  Future<CreateAiExtractReceiptResponse> createAiExtractReceipt(CreateAiExtractReceiptRequest createAiExtractReceiptRequest,) async {
+    final response = await createAiExtractReceiptWithHttpInfo(createAiExtractReceiptRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -295,19 +429,28 @@ class AIApi {
   /// Generate full listing fields from up to 4 image URLs.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createAiGenerateListingWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAiGenerateListingRequest] createAiGenerateListingRequest (required):
+  Future<Response> createAiGenerateListingWithHttpInfo(CreateAiGenerateListingRequest createAiGenerateListingRequest,) async {
+    // Verify required params are set.
+    if (createAiGenerateListingRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAiGenerateListingRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/generate-listing';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createAiGenerateListingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -323,8 +466,12 @@ class AIApi {
   }
 
   /// Generate full listing fields from up to 4 image URLs.
-  Future<CreateAiMagicListingResponse> createAiGenerateListing() async {
-    final response = await createAiGenerateListingWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAiGenerateListingRequest] createAiGenerateListingRequest (required):
+  Future<CreateAiMagicListingResponse> createAiGenerateListing(CreateAiGenerateListingRequest createAiGenerateListingRequest,) async {
+    final response = await createAiGenerateListingWithHttpInfo(createAiGenerateListingRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -341,19 +488,28 @@ class AIApi {
   /// In-app help Q&A grounded in supplied docs.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createAiHelpWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAiHelpRequest] createAiHelpRequest (required):
+  Future<Response> createAiHelpWithHttpInfo(CreateAiHelpRequest createAiHelpRequest,) async {
+    // Verify required params are set.
+    if (createAiHelpRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAiHelpRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/help';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createAiHelpRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -369,8 +525,12 @@ class AIApi {
   }
 
   /// In-app help Q&A grounded in supplied docs.
-  Future<CreateAiHelpResponse> createAiHelp() async {
-    final response = await createAiHelpWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAiHelpRequest] createAiHelpRequest (required):
+  Future<CreateAiHelpResponse> createAiHelp(CreateAiHelpRequest createAiHelpRequest,) async {
+    final response = await createAiHelpWithHttpInfo(createAiHelpRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -384,12 +544,134 @@ class AIApi {
     return Future<CreateAiHelpResponse>.value();
   }
 
-  /// Generate full listing fields from base64 photos.
+  /// Connect an AI provider key to the store, with scopes and priority.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createAiMagicListingWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAiKeyRequest] createAiKeyRequest:
+  Future<Response> createAiKeyWithHttpInfo({ CreateAiKeyRequest createAiKeyRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
-    final path = r'/v1/ai/magic-listing';
+    final path = r'/v1/ai/keys';
+
+    // ignore: prefer_final_locals
+    Object postBody = createAiKeyRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Connect an AI provider key to the store, with scopes and priority.
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAiKeyRequest] createAiKeyRequest:
+  Future<CreateAiKeyResponse> createAiKey({ CreateAiKeyRequest createAiKeyRequest, }) async {
+    final response = await createAiKeyWithHttpInfo( createAiKeyRequest: createAiKeyRequest, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAiKeyResponse',) as CreateAiKeyResponse;
+    
+    }
+    return Future<CreateAiKeyResponse>.value();
+  }
+
+  /// Test an AI provider key before saving it.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAiKeyTestRequest] createAiKeyTestRequest:
+  Future<Response> createAiKeyTestWithHttpInfo({ CreateAiKeyTestRequest createAiKeyTestRequest, }) async {
+    // Verify required params are set.
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/ai/keys/test';
+
+    // ignore: prefer_final_locals
+    Object postBody = createAiKeyTestRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Test an AI provider key before saving it.
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAiKeyTestRequest] createAiKeyTestRequest:
+  Future<CreateAiKeyTestResponse> createAiKeyTest({ CreateAiKeyTestRequest createAiKeyTestRequest, }) async {
+    final response = await createAiKeyTestWithHttpInfo( createAiKeyTestRequest: createAiKeyTestRequest, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAiKeyTestResponse',) as CreateAiKeyTestResponse;
+    
+    }
+    return Future<CreateAiKeyTestResponse>.value();
+  }
+
+  /// Re-test a saved AI key.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> createAiKeyTestByIdWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/ai/keys/{id}/test'
+      .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
     Object postBody;
@@ -414,9 +696,72 @@ class AIApi {
     );
   }
 
+  /// Re-test a saved AI key.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<CreateAiKeyTestResponse> createAiKeyTestById(String id,) async {
+    final response = await createAiKeyTestByIdWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAiKeyTestResponse',) as CreateAiKeyTestResponse;
+    
+    }
+    return Future<CreateAiKeyTestResponse>.value();
+  }
+
   /// Generate full listing fields from base64 photos.
-  Future<CreateAiMagicListingResponse> createAiMagicListing() async {
-    final response = await createAiMagicListingWithHttpInfo();
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAiMagicListingRequest] createAiMagicListingRequest (required):
+  Future<Response> createAiMagicListingWithHttpInfo(CreateAiMagicListingRequest createAiMagicListingRequest,) async {
+    // Verify required params are set.
+    if (createAiMagicListingRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAiMagicListingRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/ai/magic-listing';
+
+    // ignore: prefer_final_locals
+    Object postBody = createAiMagicListingRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Generate full listing fields from base64 photos.
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAiMagicListingRequest] createAiMagicListingRequest (required):
+  Future<CreateAiMagicListingResponse> createAiMagicListing(CreateAiMagicListingRequest createAiMagicListingRequest,) async {
+    final response = await createAiMagicListingWithHttpInfo(createAiMagicListingRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -433,19 +778,28 @@ class AIApi {
   /// Live-ping a candidate BYO-key.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createAiTestKeyWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateAiKeyRequest] updateAiKeyRequest (required):
+  Future<Response> createAiTestKeyWithHttpInfo(UpdateAiKeyRequest updateAiKeyRequest,) async {
+    // Verify required params are set.
+    if (updateAiKeyRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateAiKeyRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/test-key';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateAiKeyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -461,8 +815,12 @@ class AIApi {
   }
 
   /// Live-ping a candidate BYO-key.
-  Future<CreateAiTestKeyResponse> createAiTestKey() async {
-    final response = await createAiTestKeyWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateAiKeyRequest] updateAiKeyRequest (required):
+  Future<CreateAiTestKeyResponse> createAiTestKey(UpdateAiKeyRequest updateAiKeyRequest,) async {
+    final response = await createAiTestKeyWithHttpInfo(updateAiKeyRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -479,19 +837,25 @@ class AIApi {
   /// Generate a listing photo with the caller's own image-provider key; the result is marked AI-generated.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createListingAiImageWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateListingAiImageRequest] createListingAiImageRequest:
+  Future<Response> createListingAiImageWithHttpInfo({ CreateListingAiImageRequest createListingAiImageRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/listings/ai-image';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createListingAiImageRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -507,8 +871,12 @@ class AIApi {
   }
 
   /// Generate a listing photo with the caller's own image-provider key; the result is marked AI-generated.
-  Future<CreateListingAiImageResponse> createListingAiImage() async {
-    final response = await createListingAiImageWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateListingAiImageRequest] createListingAiImageRequest:
+  Future<CreateListingAiImageResponse> createListingAiImage({ CreateListingAiImageRequest createListingAiImageRequest, }) async {
+    final response = await createListingAiImageWithHttpInfo( createListingAiImageRequest: createListingAiImageRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -525,19 +893,25 @@ class AIApi {
   /// Build the AI product-photo prompt for a listing (no image is generated).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createListingAiImagePromptWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateListingAiImagePromptRequest] createListingAiImagePromptRequest:
+  Future<Response> createListingAiImagePromptWithHttpInfo({ CreateListingAiImagePromptRequest createListingAiImagePromptRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/listings/ai-image/prompt';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createListingAiImagePromptRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -553,8 +927,12 @@ class AIApi {
   }
 
   /// Build the AI product-photo prompt for a listing (no image is generated).
-  Future<CreateListingAiImagePromptResponse> createListingAiImagePrompt() async {
-    final response = await createListingAiImagePromptWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateListingAiImagePromptRequest] createListingAiImagePromptRequest:
+  Future<CreateListingAiImagePromptResponse> createListingAiImagePrompt({ CreateListingAiImagePromptRequest createListingAiImagePromptRequest, }) async {
+    final response = await createListingAiImagePromptWithHttpInfo( createListingAiImagePromptRequest: createListingAiImagePromptRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -568,12 +946,82 @@ class AIApi {
     return Future<CreateListingAiImagePromptResponse>.value();
   }
 
-  /// Remove the BYO-key for a provider.
+  /// Remove the store's BYO-key for a provider.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> deleteAiKeyWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] provider:
+  Future<Response> deleteAiKeyWithHttpInfo({ String provider, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/key';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (provider != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'provider', provider));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'DELETE',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Remove the store's BYO-key for a provider.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] provider:
+  Future<SuccessResponse> deleteAiKey({ String provider, }) async {
+    final response = await deleteAiKeyWithHttpInfo( provider: provider, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'SuccessResponse',) as SuccessResponse;
+    
+    }
+    return Future<SuccessResponse>.value();
+  }
+
+  /// Disconnect an AI provider key.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> deleteAiKeyByIdWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/ai/keys/{id}'
+      .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
     Object postBody;
@@ -598,9 +1046,13 @@ class AIApi {
     );
   }
 
-  /// Remove the BYO-key for a provider.
-  Future<SuccessResponse> deleteAiKey() async {
-    final response = await deleteAiKeyWithHttpInfo();
+  /// Disconnect an AI provider key.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<SuccessResponse> deleteAiKeyById(String id,) async {
+    final response = await deleteAiKeyByIdWithHttpInfo(id,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -612,6 +1064,98 @@ class AIApi {
     
     }
     return Future<SuccessResponse>.value();
+  }
+
+  /// The store's AI provider keys with their scopes and priority (never the key).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> getAiKeyWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/ai/keys';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// The store's AI provider keys with their scopes and priority (never the key).
+  Future<GetAiKeyResponse> getAiKey() async {
+    final response = await getAiKeyWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAiKeyResponse',) as GetAiKeyResponse;
+    
+    }
+    return Future<GetAiKeyResponse>.value();
+  }
+
+  /// Which key runs each AI feature (store providers, your personal key, Crossly credits) and its calls in the last 30 days.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> getAiKeyResolutionWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/ai/keys/resolution';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Which key runs each AI feature (store providers, your personal key, Crossly credits) and its calls in the last 30 days.
+  Future<GetAiKeyResolutionResponse> getAiKeyResolution() async {
+    final response = await getAiKeyResolutionWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAiKeyResolutionResponse',) as GetAiKeyResolutionResponse;
+    
+    }
+    return Future<GetAiKeyResolutionResponse>.value();
   }
 
   /// Static catalog of supported AI providers.
@@ -658,6 +1202,52 @@ class AIApi {
     
     }
     return Future<GetAiProviderResponse>.value();
+  }
+
+  /// Which AI provider serves each feature of the store, in order, and whether it is on.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> getAiRoutingWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/ai/routing';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Which AI provider serves each feature of the store, in order, and whether it is on.
+  Future<GetAiRoutingResponse> getAiRouting() async {
+    final response = await getAiRoutingWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAiRoutingResponse',) as GetAiRoutingResponse;
+    
+    }
+    return Future<GetAiRoutingResponse>.value();
   }
 
   /// BYO-key state for the calling user.
@@ -709,19 +1299,25 @@ class AIApi {
   /// Choose the AI image provider/model, independently of the text provider.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateAiImageConfigWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateAiImageConfigRequest] updateAiImageConfigRequest:
+  Future<Response> updateAiImageConfigWithHttpInfo({ UpdateAiImageConfigRequest updateAiImageConfigRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/image-config';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateAiImageConfigRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -737,8 +1333,12 @@ class AIApi {
   }
 
   /// Choose the AI image provider/model, independently of the text provider.
-  Future<UpdateAiImageConfigResponse> updateAiImageConfig() async {
-    final response = await updateAiImageConfigWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateAiImageConfigRequest] updateAiImageConfigRequest:
+  Future<UpdateAiImageConfigResponse> updateAiImageConfig({ UpdateAiImageConfigRequest updateAiImageConfigRequest, }) async {
+    final response = await updateAiImageConfigWithHttpInfo( updateAiImageConfigRequest: updateAiImageConfigRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -752,22 +1352,31 @@ class AIApi {
     return Future<UpdateAiImageConfigResponse>.value();
   }
 
-  /// Save an encrypted BYO-key for an AI provider.
+  /// Save a BYO-key for an AI provider on the store and make it the store's default.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateAiKeyWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateAiKeyRequest] updateAiKeyRequest (required):
+  Future<Response> updateAiKeyWithHttpInfo(UpdateAiKeyRequest updateAiKeyRequest,) async {
+    // Verify required params are set.
+    if (updateAiKeyRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateAiKeyRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/key';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateAiKeyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -782,9 +1391,13 @@ class AIApi {
     );
   }
 
-  /// Save an encrypted BYO-key for an AI provider.
-  Future<SuccessResponse> updateAiKey() async {
-    final response = await updateAiKeyWithHttpInfo();
+  /// Save a BYO-key for an AI provider on the store and make it the store's default.
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateAiKeyRequest] updateAiKeyRequest (required):
+  Future<SuccessResponse> updateAiKey(UpdateAiKeyRequest updateAiKeyRequest,) async {
+    final response = await updateAiKeyWithHttpInfo(updateAiKeyRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -796,5 +1409,133 @@ class AIApi {
     
     }
     return Future<SuccessResponse>.value();
+  }
+
+  /// Edit an AI key: replace it, rename it, or change its scopes, priority and models.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [UpdateAiKeyByIdRequest] updateAiKeyByIdRequest:
+  Future<Response> updateAiKeyByIdWithHttpInfo(String id, { UpdateAiKeyByIdRequest updateAiKeyByIdRequest, }) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/ai/keys/{id}'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody = updateAiKeyByIdRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PATCH',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Edit an AI key: replace it, rename it, or change its scopes, priority and models.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [UpdateAiKeyByIdRequest] updateAiKeyByIdRequest:
+  Future<CreateAiKeyResponse> updateAiKeyById(String id, { UpdateAiKeyByIdRequest updateAiKeyByIdRequest, }) async {
+    final response = await updateAiKeyByIdWithHttpInfo(id,  updateAiKeyByIdRequest: updateAiKeyByIdRequest, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAiKeyResponse',) as CreateAiKeyResponse;
+    
+    }
+    return Future<CreateAiKeyResponse>.value();
+  }
+
+  /// Set one AI feature's provider chain, model or on/off.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] scope (required):
+  ///
+  /// * [UpdateAiRoutingRequest] updateAiRoutingRequest:
+  Future<Response> updateAiRoutingWithHttpInfo(String scope, { UpdateAiRoutingRequest updateAiRoutingRequest, }) async {
+    // Verify required params are set.
+    if (scope == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: scope');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/ai/routing/{scope}'
+      .replaceAll('{scope}', scope);
+
+    // ignore: prefer_final_locals
+    Object postBody = updateAiRoutingRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PUT',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Set one AI feature's provider chain, model or on/off.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] scope (required):
+  ///
+  /// * [UpdateAiRoutingRequest] updateAiRoutingRequest:
+  Future<UpdateAiRoutingResponse> updateAiRouting(String scope, { UpdateAiRoutingRequest updateAiRoutingRequest, }) async {
+    final response = await updateAiRoutingWithHttpInfo(scope,  updateAiRoutingRequest: updateAiRoutingRequest, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateAiRoutingResponse',) as UpdateAiRoutingResponse;
+    
+    }
+    return Future<UpdateAiRoutingResponse>.value();
   }
 }

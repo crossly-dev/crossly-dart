@@ -83,10 +83,15 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createLiveShipmentShipWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateLiveShipmentShipRequest] createLiveShipmentShipRequest (required):
+  Future<Response> createLiveShipmentShipWithHttpInfo(String id, CreateLiveShipmentShipRequest createLiveShipmentShipRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createLiveShipmentShipRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createLiveShipmentShipRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -94,14 +99,14 @@ class OrdersApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createLiveShipmentShipRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -121,8 +126,10 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateLiveShipmentShipResponse> createLiveShipmentShip(String id,) async {
-    final response = await createLiveShipmentShipWithHttpInfo(id,);
+  ///
+  /// * [CreateLiveShipmentShipRequest] createLiveShipmentShipRequest (required):
+  Future<CreateLiveShipmentShipResponse> createLiveShipmentShip(String id, CreateLiveShipmentShipRequest createLiveShipmentShipRequest,) async {
+    final response = await createLiveShipmentShipWithHttpInfo(id, createLiveShipmentShipRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -136,22 +143,90 @@ class OrdersApi {
     return Future<CreateLiveShipmentShipResponse>.value();
   }
 
-  /// Bulk soft- or hard-delete orders by id.
+  /// Check (confirm false, the default) or cancel (confirm true) up to 100 orders. Answers eligible and ineligible orders with the reason; on confirm only the eligible ones are cancelled. Crossly-marketplace orders refund the buyer and also need orders:refund.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createOrderBulkDeleteWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderBulkCancelRequest] createOrderBulkCancelRequest (required):
+  Future<Response> createOrderBulkCancelWithHttpInfo(CreateOrderBulkCancelRequest createOrderBulkCancelRequest,) async {
+    // Verify required params are set.
+    if (createOrderBulkCancelRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createOrderBulkCancelRequest');
+    }
+
     // ignore: prefer_const_declarations
-    final path = r'/v1/orders/bulk-delete';
+    final path = r'/v1/orders/bulk-cancel';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createOrderBulkCancelRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Check (confirm false, the default) or cancel (confirm true) up to 100 orders. Answers eligible and ineligible orders with the reason; on confirm only the eligible ones are cancelled. Crossly-marketplace orders refund the buyer and also need orders:refund.
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderBulkCancelRequest] createOrderBulkCancelRequest (required):
+  Future<CreateOrderBulkCancelResponse> createOrderBulkCancel(CreateOrderBulkCancelRequest createOrderBulkCancelRequest,) async {
+    final response = await createOrderBulkCancelWithHttpInfo(createOrderBulkCancelRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateOrderBulkCancelResponse',) as CreateOrderBulkCancelResponse;
+    
+    }
+    return Future<CreateOrderBulkCancelResponse>.value();
+  }
+
+  /// Bulk soft- or hard-delete orders by id.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderBulkDeleteRequest] createOrderBulkDeleteRequest (required):
+  Future<Response> createOrderBulkDeleteWithHttpInfo(CreateOrderBulkDeleteRequest createOrderBulkDeleteRequest,) async {
+    // Verify required params are set.
+    if (createOrderBulkDeleteRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createOrderBulkDeleteRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/orders/bulk-delete';
+
+    // ignore: prefer_final_locals
+    Object postBody = createOrderBulkDeleteRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -167,8 +242,12 @@ class OrdersApi {
   }
 
   /// Bulk soft- or hard-delete orders by id.
-  Future<CreateOrderBulkDeleteResponse> createOrderBulkDelete() async {
-    final response = await createOrderBulkDeleteWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderBulkDeleteRequest] createOrderBulkDeleteRequest (required):
+  Future<CreateOrderBulkDeleteResponse> createOrderBulkDelete(CreateOrderBulkDeleteRequest createOrderBulkDeleteRequest,) async {
+    final response = await createOrderBulkDeleteWithHttpInfo(createOrderBulkDeleteRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -185,19 +264,28 @@ class OrdersApi {
   /// Bulk export selected orders as CSV.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createOrderBulkExportWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderBulkExportRequest] createOrderBulkExportRequest (required):
+  Future<Response> createOrderBulkExportWithHttpInfo(CreateOrderBulkExportRequest createOrderBulkExportRequest,) async {
+    // Verify required params are set.
+    if (createOrderBulkExportRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createOrderBulkExportRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/orders/bulk-export';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createOrderBulkExportRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -213,8 +301,12 @@ class OrdersApi {
   }
 
   /// Bulk export selected orders as CSV.
-  Future<String> createOrderBulkExport() async {
-    final response = await createOrderBulkExportWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderBulkExportRequest] createOrderBulkExportRequest (required):
+  Future<String> createOrderBulkExport(CreateOrderBulkExportRequest createOrderBulkExportRequest,) async {
+    final response = await createOrderBulkExportWithHttpInfo(createOrderBulkExportRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -228,22 +320,149 @@ class OrdersApi {
     return Future<String>.value();
   }
 
-  /// Bulk mark orders as disputed with a shared reason.
+  /// Mark orders completed. Per-order results; closed or unshipped orders (other than local pickup) are skipped with the reason.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createOrderBulkMarkDisputedWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderBulkExportRequest] createOrderBulkExportRequest (required):
+  Future<Response> createOrderBulkMarkCompletedWithHttpInfo(CreateOrderBulkExportRequest createOrderBulkExportRequest,) async {
+    // Verify required params are set.
+    if (createOrderBulkExportRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createOrderBulkExportRequest');
+    }
+
     // ignore: prefer_const_declarations
-    final path = r'/v1/orders/bulk-mark-disputed';
+    final path = r'/v1/orders/bulk-mark-completed';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createOrderBulkExportRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Mark orders completed. Per-order results; closed or unshipped orders (other than local pickup) are skipped with the reason.
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderBulkExportRequest] createOrderBulkExportRequest (required):
+  Future<CreateOrderBulkMarkCompletedResponse> createOrderBulkMarkCompleted(CreateOrderBulkExportRequest createOrderBulkExportRequest,) async {
+    final response = await createOrderBulkMarkCompletedWithHttpInfo(createOrderBulkExportRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateOrderBulkMarkCompletedResponse',) as CreateOrderBulkMarkCompletedResponse;
+    
+    }
+    return Future<CreateOrderBulkMarkCompletedResponse>.value();
+  }
+
+  /// Mark shipped orders delivered (fires order.delivered once each). Per-order results; closed or unshipped orders are skipped with the reason.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderBulkExportRequest] createOrderBulkExportRequest (required):
+  Future<Response> createOrderBulkMarkDeliveredWithHttpInfo(CreateOrderBulkExportRequest createOrderBulkExportRequest,) async {
+    // Verify required params are set.
+    if (createOrderBulkExportRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createOrderBulkExportRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/orders/bulk-mark-delivered';
+
+    // ignore: prefer_final_locals
+    Object postBody = createOrderBulkExportRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Mark shipped orders delivered (fires order.delivered once each). Per-order results; closed or unshipped orders are skipped with the reason.
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderBulkExportRequest] createOrderBulkExportRequest (required):
+  Future<CreateOrderBulkMarkCompletedResponse> createOrderBulkMarkDelivered(CreateOrderBulkExportRequest createOrderBulkExportRequest,) async {
+    final response = await createOrderBulkMarkDeliveredWithHttpInfo(createOrderBulkExportRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateOrderBulkMarkCompletedResponse',) as CreateOrderBulkMarkCompletedResponse;
+    
+    }
+    return Future<CreateOrderBulkMarkCompletedResponse>.value();
+  }
+
+  /// Bulk mark orders as disputed with a shared reason.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderBulkMarkDisputedRequest] createOrderBulkMarkDisputedRequest (required):
+  Future<Response> createOrderBulkMarkDisputedWithHttpInfo(CreateOrderBulkMarkDisputedRequest createOrderBulkMarkDisputedRequest,) async {
+    // Verify required params are set.
+    if (createOrderBulkMarkDisputedRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createOrderBulkMarkDisputedRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/orders/bulk-mark-disputed';
+
+    // ignore: prefer_final_locals
+    Object postBody = createOrderBulkMarkDisputedRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -259,8 +478,12 @@ class OrdersApi {
   }
 
   /// Bulk mark orders as disputed with a shared reason.
-  Future<UpdatedResponse> createOrderBulkMarkDisputed() async {
-    final response = await createOrderBulkMarkDisputedWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderBulkMarkDisputedRequest] createOrderBulkMarkDisputedRequest (required):
+  Future<UpdatedResponse> createOrderBulkMarkDisputed(CreateOrderBulkMarkDisputedRequest createOrderBulkMarkDisputedRequest,) async {
+    final response = await createOrderBulkMarkDisputedWithHttpInfo(createOrderBulkMarkDisputedRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -277,19 +500,28 @@ class OrdersApi {
   /// Bulk flip status=shipped, clear the reserved-stock marker, and notify each platform.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createOrderBulkMarkShippedWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderBulkMarkShippedRequest] createOrderBulkMarkShippedRequest (required):
+  Future<Response> createOrderBulkMarkShippedWithHttpInfo(CreateOrderBulkMarkShippedRequest createOrderBulkMarkShippedRequest,) async {
+    // Verify required params are set.
+    if (createOrderBulkMarkShippedRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createOrderBulkMarkShippedRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/orders/bulk-mark-shipped';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createOrderBulkMarkShippedRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -305,8 +537,12 @@ class OrdersApi {
   }
 
   /// Bulk flip status=shipped, clear the reserved-stock marker, and notify each platform.
-  Future<CreateOrderBulkMarkShippedResponse> createOrderBulkMarkShipped() async {
-    final response = await createOrderBulkMarkShippedWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderBulkMarkShippedRequest] createOrderBulkMarkShippedRequest (required):
+  Future<CreateOrderBulkMarkShippedResponse> createOrderBulkMarkShipped(CreateOrderBulkMarkShippedRequest createOrderBulkMarkShippedRequest,) async {
+    final response = await createOrderBulkMarkShippedWithHttpInfo(createOrderBulkMarkShippedRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -320,22 +556,90 @@ class OrdersApi {
     return Future<CreateOrderBulkMarkShippedResponse>.value();
   }
 
-  /// Bulk packing slips PDF.
+  /// Message the buyers of up to 100 orders: one body or saved reply (templateId), {buyer} {item} {price} {tracking} filled per order, sent on each order's channel or its existing conversation. Per-order results.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createOrderBulkPackingSlipWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderBulkMessageRequest] createOrderBulkMessageRequest (required):
+  Future<Response> createOrderBulkMessageWithHttpInfo(CreateOrderBulkMessageRequest createOrderBulkMessageRequest,) async {
+    // Verify required params are set.
+    if (createOrderBulkMessageRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createOrderBulkMessageRequest');
+    }
+
     // ignore: prefer_const_declarations
-    final path = r'/v1/orders/bulk-packing-slips';
+    final path = r'/v1/orders/bulk-message';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createOrderBulkMessageRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Message the buyers of up to 100 orders: one body or saved reply (templateId), {buyer} {item} {price} {tracking} filled per order, sent on each order's channel or its existing conversation. Per-order results.
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderBulkMessageRequest] createOrderBulkMessageRequest (required):
+  Future<CreateOrderBulkMessageResponse> createOrderBulkMessage(CreateOrderBulkMessageRequest createOrderBulkMessageRequest,) async {
+    final response = await createOrderBulkMessageWithHttpInfo(createOrderBulkMessageRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateOrderBulkMessageResponse',) as CreateOrderBulkMessageResponse;
+    
+    }
+    return Future<CreateOrderBulkMessageResponse>.value();
+  }
+
+  /// Bulk packing slips PDF.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderBulkExportRequest] createOrderBulkExportRequest (required):
+  Future<Response> createOrderBulkPackingSlipWithHttpInfo(CreateOrderBulkExportRequest createOrderBulkExportRequest,) async {
+    // Verify required params are set.
+    if (createOrderBulkExportRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createOrderBulkExportRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/orders/bulk-packing-slips';
+
+    // ignore: prefer_final_locals
+    Object postBody = createOrderBulkExportRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -351,8 +655,71 @@ class OrdersApi {
   }
 
   /// Bulk packing slips PDF.
-  Future<MultipartFile> createOrderBulkPackingSlip() async {
-    final response = await createOrderBulkPackingSlipWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderBulkExportRequest] createOrderBulkExportRequest (required):
+  Future<MultipartFile> createOrderBulkPackingSlip(CreateOrderBulkExportRequest createOrderBulkExportRequest,) async {
+    final response = await createOrderBulkPackingSlipWithHttpInfo(createOrderBulkExportRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'MultipartFile',) as MultipartFile;
+    
+    }
+    return Future<MultipartFile>.value();
+  }
+
+  /// One PDF of the selected orders' existing shipping labels in one paper size (4x6, letter, a4, native). Buys nothing.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderBulkReprintLabelRequest] createOrderBulkReprintLabelRequest (required):
+  Future<Response> createOrderBulkReprintLabelWithHttpInfo(CreateOrderBulkReprintLabelRequest createOrderBulkReprintLabelRequest,) async {
+    // Verify required params are set.
+    if (createOrderBulkReprintLabelRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createOrderBulkReprintLabelRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/orders/bulk-reprint-labels';
+
+    // ignore: prefer_final_locals
+    Object postBody = createOrderBulkReprintLabelRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// One PDF of the selected orders' existing shipping labels in one paper size (4x6, letter, a4, native). Buys nothing.
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderBulkReprintLabelRequest] createOrderBulkReprintLabelRequest (required):
+  Future<MultipartFile> createOrderBulkReprintLabel(CreateOrderBulkReprintLabelRequest createOrderBulkReprintLabelRequest,) async {
+    final response = await createOrderBulkReprintLabelWithHttpInfo(createOrderBulkReprintLabelRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -373,7 +740,9 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createOrderCancelWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateOrderCancelRequest] createOrderCancelRequest:
+  Future<Response> createOrderCancelWithHttpInfo(String id, { CreateOrderCancelRequest createOrderCancelRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -384,14 +753,14 @@ class OrdersApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createOrderCancelRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -411,8 +780,10 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateOrderCancelResponse> createOrderCancel(String id,) async {
-    final response = await createOrderCancelWithHttpInfo(id,);
+  ///
+  /// * [CreateOrderCancelRequest] createOrderCancelRequest:
+  Future<CreateOrderCancelResponse> createOrderCancel(String id, { CreateOrderCancelRequest createOrderCancelRequest, }) async {
+    final response = await createOrderCancelWithHttpInfo(id,  createOrderCancelRequest: createOrderCancelRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -426,6 +797,70 @@ class OrdersApi {
     return Future<CreateOrderCancelResponse>.value();
   }
 
+  /// Approve or decline the buyer's cancel request. Approve cancels the order on the marketplace (Crossly-marketplace orders refund the buyer: also needs orders:refund) and restocks; decline is recorded and nextStep says to decline it on the marketplace, which Crossly cannot do there yet.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [CreateOrderCancelRequestRespondRequest] createOrderCancelRequestRespondRequest:
+  Future<Response> createOrderCancelRequestRespondWithHttpInfo(String id, { CreateOrderCancelRequestRespondRequest createOrderCancelRequestRespondRequest, }) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/orders/{id}/cancel-request/respond'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody = createOrderCancelRequestRespondRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Approve or decline the buyer's cancel request. Approve cancels the order on the marketplace (Crossly-marketplace orders refund the buyer: also needs orders:refund) and restocks; decline is recorded and nextStep says to decline it on the marketplace, which Crossly cannot do there yet.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [CreateOrderCancelRequestRespondRequest] createOrderCancelRequestRespondRequest:
+  Future<CreateOrderCancelRequestRespondResponse> createOrderCancelRequestRespond(String id, { CreateOrderCancelRequestRespondRequest createOrderCancelRequestRespondRequest, }) async {
+    final response = await createOrderCancelRequestRespondWithHttpInfo(id,  createOrderCancelRequestRespondRequest: createOrderCancelRequestRespondRequest, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateOrderCancelRequestRespondResponse',) as CreateOrderCancelRequestRespondResponse;
+    
+    }
+    return Future<CreateOrderCancelRequestRespondResponse>.value();
+  }
+
   /// Correct a wrong tracking number the marketplace already holds.
   ///
   /// Replaces the order's tracking number with `trackingNumber`, on Crossly and on the marketplace, where the platform can change tracking it already has (its trackingCorrection capability): `correction` is replace (overwritten), remove_then_submit (the old number removed, then the new one sent) or submit (the platform held none). Refused with validation_error where the platform cannot change it (update it there), when the order has no tracking, its tracking came with a label (void the label instead), or it is closed or delivered; conflict while the previous tracking update is still in flight.
@@ -435,7 +870,9 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createOrderCorrectTrackingWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateOrderCorrectTrackingRequest] createOrderCorrectTrackingRequest:
+  Future<Response> createOrderCorrectTrackingWithHttpInfo(String id, { CreateOrderCorrectTrackingRequest createOrderCorrectTrackingRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -446,14 +883,14 @@ class OrdersApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createOrderCorrectTrackingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -475,8 +912,10 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateOrderCorrectTrackingResponse> createOrderCorrectTracking(String id,) async {
-    final response = await createOrderCorrectTrackingWithHttpInfo(id,);
+  ///
+  /// * [CreateOrderCorrectTrackingRequest] createOrderCorrectTrackingRequest:
+  Future<CreateOrderCorrectTrackingResponse> createOrderCorrectTracking(String id, { CreateOrderCorrectTrackingRequest createOrderCorrectTrackingRequest, }) async {
+    final response = await createOrderCorrectTrackingWithHttpInfo(id,  createOrderCorrectTrackingRequest: createOrderCorrectTrackingRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -497,10 +936,15 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createOrderDisputeWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateOrderDisputeRequest] createOrderDisputeRequest (required):
+  Future<Response> createOrderDisputeWithHttpInfo(String id, CreateOrderDisputeRequest createOrderDisputeRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createOrderDisputeRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createOrderDisputeRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -508,14 +952,14 @@ class OrdersApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createOrderDisputeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -535,8 +979,10 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateOrderDisputeResponse> createOrderDispute(String id,) async {
-    final response = await createOrderDisputeWithHttpInfo(id,);
+  ///
+  /// * [CreateOrderDisputeRequest] createOrderDisputeRequest (required):
+  Future<CreateOrderDisputeResponse> createOrderDispute(String id, CreateOrderDisputeRequest createOrderDisputeRequest,) async {
+    final response = await createOrderDisputeWithHttpInfo(id, createOrderDisputeRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -553,19 +999,28 @@ class OrdersApi {
   /// Manually (re-)pull one or more connected platforms' order history for a day-window.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createOrderImportWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderImportRequest] createOrderImportRequest (required):
+  Future<Response> createOrderImportWithHttpInfo(CreateOrderImportRequest createOrderImportRequest,) async {
+    // Verify required params are set.
+    if (createOrderImportRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createOrderImportRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/orders/import';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createOrderImportRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -581,8 +1036,12 @@ class OrdersApi {
   }
 
   /// Manually (re-)pull one or more connected platforms' order history for a day-window.
-  Future<CreateOrderImportResponse> createOrderImport() async {
-    final response = await createOrderImportWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderImportRequest] createOrderImportRequest (required):
+  Future<CreateOrderImportResponse> createOrderImport(CreateOrderImportRequest createOrderImportRequest,) async {
+    final response = await createOrderImportWithHttpInfo(createOrderImportRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -603,10 +1062,15 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createOrderLabelWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateOrderLabelRequest] createOrderLabelRequest (required):
+  Future<Response> createOrderLabelWithHttpInfo(String id, CreateOrderLabelRequest createOrderLabelRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createOrderLabelRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createOrderLabelRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -614,14 +1078,14 @@ class OrdersApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createOrderLabelRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -641,8 +1105,10 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateOrderLabelResponse> createOrderLabel(String id,) async {
-    final response = await createOrderLabelWithHttpInfo(id,);
+  ///
+  /// * [CreateOrderLabelRequest] createOrderLabelRequest (required):
+  Future<CreateOrderLabelResponse> createOrderLabel(String id, CreateOrderLabelRequest createOrderLabelRequest,) async {
+    final response = await createOrderLabelWithHttpInfo(id, createOrderLabelRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -654,6 +1120,70 @@ class OrdersApi {
     
     }
     return Future<CreateOrderLabelResponse>.value();
+  }
+
+  /// Send the label to your print agent: mode agent (jobId), pdf (url, reason no_agent | offline | not_capable) or skipped (already_printed; pass reprint true to print again).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [CreateOrderLabelPrintRequest] createOrderLabelPrintRequest:
+  Future<Response> createOrderLabelPrintWithHttpInfo(String id, { CreateOrderLabelPrintRequest createOrderLabelPrintRequest, }) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/orders/{id}/label/print'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody = createOrderLabelPrintRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Send the label to your print agent: mode agent (jobId), pdf (url, reason no_agent | offline | not_capable) or skipped (already_printed; pass reprint true to print again).
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [CreateOrderLabelPrintRequest] createOrderLabelPrintRequest:
+  Future<CreateOrderLabelPrintResponse> createOrderLabelPrint(String id, { CreateOrderLabelPrintRequest createOrderLabelPrintRequest, }) async {
+    final response = await createOrderLabelPrintWithHttpInfo(id,  createOrderLabelPrintRequest: createOrderLabelPrintRequest, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateOrderLabelPrintResponse',) as CreateOrderLabelPrintResponse;
+    
+    }
+    return Future<CreateOrderLabelPrintResponse>.value();
   }
 
   /// Void a Crossly Shipping label and refund it to the shipping wallet.
@@ -729,10 +1259,15 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createOrderLinkListingWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateOrderLinkListingRequest] createOrderLinkListingRequest (required):
+  Future<Response> createOrderLinkListingWithHttpInfo(String id, CreateOrderLinkListingRequest createOrderLinkListingRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createOrderLinkListingRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createOrderLinkListingRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -740,14 +1275,14 @@ class OrdersApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createOrderLinkListingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -769,8 +1304,10 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateOrderLinkListingResponse> createOrderLinkListing(String id,) async {
-    final response = await createOrderLinkListingWithHttpInfo(id,);
+  ///
+  /// * [CreateOrderLinkListingRequest] createOrderLinkListingRequest (required):
+  Future<CreateOrderLinkListingResponse> createOrderLinkListing(String id, CreateOrderLinkListingRequest createOrderLinkListingRequest,) async {
+    final response = await createOrderLinkListingWithHttpInfo(id, createOrderLinkListingRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -791,10 +1328,15 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createOrderMessageWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateOrderMessageRequest] createOrderMessageRequest (required):
+  Future<Response> createOrderMessageWithHttpInfo(String id, CreateOrderMessageRequest createOrderMessageRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createOrderMessageRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createOrderMessageRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -802,14 +1344,14 @@ class OrdersApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createOrderMessageRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -829,8 +1371,10 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateOrderMessageResponse> createOrderMessage(String id,) async {
-    final response = await createOrderMessageWithHttpInfo(id,);
+  ///
+  /// * [CreateOrderMessageRequest] createOrderMessageRequest (required):
+  Future<CreateOrderMessageResponse> createOrderMessage(String id, CreateOrderMessageRequest createOrderMessageRequest,) async {
+    final response = await createOrderMessageWithHttpInfo(id, createOrderMessageRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -911,22 +1455,95 @@ class OrdersApi {
     return Future<OkResponse>.value();
   }
 
-  /// Book a carrier pickup for labelled orders (one carrier per pickup; window at least an hour, up to 14 days ahead).
+  /// Check a scanned item against the order being packed (a SKU, custom label, item id, unit serial or passport code; a matching unit is attached to the order): ok true with matchedBy (sku | custom_label | item_id | serial | passport), expectedQuantity and, for a unit, unit { unitId, serial, passportCode, unitsPacked }; or ok false, a blocking refusal, with reason (wrong_item | no_item | unit_unavailable | order_complete) and the expected item.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createOrderPickupWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [CreateOrderPackScanRequest] createOrderPackScanRequest:
+  Future<Response> createOrderPackScanWithHttpInfo(String id, { CreateOrderPackScanRequest createOrderPackScanRequest, }) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
     // ignore: prefer_const_declarations
-    final path = r'/v1/orders/pickups';
+    final path = r'/v1/orders/{id}/pack-scan'
+      .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createOrderPackScanRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Check a scanned item against the order being packed (a SKU, custom label, item id, unit serial or passport code; a matching unit is attached to the order): ok true with matchedBy (sku | custom_label | item_id | serial | passport), expectedQuantity and, for a unit, unit { unitId, serial, passportCode, unitsPacked }; or ok false, a blocking refusal, with reason (wrong_item | no_item | unit_unavailable | order_complete) and the expected item.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [CreateOrderPackScanRequest] createOrderPackScanRequest:
+  Future<CreateOrderPackScanResponse> createOrderPackScan(String id, { CreateOrderPackScanRequest createOrderPackScanRequest, }) async {
+    final response = await createOrderPackScanWithHttpInfo(id,  createOrderPackScanRequest: createOrderPackScanRequest, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateOrderPackScanResponse',) as CreateOrderPackScanResponse;
+    
+    }
+    return Future<CreateOrderPackScanResponse>.value();
+  }
+
+  /// Book a carrier pickup for labelled orders (one carrier per pickup; window at least an hour, up to 14 days ahead).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderPickupRequest] createOrderPickupRequest (required):
+  Future<Response> createOrderPickupWithHttpInfo(CreateOrderPickupRequest createOrderPickupRequest,) async {
+    // Verify required params are set.
+    if (createOrderPickupRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createOrderPickupRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/orders/pickups';
+
+    // ignore: prefer_final_locals
+    Object postBody = createOrderPickupRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -942,8 +1559,12 @@ class OrdersApi {
   }
 
   /// Book a carrier pickup for labelled orders (one carrier per pickup; window at least an hour, up to 14 days ahead).
-  Future<CreateOrderPickupResponse> createOrderPickup() async {
-    final response = await createOrderPickupWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderPickupRequest] createOrderPickupRequest (required):
+  Future<CreateOrderPickupResponse> createOrderPickup(CreateOrderPickupRequest createOrderPickupRequest,) async {
+    final response = await createOrderPickupWithHttpInfo(createOrderPickupRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -964,7 +1585,9 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createOrderPickupLabelWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateOrderPickupLabelRequest] createOrderPickupLabelRequest:
+  Future<Response> createOrderPickupLabelWithHttpInfo(String id, { CreateOrderPickupLabelRequest createOrderPickupLabelRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -975,14 +1598,14 @@ class OrdersApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createOrderPickupLabelRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1002,8 +1625,10 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateOrderPickupLabelResponse> createOrderPickupLabel(String id,) async {
-    final response = await createOrderPickupLabelWithHttpInfo(id,);
+  ///
+  /// * [CreateOrderPickupLabelRequest] createOrderPickupLabelRequest:
+  Future<CreateOrderPickupLabelResponse> createOrderPickupLabel(String id, { CreateOrderPickupLabelRequest createOrderPickupLabelRequest, }) async {
+    final response = await createOrderPickupLabelWithHttpInfo(id,  createOrderPickupLabelRequest: createOrderPickupLabelRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1379,15 +2004,22 @@ class OrdersApi {
 
   /// Crossly Shipping rate quote for an order.
   ///
+  /// Optional add-ons, priced into every quoted rate and carried by the label bought from one: `insurance` ({ amountCents }, null = none), `signature` (none | standard | adult) and, for a label that crosses a border, `customs` ({ contentsType, items[{ description, quantity, valueCents, hsCode?, originCountry, weightOz? }], eelPfc? }). Omitted fields follow the store’s rules; GET /v1/orders/{id}/shipping-protection returns the starting values.
+  ///
   /// Note: This method returns the HTTP [Response].
   ///
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createOrderRateWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateOrderRateRequest] createOrderRateRequest (required):
+  Future<Response> createOrderRateWithHttpInfo(String id, CreateOrderRateRequest createOrderRateRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createOrderRateRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createOrderRateRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -1395,14 +2027,14 @@ class OrdersApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createOrderRateRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1419,11 +2051,15 @@ class OrdersApi {
 
   /// Crossly Shipping rate quote for an order.
   ///
+  /// Optional add-ons, priced into every quoted rate and carried by the label bought from one: `insurance` ({ amountCents }, null = none), `signature` (none | standard | adult) and, for a label that crosses a border, `customs` ({ contentsType, items[{ description, quantity, valueCents, hsCode?, originCountry, weightOz? }], eelPfc? }). Omitted fields follow the store’s rules; GET /v1/orders/{id}/shipping-protection returns the starting values.
+  ///
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateOrderRateResponse> createOrderRate(String id,) async {
-    final response = await createOrderRateWithHttpInfo(id,);
+  ///
+  /// * [CreateOrderRateRequest] createOrderRateRequest (required):
+  Future<CreateOrderRateResponse> createOrderRate(String id, CreateOrderRateRequest createOrderRateRequest,) async {
+    final response = await createOrderRateWithHttpInfo(id, createOrderRateRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1444,7 +2080,9 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createOrderRefundWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateOrderRefundRequest] createOrderRefundRequest:
+  Future<Response> createOrderRefundWithHttpInfo(String id, { CreateOrderRefundRequest createOrderRefundRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -1455,14 +2093,14 @@ class OrdersApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createOrderRefundRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1482,8 +2120,10 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateOrderRefundResponse> createOrderRefund(String id,) async {
-    final response = await createOrderRefundWithHttpInfo(id,);
+  ///
+  /// * [CreateOrderRefundRequest] createOrderRefundRequest:
+  Future<CreateOrderRefundResponse> createOrderRefund(String id, { CreateOrderRefundRequest createOrderRefundRequest, }) async {
+    final response = await createOrderRefundWithHttpInfo(id,  createOrderRefundRequest: createOrderRefundRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1504,7 +2144,9 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createOrderRefundByIdWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateOrderRefundByIdRequest] createOrderRefundByIdRequest:
+  Future<Response> createOrderRefundByIdWithHttpInfo(String id, { CreateOrderRefundByIdRequest createOrderRefundByIdRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -1515,14 +2157,14 @@ class OrdersApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createOrderRefundByIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1542,8 +2184,10 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateOrderRefundByIdResponse> createOrderRefundById(String id,) async {
-    final response = await createOrderRefundByIdWithHttpInfo(id,);
+  ///
+  /// * [CreateOrderRefundByIdRequest] createOrderRefundByIdRequest:
+  Future<CreateOrderRefundByIdResponse> createOrderRefundById(String id, { CreateOrderRefundByIdRequest createOrderRefundByIdRequest, }) async {
+    final response = await createOrderRefundByIdWithHttpInfo(id,  createOrderRefundByIdRequest: createOrderRefundByIdRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1566,7 +2210,9 @@ class OrdersApi {
   /// * [String] id (required):
   ///
   /// * [String] refundId (required):
-  Future<Response> createOrderRefundResolveWithHttpInfo(String id, String refundId,) async {
+  ///
+  /// * [CreateOrderRefundResolveRequest] createOrderRefundResolveRequest:
+  Future<Response> createOrderRefundResolveWithHttpInfo(String id, String refundId, { CreateOrderRefundResolveRequest createOrderRefundResolveRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -1581,14 +2227,14 @@ class OrdersApi {
       .replaceAll('{refundId}', refundId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createOrderRefundResolveRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1610,8 +2256,10 @@ class OrdersApi {
   /// * [String] id (required):
   ///
   /// * [String] refundId (required):
-  Future<ListOrderRefundsItem> createOrderRefundResolve(String id, String refundId,) async {
-    final response = await createOrderRefundResolveWithHttpInfo(id, refundId,);
+  ///
+  /// * [CreateOrderRefundResolveRequest] createOrderRefundResolveRequest:
+  Future<ListOrderRefundsItem> createOrderRefundResolve(String id, String refundId, { CreateOrderRefundResolveRequest createOrderRefundResolveRequest, }) async {
+    final response = await createOrderRefundResolveWithHttpInfo(id, refundId,  createOrderRefundResolveRequest: createOrderRefundResolveRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1628,19 +2276,25 @@ class OrdersApi {
   /// Create SCAN forms (one per carrier account and ship-from address) for labels the carrier has not scanned yet.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createOrderScanFormWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderScanFormRequest] createOrderScanFormRequest:
+  Future<Response> createOrderScanFormWithHttpInfo({ CreateOrderScanFormRequest createOrderScanFormRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/orders/scan-forms';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createOrderScanFormRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1656,8 +2310,12 @@ class OrdersApi {
   }
 
   /// Create SCAN forms (one per carrier account and ship-from address) for labels the carrier has not scanned yet.
-  Future<CreateOrderScanFormResponse> createOrderScanForm() async {
-    final response = await createOrderScanFormWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderScanFormRequest] createOrderScanFormRequest:
+  Future<CreateOrderScanFormResponse> createOrderScanForm({ CreateOrderScanFormRequest createOrderScanFormRequest, }) async {
+    final response = await createOrderScanFormWithHttpInfo( createOrderScanFormRequest: createOrderScanFormRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1671,6 +2329,72 @@ class OrdersApi {
     return Future<CreateOrderScanFormResponse>.value();
   }
 
+  /// Buy ONE label for a ship-together group (rateId from POST /v1/orders/{leadOrderId}/rates) and put its tracking on every member, telling each member's marketplace. refundShipping refunds Crossly buyers the shipping the combined label did not use (needs orders:refund).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] key (required):
+  ///   The group key from GET /v1/orders/ship-groups (a-… or b-…).
+  ///
+  /// * [CreateOrderShipGroupLabelRequest] createOrderShipGroupLabelRequest:
+  Future<Response> createOrderShipGroupLabelWithHttpInfo(String key, { CreateOrderShipGroupLabelRequest createOrderShipGroupLabelRequest, }) async {
+    // Verify required params are set.
+    if (key == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: key');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/orders/ship-groups/{key}/label'
+      .replaceAll('{key}', key);
+
+    // ignore: prefer_final_locals
+    Object postBody = createOrderShipGroupLabelRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Buy ONE label for a ship-together group (rateId from POST /v1/orders/{leadOrderId}/rates) and put its tracking on every member, telling each member's marketplace. refundShipping refunds Crossly buyers the shipping the combined label did not use (needs orders:refund).
+  ///
+  /// Parameters:
+  ///
+  /// * [String] key (required):
+  ///   The group key from GET /v1/orders/ship-groups (a-… or b-…).
+  ///
+  /// * [CreateOrderShipGroupLabelRequest] createOrderShipGroupLabelRequest:
+  Future<CreateOrderShipGroupLabelResponse> createOrderShipGroupLabel(String key, { CreateOrderShipGroupLabelRequest createOrderShipGroupLabelRequest, }) async {
+    final response = await createOrderShipGroupLabelWithHttpInfo(key,  createOrderShipGroupLabelRequest: createOrderShipGroupLabelRequest, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateOrderShipGroupLabelResponse',) as CreateOrderShipGroupLabelResponse;
+    
+    }
+    return Future<CreateOrderShipGroupLabelResponse>.value();
+  }
+
   /// Submit tracking number + carrier and notify the platform.
   ///
   /// Note: This method returns the HTTP [Response].
@@ -1678,10 +2402,15 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createOrderTrackingWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateOrderTrackingRequest] createOrderTrackingRequest (required):
+  Future<Response> createOrderTrackingWithHttpInfo(String id, CreateOrderTrackingRequest createOrderTrackingRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createOrderTrackingRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createOrderTrackingRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -1689,14 +2418,14 @@ class OrdersApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createOrderTrackingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1716,8 +2445,10 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateOrderTrackingResponse> createOrderTracking(String id,) async {
-    final response = await createOrderTrackingWithHttpInfo(id,);
+  ///
+  /// * [CreateOrderTrackingRequest] createOrderTrackingRequest (required):
+  Future<CreateOrderTrackingResponse> createOrderTracking(String id, CreateOrderTrackingRequest createOrderTrackingRequest,) async {
+    final response = await createOrderTrackingWithHttpInfo(id, createOrderTrackingRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1738,7 +2469,9 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createOrderWhatnotLabelWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateOrderWhatnotLabelRequest] createOrderWhatnotLabelRequest:
+  Future<Response> createOrderWhatnotLabelWithHttpInfo(String id, { CreateOrderWhatnotLabelRequest createOrderWhatnotLabelRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -1749,14 +2482,14 @@ class OrdersApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createOrderWhatnotLabelRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1776,8 +2509,10 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateOrderWhatnotLabelResponse> createOrderWhatnotLabel(String id,) async {
-    final response = await createOrderWhatnotLabelWithHttpInfo(id,);
+  ///
+  /// * [CreateOrderWhatnotLabelRequest] createOrderWhatnotLabelRequest:
+  Future<CreateOrderWhatnotLabelResponse> createOrderWhatnotLabel(String id, { CreateOrderWhatnotLabelRequest createOrderWhatnotLabelRequest, }) async {
+    final response = await createOrderWhatnotLabelWithHttpInfo(id,  createOrderWhatnotLabelRequest: createOrderWhatnotLabelRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1798,10 +2533,15 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createOrderWhatnotPackageWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateOrderWhatnotPackageRequest] createOrderWhatnotPackageRequest (required):
+  Future<Response> createOrderWhatnotPackageWithHttpInfo(String id, CreateOrderWhatnotPackageRequest createOrderWhatnotPackageRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createOrderWhatnotPackageRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createOrderWhatnotPackageRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -1809,14 +2549,14 @@ class OrdersApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createOrderWhatnotPackageRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1836,8 +2576,10 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetOrderWhatnotShipmentResponse> createOrderWhatnotPackage(String id,) async {
-    final response = await createOrderWhatnotPackageWithHttpInfo(id,);
+  ///
+  /// * [CreateOrderWhatnotPackageRequest] createOrderWhatnotPackageRequest (required):
+  Future<GetOrderWhatnotShipmentResponse> createOrderWhatnotPackage(String id, CreateOrderWhatnotPackageRequest createOrderWhatnotPackageRequest,) async {
+    final response = await createOrderWhatnotPackageWithHttpInfo(id, createOrderWhatnotPackageRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1858,10 +2600,15 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createOrderWhatnotPackageQuoteWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateOrderWhatnotPackageRequest] createOrderWhatnotPackageRequest (required):
+  Future<Response> createOrderWhatnotPackageQuoteWithHttpInfo(String id, CreateOrderWhatnotPackageRequest createOrderWhatnotPackageRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createOrderWhatnotPackageRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createOrderWhatnotPackageRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -1869,14 +2616,14 @@ class OrdersApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createOrderWhatnotPackageRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1896,8 +2643,10 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateOrderWhatnotPackageQuoteResponse> createOrderWhatnotPackageQuote(String id,) async {
-    final response = await createOrderWhatnotPackageQuoteWithHttpInfo(id,);
+  ///
+  /// * [CreateOrderWhatnotPackageRequest] createOrderWhatnotPackageRequest (required):
+  Future<CreateOrderWhatnotPackageQuoteResponse> createOrderWhatnotPackageQuote(String id, CreateOrderWhatnotPackageRequest createOrderWhatnotPackageRequest,) async {
+    final response = await createOrderWhatnotPackageQuoteWithHttpInfo(id, createOrderWhatnotPackageRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2038,10 +2787,15 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createRentalClaimWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateRentalClaimRequest] createRentalClaimRequest (required):
+  Future<Response> createRentalClaimWithHttpInfo(String id, CreateRentalClaimRequest createRentalClaimRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createRentalClaimRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createRentalClaimRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -2049,14 +2803,14 @@ class OrdersApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createRentalClaimRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2076,8 +2830,10 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<RentalResponse> createRentalClaim(String id,) async {
-    final response = await createRentalClaimWithHttpInfo(id,);
+  ///
+  /// * [CreateRentalClaimRequest] createRentalClaimRequest (required):
+  Future<RentalResponse> createRentalClaim(String id, CreateRentalClaimRequest createRentalClaimRequest,) async {
+    final response = await createRentalClaimWithHttpInfo(id, createRentalClaimRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2220,13 +2976,18 @@ class OrdersApi {
   /// * [String] id (required):
   ///
   /// * [String] extensionId (required):
-  Future<Response> createRentalExtensionDecideWithHttpInfo(String id, String extensionId,) async {
+  ///
+  /// * [CreateRentalExtensionDecideRequest] createRentalExtensionDecideRequest (required):
+  Future<Response> createRentalExtensionDecideWithHttpInfo(String id, String extensionId, CreateRentalExtensionDecideRequest createRentalExtensionDecideRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
     }
     if (extensionId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: extensionId');
+    }
+    if (createRentalExtensionDecideRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createRentalExtensionDecideRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -2235,14 +2996,14 @@ class OrdersApi {
       .replaceAll('{extensionId}', extensionId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createRentalExtensionDecideRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2264,8 +3025,10 @@ class OrdersApi {
   /// * [String] id (required):
   ///
   /// * [String] extensionId (required):
-  Future<CreateRentalExtensionDecideResponse> createRentalExtensionDecide(String id, String extensionId,) async {
-    final response = await createRentalExtensionDecideWithHttpInfo(id, extensionId,);
+  ///
+  /// * [CreateRentalExtensionDecideRequest] createRentalExtensionDecideRequest (required):
+  Future<CreateRentalExtensionDecideResponse> createRentalExtensionDecide(String id, String extensionId, CreateRentalExtensionDecideRequest createRentalExtensionDecideRequest,) async {
+    final response = await createRentalExtensionDecideWithHttpInfo(id, extensionId, createRentalExtensionDecideRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2286,7 +3049,9 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createRentalInspectWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateRentalInspectRequest] createRentalInspectRequest:
+  Future<Response> createRentalInspectWithHttpInfo(String id, { CreateRentalInspectRequest createRentalInspectRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -2297,14 +3062,14 @@ class OrdersApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createRentalInspectRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2324,8 +3089,10 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<RentalResponse> createRentalInspect(String id,) async {
-    final response = await createRentalInspectWithHttpInfo(id,);
+  ///
+  /// * [CreateRentalInspectRequest] createRentalInspectRequest:
+  Future<RentalResponse> createRentalInspect(String id, { CreateRentalInspectRequest createRentalInspectRequest, }) async {
+    final response = await createRentalInspectWithHttpInfo(id,  createRentalInspectRequest: createRentalInspectRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2586,7 +3353,9 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createRentalShippedWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateRentalShippedRequest] createRentalShippedRequest:
+  Future<Response> createRentalShippedWithHttpInfo(String id, { CreateRentalShippedRequest createRentalShippedRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -2597,14 +3366,14 @@ class OrdersApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createRentalShippedRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2624,8 +3393,10 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<RentalResponse> createRentalShipped(String id,) async {
-    final response = await createRentalShippedWithHttpInfo(id,);
+  ///
+  /// * [CreateRentalShippedRequest] createRentalShippedRequest:
+  Future<RentalResponse> createRentalShipped(String id, { CreateRentalShippedRequest createRentalShippedRequest, }) async {
+    final response = await createRentalShippedWithHttpInfo(id,  createRentalShippedRequest: createRentalShippedRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2639,9 +3410,76 @@ class OrdersApi {
     return Future<RentalResponse>.value();
   }
 
+  /// Read your USB postal scale: ok true with weightOz and stable, or ok false with reason (no_agent | not_capable | offline | failed | timeout).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] agentId:
+  ///
+  /// * [int] timeoutMs:
+  Future<Response> getDeviceScaleWithHttpInfo({ String agentId, int timeoutMs, }) async {
+    // Verify required params are set.
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/devices/scale';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (agentId != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'agentId', agentId));
+    }
+    if (timeoutMs != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'timeoutMs', timeoutMs));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Read your USB postal scale: ok true with weightOz and stable, or ok false with reason (no_agent | not_capable | offline | failed | timeout).
+  ///
+  /// Parameters:
+  ///
+  /// * [String] agentId:
+  ///
+  /// * [int] timeoutMs:
+  Future<GetDeviceScaleResponse> getDeviceScale({ String agentId, int timeoutMs, }) async {
+    final response = await getDeviceScaleWithHttpInfo( agentId: agentId, timeoutMs: timeoutMs, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDeviceScaleResponse',) as GetDeviceScaleResponse;
+    
+    }
+    return Future<GetDeviceScaleResponse>.value();
+  }
+
   /// Get one order, with its sale price, fees, SKU and line items.
   ///
-  /// Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null.
+  /// Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer's business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
   ///
   /// Note: This method returns the HTTP [Response].
   ///
@@ -2683,7 +3521,7 @@ class OrdersApi {
 
   /// Get one order, with its sale price, fees, SKU and line items.
   ///
-  /// Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null.
+  /// Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer's business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
   ///
   /// Parameters:
   ///
@@ -2761,6 +3599,66 @@ class OrdersApi {
     
     }
     return Future<GetOrderCancelEligibilityResponse>.value();
+  }
+
+  /// The buyer's cancel request on this order (state, deadline to answer, what the buyer gets back), or null.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> getOrderCancelRequestWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/orders/{id}/cancel-request'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// The buyer's cancel request on this order (state, deadline to answer, what the buyer gets back), or null.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<GetOrderCancelRequestResponse> getOrderCancelRequest(String id,) async {
+    final response = await getOrderCancelRequestWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetOrderCancelRequestResponse',) as GetOrderCancelRequestResponse;
+    
+    }
+    return Future<GetOrderCancelRequestResponse>.value();
   }
 
   /// Tab badge counts by status.
@@ -3143,6 +4041,80 @@ class OrdersApi {
     
     }
     return Future<MultipartFile>.value();
+  }
+
+  /// The items to pull for a batch of orders, grouped by storage bin: groups[{bin, lines[{orderId, orderNumber, platform, title, sku, quantity, buyer}]}], orderCount, itemCount. orderIds (comma list, at most 500) or every order still to ship; storefrontId for one store; format=pdf for the printable list.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] orderIds:
+  ///
+  /// * [String] format:
+  ///
+  /// * [String] storefrontId:
+  Future<Response> getOrderPickListWithHttpInfo({ String orderIds, String format, String storefrontId, }) async {
+    // Verify required params are set.
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/orders/pick-list';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (orderIds != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'orderIds', orderIds));
+    }
+    if (format != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'format', format));
+    }
+    if (storefrontId != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'storefrontId', storefrontId));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// The items to pull for a batch of orders, grouped by storage bin: groups[{bin, lines[{orderId, orderNumber, platform, title, sku, quantity, buyer}]}], orderCount, itemCount. orderIds (comma list, at most 500) or every order still to ship; storefrontId for one store; format=pdf for the printable list.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] orderIds:
+  ///
+  /// * [String] format:
+  ///
+  /// * [String] storefrontId:
+  Future<GetOrderPickListResponse> getOrderPickList({ String orderIds, String format, String storefrontId, }) async {
+    final response = await getOrderPickListWithHttpInfo( orderIds: orderIds, format: format, storefrontId: storefrontId, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetOrderPickListResponse',) as GetOrderPickListResponse;
+    
+    }
+    return Future<GetOrderPickListResponse>.value();
   }
 
   /// What buying a marketplace label offers for this order (weight tiers, mailbox state).
@@ -3625,6 +4597,68 @@ class OrdersApi {
     return Future<GetOrderScanFormResponse>.value();
   }
 
+  /// One ship-together group. 404 once a member shipped or was cancelled.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] key (required):
+  ///   The group key from GET /v1/orders/ship-groups (a-… or b-…).
+  Future<Response> getOrderShipGroupWithHttpInfo(String key,) async {
+    // Verify required params are set.
+    if (key == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: key');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/orders/ship-groups/{key}'
+      .replaceAll('{key}', key);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// One ship-together group. 404 once a member shipped or was cancelled.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] key (required):
+  ///   The group key from GET /v1/orders/ship-groups (a-… or b-…).
+  Future<GetOrderShipGroupResponse> getOrderShipGroup(String key,) async {
+    final response = await getOrderShipGroupWithHttpInfo(key,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetOrderShipGroupResponse',) as GetOrderShipGroupResponse;
+    
+    }
+    return Future<GetOrderShipGroupResponse>.value();
+  }
+
   /// List the parcels an order shipped in.
   ///
   /// An order can ship in more than one box: eBay allows a second label, Poshmark sells up to ten additional ones, and a bundle can need two. The order record carries only the PRIMARY parcel, so this is the only place the rest are visible. totalLabelCostCents sums every non-voided parcel — reading label cost off the order understates a multi-parcel order by a whole label.
@@ -3687,6 +4721,130 @@ class OrdersApi {
     
     }
     return Future<GetOrderShipmentResponse>.value();
+  }
+
+  /// Insurance, signature and customs starting values for a Crossly Shipping label.
+  ///
+  /// The store’s protection rules (insure orders over an amount, require a signature over an amount) applied to this order’s total, whether the label crosses a border and, when it does, the order’s lines as customs items. Send any of insurance / signature / customs on POST /v1/orders/{id}/rates to change them; the quoted rates include the add-on cost and the label bought from one carries them.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> getOrderShippingProtectionWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/orders/{id}/shipping-protection'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Insurance, signature and customs starting values for a Crossly Shipping label.
+  ///
+  /// The store’s protection rules (insure orders over an amount, require a signature over an amount) applied to this order’s total, whether the label crosses a border and, when it does, the order’s lines as customs items. Send any of insurance / signature / customs on POST /v1/orders/{id}/rates to change them; the quoted rates include the add-on cost and the label bought from one carries them.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<GetOrderShippingProtectionResponse> getOrderShippingProtection(String id,) async {
+    final response = await getOrderShippingProtectionWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetOrderShippingProtectionResponse',) as GetOrderShippingProtectionResponse;
+    
+    }
+    return Future<GetOrderShippingProtectionResponse>.value();
+  }
+
+  /// The suggested parcel for this order: source (learned | box | item | none), presetId, presetName, lengthIn, widthIn, heightIn, weightOz, sampleSize.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> getOrderSuggestedParcelWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/orders/{id}/suggested-parcel'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// The suggested parcel for this order: source (learned | box | item | none), presetId, presetName, lengthIn, widthIn, heightIn, weightOz, sampleSize.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<GetOrderSuggestedParcelResponse> getOrderSuggestedParcel(String id,) async {
+    final response = await getOrderSuggestedParcelWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetOrderSuggestedParcelResponse',) as GetOrderSuggestedParcelResponse;
+    
+    }
+    return Future<GetOrderSuggestedParcelResponse>.value();
   }
 
   /// A fresh link to Whatnot's packing slip PDF.
@@ -3872,9 +5030,95 @@ class OrdersApi {
   /// Every rentable item’s bookings (per unit), turnaround buffers and blackouts between two dates (≤ 93 days).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getRentalCalendarWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] from (required):
+  ///
+  /// * [String] to (required):
+  ///
+  /// * [String] platformListingId:
+  Future<Response> getRentalCalendarWithHttpInfo(String from, String to, { String platformListingId, }) async {
+    // Verify required params are set.
+    if (from == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: from');
+    }
+    if (to == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: to');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/rentals/calendar';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'from', from));
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'to', to));
+    if (platformListingId != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'platformListingId', platformListingId));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Every rentable item’s bookings (per unit), turnaround buffers and blackouts between two dates (≤ 93 days).
+  ///
+  /// Parameters:
+  ///
+  /// * [String] from (required):
+  ///
+  /// * [String] to (required):
+  ///
+  /// * [String] platformListingId:
+  Future<GetRentalCalendarResponse> getRentalCalendar(String from, String to, { String platformListingId, }) async {
+    final response = await getRentalCalendarWithHttpInfo(from, to,  platformListingId: platformListingId, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetRentalCalendarResponse',) as GetRentalCalendarResponse;
+    
+    }
+    return Future<GetRentalCalendarResponse>.value();
+  }
+
+  /// An inventory item’s rentals: units out with a renter now (reserved on the item), upcoming bookings and returns waiting for inspection.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] inventoryItemId (required):
+  Future<Response> getRentalInventoryWithHttpInfo(String inventoryItemId,) async {
+    // Verify required params are set.
+    if (inventoryItemId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: inventoryItemId');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/rentals/inventory/{inventoryItemId}'
+      .replaceAll('{inventoryItemId}', inventoryItemId);
 
     // ignore: prefer_final_locals
     Object postBody;
@@ -3899,9 +5143,13 @@ class OrdersApi {
     );
   }
 
-  /// Every rentable item’s bookings (per unit), turnaround buffers and blackouts between two dates (≤ 93 days).
-  Future<GetRentalCalendarResponse> getRentalCalendar() async {
-    final response = await getRentalCalendarWithHttpInfo();
+  /// An inventory item’s rentals: units out with a renter now (reserved on the item), upcoming bookings and returns waiting for inspection.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] inventoryItemId (required):
+  Future<GetRentalInventoryResponse> getRentalInventory(String inventoryItemId,) async {
+    final response = await getRentalInventoryWithHttpInfo(inventoryItemId,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -3909,10 +5157,10 @@ class OrdersApi {
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
     if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetRentalCalendarResponse',) as GetRentalCalendarResponse;
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetRentalInventoryResponse',) as GetRentalInventoryResponse;
     
     }
-    return Future<GetRentalCalendarResponse>.value();
+    return Future<GetRentalInventoryResponse>.value();
   }
 
   /// Your items on layaway (active and paid off). Do not ship an active one: its order moves to needs_fulfillment when paid in full.
@@ -3964,9 +5212,86 @@ class OrdersApi {
   /// Your show boxes: every buyer’s orders from one live show, to ship together.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listLiveShipmentsWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] streamId:
+  ///
+  /// * [String] status:
+  Future<Response> listLiveShipmentsWithHttpInfo({ String streamId, String status, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/live-shipments';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (streamId != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'streamId', streamId));
+    }
+    if (status != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Your show boxes: every buyer’s orders from one live show, to ship together.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] streamId:
+  ///
+  /// * [String] status:
+  Future<ListLiveShipmentsResponse> listLiveShipments({ String streamId, String status, }) async {
+    final response = await listLiveShipmentsWithHttpInfo( streamId: streamId, status: status, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListLiveShipmentsResponse',) as ListLiveShipmentsResponse;
+    
+    }
+    return Future<ListLiveShipmentsResponse>.value();
+  }
+
+  /// A show’s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it, waits for its ship fee or shipped it, and the tracking.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> listLiveStreamVaultFulfilmentWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/live-streams/{id}/vault-fulfilment'
+      .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
     Object postBody;
@@ -3991,9 +5316,13 @@ class OrdersApi {
     );
   }
 
-  /// Your show boxes: every buyer’s orders from one live show, to ship together.
-  Future<ListLiveShipmentsResponse> listLiveShipments() async {
-    final response = await listLiveShipmentsWithHttpInfo();
+  /// A show’s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it, waits for its ship fee or shipped it, and the tracking.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<ListLiveStreamVaultFulfilmentResponse> listLiveStreamVaultFulfilment(String id,) async {
+    final response = await listLiveStreamVaultFulfilmentWithHttpInfo(id,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -4001,10 +5330,56 @@ class OrdersApi {
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
     if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListLiveShipmentsResponse',) as ListLiveShipmentsResponse;
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListLiveStreamVaultFulfilmentResponse',) as ListLiveStreamVaultFulfilmentResponse;
     
     }
-    return Future<ListLiveShipmentsResponse>.value();
+    return Future<ListLiveStreamVaultFulfilmentResponse>.value();
+  }
+
+  /// Buyer cancel requests still waiting on you, newest first.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> listOrderCancelRequestsWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/orders/cancel-requests';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Buyer cancel requests still waiting on you, newest first.
+  Future<ListOrderCancelRequestsResponse> listOrderCancelRequests() async {
+    final response = await listOrderCancelRequestsWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListOrderCancelRequestsResponse',) as ListOrderCancelRequestsResponse;
+    
+    }
+    return Future<ListOrderCancelRequestsResponse>.value();
   }
 
   /// Orders with a purchased Crossly Shipping label a courier can collect or a SCAN form can cover, grouped by carrier.
@@ -4205,6 +5580,52 @@ class OrdersApi {
     return Future<ListOrderScanFormsResponse>.value();
   }
 
+  /// Unshipped orders that go to the same buyer at the same address (any marketplace), grouped so they can ship as one parcel with one label. Biggest group first.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> listOrderShipGroupsWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/orders/ship-groups';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Unshipped orders that go to the same buyer at the same address (any marketplace), grouped so they can ship as one parcel with one label. Biggest group first.
+  Future<ListOrderShipGroupsResponse> listOrderShipGroups() async {
+    final response = await listOrderShipGroupsWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListOrderShipGroupsResponse',) as ListOrderShipGroupsResponse;
+    
+    }
+    return Future<ListOrderShipGroupsResponse>.value();
+  }
+
   /// List the identified units that shipped on an order.
   ///
   /// The dispute-time read: what physically went out. An empty list means no identity was recorded, which is not the same as the order having no units.
@@ -4271,7 +5692,7 @@ class OrdersApi {
 
   /// List orders, each with its sale price, fees, SKU and line items.
   ///
-  /// Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null.
+  /// Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer's business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
   ///
   /// Note: This method returns the HTTP [Response].
   ///
@@ -4294,9 +5715,15 @@ class OrdersApi {
   /// * [String] unlinked:
   ///   1 or true = only orders whose sale is not linked to any listing (an orphan sale).
   ///
+  /// * [String] orderNumber:
+  ///   Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId).
+  ///
   /// * [DateTime] updatedSince:
   ///   Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes.
-  Future<Response> listOrdersWithHttpInfo({ int page, int limit, String status, String platform, String channel, String details, String unlinked, DateTime updatedSince, }) async {
+  ///
+  /// * [String] assignee:
+  ///   Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
+  Future<Response> listOrdersWithHttpInfo({ int page, int limit, String status, String platform, String channel, String details, String unlinked, String orderNumber, DateTime updatedSince, String assignee, }) async {
     // Verify required params are set.
 
     // ignore: prefer_const_declarations
@@ -4330,8 +5757,14 @@ class OrdersApi {
     if (unlinked != null) {
       queryParams.addAll(_convertParametersForCollectionFormat('', 'unlinked', unlinked));
     }
+    if (orderNumber != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'orderNumber', orderNumber));
+    }
     if (updatedSince != null) {
       queryParams.addAll(_convertParametersForCollectionFormat('', 'updatedSince', updatedSince));
+    }
+    if (assignee != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'assignee', assignee));
     }
 
     const authNames = <String>['PersonalAccessToken'];
@@ -4352,7 +5785,7 @@ class OrdersApi {
 
   /// List orders, each with its sale price, fees, SKU and line items.
   ///
-  /// Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null.
+  /// Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer's business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
   ///
   /// Parameters:
   ///
@@ -4373,10 +5806,16 @@ class OrdersApi {
   /// * [String] unlinked:
   ///   1 or true = only orders whose sale is not linked to any listing (an orphan sale).
   ///
+  /// * [String] orderNumber:
+  ///   Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId).
+  ///
   /// * [DateTime] updatedSince:
   ///   Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes.
-  Future<ListOrdersResponse> listOrders({ int page, int limit, String status, String platform, String channel, String details, String unlinked, DateTime updatedSince, }) async {
-    final response = await listOrdersWithHttpInfo( page: page, limit: limit, status: status, platform: platform, channel: channel, details: details, unlinked: unlinked, updatedSince: updatedSince, );
+  ///
+  /// * [String] assignee:
+  ///   Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
+  Future<ListOrdersResponse> listOrders({ int page, int limit, String status, String platform, String channel, String details, String unlinked, String orderNumber, DateTime updatedSince, String assignee, }) async {
+    final response = await listOrdersWithHttpInfo( page: page, limit: limit, status: status, platform: platform, channel: channel, details: details, unlinked: unlinked, orderNumber: orderNumber, updatedSince: updatedSince, assignee: assignee, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -4393,7 +5832,27 @@ class OrdersApi {
   /// Active rentals and history, filtered by view, status, dates, item or a search.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listRentalHistoryWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] view:
+  ///
+  /// * [List<String>] status:
+  ///
+  /// * [String] q:
+  ///
+  /// * [String] from:
+  ///
+  /// * [String] to:
+  ///
+  /// * [String] platformListingId:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [num] offset:
+  Future<Response> listRentalHistoryWithHttpInfo({ String view, List<String> status, String q, String from, String to, String platformListingId, num limit, num offset, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/rentals/history';
 
@@ -4403,6 +5862,31 @@ class OrdersApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (view != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'view', view));
+    }
+    if (status != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('multi', 'status', status));
+    }
+    if (q != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+    }
+    if (from != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'from', from));
+    }
+    if (to != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'to', to));
+    }
+    if (platformListingId != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'platformListingId', platformListingId));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
+    if (offset != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'offset', offset));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -4421,8 +5905,26 @@ class OrdersApi {
   }
 
   /// Active rentals and history, filtered by view, status, dates, item or a search.
-  Future<ListRentalHistoryResponse> listRentalHistory() async {
-    final response = await listRentalHistoryWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] view:
+  ///
+  /// * [List<String>] status:
+  ///
+  /// * [String] q:
+  ///
+  /// * [String] from:
+  ///
+  /// * [String] to:
+  ///
+  /// * [String] platformListingId:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [num] offset:
+  Future<ListRentalHistoryResponse> listRentalHistory({ String view, List<String> status, String q, String from, String to, String platformListingId, num limit, num offset, }) async {
+    final response = await listRentalHistoryWithHttpInfo( view: view, status: status, q: q, from: from, to: to, platformListingId: platformListingId, limit: limit, offset: offset, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -4489,14 +5991,127 @@ class OrdersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateOrderWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateOrderRequest] updateOrderRequest (required):
+  Future<Response> updateOrderWithHttpInfo(String id, UpdateOrderRequest updateOrderRequest,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updateOrderRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateOrderRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/orders/{id}'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody = updateOrderRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PATCH',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Update order (status, notes, tracking).
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [UpdateOrderRequest] updateOrderRequest (required):
+  Future<UpdateOrderResponse> updateOrder(String id, UpdateOrderRequest updateOrderRequest,) async {
+    final response = await updateOrderWithHttpInfo(id, updateOrderRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateOrderResponse',) as UpdateOrderResponse;
+    
+    }
+    return Future<UpdateOrderResponse>.value();
+  }
+
+  /// Assign many orders to a teammate, round robin across several, or unassign them (null).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> updateOrderAssigneeWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/orders/assignee';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PATCH',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Assign many orders to a teammate, round robin across several, or unassign them (null).
+  Future<UpdateOrderAssigneeResponse> updateOrderAssignee() async {
+    final response = await updateOrderAssigneeWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateOrderAssigneeResponse',) as UpdateOrderAssigneeResponse;
+    
+    }
+    return Future<UpdateOrderAssigneeResponse>.value();
+  }
+
+  /// Assign one order to a teammate, or unassign it (null).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> updateOrderAssigneeByIdWithHttpInfo(String id,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
     }
 
     // ignore: prefer_const_declarations
-    final path = r'/v1/orders/{id}'
+    final path = r'/v1/orders/{id}/assignee'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
@@ -4522,13 +6137,13 @@ class OrdersApi {
     );
   }
 
-  /// Update order (status, notes, tracking).
+  /// Assign one order to a teammate, or unassign it (null).
   ///
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<UpdateOrderResponse> updateOrder(String id,) async {
-    final response = await updateOrderWithHttpInfo(id,);
+  Future<UpdateOrderAssigneeByIdResponse> updateOrderAssigneeById(String id,) async {
+    final response = await updateOrderAssigneeByIdWithHttpInfo(id,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -4536,9 +6151,9 @@ class OrdersApi {
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
     if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateOrderResponse',) as UpdateOrderResponse;
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateOrderAssigneeByIdResponse',) as UpdateOrderAssigneeByIdResponse;
     
     }
-    return Future<UpdateOrderResponse>.value();
+    return Future<UpdateOrderAssigneeByIdResponse>.value();
   }
 }

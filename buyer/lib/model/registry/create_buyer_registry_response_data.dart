@@ -18,9 +18,9 @@ class CreateBuyerRegistryResponseData {
     @required this.updatedAt,
     @required this.ownerUserId,
     @required this.kind,
+    @required this.token,
     this.message,
     @required this.wishlistId,
-    @required this.token,
     this.eventDate,
     this.shipAddressId,
   });
@@ -35,11 +35,11 @@ class CreateBuyerRegistryResponseData {
 
   String kind;
 
+  String token;
+
   String message;
 
   String wishlistId;
-
-  String token;
 
   String eventDate;
 
@@ -52,9 +52,9 @@ class CreateBuyerRegistryResponseData {
      other.updatedAt == updatedAt &&
      other.ownerUserId == ownerUserId &&
      other.kind == kind &&
+     other.token == token &&
      other.message == message &&
      other.wishlistId == wishlistId &&
-     other.token == token &&
      other.eventDate == eventDate &&
      other.shipAddressId == shipAddressId;
 
@@ -66,14 +66,14 @@ class CreateBuyerRegistryResponseData {
     (updatedAt == null ? 0 : updatedAt.hashCode) +
     (ownerUserId == null ? 0 : ownerUserId.hashCode) +
     (kind == null ? 0 : kind.hashCode) +
+    (token == null ? 0 : token.hashCode) +
     (message == null ? 0 : message.hashCode) +
     (wishlistId == null ? 0 : wishlistId.hashCode) +
-    (token == null ? 0 : token.hashCode) +
     (eventDate == null ? 0 : eventDate.hashCode) +
     (shipAddressId == null ? 0 : shipAddressId.hashCode);
 
   @override
-  String toString() => 'CreateBuyerRegistryResponseData[id=$id, createdAt=$createdAt, updatedAt=$updatedAt, ownerUserId=$ownerUserId, kind=$kind, message=$message, wishlistId=$wishlistId, token=$token, eventDate=$eventDate, shipAddressId=$shipAddressId]';
+  String toString() => 'CreateBuyerRegistryResponseData[id=$id, createdAt=$createdAt, updatedAt=$updatedAt, ownerUserId=$ownerUserId, kind=$kind, token=$token, message=$message, wishlistId=$wishlistId, eventDate=$eventDate, shipAddressId=$shipAddressId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -82,11 +82,11 @@ class CreateBuyerRegistryResponseData {
       json[r'updatedAt'] = updatedAt.toUtc().toIso8601String();
       json[r'ownerUserId'] = ownerUserId;
       json[r'kind'] = kind;
+      json[r'token'] = token;
     if (message != null) {
       json[r'message'] = message;
     }
       json[r'wishlistId'] = wishlistId;
-      json[r'token'] = token;
     if (eventDate != null) {
       json[r'eventDate'] = eventDate;
     }
@@ -108,9 +108,9 @@ class CreateBuyerRegistryResponseData {
         updatedAt: mapDateTime(json, r'updatedAt', ''),
         ownerUserId: mapValueOfType<String>(json, r'ownerUserId'),
         kind: mapValueOfType<String>(json, r'kind'),
+        token: mapValueOfType<String>(json, r'token'),
         message: mapValueOfType<String>(json, r'message'),
         wishlistId: mapValueOfType<String>(json, r'wishlistId'),
-        token: mapValueOfType<String>(json, r'token'),
         eventDate: mapValueOfType<String>(json, r'eventDate'),
         shipAddressId: mapValueOfType<String>(json, r'shipAddressId'),
       );

@@ -16,12 +16,12 @@ class CreatorStudioApi {
 
   final ApiClient apiClient;
 
-  /// Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
+  /// Compose a card game from your card sets: a game id, its own set code, a name and the set ids; optionally the deck size (8-40), copies per card (1-4), the win condition (most points, or first to N) and the cover (a card with art, or a colour). Paid seller plans only.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCreatorCardSetWithHttpInfo() async {
+  Future<Response> createCreatorCardGameWithHttpInfo() async {
     // ignore: prefer_const_declarations
-    final path = r'/v1/creator/cards/sets';
+    final path = r'/v1/creator/cards/games';
 
     // ignore: prefer_final_locals
     Object postBody;
@@ -46,9 +46,185 @@ class CreatorStudioApi {
     );
   }
 
+  /// Compose a card game from your card sets: a game id, its own set code, a name and the set ids; optionally the deck size (8-40), copies per card (1-4), the win condition (most points, or first to N) and the cover (a card with art, or a colour). Paid seller plans only.
+  Future<CreatorCardGameResponse> createCreatorCardGame() async {
+    final response = await createCreatorCardGameWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreatorCardGameResponse',) as CreatorCardGameResponse;
+    
+    }
+    return Future<CreatorCardGameResponse>.value();
+  }
+
+  /// The full check publish runs: issues, tcgStaticConformance and bot-vs-bot games of the composed rules.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> createCreatorCardGameCheckWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/creator/cards/games/{id}/check'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// The full check publish runs: issues, tcgStaticConformance and bot-vs-bot games of the composed rules.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<CreatorCardGameResponse> createCreatorCardGameCheck(String id,) async {
+    final response = await createCreatorCardGameCheckWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreatorCardGameResponse',) as CreatorCardGameResponse;
+    
+    }
+    return Future<CreatorCardGameResponse>.value();
+  }
+
+  /// Publish: the composition must pass its check; its cards, the composed rules, art and cover are packaged and submitted as a new immutable version for review, through the same intake as every card game.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> createCreatorCardGamePublishWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/creator/cards/games/{id}/publish'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Publish: the composition must pass its check; its cards, the composed rules, art and cover are packaged and submitted as a new immutable version for review, through the same intake as every card game.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<CreateCreatorCardGamePublishResponse> createCreatorCardGamePublish(String id,) async {
+    final response = await createCreatorCardGamePublishWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCreatorCardGamePublishResponse',) as CreateCreatorCardGamePublishResponse;
+    
+    }
+    return Future<CreateCreatorCardGamePublishResponse>.value();
+  }
+
   /// Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
-  Future<CreatorCardSetResponse> createCreatorCardSet() async {
-    final response = await createCreatorCardSetWithHttpInfo();
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCreatorCardSetRequest] createCreatorCardSetRequest:
+  Future<Response> createCreatorCardSetWithHttpInfo({ CreateCreatorCardSetRequest createCreatorCardSetRequest, }) async {
+    // Verify required params are set.
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/creator/cards/sets';
+
+    // ignore: prefer_final_locals
+    Object postBody = createCreatorCardSetRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCreatorCardSetRequest] createCreatorCardSetRequest:
+  Future<CreatorCardSetResponse> createCreatorCardSet({ CreateCreatorCardSetRequest createCreatorCardSetRequest, }) async {
+    final response = await createCreatorCardSetWithHttpInfo( createCreatorCardSetRequest: createCreatorCardSetRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -71,7 +247,9 @@ class CreatorStudioApi {
   /// * [String] id (required):
   ///
   /// * [String] slug (required):
-  Future<Response> createCreatorCardSetArtWithHttpInfo(String id, String slug,) async {
+  ///
+  /// * [CreateCreatorCardSetArtRequest] createCreatorCardSetArtRequest:
+  Future<Response> createCreatorCardSetArtWithHttpInfo(String id, String slug, { CreateCreatorCardSetArtRequest createCreatorCardSetArtRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -86,14 +264,14 @@ class CreatorStudioApi {
       .replaceAll('{slug}', slug);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCreatorCardSetArtRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -115,8 +293,10 @@ class CreatorStudioApi {
   /// * [String] id (required):
   ///
   /// * [String] slug (required):
-  Future<CreatorCardSetResponse> createCreatorCardSetArt(String id, String slug,) async {
-    final response = await createCreatorCardSetArtWithHttpInfo(id, slug,);
+  ///
+  /// * [CreateCreatorCardSetArtRequest] createCreatorCardSetArtRequest:
+  Future<CreatorCardSetResponse> createCreatorCardSetArt(String id, String slug, { CreateCreatorCardSetArtRequest createCreatorCardSetArtRequest, }) async {
+    final response = await createCreatorCardSetArtWithHttpInfo(id, slug,  createCreatorCardSetArtRequest: createCreatorCardSetArtRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -259,7 +439,9 @@ class CreatorStudioApi {
   /// * [String] format (required):
   ///
   /// * [String] id (required):
-  Future<Response> createCreatorCreationSubmitWithHttpInfo(String format, String id,) async {
+  ///
+  /// * [CreateCreatorCreationSubmitRequest] createCreatorCreationSubmitRequest:
+  Future<Response> createCreatorCreationSubmitWithHttpInfo(String format, String id, { CreateCreatorCreationSubmitRequest createCreatorCreationSubmitRequest, }) async {
     // Verify required params are set.
     if (format == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: format');
@@ -274,14 +456,14 @@ class CreatorStudioApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCreatorCreationSubmitRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -303,8 +485,10 @@ class CreatorStudioApi {
   /// * [String] format (required):
   ///
   /// * [String] id (required):
-  Future<CreateCreatorCreationSubmitResponse> createCreatorCreationSubmit(String format, String id,) async {
-    final response = await createCreatorCreationSubmitWithHttpInfo(format, id,);
+  ///
+  /// * [CreateCreatorCreationSubmitRequest] createCreatorCreationSubmitRequest:
+  Future<CreateCreatorCreationSubmitResponse> createCreatorCreationSubmit(String format, String id, { CreateCreatorCreationSubmitRequest createCreatorCreationSubmitRequest, }) async {
+    final response = await createCreatorCreationSubmitWithHttpInfo(format, id,  createCreatorCreationSubmitRequest: createCreatorCreationSubmitRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -321,19 +505,25 @@ class CreatorStudioApi {
   /// Validate a filled-in template (manifest text, CSV text, every path in the upload): issues with file, line and column, and a preview. Creates nothing.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCreatorImportWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCreatorImportRequest] createCreatorImportRequest:
+  Future<Response> createCreatorImportWithHttpInfo({ CreateCreatorImportRequest createCreatorImportRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/creator/imports';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCreatorImportRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -349,8 +539,12 @@ class CreatorStudioApi {
   }
 
   /// Validate a filled-in template (manifest text, CSV text, every path in the upload): issues with file, line and column, and a preview. Creates nothing.
-  Future<GetCreatorImportResponse> createCreatorImport() async {
-    final response = await createCreatorImportWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCreatorImportRequest] createCreatorImportRequest:
+  Future<GetCreatorImportResponse> createCreatorImport({ CreateCreatorImportRequest createCreatorImportRequest, }) async {
+    final response = await createCreatorImportWithHttpInfo( createCreatorImportRequest: createCreatorImportRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -427,19 +621,25 @@ class CreatorStudioApi {
   /// Upload a .glb (base64, 4 MB): validated, measured and stored (quarantined until approved). An over-budget model is refused with every failing number.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCreatorItemModelWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCreatorItemModelRequest] createCreatorItemModelRequest:
+  Future<Response> createCreatorItemModelWithHttpInfo({ CreateCreatorItemModelRequest createCreatorItemModelRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/creator/items/models';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCreatorItemModelRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -455,8 +655,12 @@ class CreatorStudioApi {
   }
 
   /// Upload a .glb (base64, 4 MB): validated, measured and stored (quarantined until approved). An over-budget model is refused with every failing number.
-  Future<CreatorItemModelResponse> createCreatorItemModel() async {
-    final response = await createCreatorItemModelWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCreatorItemModelRequest] createCreatorItemModelRequest:
+  Future<CreatorItemModelResponse> createCreatorItemModel({ CreateCreatorItemModelRequest createCreatorItemModelRequest, }) async {
+    final response = await createCreatorItemModelWithHttpInfo( createCreatorItemModelRequest: createCreatorItemModelRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -473,19 +677,25 @@ class CreatorStudioApi {
   /// The budget report for a .glb (base64), storing nothing: every limit (triangles, draw calls, texture edge per phone/desktop; size, nodes, meshes, images, animations; bones for wearables) with pass/fail, problems and LOD suggestions.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCreatorItemModelCheckWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCreatorItemModelCheckRequest] createCreatorItemModelCheckRequest:
+  Future<Response> createCreatorItemModelCheckWithHttpInfo({ CreateCreatorItemModelCheckRequest createCreatorItemModelCheckRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/creator/items/models/check';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCreatorItemModelCheckRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -501,8 +711,12 @@ class CreatorStudioApi {
   }
 
   /// The budget report for a .glb (base64), storing nothing: every limit (triangles, draw calls, texture edge per phone/desktop; size, nodes, meshes, images, animations; bones for wearables) with pass/fail, problems and LOD suggestions.
-  Future<CreateCreatorItemModelCheckResponse> createCreatorItemModelCheck() async {
-    final response = await createCreatorItemModelCheckWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCreatorItemModelCheckRequest] createCreatorItemModelCheckRequest:
+  Future<CreateCreatorItemModelCheckResponse> createCreatorItemModelCheck({ CreateCreatorItemModelCheckRequest createCreatorItemModelCheckRequest, }) async {
+    final response = await createCreatorItemModelCheckWithHttpInfo( createCreatorItemModelCheckRequest: createCreatorItemModelCheckRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -579,19 +793,25 @@ class CreatorStudioApi {
   /// Upload a preview PNG (base64, at most 1 MB and 2048 px): parsed, scanned and stored on the Crossly CDN; answers its https URL.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCreatorItemPreviewWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCreatorCardSetArtRequest] createCreatorCardSetArtRequest:
+  Future<Response> createCreatorItemPreviewWithHttpInfo({ CreateCreatorCardSetArtRequest createCreatorCardSetArtRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/creator/items/previews';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCreatorCardSetArtRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -607,8 +827,12 @@ class CreatorStudioApi {
   }
 
   /// Upload a preview PNG (base64, at most 1 MB and 2048 px): parsed, scanned and stored on the Crossly CDN; answers its https URL.
-  Future<CreateCreatorItemPreviewResponse> createCreatorItemPreview() async {
-    final response = await createCreatorItemPreviewWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCreatorCardSetArtRequest] createCreatorCardSetArtRequest:
+  Future<CreateCreatorItemPreviewResponse> createCreatorItemPreview({ CreateCreatorCardSetArtRequest createCreatorCardSetArtRequest, }) async {
+    final response = await createCreatorItemPreviewWithHttpInfo( createCreatorCardSetArtRequest: createCreatorCardSetArtRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -625,19 +849,25 @@ class CreatorStudioApi {
   /// Start a wearable from a template: slug, name, colourways (panel -> #rrggbb), a COSM price and optional edition size. Text is filtered; answers the automated checks. Paid seller plans only.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCreatorItemWearableWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCreatorItemWearableRequest] createCreatorItemWearableRequest:
+  Future<Response> createCreatorItemWearableWithHttpInfo({ CreateCreatorItemWearableRequest createCreatorItemWearableRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/creator/items/wearables';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCreatorItemWearableRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -653,8 +883,12 @@ class CreatorStudioApi {
   }
 
   /// Start a wearable from a template: slug, name, colourways (panel -> #rrggbb), a COSM price and optional edition size. Text is filtered; answers the automated checks. Paid seller plans only.
-  Future<CreatorItemWearableResponse> createCreatorItemWearable() async {
-    final response = await createCreatorItemWearableWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCreatorItemWearableRequest] createCreatorItemWearableRequest:
+  Future<CreatorItemWearableResponse> createCreatorItemWearable({ CreateCreatorItemWearableRequest createCreatorItemWearableRequest, }) async {
+    final response = await createCreatorItemWearableWithHttpInfo( createCreatorItemWearableRequest: createCreatorItemWearableRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -675,7 +909,9 @@ class CreatorStudioApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createCreatorItemWearableSubmitWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateCreatorItemWearableSubmitRequest] createCreatorItemWearableSubmitRequest:
+  Future<Response> createCreatorItemWearableSubmitWithHttpInfo(String id, { CreateCreatorItemWearableSubmitRequest createCreatorItemWearableSubmitRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -686,14 +922,14 @@ class CreatorStudioApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCreatorItemWearableSubmitRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -713,8 +949,10 @@ class CreatorStudioApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreatorItemWearableResponse> createCreatorItemWearableSubmit(String id,) async {
-    final response = await createCreatorItemWearableSubmitWithHttpInfo(id,);
+  ///
+  /// * [CreateCreatorItemWearableSubmitRequest] createCreatorItemWearableSubmitRequest:
+  Future<CreatorItemWearableResponse> createCreatorItemWearableSubmit(String id, { CreateCreatorItemWearableSubmitRequest createCreatorItemWearableSubmitRequest, }) async {
+    final response = await createCreatorItemWearableSubmitWithHttpInfo(id,  createCreatorItemWearableSubmitRequest: createCreatorItemWearableSubmitRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -735,7 +973,9 @@ class CreatorStudioApi {
   /// Parameters:
   ///
   /// * [String] reviewId (required):
-  Future<Response> createCreatorReviewHideWithHttpInfo(String reviewId,) async {
+  ///
+  /// * [ReasonRequest2] reasonRequest2:
+  Future<Response> createCreatorReviewHideWithHttpInfo(String reviewId, { ReasonRequest2 reasonRequest2, }) async {
     // Verify required params are set.
     if (reviewId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: reviewId');
@@ -746,14 +986,14 @@ class CreatorStudioApi {
       .replaceAll('{reviewId}', reviewId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = reasonRequest2;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -773,8 +1013,10 @@ class CreatorStudioApi {
   /// Parameters:
   ///
   /// * [String] reviewId (required):
-  Future<CreatorReviewResponse> createCreatorReviewHide(String reviewId,) async {
-    final response = await createCreatorReviewHideWithHttpInfo(reviewId,);
+  ///
+  /// * [ReasonRequest2] reasonRequest2:
+  Future<CreatorReviewResponse> createCreatorReviewHide(String reviewId, { ReasonRequest2 reasonRequest2, }) async {
+    final response = await createCreatorReviewHideWithHttpInfo(reviewId,  reasonRequest2: reasonRequest2, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -795,7 +1037,9 @@ class CreatorStudioApi {
   /// Parameters:
   ///
   /// * [String] reviewId (required):
-  Future<Response> createCreatorReviewReplyWithHttpInfo(String reviewId,) async {
+  ///
+  /// * [CreateCreatorReviewReplyRequest] createCreatorReviewReplyRequest:
+  Future<Response> createCreatorReviewReplyWithHttpInfo(String reviewId, { CreateCreatorReviewReplyRequest createCreatorReviewReplyRequest, }) async {
     // Verify required params are set.
     if (reviewId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: reviewId');
@@ -806,14 +1050,14 @@ class CreatorStudioApi {
       .replaceAll('{reviewId}', reviewId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCreatorReviewReplyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -833,8 +1077,10 @@ class CreatorStudioApi {
   /// Parameters:
   ///
   /// * [String] reviewId (required):
-  Future<CreatorReviewResponse> createCreatorReviewReply(String reviewId,) async {
-    final response = await createCreatorReviewReplyWithHttpInfo(reviewId,);
+  ///
+  /// * [CreateCreatorReviewReplyRequest] createCreatorReviewReplyRequest:
+  Future<CreatorReviewResponse> createCreatorReviewReply(String reviewId, { CreateCreatorReviewReplyRequest createCreatorReviewReplyRequest, }) async {
+    final response = await createCreatorReviewReplyWithHttpInfo(reviewId,  createCreatorReviewReplyRequest: createCreatorReviewReplyRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -855,7 +1101,9 @@ class CreatorStudioApi {
   /// Parameters:
   ///
   /// * [String] reviewId (required):
-  Future<Response> createCreatorReviewReportWithHttpInfo(String reviewId,) async {
+  ///
+  /// * [ReasonRequest] reasonRequest:
+  Future<Response> createCreatorReviewReportWithHttpInfo(String reviewId, { ReasonRequest reasonRequest, }) async {
     // Verify required params are set.
     if (reviewId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: reviewId');
@@ -866,14 +1114,14 @@ class CreatorStudioApi {
       .replaceAll('{reviewId}', reviewId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = reasonRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -893,8 +1141,10 @@ class CreatorStudioApi {
   /// Parameters:
   ///
   /// * [String] reviewId (required):
-  Future<CreatorReviewResponse> createCreatorReviewReport(String reviewId,) async {
-    final response = await createCreatorReviewReportWithHttpInfo(reviewId,);
+  ///
+  /// * [ReasonRequest] reasonRequest:
+  Future<CreatorReviewResponse> createCreatorReviewReport(String reviewId, { ReasonRequest reasonRequest, }) async {
+    final response = await createCreatorReviewReportWithHttpInfo(reviewId,  reasonRequest: reasonRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -966,6 +1216,58 @@ class CreatorStudioApi {
     
     }
     return Future<CreatorReviewResponse>.value();
+  }
+
+  /// Delete a composed card game that was never published.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> deleteCreatorCardGameWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/creator/cards/games/{id}'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'DELETE',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Delete a composed card game that was never published.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<void> deleteCreatorCardGame(String id,) async {
+    final response = await deleteCreatorCardGameWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
   }
 
   /// Delete a set draft that was never published.
@@ -1122,6 +1424,66 @@ class CreatorStudioApi {
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
+  }
+
+  /// One composed card game with its check: issues by field and conformance problems.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> getCreatorCardGameWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/creator/cards/games/{id}'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// One composed card game with its check: issues by field and conformance problems.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<CreatorCardGameResponse> getCreatorCardGame(String id,) async {
+    final response = await getCreatorCardGameWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreatorCardGameResponse',) as CreatorCardGameResponse;
+    
+    }
+    return Future<CreatorCardGameResponse>.value();
   }
 
   /// One set draft with its check: draft issues by field and tcgStaticConformance problems.
@@ -2093,6 +2455,52 @@ class CreatorStudioApi {
     return Future<MultipartFile>.value();
   }
 
+  /// Your card games composed from several card sets: the sets, deck size, copies per card, win condition and cover, each with its check.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> listCreatorCardGamesWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/creator/cards/games';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Your card games composed from several card sets: the sets, deck size, copies per card, win condition and cover, each with its check.
+  Future<ListCreatorCardGamesResponse> listCreatorCardGames() async {
+    final response = await listCreatorCardGamesWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCreatorCardGamesResponse',) as ListCreatorCardGamesResponse;
+    
+    }
+    return Future<ListCreatorCardGamesResponse>.value();
+  }
+
   /// Your card set drafts, each with its road from COSM to print: live on COSM, the mint threshold (collectors, packs opened, resales) and the print-run cost against what NFT sales have banked.
   ///
   /// Note: This method returns the HTTP [Response].
@@ -2148,7 +2556,11 @@ class CreatorStudioApi {
   /// * [String] format (required):
   ///
   /// * [String] id (required):
-  Future<Response> listCreatorCreationReviewsWithHttpInfo(String format, String id,) async {
+  ///
+  /// * [String] cursor:
+  ///
+  /// * [num] limit:
+  Future<Response> listCreatorCreationReviewsWithHttpInfo(String format, String id, { String cursor, num limit, }) async {
     // Verify required params are set.
     if (format == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: format');
@@ -2168,6 +2580,13 @@ class CreatorStudioApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (cursor != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'cursor', cursor));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -2192,8 +2611,12 @@ class CreatorStudioApi {
   /// * [String] format (required):
   ///
   /// * [String] id (required):
-  Future<ListCreatorCreationReviewsResponse> listCreatorCreationReviews(String format, String id,) async {
-    final response = await listCreatorCreationReviewsWithHttpInfo(format, id,);
+  ///
+  /// * [String] cursor:
+  ///
+  /// * [num] limit:
+  Future<ListCreatorCreationReviewsResponse> listCreatorCreationReviews(String format, String id, { String cursor, num limit, }) async {
+    final response = await listCreatorCreationReviewsWithHttpInfo(format, id,  cursor: cursor, limit: limit, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2210,7 +2633,21 @@ class CreatorStudioApi {
   /// Every creation of your shop in one list: wearables, 3D objects, decor, interactive objects, each card of your card sets, Classic games and card games, with status, collection, rating, earnings and mint status.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listCreatorCreationsWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] kind:
+  ///
+  /// * [String] format:
+  ///
+  /// * [String] status:
+  ///
+  /// * [String] collection:
+  ///
+  /// * [String] q:
+  Future<Response> listCreatorCreationsWithHttpInfo({ String kind, String format, String status, String collection, String q, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/creator/creations';
 
@@ -2220,6 +2657,22 @@ class CreatorStudioApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (kind != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'kind', kind));
+    }
+    if (format != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'format', format));
+    }
+    if (status != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+    }
+    if (collection != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'collection', collection));
+    }
+    if (q != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -2238,8 +2691,20 @@ class CreatorStudioApi {
   }
 
   /// Every creation of your shop in one list: wearables, 3D objects, decor, interactive objects, each card of your card sets, Classic games and card games, with status, collection, rating, earnings and mint status.
-  Future<ListCreatorCreationsResponse> listCreatorCreations() async {
-    final response = await listCreatorCreationsWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] kind:
+  ///
+  /// * [String] format:
+  ///
+  /// * [String] status:
+  ///
+  /// * [String] collection:
+  ///
+  /// * [String] q:
+  Future<ListCreatorCreationsResponse> listCreatorCreations({ String kind, String format, String status, String collection, String q, }) async {
+    final response = await listCreatorCreationsWithHttpInfo( kind: kind, format: format, status: status, collection: collection, q: q, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2704,6 +3169,66 @@ class CreatorStudioApi {
     return Future<ListCreatorReviewsResponse>.value();
   }
 
+  /// Save the whole composition: name, description, setTitle, the set ids, deck size, copies per card, win condition and cover. Every word goes through the text filter. Answers the check.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> updateCreatorCardGameWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/creator/cards/games/{id}'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PUT',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Save the whole composition: name, description, setTitle, the set ids, deck size, copies per card, win condition and cover. Every word goes through the text filter. Answers the check.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<CreatorCardGameResponse> updateCreatorCardGame(String id,) async {
+    final response = await updateCreatorCardGameWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreatorCardGameResponse',) as CreatorCardGameResponse;
+    
+    }
+    return Future<CreatorCardGameResponse>.value();
+  }
+
   /// Save the whole draft: cards (name, type, rarity, rules text, flavour, power/draw/guard), COSM prices and supply, frame colours, print plan. Every word goes through the text filter. Art is merged: a card without `art` (or with art as read) keeps its stored art, `art: null` clears it; only the art upload sets art. Answers the check.
   ///
   /// Note: This method returns the HTTP [Response].
@@ -2831,7 +3356,9 @@ class CreatorStudioApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateCreatorItemWearableWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateCreatorItemWearableRequest] updateCreatorItemWearableRequest:
+  Future<Response> updateCreatorItemWearableWithHttpInfo(String id, { UpdateCreatorItemWearableRequest updateCreatorItemWearableRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -2842,14 +3369,14 @@ class CreatorStudioApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateCreatorItemWearableRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2869,8 +3396,10 @@ class CreatorStudioApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreatorItemWearableResponse> updateCreatorItemWearable(String id,) async {
-    final response = await updateCreatorItemWearableWithHttpInfo(id,);
+  ///
+  /// * [UpdateCreatorItemWearableRequest] updateCreatorItemWearableRequest:
+  Future<CreatorItemWearableResponse> updateCreatorItemWearable(String id, { UpdateCreatorItemWearableRequest updateCreatorItemWearableRequest, }) async {
+    final response = await updateCreatorItemWearableWithHttpInfo(id,  updateCreatorItemWearableRequest: updateCreatorItemWearableRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

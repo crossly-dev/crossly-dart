@@ -241,18 +241,18 @@ class ListWholesaleQuotesItemStatusEnum {
 
   String toJson() => value;
 
+  static const expired = ListWholesaleQuotesItemStatusEnum._(r'expired');
   static const accepted = ListWholesaleQuotesItemStatusEnum._(r'accepted');
   static const declined = ListWholesaleQuotesItemStatusEnum._(r'declined');
-  static const expired = ListWholesaleQuotesItemStatusEnum._(r'expired');
   static const requested = ListWholesaleQuotesItemStatusEnum._(r'requested');
   static const withdrawn = ListWholesaleQuotesItemStatusEnum._(r'withdrawn');
   static const answered = ListWholesaleQuotesItemStatusEnum._(r'answered');
 
   /// List of all possible values in this [enum][ListWholesaleQuotesItemStatusEnum].
   static const values = <ListWholesaleQuotesItemStatusEnum>[
+    expired,
     accepted,
     declined,
-    expired,
     requested,
     withdrawn,
     answered,
@@ -287,9 +287,9 @@ class ListWholesaleQuotesItemStatusEnumTypeTransformer {
   ListWholesaleQuotesItemStatusEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'expired': return ListWholesaleQuotesItemStatusEnum.expired;
         case r'accepted': return ListWholesaleQuotesItemStatusEnum.accepted;
         case r'declined': return ListWholesaleQuotesItemStatusEnum.declined;
-        case r'expired': return ListWholesaleQuotesItemStatusEnum.expired;
         case r'requested': return ListWholesaleQuotesItemStatusEnum.requested;
         case r'withdrawn': return ListWholesaleQuotesItemStatusEnum.withdrawn;
         case r'answered': return ListWholesaleQuotesItemStatusEnum.answered;

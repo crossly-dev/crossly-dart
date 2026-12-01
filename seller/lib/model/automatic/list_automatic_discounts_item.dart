@@ -33,9 +33,9 @@ class ListAutomaticDiscountsItem {
 
   ListAutomaticDiscountsItemKindEnum kind;
 
-  List<ListAutomaticDiscountsItemTiers> tiers;
+  List<MinQtyPercentBps> tiers;
 
-  ListAutomaticDiscountsItemAppliesTo appliesTo;
+  ListPromoRulesItemConditionsEligible appliesTo;
 
   ListAutomaticDiscountsItemExclusions exclusions;
 
@@ -112,8 +112,8 @@ class ListAutomaticDiscountsItem {
         id: mapValueOfType<String>(json, r'id'),
         name: mapValueOfType<String>(json, r'name'),
         kind: ListAutomaticDiscountsItemKindEnum.fromJson(json[r'kind']),
-        tiers: ListAutomaticDiscountsItemTiers.listFromJson(json[r'tiers']),
-        appliesTo: ListAutomaticDiscountsItemAppliesTo.fromJson(json[r'appliesTo']),
+        tiers: MinQtyPercentBps.listFromJson(json[r'tiers']),
+        appliesTo: ListPromoRulesItemConditionsEligible.fromJson(json[r'appliesTo']),
         exclusions: ListAutomaticDiscountsItemExclusions.fromJson(json[r'exclusions']),
         channels: ListAutomaticDiscountsItemChannelsItem.listFromJson(json[r'channels']),
         schedule: ListAutomaticDiscountsItemSchedule.fromJson(json[r'schedule']),

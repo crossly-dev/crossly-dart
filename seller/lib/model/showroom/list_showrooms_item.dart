@@ -175,15 +175,15 @@ class ListShowroomsItemVisibilityEnum {
 
   String toJson() => value;
 
+  static const private = ListShowroomsItemVisibilityEnum._(r'private');
   static const unlisted = ListShowroomsItemVisibilityEnum._(r'unlisted');
   static const public = ListShowroomsItemVisibilityEnum._(r'public');
-  static const private = ListShowroomsItemVisibilityEnum._(r'private');
 
   /// List of all possible values in this [enum][ListShowroomsItemVisibilityEnum].
   static const values = <ListShowroomsItemVisibilityEnum>[
+    private,
     unlisted,
     public,
-    private,
   ];
 
   static ListShowroomsItemVisibilityEnum fromJson(dynamic value) =>
@@ -215,9 +215,9 @@ class ListShowroomsItemVisibilityEnumTypeTransformer {
   ListShowroomsItemVisibilityEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'private': return ListShowroomsItemVisibilityEnum.private;
         case r'unlisted': return ListShowroomsItemVisibilityEnum.unlisted;
         case r'public': return ListShowroomsItemVisibilityEnum.public;
-        case r'private': return ListShowroomsItemVisibilityEnum.private;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

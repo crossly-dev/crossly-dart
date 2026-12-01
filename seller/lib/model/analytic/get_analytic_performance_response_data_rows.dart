@@ -39,6 +39,7 @@ class GetAnalyticPerformanceResponseDataRows {
     @required this.detailsPending,
     this.lastActivityAt,
     @required this.healthScore,
+    this.sellProbability,
   });
 
   String listingId;
@@ -93,6 +94,9 @@ class GetAnalyticPerformanceResponseDataRows {
 
   num healthScore;
 
+  /// P(sells in the next 30 days), 0..1 (api-engage analytics/predictive/sell-probability.ts): null when the row has nothing left to sell (sold, ended) or is not live anywhere.
+  num sellProbability;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetAnalyticPerformanceResponseDataRows &&
      other.listingId == listingId &&
@@ -120,7 +124,8 @@ class GetAnalyticPerformanceResponseDataRows {
      other.costKnown == costKnown &&
      other.detailsPending == detailsPending &&
      other.lastActivityAt == lastActivityAt &&
-     other.healthScore == healthScore;
+     other.healthScore == healthScore &&
+     other.sellProbability == sellProbability;
 
   @override
   int get hashCode =>
@@ -150,10 +155,11 @@ class GetAnalyticPerformanceResponseDataRows {
     (costKnown == null ? 0 : costKnown.hashCode) +
     (detailsPending == null ? 0 : detailsPending.hashCode) +
     (lastActivityAt == null ? 0 : lastActivityAt.hashCode) +
-    (healthScore == null ? 0 : healthScore.hashCode);
+    (healthScore == null ? 0 : healthScore.hashCode) +
+    (sellProbability == null ? 0 : sellProbability.hashCode);
 
   @override
-  String toString() => 'GetAnalyticPerformanceResponseDataRows[listingId=$listingId, inventoryItemIds=$inventoryItemIds, title=$title, imageUrl=$imageUrl, brand=$brand, categoryMain=$categoryMain, condition=$condition, size=$size, status=$status, priceCents=$priceCents, firstListedAt=$firstListedAt, daysListed=$daysListed, channels=$channels, views=$views, favorites=$favorites, offers=$offers, conversations=$conversations, unitsSold=$unitsSold, netSalesCents=$netSalesCents, netProfitCents=$netProfitCents, marginRate=$marginRate, daysToSell=$daysToSell, costKnown=$costKnown, detailsPending=$detailsPending, lastActivityAt=$lastActivityAt, healthScore=$healthScore]';
+  String toString() => 'GetAnalyticPerformanceResponseDataRows[listingId=$listingId, inventoryItemIds=$inventoryItemIds, title=$title, imageUrl=$imageUrl, brand=$brand, categoryMain=$categoryMain, condition=$condition, size=$size, status=$status, priceCents=$priceCents, firstListedAt=$firstListedAt, daysListed=$daysListed, channels=$channels, views=$views, favorites=$favorites, offers=$offers, conversations=$conversations, unitsSold=$unitsSold, netSalesCents=$netSalesCents, netProfitCents=$netProfitCents, marginRate=$marginRate, daysToSell=$daysToSell, costKnown=$costKnown, detailsPending=$detailsPending, lastActivityAt=$lastActivityAt, healthScore=$healthScore, sellProbability=$sellProbability]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -211,6 +217,9 @@ class GetAnalyticPerformanceResponseDataRows {
       json[r'lastActivityAt'] = lastActivityAt;
     }
       json[r'healthScore'] = healthScore;
+    if (sellProbability != null) {
+      json[r'sellProbability'] = sellProbability;
+    }
     return json;
   }
 
@@ -273,6 +282,9 @@ class GetAnalyticPerformanceResponseDataRows {
         healthScore: json[r'healthScore'] == null
           ? null
           : num.parse(json[r'healthScore'].toString()),
+        sellProbability: json[r'sellProbability'] == null
+          ? null
+          : num.parse(json[r'sellProbability'].toString()),
       );
     }
     return null;

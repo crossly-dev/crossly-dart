@@ -54,7 +54,7 @@ class GetWorldPropertyRentalResponseData {
 
   GetWorldPropertyRentalResponseDataPhoto photo;
 
-  NameObject2 standing;
+  NameObject3 standing;
 
   String leaseId;
 
@@ -92,7 +92,7 @@ class GetWorldPropertyRentalResponseData {
   /// Renting out: who rents it. Renting: who owns it. Display name only.
   String counterparty;
 
-  IdName2 showroom;
+  IdName showroom;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldPropertyRentalResponseData &&
@@ -223,7 +223,7 @@ class GetWorldPropertyRentalResponseData {
           : num.parse(json[r'weeksPaid'].toString()),
         render: GetWorldPropertyRentalResponseDataRender.fromJson(json[r'render']),
         photo: GetWorldPropertyRentalResponseDataPhoto.fromJson(json[r'photo']),
-        standing: NameObject2.fromJson(json[r'standing']),
+        standing: NameObject3.fromJson(json[r'standing']),
         leaseId: mapValueOfType<String>(json, r'leaseId'),
         plotId: mapValueOfType<String>(json, r'plotId'),
         label: mapValueOfType<String>(json, r'label'),
@@ -245,7 +245,7 @@ class GetWorldPropertyRentalResponseData {
         rail: GetWorldPropertyRentalResponseDataRailEnum.fromJson(json[r'rail']),
         autopay: mapValueOfType<bool>(json, r'autopay'),
         counterparty: mapValueOfType<String>(json, r'counterparty'),
-        showroom: IdName2.fromJson(json[r'showroom']),
+        showroom: IdName.fromJson(json[r'showroom']),
       );
     }
     return null;

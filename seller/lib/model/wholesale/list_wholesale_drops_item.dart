@@ -20,20 +20,19 @@ class ListWholesaleDropsItem {
     this.description,
     @required this.status,
     this.releasedAt,
-    @required this.published,
     this.storefrontId,
+    @required this.published,
     this.endsAt,
-    this.eventId,
+    this.supplierName,
+    @required this.sellerUserId,
     @required this.format,
     this.config = const {},
-    @required this.sellerUserId,
     this.coverImageUrl,
     this.platformListingIds,
     @required this.dropAt,
     this.partnerId,
     this.wholesaleUnitCostCents,
     this.unitsPurchased,
-    this.supplierName,
     this.poReference,
     this.retailUnitPriceCents,
     @required this.buyerApiEnabled,
@@ -47,6 +46,7 @@ class ListWholesaleDropsItem {
     this.countdownAt,
     this.pausedAt,
     this.liveStreamId,
+    this.eventId,
     this.spatialDropId,
     this.timezone,
     this.featuredStatus,
@@ -75,19 +75,19 @@ class ListWholesaleDropsItem {
 
   DateTime releasedAt;
 
-  bool published;
-
   String storefrontId;
+
+  bool published;
 
   DateTime endsAt;
 
-  String eventId;
+  String supplierName;
+
+  String sellerUserId;
 
   String format;
 
   Map<String, Object> config;
-
-  String sellerUserId;
 
   String coverImageUrl;
 
@@ -100,8 +100,6 @@ class ListWholesaleDropsItem {
   num wholesaleUnitCostCents;
 
   num unitsPurchased;
-
-  String supplierName;
 
   String poReference;
 
@@ -128,6 +126,8 @@ class ListWholesaleDropsItem {
   DateTime pausedAt;
 
   String liveStreamId;
+
+  String eventId;
 
   String spatialDropId;
 
@@ -162,20 +162,19 @@ class ListWholesaleDropsItem {
      other.description == description &&
      other.status == status &&
      other.releasedAt == releasedAt &&
-     other.published == published &&
      other.storefrontId == storefrontId &&
+     other.published == published &&
      other.endsAt == endsAt &&
-     other.eventId == eventId &&
+     other.supplierName == supplierName &&
+     other.sellerUserId == sellerUserId &&
      other.format == format &&
      other.config == config &&
-     other.sellerUserId == sellerUserId &&
      other.coverImageUrl == coverImageUrl &&
      other.platformListingIds == platformListingIds &&
      other.dropAt == dropAt &&
      other.partnerId == partnerId &&
      other.wholesaleUnitCostCents == wholesaleUnitCostCents &&
      other.unitsPurchased == unitsPurchased &&
-     other.supplierName == supplierName &&
      other.poReference == poReference &&
      other.retailUnitPriceCents == retailUnitPriceCents &&
      other.buyerApiEnabled == buyerApiEnabled &&
@@ -189,6 +188,7 @@ class ListWholesaleDropsItem {
      other.countdownAt == countdownAt &&
      other.pausedAt == pausedAt &&
      other.liveStreamId == liveStreamId &&
+     other.eventId == eventId &&
      other.spatialDropId == spatialDropId &&
      other.timezone == timezone &&
      other.featuredStatus == featuredStatus &&
@@ -212,20 +212,19 @@ class ListWholesaleDropsItem {
     (description == null ? 0 : description.hashCode) +
     (status == null ? 0 : status.hashCode) +
     (releasedAt == null ? 0 : releasedAt.hashCode) +
-    (published == null ? 0 : published.hashCode) +
     (storefrontId == null ? 0 : storefrontId.hashCode) +
+    (published == null ? 0 : published.hashCode) +
     (endsAt == null ? 0 : endsAt.hashCode) +
-    (eventId == null ? 0 : eventId.hashCode) +
+    (supplierName == null ? 0 : supplierName.hashCode) +
+    (sellerUserId == null ? 0 : sellerUserId.hashCode) +
     (format == null ? 0 : format.hashCode) +
     (config == null ? 0 : config.hashCode) +
-    (sellerUserId == null ? 0 : sellerUserId.hashCode) +
     (coverImageUrl == null ? 0 : coverImageUrl.hashCode) +
     (platformListingIds == null ? 0 : platformListingIds.hashCode) +
     (dropAt == null ? 0 : dropAt.hashCode) +
     (partnerId == null ? 0 : partnerId.hashCode) +
     (wholesaleUnitCostCents == null ? 0 : wholesaleUnitCostCents.hashCode) +
     (unitsPurchased == null ? 0 : unitsPurchased.hashCode) +
-    (supplierName == null ? 0 : supplierName.hashCode) +
     (poReference == null ? 0 : poReference.hashCode) +
     (retailUnitPriceCents == null ? 0 : retailUnitPriceCents.hashCode) +
     (buyerApiEnabled == null ? 0 : buyerApiEnabled.hashCode) +
@@ -239,6 +238,7 @@ class ListWholesaleDropsItem {
     (countdownAt == null ? 0 : countdownAt.hashCode) +
     (pausedAt == null ? 0 : pausedAt.hashCode) +
     (liveStreamId == null ? 0 : liveStreamId.hashCode) +
+    (eventId == null ? 0 : eventId.hashCode) +
     (spatialDropId == null ? 0 : spatialDropId.hashCode) +
     (timezone == null ? 0 : timezone.hashCode) +
     (featuredStatus == null ? 0 : featuredStatus.hashCode) +
@@ -253,7 +253,7 @@ class ListWholesaleDropsItem {
     (reservations == null ? 0 : reservations.hashCode);
 
   @override
-  String toString() => 'ListWholesaleDropsItem[id=$id, name=$name, createdAt=$createdAt, updatedAt=$updatedAt, description=$description, status=$status, releasedAt=$releasedAt, published=$published, storefrontId=$storefrontId, endsAt=$endsAt, eventId=$eventId, format=$format, config=$config, sellerUserId=$sellerUserId, coverImageUrl=$coverImageUrl, platformListingIds=$platformListingIds, dropAt=$dropAt, partnerId=$partnerId, wholesaleUnitCostCents=$wholesaleUnitCostCents, unitsPurchased=$unitsPurchased, supplierName=$supplierName, poReference=$poReference, retailUnitPriceCents=$retailUnitPriceCents, buyerApiEnabled=$buyerApiEnabled, perCustomerLimit=$perCustomerLimit, previewFrom=$previewFrom, publishedAt=$publishedAt, reviewNote=$reviewNote, reviewedAt=$reviewedAt, placements=$placements, announceAt=$announceAt, countdownAt=$countdownAt, pausedAt=$pausedAt, liveStreamId=$liveStreamId, spatialDropId=$spatialDropId, timezone=$timezone, featuredStatus=$featuredStatus, audience=$audience, audienceCatalogId=$audienceCatalogId, dropKind=$dropKind, depositBps=$depositBps, shipBy=$shipBy, balanceNetDays=$balanceNetDays, listingCount=$listingCount, catalogName=$catalogName, reservations=$reservations]';
+  String toString() => 'ListWholesaleDropsItem[id=$id, name=$name, createdAt=$createdAt, updatedAt=$updatedAt, description=$description, status=$status, releasedAt=$releasedAt, storefrontId=$storefrontId, published=$published, endsAt=$endsAt, supplierName=$supplierName, sellerUserId=$sellerUserId, format=$format, config=$config, coverImageUrl=$coverImageUrl, platformListingIds=$platformListingIds, dropAt=$dropAt, partnerId=$partnerId, wholesaleUnitCostCents=$wholesaleUnitCostCents, unitsPurchased=$unitsPurchased, poReference=$poReference, retailUnitPriceCents=$retailUnitPriceCents, buyerApiEnabled=$buyerApiEnabled, perCustomerLimit=$perCustomerLimit, previewFrom=$previewFrom, publishedAt=$publishedAt, reviewNote=$reviewNote, reviewedAt=$reviewedAt, placements=$placements, announceAt=$announceAt, countdownAt=$countdownAt, pausedAt=$pausedAt, liveStreamId=$liveStreamId, eventId=$eventId, spatialDropId=$spatialDropId, timezone=$timezone, featuredStatus=$featuredStatus, audience=$audience, audienceCatalogId=$audienceCatalogId, dropKind=$dropKind, depositBps=$depositBps, shipBy=$shipBy, balanceNetDays=$balanceNetDays, listingCount=$listingCount, catalogName=$catalogName, reservations=$reservations]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -268,19 +268,19 @@ class ListWholesaleDropsItem {
     if (releasedAt != null) {
       json[r'releasedAt'] = releasedAt.toUtc().toIso8601String();
     }
-      json[r'published'] = published;
     if (storefrontId != null) {
       json[r'storefrontId'] = storefrontId;
     }
+      json[r'published'] = published;
     if (endsAt != null) {
       json[r'endsAt'] = endsAt.toUtc().toIso8601String();
     }
-    if (eventId != null) {
-      json[r'eventId'] = eventId;
+    if (supplierName != null) {
+      json[r'supplierName'] = supplierName;
     }
+      json[r'sellerUserId'] = sellerUserId;
       json[r'format'] = format;
       json[r'config'] = config;
-      json[r'sellerUserId'] = sellerUserId;
     if (coverImageUrl != null) {
       json[r'coverImageUrl'] = coverImageUrl;
     }
@@ -296,9 +296,6 @@ class ListWholesaleDropsItem {
     }
     if (unitsPurchased != null) {
       json[r'unitsPurchased'] = unitsPurchased;
-    }
-    if (supplierName != null) {
-      json[r'supplierName'] = supplierName;
     }
     if (poReference != null) {
       json[r'poReference'] = poReference;
@@ -334,6 +331,9 @@ class ListWholesaleDropsItem {
     }
     if (liveStreamId != null) {
       json[r'liveStreamId'] = liveStreamId;
+    }
+    if (eventId != null) {
+      json[r'eventId'] = eventId;
     }
     if (spatialDropId != null) {
       json[r'spatialDropId'] = spatialDropId;
@@ -380,13 +380,13 @@ class ListWholesaleDropsItem {
         description: mapValueOfType<String>(json, r'description'),
         status: mapValueOfType<String>(json, r'status'),
         releasedAt: mapDateTime(json, r'releasedAt', ''),
-        published: mapValueOfType<bool>(json, r'published'),
         storefrontId: mapValueOfType<String>(json, r'storefrontId'),
+        published: mapValueOfType<bool>(json, r'published'),
         endsAt: mapDateTime(json, r'endsAt', ''),
-        eventId: mapValueOfType<String>(json, r'eventId'),
+        supplierName: mapValueOfType<String>(json, r'supplierName'),
+        sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
         format: mapValueOfType<String>(json, r'format'),
         config: mapValueOfType<Map<String, Object>>(json, r'config'),
-        sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
         coverImageUrl: mapValueOfType<String>(json, r'coverImageUrl'),
         platformListingIds: json[r'platformListingIds'] is List
           ? (json[r'platformListingIds'] as List).cast<String>()
@@ -399,7 +399,6 @@ class ListWholesaleDropsItem {
         unitsPurchased: json[r'unitsPurchased'] == null
           ? null
           : num.parse(json[r'unitsPurchased'].toString()),
-        supplierName: mapValueOfType<String>(json, r'supplierName'),
         poReference: mapValueOfType<String>(json, r'poReference'),
         retailUnitPriceCents: json[r'retailUnitPriceCents'] == null
           ? null
@@ -419,6 +418,7 @@ class ListWholesaleDropsItem {
         countdownAt: mapDateTime(json, r'countdownAt', ''),
         pausedAt: mapDateTime(json, r'pausedAt', ''),
         liveStreamId: mapValueOfType<String>(json, r'liveStreamId'),
+        eventId: mapValueOfType<String>(json, r'eventId'),
         spatialDropId: mapValueOfType<String>(json, r'spatialDropId'),
         timezone: mapValueOfType<String>(json, r'timezone'),
         featuredStatus: mapValueOfType<String>(json, r'featuredStatus'),

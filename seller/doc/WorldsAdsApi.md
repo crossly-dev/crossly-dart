@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 
 # **getWorldExperienceAd**
-> GetWorldExperienceAdResponse getWorldExperienceAd(experienceId)
+> GetWorldExperienceAdResponse getWorldExperienceAd(experienceId, slots)
 
 The ads for a game's in-world ad surfaces (parts tagged CrosslyAdSurface), for the token's owner: Sponsored Listings labelled \"Ad\", served only to signed-in adults where the game's creator turned ads on, never to its team. A click is POST /api/public/shop/ads/click { token }.
 
@@ -32,9 +32,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsAdsApi();
 final experienceId = experienceId_example; // String | 
+final slots = 8.14; // num | 
 
 try {
-    final result = api_instance.getWorldExperienceAd(experienceId);
+    final result = api_instance.getWorldExperienceAd(experienceId, slots);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsAdsApi->getWorldExperienceAd: $e\n');
@@ -46,6 +47,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **slots** | **num**|  | [optional] 
 
 ### Return type
 
@@ -63,7 +65,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getWorldExperienceAdReport**
-> GetWorldExperienceAdReportResponse getWorldExperienceAdReport(experienceId)
+> GetWorldExperienceAdReportResponse getWorldExperienceAdReport(experienceId, days)
 
 In-game ads over the last N days (default 30, max 90): impressions, clicks, charged clicks, advertiser spend and your earned share, per day.
 
@@ -79,9 +81,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsAdsApi();
 final experienceId = experienceId_example; // String | 
+final days = 8.14; // num | 
 
 try {
-    final result = api_instance.getWorldExperienceAdReport(experienceId);
+    final result = api_instance.getWorldExperienceAdReport(experienceId, days);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsAdsApi->getWorldExperienceAdReport: $e\n');
@@ -93,6 +96,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **days** | **num**|  | [optional] 
 
 ### Return type
 
@@ -157,7 +161,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceAdSetting**
-> GetWorldExperienceAdSettingResponse updateWorldExperienceAdSetting(experienceId)
+> GetWorldExperienceAdSettingResponse updateWorldExperienceAdSetting(experienceId, enabledRequest)
 
 Turn in-game ads on or off for this game. Ads fill the game's ad surfaces (parts tagged CrosslyAdSurface); nothing shows until it has one.
 
@@ -173,9 +177,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsAdsApi();
 final experienceId = experienceId_example; // String | 
+final enabledRequest = EnabledRequest(); // EnabledRequest | 
 
 try {
-    final result = api_instance.updateWorldExperienceAdSetting(experienceId);
+    final result = api_instance.updateWorldExperienceAdSetting(experienceId, enabledRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsAdsApi->updateWorldExperienceAdSetting: $e\n');
@@ -187,6 +192,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **enabledRequest** | **EnabledRequest**|  | [optional] 
 
 ### Return type
 
@@ -198,7 +204,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

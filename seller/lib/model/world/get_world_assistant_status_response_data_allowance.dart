@@ -160,14 +160,14 @@ class GetWorldAssistantStatusResponseDataAllowanceReasonEnum {
 
   String toJson() => value;
 
-  static const monthly = GetWorldAssistantStatusResponseDataAllowanceReasonEnum._(r'monthly');
   static const daily = GetWorldAssistantStatusResponseDataAllowanceReasonEnum._(r'daily');
+  static const monthly = GetWorldAssistantStatusResponseDataAllowanceReasonEnum._(r'monthly');
   static const plan = GetWorldAssistantStatusResponseDataAllowanceReasonEnum._(r'plan');
 
   /// List of all possible values in this [enum][GetWorldAssistantStatusResponseDataAllowanceReasonEnum].
   static const values = <GetWorldAssistantStatusResponseDataAllowanceReasonEnum>[
-    monthly,
     daily,
+    monthly,
     plan,
   ];
 
@@ -200,8 +200,8 @@ class GetWorldAssistantStatusResponseDataAllowanceReasonEnumTypeTransformer {
   GetWorldAssistantStatusResponseDataAllowanceReasonEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'monthly': return GetWorldAssistantStatusResponseDataAllowanceReasonEnum.monthly;
         case r'daily': return GetWorldAssistantStatusResponseDataAllowanceReasonEnum.daily;
+        case r'monthly': return GetWorldAssistantStatusResponseDataAllowanceReasonEnum.monthly;
         case r'plan': return GetWorldAssistantStatusResponseDataAllowanceReasonEnum.plan;
         default:
           if (allowNull == false) {

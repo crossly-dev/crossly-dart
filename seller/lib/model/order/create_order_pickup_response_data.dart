@@ -19,10 +19,10 @@ class CreateOrderPickupResponseData {
     @required this.status,
     @required this.carrier,
     this.confirmation,
+    this.instructions,
     this.orderIds = const [],
     @required this.minTime,
     @required this.maxTime,
-    this.instructions,
     @required this.shippoPickupId,
     @required this.pickupDate,
     this.confirmedStart,
@@ -42,13 +42,13 @@ class CreateOrderPickupResponseData {
 
   String confirmation;
 
+  String instructions;
+
   List<String> orderIds;
 
   String minTime;
 
   String maxTime;
-
-  String instructions;
 
   String shippoPickupId;
 
@@ -68,10 +68,10 @@ class CreateOrderPickupResponseData {
      other.status == status &&
      other.carrier == carrier &&
      other.confirmation == confirmation &&
+     other.instructions == instructions &&
      other.orderIds == orderIds &&
      other.minTime == minTime &&
      other.maxTime == maxTime &&
-     other.instructions == instructions &&
      other.shippoPickupId == shippoPickupId &&
      other.pickupDate == pickupDate &&
      other.confirmedStart == confirmedStart &&
@@ -87,10 +87,10 @@ class CreateOrderPickupResponseData {
     (status == null ? 0 : status.hashCode) +
     (carrier == null ? 0 : carrier.hashCode) +
     (confirmation == null ? 0 : confirmation.hashCode) +
+    (instructions == null ? 0 : instructions.hashCode) +
     (orderIds == null ? 0 : orderIds.hashCode) +
     (minTime == null ? 0 : minTime.hashCode) +
     (maxTime == null ? 0 : maxTime.hashCode) +
-    (instructions == null ? 0 : instructions.hashCode) +
     (shippoPickupId == null ? 0 : shippoPickupId.hashCode) +
     (pickupDate == null ? 0 : pickupDate.hashCode) +
     (confirmedStart == null ? 0 : confirmedStart.hashCode) +
@@ -98,7 +98,7 @@ class CreateOrderPickupResponseData {
     (warnings == null ? 0 : warnings.hashCode);
 
   @override
-  String toString() => 'CreateOrderPickupResponseData[id=$id, createdAt=$createdAt, userId=$userId, status=$status, carrier=$carrier, confirmation=$confirmation, orderIds=$orderIds, minTime=$minTime, maxTime=$maxTime, instructions=$instructions, shippoPickupId=$shippoPickupId, pickupDate=$pickupDate, confirmedStart=$confirmedStart, confirmedEnd=$confirmedEnd, warnings=$warnings]';
+  String toString() => 'CreateOrderPickupResponseData[id=$id, createdAt=$createdAt, userId=$userId, status=$status, carrier=$carrier, confirmation=$confirmation, instructions=$instructions, orderIds=$orderIds, minTime=$minTime, maxTime=$maxTime, shippoPickupId=$shippoPickupId, pickupDate=$pickupDate, confirmedStart=$confirmedStart, confirmedEnd=$confirmedEnd, warnings=$warnings]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -110,12 +110,12 @@ class CreateOrderPickupResponseData {
     if (confirmation != null) {
       json[r'confirmation'] = confirmation;
     }
-      json[r'orderIds'] = orderIds;
-      json[r'minTime'] = minTime;
-      json[r'maxTime'] = maxTime;
     if (instructions != null) {
       json[r'instructions'] = instructions;
     }
+      json[r'orderIds'] = orderIds;
+      json[r'minTime'] = minTime;
+      json[r'maxTime'] = maxTime;
       json[r'shippoPickupId'] = shippoPickupId;
       json[r'pickupDate'] = pickupDate;
     if (confirmedStart != null) {
@@ -141,12 +141,12 @@ class CreateOrderPickupResponseData {
         status: mapValueOfType<String>(json, r'status'),
         carrier: mapValueOfType<String>(json, r'carrier'),
         confirmation: mapValueOfType<String>(json, r'confirmation'),
+        instructions: mapValueOfType<String>(json, r'instructions'),
         orderIds: json[r'orderIds'] is List
           ? (json[r'orderIds'] as List).cast<String>()
           : null,
         minTime: mapValueOfType<String>(json, r'minTime'),
         maxTime: mapValueOfType<String>(json, r'maxTime'),
-        instructions: mapValueOfType<String>(json, r'instructions'),
         shippoPickupId: mapValueOfType<String>(json, r'shippoPickupId'),
         pickupDate: mapValueOfType<String>(json, r'pickupDate'),
         confirmedStart: mapDateTime(json, r'confirmedStart', ''),

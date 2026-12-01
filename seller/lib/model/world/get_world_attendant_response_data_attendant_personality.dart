@@ -119,16 +119,16 @@ class GetWorldAttendantResponseDataAttendantPersonalityToneEnum {
   String toJson() => value;
 
   static const friendly = GetWorldAttendantResponseDataAttendantPersonalityToneEnum._(r'friendly');
-  static const formal = GetWorldAttendantResponseDataAttendantPersonalityToneEnum._(r'formal');
   static const playful = GetWorldAttendantResponseDataAttendantPersonalityToneEnum._(r'playful');
+  static const formal = GetWorldAttendantResponseDataAttendantPersonalityToneEnum._(r'formal');
   static const expert = GetWorldAttendantResponseDataAttendantPersonalityToneEnum._(r'expert');
   static const calm = GetWorldAttendantResponseDataAttendantPersonalityToneEnum._(r'calm');
 
   /// List of all possible values in this [enum][GetWorldAttendantResponseDataAttendantPersonalityToneEnum].
   static const values = <GetWorldAttendantResponseDataAttendantPersonalityToneEnum>[
     friendly,
-    formal,
     playful,
+    formal,
     expert,
     calm,
   ];
@@ -163,8 +163,8 @@ class GetWorldAttendantResponseDataAttendantPersonalityToneEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'friendly': return GetWorldAttendantResponseDataAttendantPersonalityToneEnum.friendly;
-        case r'formal': return GetWorldAttendantResponseDataAttendantPersonalityToneEnum.formal;
         case r'playful': return GetWorldAttendantResponseDataAttendantPersonalityToneEnum.playful;
+        case r'formal': return GetWorldAttendantResponseDataAttendantPersonalityToneEnum.formal;
         case r'expert': return GetWorldAttendantResponseDataAttendantPersonalityToneEnum.expert;
         case r'calm': return GetWorldAttendantResponseDataAttendantPersonalityToneEnum.calm;
         default:

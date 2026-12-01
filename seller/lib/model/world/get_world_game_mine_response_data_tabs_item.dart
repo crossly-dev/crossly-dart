@@ -30,6 +30,7 @@ class GetWorldGameMineResponseDataTabsItem {
   static const rewards = GetWorldGameMineResponseDataTabsItem._(r'rewards');
   static const access = GetWorldGameMineResponseDataTabsItem._(r'access');
   static const places = GetWorldGameMineResponseDataTabsItem._(r'places');
+  static const localization = GetWorldGameMineResponseDataTabsItem._(r'localization');
   static const versions = GetWorldGameMineResponseDataTabsItem._(r'versions');
   static const assets = GetWorldGameMineResponseDataTabsItem._(r'assets');
   static const safety = GetWorldGameMineResponseDataTabsItem._(r'safety');
@@ -47,6 +48,7 @@ class GetWorldGameMineResponseDataTabsItem {
     rewards,
     access,
     places,
+    localization,
     versions,
     assets,
     safety,
@@ -92,6 +94,7 @@ class GetWorldGameMineResponseDataTabsItemTypeTransformer {
         case r'rewards': return GetWorldGameMineResponseDataTabsItem.rewards;
         case r'access': return GetWorldGameMineResponseDataTabsItem.access;
         case r'places': return GetWorldGameMineResponseDataTabsItem.places;
+        case r'localization': return GetWorldGameMineResponseDataTabsItem.localization;
         case r'versions': return GetWorldGameMineResponseDataTabsItem.versions;
         case r'assets': return GetWorldGameMineResponseDataTabsItem.assets;
         case r'safety': return GetWorldGameMineResponseDataTabsItem.safety;

@@ -19,19 +19,28 @@ class InboxApi {
   /// AI reply suggestion for a conversation.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createInboxAiSuggestWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateInboxAiSuggestRequest] createInboxAiSuggestRequest (required):
+  Future<Response> createInboxAiSuggestWithHttpInfo(CreateInboxAiSuggestRequest createInboxAiSuggestRequest,) async {
+    // Verify required params are set.
+    if (createInboxAiSuggestRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createInboxAiSuggestRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/inbox/ai-suggest';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createInboxAiSuggestRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -47,8 +56,12 @@ class InboxApi {
   }
 
   /// AI reply suggestion for a conversation.
-  Future<CreateInboxAiSuggestResponse> createInboxAiSuggest() async {
-    final response = await createInboxAiSuggestWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateInboxAiSuggestRequest] createInboxAiSuggestRequest (required):
+  Future<CreateInboxAiSuggestResponse> createInboxAiSuggest(CreateInboxAiSuggestRequest createInboxAiSuggestRequest,) async {
+    final response = await createInboxAiSuggestWithHttpInfo(createInboxAiSuggestRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -65,19 +78,28 @@ class InboxApi {
   /// Create a canned response (added to the end of the list).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createInboxCannedResponseWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateInboxCannedResponseRequest] createInboxCannedResponseRequest (required):
+  Future<Response> createInboxCannedResponseWithHttpInfo(CreateInboxCannedResponseRequest createInboxCannedResponseRequest,) async {
+    // Verify required params are set.
+    if (createInboxCannedResponseRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createInboxCannedResponseRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/inbox/canned-responses';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createInboxCannedResponseRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -93,8 +115,12 @@ class InboxApi {
   }
 
   /// Create a canned response (added to the end of the list).
-  Future<CreateInboxCannedResponseResponse> createInboxCannedResponse() async {
-    final response = await createInboxCannedResponseWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateInboxCannedResponseRequest] createInboxCannedResponseRequest (required):
+  Future<CreateInboxCannedResponseResponse> createInboxCannedResponse(CreateInboxCannedResponseRequest createInboxCannedResponseRequest,) async {
+    final response = await createInboxCannedResponseWithHttpInfo(createInboxCannedResponseRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -108,22 +134,31 @@ class InboxApi {
     return Future<CreateInboxCannedResponseResponse>.value();
   }
 
-  /// Bulk mark read / mark unread / soft-delete conversations.
+  /// Bulk mark read / mark unread / soft-delete / assign / unassign / snooze / unsnooze conversations.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createInboxConversationBulkWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateInboxConversationBulkRequest] createInboxConversationBulkRequest (required):
+  Future<Response> createInboxConversationBulkWithHttpInfo(CreateInboxConversationBulkRequest createInboxConversationBulkRequest,) async {
+    // Verify required params are set.
+    if (createInboxConversationBulkRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createInboxConversationBulkRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/inbox/conversations/bulk';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createInboxConversationBulkRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -138,9 +173,13 @@ class InboxApi {
     );
   }
 
-  /// Bulk mark read / mark unread / soft-delete conversations.
-  Future<CreateInboxConversationBulkResponse> createInboxConversationBulk() async {
-    final response = await createInboxConversationBulkWithHttpInfo();
+  /// Bulk mark read / mark unread / soft-delete / assign / unassign / snooze / unsnooze conversations.
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateInboxConversationBulkRequest] createInboxConversationBulkRequest (required):
+  Future<CreateInboxConversationBulkResponse> createInboxConversationBulk(CreateInboxConversationBulkRequest createInboxConversationBulkRequest,) async {
+    final response = await createInboxConversationBulkWithHttpInfo(createInboxConversationBulkRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -157,19 +196,28 @@ class InboxApi {
   /// AI reply suggestion for multiple conversations — draft or send.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createInboxConversationBulkAiRespondWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateInboxConversationBulkAiRespondRequest] createInboxConversationBulkAiRespondRequest (required):
+  Future<Response> createInboxConversationBulkAiRespondWithHttpInfo(CreateInboxConversationBulkAiRespondRequest createInboxConversationBulkAiRespondRequest,) async {
+    // Verify required params are set.
+    if (createInboxConversationBulkAiRespondRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createInboxConversationBulkAiRespondRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/inbox/conversations/bulk-ai-respond';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createInboxConversationBulkAiRespondRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -185,8 +233,12 @@ class InboxApi {
   }
 
   /// AI reply suggestion for multiple conversations — draft or send.
-  Future<CreateInboxConversationBulkAiRespondResponse> createInboxConversationBulkAiRespond() async {
-    final response = await createInboxConversationBulkAiRespondWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateInboxConversationBulkAiRespondRequest] createInboxConversationBulkAiRespondRequest (required):
+  Future<CreateInboxConversationBulkAiRespondResponse> createInboxConversationBulkAiRespond(CreateInboxConversationBulkAiRespondRequest createInboxConversationBulkAiRespondRequest,) async {
+    final response = await createInboxConversationBulkAiRespondWithHttpInfo(createInboxConversationBulkAiRespondRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -207,10 +259,15 @@ class InboxApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createInboxConversationOfferActionWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateInboxConversationOfferActionRequest] createInboxConversationOfferActionRequest (required):
+  Future<Response> createInboxConversationOfferActionWithHttpInfo(String id, CreateInboxConversationOfferActionRequest createInboxConversationOfferActionRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createInboxConversationOfferActionRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createInboxConversationOfferActionRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -218,14 +275,14 @@ class InboxApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createInboxConversationOfferActionRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -245,8 +302,10 @@ class InboxApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<UpdateInboxConversationResponse> createInboxConversationOfferAction(String id,) async {
-    final response = await createInboxConversationOfferActionWithHttpInfo(id,);
+  ///
+  /// * [CreateInboxConversationOfferActionRequest] createInboxConversationOfferActionRequest (required):
+  Future<UpdateInboxConversationResponse> createInboxConversationOfferAction(String id, CreateInboxConversationOfferActionRequest createInboxConversationOfferActionRequest,) async {
+    final response = await createInboxConversationOfferActionWithHttpInfo(id, createInboxConversationOfferActionRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -327,10 +386,15 @@ class InboxApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createInboxOfferWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateInboxOfferRequest] createInboxOfferRequest (required):
+  Future<Response> createInboxOfferWithHttpInfo(String id, CreateInboxOfferRequest createInboxOfferRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createInboxOfferRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createInboxOfferRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -338,14 +402,14 @@ class InboxApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createInboxOfferRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -365,8 +429,10 @@ class InboxApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateInboxOfferResponse> createInboxOffer(String id,) async {
-    final response = await createInboxOfferWithHttpInfo(id,);
+  ///
+  /// * [CreateInboxOfferRequest] createInboxOfferRequest (required):
+  Future<CreateInboxOfferResponse> createInboxOffer(String id, CreateInboxOfferRequest createInboxOfferRequest,) async {
+    final response = await createInboxOfferWithHttpInfo(id, createInboxOfferRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -387,10 +453,15 @@ class InboxApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createInboxReplyWithHttpInfo(String id,) async {
+  ///
+  /// * [BodyRequest] bodyRequest (required):
+  Future<Response> createInboxReplyWithHttpInfo(String id, BodyRequest bodyRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (bodyRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: bodyRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -398,14 +469,14 @@ class InboxApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = bodyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -425,8 +496,10 @@ class InboxApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateInboxReplyResponse> createInboxReply(String id,) async {
-    final response = await createInboxReplyWithHttpInfo(id,);
+  ///
+  /// * [BodyRequest] bodyRequest (required):
+  Future<CreateInboxReplyResponse> createInboxReply(String id, BodyRequest bodyRequest,) async {
+    final response = await createInboxReplyWithHttpInfo(id, bodyRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -514,10 +587,15 @@ class InboxApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVideoRequestAnswerWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVideoRequestAnswerRequest] createVideoRequestAnswerRequest (required):
+  Future<Response> createVideoRequestAnswerWithHttpInfo(String id, CreateVideoRequestAnswerRequest createVideoRequestAnswerRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createVideoRequestAnswerRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createVideoRequestAnswerRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -525,14 +603,14 @@ class InboxApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVideoRequestAnswerRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -552,8 +630,10 @@ class InboxApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateVideoRequestAnswerResponse> createVideoRequestAnswer(String id,) async {
-    final response = await createVideoRequestAnswerWithHttpInfo(id,);
+  ///
+  /// * [CreateVideoRequestAnswerRequest] createVideoRequestAnswerRequest (required):
+  Future<CreateVideoRequestAnswerResponse> createVideoRequestAnswer(String id, CreateVideoRequestAnswerRequest createVideoRequestAnswerRequest,) async {
+    final response = await createVideoRequestAnswerWithHttpInfo(id, createVideoRequestAnswerRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -574,7 +654,9 @@ class InboxApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVideoRequestDeclineWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVideoRequestDeclineRequest] createVideoRequestDeclineRequest:
+  Future<Response> createVideoRequestDeclineWithHttpInfo(String id, { CreateVideoRequestDeclineRequest createVideoRequestDeclineRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -585,14 +667,14 @@ class InboxApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVideoRequestDeclineRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -612,8 +694,10 @@ class InboxApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateVideoRequestAnswerResponse> createVideoRequestDecline(String id,) async {
-    final response = await createVideoRequestDeclineWithHttpInfo(id,);
+  ///
+  /// * [CreateVideoRequestDeclineRequest] createVideoRequestDeclineRequest:
+  Future<CreateVideoRequestAnswerResponse> createVideoRequestDecline(String id, { CreateVideoRequestDeclineRequest createVideoRequestDeclineRequest, }) async {
+    final response = await createVideoRequestDeclineWithHttpInfo(id,  createVideoRequestDeclineRequest: createVideoRequestDeclineRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -630,19 +714,28 @@ class InboxApi {
   /// A presigned upload for a video answer: PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then answer with publicUrl.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createVideoRequestUploadUrlWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateFundingInvoiceFileRequest] createFundingInvoiceFileRequest (required):
+  Future<Response> createVideoRequestUploadUrlWithHttpInfo(CreateFundingInvoiceFileRequest createFundingInvoiceFileRequest,) async {
+    // Verify required params are set.
+    if (createFundingInvoiceFileRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createFundingInvoiceFileRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/video-requests/upload-url';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createFundingInvoiceFileRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -658,8 +751,12 @@ class InboxApi {
   }
 
   /// A presigned upload for a video answer: PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then answer with publicUrl.
-  Future<CreateVideoRequestUploadUrlResponse> createVideoRequestUploadUrl() async {
-    final response = await createVideoRequestUploadUrlWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateFundingInvoiceFileRequest] createFundingInvoiceFileRequest (required):
+  Future<CreateVideoRequestUploadUrlResponse> createVideoRequestUploadUrl(CreateFundingInvoiceFileRequest createFundingInvoiceFileRequest,) async {
+    final response = await createVideoRequestUploadUrlWithHttpInfo(createFundingInvoiceFileRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -783,6 +880,52 @@ class InboxApi {
     
     }
     return Future<GetInboxResponse>.value();
+  }
+
+  /// Who a conversation can be assigned to: the account owner and every active teammate.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> getInboxAssigneeWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/inbox/assignees';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Who a conversation can be assigned to: the account owner and every active teammate.
+  Future<GetInboxAssigneeResponse> getInboxAssignee() async {
+    final response = await getInboxAssigneeWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetInboxAssigneeResponse',) as GetInboxAssigneeResponse;
+    
+    }
+    return Future<GetInboxAssigneeResponse>.value();
   }
 
   /// List canned responses in the seller's order.
@@ -983,7 +1126,53 @@ class InboxApi {
     return Future<GetInboxCountResponse>.value();
   }
 
-  /// List conversations. `filter` narrows to the rows GET /v1/inbox/counts counts.
+  /// Inbox settings: the needs-reply SLA thresholds (warnHours, breachHours) and the auto-assign rules.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> getInboxSettingWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/inbox/settings';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Inbox settings: the needs-reply SLA thresholds (warnHours, breachHours) and the auto-assign rules.
+  Future<GetInboxSettingResponse> getInboxSetting() async {
+    final response = await getInboxSettingWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetInboxSettingResponse',) as GetInboxSettingResponse;
+    
+    }
+    return Future<GetInboxSettingResponse>.value();
+  }
+
+  /// List conversations. `filter` narrows to the rows GET /v1/inbox/counts counts; `assignee` (me | none | a user id) and `snoozed` to the team-triage views. Each row carries assigneeUserId, snoozedUntil and firstUnansweredAt (the needs-reply clock).
   ///
   /// Note: This method returns the HTTP [Response].
   ///
@@ -995,7 +1184,13 @@ class InboxApi {
   ///
   /// * [String] filter:
   ///   unread | needs_reply (services/inbox/attention.ts). Omit for all.
-  Future<Response> listInboxWithHttpInfo({ int page, int limit, String filter, }) async {
+  ///
+  /// * [String] assignee:
+  ///   me (the caller) | none (unassigned) | a user id.
+  ///
+  /// * [bool] snoozed:
+  ///   true = only threads snoozed until later. Otherwise snoozed threads are left out until they wake.
+  Future<Response> listInboxWithHttpInfo({ int page, int limit, String filter, String assignee, bool snoozed, }) async {
     // Verify required params are set.
 
     // ignore: prefer_const_declarations
@@ -1017,6 +1212,12 @@ class InboxApi {
     if (filter != null) {
       queryParams.addAll(_convertParametersForCollectionFormat('', 'filter', filter));
     }
+    if (assignee != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'assignee', assignee));
+    }
+    if (snoozed != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'snoozed', snoozed));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -1034,7 +1235,7 @@ class InboxApi {
     );
   }
 
-  /// List conversations. `filter` narrows to the rows GET /v1/inbox/counts counts.
+  /// List conversations. `filter` narrows to the rows GET /v1/inbox/counts counts; `assignee` (me | none | a user id) and `snoozed` to the team-triage views. Each row carries assigneeUserId, snoozedUntil and firstUnansweredAt (the needs-reply clock).
   ///
   /// Parameters:
   ///
@@ -1044,8 +1245,14 @@ class InboxApi {
   ///
   /// * [String] filter:
   ///   unread | needs_reply (services/inbox/attention.ts). Omit for all.
-  Future<ListInboxResponse> listInbox({ int page, int limit, String filter, }) async {
-    final response = await listInboxWithHttpInfo( page: page, limit: limit, filter: filter, );
+  ///
+  /// * [String] assignee:
+  ///   me (the caller) | none (unassigned) | a user id.
+  ///
+  /// * [bool] snoozed:
+  ///   true = only threads snoozed until later. Otherwise snoozed threads are left out until they wake.
+  Future<ListInboxResponse> listInbox({ int page, int limit, String filter, String assignee, bool snoozed, }) async {
+    final response = await listInboxWithHttpInfo( page: page, limit: limit, filter: filter, assignee: assignee, snoozed: snoozed, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1062,7 +1269,13 @@ class InboxApi {
   /// Buyers asking for a video of your items. status: open (default), answered, declined or all.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listVideoRequestsWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] status:
+  Future<Response> listVideoRequestsWithHttpInfo({ String status, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/video-requests';
 
@@ -1072,6 +1285,10 @@ class InboxApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (status != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -1090,8 +1307,12 @@ class InboxApi {
   }
 
   /// Buyers asking for a video of your items. status: open (default), answered, declined or all.
-  Future<ListVideoRequestsResponse> listVideoRequests() async {
-    final response = await listVideoRequestsWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] status:
+  Future<ListVideoRequestsResponse> listVideoRequests({ String status, }) async {
+    final response = await listVideoRequestsWithHttpInfo( status: status, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1112,10 +1333,15 @@ class InboxApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateInboxCannedResponseWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateInboxCannedResponseRequest] updateInboxCannedResponseRequest (required):
+  Future<Response> updateInboxCannedResponseWithHttpInfo(String id, UpdateInboxCannedResponseRequest updateInboxCannedResponseRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updateInboxCannedResponseRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateInboxCannedResponseRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -1123,14 +1349,14 @@ class InboxApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateInboxCannedResponseRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1150,8 +1376,10 @@ class InboxApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateInboxCannedResponseResponse> updateInboxCannedResponse(String id,) async {
-    final response = await updateInboxCannedResponseWithHttpInfo(id,);
+  ///
+  /// * [UpdateInboxCannedResponseRequest] updateInboxCannedResponseRequest (required):
+  Future<CreateInboxCannedResponseResponse> updateInboxCannedResponse(String id, UpdateInboxCannedResponseRequest updateInboxCannedResponseRequest,) async {
+    final response = await updateInboxCannedResponseWithHttpInfo(id, updateInboxCannedResponseRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1228,17 +1456,22 @@ class InboxApi {
     return Future<GetInboxCannedResponseResponse>.value();
   }
 
-  /// Mark read / change status / close conversation.
+  /// Mark read / change status / close a conversation; assign it (assigneeUserId: the owner or an active teammate, null = unassign) or snooze it (snoozedUntil ISO, null = bring it back).
   ///
   /// Note: This method returns the HTTP [Response].
   ///
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateInboxConversationWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateInboxConversationRequest] updateInboxConversationRequest (required):
+  Future<Response> updateInboxConversationWithHttpInfo(String id, UpdateInboxConversationRequest updateInboxConversationRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updateInboxConversationRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateInboxConversationRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -1246,14 +1479,14 @@ class InboxApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateInboxConversationRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1268,13 +1501,15 @@ class InboxApi {
     );
   }
 
-  /// Mark read / change status / close conversation.
+  /// Mark read / change status / close a conversation; assign it (assigneeUserId: the owner or an active teammate, null = unassign) or snooze it (snoozedUntil ISO, null = bring it back).
   ///
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<UpdateInboxConversationResponse> updateInboxConversation(String id,) async {
-    final response = await updateInboxConversationWithHttpInfo(id,);
+  ///
+  /// * [UpdateInboxConversationRequest] updateInboxConversationRequest (required):
+  Future<UpdateInboxConversationResponse> updateInboxConversation(String id, UpdateInboxConversationRequest updateInboxConversationRequest,) async {
+    final response = await updateInboxConversationWithHttpInfo(id, updateInboxConversationRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1286,5 +1521,64 @@ class InboxApi {
     
     }
     return Future<UpdateInboxConversationResponse>.value();
+  }
+
+  /// Save the inbox settings: slaWarnHours / slaBreachHours (1-720, red at or after amber) and autoAssignRules (each names a platform and/or a label and an assigneeUserId on the team). Fields left out keep their value.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateInboxSettingRequest] updateInboxSettingRequest (required):
+  Future<Response> updateInboxSettingWithHttpInfo(UpdateInboxSettingRequest updateInboxSettingRequest,) async {
+    // Verify required params are set.
+    if (updateInboxSettingRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateInboxSettingRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/inbox/settings';
+
+    // ignore: prefer_final_locals
+    Object postBody = updateInboxSettingRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PUT',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Save the inbox settings: slaWarnHours / slaBreachHours (1-720, red at or after amber) and autoAssignRules (each names a platform and/or a label and an assigneeUserId on the team). Fields left out keep their value.
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateInboxSettingRequest] updateInboxSettingRequest (required):
+  Future<GetInboxSettingResponse> updateInboxSetting(UpdateInboxSettingRequest updateInboxSettingRequest,) async {
+    final response = await updateInboxSettingWithHttpInfo(updateInboxSettingRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetInboxSettingResponse',) as GetInboxSettingResponse;
+    
+    }
+    return Future<GetInboxSettingResponse>.value();
   }
 }

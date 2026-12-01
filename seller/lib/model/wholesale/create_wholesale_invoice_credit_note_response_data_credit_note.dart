@@ -16,14 +16,14 @@ class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote {
     this.number,
     @required this.id,
     @required this.createdAt,
-    @required this.invoiceId,
-    @required this.buyerUserId,
-    this.reason,
     @required this.kind,
-    @required this.amountCents,
-    @required this.sellerUserId,
+    @required this.invoiceId,
     this.note,
     this.createdByUserId,
+    @required this.sellerUserId,
+    @required this.amountCents,
+    @required this.buyerUserId,
+    this.reason,
   });
 
   String number;
@@ -32,35 +32,35 @@ class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote {
 
   DateTime createdAt;
 
-  String invoiceId;
-
-  String buyerUserId;
-
-  String reason;
-
   String kind;
 
-  num amountCents;
-
-  String sellerUserId;
+  String invoiceId;
 
   String note;
 
   String createdByUserId;
+
+  String sellerUserId;
+
+  num amountCents;
+
+  String buyerUserId;
+
+  String reason;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWholesaleInvoiceCreditNoteResponseDataCreditNote &&
      other.number == number &&
      other.id == id &&
      other.createdAt == createdAt &&
-     other.invoiceId == invoiceId &&
-     other.buyerUserId == buyerUserId &&
-     other.reason == reason &&
      other.kind == kind &&
-     other.amountCents == amountCents &&
-     other.sellerUserId == sellerUserId &&
+     other.invoiceId == invoiceId &&
      other.note == note &&
-     other.createdByUserId == createdByUserId;
+     other.createdByUserId == createdByUserId &&
+     other.sellerUserId == sellerUserId &&
+     other.amountCents == amountCents &&
+     other.buyerUserId == buyerUserId &&
+     other.reason == reason;
 
   @override
   int get hashCode =>
@@ -68,17 +68,17 @@ class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote {
     (number == null ? 0 : number.hashCode) +
     (id == null ? 0 : id.hashCode) +
     (createdAt == null ? 0 : createdAt.hashCode) +
-    (invoiceId == null ? 0 : invoiceId.hashCode) +
-    (buyerUserId == null ? 0 : buyerUserId.hashCode) +
-    (reason == null ? 0 : reason.hashCode) +
     (kind == null ? 0 : kind.hashCode) +
-    (amountCents == null ? 0 : amountCents.hashCode) +
-    (sellerUserId == null ? 0 : sellerUserId.hashCode) +
+    (invoiceId == null ? 0 : invoiceId.hashCode) +
     (note == null ? 0 : note.hashCode) +
-    (createdByUserId == null ? 0 : createdByUserId.hashCode);
+    (createdByUserId == null ? 0 : createdByUserId.hashCode) +
+    (sellerUserId == null ? 0 : sellerUserId.hashCode) +
+    (amountCents == null ? 0 : amountCents.hashCode) +
+    (buyerUserId == null ? 0 : buyerUserId.hashCode) +
+    (reason == null ? 0 : reason.hashCode);
 
   @override
-  String toString() => 'CreateWholesaleInvoiceCreditNoteResponseDataCreditNote[number=$number, id=$id, createdAt=$createdAt, invoiceId=$invoiceId, buyerUserId=$buyerUserId, reason=$reason, kind=$kind, amountCents=$amountCents, sellerUserId=$sellerUserId, note=$note, createdByUserId=$createdByUserId]';
+  String toString() => 'CreateWholesaleInvoiceCreditNoteResponseDataCreditNote[number=$number, id=$id, createdAt=$createdAt, kind=$kind, invoiceId=$invoiceId, note=$note, createdByUserId=$createdByUserId, sellerUserId=$sellerUserId, amountCents=$amountCents, buyerUserId=$buyerUserId, reason=$reason]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -87,19 +87,19 @@ class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote {
     }
       json[r'id'] = id;
       json[r'createdAt'] = createdAt.toUtc().toIso8601String();
-      json[r'invoiceId'] = invoiceId;
-      json[r'buyerUserId'] = buyerUserId;
-    if (reason != null) {
-      json[r'reason'] = reason;
-    }
       json[r'kind'] = kind;
-      json[r'amountCents'] = amountCents;
-      json[r'sellerUserId'] = sellerUserId;
+      json[r'invoiceId'] = invoiceId;
     if (note != null) {
       json[r'note'] = note;
     }
     if (createdByUserId != null) {
       json[r'createdByUserId'] = createdByUserId;
+    }
+      json[r'sellerUserId'] = sellerUserId;
+      json[r'amountCents'] = amountCents;
+      json[r'buyerUserId'] = buyerUserId;
+    if (reason != null) {
+      json[r'reason'] = reason;
     }
     return json;
   }
@@ -114,16 +114,16 @@ class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote {
         number: mapValueOfType<String>(json, r'number'),
         id: mapValueOfType<String>(json, r'id'),
         createdAt: mapDateTime(json, r'createdAt', ''),
-        invoiceId: mapValueOfType<String>(json, r'invoiceId'),
-        buyerUserId: mapValueOfType<String>(json, r'buyerUserId'),
-        reason: mapValueOfType<String>(json, r'reason'),
         kind: mapValueOfType<String>(json, r'kind'),
+        invoiceId: mapValueOfType<String>(json, r'invoiceId'),
+        note: mapValueOfType<String>(json, r'note'),
+        createdByUserId: mapValueOfType<String>(json, r'createdByUserId'),
+        sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
         amountCents: json[r'amountCents'] == null
           ? null
           : num.parse(json[r'amountCents'].toString()),
-        sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
-        note: mapValueOfType<String>(json, r'note'),
-        createdByUserId: mapValueOfType<String>(json, r'createdByUserId'),
+        buyerUserId: mapValueOfType<String>(json, r'buyerUserId'),
+        reason: mapValueOfType<String>(json, r'reason'),
       );
     }
     return null;

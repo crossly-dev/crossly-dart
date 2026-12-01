@@ -23,6 +23,7 @@ class GetStorefrontOnboardingResponseStorefront {
     @required this.slug,
     @required this.nameAuto,
     this.onboardedAt,
+    this.currency,
   });
 
   String id;
@@ -45,6 +46,8 @@ class GetStorefrontOnboardingResponseStorefront {
 
   DateTime onboardedAt;
 
+  String currency;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetStorefrontOnboardingResponseStorefront &&
      other.id == id &&
@@ -56,7 +59,8 @@ class GetStorefrontOnboardingResponseStorefront {
      other.ownerUserId == ownerUserId &&
      other.slug == slug &&
      other.nameAuto == nameAuto &&
-     other.onboardedAt == onboardedAt;
+     other.onboardedAt == onboardedAt &&
+     other.currency == currency;
 
   @override
   int get hashCode =>
@@ -70,10 +74,11 @@ class GetStorefrontOnboardingResponseStorefront {
     (ownerUserId == null ? 0 : ownerUserId.hashCode) +
     (slug == null ? 0 : slug.hashCode) +
     (nameAuto == null ? 0 : nameAuto.hashCode) +
-    (onboardedAt == null ? 0 : onboardedAt.hashCode);
+    (onboardedAt == null ? 0 : onboardedAt.hashCode) +
+    (currency == null ? 0 : currency.hashCode);
 
   @override
-  String toString() => 'GetStorefrontOnboardingResponseStorefront[id=$id, name=$name, createdAt=$createdAt, updatedAt=$updatedAt, status=$status, isDefault=$isDefault, ownerUserId=$ownerUserId, slug=$slug, nameAuto=$nameAuto, onboardedAt=$onboardedAt]';
+  String toString() => 'GetStorefrontOnboardingResponseStorefront[id=$id, name=$name, createdAt=$createdAt, updatedAt=$updatedAt, status=$status, isDefault=$isDefault, ownerUserId=$ownerUserId, slug=$slug, nameAuto=$nameAuto, onboardedAt=$onboardedAt, currency=$currency]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -88,6 +93,9 @@ class GetStorefrontOnboardingResponseStorefront {
       json[r'nameAuto'] = nameAuto;
     if (onboardedAt != null) {
       json[r'onboardedAt'] = onboardedAt.toUtc().toIso8601String();
+    }
+    if (currency != null) {
+      json[r'currency'] = currency;
     }
     return json;
   }
@@ -109,6 +117,7 @@ class GetStorefrontOnboardingResponseStorefront {
         slug: mapValueOfType<String>(json, r'slug'),
         nameAuto: mapValueOfType<bool>(json, r'nameAuto'),
         onboardedAt: mapDateTime(json, r'onboardedAt', ''),
+        currency: mapValueOfType<String>(json, r'currency'),
       );
     }
     return null;

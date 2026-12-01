@@ -344,8 +344,8 @@ class GetWorldPlazaResponseDataFeaturedGenreEnum {
 
   static const shopping = GetWorldPlazaResponseDataFeaturedGenreEnum._(r'shopping');
   static const other = GetWorldPlazaResponseDataFeaturedGenreEnum._(r'other');
-  static const strategy = GetWorldPlazaResponseDataFeaturedGenreEnum._(r'strategy');
   static const social = GetWorldPlazaResponseDataFeaturedGenreEnum._(r'social');
+  static const strategy = GetWorldPlazaResponseDataFeaturedGenreEnum._(r'strategy');
   static const hangout = GetWorldPlazaResponseDataFeaturedGenreEnum._(r'hangout');
   static const simulation = GetWorldPlazaResponseDataFeaturedGenreEnum._(r'simulation');
   static const obby = GetWorldPlazaResponseDataFeaturedGenreEnum._(r'obby');
@@ -359,8 +359,8 @@ class GetWorldPlazaResponseDataFeaturedGenreEnum {
   static const values = <GetWorldPlazaResponseDataFeaturedGenreEnum>[
     shopping,
     other,
-    strategy,
     social,
+    strategy,
     hangout,
     simulation,
     obby,
@@ -402,8 +402,8 @@ class GetWorldPlazaResponseDataFeaturedGenreEnumTypeTransformer {
       switch (data.toString()) {
         case r'shopping': return GetWorldPlazaResponseDataFeaturedGenreEnum.shopping;
         case r'other': return GetWorldPlazaResponseDataFeaturedGenreEnum.other;
-        case r'strategy': return GetWorldPlazaResponseDataFeaturedGenreEnum.strategy;
         case r'social': return GetWorldPlazaResponseDataFeaturedGenreEnum.social;
+        case r'strategy': return GetWorldPlazaResponseDataFeaturedGenreEnum.strategy;
         case r'hangout': return GetWorldPlazaResponseDataFeaturedGenreEnum.hangout;
         case r'simulation': return GetWorldPlazaResponseDataFeaturedGenreEnum.simulation;
         case r'obby': return GetWorldPlazaResponseDataFeaturedGenreEnum.obby;

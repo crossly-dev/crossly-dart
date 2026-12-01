@@ -126,10 +126,10 @@ class UpdateShowroom2ResponseResultsOpEnum {
 
   String toJson() => value;
 
-  static const move = UpdateShowroom2ResponseResultsOpEnum._(r'move');
-  static const remove = UpdateShowroom2ResponseResultsOpEnum._(r'remove');
   static const sort = UpdateShowroom2ResponseResultsOpEnum._(r'sort');
   static const fill = UpdateShowroom2ResponseResultsOpEnum._(r'fill');
+  static const move = UpdateShowroom2ResponseResultsOpEnum._(r'move');
+  static const remove = UpdateShowroom2ResponseResultsOpEnum._(r'remove');
   static const place = UpdateShowroom2ResponseResultsOpEnum._(r'place');
   static const clear = UpdateShowroom2ResponseResultsOpEnum._(r'clear');
   static const addFixture = UpdateShowroom2ResponseResultsOpEnum._(r'add_fixture');
@@ -140,10 +140,10 @@ class UpdateShowroom2ResponseResultsOpEnum {
 
   /// List of all possible values in this [enum][UpdateShowroom2ResponseResultsOpEnum].
   static const values = <UpdateShowroom2ResponseResultsOpEnum>[
-    move,
-    remove,
     sort,
     fill,
+    move,
+    remove,
     place,
     clear,
     addFixture,
@@ -182,10 +182,10 @@ class UpdateShowroom2ResponseResultsOpEnumTypeTransformer {
   UpdateShowroom2ResponseResultsOpEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'move': return UpdateShowroom2ResponseResultsOpEnum.move;
-        case r'remove': return UpdateShowroom2ResponseResultsOpEnum.remove;
         case r'sort': return UpdateShowroom2ResponseResultsOpEnum.sort;
         case r'fill': return UpdateShowroom2ResponseResultsOpEnum.fill;
+        case r'move': return UpdateShowroom2ResponseResultsOpEnum.move;
+        case r'remove': return UpdateShowroom2ResponseResultsOpEnum.remove;
         case r'place': return UpdateShowroom2ResponseResultsOpEnum.place;
         case r'clear': return UpdateShowroom2ResponseResultsOpEnum.clear;
         case r'add_fixture': return UpdateShowroom2ResponseResultsOpEnum.addFixture;

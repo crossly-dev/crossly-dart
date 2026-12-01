@@ -18,10 +18,11 @@ class GetReturnResponse {
     @required this.userId,
     @required this.status,
     this.notes,
+    this.assigneeMemberId,
     this.refundAmount,
     @required this.orderId,
-    this.reason,
     this.receivedAt,
+    this.reason,
     this.restockedToInventoryItemId,
     @required this.requestedAt,
     this.inspectedAt,
@@ -30,6 +31,16 @@ class GetReturnResponse {
     @required this.identityCheck,
     this.restockedAt,
     this.disputeCaseId,
+    this.reasonCode,
+    this.restockingFeeCents,
+    @required this.refundOnReceipt,
+    this.refundIssuedAt,
+    this.returnLabelId,
+    this.returnLabelUrl,
+    this.returnTrackingNumber,
+    this.returnCarrier,
+    this.returnLabelCostCents,
+    this.returnLabelPurchasedAt,
   });
 
   String id;
@@ -42,13 +53,15 @@ class GetReturnResponse {
 
   String notes;
 
+  String assigneeMemberId;
+
   String refundAmount;
 
   String orderId;
 
-  String reason;
-
   DateTime receivedAt;
+
+  String reason;
 
   String restockedToInventoryItemId;
 
@@ -66,6 +79,26 @@ class GetReturnResponse {
 
   String disputeCaseId;
 
+  String reasonCode;
+
+  num restockingFeeCents;
+
+  bool refundOnReceipt;
+
+  DateTime refundIssuedAt;
+
+  String returnLabelId;
+
+  String returnLabelUrl;
+
+  String returnTrackingNumber;
+
+  String returnCarrier;
+
+  num returnLabelCostCents;
+
+  DateTime returnLabelPurchasedAt;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetReturnResponse &&
      other.id == id &&
@@ -73,10 +106,11 @@ class GetReturnResponse {
      other.userId == userId &&
      other.status == status &&
      other.notes == notes &&
+     other.assigneeMemberId == assigneeMemberId &&
      other.refundAmount == refundAmount &&
      other.orderId == orderId &&
-     other.reason == reason &&
      other.receivedAt == receivedAt &&
+     other.reason == reason &&
      other.restockedToInventoryItemId == restockedToInventoryItemId &&
      other.requestedAt == requestedAt &&
      other.inspectedAt == inspectedAt &&
@@ -84,7 +118,17 @@ class GetReturnResponse {
      other.inspectedIdentifier == inspectedIdentifier &&
      other.identityCheck == identityCheck &&
      other.restockedAt == restockedAt &&
-     other.disputeCaseId == disputeCaseId;
+     other.disputeCaseId == disputeCaseId &&
+     other.reasonCode == reasonCode &&
+     other.restockingFeeCents == restockingFeeCents &&
+     other.refundOnReceipt == refundOnReceipt &&
+     other.refundIssuedAt == refundIssuedAt &&
+     other.returnLabelId == returnLabelId &&
+     other.returnLabelUrl == returnLabelUrl &&
+     other.returnTrackingNumber == returnTrackingNumber &&
+     other.returnCarrier == returnCarrier &&
+     other.returnLabelCostCents == returnLabelCostCents &&
+     other.returnLabelPurchasedAt == returnLabelPurchasedAt;
 
   @override
   int get hashCode =>
@@ -94,10 +138,11 @@ class GetReturnResponse {
     (userId == null ? 0 : userId.hashCode) +
     (status == null ? 0 : status.hashCode) +
     (notes == null ? 0 : notes.hashCode) +
+    (assigneeMemberId == null ? 0 : assigneeMemberId.hashCode) +
     (refundAmount == null ? 0 : refundAmount.hashCode) +
     (orderId == null ? 0 : orderId.hashCode) +
-    (reason == null ? 0 : reason.hashCode) +
     (receivedAt == null ? 0 : receivedAt.hashCode) +
+    (reason == null ? 0 : reason.hashCode) +
     (restockedToInventoryItemId == null ? 0 : restockedToInventoryItemId.hashCode) +
     (requestedAt == null ? 0 : requestedAt.hashCode) +
     (inspectedAt == null ? 0 : inspectedAt.hashCode) +
@@ -105,10 +150,20 @@ class GetReturnResponse {
     (inspectedIdentifier == null ? 0 : inspectedIdentifier.hashCode) +
     (identityCheck == null ? 0 : identityCheck.hashCode) +
     (restockedAt == null ? 0 : restockedAt.hashCode) +
-    (disputeCaseId == null ? 0 : disputeCaseId.hashCode);
+    (disputeCaseId == null ? 0 : disputeCaseId.hashCode) +
+    (reasonCode == null ? 0 : reasonCode.hashCode) +
+    (restockingFeeCents == null ? 0 : restockingFeeCents.hashCode) +
+    (refundOnReceipt == null ? 0 : refundOnReceipt.hashCode) +
+    (refundIssuedAt == null ? 0 : refundIssuedAt.hashCode) +
+    (returnLabelId == null ? 0 : returnLabelId.hashCode) +
+    (returnLabelUrl == null ? 0 : returnLabelUrl.hashCode) +
+    (returnTrackingNumber == null ? 0 : returnTrackingNumber.hashCode) +
+    (returnCarrier == null ? 0 : returnCarrier.hashCode) +
+    (returnLabelCostCents == null ? 0 : returnLabelCostCents.hashCode) +
+    (returnLabelPurchasedAt == null ? 0 : returnLabelPurchasedAt.hashCode);
 
   @override
-  String toString() => 'GetReturnResponse[id=$id, createdAt=$createdAt, userId=$userId, status=$status, notes=$notes, refundAmount=$refundAmount, orderId=$orderId, reason=$reason, receivedAt=$receivedAt, restockedToInventoryItemId=$restockedToInventoryItemId, requestedAt=$requestedAt, inspectedAt=$inspectedAt, inspectedUnitId=$inspectedUnitId, inspectedIdentifier=$inspectedIdentifier, identityCheck=$identityCheck, restockedAt=$restockedAt, disputeCaseId=$disputeCaseId]';
+  String toString() => 'GetReturnResponse[id=$id, createdAt=$createdAt, userId=$userId, status=$status, notes=$notes, assigneeMemberId=$assigneeMemberId, refundAmount=$refundAmount, orderId=$orderId, receivedAt=$receivedAt, reason=$reason, restockedToInventoryItemId=$restockedToInventoryItemId, requestedAt=$requestedAt, inspectedAt=$inspectedAt, inspectedUnitId=$inspectedUnitId, inspectedIdentifier=$inspectedIdentifier, identityCheck=$identityCheck, restockedAt=$restockedAt, disputeCaseId=$disputeCaseId, reasonCode=$reasonCode, restockingFeeCents=$restockingFeeCents, refundOnReceipt=$refundOnReceipt, refundIssuedAt=$refundIssuedAt, returnLabelId=$returnLabelId, returnLabelUrl=$returnLabelUrl, returnTrackingNumber=$returnTrackingNumber, returnCarrier=$returnCarrier, returnLabelCostCents=$returnLabelCostCents, returnLabelPurchasedAt=$returnLabelPurchasedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -119,15 +174,18 @@ class GetReturnResponse {
     if (notes != null) {
       json[r'notes'] = notes;
     }
+    if (assigneeMemberId != null) {
+      json[r'assigneeMemberId'] = assigneeMemberId;
+    }
     if (refundAmount != null) {
       json[r'refundAmount'] = refundAmount;
     }
       json[r'orderId'] = orderId;
-    if (reason != null) {
-      json[r'reason'] = reason;
-    }
     if (receivedAt != null) {
       json[r'receivedAt'] = receivedAt.toUtc().toIso8601String();
+    }
+    if (reason != null) {
+      json[r'reason'] = reason;
     }
     if (restockedToInventoryItemId != null) {
       json[r'restockedToInventoryItemId'] = restockedToInventoryItemId;
@@ -149,6 +207,34 @@ class GetReturnResponse {
     if (disputeCaseId != null) {
       json[r'disputeCaseId'] = disputeCaseId;
     }
+    if (reasonCode != null) {
+      json[r'reasonCode'] = reasonCode;
+    }
+    if (restockingFeeCents != null) {
+      json[r'restockingFeeCents'] = restockingFeeCents;
+    }
+      json[r'refundOnReceipt'] = refundOnReceipt;
+    if (refundIssuedAt != null) {
+      json[r'refundIssuedAt'] = refundIssuedAt.toUtc().toIso8601String();
+    }
+    if (returnLabelId != null) {
+      json[r'returnLabelId'] = returnLabelId;
+    }
+    if (returnLabelUrl != null) {
+      json[r'returnLabelUrl'] = returnLabelUrl;
+    }
+    if (returnTrackingNumber != null) {
+      json[r'returnTrackingNumber'] = returnTrackingNumber;
+    }
+    if (returnCarrier != null) {
+      json[r'returnCarrier'] = returnCarrier;
+    }
+    if (returnLabelCostCents != null) {
+      json[r'returnLabelCostCents'] = returnLabelCostCents;
+    }
+    if (returnLabelPurchasedAt != null) {
+      json[r'returnLabelPurchasedAt'] = returnLabelPurchasedAt.toUtc().toIso8601String();
+    }
     return json;
   }
 
@@ -164,10 +250,11 @@ class GetReturnResponse {
         userId: mapValueOfType<String>(json, r'userId'),
         status: mapValueOfType<String>(json, r'status'),
         notes: mapValueOfType<String>(json, r'notes'),
+        assigneeMemberId: mapValueOfType<String>(json, r'assigneeMemberId'),
         refundAmount: mapValueOfType<String>(json, r'refundAmount'),
         orderId: mapValueOfType<String>(json, r'orderId'),
-        reason: mapValueOfType<String>(json, r'reason'),
         receivedAt: mapDateTime(json, r'receivedAt', ''),
+        reason: mapValueOfType<String>(json, r'reason'),
         restockedToInventoryItemId: mapValueOfType<String>(json, r'restockedToInventoryItemId'),
         requestedAt: mapDateTime(json, r'requestedAt', ''),
         inspectedAt: mapDateTime(json, r'inspectedAt', ''),
@@ -176,6 +263,20 @@ class GetReturnResponse {
         identityCheck: mapValueOfType<String>(json, r'identityCheck'),
         restockedAt: mapDateTime(json, r'restockedAt', ''),
         disputeCaseId: mapValueOfType<String>(json, r'disputeCaseId'),
+        reasonCode: mapValueOfType<String>(json, r'reasonCode'),
+        restockingFeeCents: json[r'restockingFeeCents'] == null
+          ? null
+          : num.parse(json[r'restockingFeeCents'].toString()),
+        refundOnReceipt: mapValueOfType<bool>(json, r'refundOnReceipt'),
+        refundIssuedAt: mapDateTime(json, r'refundIssuedAt', ''),
+        returnLabelId: mapValueOfType<String>(json, r'returnLabelId'),
+        returnLabelUrl: mapValueOfType<String>(json, r'returnLabelUrl'),
+        returnTrackingNumber: mapValueOfType<String>(json, r'returnTrackingNumber'),
+        returnCarrier: mapValueOfType<String>(json, r'returnCarrier'),
+        returnLabelCostCents: json[r'returnLabelCostCents'] == null
+          ? null
+          : num.parse(json[r'returnLabelCostCents'].toString()),
+        returnLabelPurchasedAt: mapDateTime(json, r'returnLabelPurchasedAt', ''),
       );
     }
     return null;

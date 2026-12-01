@@ -20,6 +20,11 @@ class ListStorefrontTeamAccessItem {
     @required this.ownerUserId,
     this.storefrontId,
     @required this.memberUserId,
+    this.spendingCapCents,
+    this.updatedByUserId,
+    this.limits = const {},
+    this.roleId,
+    this.overrides = const [],
   });
 
   String id;
@@ -36,6 +41,16 @@ class ListStorefrontTeamAccessItem {
 
   String memberUserId;
 
+  num spendingCapCents;
+
+  String updatedByUserId;
+
+  Map<String, Object> limits;
+
+  String roleId;
+
+  List<String> overrides;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListStorefrontTeamAccessItem &&
      other.id == id &&
@@ -44,7 +59,12 @@ class ListStorefrontTeamAccessItem {
      other.scopes == scopes &&
      other.ownerUserId == ownerUserId &&
      other.storefrontId == storefrontId &&
-     other.memberUserId == memberUserId;
+     other.memberUserId == memberUserId &&
+     other.spendingCapCents == spendingCapCents &&
+     other.updatedByUserId == updatedByUserId &&
+     other.limits == limits &&
+     other.roleId == roleId &&
+     other.overrides == overrides;
 
   @override
   int get hashCode =>
@@ -55,10 +75,15 @@ class ListStorefrontTeamAccessItem {
     (scopes == null ? 0 : scopes.hashCode) +
     (ownerUserId == null ? 0 : ownerUserId.hashCode) +
     (storefrontId == null ? 0 : storefrontId.hashCode) +
-    (memberUserId == null ? 0 : memberUserId.hashCode);
+    (memberUserId == null ? 0 : memberUserId.hashCode) +
+    (spendingCapCents == null ? 0 : spendingCapCents.hashCode) +
+    (updatedByUserId == null ? 0 : updatedByUserId.hashCode) +
+    (limits == null ? 0 : limits.hashCode) +
+    (roleId == null ? 0 : roleId.hashCode) +
+    (overrides == null ? 0 : overrides.hashCode);
 
   @override
-  String toString() => 'ListStorefrontTeamAccessItem[id=$id, createdAt=$createdAt, revokedAt=$revokedAt, scopes=$scopes, ownerUserId=$ownerUserId, storefrontId=$storefrontId, memberUserId=$memberUserId]';
+  String toString() => 'ListStorefrontTeamAccessItem[id=$id, createdAt=$createdAt, revokedAt=$revokedAt, scopes=$scopes, ownerUserId=$ownerUserId, storefrontId=$storefrontId, memberUserId=$memberUserId, spendingCapCents=$spendingCapCents, updatedByUserId=$updatedByUserId, limits=$limits, roleId=$roleId, overrides=$overrides]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -73,6 +98,17 @@ class ListStorefrontTeamAccessItem {
       json[r'storefrontId'] = storefrontId;
     }
       json[r'memberUserId'] = memberUserId;
+    if (spendingCapCents != null) {
+      json[r'spendingCapCents'] = spendingCapCents;
+    }
+    if (updatedByUserId != null) {
+      json[r'updatedByUserId'] = updatedByUserId;
+    }
+      json[r'limits'] = limits;
+    if (roleId != null) {
+      json[r'roleId'] = roleId;
+    }
+      json[r'overrides'] = overrides;
     return json;
   }
 
@@ -92,6 +128,15 @@ class ListStorefrontTeamAccessItem {
         ownerUserId: mapValueOfType<String>(json, r'ownerUserId'),
         storefrontId: mapValueOfType<String>(json, r'storefrontId'),
         memberUserId: mapValueOfType<String>(json, r'memberUserId'),
+        spendingCapCents: json[r'spendingCapCents'] == null
+          ? null
+          : num.parse(json[r'spendingCapCents'].toString()),
+        updatedByUserId: mapValueOfType<String>(json, r'updatedByUserId'),
+        limits: mapValueOfType<Map<String, Object>>(json, r'limits'),
+        roleId: mapValueOfType<String>(json, r'roleId'),
+        overrides: json[r'overrides'] is List
+          ? (json[r'overrides'] as List).cast<String>()
+          : null,
       );
     }
     return null;

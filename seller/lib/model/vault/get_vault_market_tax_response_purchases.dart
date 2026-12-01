@@ -132,6 +132,7 @@ class GetVaultMarketTaxResponsePurchasesHowEnum {
   static const buy = GetVaultMarketTaxResponsePurchasesHowEnum._(r'buy');
   static const sell = GetVaultMarketTaxResponsePurchasesHowEnum._(r'sell');
   static const pack = GetVaultMarketTaxResponsePurchasesHowEnum._(r'pack');
+  static const donate = GetVaultMarketTaxResponsePurchasesHowEnum._(r'donate');
   static const giftIn = GetVaultMarketTaxResponsePurchasesHowEnum._(r'gift_in');
   static const swapIn = GetVaultMarketTaxResponsePurchasesHowEnum._(r'swap_in');
   static const loanReturn = GetVaultMarketTaxResponsePurchasesHowEnum._(r'loan_return');
@@ -141,7 +142,6 @@ class GetVaultMarketTaxResponsePurchasesHowEnum {
   static const loanCash = GetVaultMarketTaxResponsePurchasesHowEnum._(r'loan_cash');
   static const buyback = GetVaultMarketTaxResponsePurchasesHowEnum._(r'buyback');
   static const giftOut = GetVaultMarketTaxResponsePurchasesHowEnum._(r'gift_out');
-  static const donate = GetVaultMarketTaxResponsePurchasesHowEnum._(r'donate');
   static const lentOut = GetVaultMarketTaxResponsePurchasesHowEnum._(r'lent_out');
   static const otherOut = GetVaultMarketTaxResponsePurchasesHowEnum._(r'other_out');
 
@@ -150,6 +150,7 @@ class GetVaultMarketTaxResponsePurchasesHowEnum {
     buy,
     sell,
     pack,
+    donate,
     giftIn,
     swapIn,
     loanReturn,
@@ -159,7 +160,6 @@ class GetVaultMarketTaxResponsePurchasesHowEnum {
     loanCash,
     buyback,
     giftOut,
-    donate,
     lentOut,
     otherOut,
   ];
@@ -196,6 +196,7 @@ class GetVaultMarketTaxResponsePurchasesHowEnumTypeTransformer {
         case r'buy': return GetVaultMarketTaxResponsePurchasesHowEnum.buy;
         case r'sell': return GetVaultMarketTaxResponsePurchasesHowEnum.sell;
         case r'pack': return GetVaultMarketTaxResponsePurchasesHowEnum.pack;
+        case r'donate': return GetVaultMarketTaxResponsePurchasesHowEnum.donate;
         case r'gift_in': return GetVaultMarketTaxResponsePurchasesHowEnum.giftIn;
         case r'swap_in': return GetVaultMarketTaxResponsePurchasesHowEnum.swapIn;
         case r'loan_return': return GetVaultMarketTaxResponsePurchasesHowEnum.loanReturn;
@@ -205,7 +206,6 @@ class GetVaultMarketTaxResponsePurchasesHowEnumTypeTransformer {
         case r'loan_cash': return GetVaultMarketTaxResponsePurchasesHowEnum.loanCash;
         case r'buyback': return GetVaultMarketTaxResponsePurchasesHowEnum.buyback;
         case r'gift_out': return GetVaultMarketTaxResponsePurchasesHowEnum.giftOut;
-        case r'donate': return GetVaultMarketTaxResponsePurchasesHowEnum.donate;
         case r'lent_out': return GetVaultMarketTaxResponsePurchasesHowEnum.lentOut;
         case r'other_out': return GetVaultMarketTaxResponsePurchasesHowEnum.otherOut;
         default:

@@ -27,6 +27,10 @@ class GetBookExpenseResponseDataRows {
     this.recurring,
     this.recurringUntil,
     @required this.source_,
+    this.sourceRef,
+    @required this.sourceLabel,
+    @required this.crossly,
+    this.possibleDuplicateOf,
     this.createdAt,
     this.updatedAt,
   });
@@ -59,6 +63,17 @@ class GetBookExpenseResponseDataRows {
 
   String source_;
 
+  /// The charge it came from (a billing charge, an interest movement, a grading order); null for manual rows.
+  String sourceRef;
+
+  /// Where it came from in words (\"Crossly ads\", \"Entered by you\").
+  String sourceLabel;
+
+  /// Posted by Crossly for its own charge (audit4 D4): read-only, shown with a Crossly badge.
+  bool crossly;
+
+  CreateBookExpenseResponseDataPossibleDuplicateOf possibleDuplicateOf;
+
   String createdAt;
 
   String updatedAt;
@@ -79,6 +94,10 @@ class GetBookExpenseResponseDataRows {
      other.recurring == recurring &&
      other.recurringUntil == recurringUntil &&
      other.source_ == source_ &&
+     other.sourceRef == sourceRef &&
+     other.sourceLabel == sourceLabel &&
+     other.crossly == crossly &&
+     other.possibleDuplicateOf == possibleDuplicateOf &&
      other.createdAt == createdAt &&
      other.updatedAt == updatedAt;
 
@@ -99,11 +118,15 @@ class GetBookExpenseResponseDataRows {
     (recurring == null ? 0 : recurring.hashCode) +
     (recurringUntil == null ? 0 : recurringUntil.hashCode) +
     (source_ == null ? 0 : source_.hashCode) +
+    (sourceRef == null ? 0 : sourceRef.hashCode) +
+    (sourceLabel == null ? 0 : sourceLabel.hashCode) +
+    (crossly == null ? 0 : crossly.hashCode) +
+    (possibleDuplicateOf == null ? 0 : possibleDuplicateOf.hashCode) +
     (createdAt == null ? 0 : createdAt.hashCode) +
     (updatedAt == null ? 0 : updatedAt.hashCode);
 
   @override
-  String toString() => 'GetBookExpenseResponseDataRows[occurrences=$occurrences, amountInRangeCents=$amountInRangeCents, id=$id, date=$date, amountCents=$amountCents, category=$category, categoryLabel=$categoryLabel, scheduleCLine=$scheduleCLine, vendor=$vendor, description=$description, receiptUrl=$receiptUrl, recurring=$recurring, recurringUntil=$recurringUntil, source_=$source_, createdAt=$createdAt, updatedAt=$updatedAt]';
+  String toString() => 'GetBookExpenseResponseDataRows[occurrences=$occurrences, amountInRangeCents=$amountInRangeCents, id=$id, date=$date, amountCents=$amountCents, category=$category, categoryLabel=$categoryLabel, scheduleCLine=$scheduleCLine, vendor=$vendor, description=$description, receiptUrl=$receiptUrl, recurring=$recurring, recurringUntil=$recurringUntil, source_=$source_, sourceRef=$sourceRef, sourceLabel=$sourceLabel, crossly=$crossly, possibleDuplicateOf=$possibleDuplicateOf, createdAt=$createdAt, updatedAt=$updatedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -131,6 +154,14 @@ class GetBookExpenseResponseDataRows {
       json[r'recurringUntil'] = recurringUntil;
     }
       json[r'source'] = source_;
+    if (sourceRef != null) {
+      json[r'sourceRef'] = sourceRef;
+    }
+      json[r'sourceLabel'] = sourceLabel;
+      json[r'crossly'] = crossly;
+    if (possibleDuplicateOf != null) {
+      json[r'possibleDuplicateOf'] = possibleDuplicateOf;
+    }
     if (createdAt != null) {
       json[r'createdAt'] = createdAt;
     }
@@ -167,6 +198,10 @@ class GetBookExpenseResponseDataRows {
         recurring: GetBookExpenseResponseDataRowsRecurringEnum.fromJson(json[r'recurring']),
         recurringUntil: mapValueOfType<String>(json, r'recurringUntil'),
         source_: mapValueOfType<String>(json, r'source'),
+        sourceRef: mapValueOfType<String>(json, r'sourceRef'),
+        sourceLabel: mapValueOfType<String>(json, r'sourceLabel'),
+        crossly: mapValueOfType<bool>(json, r'crossly'),
+        possibleDuplicateOf: CreateBookExpenseResponseDataPossibleDuplicateOf.fromJson(json[r'possibleDuplicateOf']),
         createdAt: mapValueOfType<String>(json, r'createdAt'),
         updatedAt: mapValueOfType<String>(json, r'updatedAt'),
       );

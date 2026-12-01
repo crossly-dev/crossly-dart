@@ -15,11 +15,12 @@ class GetVaultMarketPositionResponseAuctionsItem {
   GetVaultMarketPositionResponseAuctionsItem({
     @required this.id,
     @required this.status,
+    @required this.kind,
     @required this.endsAt,
     @required this.reason,
     @required this.startedAt,
-    @required this.kind,
     this.priceCents,
+    this.checkedAt,
     this.tradeId,
     this.bidId,
     this.askId,
@@ -27,12 +28,13 @@ class GetVaultMarketPositionResponseAuctionsItem {
     @required this.positionId,
     this.markCents,
     this.settledAt,
-    this.checkedAt,
   });
 
   String id;
 
   String status;
+
+  GetVaultMarketPositionResponseAuctionsItemKindEnum kind;
 
   DateTime endsAt;
 
@@ -40,9 +42,9 @@ class GetVaultMarketPositionResponseAuctionsItem {
 
   DateTime startedAt;
 
-  GetVaultMarketPositionResponseAuctionsItemKindEnum kind;
-
   Object priceCents;
+
+  DateTime checkedAt;
 
   String tradeId;
 
@@ -58,57 +60,58 @@ class GetVaultMarketPositionResponseAuctionsItem {
 
   DateTime settledAt;
 
-  DateTime checkedAt;
-
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketPositionResponseAuctionsItem &&
      other.id == id &&
      other.status == status &&
+     other.kind == kind &&
      other.endsAt == endsAt &&
      other.reason == reason &&
      other.startedAt == startedAt &&
-     other.kind == kind &&
      other.priceCents == priceCents &&
+     other.checkedAt == checkedAt &&
      other.tradeId == tradeId &&
      other.bidId == bidId &&
      other.askId == askId &&
      other.vaultItemId == vaultItemId &&
      other.positionId == positionId &&
      other.markCents == markCents &&
-     other.settledAt == settledAt &&
-     other.checkedAt == checkedAt;
+     other.settledAt == settledAt;
 
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
     (id == null ? 0 : id.hashCode) +
     (status == null ? 0 : status.hashCode) +
+    (kind == null ? 0 : kind.hashCode) +
     (endsAt == null ? 0 : endsAt.hashCode) +
     (reason == null ? 0 : reason.hashCode) +
     (startedAt == null ? 0 : startedAt.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
     (priceCents == null ? 0 : priceCents.hashCode) +
+    (checkedAt == null ? 0 : checkedAt.hashCode) +
     (tradeId == null ? 0 : tradeId.hashCode) +
     (bidId == null ? 0 : bidId.hashCode) +
     (askId == null ? 0 : askId.hashCode) +
     (vaultItemId == null ? 0 : vaultItemId.hashCode) +
     (positionId == null ? 0 : positionId.hashCode) +
     (markCents == null ? 0 : markCents.hashCode) +
-    (settledAt == null ? 0 : settledAt.hashCode) +
-    (checkedAt == null ? 0 : checkedAt.hashCode);
+    (settledAt == null ? 0 : settledAt.hashCode);
 
   @override
-  String toString() => 'GetVaultMarketPositionResponseAuctionsItem[id=$id, status=$status, endsAt=$endsAt, reason=$reason, startedAt=$startedAt, kind=$kind, priceCents=$priceCents, tradeId=$tradeId, bidId=$bidId, askId=$askId, vaultItemId=$vaultItemId, positionId=$positionId, markCents=$markCents, settledAt=$settledAt, checkedAt=$checkedAt]';
+  String toString() => 'GetVaultMarketPositionResponseAuctionsItem[id=$id, status=$status, kind=$kind, endsAt=$endsAt, reason=$reason, startedAt=$startedAt, priceCents=$priceCents, checkedAt=$checkedAt, tradeId=$tradeId, bidId=$bidId, askId=$askId, vaultItemId=$vaultItemId, positionId=$positionId, markCents=$markCents, settledAt=$settledAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'id'] = id;
       json[r'status'] = status;
+      json[r'kind'] = kind;
       json[r'endsAt'] = endsAt.toUtc().toIso8601String();
       json[r'reason'] = reason;
       json[r'startedAt'] = startedAt.toUtc().toIso8601String();
-      json[r'kind'] = kind;
       json[r'priceCents'] = priceCents == null ? null : priceCents;
+    if (checkedAt != null) {
+      json[r'checkedAt'] = checkedAt.toUtc().toIso8601String();
+    }
     if (tradeId != null) {
       json[r'tradeId'] = tradeId;
     }
@@ -126,9 +129,6 @@ class GetVaultMarketPositionResponseAuctionsItem {
     if (settledAt != null) {
       json[r'settledAt'] = settledAt.toUtc().toIso8601String();
     }
-    if (checkedAt != null) {
-      json[r'checkedAt'] = checkedAt.toUtc().toIso8601String();
-    }
     return json;
   }
 
@@ -141,11 +141,12 @@ class GetVaultMarketPositionResponseAuctionsItem {
       return GetVaultMarketPositionResponseAuctionsItem(
         id: mapValueOfType<String>(json, r'id'),
         status: mapValueOfType<String>(json, r'status'),
+        kind: GetVaultMarketPositionResponseAuctionsItemKindEnum.fromJson(json[r'kind']),
         endsAt: mapDateTime(json, r'endsAt', ''),
         reason: mapValueOfType<String>(json, r'reason'),
         startedAt: mapDateTime(json, r'startedAt', ''),
-        kind: GetVaultMarketPositionResponseAuctionsItemKindEnum.fromJson(json[r'kind']),
         priceCents: mapValueOfType<Object>(json, r'priceCents'),
+        checkedAt: mapDateTime(json, r'checkedAt', ''),
         tradeId: mapValueOfType<String>(json, r'tradeId'),
         bidId: mapValueOfType<String>(json, r'bidId'),
         askId: mapValueOfType<String>(json, r'askId'),
@@ -153,7 +154,6 @@ class GetVaultMarketPositionResponseAuctionsItem {
         positionId: mapValueOfType<String>(json, r'positionId'),
         markCents: mapValueOfType<Object>(json, r'markCents'),
         settledAt: mapDateTime(json, r'settledAt', ''),
-        checkedAt: mapDateTime(json, r'checkedAt', ''),
       );
     }
     return null;

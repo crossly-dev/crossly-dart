@@ -13,16 +13,16 @@ part of openapi.api;
 class GetVaultMarketFollowSharingResponseExplain {
   /// Returns a new [GetVaultMarketFollowSharingResponseExplain] instance.
   GetVaultMarketFollowSharingResponseExplain({
-    @required this.orders,
     @required this.sales,
+    @required this.orders,
     @required this.leaderboard,
     @required this.deposits,
     @required this.hallLoans,
   });
 
-  String orders;
-
   String sales;
+
+  String orders;
 
   String leaderboard;
 
@@ -32,8 +32,8 @@ class GetVaultMarketFollowSharingResponseExplain {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketFollowSharingResponseExplain &&
-     other.orders == orders &&
      other.sales == sales &&
+     other.orders == orders &&
      other.leaderboard == leaderboard &&
      other.deposits == deposits &&
      other.hallLoans == hallLoans;
@@ -41,19 +41,19 @@ class GetVaultMarketFollowSharingResponseExplain {
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
-    (orders == null ? 0 : orders.hashCode) +
     (sales == null ? 0 : sales.hashCode) +
+    (orders == null ? 0 : orders.hashCode) +
     (leaderboard == null ? 0 : leaderboard.hashCode) +
     (deposits == null ? 0 : deposits.hashCode) +
     (hallLoans == null ? 0 : hallLoans.hashCode);
 
   @override
-  String toString() => 'GetVaultMarketFollowSharingResponseExplain[orders=$orders, sales=$sales, leaderboard=$leaderboard, deposits=$deposits, hallLoans=$hallLoans]';
+  String toString() => 'GetVaultMarketFollowSharingResponseExplain[sales=$sales, orders=$orders, leaderboard=$leaderboard, deposits=$deposits, hallLoans=$hallLoans]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'orders'] = orders;
       json[r'sales'] = sales;
+      json[r'orders'] = orders;
       json[r'leaderboard'] = leaderboard;
       json[r'deposits'] = deposits;
       json[r'hallLoans'] = hallLoans;
@@ -67,8 +67,8 @@ class GetVaultMarketFollowSharingResponseExplain {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return GetVaultMarketFollowSharingResponseExplain(
-        orders: mapValueOfType<String>(json, r'orders'),
         sales: mapValueOfType<String>(json, r'sales'),
+        orders: mapValueOfType<String>(json, r'orders'),
         leaderboard: mapValueOfType<String>(json, r'leaderboard'),
         deposits: mapValueOfType<String>(json, r'deposits'),
         hallLoans: mapValueOfType<String>(json, r'hallLoans'),

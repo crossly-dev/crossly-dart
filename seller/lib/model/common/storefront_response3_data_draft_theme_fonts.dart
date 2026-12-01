@@ -110,35 +110,35 @@ class StorefrontResponse3DataDraftThemeFontsHeadingEnum {
   String toJson() => value;
 
   static const inter = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'inter');
-  static const playfair = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'playfair');
-  static const cormorant = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'cormorant');
-  static const spaceGrotesk = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'space-grotesk');
-  static const archivoBlack = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'archivo-black');
   static const dmSans = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'dm-sans');
   static const manrope = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'manrope');
   static const poppins = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'poppins');
   static const montserrat = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'montserrat');
   static const workSans = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'work-sans');
+  static const spaceGrotesk = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'space-grotesk');
+  static const playfair = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'playfair');
+  static const cormorant = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'cormorant');
   static const fraunces = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'fraunces');
   static const libreBaskerville = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'libre-baskerville');
   static const bebasNeue = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'bebas-neue');
+  static const archivoBlack = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'archivo-black');
   static const jetbrainsMono = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'jetbrains-mono');
 
   /// List of all possible values in this [enum][StorefrontResponse3DataDraftThemeFontsHeadingEnum].
   static const values = <StorefrontResponse3DataDraftThemeFontsHeadingEnum>[
     inter,
-    playfair,
-    cormorant,
-    spaceGrotesk,
-    archivoBlack,
     dmSans,
     manrope,
     poppins,
     montserrat,
     workSans,
+    spaceGrotesk,
+    playfair,
+    cormorant,
     fraunces,
     libreBaskerville,
     bebasNeue,
+    archivoBlack,
     jetbrainsMono,
   ];
 
@@ -172,18 +172,18 @@ class StorefrontResponse3DataDraftThemeFontsHeadingEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'inter': return StorefrontResponse3DataDraftThemeFontsHeadingEnum.inter;
-        case r'playfair': return StorefrontResponse3DataDraftThemeFontsHeadingEnum.playfair;
-        case r'cormorant': return StorefrontResponse3DataDraftThemeFontsHeadingEnum.cormorant;
-        case r'space-grotesk': return StorefrontResponse3DataDraftThemeFontsHeadingEnum.spaceGrotesk;
-        case r'archivo-black': return StorefrontResponse3DataDraftThemeFontsHeadingEnum.archivoBlack;
         case r'dm-sans': return StorefrontResponse3DataDraftThemeFontsHeadingEnum.dmSans;
         case r'manrope': return StorefrontResponse3DataDraftThemeFontsHeadingEnum.manrope;
         case r'poppins': return StorefrontResponse3DataDraftThemeFontsHeadingEnum.poppins;
         case r'montserrat': return StorefrontResponse3DataDraftThemeFontsHeadingEnum.montserrat;
         case r'work-sans': return StorefrontResponse3DataDraftThemeFontsHeadingEnum.workSans;
+        case r'space-grotesk': return StorefrontResponse3DataDraftThemeFontsHeadingEnum.spaceGrotesk;
+        case r'playfair': return StorefrontResponse3DataDraftThemeFontsHeadingEnum.playfair;
+        case r'cormorant': return StorefrontResponse3DataDraftThemeFontsHeadingEnum.cormorant;
         case r'fraunces': return StorefrontResponse3DataDraftThemeFontsHeadingEnum.fraunces;
         case r'libre-baskerville': return StorefrontResponse3DataDraftThemeFontsHeadingEnum.libreBaskerville;
         case r'bebas-neue': return StorefrontResponse3DataDraftThemeFontsHeadingEnum.bebasNeue;
+        case r'archivo-black': return StorefrontResponse3DataDraftThemeFontsHeadingEnum.archivoBlack;
         case r'jetbrains-mono': return StorefrontResponse3DataDraftThemeFontsHeadingEnum.jetbrainsMono;
         default:
           if (allowNull == false) {
@@ -213,35 +213,35 @@ class StorefrontResponse3DataDraftThemeFontsBodyEnum {
   String toJson() => value;
 
   static const inter = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'inter');
-  static const playfair = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'playfair');
-  static const cormorant = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'cormorant');
-  static const spaceGrotesk = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'space-grotesk');
-  static const archivoBlack = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'archivo-black');
   static const dmSans = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'dm-sans');
   static const manrope = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'manrope');
   static const poppins = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'poppins');
   static const montserrat = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'montserrat');
   static const workSans = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'work-sans');
+  static const spaceGrotesk = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'space-grotesk');
+  static const playfair = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'playfair');
+  static const cormorant = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'cormorant');
   static const fraunces = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'fraunces');
   static const libreBaskerville = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'libre-baskerville');
   static const bebasNeue = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'bebas-neue');
+  static const archivoBlack = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'archivo-black');
   static const jetbrainsMono = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'jetbrains-mono');
 
   /// List of all possible values in this [enum][StorefrontResponse3DataDraftThemeFontsBodyEnum].
   static const values = <StorefrontResponse3DataDraftThemeFontsBodyEnum>[
     inter,
-    playfair,
-    cormorant,
-    spaceGrotesk,
-    archivoBlack,
     dmSans,
     manrope,
     poppins,
     montserrat,
     workSans,
+    spaceGrotesk,
+    playfair,
+    cormorant,
     fraunces,
     libreBaskerville,
     bebasNeue,
+    archivoBlack,
     jetbrainsMono,
   ];
 
@@ -275,18 +275,18 @@ class StorefrontResponse3DataDraftThemeFontsBodyEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'inter': return StorefrontResponse3DataDraftThemeFontsBodyEnum.inter;
-        case r'playfair': return StorefrontResponse3DataDraftThemeFontsBodyEnum.playfair;
-        case r'cormorant': return StorefrontResponse3DataDraftThemeFontsBodyEnum.cormorant;
-        case r'space-grotesk': return StorefrontResponse3DataDraftThemeFontsBodyEnum.spaceGrotesk;
-        case r'archivo-black': return StorefrontResponse3DataDraftThemeFontsBodyEnum.archivoBlack;
         case r'dm-sans': return StorefrontResponse3DataDraftThemeFontsBodyEnum.dmSans;
         case r'manrope': return StorefrontResponse3DataDraftThemeFontsBodyEnum.manrope;
         case r'poppins': return StorefrontResponse3DataDraftThemeFontsBodyEnum.poppins;
         case r'montserrat': return StorefrontResponse3DataDraftThemeFontsBodyEnum.montserrat;
         case r'work-sans': return StorefrontResponse3DataDraftThemeFontsBodyEnum.workSans;
+        case r'space-grotesk': return StorefrontResponse3DataDraftThemeFontsBodyEnum.spaceGrotesk;
+        case r'playfair': return StorefrontResponse3DataDraftThemeFontsBodyEnum.playfair;
+        case r'cormorant': return StorefrontResponse3DataDraftThemeFontsBodyEnum.cormorant;
         case r'fraunces': return StorefrontResponse3DataDraftThemeFontsBodyEnum.fraunces;
         case r'libre-baskerville': return StorefrontResponse3DataDraftThemeFontsBodyEnum.libreBaskerville;
         case r'bebas-neue': return StorefrontResponse3DataDraftThemeFontsBodyEnum.bebasNeue;
+        case r'archivo-black': return StorefrontResponse3DataDraftThemeFontsBodyEnum.archivoBlack;
         case r'jetbrains-mono': return StorefrontResponse3DataDraftThemeFontsBodyEnum.jetbrainsMono;
         default:
           if (allowNull == false) {

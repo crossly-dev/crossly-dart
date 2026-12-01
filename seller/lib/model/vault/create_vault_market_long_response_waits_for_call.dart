@@ -110,8 +110,8 @@ class CreateVaultMarketLongResponseWaitsForCallKindEnum {
 
   String toJson() => value;
 
-  static const open = CreateVaultMarketLongResponseWaitsForCallKindEnum._(r'open');
   static const daily = CreateVaultMarketLongResponseWaitsForCallKindEnum._(r'daily');
+  static const open = CreateVaultMarketLongResponseWaitsForCallKindEnum._(r'open');
   static const buyIn = CreateVaultMarketLongResponseWaitsForCallKindEnum._(r'buy_in');
   static const sellOff = CreateVaultMarketLongResponseWaitsForCallKindEnum._(r'sell_off');
   static const reopen = CreateVaultMarketLongResponseWaitsForCallKindEnum._(r'reopen');
@@ -119,8 +119,8 @@ class CreateVaultMarketLongResponseWaitsForCallKindEnum {
 
   /// List of all possible values in this [enum][CreateVaultMarketLongResponseWaitsForCallKindEnum].
   static const values = <CreateVaultMarketLongResponseWaitsForCallKindEnum>[
-    open,
     daily,
+    open,
     buyIn,
     sellOff,
     reopen,
@@ -156,8 +156,8 @@ class CreateVaultMarketLongResponseWaitsForCallKindEnumTypeTransformer {
   CreateVaultMarketLongResponseWaitsForCallKindEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'open': return CreateVaultMarketLongResponseWaitsForCallKindEnum.open;
         case r'daily': return CreateVaultMarketLongResponseWaitsForCallKindEnum.daily;
+        case r'open': return CreateVaultMarketLongResponseWaitsForCallKindEnum.open;
         case r'buy_in': return CreateVaultMarketLongResponseWaitsForCallKindEnum.buyIn;
         case r'sell_off': return CreateVaultMarketLongResponseWaitsForCallKindEnum.sellOff;
         case r'reopen': return CreateVaultMarketLongResponseWaitsForCallKindEnum.reopen;

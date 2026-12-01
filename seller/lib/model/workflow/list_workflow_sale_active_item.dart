@@ -52,7 +52,7 @@ class ListWorkflowSaleActiveItem {
 
   String scope;
 
-  ListWorkflowSaleActiveItemWorkflow workflow;
+  ListDiscountSalesItemWorkflow workflow;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListWorkflowSaleActiveItem &&
@@ -137,7 +137,7 @@ class ListWorkflowSaleActiveItem {
           ? null
           : num.parse(json[r'listingCount'].toString()),
         scope: mapValueOfType<String>(json, r'scope'),
-        workflow: ListWorkflowSaleActiveItemWorkflow.fromJson(json[r'workflow']),
+        workflow: ListDiscountSalesItemWorkflow.fromJson(json[r'workflow']),
       );
     }
     return null;

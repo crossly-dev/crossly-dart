@@ -15,12 +15,12 @@ class ListVaultMarketProEventsItem {
   ListVaultMarketProEventsItem({
     @required this.createdAt,
     @required this.userId,
+    @required this.kind,
     this.quantity,
     @required this.orderId,
-    @required this.kind,
+    this.detail,
     this.priceCents,
     this.tradeId,
-    this.detail,
     @required this.seq,
   });
 
@@ -28,17 +28,17 @@ class ListVaultMarketProEventsItem {
 
   String userId;
 
+  String kind;
+
   num quantity;
 
   String orderId;
 
-  String kind;
+  Map<String, Object> detail;
 
   num priceCents;
 
   String tradeId;
-
-  Map<String, Object> detail;
 
   num seq;
 
@@ -46,12 +46,12 @@ class ListVaultMarketProEventsItem {
   bool operator ==(Object other) => identical(this, other) || other is ListVaultMarketProEventsItem &&
      other.createdAt == createdAt &&
      other.userId == userId &&
+     other.kind == kind &&
      other.quantity == quantity &&
      other.orderId == orderId &&
-     other.kind == kind &&
+     other.detail == detail &&
      other.priceCents == priceCents &&
      other.tradeId == tradeId &&
-     other.detail == detail &&
      other.seq == seq;
 
   @override
@@ -59,34 +59,34 @@ class ListVaultMarketProEventsItem {
   // ignore: unnecessary_parenthesis
     (createdAt == null ? 0 : createdAt.hashCode) +
     (userId == null ? 0 : userId.hashCode) +
+    (kind == null ? 0 : kind.hashCode) +
     (quantity == null ? 0 : quantity.hashCode) +
     (orderId == null ? 0 : orderId.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
+    (detail == null ? 0 : detail.hashCode) +
     (priceCents == null ? 0 : priceCents.hashCode) +
     (tradeId == null ? 0 : tradeId.hashCode) +
-    (detail == null ? 0 : detail.hashCode) +
     (seq == null ? 0 : seq.hashCode);
 
   @override
-  String toString() => 'ListVaultMarketProEventsItem[createdAt=$createdAt, userId=$userId, quantity=$quantity, orderId=$orderId, kind=$kind, priceCents=$priceCents, tradeId=$tradeId, detail=$detail, seq=$seq]';
+  String toString() => 'ListVaultMarketProEventsItem[createdAt=$createdAt, userId=$userId, kind=$kind, quantity=$quantity, orderId=$orderId, detail=$detail, priceCents=$priceCents, tradeId=$tradeId, seq=$seq]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'createdAt'] = createdAt.toUtc().toIso8601String();
       json[r'userId'] = userId;
+      json[r'kind'] = kind;
     if (quantity != null) {
       json[r'quantity'] = quantity;
     }
       json[r'orderId'] = orderId;
-      json[r'kind'] = kind;
+    if (detail != null) {
+      json[r'detail'] = detail;
+    }
     if (priceCents != null) {
       json[r'priceCents'] = priceCents;
     }
     if (tradeId != null) {
       json[r'tradeId'] = tradeId;
-    }
-    if (detail != null) {
-      json[r'detail'] = detail;
     }
       json[r'seq'] = seq;
     return json;
@@ -101,16 +101,16 @@ class ListVaultMarketProEventsItem {
       return ListVaultMarketProEventsItem(
         createdAt: mapDateTime(json, r'createdAt', ''),
         userId: mapValueOfType<String>(json, r'userId'),
+        kind: mapValueOfType<String>(json, r'kind'),
         quantity: json[r'quantity'] == null
           ? null
           : num.parse(json[r'quantity'].toString()),
         orderId: mapValueOfType<String>(json, r'orderId'),
-        kind: mapValueOfType<String>(json, r'kind'),
+        detail: mapValueOfType<Map<String, Object>>(json, r'detail'),
         priceCents: json[r'priceCents'] == null
           ? null
           : num.parse(json[r'priceCents'].toString()),
         tradeId: mapValueOfType<String>(json, r'tradeId'),
-        detail: mapValueOfType<Map<String, Object>>(json, r'detail'),
         seq: json[r'seq'] == null
           ? null
           : num.parse(json[r'seq'].toString()),

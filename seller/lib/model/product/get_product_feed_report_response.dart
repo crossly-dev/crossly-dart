@@ -18,6 +18,8 @@ class GetProductFeedReportResponse {
     @required this.truncated,
     this.items = const [],
     this.sample = const [],
+    @required this.store,
+    @required this.currency,
   });
 
   GetProductFeedReportResponseStats stats;
@@ -29,10 +31,14 @@ class GetProductFeedReportResponse {
   bool truncated;
 
   /// Items with at least one issue (errors first), capped.
-  List<GetProductFeedReportResponseItems> items;
+  List<GetProductFeedIssueResponseItems> items;
 
   /// The first few items exactly as the channel will receive them.
   List<GetProductFeedReportResponseSample> sample;
+
+  GetProductFeedReportResponseStore store;
+
+  GetProductFeedReportResponseCurrency currency;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetProductFeedReportResponse &&
@@ -40,7 +46,9 @@ class GetProductFeedReportResponse {
      other.scanned == scanned &&
      other.truncated == truncated &&
      other.items == items &&
-     other.sample == sample;
+     other.sample == sample &&
+     other.store == store &&
+     other.currency == currency;
 
   @override
   int get hashCode =>
@@ -49,10 +57,12 @@ class GetProductFeedReportResponse {
     (scanned == null ? 0 : scanned.hashCode) +
     (truncated == null ? 0 : truncated.hashCode) +
     (items == null ? 0 : items.hashCode) +
-    (sample == null ? 0 : sample.hashCode);
+    (sample == null ? 0 : sample.hashCode) +
+    (store == null ? 0 : store.hashCode) +
+    (currency == null ? 0 : currency.hashCode);
 
   @override
-  String toString() => 'GetProductFeedReportResponse[stats=$stats, scanned=$scanned, truncated=$truncated, items=$items, sample=$sample]';
+  String toString() => 'GetProductFeedReportResponse[stats=$stats, scanned=$scanned, truncated=$truncated, items=$items, sample=$sample, store=$store, currency=$currency]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -61,6 +71,8 @@ class GetProductFeedReportResponse {
       json[r'truncated'] = truncated;
       json[r'items'] = items;
       json[r'sample'] = sample;
+      json[r'store'] = store;
+      json[r'currency'] = currency;
     return json;
   }
 
@@ -76,8 +88,10 @@ class GetProductFeedReportResponse {
           ? null
           : num.parse(json[r'scanned'].toString()),
         truncated: mapValueOfType<bool>(json, r'truncated'),
-        items: GetProductFeedReportResponseItems.listFromJson(json[r'items']),
+        items: GetProductFeedIssueResponseItems.listFromJson(json[r'items']),
         sample: GetProductFeedReportResponseSample.listFromJson(json[r'sample']),
+        store: GetProductFeedReportResponseStore.fromJson(json[r'store']),
+        currency: GetProductFeedReportResponseCurrency.fromJson(json[r'currency']),
       );
     }
     return null;

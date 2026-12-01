@@ -21,19 +21,28 @@ class DAOApi {
   /// Requires staked CBX above `minProposeWeight`, and one in-flight proposal at a time. The limits bound a denial of ATTENTION rather than of service — attention is the resource a DAO actually runs on. `beneficiaryKind` is a CLOSED set and there is deliberately no stakers, holders, airdrop or distribution option. A proposal whose beneficiaries are the voters would be a self-payment, and a distribution decided by its own recipients is a dividend whatever it is called. The DAO decides WHAT to fund, never WHO gets paid. A `policy` proposal requests no funds and must omit the amount; every other kind must supply one. proposalKind (default spend) raises a Crossly Funding pool proposal instead: pool_allocation (beneficiary funding_pool, an amount), pool_parameter, spend_category or supplier_allowlist (beneficiary policy, with params). A passed pool proposal is applied by the operator; it never pays the voters.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createDaoProposalWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateDaoProposalRequest] createDaoProposalRequest (required):
+  Future<Response> createDaoProposalWithHttpInfo(CreateDaoProposalRequest createDaoProposalRequest,) async {
+    // Verify required params are set.
+    if (createDaoProposalRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createDaoProposalRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/dao/proposals';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createDaoProposalRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -51,8 +60,12 @@ class DAOApi {
   /// Raise a proposal. Starts as a draft.
   ///
   /// Requires staked CBX above `minProposeWeight`, and one in-flight proposal at a time. The limits bound a denial of ATTENTION rather than of service — attention is the resource a DAO actually runs on. `beneficiaryKind` is a CLOSED set and there is deliberately no stakers, holders, airdrop or distribution option. A proposal whose beneficiaries are the voters would be a self-payment, and a distribution decided by its own recipients is a dividend whatever it is called. The DAO decides WHAT to fund, never WHO gets paid. A `policy` proposal requests no funds and must omit the amount; every other kind must supply one. proposalKind (default spend) raises a Crossly Funding pool proposal instead: pool_allocation (beneficiary funding_pool, an amount), pool_parameter, spend_category or supplier_allowlist (beneficiary policy, with params). A passed pool proposal is applied by the operator; it never pays the voters.
-  Future<CreateDaoProposalResponse> createDaoProposal() async {
-    final response = await createDaoProposalWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateDaoProposalRequest] createDaoProposalRequest (required):
+  Future<CreateDaoProposalResponse> createDaoProposal(CreateDaoProposalRequest createDaoProposalRequest,) async {
+    final response = await createDaoProposalWithHttpInfo(createDaoProposalRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -139,10 +152,15 @@ class DAOApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createDaoProposalOpenWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateDaoProposalOpenRequest] createDaoProposalOpenRequest (required):
+  Future<Response> createDaoProposalOpenWithHttpInfo(String id, CreateDaoProposalOpenRequest createDaoProposalOpenRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createDaoProposalOpenRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createDaoProposalOpenRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -150,14 +168,14 @@ class DAOApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createDaoProposalOpenRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -179,8 +197,10 @@ class DAOApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateDaoProposalOpenResponse> createDaoProposalOpen(String id,) async {
-    final response = await createDaoProposalOpenWithHttpInfo(id,);
+  ///
+  /// * [CreateDaoProposalOpenRequest] createDaoProposalOpenRequest (required):
+  Future<CreateDaoProposalOpenResponse> createDaoProposalOpen(String id, CreateDaoProposalOpenRequest createDaoProposalOpenRequest,) async {
+    final response = await createDaoProposalOpenWithHttpInfo(id, createDaoProposalOpenRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -203,10 +223,15 @@ class DAOApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createDaoProposalVetoWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateDaoProposalVetoRequest] createDaoProposalVetoRequest (required):
+  Future<Response> createDaoProposalVetoWithHttpInfo(String id, CreateDaoProposalVetoRequest createDaoProposalVetoRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createDaoProposalVetoRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createDaoProposalVetoRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -214,14 +239,14 @@ class DAOApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createDaoProposalVetoRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -243,8 +268,10 @@ class DAOApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateDaoProposalVetoResponse> createDaoProposalVeto(String id,) async {
-    final response = await createDaoProposalVetoWithHttpInfo(id,);
+  ///
+  /// * [CreateDaoProposalVetoRequest] createDaoProposalVetoRequest (required):
+  Future<CreateDaoProposalVetoResponse> createDaoProposalVeto(String id, CreateDaoProposalVetoRequest createDaoProposalVetoRequest,) async {
+    final response = await createDaoProposalVetoWithHttpInfo(id, createDaoProposalVetoRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -267,10 +294,15 @@ class DAOApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createDaoProposalVoteWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateDaoProposalVoteRequest] createDaoProposalVoteRequest (required):
+  Future<Response> createDaoProposalVoteWithHttpInfo(String id, CreateDaoProposalVoteRequest createDaoProposalVoteRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createDaoProposalVoteRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createDaoProposalVoteRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -278,14 +310,14 @@ class DAOApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createDaoProposalVoteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -307,8 +339,10 @@ class DAOApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateDaoProposalVoteResponse> createDaoProposalVote(String id,) async {
-    final response = await createDaoProposalVoteWithHttpInfo(id,);
+  ///
+  /// * [CreateDaoProposalVoteRequest] createDaoProposalVoteRequest (required):
+  Future<CreateDaoProposalVoteResponse> createDaoProposalVote(String id, CreateDaoProposalVoteRequest createDaoProposalVoteRequest,) async {
+    final response = await createDaoProposalVoteWithHttpInfo(id, createDaoProposalVoteRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -331,7 +365,9 @@ class DAOApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteDaoProposalWithHttpInfo(String id,) async {
+  ///
+  /// * [SubjectIdRequest] subjectIdRequest:
+  Future<Response> deleteDaoProposalWithHttpInfo(String id, { SubjectIdRequest subjectIdRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -342,14 +378,14 @@ class DAOApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = subjectIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -371,8 +407,10 @@ class DAOApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<DeleteDaoProposalResponse> deleteDaoProposal(String id,) async {
-    final response = await deleteDaoProposalWithHttpInfo(id,);
+  ///
+  /// * [SubjectIdRequest] subjectIdRequest:
+  Future<DeleteDaoProposalResponse> deleteDaoProposal(String id, { SubjectIdRequest subjectIdRequest, }) async {
+    final response = await deleteDaoProposalWithHttpInfo(id,  subjectIdRequest: subjectIdRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -450,14 +488,24 @@ class DAOApi {
     return Future<GetDaoProposalTallyResponse>.value();
   }
 
-  /// The proposal queue.
+  /// One holder's participation: votes, voting power over time, share.
   ///
-  /// Staked CBX decides what the events pool funds. Voting power is size x tenure — the same weighting the earn multiplier uses — and it is SNAPSHOTTED when a proposal opens, so staking after seeing one grants no vote on it. `totalVotingPower` is the frozen quorum denominator; recomputing it would let somebody move the bar after votes were cast. Amounts are strings of base units.
+  /// Every vote the subject cast (with the frozen weight it carried), the voting power snapshotted for it at each proposal open (oldest first) with that proposal total, and the latest snapshot share of the total in bps. Amounts are strings of base units. Read-only; the subject must belong to the calling merchant.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listDaoProposalsWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] subjectId (required):
+  Future<Response> getDaoSubjectParticipationWithHttpInfo(String subjectId,) async {
+    // Verify required params are set.
+    if (subjectId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectId');
+    }
+
     // ignore: prefer_const_declarations
-    final path = r'/v1/dao/proposals';
+    final path = r'/v1/dao/subjects/{subjectId}/participation'
+      .replaceAll('{subjectId}', subjectId);
 
     // ignore: prefer_final_locals
     Object postBody;
@@ -482,11 +530,86 @@ class DAOApi {
     );
   }
 
+  /// One holder's participation: votes, voting power over time, share.
+  ///
+  /// Every vote the subject cast (with the frozen weight it carried), the voting power snapshotted for it at each proposal open (oldest first) with that proposal total, and the latest snapshot share of the total in bps. Amounts are strings of base units. Read-only; the subject must belong to the calling merchant.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] subjectId (required):
+  Future<GetDaoSubjectParticipationResponse> getDaoSubjectParticipation(String subjectId,) async {
+    final response = await getDaoSubjectParticipationWithHttpInfo(subjectId,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDaoSubjectParticipationResponse',) as GetDaoSubjectParticipationResponse;
+    
+    }
+    return Future<GetDaoSubjectParticipationResponse>.value();
+  }
+
   /// The proposal queue.
   ///
   /// Staked CBX decides what the events pool funds. Voting power is size x tenure — the same weighting the earn multiplier uses — and it is SNAPSHOTTED when a proposal opens, so staking after seeing one grants no vote on it. `totalVotingPower` is the frozen quorum denominator; recomputing it would let somebody move the bar after votes were cast. Amounts are strings of base units.
-  Future<ListDaoProposalsResponse> listDaoProposals() async {
-    final response = await listDaoProposalsWithHttpInfo();
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] status:
+  ///
+  /// * [num] limit:
+  Future<Response> listDaoProposalsWithHttpInfo({ String status, num limit, }) async {
+    // Verify required params are set.
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/dao/proposals';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (status != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// The proposal queue.
+  ///
+  /// Staked CBX decides what the events pool funds. Voting power is size x tenure — the same weighting the earn multiplier uses — and it is SNAPSHOTTED when a proposal opens, so staking after seeing one grants no vote on it. `totalVotingPower` is the frozen quorum denominator; recomputing it would let somebody move the bar after votes were cast. Amounts are strings of base units.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] status:
+  ///
+  /// * [num] limit:
+  Future<ListDaoProposalsResponse> listDaoProposals({ String status, num limit, }) async {
+    final response = await listDaoProposalsWithHttpInfo( status: status, limit: limit, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

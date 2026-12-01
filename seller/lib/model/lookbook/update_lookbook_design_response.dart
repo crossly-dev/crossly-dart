@@ -16,7 +16,7 @@ class UpdateLookbookDesignResponse {
     @required this.data,
   });
 
-  UpdateLookbookDesignResponseData data;
+  CreateWorldExperienceConfigRollbackRequest data;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateLookbookDesignResponse &&
@@ -43,7 +43,7 @@ class UpdateLookbookDesignResponse {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return UpdateLookbookDesignResponse(
-        data: UpdateLookbookDesignResponseData.fromJson(json[r'data']),
+        data: CreateWorldExperienceConfigRollbackRequest.fromJson(json[r'data']),
       );
     }
     return null;

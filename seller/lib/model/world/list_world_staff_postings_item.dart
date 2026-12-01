@@ -281,13 +281,13 @@ class ListWorldStaffPostingsItemVisibilityEnum {
 
   String toJson() => value;
 
-  static const public = ListWorldStaffPostingsItemVisibilityEnum._(r'public');
   static const private = ListWorldStaffPostingsItemVisibilityEnum._(r'private');
+  static const public = ListWorldStaffPostingsItemVisibilityEnum._(r'public');
 
   /// List of all possible values in this [enum][ListWorldStaffPostingsItemVisibilityEnum].
   static const values = <ListWorldStaffPostingsItemVisibilityEnum>[
-    public,
     private,
+    public,
   ];
 
   static ListWorldStaffPostingsItemVisibilityEnum fromJson(dynamic value) =>
@@ -319,8 +319,8 @@ class ListWorldStaffPostingsItemVisibilityEnumTypeTransformer {
   ListWorldStaffPostingsItemVisibilityEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'public': return ListWorldStaffPostingsItemVisibilityEnum.public;
         case r'private': return ListWorldStaffPostingsItemVisibilityEnum.private;
+        case r'public': return ListWorldStaffPostingsItemVisibilityEnum.public;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

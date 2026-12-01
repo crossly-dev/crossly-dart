@@ -46,7 +46,7 @@ class GetCreatorCollectionResponseDataCreations {
 
   GetCreatorCollectionResponseDataCreationsStatusEnum status;
 
-  NameObject2 collection;
+  NameObject3 collection;
 
   GetCreatorCollectionResponseDataCreationsRailEnum rail;
 
@@ -175,7 +175,7 @@ class GetCreatorCollectionResponseDataCreations {
         id: mapValueOfType<String>(json, r'id'),
         name: mapValueOfType<String>(json, r'name'),
         status: GetCreatorCollectionResponseDataCreationsStatusEnum.fromJson(json[r'status']),
-        collection: NameObject2.fromJson(json[r'collection']),
+        collection: NameObject3.fromJson(json[r'collection']),
         rail: GetCreatorCollectionResponseDataCreationsRailEnum.fromJson(json[r'rail']),
         priceCents: json[r'priceCents'] == null
           ? null
@@ -481,13 +481,13 @@ class GetCreatorCollectionResponseDataCreationsRailEnum {
 
   String toJson() => value;
 
-  static const cosm = GetCreatorCollectionResponseDataCreationsRailEnum._(r'cosm');
   static const cash = GetCreatorCollectionResponseDataCreationsRailEnum._(r'cash');
+  static const cosm = GetCreatorCollectionResponseDataCreationsRailEnum._(r'cosm');
 
   /// List of all possible values in this [enum][GetCreatorCollectionResponseDataCreationsRailEnum].
   static const values = <GetCreatorCollectionResponseDataCreationsRailEnum>[
-    cosm,
     cash,
+    cosm,
   ];
 
   static GetCreatorCollectionResponseDataCreationsRailEnum fromJson(dynamic value) =>
@@ -519,8 +519,8 @@ class GetCreatorCollectionResponseDataCreationsRailEnumTypeTransformer {
   GetCreatorCollectionResponseDataCreationsRailEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'cosm': return GetCreatorCollectionResponseDataCreationsRailEnum.cosm;
         case r'cash': return GetCreatorCollectionResponseDataCreationsRailEnum.cash;
+        case r'cosm': return GetCreatorCollectionResponseDataCreationsRailEnum.cosm;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

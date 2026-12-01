@@ -22,7 +22,7 @@ class CreateWorldHomeGuestbookResponseData {
 
   String id;
 
-  GetHomeResponseGuestbookAuthor author;
+  NameObject author;
 
   String body;
 
@@ -68,7 +68,7 @@ class CreateWorldHomeGuestbookResponseData {
       final json = value.cast<String, dynamic>();
       return CreateWorldHomeGuestbookResponseData(
         id: mapValueOfType<String>(json, r'id'),
-        author: GetHomeResponseGuestbookAuthor.fromJson(json[r'author']),
+        author: NameObject.fromJson(json[r'author']),
         body: mapValueOfType<String>(json, r'body'),
         createdAt: mapValueOfType<String>(json, r'createdAt'),
         mine: mapValueOfType<bool>(json, r'mine'),

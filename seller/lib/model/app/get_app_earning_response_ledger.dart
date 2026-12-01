@@ -20,6 +20,7 @@ class GetAppEarningResponseLedger {
     this.bps,
     @required this.status,
     this.saleId,
+    this.storefrontId,
     @required this.createdAt,
   });
 
@@ -37,6 +38,9 @@ class GetAppEarningResponseLedger {
 
   String saleId;
 
+  /// The store the row belongs to (drizzle/1320); null while the app waits for a store.
+  String storefrontId;
+
   DateTime createdAt;
 
   @override
@@ -48,6 +52,7 @@ class GetAppEarningResponseLedger {
      other.bps == bps &&
      other.status == status &&
      other.saleId == saleId &&
+     other.storefrontId == storefrontId &&
      other.createdAt == createdAt;
 
   @override
@@ -60,10 +65,11 @@ class GetAppEarningResponseLedger {
     (bps == null ? 0 : bps.hashCode) +
     (status == null ? 0 : status.hashCode) +
     (saleId == null ? 0 : saleId.hashCode) +
+    (storefrontId == null ? 0 : storefrontId.hashCode) +
     (createdAt == null ? 0 : createdAt.hashCode);
 
   @override
-  String toString() => 'GetAppEarningResponseLedger[id=$id, kind=$kind, amountCents=$amountCents, basisCents=$basisCents, bps=$bps, status=$status, saleId=$saleId, createdAt=$createdAt]';
+  String toString() => 'GetAppEarningResponseLedger[id=$id, kind=$kind, amountCents=$amountCents, basisCents=$basisCents, bps=$bps, status=$status, saleId=$saleId, storefrontId=$storefrontId, createdAt=$createdAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -79,6 +85,9 @@ class GetAppEarningResponseLedger {
       json[r'status'] = status;
     if (saleId != null) {
       json[r'saleId'] = saleId;
+    }
+    if (storefrontId != null) {
+      json[r'storefrontId'] = storefrontId;
     }
       json[r'createdAt'] = createdAt.toUtc().toIso8601String();
     return json;
@@ -104,6 +113,7 @@ class GetAppEarningResponseLedger {
           : num.parse(json[r'bps'].toString()),
         status: mapValueOfType<String>(json, r'status'),
         saleId: mapValueOfType<String>(json, r'saleId'),
+        storefrontId: mapValueOfType<String>(json, r'storefrontId'),
         createdAt: mapDateTime(json, r'createdAt', ''),
       );
     }

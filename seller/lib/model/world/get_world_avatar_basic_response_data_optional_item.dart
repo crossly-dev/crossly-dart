@@ -24,17 +24,17 @@ class GetWorldAvatarBasicResponseDataOptionalItem {
   String toJson() => value;
 
   static const top = GetWorldAvatarBasicResponseDataOptionalItem._(r'top');
+  static const bottom = GetWorldAvatarBasicResponseDataOptionalItem._(r'bottom');
   static const shoes = GetWorldAvatarBasicResponseDataOptionalItem._(r'shoes');
   static const outer = GetWorldAvatarBasicResponseDataOptionalItem._(r'outer');
-  static const bottom = GetWorldAvatarBasicResponseDataOptionalItem._(r'bottom');
   static const hat = GetWorldAvatarBasicResponseDataOptionalItem._(r'hat');
 
   /// List of all possible values in this [enum][GetWorldAvatarBasicResponseDataOptionalItem].
   static const values = <GetWorldAvatarBasicResponseDataOptionalItem>[
     top,
+    bottom,
     shoes,
     outer,
-    bottom,
     hat,
   ];
 
@@ -68,9 +68,9 @@ class GetWorldAvatarBasicResponseDataOptionalItemTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'top': return GetWorldAvatarBasicResponseDataOptionalItem.top;
+        case r'bottom': return GetWorldAvatarBasicResponseDataOptionalItem.bottom;
         case r'shoes': return GetWorldAvatarBasicResponseDataOptionalItem.shoes;
         case r'outer': return GetWorldAvatarBasicResponseDataOptionalItem.outer;
-        case r'bottom': return GetWorldAvatarBasicResponseDataOptionalItem.bottom;
         case r'hat': return GetWorldAvatarBasicResponseDataOptionalItem.hat;
         default:
           if (allowNull == false) {

@@ -140,14 +140,14 @@ class GetEventPolicyResponseDataRulesScopeEnum {
 
   String toJson() => value;
 
-  static const platform = GetEventPolicyResponseDataRulesScopeEnum._(r'platform');
   static const app = GetEventPolicyResponseDataRulesScopeEnum._(r'app');
+  static const platform = GetEventPolicyResponseDataRulesScopeEnum._(r'platform');
   static const global = GetEventPolicyResponseDataRulesScopeEnum._(r'global');
 
   /// List of all possible values in this [enum][GetEventPolicyResponseDataRulesScopeEnum].
   static const values = <GetEventPolicyResponseDataRulesScopeEnum>[
-    platform,
     app,
+    platform,
     global,
   ];
 
@@ -180,8 +180,8 @@ class GetEventPolicyResponseDataRulesScopeEnumTypeTransformer {
   GetEventPolicyResponseDataRulesScopeEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'platform': return GetEventPolicyResponseDataRulesScopeEnum.platform;
         case r'app': return GetEventPolicyResponseDataRulesScopeEnum.app;
+        case r'platform': return GetEventPolicyResponseDataRulesScopeEnum.platform;
         case r'global': return GetEventPolicyResponseDataRulesScopeEnum.global;
         default:
           if (allowNull == false) {
@@ -304,16 +304,16 @@ class GetEventPolicyResponseDataRulesOwnershipEnum {
 
   String toJson() => value;
 
-  static const imported = GetEventPolicyResponseDataRulesOwnershipEnum._(r'imported');
   static const crossly = GetEventPolicyResponseDataRulesOwnershipEnum._(r'crossly');
+  static const imported = GetEventPolicyResponseDataRulesOwnershipEnum._(r'imported');
   static const otherTool = GetEventPolicyResponseDataRulesOwnershipEnum._(r'other_tool');
   static const appManaged = GetEventPolicyResponseDataRulesOwnershipEnum._(r'app_managed');
   static const untracked = GetEventPolicyResponseDataRulesOwnershipEnum._(r'untracked');
 
   /// List of all possible values in this [enum][GetEventPolicyResponseDataRulesOwnershipEnum].
   static const values = <GetEventPolicyResponseDataRulesOwnershipEnum>[
-    imported,
     crossly,
+    imported,
     otherTool,
     appManaged,
     untracked,
@@ -348,8 +348,8 @@ class GetEventPolicyResponseDataRulesOwnershipEnumTypeTransformer {
   GetEventPolicyResponseDataRulesOwnershipEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'imported': return GetEventPolicyResponseDataRulesOwnershipEnum.imported;
         case r'crossly': return GetEventPolicyResponseDataRulesOwnershipEnum.crossly;
+        case r'imported': return GetEventPolicyResponseDataRulesOwnershipEnum.imported;
         case r'other_tool': return GetEventPolicyResponseDataRulesOwnershipEnum.otherTool;
         case r'app_managed': return GetEventPolicyResponseDataRulesOwnershipEnum.appManaged;
         case r'untracked': return GetEventPolicyResponseDataRulesOwnershipEnum.untracked;
@@ -382,13 +382,13 @@ class GetEventPolicyResponseDataRulesActionEnum {
 
   static const record = GetEventPolicyResponseDataRulesActionEnum._(r'record');
   static const ignore = GetEventPolicyResponseDataRulesActionEnum._(r'ignore');
+  static const notify = GetEventPolicyResponseDataRulesActionEnum._(r'notify');
   static const review = GetEventPolicyResponseDataRulesActionEnum._(r'review');
   static const markEnded = GetEventPolicyResponseDataRulesActionEnum._(r'mark_ended');
-  static const notify = GetEventPolicyResponseDataRulesActionEnum._(r'notify');
+  static const import_ = GetEventPolicyResponseDataRulesActionEnum._(r'import');
   static const recordAndDelist = GetEventPolicyResponseDataRulesActionEnum._(r'record_and_delist');
   static const importAndRecord = GetEventPolicyResponseDataRulesActionEnum._(r'import_and_record');
   static const markEndedAndDelist = GetEventPolicyResponseDataRulesActionEnum._(r'mark_ended_and_delist');
-  static const import_ = GetEventPolicyResponseDataRulesActionEnum._(r'import');
   static const apply = GetEventPolicyResponseDataRulesActionEnum._(r'apply');
   static const applyAndRestock = GetEventPolicyResponseDataRulesActionEnum._(r'apply_and_restock');
 
@@ -396,13 +396,13 @@ class GetEventPolicyResponseDataRulesActionEnum {
   static const values = <GetEventPolicyResponseDataRulesActionEnum>[
     record,
     ignore,
+    notify,
     review,
     markEnded,
-    notify,
+    import_,
     recordAndDelist,
     importAndRecord,
     markEndedAndDelist,
-    import_,
     apply,
     applyAndRestock,
   ];
@@ -438,13 +438,13 @@ class GetEventPolicyResponseDataRulesActionEnumTypeTransformer {
       switch (data.toString()) {
         case r'record': return GetEventPolicyResponseDataRulesActionEnum.record;
         case r'ignore': return GetEventPolicyResponseDataRulesActionEnum.ignore;
+        case r'notify': return GetEventPolicyResponseDataRulesActionEnum.notify;
         case r'review': return GetEventPolicyResponseDataRulesActionEnum.review;
         case r'mark_ended': return GetEventPolicyResponseDataRulesActionEnum.markEnded;
-        case r'notify': return GetEventPolicyResponseDataRulesActionEnum.notify;
+        case r'import': return GetEventPolicyResponseDataRulesActionEnum.import_;
         case r'record_and_delist': return GetEventPolicyResponseDataRulesActionEnum.recordAndDelist;
         case r'import_and_record': return GetEventPolicyResponseDataRulesActionEnum.importAndRecord;
         case r'mark_ended_and_delist': return GetEventPolicyResponseDataRulesActionEnum.markEndedAndDelist;
-        case r'import': return GetEventPolicyResponseDataRulesActionEnum.import_;
         case r'apply': return GetEventPolicyResponseDataRulesActionEnum.apply;
         case r'apply_and_restock': return GetEventPolicyResponseDataRulesActionEnum.applyAndRestock;
         default:

@@ -13,68 +13,32 @@ part of openapi.api;
 class GetConnectionEmailResponseData {
   /// Returns a new [GetConnectionEmailResponseData] instance.
   GetConnectionEmailResponseData({
-    @required this.id,
-    @required this.type,
-    @required this.isConnected,
-    @required this.email,
-    this.host,
-    this.port,
-    this.lastSyncedAt,
+    @required this.mailbox,
+    @required this.stats,
   });
 
-  String id;
+  ListConnectionEmailItem mailbox;
 
-  String type;
-
-  bool isConnected;
-
-  String email;
-
-  String host;
-
-  num port;
-
-  DateTime lastSyncedAt;
+  GetConnectionEmailResponseDataStats stats;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetConnectionEmailResponseData &&
-     other.id == id &&
-     other.type == type &&
-     other.isConnected == isConnected &&
-     other.email == email &&
-     other.host == host &&
-     other.port == port &&
-     other.lastSyncedAt == lastSyncedAt;
+     other.mailbox == mailbox &&
+     other.stats == stats;
 
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (type == null ? 0 : type.hashCode) +
-    (isConnected == null ? 0 : isConnected.hashCode) +
-    (email == null ? 0 : email.hashCode) +
-    (host == null ? 0 : host.hashCode) +
-    (port == null ? 0 : port.hashCode) +
-    (lastSyncedAt == null ? 0 : lastSyncedAt.hashCode);
+    (mailbox == null ? 0 : mailbox.hashCode) +
+    (stats == null ? 0 : stats.hashCode);
 
   @override
-  String toString() => 'GetConnectionEmailResponseData[id=$id, type=$type, isConnected=$isConnected, email=$email, host=$host, port=$port, lastSyncedAt=$lastSyncedAt]';
+  String toString() => 'GetConnectionEmailResponseData[mailbox=$mailbox, stats=$stats]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'type'] = type;
-      json[r'isConnected'] = isConnected;
-      json[r'email'] = email;
-    if (host != null) {
-      json[r'host'] = host;
-    }
-    if (port != null) {
-      json[r'port'] = port;
-    }
-    if (lastSyncedAt != null) {
-      json[r'lastSyncedAt'] = lastSyncedAt.toUtc().toIso8601String();
-    }
+      json[r'mailbox'] = mailbox;
+      json[r'stats'] = stats;
     return json;
   }
 
@@ -85,15 +49,8 @@ class GetConnectionEmailResponseData {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return GetConnectionEmailResponseData(
-        id: mapValueOfType<String>(json, r'id'),
-        type: mapValueOfType<String>(json, r'type'),
-        isConnected: mapValueOfType<bool>(json, r'isConnected'),
-        email: mapValueOfType<String>(json, r'email'),
-        host: mapValueOfType<String>(json, r'host'),
-        port: json[r'port'] == null
-          ? null
-          : num.parse(json[r'port'].toString()),
-        lastSyncedAt: mapDateTime(json, r'lastSyncedAt', ''),
+        mailbox: ListConnectionEmailItem.fromJson(json[r'mailbox']),
+        stats: GetConnectionEmailResponseDataStats.fromJson(json[r'stats']),
       );
     }
     return null;

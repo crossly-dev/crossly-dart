@@ -19,7 +19,7 @@ class GetWorldExperienceAccessLimitResponseData {
     this.countries = const [],
   });
 
-  IdName2 ownerCrew;
+  IdName ownerCrew;
 
   /// The crew only its members may join with; null = no crew limit.
   String crewId;
@@ -67,7 +67,7 @@ class GetWorldExperienceAccessLimitResponseData {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return GetWorldExperienceAccessLimitResponseData(
-        ownerCrew: IdName2.fromJson(json[r'ownerCrew']),
+        ownerCrew: IdName.fromJson(json[r'ownerCrew']),
         crewId: mapValueOfType<String>(json, r'crewId'),
         countryMode: GetWorldExperienceAccessLimitResponseDataCountryModeEnum.fromJson(json[r'countryMode']),
         countries: json[r'countries'] is List

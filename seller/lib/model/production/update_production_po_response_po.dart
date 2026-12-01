@@ -19,8 +19,8 @@ class UpdateProductionPoResponsePo {
     @required this.status,
     this.notes,
     this.supplierName,
-    this.trackingCode,
     @required this.merchantId,
+    this.trackingCode,
     @required this.candidateId,
     this.supplierContact,
     this.freightMode,
@@ -50,9 +50,9 @@ class UpdateProductionPoResponsePo {
 
   String supplierName;
 
-  String trackingCode;
-
   String merchantId;
+
+  String trackingCode;
 
   String candidateId;
 
@@ -92,8 +92,8 @@ class UpdateProductionPoResponsePo {
      other.status == status &&
      other.notes == notes &&
      other.supplierName == supplierName &&
-     other.trackingCode == trackingCode &&
      other.merchantId == merchantId &&
+     other.trackingCode == trackingCode &&
      other.candidateId == candidateId &&
      other.supplierContact == supplierContact &&
      other.freightMode == freightMode &&
@@ -119,8 +119,8 @@ class UpdateProductionPoResponsePo {
     (status == null ? 0 : status.hashCode) +
     (notes == null ? 0 : notes.hashCode) +
     (supplierName == null ? 0 : supplierName.hashCode) +
-    (trackingCode == null ? 0 : trackingCode.hashCode) +
     (merchantId == null ? 0 : merchantId.hashCode) +
+    (trackingCode == null ? 0 : trackingCode.hashCode) +
     (candidateId == null ? 0 : candidateId.hashCode) +
     (supplierContact == null ? 0 : supplierContact.hashCode) +
     (freightMode == null ? 0 : freightMode.hashCode) +
@@ -138,7 +138,7 @@ class UpdateProductionPoResponsePo {
     (qcNotes == null ? 0 : qcNotes.hashCode);
 
   @override
-  String toString() => 'UpdateProductionPoResponsePo[id=$id, createdAt=$createdAt, updatedAt=$updatedAt, status=$status, notes=$notes, supplierName=$supplierName, trackingCode=$trackingCode, merchantId=$merchantId, candidateId=$candidateId, supplierContact=$supplierContact, freightMode=$freightMode, estimateLandedCents=$estimateLandedCents, actualUnitFobCents=$actualUnitFobCents, actualToolingCents=$actualToolingCents, actualSamplesCents=$actualSamplesCents, actualFreightCents=$actualFreightCents, actualDutyCents=$actualDutyCents, actualQcCents=$actualQcCents, actualThreeplCents=$actualThreeplCents, actualLandedCents=$actualLandedCents, sampleRounds=$sampleRounds, qcStatus=$qcStatus, qcNotes=$qcNotes]';
+  String toString() => 'UpdateProductionPoResponsePo[id=$id, createdAt=$createdAt, updatedAt=$updatedAt, status=$status, notes=$notes, supplierName=$supplierName, merchantId=$merchantId, trackingCode=$trackingCode, candidateId=$candidateId, supplierContact=$supplierContact, freightMode=$freightMode, estimateLandedCents=$estimateLandedCents, actualUnitFobCents=$actualUnitFobCents, actualToolingCents=$actualToolingCents, actualSamplesCents=$actualSamplesCents, actualFreightCents=$actualFreightCents, actualDutyCents=$actualDutyCents, actualQcCents=$actualQcCents, actualThreeplCents=$actualThreeplCents, actualLandedCents=$actualLandedCents, sampleRounds=$sampleRounds, qcStatus=$qcStatus, qcNotes=$qcNotes]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -152,10 +152,10 @@ class UpdateProductionPoResponsePo {
     if (supplierName != null) {
       json[r'supplierName'] = supplierName;
     }
+      json[r'merchantId'] = merchantId;
     if (trackingCode != null) {
       json[r'trackingCode'] = trackingCode;
     }
-      json[r'merchantId'] = merchantId;
       json[r'candidateId'] = candidateId;
     if (supplierContact != null) {
       json[r'supplierContact'] = supplierContact;
@@ -213,8 +213,8 @@ class UpdateProductionPoResponsePo {
         status: mapValueOfType<String>(json, r'status'),
         notes: mapValueOfType<String>(json, r'notes'),
         supplierName: mapValueOfType<String>(json, r'supplierName'),
-        trackingCode: mapValueOfType<String>(json, r'trackingCode'),
         merchantId: mapValueOfType<String>(json, r'merchantId'),
+        trackingCode: mapValueOfType<String>(json, r'trackingCode'),
         candidateId: mapValueOfType<String>(json, r'candidateId'),
         supplierContact: mapValueOfType<String>(json, r'supplierContact'),
         freightMode: mapValueOfType<String>(json, r'freightMode'),

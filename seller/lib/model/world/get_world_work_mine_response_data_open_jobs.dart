@@ -21,18 +21,18 @@ class GetWorldWorkMineResponseDataOpenJobs {
     @required this.createdAt,
     this.description,
     @required this.status,
-    @required this.title,
     this.storefrontId,
-    @required this.endsAt,
     @required this.role,
+    @required this.title,
+    @required this.endsAt,
+    @required this.visibility,
     @required this.target,
     @required this.startsAt,
     @required this.timezone,
-    @required this.visibility,
     @required this.recurrence,
+    @required this.checkIn,
     this.breaks,
     @required this.pay,
-    @required this.checkIn,
     @required this.noShow,
     this.minWorkerRep,
     this.requiredBadges = const [],
@@ -55,13 +55,15 @@ class GetWorldWorkMineResponseDataOpenJobs {
 
   GetWorldWorkMineResponseDataOpenJobsStatusEnum status;
 
-  String title;
-
   String storefrontId;
+
+  String role;
+
+  String title;
 
   String endsAt;
 
-  String role;
+  GetWorldWorkMineResponseDataOpenJobsVisibilityEnum visibility;
 
   WorldStaffPostingResponseDataTarget target;
 
@@ -69,15 +71,13 @@ class GetWorldWorkMineResponseDataOpenJobs {
 
   String timezone;
 
-  GetWorldWorkMineResponseDataOpenJobsVisibilityEnum visibility;
-
   WorldStaffPostingResponseDataRecurrence recurrence;
+
+  WorldStaffPostingResponseDataCheckIn checkIn;
 
   WorldStaffPostingResponseDataBreaks breaks;
 
   WorldStaffPostingResponseDataPay pay;
-
-  WorldStaffPostingResponseDataCheckIn checkIn;
 
   PenaltyRepStrikesToBlock noShow;
 
@@ -97,18 +97,18 @@ class GetWorldWorkMineResponseDataOpenJobs {
      other.createdAt == createdAt &&
      other.description == description &&
      other.status == status &&
-     other.title == title &&
      other.storefrontId == storefrontId &&
-     other.endsAt == endsAt &&
      other.role == role &&
+     other.title == title &&
+     other.endsAt == endsAt &&
+     other.visibility == visibility &&
      other.target == target &&
      other.startsAt == startsAt &&
      other.timezone == timezone &&
-     other.visibility == visibility &&
      other.recurrence == recurrence &&
+     other.checkIn == checkIn &&
      other.breaks == breaks &&
      other.pay == pay &&
-     other.checkIn == checkIn &&
      other.noShow == noShow &&
      other.minWorkerRep == minWorkerRep &&
      other.requiredBadges == requiredBadges &&
@@ -125,25 +125,25 @@ class GetWorldWorkMineResponseDataOpenJobs {
     (createdAt == null ? 0 : createdAt.hashCode) +
     (description == null ? 0 : description.hashCode) +
     (status == null ? 0 : status.hashCode) +
-    (title == null ? 0 : title.hashCode) +
     (storefrontId == null ? 0 : storefrontId.hashCode) +
-    (endsAt == null ? 0 : endsAt.hashCode) +
     (role == null ? 0 : role.hashCode) +
+    (title == null ? 0 : title.hashCode) +
+    (endsAt == null ? 0 : endsAt.hashCode) +
+    (visibility == null ? 0 : visibility.hashCode) +
     (target == null ? 0 : target.hashCode) +
     (startsAt == null ? 0 : startsAt.hashCode) +
     (timezone == null ? 0 : timezone.hashCode) +
-    (visibility == null ? 0 : visibility.hashCode) +
     (recurrence == null ? 0 : recurrence.hashCode) +
+    (checkIn == null ? 0 : checkIn.hashCode) +
     (breaks == null ? 0 : breaks.hashCode) +
     (pay == null ? 0 : pay.hashCode) +
-    (checkIn == null ? 0 : checkIn.hashCode) +
     (noShow == null ? 0 : noShow.hashCode) +
     (minWorkerRep == null ? 0 : minWorkerRep.hashCode) +
     (requiredBadges == null ? 0 : requiredBadges.hashCode) +
     (maxStaff == null ? 0 : maxStaff.hashCode);
 
   @override
-  String toString() => 'GetWorldWorkMineResponseDataOpenJobs[employer=$employer, nextShift=$nextShift, openSeats=$openSeats, myApplication=$myApplication, id=$id, createdAt=$createdAt, description=$description, status=$status, title=$title, storefrontId=$storefrontId, endsAt=$endsAt, role=$role, target=$target, startsAt=$startsAt, timezone=$timezone, visibility=$visibility, recurrence=$recurrence, breaks=$breaks, pay=$pay, checkIn=$checkIn, noShow=$noShow, minWorkerRep=$minWorkerRep, requiredBadges=$requiredBadges, maxStaff=$maxStaff]';
+  String toString() => 'GetWorldWorkMineResponseDataOpenJobs[employer=$employer, nextShift=$nextShift, openSeats=$openSeats, myApplication=$myApplication, id=$id, createdAt=$createdAt, description=$description, status=$status, storefrontId=$storefrontId, role=$role, title=$title, endsAt=$endsAt, visibility=$visibility, target=$target, startsAt=$startsAt, timezone=$timezone, recurrence=$recurrence, checkIn=$checkIn, breaks=$breaks, pay=$pay, noShow=$noShow, minWorkerRep=$minWorkerRep, requiredBadges=$requiredBadges, maxStaff=$maxStaff]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -161,22 +161,22 @@ class GetWorldWorkMineResponseDataOpenJobs {
       json[r'description'] = description;
     }
       json[r'status'] = status;
-      json[r'title'] = title;
     if (storefrontId != null) {
       json[r'storefrontId'] = storefrontId;
     }
-      json[r'endsAt'] = endsAt;
       json[r'role'] = role;
+      json[r'title'] = title;
+      json[r'endsAt'] = endsAt;
+      json[r'visibility'] = visibility;
       json[r'target'] = target;
       json[r'startsAt'] = startsAt;
       json[r'timezone'] = timezone;
-      json[r'visibility'] = visibility;
       json[r'recurrence'] = recurrence;
+      json[r'checkIn'] = checkIn;
     if (breaks != null) {
       json[r'breaks'] = breaks;
     }
       json[r'pay'] = pay;
-      json[r'checkIn'] = checkIn;
       json[r'noShow'] = noShow;
     if (minWorkerRep != null) {
       json[r'minWorkerRep'] = minWorkerRep;
@@ -203,18 +203,18 @@ class GetWorldWorkMineResponseDataOpenJobs {
         createdAt: mapValueOfType<String>(json, r'createdAt'),
         description: mapValueOfType<String>(json, r'description'),
         status: GetWorldWorkMineResponseDataOpenJobsStatusEnum.fromJson(json[r'status']),
-        title: mapValueOfType<String>(json, r'title'),
         storefrontId: mapValueOfType<String>(json, r'storefrontId'),
-        endsAt: mapValueOfType<String>(json, r'endsAt'),
         role: mapValueOfType<String>(json, r'role'),
+        title: mapValueOfType<String>(json, r'title'),
+        endsAt: mapValueOfType<String>(json, r'endsAt'),
+        visibility: GetWorldWorkMineResponseDataOpenJobsVisibilityEnum.fromJson(json[r'visibility']),
         target: WorldStaffPostingResponseDataTarget.fromJson(json[r'target']),
         startsAt: mapValueOfType<String>(json, r'startsAt'),
         timezone: mapValueOfType<String>(json, r'timezone'),
-        visibility: GetWorldWorkMineResponseDataOpenJobsVisibilityEnum.fromJson(json[r'visibility']),
         recurrence: WorldStaffPostingResponseDataRecurrence.fromJson(json[r'recurrence']),
+        checkIn: WorldStaffPostingResponseDataCheckIn.fromJson(json[r'checkIn']),
         breaks: WorldStaffPostingResponseDataBreaks.fromJson(json[r'breaks']),
         pay: WorldStaffPostingResponseDataPay.fromJson(json[r'pay']),
-        checkIn: WorldStaffPostingResponseDataCheckIn.fromJson(json[r'checkIn']),
         noShow: PenaltyRepStrikesToBlock.fromJson(json[r'noShow']),
         minWorkerRep: json[r'minWorkerRep'] == null
           ? null
@@ -346,13 +346,13 @@ class GetWorldWorkMineResponseDataOpenJobsVisibilityEnum {
 
   String toJson() => value;
 
-  static const public = GetWorldWorkMineResponseDataOpenJobsVisibilityEnum._(r'public');
   static const private = GetWorldWorkMineResponseDataOpenJobsVisibilityEnum._(r'private');
+  static const public = GetWorldWorkMineResponseDataOpenJobsVisibilityEnum._(r'public');
 
   /// List of all possible values in this [enum][GetWorldWorkMineResponseDataOpenJobsVisibilityEnum].
   static const values = <GetWorldWorkMineResponseDataOpenJobsVisibilityEnum>[
-    public,
     private,
+    public,
   ];
 
   static GetWorldWorkMineResponseDataOpenJobsVisibilityEnum fromJson(dynamic value) =>
@@ -384,8 +384,8 @@ class GetWorldWorkMineResponseDataOpenJobsVisibilityEnumTypeTransformer {
   GetWorldWorkMineResponseDataOpenJobsVisibilityEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'public': return GetWorldWorkMineResponseDataOpenJobsVisibilityEnum.public;
         case r'private': return GetWorldWorkMineResponseDataOpenJobsVisibilityEnum.private;
+        case r'public': return GetWorldWorkMineResponseDataOpenJobsVisibilityEnum.public;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

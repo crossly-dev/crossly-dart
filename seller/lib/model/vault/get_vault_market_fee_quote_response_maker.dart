@@ -27,6 +27,7 @@ class GetVaultMarketFeeQuoteResponseMaker {
 
   num rateBps;
 
+  /// Crossly One trim, per unit, already taken off.
   num trimCents;
 
   num perUnitCents;

@@ -21,19 +21,28 @@ class BuyerCatalogApi {
   /// The gesture endpoint for Live Shop. Runs a cost ladder: a decoded BARCODE resolves in ~50ms for nothing; failing that, self-hosted CLIP matches the catalogue; failing that, a vision model names it (the only rung that costs anything, capped per buyer per day). `hud` is pre-formatted for a 600×600 lens — one headline, one subline, up to three fact chips and exactly ONE action, because a pinch cannot choose between buttons. A vision label is WORDS, never an identity: it names the thing so the buyer can search, and never drives a price comparison.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createBuyerIdentifyWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateBuyerIdentifyRequest] createBuyerIdentifyRequest (required):
+  Future<Response> createBuyerIdentifyWithHttpInfo(CreateBuyerIdentifyRequest createBuyerIdentifyRequest,) async {
+    // Verify required params are set.
+    if (createBuyerIdentifyRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBuyerIdentifyRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/identify';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerIdentifyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -51,8 +60,12 @@ class BuyerCatalogApi {
   /// Identify a held object and return a HUD-ready answer.
   ///
   /// The gesture endpoint for Live Shop. Runs a cost ladder: a decoded BARCODE resolves in ~50ms for nothing; failing that, self-hosted CLIP matches the catalogue; failing that, a vision model names it (the only rung that costs anything, capped per buyer per day). `hud` is pre-formatted for a 600×600 lens — one headline, one subline, up to three fact chips and exactly ONE action, because a pinch cannot choose between buttons. A vision label is WORDS, never an identity: it names the thing so the buyer can search, and never drives a price comparison.
-  Future<CreateBuyerIdentifyResponse> createBuyerIdentify() async {
-    final response = await createBuyerIdentifyWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateBuyerIdentifyRequest] createBuyerIdentifyRequest (required):
+  Future<CreateBuyerIdentifyResponse> createBuyerIdentify(CreateBuyerIdentifyRequest createBuyerIdentifyRequest,) async {
+    final response = await createBuyerIdentifyWithHttpInfo(createBuyerIdentifyRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -71,19 +84,28 @@ class BuyerCatalogApi {
   /// Open this when on-device tracking acquires an object, then post observations to it as the buyer turns the thing over. The answer improves as evidence arrives — the style code inside a shoe settles what the front of it could not.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createBuyerLockonWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateBuyerLockonRequest] createBuyerLockonRequest (required):
+  Future<Response> createBuyerLockonWithHttpInfo(CreateBuyerLockonRequest createBuyerLockonRequest,) async {
+    // Verify required params are set.
+    if (createBuyerLockonRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBuyerLockonRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/lockons';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerLockonRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -101,8 +123,12 @@ class BuyerCatalogApi {
   /// Lock on to an object the buyer is holding.
   ///
   /// Open this when on-device tracking acquires an object, then post observations to it as the buyer turns the thing over. The answer improves as evidence arrives — the style code inside a shoe settles what the front of it could not.
-  Future<CreateBuyerLockonResponse> createBuyerLockon() async {
-    final response = await createBuyerLockonWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateBuyerLockonRequest] createBuyerLockonRequest (required):
+  Future<CreateBuyerLockonResponse> createBuyerLockon(CreateBuyerLockonRequest createBuyerLockonRequest,) async {
+    final response = await createBuyerLockonWithHttpInfo(createBuyerLockonRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -125,10 +151,15 @@ class BuyerCatalogApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createBuyerLockonConfirmWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateBuyerLockonConfirmRequest] createBuyerLockonConfirmRequest (required):
+  Future<Response> createBuyerLockonConfirmWithHttpInfo(String id, CreateBuyerLockonConfirmRequest createBuyerLockonConfirmRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createBuyerLockonConfirmRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBuyerLockonConfirmRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -136,14 +167,14 @@ class BuyerCatalogApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerLockonConfirmRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -165,8 +196,10 @@ class BuyerCatalogApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateBuyerLockonConfirmResponse> createBuyerLockonConfirm(String id,) async {
-    final response = await createBuyerLockonConfirmWithHttpInfo(id,);
+  ///
+  /// * [CreateBuyerLockonConfirmRequest] createBuyerLockonConfirmRequest (required):
+  Future<CreateBuyerLockonConfirmResponse> createBuyerLockonConfirm(String id, CreateBuyerLockonConfirmRequest createBuyerLockonConfirmRequest,) async {
+    final response = await createBuyerLockonConfirmWithHttpInfo(id, createBuyerLockonConfirmRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -189,7 +222,9 @@ class BuyerCatalogApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createBuyerLockonObserveWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateBuyerLockonObserveRequest] createBuyerLockonObserveRequest:
+  Future<Response> createBuyerLockonObserveWithHttpInfo(String id, { CreateBuyerLockonObserveRequest createBuyerLockonObserveRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -200,14 +235,14 @@ class BuyerCatalogApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerLockonObserveRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -229,8 +264,10 @@ class BuyerCatalogApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateBuyerLockonConfirmResponse> createBuyerLockonObserve(String id,) async {
-    final response = await createBuyerLockonObserveWithHttpInfo(id,);
+  ///
+  /// * [CreateBuyerLockonObserveRequest] createBuyerLockonObserveRequest:
+  Future<CreateBuyerLockonConfirmResponse> createBuyerLockonObserve(String id, { CreateBuyerLockonObserveRequest createBuyerLockonObserveRequest, }) async {
+    final response = await createBuyerLockonObserveWithHttpInfo(id,  createBuyerLockonObserveRequest: createBuyerLockonObserveRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -249,19 +286,28 @@ class BuyerCatalogApi {
   /// Send a barcode identifier OR a photo. A BARCODE establishes identity, so the response carries a full price verdict across Crossly and other retailers. A PHOTO establishes resemblance only: you get visual matches from the Crossly catalogue, and a price verdict ONLY if the matched listing carries a real identifier. When it does not, `comparable` is false and there is no verdict — a price comparison built on a visual guess is a claim about a different product. Most second-hand items have no identifier by nature, so this is expected rather than a failure.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createBuyerScanWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateBuyerScanRequest] createBuyerScanRequest (required):
+  Future<Response> createBuyerScanWithHttpInfo(CreateBuyerScanRequest createBuyerScanRequest,) async {
+    // Verify required params are set.
+    if (createBuyerScanRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBuyerScanRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/scan';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerScanRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -279,8 +325,12 @@ class BuyerCatalogApi {
   /// Identify a physical item and find the cheapest place to buy it.
   ///
   /// Send a barcode identifier OR a photo. A BARCODE establishes identity, so the response carries a full price verdict across Crossly and other retailers. A PHOTO establishes resemblance only: you get visual matches from the Crossly catalogue, and a price verdict ONLY if the matched listing carries a real identifier. When it does not, `comparable` is false and there is no verdict — a price comparison built on a visual guess is a claim about a different product. Most second-hand items have no identifier by nature, so this is expected rather than a failure.
-  Future<CreateBuyerScanResponse> createBuyerScan() async {
-    final response = await createBuyerScanWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateBuyerScanRequest] createBuyerScanRequest (required):
+  Future<CreateBuyerScanResponse> createBuyerScan(CreateBuyerScanRequest createBuyerScanRequest,) async {
+    final response = await createBuyerScanWithHttpInfo(createBuyerScanRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -299,19 +349,25 @@ class BuyerCatalogApi {
   /// Call this when the glasses connect, then pass the returned id as `sessionId` on each scan. Opening a session CLOSES any other live one — a person is in one shop at a time, and two live sessions split a trip across both.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createBuyerScanSessionWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateBuyerScanSessionRequest] createBuyerScanSessionRequest:
+  Future<Response> createBuyerScanSessionWithHttpInfo({ CreateBuyerScanSessionRequest createBuyerScanSessionRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/scan/sessions';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerScanSessionRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -329,8 +385,12 @@ class BuyerCatalogApi {
   /// Open a Live Shop session.
   ///
   /// Call this when the glasses connect, then pass the returned id as `sessionId` on each scan. Opening a session CLOSES any other live one — a person is in one shop at a time, and two live sessions split a trip across both.
-  Future<CreateBuyerScanSessionResponse> createBuyerScanSession() async {
-    final response = await createBuyerScanSessionWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateBuyerScanSessionRequest] createBuyerScanSessionRequest:
+  Future<CreateBuyerScanSessionResponse> createBuyerScanSession({ CreateBuyerScanSessionRequest createBuyerScanSessionRequest, }) async {
+    final response = await createBuyerScanSessionWithHttpInfo( createBuyerScanSessionRequest: createBuyerScanSessionRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -409,7 +469,27 @@ class BuyerCatalogApi {
   /// Answers with a VERDICT, not a list: crossly_best, offsite_cheaper, offsite_only or no_match. Offsite offers come from licensed affiliate product feeds, are ranked CHEAPEST-FIRST — commission only ever breaks a sub-$1 tie — and only appear when they beat the price you passed in. `shippingUnknown: true` means a compared price omitted postage, so present the result as \"before postage\" rather than as a delivered total. Crossly wins ties within $1; beyond that the honest answer wins.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getBuyerAnywhereWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] ns (required):
+  ///   An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \"cheaper elsewhere\" is a claim about a different product.  The ALLOW-LIST, not a free string. `compare.ts` explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue's provenance. Reusing the same list here keeps the two from drifting.
+  ///
+  /// * [String] value (required):
+  ///
+  /// * [num] pagePriceCents:
+  ///   What the buyer is looking at, so \"cheaper\" means cheaper than THAT.
+  ///
+  /// * [String] currency:
+  Future<Response> getBuyerAnywhereWithHttpInfo(String ns, String value, { num pagePriceCents, String currency, }) async {
+    // Verify required params are set.
+    if (ns == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: ns');
+    }
+    if (value == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: value');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/anywhere';
 
@@ -419,6 +499,15 @@ class BuyerCatalogApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'ns', ns));
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'value', value));
+    if (pagePriceCents != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'pagePriceCents', pagePriceCents));
+    }
+    if (currency != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'currency', currency));
+    }
 
     const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>[];
@@ -439,8 +528,20 @@ class BuyerCatalogApi {
   /// Cheapest source for an item — Crossly first, then other retailers.
   ///
   /// Answers with a VERDICT, not a list: crossly_best, offsite_cheaper, offsite_only or no_match. Offsite offers come from licensed affiliate product feeds, are ranked CHEAPEST-FIRST — commission only ever breaks a sub-$1 tie — and only appear when they beat the price you passed in. `shippingUnknown: true` means a compared price omitted postage, so present the result as \"before postage\" rather than as a delivered total. Crossly wins ties within $1; beyond that the honest answer wins.
-  Future<GetBuyerAnywhereResponse> getBuyerAnywhere() async {
-    final response = await getBuyerAnywhereWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] ns (required):
+  ///   An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \"cheaper elsewhere\" is a claim about a different product.  The ALLOW-LIST, not a free string. `compare.ts` explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue's provenance. Reusing the same list here keeps the two from drifting.
+  ///
+  /// * [String] value (required):
+  ///
+  /// * [num] pagePriceCents:
+  ///   What the buyer is looking at, so \"cheaper\" means cheaper than THAT.
+  ///
+  /// * [String] currency:
+  Future<GetBuyerAnywhereResponse> getBuyerAnywhere(String ns, String value, { num pagePriceCents, String currency, }) async {
+    final response = await getBuyerAnywhereWithHttpInfo(ns, value,  pagePriceCents: pagePriceCents, currency: currency, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -965,7 +1066,25 @@ class BuyerCatalogApi {
   ///
   /// * [int] limit:
   ///   Rows per page.
-  Future<Response> listBuyerCatalogBrowseWithHttpInfo({ String q, String format, String returns, String sold, String size, String color, String shipsTo, String sort, int minPriceCents, int maxPriceCents, int page, int limit, }) async {
+  ///
+  /// * [String] brand:
+  ///
+  /// * [String] condition:
+  ///
+  /// * [String] category:
+  ///
+  /// * [String] subcategory:
+  ///
+  /// * [String] freeShipping:
+  ///
+  /// * [String] localPickup:
+  ///
+  /// * [String] deals:
+  ///
+  /// * [String] state:
+  ///
+  /// * [String] zip:
+  Future<Response> listBuyerCatalogBrowseWithHttpInfo({ String q, String format, String returns, String sold, String size, String color, String shipsTo, String sort, int minPriceCents, int maxPriceCents, int page, int limit, String brand, String condition, String category, String subcategory, String freeShipping, String localPickup, String deals, String state, String zip, }) async {
     // Verify required params are set.
 
     // ignore: prefer_const_declarations
@@ -1013,6 +1132,33 @@ class BuyerCatalogApi {
     }
     if (limit != null) {
       queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
+    if (brand != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'brand', brand));
+    }
+    if (condition != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'condition', condition));
+    }
+    if (category != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
+    }
+    if (subcategory != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'subcategory', subcategory));
+    }
+    if (freeShipping != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'freeShipping', freeShipping));
+    }
+    if (localPickup != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'localPickup', localPickup));
+    }
+    if (deals != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'deals', deals));
+    }
+    if (state != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'state', state));
+    }
+    if (zip != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'zip', zip));
     }
 
     const authNames = <String>['BuyerOAuth'];
@@ -1072,8 +1218,26 @@ class BuyerCatalogApi {
   ///
   /// * [int] limit:
   ///   Rows per page.
-  Future<ListBuyerCatalogBrowseResponse> listBuyerCatalogBrowse({ String q, String format, String returns, String sold, String size, String color, String shipsTo, String sort, int minPriceCents, int maxPriceCents, int page, int limit, }) async {
-    final response = await listBuyerCatalogBrowseWithHttpInfo( q: q, format: format, returns: returns, sold: sold, size: size, color: color, shipsTo: shipsTo, sort: sort, minPriceCents: minPriceCents, maxPriceCents: maxPriceCents, page: page, limit: limit, );
+  ///
+  /// * [String] brand:
+  ///
+  /// * [String] condition:
+  ///
+  /// * [String] category:
+  ///
+  /// * [String] subcategory:
+  ///
+  /// * [String] freeShipping:
+  ///
+  /// * [String] localPickup:
+  ///
+  /// * [String] deals:
+  ///
+  /// * [String] state:
+  ///
+  /// * [String] zip:
+  Future<ListBuyerCatalogBrowseResponse> listBuyerCatalogBrowse({ String q, String format, String returns, String sold, String size, String color, String shipsTo, String sort, int minPriceCents, int maxPriceCents, int page, int limit, String brand, String condition, String category, String subcategory, String freeShipping, String localPickup, String deals, String state, String zip, }) async {
+    final response = await listBuyerCatalogBrowseWithHttpInfo( q: q, format: format, returns: returns, sold: sold, size: size, color: color, shipsTo: shipsTo, sort: sort, minPriceCents: minPriceCents, maxPriceCents: maxPriceCents, page: page, limit: limit, brand: brand, condition: condition, category: category, subcategory: subcategory, freeShipping: freeShipping, localPickup: localPickup, deals: deals, state: state, zip: zip, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1158,7 +1322,35 @@ class BuyerCatalogApi {
   /// Keyset-paginated. Pass the `nextCursor` you were given back as `cursor`; page 500 costs the same as page 1. Cursors are opaque — do not parse them. Responses carry an ETag: send it back as If-None-Match and an unchanged page answers 304, which is free. `sort=popular` is deliberately unavailable, because a cursor into a continuously-reordering list silently skips rows.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listBuyerCatalogSearchWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] q:
+  ///
+  /// * [String] brand:
+  ///
+  /// * [String] category:
+  ///
+  /// * [String] condition:
+  ///
+  /// * [String] seller:
+  ///
+  /// * [num] minPriceCents:
+  ///
+  /// * [num] maxPriceCents:
+  ///
+  /// * [String] listedAfter:
+  ///
+  /// * [String] inStockOnly:
+  ///
+  /// * [String] sort:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [String] cursor:
+  Future<Response> listBuyerCatalogSearchWithHttpInfo({ String q, String brand, String category, String condition, String seller, num minPriceCents, num maxPriceCents, String listedAfter, String inStockOnly, String sort, num limit, String cursor, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/catalog/search';
 
@@ -1168,6 +1360,43 @@ class BuyerCatalogApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (q != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+    }
+    if (brand != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'brand', brand));
+    }
+    if (category != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
+    }
+    if (condition != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'condition', condition));
+    }
+    if (seller != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'seller', seller));
+    }
+    if (minPriceCents != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'minPriceCents', minPriceCents));
+    }
+    if (maxPriceCents != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'maxPriceCents', maxPriceCents));
+    }
+    if (listedAfter != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'listedAfter', listedAfter));
+    }
+    if (inStockOnly != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'inStockOnly', inStockOnly));
+    }
+    if (sort != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'sort', sort));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
+    if (cursor != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'cursor', cursor));
+    }
 
     const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>[];
@@ -1188,8 +1417,34 @@ class BuyerCatalogApi {
   /// Search the Crossly catalogue.
   ///
   /// Keyset-paginated. Pass the `nextCursor` you were given back as `cursor`; page 500 costs the same as page 1. Cursors are opaque — do not parse them. Responses carry an ETag: send it back as If-None-Match and an unchanged page answers 304, which is free. `sort=popular` is deliberately unavailable, because a cursor into a continuously-reordering list silently skips rows.
-  Future<ListBuyerCatalogSearchResponse> listBuyerCatalogSearch() async {
-    final response = await listBuyerCatalogSearchWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] q:
+  ///
+  /// * [String] brand:
+  ///
+  /// * [String] category:
+  ///
+  /// * [String] condition:
+  ///
+  /// * [String] seller:
+  ///
+  /// * [num] minPriceCents:
+  ///
+  /// * [num] maxPriceCents:
+  ///
+  /// * [String] listedAfter:
+  ///
+  /// * [String] inStockOnly:
+  ///
+  /// * [String] sort:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [String] cursor:
+  Future<ListBuyerCatalogSearchResponse> listBuyerCatalogSearch({ String q, String brand, String category, String condition, String seller, num minPriceCents, num maxPriceCents, String listedAfter, String inStockOnly, String sort, num limit, String cursor, }) async {
+    final response = await listBuyerCatalogSearchWithHttpInfo( q: q, brand: brand, category: category, condition: condition, seller: seller, minPriceCents: minPriceCents, maxPriceCents: maxPriceCents, listedAfter: listedAfter, inStockOnly: inStockOnly, sort: sort, limit: limit, cursor: cursor, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

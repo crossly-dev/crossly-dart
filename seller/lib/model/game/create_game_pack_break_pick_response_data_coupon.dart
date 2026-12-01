@@ -148,14 +148,14 @@ class CreateGamePackBreakPickResponseDataCouponStatusEnum {
 
   String toJson() => value;
 
-  static const live = CreateGamePackBreakPickResponseDataCouponStatusEnum._(r'live');
   static const expired = CreateGamePackBreakPickResponseDataCouponStatusEnum._(r'expired');
+  static const live = CreateGamePackBreakPickResponseDataCouponStatusEnum._(r'live');
   static const redeemed = CreateGamePackBreakPickResponseDataCouponStatusEnum._(r'redeemed');
 
   /// List of all possible values in this [enum][CreateGamePackBreakPickResponseDataCouponStatusEnum].
   static const values = <CreateGamePackBreakPickResponseDataCouponStatusEnum>[
-    live,
     expired,
+    live,
     redeemed,
   ];
 
@@ -188,8 +188,8 @@ class CreateGamePackBreakPickResponseDataCouponStatusEnumTypeTransformer {
   CreateGamePackBreakPickResponseDataCouponStatusEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'live': return CreateGamePackBreakPickResponseDataCouponStatusEnum.live;
         case r'expired': return CreateGamePackBreakPickResponseDataCouponStatusEnum.expired;
+        case r'live': return CreateGamePackBreakPickResponseDataCouponStatusEnum.live;
         case r'redeemed': return CreateGamePackBreakPickResponseDataCouponStatusEnum.redeemed;
         default:
           if (allowNull == false) {

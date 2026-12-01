@@ -33,7 +33,7 @@ class GetCreatorCollectionPerkResponseData {
   String reason;
 
   /// Stored perks that no longer apply (a deleted loyalty tier), left out of `perks`.
-  List<GetCreatorCollectionPerkResponseDataNotices> notices;
+  List<CreateListingBulkCrosspostResponseRefusedError> notices;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetCreatorCollectionPerkResponseData &&
@@ -84,7 +84,7 @@ class GetCreatorCollectionPerkResponseData {
         perks: GetCreatorCollectionPerkResponseDataPerksItem.listFromJson(json[r'perks']),
         editable: mapValueOfType<bool>(json, r'editable'),
         reason: mapValueOfType<String>(json, r'reason'),
-        notices: GetCreatorCollectionPerkResponseDataNotices.listFromJson(json[r'notices']),
+        notices: CreateListingBulkCrosspostResponseRefusedError.listFromJson(json[r'notices']),
       );
     }
     return null;

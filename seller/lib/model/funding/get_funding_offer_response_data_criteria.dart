@@ -127,8 +127,8 @@ class GetFundingOfferResponseDataCriteriaIdEnum {
 
   String toJson() => value;
 
-  static const business = GetFundingOfferResponseDataCriteriaIdEnum._(r'business');
   static const sales = GetFundingOfferResponseDataCriteriaIdEnum._(r'sales');
+  static const business = GetFundingOfferResponseDataCriteriaIdEnum._(r'business');
   static const standing = GetFundingOfferResponseDataCriteriaIdEnum._(r'standing');
   static const accountAge = GetFundingOfferResponseDataCriteriaIdEnum._(r'account_age');
   static const taxId = GetFundingOfferResponseDataCriteriaIdEnum._(r'tax_id');
@@ -139,8 +139,8 @@ class GetFundingOfferResponseDataCriteriaIdEnum {
 
   /// List of all possible values in this [enum][GetFundingOfferResponseDataCriteriaIdEnum].
   static const values = <GetFundingOfferResponseDataCriteriaIdEnum>[
-    business,
     sales,
+    business,
     standing,
     accountAge,
     taxId,
@@ -179,8 +179,8 @@ class GetFundingOfferResponseDataCriteriaIdEnumTypeTransformer {
   GetFundingOfferResponseDataCriteriaIdEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'business': return GetFundingOfferResponseDataCriteriaIdEnum.business;
         case r'sales': return GetFundingOfferResponseDataCriteriaIdEnum.sales;
+        case r'business': return GetFundingOfferResponseDataCriteriaIdEnum.business;
         case r'standing': return GetFundingOfferResponseDataCriteriaIdEnum.standing;
         case r'account_age': return GetFundingOfferResponseDataCriteriaIdEnum.accountAge;
         case r'tax_id': return GetFundingOfferResponseDataCriteriaIdEnum.taxId;

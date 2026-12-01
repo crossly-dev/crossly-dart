@@ -163,16 +163,16 @@ class ListSponsoredAdBillingHistoryItemKindEnum {
 
   String toJson() => value;
 
-  static const topup = ListSponsoredAdBillingHistoryItemKindEnum._(r'topup');
   static const refund = ListSponsoredAdBillingHistoryItemKindEnum._(r'refund');
+  static const topup = ListSponsoredAdBillingHistoryItemKindEnum._(r'topup');
   static const credit = ListSponsoredAdBillingHistoryItemKindEnum._(r'credit');
   static const charge = ListSponsoredAdBillingHistoryItemKindEnum._(r'charge');
   static const boostFee = ListSponsoredAdBillingHistoryItemKindEnum._(r'boost_fee');
 
   /// List of all possible values in this [enum][ListSponsoredAdBillingHistoryItemKindEnum].
   static const values = <ListSponsoredAdBillingHistoryItemKindEnum>[
-    topup,
     refund,
+    topup,
     credit,
     charge,
     boostFee,
@@ -207,8 +207,8 @@ class ListSponsoredAdBillingHistoryItemKindEnumTypeTransformer {
   ListSponsoredAdBillingHistoryItemKindEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'topup': return ListSponsoredAdBillingHistoryItemKindEnum.topup;
         case r'refund': return ListSponsoredAdBillingHistoryItemKindEnum.refund;
+        case r'topup': return ListSponsoredAdBillingHistoryItemKindEnum.topup;
         case r'credit': return ListSponsoredAdBillingHistoryItemKindEnum.credit;
         case r'charge': return ListSponsoredAdBillingHistoryItemKindEnum.charge;
         case r'boost_fee': return ListSponsoredAdBillingHistoryItemKindEnum.boostFee;

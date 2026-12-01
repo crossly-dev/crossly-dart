@@ -69,7 +69,9 @@ class BulkBatchesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createBulkBatchIdentifyWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateBulkBatchIdentifyRequest] createBulkBatchIdentifyRequest:
+  Future<Response> createBulkBatchIdentifyWithHttpInfo(String id, { CreateBulkBatchIdentifyRequest createBulkBatchIdentifyRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -80,14 +82,14 @@ class BulkBatchesApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBulkBatchIdentifyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -107,8 +109,10 @@ class BulkBatchesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateBulkBatchIdentifyResponse> createBulkBatchIdentify(String id,) async {
-    final response = await createBulkBatchIdentifyWithHttpInfo(id,);
+  ///
+  /// * [CreateBulkBatchIdentifyRequest] createBulkBatchIdentifyRequest:
+  Future<CreateBulkBatchIdentifyResponse> createBulkBatchIdentify(String id, { CreateBulkBatchIdentifyRequest createBulkBatchIdentifyRequest, }) async {
+    final response = await createBulkBatchIdentifyWithHttpInfo(id,  createBulkBatchIdentifyRequest: createBulkBatchIdentifyRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -129,10 +133,15 @@ class BulkBatchesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createBulkBatchItemWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateBulkBatchItemRequest] createBulkBatchItemRequest (required):
+  Future<Response> createBulkBatchItemWithHttpInfo(String id, CreateBulkBatchItemRequest createBulkBatchItemRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createBulkBatchItemRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBulkBatchItemRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -140,14 +149,14 @@ class BulkBatchesApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBulkBatchItemRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -167,8 +176,10 @@ class BulkBatchesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateBulkBatchItemResponse> createBulkBatchItem(String id,) async {
-    final response = await createBulkBatchItemWithHttpInfo(id,);
+  ///
+  /// * [CreateBulkBatchItemRequest] createBulkBatchItemRequest (required):
+  Future<CreateBulkBatchItemResponse> createBulkBatchItem(String id, CreateBulkBatchItemRequest createBulkBatchItemRequest,) async {
+    final response = await createBulkBatchItemWithHttpInfo(id, createBulkBatchItemRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -189,10 +200,15 @@ class BulkBatchesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createBulkBatchItemBulkWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateBulkBatchItemBulkRequest] createBulkBatchItemBulkRequest (required):
+  Future<Response> createBulkBatchItemBulkWithHttpInfo(String id, CreateBulkBatchItemBulkRequest createBulkBatchItemBulkRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createBulkBatchItemBulkRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBulkBatchItemBulkRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -200,14 +216,14 @@ class BulkBatchesApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBulkBatchItemBulkRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -227,8 +243,10 @@ class BulkBatchesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<UpdatedResponse> createBulkBatchItemBulk(String id,) async {
-    final response = await createBulkBatchItemBulkWithHttpInfo(id,);
+  ///
+  /// * [CreateBulkBatchItemBulkRequest] createBulkBatchItemBulkRequest (required):
+  Future<UpdatedResponse> createBulkBatchItemBulk(String id, CreateBulkBatchItemBulkRequest createBulkBatchItemBulkRequest,) async {
+    final response = await createBulkBatchItemBulkWithHttpInfo(id, createBulkBatchItemBulkRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -249,7 +267,9 @@ class BulkBatchesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createBulkBatchPublishWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateBulkBatchPublishRequest] createBulkBatchPublishRequest:
+  Future<Response> createBulkBatchPublishWithHttpInfo(String id, { CreateBulkBatchPublishRequest createBulkBatchPublishRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -260,14 +280,14 @@ class BulkBatchesApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBulkBatchPublishRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -287,8 +307,10 @@ class BulkBatchesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateBulkBatchPublishResponse> createBulkBatchPublish(String id,) async {
-    final response = await createBulkBatchPublishWithHttpInfo(id,);
+  ///
+  /// * [CreateBulkBatchPublishRequest] createBulkBatchPublishRequest:
+  Future<CreateBulkBatchPublishResponse> createBulkBatchPublish(String id, { CreateBulkBatchPublishRequest createBulkBatchPublishRequest, }) async {
+    final response = await createBulkBatchPublishWithHttpInfo(id,  createBulkBatchPublishRequest: createBulkBatchPublishRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -549,10 +571,15 @@ class BulkBatchesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateBulkBatchWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateBulkBatchRequest] updateBulkBatchRequest (required):
+  Future<Response> updateBulkBatchWithHttpInfo(String id, UpdateBulkBatchRequest updateBulkBatchRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updateBulkBatchRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateBulkBatchRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -560,14 +587,14 @@ class BulkBatchesApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateBulkBatchRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -587,8 +614,10 @@ class BulkBatchesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListBulkBatchesItem> updateBulkBatch(String id,) async {
-    final response = await updateBulkBatchWithHttpInfo(id,);
+  ///
+  /// * [UpdateBulkBatchRequest] updateBulkBatchRequest (required):
+  Future<ListBulkBatchesItem> updateBulkBatch(String id, UpdateBulkBatchRequest updateBulkBatchRequest,) async {
+    final response = await updateBulkBatchWithHttpInfo(id, updateBulkBatchRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -609,10 +638,15 @@ class BulkBatchesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateBulkBatchItemWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateBulkBatchItemRequest] updateBulkBatchItemRequest (required):
+  Future<Response> updateBulkBatchItemWithHttpInfo(String id, UpdateBulkBatchItemRequest updateBulkBatchItemRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updateBulkBatchItemRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateBulkBatchItemRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -620,14 +654,14 @@ class BulkBatchesApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateBulkBatchItemRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -647,8 +681,10 @@ class BulkBatchesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateBulkBatchItemResponse> updateBulkBatchItem(String id,) async {
-    final response = await updateBulkBatchItemWithHttpInfo(id,);
+  ///
+  /// * [UpdateBulkBatchItemRequest] updateBulkBatchItemRequest (required):
+  Future<CreateBulkBatchItemResponse> updateBulkBatchItem(String id, UpdateBulkBatchItemRequest updateBulkBatchItemRequest,) async {
+    final response = await updateBulkBatchItemWithHttpInfo(id, updateBulkBatchItemRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

@@ -17,10 +17,10 @@ class CreateSpatialPropertyDeedListResponseData {
     @required this.createdAt,
     @required this.status,
     this.storefrontId,
-    this.buyerUserId,
-    @required this.priceCents,
     @required this.sellerUserId,
     this.closedAt,
+    this.buyerUserId,
+    @required this.priceCents,
     @required this.deedId,
   });
 
@@ -32,13 +32,13 @@ class CreateSpatialPropertyDeedListResponseData {
 
   String storefrontId;
 
-  String buyerUserId;
-
-  num priceCents;
-
   String sellerUserId;
 
   DateTime closedAt;
+
+  String buyerUserId;
+
+  num priceCents;
 
   String deedId;
 
@@ -48,10 +48,10 @@ class CreateSpatialPropertyDeedListResponseData {
      other.createdAt == createdAt &&
      other.status == status &&
      other.storefrontId == storefrontId &&
-     other.buyerUserId == buyerUserId &&
-     other.priceCents == priceCents &&
      other.sellerUserId == sellerUserId &&
      other.closedAt == closedAt &&
+     other.buyerUserId == buyerUserId &&
+     other.priceCents == priceCents &&
      other.deedId == deedId;
 
   @override
@@ -61,14 +61,14 @@ class CreateSpatialPropertyDeedListResponseData {
     (createdAt == null ? 0 : createdAt.hashCode) +
     (status == null ? 0 : status.hashCode) +
     (storefrontId == null ? 0 : storefrontId.hashCode) +
-    (buyerUserId == null ? 0 : buyerUserId.hashCode) +
-    (priceCents == null ? 0 : priceCents.hashCode) +
     (sellerUserId == null ? 0 : sellerUserId.hashCode) +
     (closedAt == null ? 0 : closedAt.hashCode) +
+    (buyerUserId == null ? 0 : buyerUserId.hashCode) +
+    (priceCents == null ? 0 : priceCents.hashCode) +
     (deedId == null ? 0 : deedId.hashCode);
 
   @override
-  String toString() => 'CreateSpatialPropertyDeedListResponseData[id=$id, createdAt=$createdAt, status=$status, storefrontId=$storefrontId, buyerUserId=$buyerUserId, priceCents=$priceCents, sellerUserId=$sellerUserId, closedAt=$closedAt, deedId=$deedId]';
+  String toString() => 'CreateSpatialPropertyDeedListResponseData[id=$id, createdAt=$createdAt, status=$status, storefrontId=$storefrontId, sellerUserId=$sellerUserId, closedAt=$closedAt, buyerUserId=$buyerUserId, priceCents=$priceCents, deedId=$deedId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -78,14 +78,14 @@ class CreateSpatialPropertyDeedListResponseData {
     if (storefrontId != null) {
       json[r'storefrontId'] = storefrontId;
     }
-    if (buyerUserId != null) {
-      json[r'buyerUserId'] = buyerUserId;
-    }
-      json[r'priceCents'] = priceCents;
       json[r'sellerUserId'] = sellerUserId;
     if (closedAt != null) {
       json[r'closedAt'] = closedAt.toUtc().toIso8601String();
     }
+    if (buyerUserId != null) {
+      json[r'buyerUserId'] = buyerUserId;
+    }
+      json[r'priceCents'] = priceCents;
       json[r'deedId'] = deedId;
     return json;
   }
@@ -101,12 +101,12 @@ class CreateSpatialPropertyDeedListResponseData {
         createdAt: mapDateTime(json, r'createdAt', ''),
         status: mapValueOfType<String>(json, r'status'),
         storefrontId: mapValueOfType<String>(json, r'storefrontId'),
+        sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
+        closedAt: mapDateTime(json, r'closedAt', ''),
         buyerUserId: mapValueOfType<String>(json, r'buyerUserId'),
         priceCents: json[r'priceCents'] == null
           ? null
           : num.parse(json[r'priceCents'].toString()),
-        sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
-        closedAt: mapDateTime(json, r'closedAt', ''),
         deedId: mapValueOfType<String>(json, r'deedId'),
       );
     }

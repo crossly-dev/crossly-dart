@@ -24,6 +24,7 @@ class UpdateStorefrontProfileResponseDataProfile {
     this.blocks = const [],
     @required this.allItems,
     @required this.linkWebsite,
+    @required this.useSiteTracking,
   });
 
   num version;
@@ -52,6 +53,9 @@ class UpdateStorefrontProfileResponseDataProfile {
   /// Whether \"Visit our website\" links to the site (only when the site is published).
   bool linkWebsite;
 
+  /// Load the published website's pixels (and its cookie banner) on this Crossly Shop page too. Off by default.
+  bool useSiteTracking;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateStorefrontProfileResponseDataProfile &&
      other.version == version &&
@@ -64,7 +68,8 @@ class UpdateStorefrontProfileResponseDataProfile {
      other.shelves == shelves &&
      other.blocks == blocks &&
      other.allItems == allItems &&
-     other.linkWebsite == linkWebsite;
+     other.linkWebsite == linkWebsite &&
+     other.useSiteTracking == useSiteTracking;
 
   @override
   int get hashCode =>
@@ -79,10 +84,11 @@ class UpdateStorefrontProfileResponseDataProfile {
     (shelves == null ? 0 : shelves.hashCode) +
     (blocks == null ? 0 : blocks.hashCode) +
     (allItems == null ? 0 : allItems.hashCode) +
-    (linkWebsite == null ? 0 : linkWebsite.hashCode);
+    (linkWebsite == null ? 0 : linkWebsite.hashCode) +
+    (useSiteTracking == null ? 0 : useSiteTracking.hashCode);
 
   @override
-  String toString() => 'UpdateStorefrontProfileResponseDataProfile[version=$version, bannerImageUrl=$bannerImageUrl, logoImageUrl=$logoImageUrl, tagline=$tagline, bio=$bio, accent=$accent, announcement=$announcement, shelves=$shelves, blocks=$blocks, allItems=$allItems, linkWebsite=$linkWebsite]';
+  String toString() => 'UpdateStorefrontProfileResponseDataProfile[version=$version, bannerImageUrl=$bannerImageUrl, logoImageUrl=$logoImageUrl, tagline=$tagline, bio=$bio, accent=$accent, announcement=$announcement, shelves=$shelves, blocks=$blocks, allItems=$allItems, linkWebsite=$linkWebsite, useSiteTracking=$useSiteTracking]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -101,6 +107,7 @@ class UpdateStorefrontProfileResponseDataProfile {
       json[r'blocks'] = blocks;
       json[r'allItems'] = allItems;
       json[r'linkWebsite'] = linkWebsite;
+      json[r'useSiteTracking'] = useSiteTracking;
     return json;
   }
 
@@ -124,6 +131,7 @@ class UpdateStorefrontProfileResponseDataProfile {
         blocks: json[r'blocks'] is List ? (json[r'blocks'] as List).cast<Map<String, Object>>() : const [],
         allItems: GetStorefrontProfileResponseDataProfileAllItems.fromJson(json[r'allItems']),
         linkWebsite: mapValueOfType<bool>(json, r'linkWebsite'),
+        useSiteTracking: mapValueOfType<bool>(json, r'useSiteTracking'),
       );
     }
     return null;

@@ -1,0 +1,84 @@
+//
+// AUTO-GENERATED FILE, DO NOT MODIFY!
+//
+// @dart=2.0
+
+// ignore_for_file: unused_element, unused_import
+// ignore_for_file: always_put_required_named_parameters_first
+// ignore_for_file: constant_identifier_names
+// ignore_for_file: lines_longer_than_80_chars
+
+part of openapi.api;
+
+class GetWorldStandResponse {
+  /// Returns a new [GetWorldStandResponse] instance.
+  GetWorldStandResponse({
+    @required this.data,
+  });
+
+  GetWorldStandResponseData data;
+
+  @override
+  bool operator ==(Object other) => identical(this, other) || other is GetWorldStandResponse &&
+     other.data == data;
+
+  @override
+  int get hashCode =>
+  // ignore: unnecessary_parenthesis
+    (data == null ? 0 : data.hashCode);
+
+  @override
+  String toString() => 'GetWorldStandResponse[data=$data]';
+
+  Map<String, dynamic> toJson() {
+    final json = <String, dynamic>{};
+      json[r'data'] = data;
+    return json;
+  }
+
+  /// Returns a new [GetWorldStandResponse] instance and imports its values from
+  /// [value] if it's a [Map], null otherwise.
+  // ignore: prefer_constructors_over_static_methods
+  static GetWorldStandResponse fromJson(dynamic value) {
+    if (value is Map) {
+      final json = value.cast<String, dynamic>();
+      return GetWorldStandResponse(
+        data: GetWorldStandResponseData.fromJson(json[r'data']),
+      );
+    }
+    return null;
+  }
+
+  static List<GetWorldStandResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
+    json is List && json.isNotEmpty
+      ? json.map(GetWorldStandResponse.fromJson).toList(growable: true == growable)
+      : true == emptyIsNull ? null : <GetWorldStandResponse>[];
+
+  static Map<String, GetWorldStandResponse> mapFromJson(dynamic json) {
+    final map = <String, GetWorldStandResponse>{};
+    if (json is Map && json.isNotEmpty) {
+      json
+        .cast<String, dynamic>()
+        .forEach((key, dynamic value) => map[key] = GetWorldStandResponse.fromJson(value));
+    }
+    return map;
+  }
+
+  // maps a json object with a list of GetWorldStandResponse-objects as value to a dart map
+  static Map<String, List<GetWorldStandResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+    final map = <String, List<GetWorldStandResponse>>{};
+    if (json is Map && json.isNotEmpty) {
+      json
+        .cast<String, dynamic>()
+        .forEach((key, dynamic value) {
+          map[key] = GetWorldStandResponse.listFromJson(
+            value,
+            emptyIsNull: emptyIsNull,
+            growable: growable,
+          );
+        });
+    }
+    return map;
+  }
+}
+

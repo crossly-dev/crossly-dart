@@ -17,8 +17,8 @@ class CreateSpatialScenePlaceResponseData {
     @required this.createdAt,
     @required this.updatedAt,
     @required this.inventoryItemId,
-    @required this.nodeId,
     @required this.pinned,
+    @required this.nodeId,
     @required this.sceneId,
     this.inventoryUnitId,
     @required this.slotIndex,
@@ -32,9 +32,9 @@ class CreateSpatialScenePlaceResponseData {
 
   String inventoryItemId;
 
-  String nodeId;
-
   bool pinned;
+
+  String nodeId;
 
   String sceneId;
 
@@ -48,8 +48,8 @@ class CreateSpatialScenePlaceResponseData {
      other.createdAt == createdAt &&
      other.updatedAt == updatedAt &&
      other.inventoryItemId == inventoryItemId &&
-     other.nodeId == nodeId &&
      other.pinned == pinned &&
+     other.nodeId == nodeId &&
      other.sceneId == sceneId &&
      other.inventoryUnitId == inventoryUnitId &&
      other.slotIndex == slotIndex;
@@ -61,14 +61,14 @@ class CreateSpatialScenePlaceResponseData {
     (createdAt == null ? 0 : createdAt.hashCode) +
     (updatedAt == null ? 0 : updatedAt.hashCode) +
     (inventoryItemId == null ? 0 : inventoryItemId.hashCode) +
-    (nodeId == null ? 0 : nodeId.hashCode) +
     (pinned == null ? 0 : pinned.hashCode) +
+    (nodeId == null ? 0 : nodeId.hashCode) +
     (sceneId == null ? 0 : sceneId.hashCode) +
     (inventoryUnitId == null ? 0 : inventoryUnitId.hashCode) +
     (slotIndex == null ? 0 : slotIndex.hashCode);
 
   @override
-  String toString() => 'CreateSpatialScenePlaceResponseData[id=$id, createdAt=$createdAt, updatedAt=$updatedAt, inventoryItemId=$inventoryItemId, nodeId=$nodeId, pinned=$pinned, sceneId=$sceneId, inventoryUnitId=$inventoryUnitId, slotIndex=$slotIndex]';
+  String toString() => 'CreateSpatialScenePlaceResponseData[id=$id, createdAt=$createdAt, updatedAt=$updatedAt, inventoryItemId=$inventoryItemId, pinned=$pinned, nodeId=$nodeId, sceneId=$sceneId, inventoryUnitId=$inventoryUnitId, slotIndex=$slotIndex]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -76,8 +76,8 @@ class CreateSpatialScenePlaceResponseData {
       json[r'createdAt'] = createdAt.toUtc().toIso8601String();
       json[r'updatedAt'] = updatedAt.toUtc().toIso8601String();
       json[r'inventoryItemId'] = inventoryItemId;
-      json[r'nodeId'] = nodeId;
       json[r'pinned'] = pinned;
+      json[r'nodeId'] = nodeId;
       json[r'sceneId'] = sceneId;
     if (inventoryUnitId != null) {
       json[r'inventoryUnitId'] = inventoryUnitId;
@@ -97,8 +97,8 @@ class CreateSpatialScenePlaceResponseData {
         createdAt: mapDateTime(json, r'createdAt', ''),
         updatedAt: mapDateTime(json, r'updatedAt', ''),
         inventoryItemId: mapValueOfType<String>(json, r'inventoryItemId'),
-        nodeId: mapValueOfType<String>(json, r'nodeId'),
         pinned: mapValueOfType<bool>(json, r'pinned'),
+        nodeId: mapValueOfType<String>(json, r'nodeId'),
         sceneId: mapValueOfType<String>(json, r'sceneId'),
         inventoryUnitId: mapValueOfType<String>(json, r'inventoryUnitId'),
         slotIndex: json[r'slotIndex'] == null

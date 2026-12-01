@@ -19,7 +19,7 @@ Method | HTTP request | Description
 
 
 # **createBreak**
-> CreateBreakResponse createBreak()
+> CreateBreakResponse createBreak(createBreakRequest)
 
 Start a break on one of your listings: pick (buyers choose a spot) or random (drawn). The seed is committed now and revealed at the draw.
 
@@ -34,9 +34,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = BreaksApi();
+final createBreakRequest = CreateBreakRequest(); // CreateBreakRequest | 
 
 try {
-    final result = api_instance.createBreak();
+    final result = api_instance.createBreak(createBreakRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BreaksApi->createBreak: $e\n');
@@ -44,7 +45,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBreakRequest** | **CreateBreakRequest**|  | 
 
 ### Return type
 
@@ -56,13 +60,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBreakCancel**
-> UpdateGroupBuyResponse createBreakCancel(id)
+> DeleteLiveClipResponse createBreakCancel(id)
 
 Cancel a break before any spot is paid for; after that, refund those orders instead (409).
 
@@ -95,7 +99,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -156,7 +160,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBreakOpened**
-> UpdateGroupBuyResponse createBreakOpened(id)
+> DeleteLiveClipResponse createBreakOpened(id)
 
 Mark the product opened on stream.
 
@@ -189,7 +193,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -203,7 +207,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBreakSpotHit**
-> UpdateGroupBuyResponse createBreakSpotHit(id, spotId)
+> DeleteLiveClipResponse createBreakSpotHit(id, spotId, createBreakSpotHitRequest)
 
 Record what a spot pulled.
 
@@ -220,9 +224,10 @@ import 'package:crossly/api.dart';
 final api_instance = BreaksApi();
 final id = id_example; // String | 
 final spotId = spotId_example; // String | 
+final createBreakSpotHitRequest = CreateBreakSpotHitRequest(); // CreateBreakSpotHitRequest | 
 
 try {
-    final result = api_instance.createBreakSpotHit(id, spotId);
+    final result = api_instance.createBreakSpotHit(id, spotId, createBreakSpotHitRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BreaksApi->createBreakSpotHit: $e\n');
@@ -235,10 +240,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
  **spotId** | **String**|  | 
+ **createBreakSpotHitRequest** | **CreateBreakSpotHitRequest**|  | 
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -246,7 +252,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

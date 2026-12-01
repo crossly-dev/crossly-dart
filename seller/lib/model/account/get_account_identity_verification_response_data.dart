@@ -159,17 +159,17 @@ class GetAccountIdentityVerificationResponseDataStatusEnum {
   String toJson() => value;
 
   static const verified = GetAccountIdentityVerificationResponseDataStatusEnum._(r'verified');
+  static const processing = GetAccountIdentityVerificationResponseDataStatusEnum._(r'processing');
   static const unverified = GetAccountIdentityVerificationResponseDataStatusEnum._(r'unverified');
   static const requiresInput = GetAccountIdentityVerificationResponseDataStatusEnum._(r'requires_input');
-  static const processing = GetAccountIdentityVerificationResponseDataStatusEnum._(r'processing');
   static const canceled = GetAccountIdentityVerificationResponseDataStatusEnum._(r'canceled');
 
   /// List of all possible values in this [enum][GetAccountIdentityVerificationResponseDataStatusEnum].
   static const values = <GetAccountIdentityVerificationResponseDataStatusEnum>[
     verified,
+    processing,
     unverified,
     requiresInput,
-    processing,
     canceled,
   ];
 
@@ -203,9 +203,9 @@ class GetAccountIdentityVerificationResponseDataStatusEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'verified': return GetAccountIdentityVerificationResponseDataStatusEnum.verified;
+        case r'processing': return GetAccountIdentityVerificationResponseDataStatusEnum.processing;
         case r'unverified': return GetAccountIdentityVerificationResponseDataStatusEnum.unverified;
         case r'requires_input': return GetAccountIdentityVerificationResponseDataStatusEnum.requiresInput;
-        case r'processing': return GetAccountIdentityVerificationResponseDataStatusEnum.processing;
         case r'canceled': return GetAccountIdentityVerificationResponseDataStatusEnum.canceled;
         default:
           if (allowNull == false) {

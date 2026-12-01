@@ -196,15 +196,15 @@ class GetCreatorCollectionResponseDataLaunchStatsTimelineStateEnum {
 
   static const skipped = GetCreatorCollectionResponseDataLaunchStatsTimelineStateEnum._(r'skipped');
   static const current = GetCreatorCollectionResponseDataLaunchStatsTimelineStateEnum._(r'current');
-  static const done = GetCreatorCollectionResponseDataLaunchStatsTimelineStateEnum._(r'done');
   static const upcoming = GetCreatorCollectionResponseDataLaunchStatsTimelineStateEnum._(r'upcoming');
+  static const done = GetCreatorCollectionResponseDataLaunchStatsTimelineStateEnum._(r'done');
 
   /// List of all possible values in this [enum][GetCreatorCollectionResponseDataLaunchStatsTimelineStateEnum].
   static const values = <GetCreatorCollectionResponseDataLaunchStatsTimelineStateEnum>[
     skipped,
     current,
-    done,
     upcoming,
+    done,
   ];
 
   static GetCreatorCollectionResponseDataLaunchStatsTimelineStateEnum fromJson(dynamic value) =>
@@ -238,8 +238,8 @@ class GetCreatorCollectionResponseDataLaunchStatsTimelineStateEnumTypeTransforme
       switch (data.toString()) {
         case r'skipped': return GetCreatorCollectionResponseDataLaunchStatsTimelineStateEnum.skipped;
         case r'current': return GetCreatorCollectionResponseDataLaunchStatsTimelineStateEnum.current;
-        case r'done': return GetCreatorCollectionResponseDataLaunchStatsTimelineStateEnum.done;
         case r'upcoming': return GetCreatorCollectionResponseDataLaunchStatsTimelineStateEnum.upcoming;
+        case r'done': return GetCreatorCollectionResponseDataLaunchStatsTimelineStateEnum.done;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

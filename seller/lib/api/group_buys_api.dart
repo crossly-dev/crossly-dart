@@ -19,19 +19,28 @@ class GroupBuysApi {
   /// Run a group buy on a listing with stock: price tiers by committed quantity, a goal and minimum to proceed, a per-buyer max, a deadline, authorize-now or pay-now-refund-the-difference, a goal-miss policy (cancel, proceed, extend once), visibility, placement and share copy. The original body (tiers by buyer count, minBuyers, days) is still accepted.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createGroupBuyWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateGroupBuyRequest] createGroupBuyRequest (required):
+  Future<Response> createGroupBuyWithHttpInfo(CreateGroupBuyRequest createGroupBuyRequest,) async {
+    // Verify required params are set.
+    if (createGroupBuyRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createGroupBuyRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/group-buys';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createGroupBuyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -47,8 +56,12 @@ class GroupBuysApi {
   }
 
   /// Run a group buy on a listing with stock: price tiers by committed quantity, a goal and minimum to proceed, a per-buyer max, a deadline, authorize-now or pay-now-refund-the-difference, a goal-miss policy (cancel, proceed, extend once), visibility, placement and share copy. The original body (tiers by buyer count, minBuyers, days) is still accepted.
-  Future<CreateBreakResponse> createGroupBuy() async {
-    final response = await createGroupBuyWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateGroupBuyRequest] createGroupBuyRequest (required):
+  Future<CreateBreakResponse> createGroupBuy(CreateGroupBuyRequest createGroupBuyRequest,) async {
+    final response = await createGroupBuyWithHttpInfo(createGroupBuyRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -189,7 +202,9 @@ class GroupBuysApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createGroupBuyExtendWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateGroupBuyExtendRequest] createGroupBuyExtendRequest:
+  Future<Response> createGroupBuyExtendWithHttpInfo(String id, { CreateGroupBuyExtendRequest createGroupBuyExtendRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -200,14 +215,14 @@ class GroupBuysApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createGroupBuyExtendRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -227,8 +242,10 @@ class GroupBuysApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateGroupBuyExtendResponse> createGroupBuyExtend(String id,) async {
-    final response = await createGroupBuyExtendWithHttpInfo(id,);
+  ///
+  /// * [CreateGroupBuyExtendRequest] createGroupBuyExtendRequest:
+  Future<CreateGroupBuyExtendResponse> createGroupBuyExtend(String id, { CreateGroupBuyExtendRequest createGroupBuyExtendRequest, }) async {
+    final response = await createGroupBuyExtendWithHttpInfo(id,  createGroupBuyExtendRequest: createGroupBuyExtendRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -249,7 +266,9 @@ class GroupBuysApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createGroupBuyMessageWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateGroupBuyMessageRequest] createGroupBuyMessageRequest:
+  Future<Response> createGroupBuyMessageWithHttpInfo(String id, { CreateGroupBuyMessageRequest createGroupBuyMessageRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -260,14 +279,14 @@ class GroupBuysApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createGroupBuyMessageRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -287,8 +306,10 @@ class GroupBuysApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateGroupBuyMessageResponse> createGroupBuyMessage(String id,) async {
-    final response = await createGroupBuyMessageWithHttpInfo(id,);
+  ///
+  /// * [CreateGroupBuyMessageRequest] createGroupBuyMessageRequest:
+  Future<CreateGroupBuyMessageResponse> createGroupBuyMessage(String id, { CreateGroupBuyMessageRequest createGroupBuyMessageRequest, }) async {
+    final response = await createGroupBuyMessageWithHttpInfo(id,  createGroupBuyMessageRequest: createGroupBuyMessageRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -475,7 +496,9 @@ class GroupBuysApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateGroupBuyWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateGroupBuyRequest] updateGroupBuyRequest:
+  Future<Response> updateGroupBuyWithHttpInfo(String id, { UpdateGroupBuyRequest updateGroupBuyRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -486,14 +509,14 @@ class GroupBuysApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateGroupBuyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -513,8 +536,10 @@ class GroupBuysApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<UpdateGroupBuyResponse> updateGroupBuy(String id,) async {
-    final response = await updateGroupBuyWithHttpInfo(id,);
+  ///
+  /// * [UpdateGroupBuyRequest] updateGroupBuyRequest:
+  Future<DeleteLiveClipResponse> updateGroupBuy(String id, { UpdateGroupBuyRequest updateGroupBuyRequest, }) async {
+    final response = await updateGroupBuyWithHttpInfo(id,  updateGroupBuyRequest: updateGroupBuyRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -522,9 +547,9 @@ class GroupBuysApi {
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
     if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateGroupBuyResponse',) as UpdateGroupBuyResponse;
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteLiveClipResponse',) as DeleteLiveClipResponse;
     
     }
-    return Future<UpdateGroupBuyResponse>.value();
+    return Future<DeleteLiveClipResponse>.value();
   }
 }

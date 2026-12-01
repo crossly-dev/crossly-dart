@@ -23,7 +23,9 @@ class WorldsAdsApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<Response> getWorldExperienceAdWithHttpInfo(String experienceId,) async {
+  ///
+  /// * [num] slots:
+  Future<Response> getWorldExperienceAdWithHttpInfo(String experienceId, { num slots, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -39,6 +41,10 @@ class WorldsAdsApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (slots != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'slots', slots));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -61,8 +67,10 @@ class WorldsAdsApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<GetWorldExperienceAdResponse> getWorldExperienceAd(String experienceId,) async {
-    final response = await getWorldExperienceAdWithHttpInfo(experienceId,);
+  ///
+  /// * [num] slots:
+  Future<GetWorldExperienceAdResponse> getWorldExperienceAd(String experienceId, { num slots, }) async {
+    final response = await getWorldExperienceAdWithHttpInfo(experienceId,  slots: slots, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -83,7 +91,9 @@ class WorldsAdsApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<Response> getWorldExperienceAdReportWithHttpInfo(String experienceId,) async {
+  ///
+  /// * [num] days:
+  Future<Response> getWorldExperienceAdReportWithHttpInfo(String experienceId, { num days, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -99,6 +109,10 @@ class WorldsAdsApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (days != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'days', days));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -121,8 +135,10 @@ class WorldsAdsApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<GetWorldExperienceAdReportResponse> getWorldExperienceAdReport(String experienceId,) async {
-    final response = await getWorldExperienceAdReportWithHttpInfo(experienceId,);
+  ///
+  /// * [num] days:
+  Future<GetWorldExperienceAdReportResponse> getWorldExperienceAdReport(String experienceId, { num days, }) async {
+    final response = await getWorldExperienceAdReportWithHttpInfo(experienceId,  days: days, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -203,7 +219,9 @@ class WorldsAdsApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<Response> updateWorldExperienceAdSettingWithHttpInfo(String experienceId,) async {
+  ///
+  /// * [EnabledRequest] enabledRequest:
+  Future<Response> updateWorldExperienceAdSettingWithHttpInfo(String experienceId, { EnabledRequest enabledRequest, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -214,14 +232,14 @@ class WorldsAdsApi {
       .replaceAll('{experienceId}', experienceId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = enabledRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -241,8 +259,10 @@ class WorldsAdsApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<GetWorldExperienceAdSettingResponse> updateWorldExperienceAdSetting(String experienceId,) async {
-    final response = await updateWorldExperienceAdSettingWithHttpInfo(experienceId,);
+  ///
+  /// * [EnabledRequest] enabledRequest:
+  Future<GetWorldExperienceAdSettingResponse> updateWorldExperienceAdSetting(String experienceId, { EnabledRequest enabledRequest, }) async {
+    final response = await updateWorldExperienceAdSettingWithHttpInfo(experienceId,  enabledRequest: enabledRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

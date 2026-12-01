@@ -19,19 +19,25 @@ class WholesaleApi {
   /// Invite a buyer by email to one or more of your catalogs. Binds to their account now if they have one, or when they sign up.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWholesaleBuyerInviteWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWholesaleBuyerInviteRequest] createWholesaleBuyerInviteRequest:
+  Future<Response> createWholesaleBuyerInviteWithHttpInfo({ CreateWholesaleBuyerInviteRequest createWholesaleBuyerInviteRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/wholesale/buyers/invite';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWholesaleBuyerInviteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -47,8 +53,12 @@ class WholesaleApi {
   }
 
   /// Invite a buyer by email to one or more of your catalogs. Binds to their account now if they have one, or when they sign up.
-  Future<CreateWholesaleBuyerInviteResponse> createWholesaleBuyerInvite() async {
-    final response = await createWholesaleBuyerInviteWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWholesaleBuyerInviteRequest] createWholesaleBuyerInviteRequest:
+  Future<CreateWholesaleBuyerInviteResponse> createWholesaleBuyerInvite({ CreateWholesaleBuyerInviteRequest createWholesaleBuyerInviteRequest, }) async {
+    final response = await createWholesaleBuyerInviteWithHttpInfo( createWholesaleBuyerInviteRequest: createWholesaleBuyerInviteRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -65,19 +75,25 @@ class WholesaleApi {
   /// Revoke every catalog grant a buyer (or invited email) has with you. Their terms and invoices are kept.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWholesaleBuyerRemoveWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWholesaleBuyerRemoveRequest] createWholesaleBuyerRemoveRequest:
+  Future<Response> createWholesaleBuyerRemoveWithHttpInfo({ CreateWholesaleBuyerRemoveRequest createWholesaleBuyerRemoveRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/wholesale/buyers/remove';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWholesaleBuyerRemoveRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -93,8 +109,12 @@ class WholesaleApi {
   }
 
   /// Revoke every catalog grant a buyer (or invited email) has with you. Their terms and invoices are kept.
-  Future<CreateWholesaleBuyerRemoveResponse> createWholesaleBuyerRemove() async {
-    final response = await createWholesaleBuyerRemoveWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWholesaleBuyerRemoveRequest] createWholesaleBuyerRemoveRequest:
+  Future<CreateWholesaleBuyerRemoveResponse> createWholesaleBuyerRemove({ CreateWholesaleBuyerRemoveRequest createWholesaleBuyerRemoveRequest, }) async {
+    final response = await createWholesaleBuyerRemoveWithHttpInfo( createWholesaleBuyerRemoveRequest: createWholesaleBuyerRemoveRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -111,19 +131,25 @@ class WholesaleApi {
   /// Create a catalog. visibility public | public_prices_private (prices for approved buyers) | private_discoverable (listed, opened on approval) | link (anyone with the URL) | invite (named buyers only; \"private\" is accepted as invite); autoApprove never | verified | all; the cascade terms (minOrderQuantity, casePack, leadTimeDays, verifiedOnly, priceVisibility, maxPerOrder, backorder, restockEta, preset ids) default every item; listed advertises a public catalog in the wholesale directory (never its prices).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWholesaleCatalogWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWholesaleCatalogRequest] createWholesaleCatalogRequest:
+  Future<Response> createWholesaleCatalogWithHttpInfo({ CreateWholesaleCatalogRequest createWholesaleCatalogRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/wholesale/catalogs';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWholesaleCatalogRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -139,8 +165,12 @@ class WholesaleApi {
   }
 
   /// Create a catalog. visibility public | public_prices_private (prices for approved buyers) | private_discoverable (listed, opened on approval) | link (anyone with the URL) | invite (named buyers only; \"private\" is accepted as invite); autoApprove never | verified | all; the cascade terms (minOrderQuantity, casePack, leadTimeDays, verifiedOnly, priceVisibility, maxPerOrder, backorder, restockEta, preset ids) default every item; listed advertises a public catalog in the wholesale directory (never its prices).
-  Future<CreateWholesaleCatalogResponse> createWholesaleCatalog() async {
-    final response = await createWholesaleCatalogWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWholesaleCatalogRequest] createWholesaleCatalogRequest:
+  Future<CreateWholesaleCatalogResponse> createWholesaleCatalog({ CreateWholesaleCatalogRequest createWholesaleCatalogRequest, }) async {
+    final response = await createWholesaleCatalogWithHttpInfo( createWholesaleCatalogRequest: createWholesaleCatalogRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -154,22 +184,28 @@ class WholesaleApi {
     return Future<CreateWholesaleCatalogResponse>.value();
   }
 
-  /// Add your Crossly listings to a catalog (up to 500), each with an optional wholesalePriceCents, minOrderQuantity and casePack. Items already in the catalog have their terms updated.
+  /// Email a pending catalog invite again (an invited address with no Crossly account yet). One send per invite every 15 minutes: 429 with Retry-After inside that window. grantId is the catalogs[].grantId of GET /wholesale/buyers. Uses the X-Storefront-Id store.
   ///
   /// Note: This method returns the HTTP [Response].
   ///
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWholesaleCatalogItemWithHttpInfo(String id,) async {
+  ///
+  /// * [String] grantId (required):
+  Future<Response> createWholesaleCatalogAccessResendWithHttpInfo(String id, String grantId,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
     }
+    if (grantId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: grantId');
+    }
 
     // ignore: prefer_const_declarations
-    final path = r'/v1/wholesale/catalogs/{id}/items'
-      .replaceAll('{id}', id);
+    final path = r'/v1/wholesale/catalogs/{id}/access/{grantId}/resend'
+      .replaceAll('{id}', id)
+      .replaceAll('{grantId}', grantId);
 
     // ignore: prefer_final_locals
     Object postBody;
@@ -194,13 +230,79 @@ class WholesaleApi {
     );
   }
 
+  /// Email a pending catalog invite again (an invited address with no Crossly account yet). One send per invite every 15 minutes: 429 with Retry-After inside that window. grantId is the catalogs[].grantId of GET /wholesale/buyers. Uses the X-Storefront-Id store.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [String] grantId (required):
+  Future<CreateWholesaleCatalogAccessResendResponse> createWholesaleCatalogAccessResend(String id, String grantId,) async {
+    final response = await createWholesaleCatalogAccessResendWithHttpInfo(id, grantId,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWholesaleCatalogAccessResendResponse',) as CreateWholesaleCatalogAccessResendResponse;
+    
+    }
+    return Future<CreateWholesaleCatalogAccessResendResponse>.value();
+  }
+
+  /// Add your Crossly listings to a catalog (up to 500), each with an optional wholesalePriceCents, minOrderQuantity and casePack. Items already in the catalog have their terms updated.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [CreateWholesaleCatalogItemRequest] createWholesaleCatalogItemRequest:
+  Future<Response> createWholesaleCatalogItemWithHttpInfo(String id, { CreateWholesaleCatalogItemRequest createWholesaleCatalogItemRequest, }) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/wholesale/catalogs/{id}/items'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody = createWholesaleCatalogItemRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
   /// Add your Crossly listings to a catalog (up to 500), each with an optional wholesalePriceCents, minOrderQuantity and casePack. Items already in the catalog have their terms updated.
   ///
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWholesaleCatalogItemResponse> createWholesaleCatalogItem(String id,) async {
-    final response = await createWholesaleCatalogItemWithHttpInfo(id,);
+  ///
+  /// * [CreateWholesaleCatalogItemRequest] createWholesaleCatalogItemRequest:
+  Future<CreateWholesaleCatalogItemResponse> createWholesaleCatalogItem(String id, { CreateWholesaleCatalogItemRequest createWholesaleCatalogItemRequest, }) async {
+    final response = await createWholesaleCatalogItemWithHttpInfo(id,  createWholesaleCatalogItemRequest: createWholesaleCatalogItemRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -217,19 +319,25 @@ class WholesaleApi {
   /// Create a draft trade drop: name, dropAt (ISO; when it opens), audience trade|catalog (+ audienceCatalogId), kind release|prebook. A pre-book needs depositBps (100-9900) and shipBy (YYYY-MM-DD), and takes balanceNetDays (0-90) for the balance invoice. listingIds are your listing ids, each on Crossly. A pre-book makes its listings pre-orders, so buyers pay the deposit at checkout. Schedule it with PATCH status \"scheduled\".
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWholesaleDropWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWholesaleDropRequest] createWholesaleDropRequest:
+  Future<Response> createWholesaleDropWithHttpInfo({ CreateWholesaleDropRequest createWholesaleDropRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/wholesale/drops';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWholesaleDropRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -245,8 +353,12 @@ class WholesaleApi {
   }
 
   /// Create a draft trade drop: name, dropAt (ISO; when it opens), audience trade|catalog (+ audienceCatalogId), kind release|prebook. A pre-book needs depositBps (100-9900) and shipBy (YYYY-MM-DD), and takes balanceNetDays (0-90) for the balance invoice. listingIds are your listing ids, each on Crossly. A pre-book makes its listings pre-orders, so buyers pay the deposit at checkout. Schedule it with PATCH status \"scheduled\".
-  Future<CreateWholesaleDropResponse> createWholesaleDrop() async {
-    final response = await createWholesaleDropWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWholesaleDropRequest] createWholesaleDropRequest:
+  Future<CreateWholesaleDropResponse> createWholesaleDrop({ CreateWholesaleDropRequest createWholesaleDropRequest, }) async {
+    final response = await createWholesaleDropWithHttpInfo( createWholesaleDropRequest: createWholesaleDropRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -327,7 +439,9 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWholesaleFreightRequestAnswerWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWholesaleFreightRequestAnswerRequest] createWholesaleFreightRequestAnswerRequest:
+  Future<Response> createWholesaleFreightRequestAnswerWithHttpInfo(String id, { CreateWholesaleFreightRequestAnswerRequest createWholesaleFreightRequestAnswerRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -338,14 +452,14 @@ class WholesaleApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWholesaleFreightRequestAnswerRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -365,8 +479,10 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWholesaleFreightRequestAnswerResponse> createWholesaleFreightRequestAnswer(String id,) async {
-    final response = await createWholesaleFreightRequestAnswerWithHttpInfo(id,);
+  ///
+  /// * [CreateWholesaleFreightRequestAnswerRequest] createWholesaleFreightRequestAnswerRequest:
+  Future<CreateWholesaleFreightRequestAnswerResponse> createWholesaleFreightRequestAnswer(String id, { CreateWholesaleFreightRequestAnswerRequest createWholesaleFreightRequestAnswerRequest, }) async {
+    final response = await createWholesaleFreightRequestAnswerWithHttpInfo(id,  createWholesaleFreightRequestAnswerRequest: createWholesaleFreightRequestAnswerRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -383,19 +499,25 @@ class WholesaleApi {
   /// Create a customer group with a discount in basis points (up to 9000). A buyer in several groups gets the best rate, never a stacked one.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWholesaleGroupWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWholesaleGroupRequest] createWholesaleGroupRequest:
+  Future<Response> createWholesaleGroupWithHttpInfo({ CreateWholesaleGroupRequest createWholesaleGroupRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/wholesale/groups';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWholesaleGroupRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -411,8 +533,12 @@ class WholesaleApi {
   }
 
   /// Create a customer group with a discount in basis points (up to 9000). A buyer in several groups gets the best rate, never a stacked one.
-  Future<CreateWholesaleGroupResponse> createWholesaleGroup() async {
-    final response = await createWholesaleGroupWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWholesaleGroupRequest] createWholesaleGroupRequest:
+  Future<CreateWholesaleGroupResponse> createWholesaleGroup({ CreateWholesaleGroupRequest createWholesaleGroupRequest, }) async {
+    final response = await createWholesaleGroupWithHttpInfo( createWholesaleGroupRequest: createWholesaleGroupRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -433,7 +559,9 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWholesaleGroupMemberWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWholesaleBuyerRemoveRequest] createWholesaleBuyerRemoveRequest:
+  Future<Response> createWholesaleGroupMemberWithHttpInfo(String id, { CreateWholesaleBuyerRemoveRequest createWholesaleBuyerRemoveRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -444,14 +572,14 @@ class WholesaleApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWholesaleBuyerRemoveRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -471,8 +599,10 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWholesaleGroupMemberResponse> createWholesaleGroupMember(String id,) async {
-    final response = await createWholesaleGroupMemberWithHttpInfo(id,);
+  ///
+  /// * [CreateWholesaleBuyerRemoveRequest] createWholesaleBuyerRemoveRequest:
+  Future<CreateWholesaleGroupMemberResponse> createWholesaleGroupMember(String id, { CreateWholesaleBuyerRemoveRequest createWholesaleBuyerRemoveRequest, }) async {
+    final response = await createWholesaleGroupMemberWithHttpInfo(id,  createWholesaleBuyerRemoveRequest: createWholesaleBuyerRemoveRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -493,7 +623,9 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWholesaleInvoiceCreditNoteWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWholesaleInvoiceCreditNoteRequest] createWholesaleInvoiceCreditNoteRequest:
+  Future<Response> createWholesaleInvoiceCreditNoteWithHttpInfo(String id, { CreateWholesaleInvoiceCreditNoteRequest createWholesaleInvoiceCreditNoteRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -504,14 +636,14 @@ class WholesaleApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWholesaleInvoiceCreditNoteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -531,8 +663,10 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWholesaleInvoiceCreditNoteResponse> createWholesaleInvoiceCreditNote(String id,) async {
-    final response = await createWholesaleInvoiceCreditNoteWithHttpInfo(id,);
+  ///
+  /// * [CreateWholesaleInvoiceCreditNoteRequest] createWholesaleInvoiceCreditNoteRequest:
+  Future<CreateWholesaleInvoiceCreditNoteResponse> createWholesaleInvoiceCreditNote(String id, { CreateWholesaleInvoiceCreditNoteRequest createWholesaleInvoiceCreditNoteRequest, }) async {
+    final response = await createWholesaleInvoiceCreditNoteWithHttpInfo(id,  createWholesaleInvoiceCreditNoteRequest: createWholesaleInvoiceCreditNoteRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -613,7 +747,9 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWholesaleInvoiceMarkPaidWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWholesaleInvoiceMarkPaidRequest] createWholesaleInvoiceMarkPaidRequest:
+  Future<Response> createWholesaleInvoiceMarkPaidWithHttpInfo(String id, { CreateWholesaleInvoiceMarkPaidRequest createWholesaleInvoiceMarkPaidRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -624,14 +760,14 @@ class WholesaleApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWholesaleInvoiceMarkPaidRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -651,8 +787,10 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<WholesaleInvoiceResponse> createWholesaleInvoiceMarkPaid(String id,) async {
-    final response = await createWholesaleInvoiceMarkPaidWithHttpInfo(id,);
+  ///
+  /// * [CreateWholesaleInvoiceMarkPaidRequest] createWholesaleInvoiceMarkPaidRequest:
+  Future<WholesaleInvoiceResponse> createWholesaleInvoiceMarkPaid(String id, { CreateWholesaleInvoiceMarkPaidRequest createWholesaleInvoiceMarkPaidRequest, }) async {
+    final response = await createWholesaleInvoiceMarkPaidWithHttpInfo(id,  createWholesaleInvoiceMarkPaidRequest: createWholesaleInvoiceMarkPaidRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -793,7 +931,9 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWholesaleInvoiceWriteOffWithHttpInfo(String id,) async {
+  ///
+  /// * [NoteRequest] noteRequest:
+  Future<Response> createWholesaleInvoiceWriteOffWithHttpInfo(String id, { NoteRequest noteRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -804,14 +944,14 @@ class WholesaleApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = noteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -831,8 +971,10 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<WholesaleInvoiceResponse> createWholesaleInvoiceWriteOff(String id,) async {
-    final response = await createWholesaleInvoiceWriteOffWithHttpInfo(id,);
+  ///
+  /// * [NoteRequest] noteRequest:
+  Future<WholesaleInvoiceResponse> createWholesaleInvoiceWriteOff(String id, { NoteRequest noteRequest, }) async {
+    final response = await createWholesaleInvoiceWriteOffWithHttpInfo(id,  noteRequest: noteRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -849,19 +991,25 @@ class WholesaleApi {
   /// Check a ships-from origin ({ postalCode, country, city?, region? }) with the shipping validator without saving it. 400 invalid_ships_from with the issues; 422 for an embargoed origin.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWholesaleProfileShipsFromValidateWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWholesaleProfileShipsFromValidateRequest] createWholesaleProfileShipsFromValidateRequest:
+  Future<Response> createWholesaleProfileShipsFromValidateWithHttpInfo({ CreateWholesaleProfileShipsFromValidateRequest createWholesaleProfileShipsFromValidateRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/wholesale/profile/ships-from/validate';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWholesaleProfileShipsFromValidateRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -877,8 +1025,12 @@ class WholesaleApi {
   }
 
   /// Check a ships-from origin ({ postalCode, country, city?, region? }) with the shipping validator without saving it. 400 invalid_ships_from with the issues; 422 for an embargoed origin.
-  Future<CreateWholesaleProfileShipsFromValidateResponse> createWholesaleProfileShipsFromValidate() async {
-    final response = await createWholesaleProfileShipsFromValidateWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWholesaleProfileShipsFromValidateRequest] createWholesaleProfileShipsFromValidateRequest:
+  Future<CreateWholesaleProfileShipsFromValidateResponse> createWholesaleProfileShipsFromValidate({ CreateWholesaleProfileShipsFromValidateRequest createWholesaleProfileShipsFromValidateRequest, }) async {
+    final response = await createWholesaleProfileShipsFromValidateWithHttpInfo( createWholesaleProfileShipsFromValidateRequest: createWholesaleProfileShipsFromValidateRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -899,7 +1051,9 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWholesaleQuoteAnswerWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWholesaleQuoteAnswerRequest] createWholesaleQuoteAnswerRequest:
+  Future<Response> createWholesaleQuoteAnswerWithHttpInfo(String id, { CreateWholesaleQuoteAnswerRequest createWholesaleQuoteAnswerRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -910,14 +1064,14 @@ class WholesaleApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWholesaleQuoteAnswerRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -937,8 +1091,10 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<WholesaleQuoteResponse> createWholesaleQuoteAnswer(String id,) async {
-    final response = await createWholesaleQuoteAnswerWithHttpInfo(id,);
+  ///
+  /// * [CreateWholesaleQuoteAnswerRequest] createWholesaleQuoteAnswerRequest:
+  Future<WholesaleQuoteResponse> createWholesaleQuoteAnswer(String id, { CreateWholesaleQuoteAnswerRequest createWholesaleQuoteAnswerRequest, }) async {
+    final response = await createWholesaleQuoteAnswerWithHttpInfo(id,  createWholesaleQuoteAnswerRequest: createWholesaleQuoteAnswerRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -959,7 +1115,9 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWholesaleQuoteDeclineWithHttpInfo(String id,) async {
+  ///
+  /// * [ReasonRequest2] reasonRequest2:
+  Future<Response> createWholesaleQuoteDeclineWithHttpInfo(String id, { ReasonRequest2 reasonRequest2, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -970,14 +1128,14 @@ class WholesaleApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = reasonRequest2;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -997,8 +1155,10 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<WholesaleQuoteResponse> createWholesaleQuoteDecline(String id,) async {
-    final response = await createWholesaleQuoteDeclineWithHttpInfo(id,);
+  ///
+  /// * [ReasonRequest2] reasonRequest2:
+  Future<WholesaleQuoteResponse> createWholesaleQuoteDecline(String id, { ReasonRequest2 reasonRequest2, }) async {
+    final response = await createWholesaleQuoteDeclineWithHttpInfo(id,  reasonRequest2: reasonRequest2, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1019,7 +1179,9 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWholesaleRequestDecideWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWholesaleRequestDecideRequest] createWholesaleRequestDecideRequest:
+  Future<Response> createWholesaleRequestDecideWithHttpInfo(String id, { CreateWholesaleRequestDecideRequest createWholesaleRequestDecideRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -1030,14 +1192,14 @@ class WholesaleApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWholesaleRequestDecideRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1057,8 +1219,10 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWholesaleRequestDecideResponse> createWholesaleRequestDecide(String id,) async {
-    final response = await createWholesaleRequestDecideWithHttpInfo(id,);
+  ///
+  /// * [CreateWholesaleRequestDecideRequest] createWholesaleRequestDecideRequest:
+  Future<CreateWholesaleRequestDecideResponse> createWholesaleRequestDecide(String id, { CreateWholesaleRequestDecideRequest createWholesaleRequestDecideRequest, }) async {
+    final response = await createWholesaleRequestDecideWithHttpInfo(id,  createWholesaleRequestDecideRequest: createWholesaleRequestDecideRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1075,19 +1239,25 @@ class WholesaleApi {
   /// One ladder for many listings: breaks as [{ minQuantity, discountBps }] off each listing's own price. Returns how many were updated and which were skipped and why.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWholesaleTierBulkWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWholesaleTierBulkRequest] createWholesaleTierBulkRequest:
+  Future<Response> createWholesaleTierBulkWithHttpInfo({ CreateWholesaleTierBulkRequest createWholesaleTierBulkRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/wholesale/tiers/bulk';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWholesaleTierBulkRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1103,8 +1273,12 @@ class WholesaleApi {
   }
 
   /// One ladder for many listings: breaks as [{ minQuantity, discountBps }] off each listing's own price. Returns how many were updated and which were skipped and why.
-  Future<CreateWholesaleTierBulkResponse> createWholesaleTierBulk() async {
-    final response = await createWholesaleTierBulkWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWholesaleTierBulkRequest] createWholesaleTierBulkRequest:
+  Future<CreateWholesaleTierBulkResponse> createWholesaleTierBulk({ CreateWholesaleTierBulkRequest createWholesaleTierBulkRequest, }) async {
+    final response = await createWholesaleTierBulkWithHttpInfo( createWholesaleTierBulkRequest: createWholesaleTierBulkRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1163,7 +1337,7 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] buyerUserId (required):
-  Future<UpdateGroupBuyResponse> deleteWholesaleBuyerTerm(String buyerUserId,) async {
+  Future<DeleteLiveClipResponse> deleteWholesaleBuyerTerm(String buyerUserId,) async {
     final response = await deleteWholesaleBuyerTermWithHttpInfo(buyerUserId,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
@@ -1172,10 +1346,10 @@ class WholesaleApi {
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
     if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateGroupBuyResponse',) as UpdateGroupBuyResponse;
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteLiveClipResponse',) as DeleteLiveClipResponse;
     
     }
-    return Future<UpdateGroupBuyResponse>.value();
+    return Future<DeleteLiveClipResponse>.value();
   }
 
   /// Delete a catalog with its items, grants and access requests. Orders and invoices are untouched.
@@ -1223,7 +1397,7 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<UpdateGroupBuyResponse> deleteWholesaleCatalog(String id,) async {
+  Future<DeleteLiveClipResponse> deleteWholesaleCatalog(String id,) async {
     final response = await deleteWholesaleCatalogWithHttpInfo(id,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
@@ -1232,10 +1406,78 @@ class WholesaleApi {
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
     if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateGroupBuyResponse',) as UpdateGroupBuyResponse;
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteLiveClipResponse',) as DeleteLiveClipResponse;
     
     }
-    return Future<UpdateGroupBuyResponse>.value();
+    return Future<DeleteLiveClipResponse>.value();
+  }
+
+  /// Revoke one buyer's (or invited address's) access to this ONE catalog; their other catalogs, terms, groups and invoices are kept. /wholesale/buyers/remove revokes every catalog. Uses the X-Storefront-Id store.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [String] grantId (required):
+  Future<Response> deleteWholesaleCatalogAccessWithHttpInfo(String id, String grantId,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (grantId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: grantId');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/wholesale/catalogs/{id}/access/{grantId}'
+      .replaceAll('{id}', id)
+      .replaceAll('{grantId}', grantId);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'DELETE',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Revoke one buyer's (or invited address's) access to this ONE catalog; their other catalogs, terms, groups and invoices are kept. /wholesale/buyers/remove revokes every catalog. Uses the X-Storefront-Id store.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [String] grantId (required):
+  Future<DeleteWholesaleCatalogAccessResponse> deleteWholesaleCatalogAccess(String id, String grantId,) async {
+    final response = await deleteWholesaleCatalogAccessWithHttpInfo(id, grantId,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteWholesaleCatalogAccessResponse',) as DeleteWholesaleCatalogAccessResponse;
+    
+    }
+    return Future<DeleteWholesaleCatalogAccessResponse>.value();
   }
 
   /// Take an item out of a catalog. The listing itself is untouched.
@@ -1291,7 +1533,7 @@ class WholesaleApi {
   /// * [String] id (required):
   ///
   /// * [String] platformListingId (required):
-  Future<UpdateGroupBuyResponse> deleteWholesaleCatalogItem(String id, String platformListingId,) async {
+  Future<DeleteLiveClipResponse> deleteWholesaleCatalogItem(String id, String platformListingId,) async {
     final response = await deleteWholesaleCatalogItemWithHttpInfo(id, platformListingId,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
@@ -1300,10 +1542,10 @@ class WholesaleApi {
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
     if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateGroupBuyResponse',) as UpdateGroupBuyResponse;
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteLiveClipResponse',) as DeleteLiveClipResponse;
     
     }
-    return Future<UpdateGroupBuyResponse>.value();
+    return Future<DeleteLiveClipResponse>.value();
   }
 
   /// Delete a customer group. Its members keep any other group or account rate.
@@ -1351,7 +1593,7 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<UpdateGroupBuyResponse> deleteWholesaleGroup(String id,) async {
+  Future<DeleteLiveClipResponse> deleteWholesaleGroup(String id,) async {
     final response = await deleteWholesaleGroupWithHttpInfo(id,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
@@ -1360,10 +1602,10 @@ class WholesaleApi {
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
     if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateGroupBuyResponse',) as UpdateGroupBuyResponse;
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteLiveClipResponse',) as DeleteLiveClipResponse;
     
     }
-    return Future<UpdateGroupBuyResponse>.value();
+    return Future<DeleteLiveClipResponse>.value();
   }
 
   /// Take a buyer out of a group.
@@ -1419,7 +1661,7 @@ class WholesaleApi {
   /// * [String] id (required):
   ///
   /// * [String] buyerUserId (required):
-  Future<UpdateGroupBuyResponse> deleteWholesaleGroupMember(String id, String buyerUserId,) async {
+  Future<DeleteLiveClipResponse> deleteWholesaleGroupMember(String id, String buyerUserId,) async {
     final response = await deleteWholesaleGroupMemberWithHttpInfo(id, buyerUserId,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
@@ -1428,10 +1670,10 @@ class WholesaleApi {
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
     if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateGroupBuyResponse',) as UpdateGroupBuyResponse;
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteLiveClipResponse',) as DeleteLiveClipResponse;
     
     }
-    return Future<UpdateGroupBuyResponse>.value();
+    return Future<DeleteLiveClipResponse>.value();
   }
 
   /// The catalog's line sheet: your company details and terms, then every item with retail and trade price, minimum, case pack and quantity breaks.
@@ -1935,7 +2177,17 @@ class WholesaleApi {
   /// The trade terms that apply to a catalog item (?catalogId&platformListingId), a catalog (?catalogId) or the trade profile alone, each with its source (item, catalog, profile, default), plus the return, payment and shipping policies they resolve to.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getWholesaleTermPreviewWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] catalogId:
+  ///
+  /// * [String] platformListingId:
+  ///
+  /// * [String] storefrontId:
+  Future<Response> getWholesaleTermPreviewWithHttpInfo({ String catalogId, String platformListingId, String storefrontId, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/wholesale/terms/preview';
 
@@ -1945,6 +2197,16 @@ class WholesaleApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (catalogId != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'catalogId', catalogId));
+    }
+    if (platformListingId != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'platformListingId', platformListingId));
+    }
+    if (storefrontId != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'storefrontId', storefrontId));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -1963,8 +2225,16 @@ class WholesaleApi {
   }
 
   /// The trade terms that apply to a catalog item (?catalogId&platformListingId), a catalog (?catalogId) or the trade profile alone, each with its source (item, catalog, profile, default), plus the return, payment and shipping policies they resolve to.
-  Future<GetWholesaleTermPreviewResponse> getWholesaleTermPreview() async {
-    final response = await getWholesaleTermPreviewWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] catalogId:
+  ///
+  /// * [String] platformListingId:
+  ///
+  /// * [String] storefrontId:
+  Future<GetWholesaleTermPreviewResponse> getWholesaleTermPreview({ String catalogId, String platformListingId, String storefrontId, }) async {
+    final response = await getWholesaleTermPreviewWithHttpInfo( catalogId: catalogId, platformListingId: platformListingId, storefrontId: storefrontId, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2133,7 +2403,13 @@ class WholesaleApi {
   /// Your trade drops and pre-books: audience (trade = your approved trade buyers, catalog = whoever can open audienceCatalogId), kind (release | prebook), deposit, ship date, status, and for a pre-book its reservation totals (buyers, units, deposits taken, balances still to invoice).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listWholesaleDropsWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] status:
+  Future<Response> listWholesaleDropsWithHttpInfo({ String status, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/wholesale/drops';
 
@@ -2143,6 +2419,10 @@ class WholesaleApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (status != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -2161,8 +2441,12 @@ class WholesaleApi {
   }
 
   /// Your trade drops and pre-books: audience (trade = your approved trade buyers, catalog = whoever can open audienceCatalogId), kind (release | prebook), deposit, ship date, status, and for a pre-book its reservation totals (buyers, units, deposits taken, balances still to invoice).
-  Future<ListWholesaleDropsResponse> listWholesaleDrops() async {
-    final response = await listWholesaleDropsWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] status:
+  Future<ListWholesaleDropsResponse> listWholesaleDrops({ String status, }) async {
+    final response = await listWholesaleDropsWithHttpInfo( status: status, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2271,7 +2555,17 @@ class WholesaleApi {
   /// On-account invoices, newest first, with balance due. ?status=unpaid for open, partial and overdue together.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listWholesaleInvoicesWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] status:
+  ///
+  /// * [String] buyerUserId:
+  ///
+  /// * [num] limit:
+  Future<Response> listWholesaleInvoicesWithHttpInfo({ String status, String buyerUserId, num limit, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/wholesale/invoices';
 
@@ -2281,6 +2575,16 @@ class WholesaleApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (status != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+    }
+    if (buyerUserId != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'buyerUserId', buyerUserId));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -2299,8 +2603,16 @@ class WholesaleApi {
   }
 
   /// On-account invoices, newest first, with balance due. ?status=unpaid for open, partial and overdue together.
-  Future<ListWholesaleInvoicesResponse> listWholesaleInvoices() async {
-    final response = await listWholesaleInvoicesWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] status:
+  ///
+  /// * [String] buyerUserId:
+  ///
+  /// * [num] limit:
+  Future<ListWholesaleInvoicesResponse> listWholesaleInvoices({ String status, String buyerUserId, num limit, }) async {
+    final response = await listWholesaleInvoicesWithHttpInfo( status: status, buyerUserId: buyerUserId, limit: limit, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2363,7 +2675,13 @@ class WholesaleApi {
   /// Quote requests (RFQ) from trade buyers: items with quantity and target price, your quoted prices and expiry. ?status=open lists the ones waiting on you or the buyer.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listWholesaleQuotesWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] status:
+  Future<Response> listWholesaleQuotesWithHttpInfo({ String status, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/wholesale/quotes';
 
@@ -2373,6 +2691,10 @@ class WholesaleApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (status != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -2391,8 +2713,12 @@ class WholesaleApi {
   }
 
   /// Quote requests (RFQ) from trade buyers: items with quantity and target price, your quoted prices and expiry. ?status=open lists the ones waiting on you or the buyer.
-  Future<ListWholesaleQuotesResponse> listWholesaleQuotes() async {
-    final response = await listWholesaleQuotesWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] status:
+  Future<ListWholesaleQuotesResponse> listWholesaleQuotes({ String status, }) async {
+    final response = await listWholesaleQuotesWithHttpInfo( status: status, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2505,7 +2831,9 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] buyerUserId (required):
-  Future<Response> updateWholesaleBuyerTermWithHttpInfo(String buyerUserId,) async {
+  ///
+  /// * [UpdateWholesaleBuyerTermRequest] updateWholesaleBuyerTermRequest:
+  Future<Response> updateWholesaleBuyerTermWithHttpInfo(String buyerUserId, { UpdateWholesaleBuyerTermRequest updateWholesaleBuyerTermRequest, }) async {
     // Verify required params are set.
     if (buyerUserId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: buyerUserId');
@@ -2516,14 +2844,14 @@ class WholesaleApi {
       .replaceAll('{buyerUserId}', buyerUserId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWholesaleBuyerTermRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2543,8 +2871,10 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] buyerUserId (required):
-  Future<UpdateWholesaleBuyerTermResponse> updateWholesaleBuyerTerm(String buyerUserId,) async {
-    final response = await updateWholesaleBuyerTermWithHttpInfo(buyerUserId,);
+  ///
+  /// * [UpdateWholesaleBuyerTermRequest] updateWholesaleBuyerTermRequest:
+  Future<UpdateWholesaleBuyerTermResponse> updateWholesaleBuyerTerm(String buyerUserId, { UpdateWholesaleBuyerTermRequest updateWholesaleBuyerTermRequest, }) async {
+    final response = await updateWholesaleBuyerTermWithHttpInfo(buyerUserId,  updateWholesaleBuyerTermRequest: updateWholesaleBuyerTermRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2565,7 +2895,9 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateWholesaleCatalogWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateWholesaleCatalogRequest] updateWholesaleCatalogRequest:
+  Future<Response> updateWholesaleCatalogWithHttpInfo(String id, { UpdateWholesaleCatalogRequest updateWholesaleCatalogRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -2576,14 +2908,14 @@ class WholesaleApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWholesaleCatalogRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2603,8 +2935,10 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWholesaleCatalogResponse> updateWholesaleCatalog(String id,) async {
-    final response = await updateWholesaleCatalogWithHttpInfo(id,);
+  ///
+  /// * [UpdateWholesaleCatalogRequest] updateWholesaleCatalogRequest:
+  Future<CreateWholesaleCatalogResponse> updateWholesaleCatalog(String id, { UpdateWholesaleCatalogRequest updateWholesaleCatalogRequest, }) async {
+    final response = await updateWholesaleCatalogWithHttpInfo(id,  updateWholesaleCatalogRequest: updateWholesaleCatalogRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2625,7 +2959,9 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateWholesaleCatalogItemWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateWholesaleCatalogItemRequest] updateWholesaleCatalogItemRequest:
+  Future<Response> updateWholesaleCatalogItemWithHttpInfo(String id, { UpdateWholesaleCatalogItemRequest updateWholesaleCatalogItemRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -2636,14 +2972,14 @@ class WholesaleApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWholesaleCatalogItemRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2663,8 +2999,10 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<UpdateWholesaleCatalogItemResponse> updateWholesaleCatalogItem(String id,) async {
-    final response = await updateWholesaleCatalogItemWithHttpInfo(id,);
+  ///
+  /// * [UpdateWholesaleCatalogItemRequest] updateWholesaleCatalogItemRequest:
+  Future<UpdateWholesaleCatalogItemResponse> updateWholesaleCatalogItem(String id, { UpdateWholesaleCatalogItemRequest updateWholesaleCatalogItemRequest, }) async {
+    final response = await updateWholesaleCatalogItemWithHttpInfo(id,  updateWholesaleCatalogItemRequest: updateWholesaleCatalogItemRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2687,7 +3025,9 @@ class WholesaleApi {
   /// * [String] id (required):
   ///
   /// * [String] platformListingId (required):
-  Future<Response> updateWholesaleCatalogItemByPlatformListingIdWithHttpInfo(String id, String platformListingId,) async {
+  ///
+  /// * [UpdateWholesaleCatalogItemByPlatformListingIdRequest] updateWholesaleCatalogItemByPlatformListingIdRequest:
+  Future<Response> updateWholesaleCatalogItemByPlatformListingIdWithHttpInfo(String id, String platformListingId, { UpdateWholesaleCatalogItemByPlatformListingIdRequest updateWholesaleCatalogItemByPlatformListingIdRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -2702,14 +3042,14 @@ class WholesaleApi {
       .replaceAll('{platformListingId}', platformListingId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWholesaleCatalogItemByPlatformListingIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2731,8 +3071,10 @@ class WholesaleApi {
   /// * [String] id (required):
   ///
   /// * [String] platformListingId (required):
-  Future<UpdateGroupBuyResponse> updateWholesaleCatalogItemByPlatformListingId(String id, String platformListingId,) async {
-    final response = await updateWholesaleCatalogItemByPlatformListingIdWithHttpInfo(id, platformListingId,);
+  ///
+  /// * [UpdateWholesaleCatalogItemByPlatformListingIdRequest] updateWholesaleCatalogItemByPlatformListingIdRequest:
+  Future<DeleteLiveClipResponse> updateWholesaleCatalogItemByPlatformListingId(String id, String platformListingId, { UpdateWholesaleCatalogItemByPlatformListingIdRequest updateWholesaleCatalogItemByPlatformListingIdRequest, }) async {
+    final response = await updateWholesaleCatalogItemByPlatformListingIdWithHttpInfo(id, platformListingId,  updateWholesaleCatalogItemByPlatformListingIdRequest: updateWholesaleCatalogItemByPlatformListingIdRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2740,10 +3082,10 @@ class WholesaleApi {
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
     if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateGroupBuyResponse',) as UpdateGroupBuyResponse;
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteLiveClipResponse',) as DeleteLiveClipResponse;
     
     }
-    return Future<UpdateGroupBuyResponse>.value();
+    return Future<DeleteLiveClipResponse>.value();
   }
 
   /// Set the merchandising order: platform listing ids, first to last. Items left out keep their relative order after these.
@@ -2753,7 +3095,9 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateWholesaleCatalogItemOrderWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateSponsoredAdBoostRemoveRequest] createSponsoredAdBoostRemoveRequest:
+  Future<Response> updateWholesaleCatalogItemOrderWithHttpInfo(String id, { CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -2764,14 +3108,14 @@ class WholesaleApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createSponsoredAdBoostRemoveRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2791,8 +3135,10 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListWholesaleCatalogItemsResponse> updateWholesaleCatalogItemOrder(String id,) async {
-    final response = await updateWholesaleCatalogItemOrderWithHttpInfo(id,);
+  ///
+  /// * [CreateSponsoredAdBoostRemoveRequest] createSponsoredAdBoostRemoveRequest:
+  Future<ListWholesaleCatalogItemsResponse> updateWholesaleCatalogItemOrder(String id, { CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest, }) async {
+    final response = await updateWholesaleCatalogItemOrderWithHttpInfo(id,  createSponsoredAdBoostRemoveRequest: createSponsoredAdBoostRemoveRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2813,7 +3159,9 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateWholesaleDropWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateWholesaleDropRequest] updateWholesaleDropRequest:
+  Future<Response> updateWholesaleDropWithHttpInfo(String id, { UpdateWholesaleDropRequest updateWholesaleDropRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -2824,14 +3172,14 @@ class WholesaleApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWholesaleDropRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2851,8 +3199,10 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWholesaleDropResponse> updateWholesaleDrop(String id,) async {
-    final response = await updateWholesaleDropWithHttpInfo(id,);
+  ///
+  /// * [UpdateWholesaleDropRequest] updateWholesaleDropRequest:
+  Future<CreateWholesaleDropResponse> updateWholesaleDrop(String id, { UpdateWholesaleDropRequest updateWholesaleDropRequest, }) async {
+    final response = await updateWholesaleDropWithHttpInfo(id,  updateWholesaleDropRequest: updateWholesaleDropRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2873,7 +3223,9 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateWholesaleGroupWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateWholesaleGroupRequest] updateWholesaleGroupRequest:
+  Future<Response> updateWholesaleGroupWithHttpInfo(String id, { UpdateWholesaleGroupRequest updateWholesaleGroupRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -2884,14 +3236,14 @@ class WholesaleApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWholesaleGroupRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2911,8 +3263,10 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWholesaleGroupResponse> updateWholesaleGroup(String id,) async {
-    final response = await updateWholesaleGroupWithHttpInfo(id,);
+  ///
+  /// * [UpdateWholesaleGroupRequest] updateWholesaleGroupRequest:
+  Future<CreateWholesaleGroupResponse> updateWholesaleGroup(String id, { UpdateWholesaleGroupRequest updateWholesaleGroupRequest, }) async {
+    final response = await updateWholesaleGroupWithHttpInfo(id,  updateWholesaleGroupRequest: updateWholesaleGroupRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2933,7 +3287,9 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] platformListingId (required):
-  Future<Response> updateWholesaleListingTierWithHttpInfo(String platformListingId,) async {
+  ///
+  /// * [UpdateWholesaleListingTierRequest] updateWholesaleListingTierRequest:
+  Future<Response> updateWholesaleListingTierWithHttpInfo(String platformListingId, { UpdateWholesaleListingTierRequest updateWholesaleListingTierRequest, }) async {
     // Verify required params are set.
     if (platformListingId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: platformListingId');
@@ -2944,14 +3300,14 @@ class WholesaleApi {
       .replaceAll('{platformListingId}', platformListingId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWholesaleListingTierRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2971,8 +3327,10 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] platformListingId (required):
-  Future<UpdateWholesaleListingTierResponse> updateWholesaleListingTier(String platformListingId,) async {
-    final response = await updateWholesaleListingTierWithHttpInfo(platformListingId,);
+  ///
+  /// * [UpdateWholesaleListingTierRequest] updateWholesaleListingTierRequest:
+  Future<UpdateWholesaleListingTierResponse> updateWholesaleListingTier(String platformListingId, { UpdateWholesaleListingTierRequest updateWholesaleListingTierRequest, }) async {
+    final response = await updateWholesaleListingTierWithHttpInfo(platformListingId,  updateWholesaleListingTierRequest: updateWholesaleListingTierRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2989,19 +3347,25 @@ class WholesaleApi {
   /// Save a store's trade profile. Omitted fields are unchanged; null clears. shipsFrom is checked by the shipping validator (400 invalid_ships_from). The profile is the bottom of the trade-terms cascade: catalogs and items that leave a term empty inherit it — saving never rewrites catalogs. Preset ids must be your own presets of that kind.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateWholesaleProfileWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateWholesaleProfileRequest] updateWholesaleProfileRequest:
+  Future<Response> updateWholesaleProfileWithHttpInfo({ UpdateWholesaleProfileRequest updateWholesaleProfileRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/wholesale/profile';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWholesaleProfileRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -3017,8 +3381,12 @@ class WholesaleApi {
   }
 
   /// Save a store's trade profile. Omitted fields are unchanged; null clears. shipsFrom is checked by the shipping validator (400 invalid_ships_from). The profile is the bottom of the trade-terms cascade: catalogs and items that leave a term empty inherit it — saving never rewrites catalogs. Preset ids must be your own presets of that kind.
-  Future<UpdateWholesaleProfileResponse> updateWholesaleProfile() async {
-    final response = await updateWholesaleProfileWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateWholesaleProfileRequest] updateWholesaleProfileRequest:
+  Future<UpdateWholesaleProfileResponse> updateWholesaleProfile({ UpdateWholesaleProfileRequest updateWholesaleProfileRequest, }) async {
+    final response = await updateWholesaleProfileWithHttpInfo( updateWholesaleProfileRequest: updateWholesaleProfileRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -3039,7 +3407,9 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] inventoryItemId (required):
-  Future<Response> updateWholesaleReserveWithHttpInfo(String inventoryItemId,) async {
+  ///
+  /// * [UpdateWholesaleReserveRequest] updateWholesaleReserveRequest:
+  Future<Response> updateWholesaleReserveWithHttpInfo(String inventoryItemId, { UpdateWholesaleReserveRequest updateWholesaleReserveRequest, }) async {
     // Verify required params are set.
     if (inventoryItemId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: inventoryItemId');
@@ -3050,14 +3420,14 @@ class WholesaleApi {
       .replaceAll('{inventoryItemId}', inventoryItemId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWholesaleReserveRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -3077,8 +3447,10 @@ class WholesaleApi {
   /// Parameters:
   ///
   /// * [String] inventoryItemId (required):
-  Future<GetWholesaleReserveResponse> updateWholesaleReserve(String inventoryItemId,) async {
-    final response = await updateWholesaleReserveWithHttpInfo(inventoryItemId,);
+  ///
+  /// * [UpdateWholesaleReserveRequest] updateWholesaleReserveRequest:
+  Future<GetWholesaleReserveResponse> updateWholesaleReserve(String inventoryItemId, { UpdateWholesaleReserveRequest updateWholesaleReserveRequest, }) async {
+    final response = await updateWholesaleReserveWithHttpInfo(inventoryItemId,  updateWholesaleReserveRequest: updateWholesaleReserveRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

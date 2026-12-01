@@ -17,17 +17,25 @@ class ListProductFeedsItemFilters {
     this.excludeCategories,
     this.includeBrands,
     this.excludeBrands,
+    this.includeTags,
+    this.excludeTags,
     this.includeListingIds,
     this.excludeListingIds,
     this.minPrice,
     this.maxPrice,
     this.includeOutOfStock,
+    this.minQuantity,
+    this.statuses,
+    this.conditions,
+    this.onPlatforms,
+    this.notOnPlatforms,
+    this.listedWithinDays,
   });
 
-  /// Only these top-level categories (listing category `main`).
+  /// Only listings in one of these categories, at ANY level (main, sub or leaf name).
   List<String> includeCategories;
 
-  /// Never these top-level categories.
+  /// Never listings in one of these categories, at any level.
   List<String> excludeCategories;
 
   /// Only these brands.
@@ -36,20 +44,44 @@ class ListProductFeedsItemFilters {
   /// Never these brands.
   List<String> excludeBrands;
 
+  /// Only listings carrying at least one of these tags.
+  List<String> includeTags;
+
+  /// Never listings carrying any of these tags.
+  List<String> excludeTags;
+
   /// Only these listings (listing ids).
   List<String> includeListingIds;
 
-  /// Never these listings (listing ids) — the per-item \"block\" switch.
+  /// Never these listings (listing ids) — the per-item \"leave out\" switch.
   List<String> excludeListingIds;
 
-  /// Price floor in DOLLARS of the shop price (USD).
+  /// Price floor in the FEED's currency (settings.currency, USD when unset), on the shop price.
   num minPrice;
 
-  /// Price ceiling in DOLLARS of the shop price (USD).
+  /// Price ceiling in the feed's currency.
   num maxPrice;
 
   /// Keep listings with no stock as availability=out_of_stock (default true). Off drops them.
   bool includeOutOfStock;
+
+  /// Only listings with at least this many in stock (0/absent = no floor).
+  num minQuantity;
+
+  /// Stock / sale status: empty = all. `on_sale` = a storefront sale is running on it.
+  List<ListProductFeedsItemFiltersStatusesItem> statuses;
+
+  /// Item condition as the channels read it: empty = all.
+  List<ListProductFeedsItemFiltersConditionsItem> conditions;
+
+  /// Only listings ALSO live on one of these marketplaces (platform ids, e.g. 'ebay').
+  List<String> onPlatforms;
+
+  /// Never listings live on any of these marketplaces.
+  List<String> notOnPlatforms;
+
+  /// Only listings put on the storefront in the last N days (new arrivals).
+  num listedWithinDays;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListProductFeedsItemFilters &&
@@ -57,11 +89,19 @@ class ListProductFeedsItemFilters {
      other.excludeCategories == excludeCategories &&
      other.includeBrands == includeBrands &&
      other.excludeBrands == excludeBrands &&
+     other.includeTags == includeTags &&
+     other.excludeTags == excludeTags &&
      other.includeListingIds == includeListingIds &&
      other.excludeListingIds == excludeListingIds &&
      other.minPrice == minPrice &&
      other.maxPrice == maxPrice &&
-     other.includeOutOfStock == includeOutOfStock;
+     other.includeOutOfStock == includeOutOfStock &&
+     other.minQuantity == minQuantity &&
+     other.statuses == statuses &&
+     other.conditions == conditions &&
+     other.onPlatforms == onPlatforms &&
+     other.notOnPlatforms == notOnPlatforms &&
+     other.listedWithinDays == listedWithinDays;
 
   @override
   int get hashCode =>
@@ -70,14 +110,22 @@ class ListProductFeedsItemFilters {
     (excludeCategories == null ? 0 : excludeCategories.hashCode) +
     (includeBrands == null ? 0 : includeBrands.hashCode) +
     (excludeBrands == null ? 0 : excludeBrands.hashCode) +
+    (includeTags == null ? 0 : includeTags.hashCode) +
+    (excludeTags == null ? 0 : excludeTags.hashCode) +
     (includeListingIds == null ? 0 : includeListingIds.hashCode) +
     (excludeListingIds == null ? 0 : excludeListingIds.hashCode) +
     (minPrice == null ? 0 : minPrice.hashCode) +
     (maxPrice == null ? 0 : maxPrice.hashCode) +
-    (includeOutOfStock == null ? 0 : includeOutOfStock.hashCode);
+    (includeOutOfStock == null ? 0 : includeOutOfStock.hashCode) +
+    (minQuantity == null ? 0 : minQuantity.hashCode) +
+    (statuses == null ? 0 : statuses.hashCode) +
+    (conditions == null ? 0 : conditions.hashCode) +
+    (onPlatforms == null ? 0 : onPlatforms.hashCode) +
+    (notOnPlatforms == null ? 0 : notOnPlatforms.hashCode) +
+    (listedWithinDays == null ? 0 : listedWithinDays.hashCode);
 
   @override
-  String toString() => 'ListProductFeedsItemFilters[includeCategories=$includeCategories, excludeCategories=$excludeCategories, includeBrands=$includeBrands, excludeBrands=$excludeBrands, includeListingIds=$includeListingIds, excludeListingIds=$excludeListingIds, minPrice=$minPrice, maxPrice=$maxPrice, includeOutOfStock=$includeOutOfStock]';
+  String toString() => 'ListProductFeedsItemFilters[includeCategories=$includeCategories, excludeCategories=$excludeCategories, includeBrands=$includeBrands, excludeBrands=$excludeBrands, includeTags=$includeTags, excludeTags=$excludeTags, includeListingIds=$includeListingIds, excludeListingIds=$excludeListingIds, minPrice=$minPrice, maxPrice=$maxPrice, includeOutOfStock=$includeOutOfStock, minQuantity=$minQuantity, statuses=$statuses, conditions=$conditions, onPlatforms=$onPlatforms, notOnPlatforms=$notOnPlatforms, listedWithinDays=$listedWithinDays]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -93,6 +141,12 @@ class ListProductFeedsItemFilters {
     if (excludeBrands != null) {
       json[r'excludeBrands'] = excludeBrands;
     }
+    if (includeTags != null) {
+      json[r'includeTags'] = includeTags;
+    }
+    if (excludeTags != null) {
+      json[r'excludeTags'] = excludeTags;
+    }
     if (includeListingIds != null) {
       json[r'includeListingIds'] = includeListingIds;
     }
@@ -107,6 +161,24 @@ class ListProductFeedsItemFilters {
     }
     if (includeOutOfStock != null) {
       json[r'includeOutOfStock'] = includeOutOfStock;
+    }
+    if (minQuantity != null) {
+      json[r'minQuantity'] = minQuantity;
+    }
+    if (statuses != null) {
+      json[r'statuses'] = statuses;
+    }
+    if (conditions != null) {
+      json[r'conditions'] = conditions;
+    }
+    if (onPlatforms != null) {
+      json[r'onPlatforms'] = onPlatforms;
+    }
+    if (notOnPlatforms != null) {
+      json[r'notOnPlatforms'] = notOnPlatforms;
+    }
+    if (listedWithinDays != null) {
+      json[r'listedWithinDays'] = listedWithinDays;
     }
     return json;
   }
@@ -130,6 +202,12 @@ class ListProductFeedsItemFilters {
         excludeBrands: json[r'excludeBrands'] is List
           ? (json[r'excludeBrands'] as List).cast<String>()
           : null,
+        includeTags: json[r'includeTags'] is List
+          ? (json[r'includeTags'] as List).cast<String>()
+          : null,
+        excludeTags: json[r'excludeTags'] is List
+          ? (json[r'excludeTags'] as List).cast<String>()
+          : null,
         includeListingIds: json[r'includeListingIds'] is List
           ? (json[r'includeListingIds'] as List).cast<String>()
           : null,
@@ -143,6 +221,20 @@ class ListProductFeedsItemFilters {
           ? null
           : num.parse(json[r'maxPrice'].toString()),
         includeOutOfStock: mapValueOfType<bool>(json, r'includeOutOfStock'),
+        minQuantity: json[r'minQuantity'] == null
+          ? null
+          : num.parse(json[r'minQuantity'].toString()),
+        statuses: ListProductFeedsItemFiltersStatusesItem.listFromJson(json[r'statuses']),
+        conditions: ListProductFeedsItemFiltersConditionsItem.listFromJson(json[r'conditions']),
+        onPlatforms: json[r'onPlatforms'] is List
+          ? (json[r'onPlatforms'] as List).cast<String>()
+          : null,
+        notOnPlatforms: json[r'notOnPlatforms'] is List
+          ? (json[r'notOnPlatforms'] as List).cast<String>()
+          : null,
+        listedWithinDays: json[r'listedWithinDays'] == null
+          ? null
+          : num.parse(json[r'listedWithinDays'].toString()),
       );
     }
     return null;

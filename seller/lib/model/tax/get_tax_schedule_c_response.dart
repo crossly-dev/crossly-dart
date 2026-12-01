@@ -17,9 +17,11 @@ class GetTaxScheduleCResponse {
     this.businessName,
     this.ein,
     this.address,
+    @required this.accountingMethod,
     @required this.grossReceipts,
     @required this.returnsAndAllowances,
     @required this.netSales,
+    @required this.otherIncome,
     @required this.expenses,
     @required this.totalExpenses,
     @required this.netProfit,
@@ -37,11 +39,18 @@ class GetTaxScheduleCResponse {
 
   String address;
 
+  /// Line F, the accounting method the books (and so every line) are kept on.
+  GetTaxScheduleCResponseAccountingMethodEnum accountingMethod;
+
+  /// Line 1: sales, rental income and tips.
   num grossReceipts;
 
   num returnsAndAllowances;
 
   num netSales;
+
+  /// Line 6: rental deposits kept (damage claims recovered, deposits forfeited).
+  num otherIncome;
 
   GetTaxScheduleCResponseExpenses expenses;
 
@@ -66,9 +75,11 @@ class GetTaxScheduleCResponse {
      other.businessName == businessName &&
      other.ein == ein &&
      other.address == address &&
+     other.accountingMethod == accountingMethod &&
      other.grossReceipts == grossReceipts &&
      other.returnsAndAllowances == returnsAndAllowances &&
      other.netSales == netSales &&
+     other.otherIncome == otherIncome &&
      other.expenses == expenses &&
      other.totalExpenses == totalExpenses &&
      other.netProfit == netProfit &&
@@ -84,9 +95,11 @@ class GetTaxScheduleCResponse {
     (businessName == null ? 0 : businessName.hashCode) +
     (ein == null ? 0 : ein.hashCode) +
     (address == null ? 0 : address.hashCode) +
+    (accountingMethod == null ? 0 : accountingMethod.hashCode) +
     (grossReceipts == null ? 0 : grossReceipts.hashCode) +
     (returnsAndAllowances == null ? 0 : returnsAndAllowances.hashCode) +
     (netSales == null ? 0 : netSales.hashCode) +
+    (otherIncome == null ? 0 : otherIncome.hashCode) +
     (expenses == null ? 0 : expenses.hashCode) +
     (totalExpenses == null ? 0 : totalExpenses.hashCode) +
     (netProfit == null ? 0 : netProfit.hashCode) +
@@ -96,7 +109,7 @@ class GetTaxScheduleCResponse {
     (counts == null ? 0 : counts.hashCode);
 
   @override
-  String toString() => 'GetTaxScheduleCResponse[year=$year, businessName=$businessName, ein=$ein, address=$address, grossReceipts=$grossReceipts, returnsAndAllowances=$returnsAndAllowances, netSales=$netSales, expenses=$expenses, totalExpenses=$totalExpenses, netProfit=$netProfit, partII=$partII, partIII=$partIII, cents=$cents, counts=$counts]';
+  String toString() => 'GetTaxScheduleCResponse[year=$year, businessName=$businessName, ein=$ein, address=$address, accountingMethod=$accountingMethod, grossReceipts=$grossReceipts, returnsAndAllowances=$returnsAndAllowances, netSales=$netSales, otherIncome=$otherIncome, expenses=$expenses, totalExpenses=$totalExpenses, netProfit=$netProfit, partII=$partII, partIII=$partIII, cents=$cents, counts=$counts]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -110,9 +123,11 @@ class GetTaxScheduleCResponse {
     if (address != null) {
       json[r'address'] = address;
     }
+      json[r'accountingMethod'] = accountingMethod;
       json[r'grossReceipts'] = grossReceipts;
       json[r'returnsAndAllowances'] = returnsAndAllowances;
       json[r'netSales'] = netSales;
+      json[r'otherIncome'] = otherIncome;
       json[r'expenses'] = expenses;
       json[r'totalExpenses'] = totalExpenses;
       json[r'netProfit'] = netProfit;
@@ -136,6 +151,7 @@ class GetTaxScheduleCResponse {
         businessName: mapValueOfType<String>(json, r'businessName'),
         ein: mapValueOfType<String>(json, r'ein'),
         address: mapValueOfType<String>(json, r'address'),
+        accountingMethod: GetTaxScheduleCResponseAccountingMethodEnum.fromJson(json[r'accountingMethod']),
         grossReceipts: json[r'grossReceipts'] == null
           ? null
           : num.parse(json[r'grossReceipts'].toString()),
@@ -145,6 +161,9 @@ class GetTaxScheduleCResponse {
         netSales: json[r'netSales'] == null
           ? null
           : num.parse(json[r'netSales'].toString()),
+        otherIncome: json[r'otherIncome'] == null
+          ? null
+          : num.parse(json[r'otherIncome'].toString()),
         expenses: GetTaxScheduleCResponseExpenses.fromJson(json[r'expenses']),
         totalExpenses: json[r'totalExpenses'] == null
           ? null
@@ -193,4 +212,71 @@ class GetTaxScheduleCResponse {
     return map;
   }
 }
+
+/// Line F, the accounting method the books (and so every line) are kept on.
+class GetTaxScheduleCResponseAccountingMethodEnum {
+  /// Instantiate a new enum with the provided [value].
+  const GetTaxScheduleCResponseAccountingMethodEnum._(this.value);
+
+  /// The underlying value of this enum member.
+  final String value;
+
+  @override
+  String toString() => value ?? '';
+
+  String toJson() => value;
+
+  static const cash = GetTaxScheduleCResponseAccountingMethodEnum._(r'cash');
+  static const accrual = GetTaxScheduleCResponseAccountingMethodEnum._(r'accrual');
+
+  /// List of all possible values in this [enum][GetTaxScheduleCResponseAccountingMethodEnum].
+  static const values = <GetTaxScheduleCResponseAccountingMethodEnum>[
+    cash,
+    accrual,
+  ];
+
+  static GetTaxScheduleCResponseAccountingMethodEnum fromJson(dynamic value) =>
+    GetTaxScheduleCResponseAccountingMethodEnumTypeTransformer().decode(value);
+
+  static List<GetTaxScheduleCResponseAccountingMethodEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
+    json is List && json.isNotEmpty
+      ? json.map(GetTaxScheduleCResponseAccountingMethodEnum.fromJson).toList(growable: true == growable)
+      : true == emptyIsNull ? null : <GetTaxScheduleCResponseAccountingMethodEnum>[];
+}
+
+/// Transformation class that can [encode] an instance of [GetTaxScheduleCResponseAccountingMethodEnum] to String,
+/// and [decode] dynamic data back to [GetTaxScheduleCResponseAccountingMethodEnum].
+class GetTaxScheduleCResponseAccountingMethodEnumTypeTransformer {
+  factory GetTaxScheduleCResponseAccountingMethodEnumTypeTransformer() => _instance ??= const GetTaxScheduleCResponseAccountingMethodEnumTypeTransformer._();
+
+  const GetTaxScheduleCResponseAccountingMethodEnumTypeTransformer._();
+
+  String encode(GetTaxScheduleCResponseAccountingMethodEnum data) => data.value;
+
+  /// Decodes a [dynamic value][data] to a GetTaxScheduleCResponseAccountingMethodEnum.
+  ///
+  /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
+  /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
+  /// cannot be decoded successfully, then an [UnimplementedError] is thrown.
+  ///
+  /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
+  /// and users are still using an old app with the old code.
+  GetTaxScheduleCResponseAccountingMethodEnum decode(dynamic data, {bool allowNull}) {
+    if (data != null) {
+      switch (data.toString()) {
+        case r'cash': return GetTaxScheduleCResponseAccountingMethodEnum.cash;
+        case r'accrual': return GetTaxScheduleCResponseAccountingMethodEnum.accrual;
+        default:
+          if (allowNull == false) {
+            throw ArgumentError('Unknown enum value to decode: $data');
+          }
+      }
+    }
+    return null;
+  }
+
+  /// Singleton [GetTaxScheduleCResponseAccountingMethodEnumTypeTransformer] instance.
+  static GetTaxScheduleCResponseAccountingMethodEnumTypeTransformer _instance;
+}
+
 

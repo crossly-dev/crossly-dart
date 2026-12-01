@@ -17,8 +17,8 @@ class ListLookbookCampaignRecipientsItem {
     this.name,
     @required this.createdAt,
     @required this.status,
-    this.sentAt,
     this.error,
+    this.sentAt,
     @required this.attempts,
     @required this.emailLower,
     this.handleLower,
@@ -42,9 +42,9 @@ class ListLookbookCampaignRecipientsItem {
 
   String status;
 
-  DateTime sentAt;
-
   String error;
+
+  DateTime sentAt;
 
   num attempts;
 
@@ -78,8 +78,8 @@ class ListLookbookCampaignRecipientsItem {
      other.name == name &&
      other.createdAt == createdAt &&
      other.status == status &&
-     other.sentAt == sentAt &&
      other.error == error &&
+     other.sentAt == sentAt &&
      other.attempts == attempts &&
      other.emailLower == emailLower &&
      other.handleLower == handleLower &&
@@ -101,8 +101,8 @@ class ListLookbookCampaignRecipientsItem {
     (name == null ? 0 : name.hashCode) +
     (createdAt == null ? 0 : createdAt.hashCode) +
     (status == null ? 0 : status.hashCode) +
-    (sentAt == null ? 0 : sentAt.hashCode) +
     (error == null ? 0 : error.hashCode) +
+    (sentAt == null ? 0 : sentAt.hashCode) +
     (attempts == null ? 0 : attempts.hashCode) +
     (emailLower == null ? 0 : emailLower.hashCode) +
     (handleLower == null ? 0 : handleLower.hashCode) +
@@ -118,7 +118,7 @@ class ListLookbookCampaignRecipientsItem {
     (unsubscribedAt == null ? 0 : unsubscribedAt.hashCode);
 
   @override
-  String toString() => 'ListLookbookCampaignRecipientsItem[id=$id, name=$name, createdAt=$createdAt, status=$status, sentAt=$sentAt, error=$error, attempts=$attempts, emailLower=$emailLower, handleLower=$handleLower, campaignId=$campaignId, skipReason=$skipReason, providerMessageId=$providerMessageId, firstOpenedAt=$firstOpenedAt, openCount=$openCount, firstClickedAt=$firstClickedAt, clickCount=$clickCount, bouncedAt=$bouncedAt, complainedAt=$complainedAt, unsubscribedAt=$unsubscribedAt]';
+  String toString() => 'ListLookbookCampaignRecipientsItem[id=$id, name=$name, createdAt=$createdAt, status=$status, error=$error, sentAt=$sentAt, attempts=$attempts, emailLower=$emailLower, handleLower=$handleLower, campaignId=$campaignId, skipReason=$skipReason, providerMessageId=$providerMessageId, firstOpenedAt=$firstOpenedAt, openCount=$openCount, firstClickedAt=$firstClickedAt, clickCount=$clickCount, bouncedAt=$bouncedAt, complainedAt=$complainedAt, unsubscribedAt=$unsubscribedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -128,11 +128,11 @@ class ListLookbookCampaignRecipientsItem {
     }
       json[r'createdAt'] = createdAt.toUtc().toIso8601String();
       json[r'status'] = status;
-    if (sentAt != null) {
-      json[r'sentAt'] = sentAt.toUtc().toIso8601String();
-    }
     if (error != null) {
       json[r'error'] = error;
+    }
+    if (sentAt != null) {
+      json[r'sentAt'] = sentAt.toUtc().toIso8601String();
     }
       json[r'attempts'] = attempts;
       json[r'emailLower'] = emailLower;
@@ -177,8 +177,8 @@ class ListLookbookCampaignRecipientsItem {
         name: mapValueOfType<String>(json, r'name'),
         createdAt: mapDateTime(json, r'createdAt', ''),
         status: mapValueOfType<String>(json, r'status'),
-        sentAt: mapDateTime(json, r'sentAt', ''),
         error: mapValueOfType<String>(json, r'error'),
+        sentAt: mapDateTime(json, r'sentAt', ''),
         attempts: json[r'attempts'] == null
           ? null
           : num.parse(json[r'attempts'].toString()),

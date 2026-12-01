@@ -16,7 +16,7 @@ class CreateCbxBoostPauseResponse {
     @required this.data,
   });
 
-  CreateCbxBoostPauseResponseData data;
+  CreateDiscountCodePauseAllRequest data;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateCbxBoostPauseResponse &&
@@ -43,7 +43,7 @@ class CreateCbxBoostPauseResponse {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return CreateCbxBoostPauseResponse(
-        data: CreateCbxBoostPauseResponseData.fromJson(json[r'data']),
+        data: CreateDiscountCodePauseAllRequest.fromJson(json[r'data']),
       );
     }
     return null;

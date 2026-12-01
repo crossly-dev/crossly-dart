@@ -104,24 +104,26 @@ class GetStorefrontProfileResponseDataProfileBlocksKindEnum {
 
   static const events = GetStorefrontProfileResponseDataProfileBlocksKindEnum._(r'events');
   static const shelves = GetStorefrontProfileResponseDataProfileBlocksKindEnum._(r'shelves');
-  static const reviews = GetStorefrontProfileResponseDataProfileBlocksKindEnum._(r'reviews');
-  static const club = GetStorefrontProfileResponseDataProfileBlocksKindEnum._(r'club');
-  static const policies = GetStorefrontProfileResponseDataProfileBlocksKindEnum._(r'policies');
   static const about = GetStorefrontProfileResponseDataProfileBlocksKindEnum._(r'about');
+  static const reviews = GetStorefrontProfileResponseDataProfileBlocksKindEnum._(r'reviews');
+  static const policies = GetStorefrontProfileResponseDataProfileBlocksKindEnum._(r'policies');
+  static const club = GetStorefrontProfileResponseDataProfileBlocksKindEnum._(r'club');
   static const lookbooks = GetStorefrontProfileResponseDataProfileBlocksKindEnum._(r'lookbooks');
   static const highlights = GetStorefrontProfileResponseDataProfileBlocksKindEnum._(r'highlights');
+  static const clips = GetStorefrontProfileResponseDataProfileBlocksKindEnum._(r'clips');
   static const catalogs = GetStorefrontProfileResponseDataProfileBlocksKindEnum._(r'catalogs');
 
   /// List of all possible values in this [enum][GetStorefrontProfileResponseDataProfileBlocksKindEnum].
   static const values = <GetStorefrontProfileResponseDataProfileBlocksKindEnum>[
     events,
     shelves,
-    reviews,
-    club,
-    policies,
     about,
+    reviews,
+    policies,
+    club,
     lookbooks,
     highlights,
+    clips,
     catalogs,
   ];
 
@@ -156,12 +158,13 @@ class GetStorefrontProfileResponseDataProfileBlocksKindEnumTypeTransformer {
       switch (data.toString()) {
         case r'events': return GetStorefrontProfileResponseDataProfileBlocksKindEnum.events;
         case r'shelves': return GetStorefrontProfileResponseDataProfileBlocksKindEnum.shelves;
-        case r'reviews': return GetStorefrontProfileResponseDataProfileBlocksKindEnum.reviews;
-        case r'club': return GetStorefrontProfileResponseDataProfileBlocksKindEnum.club;
-        case r'policies': return GetStorefrontProfileResponseDataProfileBlocksKindEnum.policies;
         case r'about': return GetStorefrontProfileResponseDataProfileBlocksKindEnum.about;
+        case r'reviews': return GetStorefrontProfileResponseDataProfileBlocksKindEnum.reviews;
+        case r'policies': return GetStorefrontProfileResponseDataProfileBlocksKindEnum.policies;
+        case r'club': return GetStorefrontProfileResponseDataProfileBlocksKindEnum.club;
         case r'lookbooks': return GetStorefrontProfileResponseDataProfileBlocksKindEnum.lookbooks;
         case r'highlights': return GetStorefrontProfileResponseDataProfileBlocksKindEnum.highlights;
+        case r'clips': return GetStorefrontProfileResponseDataProfileBlocksKindEnum.clips;
         case r'catalogs': return GetStorefrontProfileResponseDataProfileBlocksKindEnum.catalogs;
         default:
           if (allowNull == false) {

@@ -16,8 +16,8 @@ class ListNetworkPoolLogItem {
     @required this.id,
     @required this.platform,
     @required this.actionType,
-    @required this.targetUserId,
     this.ruleId,
+    @required this.targetUserId,
     @required this.engagerUserId,
     this.targetListingId,
     this.targetPlatformListingId,
@@ -30,9 +30,9 @@ class ListNetworkPoolLogItem {
 
   String actionType;
 
-  String targetUserId;
-
   String ruleId;
+
+  String targetUserId;
 
   String engagerUserId;
 
@@ -47,8 +47,8 @@ class ListNetworkPoolLogItem {
      other.id == id &&
      other.platform == platform &&
      other.actionType == actionType &&
-     other.targetUserId == targetUserId &&
      other.ruleId == ruleId &&
+     other.targetUserId == targetUserId &&
      other.engagerUserId == engagerUserId &&
      other.targetListingId == targetListingId &&
      other.targetPlatformListingId == targetPlatformListingId &&
@@ -60,25 +60,25 @@ class ListNetworkPoolLogItem {
     (id == null ? 0 : id.hashCode) +
     (platform == null ? 0 : platform.hashCode) +
     (actionType == null ? 0 : actionType.hashCode) +
-    (targetUserId == null ? 0 : targetUserId.hashCode) +
     (ruleId == null ? 0 : ruleId.hashCode) +
+    (targetUserId == null ? 0 : targetUserId.hashCode) +
     (engagerUserId == null ? 0 : engagerUserId.hashCode) +
     (targetListingId == null ? 0 : targetListingId.hashCode) +
     (targetPlatformListingId == null ? 0 : targetPlatformListingId.hashCode) +
     (performedAt == null ? 0 : performedAt.hashCode);
 
   @override
-  String toString() => 'ListNetworkPoolLogItem[id=$id, platform=$platform, actionType=$actionType, targetUserId=$targetUserId, ruleId=$ruleId, engagerUserId=$engagerUserId, targetListingId=$targetListingId, targetPlatformListingId=$targetPlatformListingId, performedAt=$performedAt]';
+  String toString() => 'ListNetworkPoolLogItem[id=$id, platform=$platform, actionType=$actionType, ruleId=$ruleId, targetUserId=$targetUserId, engagerUserId=$engagerUserId, targetListingId=$targetListingId, targetPlatformListingId=$targetPlatformListingId, performedAt=$performedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'id'] = id;
       json[r'platform'] = platform;
       json[r'actionType'] = actionType;
-      json[r'targetUserId'] = targetUserId;
     if (ruleId != null) {
       json[r'ruleId'] = ruleId;
     }
+      json[r'targetUserId'] = targetUserId;
       json[r'engagerUserId'] = engagerUserId;
     if (targetListingId != null) {
       json[r'targetListingId'] = targetListingId;
@@ -100,8 +100,8 @@ class ListNetworkPoolLogItem {
         id: mapValueOfType<String>(json, r'id'),
         platform: mapValueOfType<String>(json, r'platform'),
         actionType: mapValueOfType<String>(json, r'actionType'),
-        targetUserId: mapValueOfType<String>(json, r'targetUserId'),
         ruleId: mapValueOfType<String>(json, r'ruleId'),
+        targetUserId: mapValueOfType<String>(json, r'targetUserId'),
         engagerUserId: mapValueOfType<String>(json, r'engagerUserId'),
         targetListingId: mapValueOfType<String>(json, r'targetListingId'),
         targetPlatformListingId: mapValueOfType<String>(json, r'targetPlatformListingId'),

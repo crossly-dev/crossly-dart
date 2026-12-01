@@ -1,0 +1,84 @@
+//
+// AUTO-GENERATED FILE, DO NOT MODIFY!
+//
+// @dart=2.0
+
+// ignore_for_file: unused_element, unused_import
+// ignore_for_file: always_put_required_named_parameters_first
+// ignore_for_file: constant_identifier_names
+// ignore_for_file: lines_longer_than_80_chars
+
+part of openapi.api;
+
+class GetDeviceOverviewResponseDataPrint {
+  /// Returns a new [GetDeviceOverviewResponseDataPrint] instance.
+  GetDeviceOverviewResponseDataPrint({
+    this.agents = const [],
+  });
+
+  List<GetDeviceOverviewResponseDataDesktopComputers> agents;
+
+  @override
+  bool operator ==(Object other) => identical(this, other) || other is GetDeviceOverviewResponseDataPrint &&
+     other.agents == agents;
+
+  @override
+  int get hashCode =>
+  // ignore: unnecessary_parenthesis
+    (agents == null ? 0 : agents.hashCode);
+
+  @override
+  String toString() => 'GetDeviceOverviewResponseDataPrint[agents=$agents]';
+
+  Map<String, dynamic> toJson() {
+    final json = <String, dynamic>{};
+      json[r'agents'] = agents;
+    return json;
+  }
+
+  /// Returns a new [GetDeviceOverviewResponseDataPrint] instance and imports its values from
+  /// [value] if it's a [Map], null otherwise.
+  // ignore: prefer_constructors_over_static_methods
+  static GetDeviceOverviewResponseDataPrint fromJson(dynamic value) {
+    if (value is Map) {
+      final json = value.cast<String, dynamic>();
+      return GetDeviceOverviewResponseDataPrint(
+        agents: GetDeviceOverviewResponseDataDesktopComputers.listFromJson(json[r'agents']),
+      );
+    }
+    return null;
+  }
+
+  static List<GetDeviceOverviewResponseDataPrint> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
+    json is List && json.isNotEmpty
+      ? json.map(GetDeviceOverviewResponseDataPrint.fromJson).toList(growable: true == growable)
+      : true == emptyIsNull ? null : <GetDeviceOverviewResponseDataPrint>[];
+
+  static Map<String, GetDeviceOverviewResponseDataPrint> mapFromJson(dynamic json) {
+    final map = <String, GetDeviceOverviewResponseDataPrint>{};
+    if (json is Map && json.isNotEmpty) {
+      json
+        .cast<String, dynamic>()
+        .forEach((key, dynamic value) => map[key] = GetDeviceOverviewResponseDataPrint.fromJson(value));
+    }
+    return map;
+  }
+
+  // maps a json object with a list of GetDeviceOverviewResponseDataPrint-objects as value to a dart map
+  static Map<String, List<GetDeviceOverviewResponseDataPrint>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+    final map = <String, List<GetDeviceOverviewResponseDataPrint>>{};
+    if (json is Map && json.isNotEmpty) {
+      json
+        .cast<String, dynamic>()
+        .forEach((key, dynamic value) {
+          map[key] = GetDeviceOverviewResponseDataPrint.listFromJson(
+            value,
+            emptyIsNull: emptyIsNull,
+            growable: growable,
+          );
+        });
+    }
+    return map;
+  }
+}
+

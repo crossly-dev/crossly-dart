@@ -16,12 +16,22 @@ class StorefrontsApi {
 
   final ApiClient apiClient;
 
-  /// Create a store: name (1-60) and optional slug (3-40 lowercase letters, numbers, hyphens; derived from the name when omitted). Your first store becomes the default.
+  /// Dismiss one step of the store's setup checklist (staying on Free, keeping the default detection rules). A dismissed step counts as handled. Idempotent. Answers the checklist again.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createStorefrontWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] stepId (required):
+  Future<Response> createSetupStoreDismissWithHttpInfo(String stepId,) async {
+    // Verify required params are set.
+    if (stepId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: stepId');
+    }
+
     // ignore: prefer_const_declarations
-    final path = r'/v1/storefronts';
+    final path = r'/v1/setup/store/{stepId}/dismiss'
+      .replaceAll('{stepId}', stepId);
 
     // ignore: prefer_final_locals
     Object postBody;
@@ -46,9 +56,72 @@ class StorefrontsApi {
     );
   }
 
+  /// Dismiss one step of the store's setup checklist (staying on Free, keeping the default detection rules). A dismissed step counts as handled. Idempotent. Answers the checklist again.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] stepId (required):
+  Future<GetSetupStoreResponse> createSetupStoreDismiss(String stepId,) async {
+    final response = await createSetupStoreDismissWithHttpInfo(stepId,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetSetupStoreResponse',) as GetSetupStoreResponse;
+    
+    }
+    return Future<GetSetupStoreResponse>.value();
+  }
+
   /// Create a store: name (1-60) and optional slug (3-40 lowercase letters, numbers, hyphens; derived from the name when omitted). Your first store becomes the default.
-  Future<StorefrontResponse> createStorefront() async {
-    final response = await createStorefrontWithHttpInfo();
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateStorefrontRequest] createStorefrontRequest (required):
+  Future<Response> createStorefrontWithHttpInfo(CreateStorefrontRequest createStorefrontRequest,) async {
+    // Verify required params are set.
+    if (createStorefrontRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createStorefrontRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/storefronts';
+
+    // ignore: prefer_final_locals
+    Object postBody = createStorefrontRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Create a store: name (1-60) and optional slug (3-40 lowercase letters, numbers, hyphens; derived from the name when omitted). Your first store becomes the default.
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateStorefrontRequest] createStorefrontRequest (required):
+  Future<StorefrontResponse> createStorefront(CreateStorefrontRequest createStorefrontRequest,) async {
+    final response = await createStorefrontWithHttpInfo(createStorefrontRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -636,6 +709,52 @@ class StorefrontsApi {
     return Future<OkResponse>.value();
   }
 
+  /// What is usable in the Hub right now, from real state: funding (the pool can lend, you have a line, your notify-me entry), staking (pool deposits open, you hold a position), invoiceAdvance (an advance can be drawn against a wholesale invoice) and decor (showroom decor is provisioned). A surface that is off is hidden in the apps, never shown as unavailable.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> getHubCapabilityWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/hub/capabilities';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// What is usable in the Hub right now, from real state: funding (the pool can lend, you have a line, your notify-me entry), staking (pool deposits open, you hold a position), invoiceAdvance (an advance can be drawn against a wholesale invoice) and decor (showroom decor is provisioned). A surface that is off is hidden in the apps, never shown as unavailable.
+  Future<GetHubCapabilityResponse> getHubCapability() async {
+    final response = await getHubCapabilityWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetHubCapabilityResponse',) as GetHubCapabilityResponse;
+    
+    }
+    return Future<GetHubCapabilityResponse>.value();
+  }
+
   /// A Hub section's setup checklist: each step, whether it is done and the page that completes it. Derived from what exists, never stored.
   ///
   /// Note: This method returns the HTTP [Response].
@@ -696,7 +815,113 @@ class StorefrontsApi {
     return Future<GetHubSetupResponse>.value();
   }
 
-  /// One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt.
+  /// The store's setup checklist: each step (marketplace connected, ship-from, default policies, plan, extension, detected-events rules, and the optional desktop app, email inbox and teammate) with whether it is done, dismissed, optional, and the page that completes it. Derived from live state; `complete` once every required step is done or dismissed.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> getSetupStoreWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/setup/store';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// The store's setup checklist: each step (marketplace connected, ship-from, default policies, plan, extension, detected-events rules, and the optional desktop app, email inbox and teammate) with whether it is done, dismissed, optional, and the page that completes it. Derived from live state; `complete` once every required step is done or dismissed.
+  Future<GetSetupStoreResponse> getSetupStore() async {
+    final response = await getSetupStoreWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetSetupStoreResponse',) as GetSetupStoreResponse;
+    
+    }
+    return Future<GetSetupStoreResponse>.value();
+  }
+
+  /// A store's brand kit: kit (what you saved: logoUrl, markUrl, colors { primary, accent, ink, paper }, fonts { heading, body }, voice { tone, use, avoid, signOff }, packagingNote; null = not set) and effective (the kit with unset logo/colours filled from the store's theme and Shop profile: what its site, profile, lookbooks, stories and Write with AI start from).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> getStorefrontBrandKitWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/storefronts/{id}/brand-kit'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// A store's brand kit: kit (what you saved: logoUrl, markUrl, colors { primary, accent, ink, paper }, fonts { heading, body }, voice { tone, use, avoid, signOff }, packagingNote; null = not set) and effective (the kit with unset logo/colours filled from the store's theme and Shop profile: what its site, profile, lookbooks, stories and Write with AI start from).
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<GetStorefrontBrandKitResponse> getStorefrontBrandKit(String id,) async {
+    final response = await getStorefrontBrandKitWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetStorefrontBrandKitResponse',) as GetStorefrontBrandKitResponse;
+    
+    }
+    return Future<GetStorefrontBrandKitResponse>.value();
+  }
+
+  /// One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt, currency (null = never chosen).
   ///
   /// Note: This method returns the HTTP [Response].
   ///
@@ -736,7 +961,7 @@ class StorefrontsApi {
     );
   }
 
-  /// One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt.
+  /// One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt, currency (null = never chosen).
   ///
   /// Parameters:
   ///
@@ -985,7 +1210,16 @@ class StorefrontsApi {
   /// Is this store slug free? Checks shape, reserved words, current slugs and retired ones.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getStorefrontSlugAvailableWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] slug (required):
+  Future<Response> getStorefrontSlugAvailableWithHttpInfo(String slug,) async {
+    // Verify required params are set.
+    if (slug == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/storefronts/slug-available';
 
@@ -995,6 +1229,8 @@ class StorefrontsApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'slug', slug));
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -1013,8 +1249,12 @@ class StorefrontsApi {
   }
 
   /// Is this store slug free? Checks shape, reserved words, current slugs and retired ones.
-  Future<GetStorefrontSlugAvailableResponse> getStorefrontSlugAvailable() async {
-    final response = await getStorefrontSlugAvailableWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] slug (required):
+  Future<GetStorefrontSlugAvailableResponse> getStorefrontSlugAvailable(String slug,) async {
+    final response = await getStorefrontSlugAvailableWithHttpInfo(slug,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1137,7 +1377,13 @@ class StorefrontsApi {
   /// Your stores (default first). includeArchived=true adds archived ones.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listStorefrontsWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [bool] includeArchived:
+  Future<Response> listStorefrontsWithHttpInfo({ bool includeArchived, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/storefronts';
 
@@ -1147,6 +1393,10 @@ class StorefrontsApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (includeArchived != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'includeArchived', includeArchived));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -1165,8 +1415,12 @@ class StorefrontsApi {
   }
 
   /// Your stores (default first). includeArchived=true adds archived ones.
-  Future<ListStorefrontsResponse> listStorefronts() async {
-    final response = await listStorefrontsWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [bool] includeArchived:
+  Future<ListStorefrontsResponse> listStorefronts({ bool includeArchived, }) async {
+    final response = await listStorefrontsWithHttpInfo( includeArchived: includeArchived, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1180,21 +1434,21 @@ class StorefrontsApi {
     return Future<ListStorefrontsResponse>.value();
   }
 
-  /// Rename a store. Never changes the slug or your @handle.
+  /// Change a store's brand kit (any subset; null clears a field; colors, fonts and voice merge). Colours are hex (#1a2b3c); fonts one of the curated list (inter, dm-sans, manrope, poppins, montserrat, space-grotesk, syne, playfair, cormorant, fraunces, dm-serif, libre-baskerville, bebas-neue, archivo-black, caveat, jetbrains-mono); voice.tone friendly | professional | playful | minimal; voice.use / voice.avoid up to 20 phrases each.
   ///
   /// Note: This method returns the HTTP [Response].
   ///
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateStorefrontByIdWithHttpInfo(String id,) async {
+  Future<Response> updateStorefrontBrandKitWithHttpInfo(String id,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
     }
 
     // ignore: prefer_const_declarations
-    final path = r'/v1/storefronts/{id}'
+    final path = r'/v1/storefronts/{id}/brand-kit'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
@@ -1206,6 +1460,71 @@ class StorefrontsApi {
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PUT',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Change a store's brand kit (any subset; null clears a field; colors, fonts and voice merge). Colours are hex (#1a2b3c); fonts one of the curated list (inter, dm-sans, manrope, poppins, montserrat, space-grotesk, syne, playfair, cormorant, fraunces, dm-serif, libre-baskerville, bebas-neue, archivo-black, caveat, jetbrains-mono); voice.tone friendly | professional | playful | minimal; voice.use / voice.avoid up to 20 phrases each.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<GetStorefrontBrandKitResponse> updateStorefrontBrandKit(String id,) async {
+    final response = await updateStorefrontBrandKitWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetStorefrontBrandKitResponse',) as GetStorefrontBrandKitResponse;
+    
+    }
+    return Future<GetStorefrontBrandKitResponse>.value();
+  }
+
+  /// Rename a store. Never changes the slug or your @handle.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [UpdateStorefrontByIdRequest] updateStorefrontByIdRequest (required):
+  Future<Response> updateStorefrontByIdWithHttpInfo(String id, UpdateStorefrontByIdRequest updateStorefrontByIdRequest,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updateStorefrontByIdRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateStorefrontByIdRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/storefronts/{id}'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody = updateStorefrontByIdRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1225,8 +1544,70 @@ class StorefrontsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<StorefrontResponse> updateStorefrontById(String id,) async {
-    final response = await updateStorefrontByIdWithHttpInfo(id,);
+  ///
+  /// * [UpdateStorefrontByIdRequest] updateStorefrontByIdRequest (required):
+  Future<StorefrontResponse> updateStorefrontById(String id, UpdateStorefrontByIdRequest updateStorefrontByIdRequest,) async {
+    final response = await updateStorefrontByIdWithHttpInfo(id, updateStorefrontByIdRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'StorefrontResponse',) as StorefrontResponse;
+    
+    }
+    return Future<StorefrontResponse>.value();
+  }
+
+  /// Set a store's currency (ISO 4217, e.g. GBP): what its inventory values, totals and analytics show in, and what a price sent without a currency is stored in.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> updateStorefrontCurrencyWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/storefronts/{id}/currency'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PUT',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Set a store's currency (ISO 4217, e.g. GBP): what its inventory values, totals and analytics show in, and what a price sent without a currency is stored in.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<StorefrontResponse> updateStorefrontCurrency(String id,) async {
+    final response = await updateStorefrontCurrencyWithHttpInfo(id,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

@@ -17,8 +17,12 @@ class ListInventoryActivityItem {
     @required this.createdAt,
     @required this.userId,
     this.platform,
+    this.actorUserId,
     this.inventoryItemId,
     this.orderId,
+    this.costCents,
+    this.note,
+    this.reason,
     @required this.type,
     this.delta,
     this.quantityBefore,
@@ -34,9 +38,17 @@ class ListInventoryActivityItem {
 
   String platform;
 
+  String actorUserId;
+
   String inventoryItemId;
 
   String orderId;
+
+  num costCents;
+
+  String note;
+
+  String reason;
 
   String type;
 
@@ -54,8 +66,12 @@ class ListInventoryActivityItem {
      other.createdAt == createdAt &&
      other.userId == userId &&
      other.platform == platform &&
+     other.actorUserId == actorUserId &&
      other.inventoryItemId == inventoryItemId &&
      other.orderId == orderId &&
+     other.costCents == costCents &&
+     other.note == note &&
+     other.reason == reason &&
      other.type == type &&
      other.delta == delta &&
      other.quantityBefore == quantityBefore &&
@@ -69,8 +85,12 @@ class ListInventoryActivityItem {
     (createdAt == null ? 0 : createdAt.hashCode) +
     (userId == null ? 0 : userId.hashCode) +
     (platform == null ? 0 : platform.hashCode) +
+    (actorUserId == null ? 0 : actorUserId.hashCode) +
     (inventoryItemId == null ? 0 : inventoryItemId.hashCode) +
     (orderId == null ? 0 : orderId.hashCode) +
+    (costCents == null ? 0 : costCents.hashCode) +
+    (note == null ? 0 : note.hashCode) +
+    (reason == null ? 0 : reason.hashCode) +
     (type == null ? 0 : type.hashCode) +
     (delta == null ? 0 : delta.hashCode) +
     (quantityBefore == null ? 0 : quantityBefore.hashCode) +
@@ -78,7 +98,7 @@ class ListInventoryActivityItem {
     (saleId == null ? 0 : saleId.hashCode);
 
   @override
-  String toString() => 'ListInventoryActivityItem[id=$id, createdAt=$createdAt, userId=$userId, platform=$platform, inventoryItemId=$inventoryItemId, orderId=$orderId, type=$type, delta=$delta, quantityBefore=$quantityBefore, quantityAfter=$quantityAfter, saleId=$saleId]';
+  String toString() => 'ListInventoryActivityItem[id=$id, createdAt=$createdAt, userId=$userId, platform=$platform, actorUserId=$actorUserId, inventoryItemId=$inventoryItemId, orderId=$orderId, costCents=$costCents, note=$note, reason=$reason, type=$type, delta=$delta, quantityBefore=$quantityBefore, quantityAfter=$quantityAfter, saleId=$saleId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -88,11 +108,23 @@ class ListInventoryActivityItem {
     if (platform != null) {
       json[r'platform'] = platform;
     }
+    if (actorUserId != null) {
+      json[r'actorUserId'] = actorUserId;
+    }
     if (inventoryItemId != null) {
       json[r'inventoryItemId'] = inventoryItemId;
     }
     if (orderId != null) {
       json[r'orderId'] = orderId;
+    }
+    if (costCents != null) {
+      json[r'costCents'] = costCents;
+    }
+    if (note != null) {
+      json[r'note'] = note;
+    }
+    if (reason != null) {
+      json[r'reason'] = reason;
     }
       json[r'type'] = type;
     if (delta != null) {
@@ -121,8 +153,14 @@ class ListInventoryActivityItem {
         createdAt: mapDateTime(json, r'createdAt', ''),
         userId: mapValueOfType<String>(json, r'userId'),
         platform: mapValueOfType<String>(json, r'platform'),
+        actorUserId: mapValueOfType<String>(json, r'actorUserId'),
         inventoryItemId: mapValueOfType<String>(json, r'inventoryItemId'),
         orderId: mapValueOfType<String>(json, r'orderId'),
+        costCents: json[r'costCents'] == null
+          ? null
+          : num.parse(json[r'costCents'].toString()),
+        note: mapValueOfType<String>(json, r'note'),
+        reason: mapValueOfType<String>(json, r'reason'),
         type: mapValueOfType<String>(json, r'type'),
         delta: json[r'delta'] == null
           ? null

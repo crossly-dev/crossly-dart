@@ -13,9 +13,12 @@ part of openapi.api;
 class CreateConnectionEmailImapResponse {
   /// Returns a new [CreateConnectionEmailImapResponse] instance.
   CreateConnectionEmailImapResponse({
+    @required this.data,
     @required this.success,
     @required this.id,
   });
+
+  ListConnectionEmailItem data;
 
   bool success;
 
@@ -23,20 +26,23 @@ class CreateConnectionEmailImapResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateConnectionEmailImapResponse &&
+     other.data == data &&
      other.success == success &&
      other.id == id;
 
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
+    (data == null ? 0 : data.hashCode) +
     (success == null ? 0 : success.hashCode) +
     (id == null ? 0 : id.hashCode);
 
   @override
-  String toString() => 'CreateConnectionEmailImapResponse[success=$success, id=$id]';
+  String toString() => 'CreateConnectionEmailImapResponse[data=$data, success=$success, id=$id]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
+      json[r'data'] = data;
       json[r'success'] = success;
       json[r'id'] = id;
     return json;
@@ -49,6 +55,7 @@ class CreateConnectionEmailImapResponse {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return CreateConnectionEmailImapResponse(
+        data: ListConnectionEmailItem.fromJson(json[r'data']),
         success: mapValueOfType<bool>(json, r'success'),
         id: mapValueOfType<String>(json, r'id'),
       );

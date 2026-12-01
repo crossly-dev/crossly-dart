@@ -139,19 +139,28 @@ class InventoryApi {
   /// Create a new inventory item.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createInventoryWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateInventoryRequest] createInventoryRequest (required):
+  Future<Response> createInventoryWithHttpInfo(CreateInventoryRequest createInventoryRequest,) async {
+    // Verify required params are set.
+    if (createInventoryRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createInventoryRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createInventoryRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -167,8 +176,12 @@ class InventoryApi {
   }
 
   /// Create a new inventory item.
-  Future<CreateInventoryResponse> createInventory() async {
-    final response = await createInventoryWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateInventoryRequest] createInventoryRequest (required):
+  Future<CreateInventoryResponse> createInventory(CreateInventoryRequest createInventoryRequest,) async {
+    final response = await createInventoryWithHttpInfo(createInventoryRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -182,22 +195,102 @@ class InventoryApi {
     return Future<CreateInventoryResponse>.value();
   }
 
-  /// Bulk archive inventory items (soft).
+  /// Adjust stock with a reason.
+  ///
+  /// Send `delta` (signed) or `setTo`, and a `reason`: received, recount, damaged, lost, found, written_off, returned, transfer or correction. `note` is kept on the ledger row. `unitIds` (damaged / lost / written_off only) marks those identified units written off; with no delta it removes one per unit. Returns the ledger row (`adjustment`), the new counters and, when the marketplaces were updated, `cascade`. 400 `stock_adjustment_direction` when the reason runs the other way, `stock_adjustment_insufficient` when removing more than is available, `stock_adjustment_noop` for no change, `stock_adjustment_units_invalid` for units that are not on the shelf for this item.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createInventoryBulkArchiveWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [CreateInventoryAdjustRequest] createInventoryAdjustRequest (required):
+  Future<Response> createInventoryAdjustWithHttpInfo(String id, CreateInventoryAdjustRequest createInventoryAdjustRequest,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createInventoryAdjustRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createInventoryAdjustRequest');
+    }
+
     // ignore: prefer_const_declarations
-    final path = r'/v1/inventory/bulk-archive';
+    final path = r'/v1/inventory/{id}/adjust'
+      .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createInventoryAdjustRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Adjust stock with a reason.
+  ///
+  /// Send `delta` (signed) or `setTo`, and a `reason`: received, recount, damaged, lost, found, written_off, returned, transfer or correction. `note` is kept on the ledger row. `unitIds` (damaged / lost / written_off only) marks those identified units written off; with no delta it removes one per unit. Returns the ledger row (`adjustment`), the new counters and, when the marketplaces were updated, `cascade`. 400 `stock_adjustment_direction` when the reason runs the other way, `stock_adjustment_insufficient` when removing more than is available, `stock_adjustment_noop` for no change, `stock_adjustment_units_invalid` for units that are not on the shelf for this item.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [CreateInventoryAdjustRequest] createInventoryAdjustRequest (required):
+  Future<CreateInventoryAdjustResponse> createInventoryAdjust(String id, CreateInventoryAdjustRequest createInventoryAdjustRequest,) async {
+    final response = await createInventoryAdjustWithHttpInfo(id, createInventoryAdjustRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateInventoryAdjustResponse',) as CreateInventoryAdjustResponse;
+    
+    }
+    return Future<CreateInventoryAdjustResponse>.value();
+  }
+
+  /// Bulk archive inventory items (soft).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateSaleBulkDeleteRequest] createSaleBulkDeleteRequest (required):
+  Future<Response> createInventoryBulkArchiveWithHttpInfo(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest,) async {
+    // Verify required params are set.
+    if (createSaleBulkDeleteRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSaleBulkDeleteRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/inventory/bulk-archive';
+
+    // ignore: prefer_final_locals
+    Object postBody = createSaleBulkDeleteRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -213,8 +306,12 @@ class InventoryApi {
   }
 
   /// Bulk archive inventory items (soft).
-  Future<CreateInventoryBulkArchiveResponse> createInventoryBulkArchive() async {
-    final response = await createInventoryBulkArchiveWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateSaleBulkDeleteRequest] createSaleBulkDeleteRequest (required):
+  Future<CreateInventoryBulkArchiveResponse> createInventoryBulkArchive(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest,) async {
+    final response = await createInventoryBulkArchiveWithHttpInfo(createSaleBulkDeleteRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -231,19 +328,28 @@ class InventoryApi {
   /// Bulk delete inventory items (delinks listings).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createInventoryBulkDeleteWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateInventoryBulkDeleteRequest] createInventoryBulkDeleteRequest (required):
+  Future<Response> createInventoryBulkDeleteWithHttpInfo(CreateInventoryBulkDeleteRequest createInventoryBulkDeleteRequest,) async {
+    // Verify required params are set.
+    if (createInventoryBulkDeleteRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createInventoryBulkDeleteRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/bulk-delete';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createInventoryBulkDeleteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -259,8 +365,12 @@ class InventoryApi {
   }
 
   /// Bulk delete inventory items (delinks listings).
-  Future<CreateInventoryBulkDeleteResponse> createInventoryBulkDelete() async {
-    final response = await createInventoryBulkDeleteWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateInventoryBulkDeleteRequest] createInventoryBulkDeleteRequest (required):
+  Future<CreateInventoryBulkDeleteResponse> createInventoryBulkDelete(CreateInventoryBulkDeleteRequest createInventoryBulkDeleteRequest,) async {
+    final response = await createInventoryBulkDeleteWithHttpInfo(createInventoryBulkDeleteRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -277,19 +387,28 @@ class InventoryApi {
   /// Bulk add/remove labels on inventory items.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createInventoryBulkLabelWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateInventoryBulkLabelRequest] createInventoryBulkLabelRequest (required):
+  Future<Response> createInventoryBulkLabelWithHttpInfo(CreateInventoryBulkLabelRequest createInventoryBulkLabelRequest,) async {
+    // Verify required params are set.
+    if (createInventoryBulkLabelRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createInventoryBulkLabelRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/bulk-labels';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createInventoryBulkLabelRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -305,8 +424,12 @@ class InventoryApi {
   }
 
   /// Bulk add/remove labels on inventory items.
-  Future<CreateListingBulkUpdateResponse> createInventoryBulkLabel() async {
-    final response = await createInventoryBulkLabelWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateInventoryBulkLabelRequest] createInventoryBulkLabelRequest (required):
+  Future<CreateInventoryBulkLabelResponse> createInventoryBulkLabel(CreateInventoryBulkLabelRequest createInventoryBulkLabelRequest,) async {
+    final response = await createInventoryBulkLabelWithHttpInfo(createInventoryBulkLabelRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -314,10 +437,10 @@ class InventoryApi {
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
     if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateListingBulkUpdateResponse',) as CreateListingBulkUpdateResponse;
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateInventoryBulkLabelResponse',) as CreateInventoryBulkLabelResponse;
     
     }
-    return Future<CreateListingBulkUpdateResponse>.value();
+    return Future<CreateInventoryBulkLabelResponse>.value();
   }
 
   /// Set / add / subtract stock across many items, or set a stock per item; syncs live listings.
@@ -373,19 +496,28 @@ class InventoryApi {
   /// Restore archived inventory items (status returns to active, or sold_out when no stock).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createInventoryBulkRestoreWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateSaleBulkDeleteRequest] createSaleBulkDeleteRequest (required):
+  Future<Response> createInventoryBulkRestoreWithHttpInfo(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest,) async {
+    // Verify required params are set.
+    if (createSaleBulkDeleteRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSaleBulkDeleteRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/bulk-restore';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createSaleBulkDeleteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -401,8 +533,12 @@ class InventoryApi {
   }
 
   /// Restore archived inventory items (status returns to active, or sold_out when no stock).
-  Future<CreateInventoryBulkRestoreResponse> createInventoryBulkRestore() async {
-    final response = await createInventoryBulkRestoreWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateSaleBulkDeleteRequest] createSaleBulkDeleteRequest (required):
+  Future<CreateInventoryBulkRestoreResponse> createInventoryBulkRestore(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest,) async {
+    final response = await createInventoryBulkRestoreWithHttpInfo(createSaleBulkDeleteRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -479,19 +615,25 @@ class InventoryApi {
   /// Export inventory as CSV. Round-trips back through csv/import.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createInventoryCsvExportWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateInventoryCsvExportRequest] createInventoryCsvExportRequest:
+  Future<Response> createInventoryCsvExportWithHttpInfo({ CreateInventoryCsvExportRequest createInventoryCsvExportRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/csv/export';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createInventoryCsvExportRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -507,8 +649,12 @@ class InventoryApi {
   }
 
   /// Export inventory as CSV. Round-trips back through csv/import.
-  Future<String> createInventoryCsvExport() async {
-    final response = await createInventoryCsvExportWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateInventoryCsvExportRequest] createInventoryCsvExportRequest:
+  Future<String> createInventoryCsvExport({ CreateInventoryCsvExportRequest createInventoryCsvExportRequest, }) async {
+    final response = await createInventoryCsvExportWithHttpInfo( createInventoryCsvExportRequest: createInventoryCsvExportRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -525,19 +671,28 @@ class InventoryApi {
   /// Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createInventoryCsvImportWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateInventoryCsvImportRequest] createInventoryCsvImportRequest (required):
+  Future<Response> createInventoryCsvImportWithHttpInfo(CreateInventoryCsvImportRequest createInventoryCsvImportRequest,) async {
+    // Verify required params are set.
+    if (createInventoryCsvImportRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createInventoryCsvImportRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/csv/import';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createInventoryCsvImportRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -553,8 +708,12 @@ class InventoryApi {
   }
 
   /// Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.
-  Future<CreateInventoryCsvImportResponse> createInventoryCsvImport() async {
-    final response = await createInventoryCsvImportWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateInventoryCsvImportRequest] createInventoryCsvImportRequest (required):
+  Future<CreateInventoryCsvImportResponse> createInventoryCsvImport(CreateInventoryCsvImportRequest createInventoryCsvImportRequest,) async {
+    final response = await createInventoryCsvImportWithHttpInfo(createInventoryCsvImportRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -568,22 +727,159 @@ class InventoryApi {
     return Future<CreateInventoryCsvImportResponse>.value();
   }
 
-  /// Rename a label across every inventory item.
+  /// Release an inventory hold.
+  ///
+  /// Ends a hold now and puts its units back on sale. 404 for a hold that is not yours; 409 `hold_already_released` for one that already ended (released, converted to an order or expired).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createInventoryLabelRenameWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] holdId (required):
+  ///
+  /// * [CreateInventoryHoldReleaseRequest] createInventoryHoldReleaseRequest:
+  Future<Response> createInventoryHoldReleaseWithHttpInfo(String holdId, { CreateInventoryHoldReleaseRequest createInventoryHoldReleaseRequest, }) async {
+    // Verify required params are set.
+    if (holdId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: holdId');
+    }
+
     // ignore: prefer_const_declarations
-    final path = r'/v1/inventory/labels/rename';
+    final path = r'/v1/inventory/holds/{holdId}/release'
+      .replaceAll('{holdId}', holdId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createInventoryHoldReleaseRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Release an inventory hold.
+  ///
+  /// Ends a hold now and puts its units back on sale. 404 for a hold that is not yours; 409 `hold_already_released` for one that already ended (released, converted to an order or expired).
+  ///
+  /// Parameters:
+  ///
+  /// * [String] holdId (required):
+  ///
+  /// * [CreateInventoryHoldReleaseRequest] createInventoryHoldReleaseRequest:
+  Future<CreateInventoryHoldReleaseResponse> createInventoryHoldRelease(String holdId, { CreateInventoryHoldReleaseRequest createInventoryHoldReleaseRequest, }) async {
+    final response = await createInventoryHoldReleaseWithHttpInfo(holdId,  createInventoryHoldReleaseRequest: createInventoryHoldReleaseRequest, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateInventoryHoldReleaseResponse',) as CreateInventoryHoldReleaseResponse;
+    
+    }
+    return Future<CreateInventoryHoldReleaseResponse>.value();
+  }
+
+  /// Print inventory labels: SKU / QR labels for items, or bin labels for locations.
+  ///
+  /// Send `itemIds` OR `locationIds` (up to 500), optionally `template`, `fields` and `copies` (1-10); a missing template or field list is the store's default. Every label carries a QR of the item's (or location's) Crossly page, and a Code 128 barcode of its SKU (location code) where the template has one. Sent to your print station (the Crossly desktop app includes one) when it is online and prints the size: `{ mode: \"agent\", jobId, pdfUrl }`; otherwise, or with `pdfOnly`, `{ mode: \"pdf\", url, reason }`, a signed PDF link valid 10 minutes. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`. 404 when an id is not yours.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateInventoryLabelPrintRequest] createInventoryLabelPrintRequest:
+  Future<Response> createInventoryLabelPrintWithHttpInfo({ CreateInventoryLabelPrintRequest createInventoryLabelPrintRequest, }) async {
+    // Verify required params are set.
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/inventory/labels/print';
+
+    // ignore: prefer_final_locals
+    Object postBody = createInventoryLabelPrintRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Print inventory labels: SKU / QR labels for items, or bin labels for locations.
+  ///
+  /// Send `itemIds` OR `locationIds` (up to 500), optionally `template`, `fields` and `copies` (1-10); a missing template or field list is the store's default. Every label carries a QR of the item's (or location's) Crossly page, and a Code 128 barcode of its SKU (location code) where the template has one. Sent to your print station (the Crossly desktop app includes one) when it is online and prints the size: `{ mode: \"agent\", jobId, pdfUrl }`; otherwise, or with `pdfOnly`, `{ mode: \"pdf\", url, reason }`, a signed PDF link valid 10 minutes. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`. 404 when an id is not yours.
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateInventoryLabelPrintRequest] createInventoryLabelPrintRequest:
+  Future<CreateInventoryLabelPrintResponse> createInventoryLabelPrint({ CreateInventoryLabelPrintRequest createInventoryLabelPrintRequest, }) async {
+    final response = await createInventoryLabelPrintWithHttpInfo( createInventoryLabelPrintRequest: createInventoryLabelPrintRequest, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateInventoryLabelPrintResponse',) as CreateInventoryLabelPrintResponse;
+    
+    }
+    return Future<CreateInventoryLabelPrintResponse>.value();
+  }
+
+  /// Rename a label across every inventory item.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateListingTagRenameRequest] createListingTagRenameRequest (required):
+  Future<Response> createInventoryLabelRenameWithHttpInfo(CreateListingTagRenameRequest createListingTagRenameRequest,) async {
+    // Verify required params are set.
+    if (createListingTagRenameRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createListingTagRenameRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/inventory/labels/rename';
+
+    // ignore: prefer_final_locals
+    Object postBody = createListingTagRenameRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -599,8 +895,12 @@ class InventoryApi {
   }
 
   /// Rename a label across every inventory item.
-  Future<UpdatedResponse> createInventoryLabelRename() async {
-    final response = await createInventoryLabelRenameWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateListingTagRenameRequest] createListingTagRenameRequest (required):
+  Future<UpdatedResponse> createInventoryLabelRename(CreateListingTagRenameRequest createListingTagRenameRequest,) async {
+    final response = await createInventoryLabelRenameWithHttpInfo(createListingTagRenameRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -617,19 +917,28 @@ class InventoryApi {
   /// Merge inventory items that are the same physical item into one (stock is not summed).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createInventoryMergeWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateInventoryMergeRequest] createInventoryMergeRequest (required):
+  Future<Response> createInventoryMergeWithHttpInfo(CreateInventoryMergeRequest createInventoryMergeRequest,) async {
+    // Verify required params are set.
+    if (createInventoryMergeRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createInventoryMergeRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/merge';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createInventoryMergeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -645,8 +954,12 @@ class InventoryApi {
   }
 
   /// Merge inventory items that are the same physical item into one (stock is not summed).
-  Future<CreateInventoryMergeResponse> createInventoryMerge() async {
-    final response = await createInventoryMergeWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateInventoryMergeRequest] createInventoryMergeRequest (required):
+  Future<CreateInventoryMergeResponse> createInventoryMerge(CreateInventoryMergeRequest createInventoryMergeRequest,) async {
+    final response = await createInventoryMergeWithHttpInfo(createInventoryMergeRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -660,6 +973,137 @@ class InventoryApi {
     return Future<CreateInventoryMergeResponse>.value();
   }
 
+  /// Move inventory items to a location.
+  ///
+  /// Sets each item's location and its storage bin to the location's code; identified units that sat with the item move too. `unitIds` places single units (copies kept in another bin). `locationId: null` clears the location. Ids that are not yours come back in `skipped`. At most 500 of each.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateInventoryMoveRequest] createInventoryMoveRequest (required):
+  Future<Response> createInventoryMoveWithHttpInfo(CreateInventoryMoveRequest createInventoryMoveRequest,) async {
+    // Verify required params are set.
+    if (createInventoryMoveRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createInventoryMoveRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/inventory/move';
+
+    // ignore: prefer_final_locals
+    Object postBody = createInventoryMoveRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Move inventory items to a location.
+  ///
+  /// Sets each item's location and its storage bin to the location's code; identified units that sat with the item move too. `unitIds` places single units (copies kept in another bin). `locationId: null` clears the location. Ids that are not yours come back in `skipped`. At most 500 of each.
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateInventoryMoveRequest] createInventoryMoveRequest (required):
+  Future<CreateInventoryMoveResponse> createInventoryMove(CreateInventoryMoveRequest createInventoryMoveRequest,) async {
+    final response = await createInventoryMoveWithHttpInfo(createInventoryMoveRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateInventoryMoveResponse',) as CreateInventoryMoveResponse;
+    
+    }
+    return Future<CreateInventoryMoveResponse>.value();
+  }
+
+  /// Apply a stock count as a recount.
+  ///
+  /// Moves each counted item by counted minus expected and closes the count (`applied`). `summary` says how many items moved, units added and removed, and units marked lost. 404 for a count that is not yours; 409 `stock_count_closed` for one already applied or cancelled.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [CreateInventoryStockCountApplyRequest] createInventoryStockCountApplyRequest:
+  Future<Response> createInventoryStockCountApplyWithHttpInfo(String id, { CreateInventoryStockCountApplyRequest createInventoryStockCountApplyRequest, }) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/inventory/stock-counts/{id}/apply'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody = createInventoryStockCountApplyRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Apply a stock count as a recount.
+  ///
+  /// Moves each counted item by counted minus expected and closes the count (`applied`). `summary` says how many items moved, units added and removed, and units marked lost. 404 for a count that is not yours; 409 `stock_count_closed` for one already applied or cancelled.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [CreateInventoryStockCountApplyRequest] createInventoryStockCountApplyRequest:
+  Future<CreateInventoryStockCountApplyResponse> createInventoryStockCountApply(String id, { CreateInventoryStockCountApplyRequest createInventoryStockCountApplyRequest, }) async {
+    final response = await createInventoryStockCountApplyWithHttpInfo(id,  createInventoryStockCountApplyRequest: createInventoryStockCountApplyRequest, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateInventoryStockCountApplyResponse',) as CreateInventoryStockCountApplyResponse;
+    
+    }
+    return Future<CreateInventoryStockCountApplyResponse>.value();
+  }
+
   /// Record a serial, IMEI, or licence key against an inventory item.
   ///
   /// Creates the unit lazily if no `unitId` is given. Recording BEFORE the item sells is what makes the identifier usable as evidence on a return — one first recorded after a dispute opens is graded `weak` and says so.
@@ -669,10 +1113,15 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createInventoryUnitIdentifierWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateInventoryUnitIdentifierRequest] createInventoryUnitIdentifierRequest (required):
+  Future<Response> createInventoryUnitIdentifierWithHttpInfo(String id, CreateInventoryUnitIdentifierRequest createInventoryUnitIdentifierRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createInventoryUnitIdentifierRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createInventoryUnitIdentifierRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -680,14 +1129,14 @@ class InventoryApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createInventoryUnitIdentifierRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -709,8 +1158,10 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateInventoryUnitIdentifierResponse> createInventoryUnitIdentifier(String id,) async {
-    final response = await createInventoryUnitIdentifierWithHttpInfo(id,);
+  ///
+  /// * [CreateInventoryUnitIdentifierRequest] createInventoryUnitIdentifierRequest (required):
+  Future<CreateInventoryUnitIdentifierResponse> createInventoryUnitIdentifier(String id, CreateInventoryUnitIdentifierRequest createInventoryUnitIdentifierRequest,) async {
+    final response = await createInventoryUnitIdentifierWithHttpInfo(id, createInventoryUnitIdentifierRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -724,24 +1175,33 @@ class InventoryApi {
     return Future<CreateInventoryUnitIdentifierResponse>.value();
   }
 
-  /// Find a unit by identifier.
+  /// Find a unit by identifier, or by any scanned code.
   ///
-  /// \"Have I ever seen this serial?\" — for when something arrives back and nobody knows which order it belongs to. Scoped to the caller, so it can never be used to probe another seller's stock.
+  /// \"Have I ever seen this serial?\" — for when something arrives back and nobody knows which order it belongs to. Scoped to the caller, so it can never be used to probe another seller's stock. Send { namespace, value } for one namespace, or { code } with whatever a scanner read: a product passport code or passport URL, else an identifier in any namespace; the code form answers with the unit's status, order, serial and passport code.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createInventoryUnitLookupWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateInventoryUnitLookupRequest] createInventoryUnitLookupRequest (required):
+  Future<Response> createInventoryUnitLookupWithHttpInfo(CreateInventoryUnitLookupRequest createInventoryUnitLookupRequest,) async {
+    // Verify required params are set.
+    if (createInventoryUnitLookupRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createInventoryUnitLookupRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/units/lookup';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createInventoryUnitLookupRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -756,11 +1216,15 @@ class InventoryApi {
     );
   }
 
-  /// Find a unit by identifier.
+  /// Find a unit by identifier, or by any scanned code.
   ///
-  /// \"Have I ever seen this serial?\" — for when something arrives back and nobody knows which order it belongs to. Scoped to the caller, so it can never be used to probe another seller's stock.
-  Future<CreateInventoryUnitLookupResponse> createInventoryUnitLookup() async {
-    final response = await createInventoryUnitLookupWithHttpInfo();
+  /// \"Have I ever seen this serial?\" — for when something arrives back and nobody knows which order it belongs to. Scoped to the caller, so it can never be used to probe another seller's stock. Send { namespace, value } for one namespace, or { code } with whatever a scanner read: a product passport code or passport URL, else an identifier in any namespace; the code form answers with the unit's status, order, serial and passport code.
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateInventoryUnitLookupRequest] createInventoryUnitLookupRequest (required):
+  Future<CreateInventoryUnitLookupResponse> createInventoryUnitLookup(CreateInventoryUnitLookupRequest createInventoryUnitLookupRequest,) async {
+    final response = await createInventoryUnitLookupWithHttpInfo(createInventoryUnitLookupRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -772,6 +1236,274 @@ class InventoryApi {
     
     }
     return Future<CreateInventoryUnitLookupResponse>.value();
+  }
+
+  /// Create an inventory location.
+  ///
+  /// `code` is what is printed on the shelf (A-3), unique among its live siblings (409 `location_code_taken`). `parentId` nests it (null = a root); `kind` defaults to one level below its parent (warehouse › zone › shelf › bin). `capacity` = units it holds at most. Trees nest at most 6 deep.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateLocationRequest] createLocationRequest (required):
+  Future<Response> createLocationWithHttpInfo(CreateLocationRequest createLocationRequest,) async {
+    // Verify required params are set.
+    if (createLocationRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createLocationRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/locations';
+
+    // ignore: prefer_final_locals
+    Object postBody = createLocationRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Create an inventory location.
+  ///
+  /// `code` is what is printed on the shelf (A-3), unique among its live siblings (409 `location_code_taken`). `parentId` nests it (null = a root); `kind` defaults to one level below its parent (warehouse › zone › shelf › bin). `capacity` = units it holds at most. Trees nest at most 6 deep.
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateLocationRequest] createLocationRequest (required):
+  Future<LocationResponse> createLocation(CreateLocationRequest createLocationRequest,) async {
+    final response = await createLocationWithHttpInfo(createLocationRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'LocationResponse',) as LocationResponse;
+    
+    }
+    return Future<LocationResponse>.value();
+  }
+
+  /// Create a restock purchase order.
+  ///
+  /// A supplier, `lines` (each an existing `inventoryItemId` or a `newItem` { title, sku }, with `qty` and `unitCostCents`), optional `shippingCents` (split over the lines by value into the landed cost), `reference`, `expectedAt` and `note`. `status: ordered` creates it already sent; default `draft`.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateRestockOrderRequest] createRestockOrderRequest (required):
+  Future<Response> createRestockOrderWithHttpInfo(CreateRestockOrderRequest createRestockOrderRequest,) async {
+    // Verify required params are set.
+    if (createRestockOrderRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createRestockOrderRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/restock-orders';
+
+    // ignore: prefer_final_locals
+    Object postBody = createRestockOrderRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Create a restock purchase order.
+  ///
+  /// A supplier, `lines` (each an existing `inventoryItemId` or a `newItem` { title, sku }, with `qty` and `unitCostCents`), optional `shippingCents` (split over the lines by value into the landed cost), `reference`, `expectedAt` and `note`. `status: ordered` creates it already sent; default `draft`.
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateRestockOrderRequest] createRestockOrderRequest (required):
+  Future<CreateRestockOrderResponse> createRestockOrder(CreateRestockOrderRequest createRestockOrderRequest,) async {
+    final response = await createRestockOrderWithHttpInfo(createRestockOrderRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateRestockOrderResponse',) as CreateRestockOrderResponse;
+    
+    }
+    return Future<CreateRestockOrderResponse>.value();
+  }
+
+  /// Pay a restock purchase order with Crossly Funding.
+  ///
+  /// Draws the order total on the Crossly Funding line at `acceptedAprBps` (the APR from POST /v1/funding/draws/quote; a rate that moved is a 409). A supplier with a Crossly account is paid through the spend controls as an approved supplier (the draw may wait for approval: see `draw.stage`); any other supplier needs `invoiceRef` or `invoiceUrl`. One draw per order (409 `restock_order_already_paid`).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [CreateRestockOrderPayWithFundingRequest] createRestockOrderPayWithFundingRequest (required):
+  Future<Response> createRestockOrderPayWithFundingWithHttpInfo(String id, CreateRestockOrderPayWithFundingRequest createRestockOrderPayWithFundingRequest,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createRestockOrderPayWithFundingRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createRestockOrderPayWithFundingRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/restock-orders/{id}/pay-with-funding'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody = createRestockOrderPayWithFundingRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Pay a restock purchase order with Crossly Funding.
+  ///
+  /// Draws the order total on the Crossly Funding line at `acceptedAprBps` (the APR from POST /v1/funding/draws/quote; a rate that moved is a 409). A supplier with a Crossly account is paid through the spend controls as an approved supplier (the draw may wait for approval: see `draw.stage`); any other supplier needs `invoiceRef` or `invoiceUrl`. One draw per order (409 `restock_order_already_paid`).
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [CreateRestockOrderPayWithFundingRequest] createRestockOrderPayWithFundingRequest (required):
+  Future<CreateRestockOrderPayWithFundingResponse> createRestockOrderPayWithFunding(String id, CreateRestockOrderPayWithFundingRequest createRestockOrderPayWithFundingRequest,) async {
+    final response = await createRestockOrderPayWithFundingWithHttpInfo(id, createRestockOrderPayWithFundingRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateRestockOrderPayWithFundingResponse',) as CreateRestockOrderPayWithFundingResponse;
+    
+    }
+    return Future<CreateRestockOrderPayWithFundingResponse>.value();
+  }
+
+  /// Receive units of a restock purchase order into stock.
+  ///
+  /// `lines: [{ lineId, qty }]`, never more than a line still has due (400 `restock_order_receive_invalid`). Units come into Available, a new-item line creates its item, each item's cost moves to the weighted average with the landed unit cost, and the receipt posts to Books as an Inventory purchases expense (`booksPosted`). The order is `received` once nothing is due.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [CreateRestockOrderReceiveRequest] createRestockOrderReceiveRequest (required):
+  Future<Response> createRestockOrderReceiveWithHttpInfo(String id, CreateRestockOrderReceiveRequest createRestockOrderReceiveRequest,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createRestockOrderReceiveRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createRestockOrderReceiveRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/restock-orders/{id}/receive'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody = createRestockOrderReceiveRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Receive units of a restock purchase order into stock.
+  ///
+  /// `lines: [{ lineId, qty }]`, never more than a line still has due (400 `restock_order_receive_invalid`). Units come into Available, a new-item line creates its item, each item's cost moves to the weighted average with the landed unit cost, and the receipt posts to Books as an Inventory purchases expense (`booksPosted`). The order is `received` once nothing is due.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [CreateRestockOrderReceiveRequest] createRestockOrderReceiveRequest (required):
+  Future<CreateRestockOrderReceiveResponse> createRestockOrderReceive(String id, CreateRestockOrderReceiveRequest createRestockOrderReceiveRequest,) async {
+    final response = await createRestockOrderReceiveWithHttpInfo(id, createRestockOrderReceiveRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateRestockOrderReceiveResponse',) as CreateRestockOrderReceiveResponse;
+    
+    }
+    return Future<CreateRestockOrderReceiveResponse>.value();
   }
 
   /// Offer your plot for lease.
@@ -1724,6 +2456,134 @@ class InventoryApi {
     return Future<OkResponse>.value();
   }
 
+  /// Archive an inventory location.
+  ///
+  /// Hides it from pickers; its history stays. 409 `location_not_empty` while items, units or live child locations are in it: move them first.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> deleteLocationWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/locations/{id}'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'DELETE',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Archive an inventory location.
+  ///
+  /// Hides it from pickers; its history stays. 409 `location_not_empty` while items, units or live child locations are in it: move them first.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<LocationResponse> deleteLocation(String id,) async {
+    final response = await deleteLocationWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'LocationResponse',) as LocationResponse;
+    
+    }
+    return Future<LocationResponse>.value();
+  }
+
+  /// Delete a draft restock purchase order.
+  ///
+  /// A sent order is closed instead (409 `restock_order_locked`).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> deleteRestockOrderWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/restock-orders/{id}'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'DELETE',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Delete a draft restock purchase order.
+  ///
+  /// A sent order is closed instead (409 `restock_order_locked`).
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<DeleteWorldOutfitResponse> deleteRestockOrder(String id,) async {
+    final response = await deleteRestockOrderWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteWorldOutfitResponse',) as DeleteWorldOutfitResponse;
+    
+    }
+    return Future<DeleteWorldOutfitResponse>.value();
+  }
+
   /// Take your shop off a street.
   ///
   /// The plot goes vacant and its address may be taken by another shop. `left: false` when your shop was not on it.
@@ -1786,167 +2646,6 @@ class InventoryApi {
     
     }
     return Future<CreateWorldCrewLeaveResponse>.value();
-  }
-
-  /// Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
-  ///
-  /// Note: This method returns the HTTP [Response].
-  ///
-  /// Parameters:
-  ///
-  /// * [String] range:
-  ///   Reporting window. Default 30d. custom needs from and to.
-  ///
-  /// * [String] from:
-  ///   YYYY-MM-DD, inclusive, in tz. Only with range=custom.
-  ///
-  /// * [String] to:
-  ///   YYYY-MM-DD, inclusive, in tz. Only with range=custom.
-  ///
-  /// * [String] compare:
-  ///   Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo).
-  ///
-  /// * [String] cmpFrom:
-  ///   YYYY-MM-DD. Only with compare=custom.
-  ///
-  /// * [String] cmpTo:
-  ///   YYYY-MM-DD. Only with compare=custom.
-  ///
-  /// * [String] labels:
-  ///   Comma-separated inventory labels (any of them).
-  ///
-  /// * [String] platforms:
-  ///   Comma-separated platform ids.
-  ///
-  /// * [String] category:
-  ///   Canonical main-category key.
-  ///
-  /// * [String] brand:
-  ///   Brand name.
-  ///
-  /// * [String] tz:
-  ///   IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
-  ///
-  /// * [int] maturity:
-  ///   Days an item has to sell within to count as sold in the cohort. Default 30.
-  Future<Response> getAnalyticInventoryWithHttpInfo({ String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, int maturity, }) async {
-    // Verify required params are set.
-
-    // ignore: prefer_const_declarations
-    final path = r'/v1/analytics/inventory';
-
-    // ignore: prefer_final_locals
-    Object postBody;
-
-    final queryParams = <QueryParam>[];
-    final headerParams = <String, String>{};
-    final formParams = <String, String>{};
-
-    if (range != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'range', range));
-    }
-    if (from != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'from', from));
-    }
-    if (to != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'to', to));
-    }
-    if (compare != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'compare', compare));
-    }
-    if (cmpFrom != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'cmpFrom', cmpFrom));
-    }
-    if (cmpTo != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'cmpTo', cmpTo));
-    }
-    if (labels != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'labels', labels));
-    }
-    if (platforms != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'platforms', platforms));
-    }
-    if (category != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
-    }
-    if (brand != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'brand', brand));
-    }
-    if (tz != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'tz', tz));
-    }
-    if (maturity != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'maturity', maturity));
-    }
-
-    const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
-
-
-    return apiClient.invokeAPI(
-      path,
-      'GET',
-      queryParams,
-      postBody,
-      headerParams,
-      formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
-    );
-  }
-
-  /// Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
-  ///
-  /// Parameters:
-  ///
-  /// * [String] range:
-  ///   Reporting window. Default 30d. custom needs from and to.
-  ///
-  /// * [String] from:
-  ///   YYYY-MM-DD, inclusive, in tz. Only with range=custom.
-  ///
-  /// * [String] to:
-  ///   YYYY-MM-DD, inclusive, in tz. Only with range=custom.
-  ///
-  /// * [String] compare:
-  ///   Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo).
-  ///
-  /// * [String] cmpFrom:
-  ///   YYYY-MM-DD. Only with compare=custom.
-  ///
-  /// * [String] cmpTo:
-  ///   YYYY-MM-DD. Only with compare=custom.
-  ///
-  /// * [String] labels:
-  ///   Comma-separated inventory labels (any of them).
-  ///
-  /// * [String] platforms:
-  ///   Comma-separated platform ids.
-  ///
-  /// * [String] category:
-  ///   Canonical main-category key.
-  ///
-  /// * [String] brand:
-  ///   Brand name.
-  ///
-  /// * [String] tz:
-  ///   IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
-  ///
-  /// * [int] maturity:
-  ///   Days an item has to sell within to count as sold in the cohort. Default 30.
-  Future<GetAnalyticInventoryResponse> getAnalyticInventory({ String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, int maturity, }) async {
-    final response = await getAnalyticInventoryWithHttpInfo( range: range, from: from, to: to, compare: compare, cmpFrom: cmpFrom, cmpTo: cmpTo, labels: labels, platforms: platforms, category: category, brand: brand, tz: tz, maturity: maturity, );
-    if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
-    }
-    // When a remote server returns no body with a status of 204, we shall not decode it.
-    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
-    // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticInventoryResponse',) as GetAnalyticInventoryResponse;
-    
-    }
-    return Future<GetAnalyticInventoryResponse>.value();
   }
 
   /// The results of one of your metaverse events (a Branding event of type scavenger_hunt or pack_break): for a hunt -- status, place, coins and clues, players, finishers, winners (place, masked name, when) and the rewards paid or failed per kind; for a pack break -- status, whether it is live on the stage, spots, spots sold and hits revealed. 404 for an event that is not a World event of yours.
@@ -2433,6 +3132,70 @@ class InventoryApi {
     return Future<GetListingFacetResponse>.value();
   }
 
+  /// Get an inventory kit's contents.
+  ///
+  /// A kit is an inventory item made of other items (a card lot, a gift set, a multi-pack). `isKit` says whether this item is one; `components` lists each item with its `qty` per kit, its `available` stock, the `kitsPossible` it alone allows and whether it is the `limiting` one. `available` is the number of complete kits the components make: what every marketplace the kit is listed on advertises. A plain item returns `isKit: false` and no components. 404 when the item is not yours.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> getInventoryKitWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/inventory/{id}/kit'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Get an inventory kit's contents.
+  ///
+  /// A kit is an inventory item made of other items (a card lot, a gift set, a multi-pack). `isKit` says whether this item is one; `components` lists each item with its `qty` per kit, its `available` stock, the `kitsPossible` it alone allows and whether it is the `limiting` one. `available` is the number of complete kits the components make: what every marketplace the kit is listed on advertises. A plain item returns `isKit: false` and no components. 404 when the item is not yours.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<GetInventoryKitResponse> getInventoryKit(String id,) async {
+    final response = await getInventoryKitWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetInventoryKitResponse',) as GetInventoryKitResponse;
+    
+    }
+    return Future<GetInventoryKitResponse>.value();
+  }
+
   /// List every distinct label across this user's inventory.
   ///
   /// Note: This method returns the HTTP [Response].
@@ -2477,6 +3240,56 @@ class InventoryApi {
     
     }
     return Future<GetInventoryLabelResponse>.value();
+  }
+
+  /// The store's default label template and fields, and every template.
+  ///
+  /// What Print labels starts with when a print names no template or fields. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> getInventoryLabelPrintSettingWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/inventory/labels/print-settings';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// The store's default label template and fields, and every template.
+  ///
+  /// What Print labels starts with when a print names no template or fields. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`.
+  Future<GetInventoryLabelPrintSettingResponse> getInventoryLabelPrintSetting() async {
+    final response = await getInventoryLabelPrintSettingWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetInventoryLabelPrintSettingResponse',) as GetInventoryLabelPrintSettingResponse;
+    
+    }
+    return Future<GetInventoryLabelPrintSettingResponse>.value();
   }
 
   /// List distinct labels with usage counts + colors.
@@ -2528,7 +3341,15 @@ class InventoryApi {
   /// Cohort sell-through: of the items first listed in the window (default 30-60 days ago), the share sold within 30 days of listing, with n, immature items left out, and the change vs the previous window in percentage points (pp).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getInventorySellThroughWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] start:
+  ///
+  /// * [String] end:
+  Future<Response> getInventorySellThroughWithHttpInfo({ String start, String end, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/sell-through';
 
@@ -2538,6 +3359,13 @@ class InventoryApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (start != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'start', start));
+    }
+    if (end != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'end', end));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -2556,8 +3384,14 @@ class InventoryApi {
   }
 
   /// Cohort sell-through: of the items first listed in the window (default 30-60 days ago), the share sold within 30 days of listing, with n, immature items left out, and the change vs the previous window in percentage points (pp).
-  Future<GetInventorySellThroughResponse> getInventorySellThrough() async {
-    final response = await getInventorySellThroughWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] start:
+  ///
+  /// * [String] end:
+  Future<GetInventorySellThroughResponse> getInventorySellThrough({ String start, String end, }) async {
+    final response = await getInventorySellThroughWithHttpInfo( start: start, end: end, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2632,12 +3466,98 @@ class InventoryApi {
     return Future<GetListingSkuExistResponse>.value();
   }
 
-  /// Cost and listed value of unsold stock over time, oldest first (one point per nightly snapshot).
+  /// Stale listings: active listings live at least `days` (60, 90 default, or 180) since they first went live, oldest first, each with days listed, likes and known shelf cost in cents (null when unknown); the page carries the cost tied up in the whole set and how many have no known cost.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getInventoryValueHistoryWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [num] days:
+  ///
+  /// * [num] page:
+  ///
+  /// * [num] pageSize:
+  Future<Response> getInventoryStaleWithHttpInfo({ num days, num page, num pageSize, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
-    final path = r'/v1/inventory/value-history';
+    final path = r'/v1/inventory/stale';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (days != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'days', days));
+    }
+    if (page != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+    }
+    if (pageSize != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'pageSize', pageSize));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Stale listings: active listings live at least `days` (60, 90 default, or 180) since they first went live, oldest first, each with days listed, likes and known shelf cost in cents (null when unknown); the page carries the cost tied up in the whole set and how many have no known cost.
+  ///
+  /// Parameters:
+  ///
+  /// * [num] days:
+  ///
+  /// * [num] page:
+  ///
+  /// * [num] pageSize:
+  Future<GetInventoryStaleResponse> getInventoryStale({ num days, num page, num pageSize, }) async {
+    final response = await getInventoryStaleWithHttpInfo( days: days, page: page, pageSize: pageSize, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetInventoryStaleResponse',) as GetInventoryStaleResponse;
+    
+    }
+    return Future<GetInventoryStaleResponse>.value();
+  }
+
+  /// Get a stock count with its lines.
+  ///
+  /// One line per item (`unitId` null) with `expectedQty` (units the books expected in the scope when the count opened) and `countedQty`, plus one line per identified unit (`unitId` set, expected 1). `unexpected` lines were scanned here but are outside the scope: reported, never applied.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> getInventoryStockCountWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/inventory/stock-counts/{id}'
+      .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
     Object postBody;
@@ -2662,9 +3582,139 @@ class InventoryApi {
     );
   }
 
+  /// Get a stock count with its lines.
+  ///
+  /// One line per item (`unitId` null) with `expectedQty` (units the books expected in the scope when the count opened) and `countedQty`, plus one line per identified unit (`unitId` set, expected 1). `unexpected` lines were scanned here but are outside the scope: reported, never applied.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<GetInventoryStockCountResponse> getInventoryStockCount(String id,) async {
+    final response = await getInventoryStockCountWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetInventoryStockCountResponse',) as GetInventoryStockCountResponse;
+    
+    }
+    return Future<GetInventoryStockCountResponse>.value();
+  }
+
+  /// Get what a stock count found against the books.
+  ///
+  /// Item lines worst first with `variance` (counted minus expected) and `kind`: missing, short, over, unexpected, uncounted or match; `missingUnits` lists identified units expected and not scanned; `totals` sums them. Applying the count moves each item by its variance.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> getInventoryStockCountVarianceWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/inventory/stock-counts/{id}/variance'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Get what a stock count found against the books.
+  ///
+  /// Item lines worst first with `variance` (counted minus expected) and `kind`: missing, short, over, unexpected, uncounted or match; `missingUnits` lists identified units expected and not scanned; `totals` sums them. Applying the count moves each item by its variance.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<GetInventoryStockCountVarianceResponse> getInventoryStockCountVariance(String id,) async {
+    final response = await getInventoryStockCountVarianceWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetInventoryStockCountVarianceResponse',) as GetInventoryStockCountVarianceResponse;
+    
+    }
+    return Future<GetInventoryStockCountVarianceResponse>.value();
+  }
+
   /// Cost and listed value of unsold stock over time, oldest first (one point per nightly snapshot).
-  Future<GetInventoryValueHistoryResponse> getInventoryValueHistory() async {
-    final response = await getInventoryValueHistoryWithHttpInfo();
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [num] days:
+  Future<Response> getInventoryValueHistoryWithHttpInfo({ num days, }) async {
+    // Verify required params are set.
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/inventory/value-history';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (days != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'days', days));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Cost and listed value of unsold stock over time, oldest first (one point per nightly snapshot).
+  ///
+  /// Parameters:
+  ///
+  /// * [num] days:
+  Future<GetInventoryValueHistoryResponse> getInventoryValueHistory({ num days, }) async {
+    final response = await getInventoryValueHistoryWithHttpInfo( days: days, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2676,6 +3726,70 @@ class InventoryApi {
     
     }
     return Future<GetInventoryValueHistoryResponse>.value();
+  }
+
+  /// Get what is stored in one inventory location.
+  ///
+  /// The location, its `path` of codes from the root, its live `children`, the `items` whose location it is (with `quantity` and how many of their identified units sit elsewhere), the identified `units` placed there whose item lives elsewhere, and `fill` (used of capacity, null without a capacity). 404 for a location that is not yours.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> getLocationContentWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/locations/{id}/contents'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Get what is stored in one inventory location.
+  ///
+  /// The location, its `path` of codes from the root, its live `children`, the `items` whose location it is (with `quantity` and how many of their identified units sit elsewhere), the identified `units` placed there whose item lives elsewhere, and `fill` (used of capacity, null without a capacity). 404 for a location that is not yours.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<GetLocationContentResponse> getLocationContent(String id,) async {
+    final response = await getLocationContentWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetLocationContentResponse',) as GetLocationContentResponse;
+    
+    }
+    return Future<GetLocationContentResponse>.value();
   }
 
   /// The Crossly World Main Stage right now: the live show (title, kind, host lineup), the stream on its big screen while a lineup host is on air, how many people are there (it holds 64 per copy and opens copies as it fills) and what is on next.
@@ -2874,6 +3988,70 @@ class InventoryApi {
     
     }
     return Future<GetReputationMineResponse>.value();
+  }
+
+  /// Get a restock purchase order with its lines and receipts.
+  ///
+  /// Each line is an existing item (`inventoryItemId`) or a new one (`newItem`, created on its first receipt), with `qty`, `unitCostCents`, `receivedQty`, its share of the shipping and `landedUnitCostCents`, the cost each unit is received at. `receipts` lists what came in, newest first.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> getRestockOrderWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/restock-orders/{id}'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Get a restock purchase order with its lines and receipts.
+  ///
+  /// Each line is an existing item (`inventoryItemId`) or a new one (`newItem`, created on its first receipt), with `qty`, `unitCostCents`, `receivedQty`, its share of the shipping and `landedUnitCostCents`, the cost each unit is received at. `receipts` lists what came in, newest first.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<GetRestockOrderResponse> getRestockOrder(String id,) async {
+    final response = await getRestockOrderWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetRestockOrderResponse',) as GetRestockOrderResponse;
+    
+    }
+    return Future<GetRestockOrderResponse>.value();
   }
 
   /// The shop at an address.
@@ -4373,12 +5551,18 @@ class InventoryApi {
   /// * [String] platformMode:
   ///   \"not_listed\" inverts `platforms`: items live on none of them. Default \"listed\".
   ///
+  /// * [String] kits:
+  ///   \"true\" = only kits (items made of other items), \"false\" = only plain items. Omit for both.
+  ///
+  /// * [String] assignee:
+  ///   Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
+  ///
   /// * [String] sku:
   ///   Exact SKU match: look up the row a supplier product maps to.
   ///
   /// * [DateTime] updatedSince:
   ///   Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw.
-  Future<Response> listInventoryWithHttpInfo({ int page, int limit, String search, String status, String kind, String platforms, String platformMode, String sku, DateTime updatedSince, }) async {
+  Future<Response> listInventoryWithHttpInfo({ int page, int limit, String search, String status, String kind, String platforms, String platformMode, String kits, String assignee, String sku, DateTime updatedSince, }) async {
     // Verify required params are set.
 
     // ignore: prefer_const_declarations
@@ -4411,6 +5595,12 @@ class InventoryApi {
     }
     if (platformMode != null) {
       queryParams.addAll(_convertParametersForCollectionFormat('', 'platformMode', platformMode));
+    }
+    if (kits != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'kits', kits));
+    }
+    if (assignee != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'assignee', assignee));
     }
     if (sku != null) {
       queryParams.addAll(_convertParametersForCollectionFormat('', 'sku', sku));
@@ -4456,13 +5646,19 @@ class InventoryApi {
   /// * [String] platformMode:
   ///   \"not_listed\" inverts `platforms`: items live on none of them. Default \"listed\".
   ///
+  /// * [String] kits:
+  ///   \"true\" = only kits (items made of other items), \"false\" = only plain items. Omit for both.
+  ///
+  /// * [String] assignee:
+  ///   Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
+  ///
   /// * [String] sku:
   ///   Exact SKU match: look up the row a supplier product maps to.
   ///
   /// * [DateTime] updatedSince:
   ///   Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw.
-  Future<ListInventoryResponse> listInventory({ int page, int limit, String search, String status, String kind, String platforms, String platformMode, String sku, DateTime updatedSince, }) async {
-    final response = await listInventoryWithHttpInfo( page: page, limit: limit, search: search, status: status, kind: kind, platforms: platforms, platformMode: platformMode, sku: sku, updatedSince: updatedSince, );
+  Future<ListInventoryResponse> listInventory({ int page, int limit, String search, String status, String kind, String platforms, String platformMode, String kits, String assignee, String sku, DateTime updatedSince, }) async {
+    final response = await listInventoryWithHttpInfo( page: page, limit: limit, search: search, status: status, kind: kind, platforms: platforms, platformMode: platformMode, kits: kits, assignee: assignee, sku: sku, updatedSince: updatedSince, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -4544,12 +5740,113 @@ class InventoryApi {
     return Future<ListInventoryActivityResponse>.value();
   }
 
-  /// Filter inventory → return matching id list.
+  /// List stock adjustments (the adjustments ledger).
+  ///
+  /// Every stock move newest first: `delta` with `quantityBefore` / `quantityAfter`, `reason` (received, recount, damaged, lost, found, written_off, returned, sold, reserved, released, transfer, correction; null when the move predates reasons and none can be derived), `note`, `actorUserId` and `writeOffCents` (lost / written off at cost, the amount Books posts). Filter with `reason`, `from` / `to` (UTC days, YYYY-MM-DD, inclusive) and `itemId`. Pages by keyset: pass `meta.nextBefore` as `before`; absent on the last page.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listInventoryIdsWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] reason:
+  ///
+  /// * [String] from:
+  ///
+  /// * [String] to:
+  ///
+  /// * [String] itemId:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [String] before:
+  Future<Response> listInventoryAdjustmentsWithHttpInfo({ String reason, String from, String to, String itemId, num limit, String before, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
-    final path = r'/v1/inventory/ids';
+    final path = r'/v1/inventory/adjustments';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (reason != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'reason', reason));
+    }
+    if (from != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'from', from));
+    }
+    if (to != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'to', to));
+    }
+    if (itemId != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'itemId', itemId));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
+    if (before != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'before', before));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// List stock adjustments (the adjustments ledger).
+  ///
+  /// Every stock move newest first: `delta` with `quantityBefore` / `quantityAfter`, `reason` (received, recount, damaged, lost, found, written_off, returned, sold, reserved, released, transfer, correction; null when the move predates reasons and none can be derived), `note`, `actorUserId` and `writeOffCents` (lost / written off at cost, the amount Books posts). Filter with `reason`, `from` / `to` (UTC days, YYYY-MM-DD, inclusive) and `itemId`. Pages by keyset: pass `meta.nextBefore` as `before`; absent on the last page.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] reason:
+  ///
+  /// * [String] from:
+  ///
+  /// * [String] to:
+  ///
+  /// * [String] itemId:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [String] before:
+  Future<ListInventoryAdjustmentsResponse> listInventoryAdjustments({ String reason, String from, String to, String itemId, num limit, String before, }) async {
+    final response = await listInventoryAdjustmentsWithHttpInfo( reason: reason, from: from, to: to, itemId: itemId, limit: limit, before: before, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListInventoryAdjustmentsResponse',) as ListInventoryAdjustmentsResponse;
+    
+    }
+    return Future<ListInventoryAdjustmentsResponse>.value();
+  }
+
+  /// List the stock problems the holds ledger finds.
+  ///
+  /// `held_but_listed`: every unit of an item is held for a program while a marketplace listing is still live. `expired_hold_unreleased`: a hold ran past its expiry and still keeps its units off sale.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> listInventoryHoldIssuesWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/inventory/holds/issues';
 
     // ignore: prefer_final_locals
     Object postBody;
@@ -4574,9 +5871,199 @@ class InventoryApi {
     );
   }
 
+  /// List the stock problems the holds ledger finds.
+  ///
+  /// `held_but_listed`: every unit of an item is held for a program while a marketplace listing is still live. `expired_hold_unreleased`: a hold ran past its expiry and still keeps its units off sale.
+  Future<ListInventoryHoldIssuesResponse> listInventoryHoldIssues() async {
+    final response = await listInventoryHoldIssuesWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListInventoryHoldIssuesResponse',) as ListInventoryHoldIssuesResponse;
+    
+    }
+    return Future<ListInventoryHoldIssuesResponse>.value();
+  }
+
+  /// List the holds on an inventory item.
+  ///
+  /// Each hold names the program that set units aside (`sourceKind`: wholesale_quote, rental_booking, live_lineup, cart, vault_submission, consignment, manual), its record (`sourceId`), how many units and until when. `state` is `active`, `lapsed` (past its expiry, not released yet) or `released`. Holds in force by default; `history=true` adds released ones.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [bool] history:
+  Future<Response> listInventoryHoldsWithHttpInfo(String id, { bool history, }) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/inventory/{id}/holds'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (history != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'history', history));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// List the holds on an inventory item.
+  ///
+  /// Each hold names the program that set units aside (`sourceKind`: wholesale_quote, rental_booking, live_lineup, cart, vault_submission, consignment, manual), its record (`sourceId`), how many units and until when. `state` is `active`, `lapsed` (past its expiry, not released yet) or `released`. Holds in force by default; `history=true` adds released ones.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [bool] history:
+  Future<ListInventoryHoldsResponse> listInventoryHolds(String id, { bool history, }) async {
+    final response = await listInventoryHoldsWithHttpInfo(id,  history: history, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListInventoryHoldsResponse',) as ListInventoryHoldsResponse;
+    
+    }
+    return Future<ListInventoryHoldsResponse>.value();
+  }
+
   /// Filter inventory → return matching id list.
-  Future<ListListingIdsResponse> listInventoryIds() async {
-    final response = await listInventoryIdsWithHttpInfo();
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] status:
+  ///   Exact inventory status (e.g. active, archived).
+  ///
+  /// * [String] search:
+  ///   Matches the title or brand (case-insensitive substring).
+  ///
+  /// * [String] category:
+  ///   Top-level category of a listing the item is on (category.main).
+  ///
+  /// * [String] platform:
+  ///   Only items with a platform listing on this platform.
+  ///
+  /// * [String] labels:
+  ///   Comma-separated labels; an item needs at least one of them.
+  ///
+  /// * [String] kind:
+  ///   'physical' or 'web3' (NFTs). Omit, or any other value, for both.
+  ///
+  /// * [String] assignee:
+  ///   Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
+  Future<Response> listInventoryIdsWithHttpInfo({ String status, String search, String category, String platform, String labels, String kind, String assignee, }) async {
+    // Verify required params are set.
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/inventory/ids';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (status != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+    }
+    if (search != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'search', search));
+    }
+    if (category != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
+    }
+    if (platform != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'platform', platform));
+    }
+    if (labels != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'labels', labels));
+    }
+    if (kind != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'kind', kind));
+    }
+    if (assignee != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'assignee', assignee));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Filter inventory → return matching id list.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] status:
+  ///   Exact inventory status (e.g. active, archived).
+  ///
+  /// * [String] search:
+  ///   Matches the title or brand (case-insensitive substring).
+  ///
+  /// * [String] category:
+  ///   Top-level category of a listing the item is on (category.main).
+  ///
+  /// * [String] platform:
+  ///   Only items with a platform listing on this platform.
+  ///
+  /// * [String] labels:
+  ///   Comma-separated labels; an item needs at least one of them.
+  ///
+  /// * [String] kind:
+  ///   'physical' or 'web3' (NFTs). Omit, or any other value, for both.
+  ///
+  /// * [String] assignee:
+  ///   Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
+  Future<ListListingIdsResponse> listInventoryIds({ String status, String search, String category, String platform, String labels, String kind, String assignee, }) async {
+    final response = await listInventoryIdsWithHttpInfo( status: status, search: search, category: category, platform: platform, labels: labels, kind: kind, assignee: assignee, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -4588,6 +6075,141 @@ class InventoryApi {
     
     }
     return Future<ListListingIdsResponse>.value();
+  }
+
+  /// List items due a restock (at or below their reorder point).
+  ///
+  /// Items whose `available` stock is at or below their `reorderPoint`, most urgent first (fewest `daysOfCover`, then furthest below the point). `suggestedQty` is `parLevel` minus available (null without a par level), `sold30d` / `dailyVelocity` count live sales of the last 30 days, `lastCostCents` is the unit cost of goods and `preferredSupplier` who the seller reorders from. `meta.total` is every due item; `limit` (1-500, default 100) caps the page.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [num] limit:
+  Future<Response> listInventoryReorderWithHttpInfo({ num limit, }) async {
+    // Verify required params are set.
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/inventory/reorder';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// List items due a restock (at or below their reorder point).
+  ///
+  /// Items whose `available` stock is at or below their `reorderPoint`, most urgent first (fewest `daysOfCover`, then furthest below the point). `suggestedQty` is `parLevel` minus available (null without a par level), `sold30d` / `dailyVelocity` count live sales of the last 30 days, `lastCostCents` is the unit cost of goods and `preferredSupplier` who the seller reorders from. `meta.total` is every due item; `limit` (1-500, default 100) caps the page.
+  ///
+  /// Parameters:
+  ///
+  /// * [num] limit:
+  Future<ListInventoryReorderResponse> listInventoryReorder({ num limit, }) async {
+    final response = await listInventoryReorderWithHttpInfo( limit: limit, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListInventoryReorderResponse',) as ListInventoryReorderResponse;
+    
+    }
+    return Future<ListInventoryReorderResponse>.value();
+  }
+
+  /// List stock counts.
+  ///
+  /// Cycle counts of one location, one label or the whole store, newest first. `status` is `open` (scanning), `reviewing`, `applied` or `cancelled`. `itemLines` is how many items the count covers and `countedLines` how many of them were scanned or typed so far.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] status:
+  ///
+  /// * [num] limit:
+  Future<Response> listInventoryStockCountsWithHttpInfo({ String status, num limit, }) async {
+    // Verify required params are set.
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/inventory/stock-counts';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (status != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// List stock counts.
+  ///
+  /// Cycle counts of one location, one label or the whole store, newest first. `status` is `open` (scanning), `reviewing`, `applied` or `cancelled`. `itemLines` is how many items the count covers and `countedLines` how many of them were scanned or typed so far.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] status:
+  ///
+  /// * [num] limit:
+  Future<ListInventoryStockCountsResponse> listInventoryStockCounts({ String status, num limit, }) async {
+    final response = await listInventoryStockCountsWithHttpInfo( status: status, limit: limit, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListInventoryStockCountsResponse',) as ListInventoryStockCountsResponse;
+    
+    }
+    return Future<ListInventoryStockCountsResponse>.value();
   }
 
   /// List the individually identified units of an inventory item.
@@ -4781,6 +6403,72 @@ class InventoryApi {
     return Future<ListJobShiftsResponse>.value();
   }
 
+  /// List the store's inventory locations (warehouses, zones, shelves, bins).
+  ///
+  /// Flat, each with `parentId` (null = a root), `kind` (warehouse, zone, shelf, bin), `code` (what is printed on the shelf), `capacity` (units it holds at most, or null) and what is there now: `itemCount`, `unitCount` (identified units placed there) and `used` (units). Siblings come in pick-path order (`sortOrder`, then code). `archived=true` adds archived locations.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [bool] archived:
+  ///   true = archived locations too.
+  Future<Response> listLocationsWithHttpInfo({ bool archived, }) async {
+    // Verify required params are set.
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/locations';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (archived != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'archived', archived));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// List the store's inventory locations (warehouses, zones, shelves, bins).
+  ///
+  /// Flat, each with `parentId` (null = a root), `kind` (warehouse, zone, shelf, bin), `code` (what is printed on the shelf), `capacity` (units it holds at most, or null) and what is there now: `itemCount`, `unitCount` (identified units placed there) and `used` (units). Siblings come in pick-path order (`sortOrder`, then code). `archived=true` adds archived locations.
+  ///
+  /// Parameters:
+  ///
+  /// * [bool] archived:
+  ///   true = archived locations too.
+  Future<ListLocationsResponse> listLocations({ bool archived, }) async {
+    final response = await listLocationsWithHttpInfo( archived: archived, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListLocationsResponse',) as ListLocationsResponse;
+    
+    }
+    return Future<ListLocationsResponse>.value();
+  }
+
   /// Live and upcoming Main Stage events, soonest first: brand launches, creator meetups, talks, live sales and festival shows, each with its window and host lineup.
   ///
   /// Note: This method returns the HTTP [Response].
@@ -4825,6 +6513,77 @@ class InventoryApi {
     
     }
     return Future<ListMainStageEventsResponse>.value();
+  }
+
+  /// List restock purchase orders.
+  ///
+  /// Purchase orders to restock from a supplier, newest first. `status` is `draft`, `ordered`, `received` or `closed`. `totalCents` is the lines plus `shippingCents`; `unitsReceived` of `unitsOrdered` have come in; `fundingDrawId` is set once it was paid with Crossly Funding.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] status:
+  ///
+  /// * [num] limit:
+  Future<Response> listRestockOrdersWithHttpInfo({ String status, num limit, }) async {
+    // Verify required params are set.
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/restock-orders';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (status != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// List restock purchase orders.
+  ///
+  /// Purchase orders to restock from a supplier, newest first. `status` is `draft`, `ordered`, `received` or `closed`. `totalCents` is the lines plus `shippingCents`; `unitsReceived` of `unitsOrdered` have come in; `fundingDrawId` is set once it was paid with Crossly Funding.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] status:
+  ///
+  /// * [num] limit:
+  Future<ListRestockOrdersResponse> listRestockOrders({ String status, num limit, }) async {
+    final response = await listRestockOrdersWithHttpInfo( status: status, limit: limit, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListRestockOrdersResponse',) as ListRestockOrdersResponse;
+    
+    }
+    return Future<ListRestockOrdersResponse>.value();
   }
 
   /// The catalogue: every lot in the session this room is hosting.
@@ -5609,9 +7368,9 @@ class InventoryApi {
     return Future<ListSpatialStaffingResponse>.value();
   }
 
-  /// Your streets.
+  /// Streets your store holds.
   ///
-  /// Streets you hold or asked to found, newest first: `status` (pending review, approved, founding, active, dormant, rejected, released), `upkeep` (active, grace, delinquent -- a delinquent owner collects no stall rent; three weeks late the street is foreclosed and closed), `paidThrough`, `admission`, `occupied` of `plotCount`, `pendingApplications`, and Crossly's `reviewNote`.
+  /// Streets the store (`X-Storefront-Id`, else your default store) holds or asked to found, newest first: `status` (pending review, approved, founding, active, dormant, rejected, released), `upkeep` (active, grace, delinquent -- a delinquent owner collects no stall rent; three weeks late the street is foreclosed and closed), `paidThrough`, `admission`, `occupied` of `plotCount`, `pendingApplications`, and Crossly's `reviewNote`.
   ///
   /// Note: This method returns the HTTP [Response].
   Future<Response> listSpatialStreetMineWithHttpInfo() async {
@@ -5641,9 +7400,9 @@ class InventoryApi {
     );
   }
 
-  /// Your streets.
+  /// Streets your store holds.
   ///
-  /// Streets you hold or asked to found, newest first: `status` (pending review, approved, founding, active, dormant, rejected, released), `upkeep` (active, grace, delinquent -- a delinquent owner collects no stall rent; three weeks late the street is foreclosed and closed), `paidThrough`, `admission`, `occupied` of `plotCount`, `pendingApplications`, and Crossly's `reviewNote`.
+  /// Streets the store (`X-Storefront-Id`, else your default store) holds or asked to found, newest first: `status` (pending review, approved, founding, active, dormant, rejected, released), `upkeep` (active, grace, delinquent -- a delinquent owner collects no stall rent; three weeks late the street is foreclosed and closed), `paidThrough`, `admission`, `occupied` of `plotCount`, `pendingApplications`, and Crossly's `reviewNote`.
   Future<ListSpatialStreetMineResponse> listSpatialStreetMine() async {
     final response = await listSpatialStreetMineWithHttpInfo();
     if (response.statusCode >= HttpStatus.badRequest) {
@@ -5875,6 +7634,105 @@ class InventoryApi {
     return Future<ListWorldRoomWantsResponse>.value();
   }
 
+  /// Search the identified units of your store (serials, IMEIs) across every item.
+  ///
+  /// `q` matches a serial / IMEI anywhere in an identifier after normalisation (uppercase, spaces and dashes ignored), or the item title / SKU. Filter with `status` (available, reserved, sold, returned, written_off), `locationId` (units placed there) and `itemId`. Newest change first; `limit` 1-100 (default 50) and `offset`. `meta.total` is the match count, `meta.nextOffset` the next page (absent on the last). Each identifier carries its `strength` (strong / good / weak), graded from when it was recorded relative to the sale. The store is the one the `X-Storefront-Id` header names (the default store without one).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] q:
+  ///
+  /// * [String] status:
+  ///
+  /// * [String] locationId:
+  ///
+  /// * [String] itemId:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [num] offset:
+  Future<Response> searchInventoryUnitsWithHttpInfo({ String q, String status, String locationId, String itemId, num limit, num offset, }) async {
+    // Verify required params are set.
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/inventory/units';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (q != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+    }
+    if (status != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+    }
+    if (locationId != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'locationId', locationId));
+    }
+    if (itemId != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'itemId', itemId));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
+    if (offset != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'offset', offset));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Search the identified units of your store (serials, IMEIs) across every item.
+  ///
+  /// `q` matches a serial / IMEI anywhere in an identifier after normalisation (uppercase, spaces and dashes ignored), or the item title / SKU. Filter with `status` (available, reserved, sold, returned, written_off), `locationId` (units placed there) and `itemId`. Newest change first; `limit` 1-100 (default 50) and `offset`. `meta.total` is the match count, `meta.nextOffset` the next page (absent on the last). Each identifier carries its `strength` (strong / good / weak), graded from when it was recorded relative to the sale. The store is the one the `X-Storefront-Id` header names (the default store without one).
+  ///
+  /// Parameters:
+  ///
+  /// * [String] q:
+  ///
+  /// * [String] status:
+  ///
+  /// * [String] locationId:
+  ///
+  /// * [String] itemId:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [num] offset:
+  Future<SearchInventoryUnitsResponse> searchInventoryUnits({ String q, String status, String locationId, String itemId, num limit, num offset, }) async {
+    final response = await searchInventoryUnitsWithHttpInfo( q: q, status: status, locationId: locationId, itemId: itemId, limit: limit, offset: offset, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'SearchInventoryUnitsResponse',) as SearchInventoryUnitsResponse;
+    
+    }
+    return Future<SearchInventoryUnitsResponse>.value();
+  }
+
   /// Update an inventory item (partial).
   ///
   /// Note: This method returns the HTTP [Response].
@@ -5882,14 +7740,127 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateInventoryWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateInventoryRequest] updateInventoryRequest (required):
+  Future<Response> updateInventoryWithHttpInfo(String id, UpdateInventoryRequest updateInventoryRequest,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updateInventoryRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateInventoryRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/inventory/{id}'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody = updateInventoryRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PATCH',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Update an inventory item (partial).
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [UpdateInventoryRequest] updateInventoryRequest (required):
+  Future<CreateInventoryResponse> updateInventory(String id, UpdateInventoryRequest updateInventoryRequest,) async {
+    final response = await updateInventoryWithHttpInfo(id, updateInventoryRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateInventoryResponse',) as CreateInventoryResponse;
+    
+    }
+    return Future<CreateInventoryResponse>.value();
+  }
+
+  /// Assign many inventory items to a teammate, round robin across several, or unassign them (null).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> updateInventoryAssigneeWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/inventory/assignee';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PATCH',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Assign many inventory items to a teammate, round robin across several, or unassign them (null).
+  Future<UpdateOrderAssigneeResponse> updateInventoryAssignee() async {
+    final response = await updateInventoryAssigneeWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateOrderAssigneeResponse',) as UpdateOrderAssigneeResponse;
+    
+    }
+    return Future<UpdateOrderAssigneeResponse>.value();
+  }
+
+  /// Assign one inventory item to a teammate, or unassign it (null).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> updateInventoryAssigneeByIdWithHttpInfo(String id,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
     }
 
     // ignore: prefer_const_declarations
-    final path = r'/v1/inventory/{id}'
+    final path = r'/v1/inventory/{id}/assignee'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
@@ -5915,13 +7886,13 @@ class InventoryApi {
     );
   }
 
-  /// Update an inventory item (partial).
+  /// Assign one inventory item to a teammate, or unassign it (null).
   ///
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateInventoryResponse> updateInventory(String id,) async {
-    final response = await updateInventoryWithHttpInfo(id,);
+  Future<UpdateOrderAssigneeByIdResponse> updateInventoryAssigneeById(String id,) async {
+    final response = await updateInventoryAssigneeByIdWithHttpInfo(id,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5929,20 +7900,91 @@ class InventoryApi {
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
     if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateInventoryResponse',) as CreateInventoryResponse;
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateOrderAssigneeByIdResponse',) as UpdateOrderAssigneeByIdResponse;
     
     }
-    return Future<CreateInventoryResponse>.value();
+    return Future<UpdateOrderAssigneeByIdResponse>.value();
   }
 
-  /// Create or replace the shop employee in one of your rooms.
+  /// Set an inventory kit's contents.
   ///
-  /// A full replace, not a patch: every field is written from this body, so read GET /api/v1/spatial/employee/config first and send it back changed. Owner-only — a room this account does not own answers 404, the same as one that does not exist. `brainKind` is idle (stands there), rules (`rules` evaluated in order, first match wins, max 12) or agent (your endpoint decides, and an endpoint URL is then required). A rule is `{ when, afterSeconds?, do: { act, line?, offerId?, itemId? } }`; `when` and `do.act` must come from the published vocabularies and anything else is a 400. NOTHING IN A RULE CARRIES A PRICE — `do.offerId` is a key into your own offers and the server prices it, so an employee can propose a discount it cannot grant. `displayName` and `do.line` must be printable ASCII: they are drawn in the room from a fixed glyph atlas and anything else renders as a floating box, so they are refused rather than silently rewritten. `agentEndpointUrl` is resolved and validated before it is stored — a public-looking hostname that answers with a private address is refused here rather than accepted and then never called. THE SIGNING SECRET IS RETURNED AT MOST ONCE, in the response that MINTS it: when you pass `rotateSecret: true`, or when you set an agent endpoint on a room that had no secret. Store it then — there is no read path that will ever return it again, and `hasAgentSecret` is all any GET will say. Send an Idempotency-Key if you might retry a rotation: without one, a retried rotate mints a SECOND secret and invalidates the one you just received. Saving anything also CLEARS a suspension — if the employee was paused for want of COSM it is back on the floor, and will be paused again by the next refused charge. Note what this endpoint cannot do: it cannot start a conversation. Engagements are emitted by the room as it is drawn, and they are what costs money.
+  /// Send `components`: `[{ componentItemId, qty }]`, the full contents (qty = units of that item one kit uses). The item becomes a kit; an empty list makes it a plain item again. Returns the kit (`kit`, as GET /v1/inventory/:id/kit) and, when its count changed and was pushed to its marketplaces, `cascade`. 400 `inventory_kit_self` (a kit cannot contain itself), `inventory_kit_duplicate`, `inventory_kit_qty`, `inventory_kit_too_many`, `inventory_kit_nested` (a kit inside a kit, or this item is already in a kit), `inventory_kit_component_not_found`. A kit's stock cannot be adjusted directly: `inventory_kit_stock_derived`.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateSpatialEmployeeConfigWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [UpdateInventoryKitRequest] updateInventoryKitRequest (required):
+  Future<Response> updateInventoryKitWithHttpInfo(String id, UpdateInventoryKitRequest updateInventoryKitRequest,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updateInventoryKitRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateInventoryKitRequest');
+    }
+
     // ignore: prefer_const_declarations
-    final path = r'/v1/spatial/employee/config';
+    final path = r'/v1/inventory/{id}/kit'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody = updateInventoryKitRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PUT',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Set an inventory kit's contents.
+  ///
+  /// Send `components`: `[{ componentItemId, qty }]`, the full contents (qty = units of that item one kit uses). The item becomes a kit; an empty list makes it a plain item again. Returns the kit (`kit`, as GET /v1/inventory/:id/kit) and, when its count changed and was pushed to its marketplaces, `cascade`. 400 `inventory_kit_self` (a kit cannot contain itself), `inventory_kit_duplicate`, `inventory_kit_qty`, `inventory_kit_too_many`, `inventory_kit_nested` (a kit inside a kit, or this item is already in a kit), `inventory_kit_component_not_found`. A kit's stock cannot be adjusted directly: `inventory_kit_stock_derived`.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [UpdateInventoryKitRequest] updateInventoryKitRequest (required):
+  Future<UpdateInventoryKitResponse> updateInventoryKit(String id, UpdateInventoryKitRequest updateInventoryKitRequest,) async {
+    final response = await updateInventoryKitWithHttpInfo(id, updateInventoryKitRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateInventoryKitResponse',) as UpdateInventoryKitResponse;
+    
+    }
+    return Future<UpdateInventoryKitResponse>.value();
+  }
+
+  /// Set the store's default label template and fields.
+  ///
+  /// Send `template` and/or `fields` (the full list); unknown keys are a 400. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> updateInventoryLabelPrintSettingWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/inventory/labels/print-settings';
 
     // ignore: prefer_final_locals
     Object postBody;
@@ -5967,11 +8009,210 @@ class InventoryApi {
     );
   }
 
+  /// Set the store's default label template and fields.
+  ///
+  /// Send `template` and/or `fields` (the full list); unknown keys are a 400. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`.
+  Future<GetInventoryLabelPrintSettingResponse> updateInventoryLabelPrintSetting() async {
+    final response = await updateInventoryLabelPrintSettingWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetInventoryLabelPrintSettingResponse',) as GetInventoryLabelPrintSettingResponse;
+    
+    }
+    return Future<GetInventoryLabelPrintSettingResponse>.value();
+  }
+
+  /// Change an inventory location.
+  ///
+  /// Any of `code`, `name`, `kind`, `capacity` (null = no limit), `parentId` (null = top level; never inside itself or another store) and `sortOrder`. A new code is written onto every item there (their storage bin) at once.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [UpdateLocationRequest] updateLocationRequest (required):
+  Future<Response> updateLocationWithHttpInfo(String id, UpdateLocationRequest updateLocationRequest,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updateLocationRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateLocationRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/locations/{id}'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody = updateLocationRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PATCH',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Change an inventory location.
+  ///
+  /// Any of `code`, `name`, `kind`, `capacity` (null = no limit), `parentId` (null = top level; never inside itself or another store) and `sortOrder`. A new code is written onto every item there (their storage bin) at once.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [UpdateLocationRequest] updateLocationRequest (required):
+  Future<LocationResponse> updateLocation(String id, UpdateLocationRequest updateLocationRequest,) async {
+    final response = await updateLocationWithHttpInfo(id, updateLocationRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'LocationResponse',) as LocationResponse;
+    
+    }
+    return Future<LocationResponse>.value();
+  }
+
+  /// Update a restock purchase order, send it or close it.
+  ///
+  /// Lines and the supplier change only on a `draft` (409 `restock_order_locked` after); shipping until the first receipt. `status: ordered` sends a draft; `status: closed` finishes any open order, received in part or not at all. 409 `restock_order_closed` once closed.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [UpdateRestockOrderRequest] updateRestockOrderRequest:
+  Future<Response> updateRestockOrderWithHttpInfo(String id, { UpdateRestockOrderRequest updateRestockOrderRequest, }) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/restock-orders/{id}'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody = updateRestockOrderRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PATCH',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Update a restock purchase order, send it or close it.
+  ///
+  /// Lines and the supplier change only on a `draft` (409 `restock_order_locked` after); shipping until the first receipt. `status: ordered` sends a draft; `status: closed` finishes any open order, received in part or not at all. 409 `restock_order_closed` once closed.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [UpdateRestockOrderRequest] updateRestockOrderRequest:
+  Future<CreateRestockOrderResponse> updateRestockOrder(String id, { UpdateRestockOrderRequest updateRestockOrderRequest, }) async {
+    final response = await updateRestockOrderWithHttpInfo(id,  updateRestockOrderRequest: updateRestockOrderRequest, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateRestockOrderResponse',) as CreateRestockOrderResponse;
+    
+    }
+    return Future<CreateRestockOrderResponse>.value();
+  }
+
   /// Create or replace the shop employee in one of your rooms.
   ///
   /// A full replace, not a patch: every field is written from this body, so read GET /api/v1/spatial/employee/config first and send it back changed. Owner-only — a room this account does not own answers 404, the same as one that does not exist. `brainKind` is idle (stands there), rules (`rules` evaluated in order, first match wins, max 12) or agent (your endpoint decides, and an endpoint URL is then required). A rule is `{ when, afterSeconds?, do: { act, line?, offerId?, itemId? } }`; `when` and `do.act` must come from the published vocabularies and anything else is a 400. NOTHING IN A RULE CARRIES A PRICE — `do.offerId` is a key into your own offers and the server prices it, so an employee can propose a discount it cannot grant. `displayName` and `do.line` must be printable ASCII: they are drawn in the room from a fixed glyph atlas and anything else renders as a floating box, so they are refused rather than silently rewritten. `agentEndpointUrl` is resolved and validated before it is stored — a public-looking hostname that answers with a private address is refused here rather than accepted and then never called. THE SIGNING SECRET IS RETURNED AT MOST ONCE, in the response that MINTS it: when you pass `rotateSecret: true`, or when you set an agent endpoint on a room that had no secret. Store it then — there is no read path that will ever return it again, and `hasAgentSecret` is all any GET will say. Send an Idempotency-Key if you might retry a rotation: without one, a retried rotate mints a SECOND secret and invalidates the one you just received. Saving anything also CLEARS a suspension — if the employee was paused for want of COSM it is back on the floor, and will be paused again by the next refused charge. Note what this endpoint cannot do: it cannot start a conversation. Engagements are emitted by the room as it is drawn, and they are what costs money.
-  Future<UpdateSpatialEmployeeConfigResponse> updateSpatialEmployeeConfig() async {
-    final response = await updateSpatialEmployeeConfigWithHttpInfo();
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateSpatialEmployeeConfigRequest] updateSpatialEmployeeConfigRequest:
+  Future<Response> updateSpatialEmployeeConfigWithHttpInfo({ UpdateSpatialEmployeeConfigRequest updateSpatialEmployeeConfigRequest, }) async {
+    // Verify required params are set.
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/spatial/employee/config';
+
+    // ignore: prefer_final_locals
+    Object postBody = updateSpatialEmployeeConfigRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PUT',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Create or replace the shop employee in one of your rooms.
+  ///
+  /// A full replace, not a patch: every field is written from this body, so read GET /api/v1/spatial/employee/config first and send it back changed. Owner-only — a room this account does not own answers 404, the same as one that does not exist. `brainKind` is idle (stands there), rules (`rules` evaluated in order, first match wins, max 12) or agent (your endpoint decides, and an endpoint URL is then required). A rule is `{ when, afterSeconds?, do: { act, line?, offerId?, itemId? } }`; `when` and `do.act` must come from the published vocabularies and anything else is a 400. NOTHING IN A RULE CARRIES A PRICE — `do.offerId` is a key into your own offers and the server prices it, so an employee can propose a discount it cannot grant. `displayName` and `do.line` must be printable ASCII: they are drawn in the room from a fixed glyph atlas and anything else renders as a floating box, so they are refused rather than silently rewritten. `agentEndpointUrl` is resolved and validated before it is stored — a public-looking hostname that answers with a private address is refused here rather than accepted and then never called. THE SIGNING SECRET IS RETURNED AT MOST ONCE, in the response that MINTS it: when you pass `rotateSecret: true`, or when you set an agent endpoint on a room that had no secret. Store it then — there is no read path that will ever return it again, and `hasAgentSecret` is all any GET will say. Send an Idempotency-Key if you might retry a rotation: without one, a retried rotate mints a SECOND secret and invalidates the one you just received. Saving anything also CLEARS a suspension — if the employee was paused for want of COSM it is back on the floor, and will be paused again by the next refused charge. Note what this endpoint cannot do: it cannot start a conversation. Engagements are emitted by the room as it is drawn, and they are what costs money.
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateSpatialEmployeeConfigRequest] updateSpatialEmployeeConfigRequest:
+  Future<UpdateSpatialEmployeeConfigResponse> updateSpatialEmployeeConfig({ UpdateSpatialEmployeeConfigRequest updateSpatialEmployeeConfigRequest, }) async {
+    final response = await updateSpatialEmployeeConfigWithHttpInfo( updateSpatialEmployeeConfigRequest: updateSpatialEmployeeConfigRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

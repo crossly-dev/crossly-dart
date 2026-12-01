@@ -16,16 +16,16 @@ class CreateBulkBatchItemResponse {
     @required this.id,
     @required this.createdAt,
     @required this.status,
+    this.variantId,
     @required this.quantity,
     this.condition,
     this.grading,
     this.costBasisCents,
     this.title,
     this.listingId,
-    this.variantId,
-    @required this.batchId,
-    this.error,
     @required this.position,
+    this.error,
+    @required this.batchId,
     this.identifyRoute,
     @required this.sourceImageUrl,
     this.imageUrls = const [],
@@ -53,6 +53,8 @@ class CreateBulkBatchItemResponse {
 
   String status;
 
+  String variantId;
+
   num quantity;
 
   String condition;
@@ -65,13 +67,11 @@ class CreateBulkBatchItemResponse {
 
   String listingId;
 
-  String variantId;
-
-  String batchId;
+  num position;
 
   String error;
 
-  num position;
+  String batchId;
 
   String identifyRoute;
 
@@ -116,16 +116,16 @@ class CreateBulkBatchItemResponse {
      other.id == id &&
      other.createdAt == createdAt &&
      other.status == status &&
+     other.variantId == variantId &&
      other.quantity == quantity &&
      other.condition == condition &&
      other.grading == grading &&
      other.costBasisCents == costBasisCents &&
      other.title == title &&
      other.listingId == listingId &&
-     other.variantId == variantId &&
-     other.batchId == batchId &&
-     other.error == error &&
      other.position == position &&
+     other.error == error &&
+     other.batchId == batchId &&
      other.identifyRoute == identifyRoute &&
      other.sourceImageUrl == sourceImageUrl &&
      other.imageUrls == imageUrls &&
@@ -152,16 +152,16 @@ class CreateBulkBatchItemResponse {
     (id == null ? 0 : id.hashCode) +
     (createdAt == null ? 0 : createdAt.hashCode) +
     (status == null ? 0 : status.hashCode) +
+    (variantId == null ? 0 : variantId.hashCode) +
     (quantity == null ? 0 : quantity.hashCode) +
     (condition == null ? 0 : condition.hashCode) +
     (grading == null ? 0 : grading.hashCode) +
     (costBasisCents == null ? 0 : costBasisCents.hashCode) +
     (title == null ? 0 : title.hashCode) +
     (listingId == null ? 0 : listingId.hashCode) +
-    (variantId == null ? 0 : variantId.hashCode) +
-    (batchId == null ? 0 : batchId.hashCode) +
-    (error == null ? 0 : error.hashCode) +
     (position == null ? 0 : position.hashCode) +
+    (error == null ? 0 : error.hashCode) +
+    (batchId == null ? 0 : batchId.hashCode) +
     (identifyRoute == null ? 0 : identifyRoute.hashCode) +
     (sourceImageUrl == null ? 0 : sourceImageUrl.hashCode) +
     (imageUrls == null ? 0 : imageUrls.hashCode) +
@@ -183,13 +183,16 @@ class CreateBulkBatchItemResponse {
     (scanCaptureId == null ? 0 : scanCaptureId.hashCode);
 
   @override
-  String toString() => 'CreateBulkBatchItemResponse[id=$id, createdAt=$createdAt, status=$status, quantity=$quantity, condition=$condition, grading=$grading, costBasisCents=$costBasisCents, title=$title, listingId=$listingId, variantId=$variantId, batchId=$batchId, error=$error, position=$position, identifyRoute=$identifyRoute, sourceImageUrl=$sourceImageUrl, imageUrls=$imageUrls, cellRegion=$cellRegion, cropUrl=$cropUrl, backImageUrl=$backImageUrl, backCropUrl=$backCropUrl, anchorKind=$anchorKind, anchorValue=$anchorValue, skuId=$skuId, confidence=$confidence, priceSuggestedCents=$priceSuggestedCents, priceCents=$priceCents, priceBasis=$priceBasis, priceSampleSize=$priceSampleSize, matchSource=$matchSource, magicRunId=$magicRunId, magicDraftId=$magicDraftId, scanCaptureId=$scanCaptureId]';
+  String toString() => 'CreateBulkBatchItemResponse[id=$id, createdAt=$createdAt, status=$status, variantId=$variantId, quantity=$quantity, condition=$condition, grading=$grading, costBasisCents=$costBasisCents, title=$title, listingId=$listingId, position=$position, error=$error, batchId=$batchId, identifyRoute=$identifyRoute, sourceImageUrl=$sourceImageUrl, imageUrls=$imageUrls, cellRegion=$cellRegion, cropUrl=$cropUrl, backImageUrl=$backImageUrl, backCropUrl=$backCropUrl, anchorKind=$anchorKind, anchorValue=$anchorValue, skuId=$skuId, confidence=$confidence, priceSuggestedCents=$priceSuggestedCents, priceCents=$priceCents, priceBasis=$priceBasis, priceSampleSize=$priceSampleSize, matchSource=$matchSource, magicRunId=$magicRunId, magicDraftId=$magicDraftId, scanCaptureId=$scanCaptureId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'id'] = id;
       json[r'createdAt'] = createdAt.toUtc().toIso8601String();
       json[r'status'] = status;
+    if (variantId != null) {
+      json[r'variantId'] = variantId;
+    }
       json[r'quantity'] = quantity;
     if (condition != null) {
       json[r'condition'] = condition;
@@ -206,14 +209,11 @@ class CreateBulkBatchItemResponse {
     if (listingId != null) {
       json[r'listingId'] = listingId;
     }
-    if (variantId != null) {
-      json[r'variantId'] = variantId;
-    }
-      json[r'batchId'] = batchId;
+      json[r'position'] = position;
     if (error != null) {
       json[r'error'] = error;
     }
-      json[r'position'] = position;
+      json[r'batchId'] = batchId;
     if (identifyRoute != null) {
       json[r'identifyRoute'] = identifyRoute;
     }
@@ -280,6 +280,7 @@ class CreateBulkBatchItemResponse {
         id: mapValueOfType<String>(json, r'id'),
         createdAt: mapDateTime(json, r'createdAt', ''),
         status: mapValueOfType<String>(json, r'status'),
+        variantId: mapValueOfType<String>(json, r'variantId'),
         quantity: json[r'quantity'] == null
           ? null
           : num.parse(json[r'quantity'].toString()),
@@ -290,12 +291,11 @@ class CreateBulkBatchItemResponse {
           : num.parse(json[r'costBasisCents'].toString()),
         title: mapValueOfType<String>(json, r'title'),
         listingId: mapValueOfType<String>(json, r'listingId'),
-        variantId: mapValueOfType<String>(json, r'variantId'),
-        batchId: mapValueOfType<String>(json, r'batchId'),
-        error: mapValueOfType<String>(json, r'error'),
         position: json[r'position'] == null
           ? null
           : num.parse(json[r'position'].toString()),
+        error: mapValueOfType<String>(json, r'error'),
+        batchId: mapValueOfType<String>(json, r'batchId'),
         identifyRoute: mapValueOfType<String>(json, r'identifyRoute'),
         sourceImageUrl: mapValueOfType<String>(json, r'sourceImageUrl'),
         imageUrls: json[r'imageUrls'] is List

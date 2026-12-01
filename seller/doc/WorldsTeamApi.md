@@ -174,7 +174,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceCollaborator**
-> CreateWorldExperienceCollaboratorResponse createWorldExperienceCollaborator(experienceId)
+> CreateWorldExperienceCollaboratorResponse createWorldExperienceCollaborator(experienceId, createWorldExperienceCollaboratorRequest)
 
 Invite a Crossly handle with a role. Owner or admin; only the owner makes admins. Counts against the owner's plan cap.
 
@@ -190,9 +190,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsTeamApi();
 final experienceId = experienceId_example; // String | 
+final createWorldExperienceCollaboratorRequest = CreateWorldExperienceCollaboratorRequest(); // CreateWorldExperienceCollaboratorRequest | 
 
 try {
-    final result = api_instance.createWorldExperienceCollaborator(experienceId);
+    final result = api_instance.createWorldExperienceCollaborator(experienceId, createWorldExperienceCollaboratorRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsTeamApi->createWorldExperienceCollaborator: $e\n');
@@ -204,6 +205,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createWorldExperienceCollaboratorRequest** | **CreateWorldExperienceCollaboratorRequest**|  | [optional] 
 
 ### Return type
 
@@ -215,13 +217,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperiencePlaceCollabOp**
-> CreateWorldExperiencePlaceCollabOpResponse createWorldExperiencePlaceCollabOp(experienceId, placeId)
+> CreateWorldExperiencePlaceCollabOpResponse createWorldExperiencePlaceCollabOp(experienceId, placeId, createWorldExperiencePlaceCollabOpRequest)
 
 Apply a batch of ops (insert, delete, move, prop, attr, name, tags, world) in server order. Each op is checked against your role; a retried batch id is answered, not re-applied.
 
@@ -238,9 +240,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsTeamApi();
 final experienceId = experienceId_example; // String | 
 final placeId = placeId_example; // String | 
+final createWorldExperiencePlaceCollabOpRequest = CreateWorldExperiencePlaceCollabOpRequest(); // CreateWorldExperiencePlaceCollabOpRequest | 
 
 try {
-    final result = api_instance.createWorldExperiencePlaceCollabOp(experienceId, placeId);
+    final result = api_instance.createWorldExperiencePlaceCollabOp(experienceId, placeId, createWorldExperiencePlaceCollabOpRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsTeamApi->createWorldExperiencePlaceCollabOp: $e\n');
@@ -253,6 +256,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **placeId** | **String**|  | 
+ **createWorldExperiencePlaceCollabOpRequest** | **CreateWorldExperiencePlaceCollabOpRequest**|  | [optional] 
 
 ### Return type
 
@@ -264,7 +268,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -319,7 +323,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperiencePlaceCollabScriptCommit**
-> CreateWorldExperiencePlaceCollabScriptCommitResponse createWorldExperiencePlaceCollabScriptCommit(experienceId, placeId, nodeId)
+> CreateWorldExperiencePlaceCollabScriptCommitResponse createWorldExperiencePlaceCollabScriptCommit(experienceId, placeId, nodeId, createWorldExperiencePlaceCollabScriptCommitRequest)
 
 Commit your draft with a three-way merge. 409 merge_conflict carries the merged text with conflict blocks and the current source.
 
@@ -337,9 +341,10 @@ final api_instance = WorldsTeamApi();
 final experienceId = experienceId_example; // String | 
 final placeId = placeId_example; // String | 
 final nodeId = nodeId_example; // String | 
+final createWorldExperiencePlaceCollabScriptCommitRequest = CreateWorldExperiencePlaceCollabScriptCommitRequest(); // CreateWorldExperiencePlaceCollabScriptCommitRequest | 
 
 try {
-    final result = api_instance.createWorldExperiencePlaceCollabScriptCommit(experienceId, placeId, nodeId);
+    final result = api_instance.createWorldExperiencePlaceCollabScriptCommit(experienceId, placeId, nodeId, createWorldExperiencePlaceCollabScriptCommitRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsTeamApi->createWorldExperiencePlaceCollabScriptCommit: $e\n');
@@ -353,6 +358,7 @@ Name | Type | Description  | Notes
  **experienceId** | **String**|  | 
  **placeId** | **String**|  | 
  **nodeId** | **String**|  | 
+ **createWorldExperiencePlaceCollabScriptCommitRequest** | **CreateWorldExperiencePlaceCollabScriptCommitRequest**|  | [optional] 
 
 ### Return type
 
@@ -364,7 +370,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -519,7 +525,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getWorldExperiencePlaceCollabOp**
-> GetWorldExperiencePlaceCollabOpResponse getWorldExperiencePlaceCollabOp(experienceId, placeId)
+> GetWorldExperiencePlaceCollabOpResponse getWorldExperiencePlaceCollabOp(experienceId, placeId, since)
 
 Ops after a sequence number, grouped by batch. 409 resync when they are no longer kept: reload the session.
 
@@ -536,9 +542,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsTeamApi();
 final experienceId = experienceId_example; // String | 
 final placeId = placeId_example; // String | 
+final since = 8.14; // num | 
 
 try {
-    final result = api_instance.getWorldExperiencePlaceCollabOp(experienceId, placeId);
+    final result = api_instance.getWorldExperiencePlaceCollabOp(experienceId, placeId, since);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsTeamApi->getWorldExperiencePlaceCollabOp: $e\n');
@@ -551,6 +558,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **placeId** | **String**|  | 
+ **since** | **num**|  | 
 
 ### Return type
 
@@ -705,7 +713,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWorldExperienceActivity**
-> ListWorldExperienceActivityResponse listWorldExperienceActivity(experienceId)
+> ListWorldExperienceActivityResponse listWorldExperienceActivity(experienceId, cursor, limit, placeId)
 
 Activity history, newest first: who changed what, when, from where (studio, api, mcp, cli); instance changes are revertible.
 
@@ -721,9 +729,12 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsTeamApi();
 final experienceId = experienceId_example; // String | 
+final cursor = cursor_example; // String | 
+final limit = 8.14; // num | 
+final placeId = placeId_example; // String | 
 
 try {
-    final result = api_instance.listWorldExperienceActivity(experienceId);
+    final result = api_instance.listWorldExperienceActivity(experienceId, cursor, limit, placeId);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsTeamApi->listWorldExperienceActivity: $e\n');
@@ -735,6 +746,9 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **cursor** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
+ **placeId** | **String**|  | [optional] 
 
 ### Return type
 
@@ -801,7 +815,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceCollaborator**
-> CreateWorldExperienceCollaboratorResponse updateWorldExperienceCollaborator(experienceId, userId)
+> CreateWorldExperienceCollaboratorResponse updateWorldExperienceCollaborator(experienceId, userId, updateWorldExperienceCollaboratorRequest)
 
 Change a collaborator's role.
 
@@ -818,9 +832,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsTeamApi();
 final experienceId = experienceId_example; // String | 
 final userId = userId_example; // String | 
+final updateWorldExperienceCollaboratorRequest = UpdateWorldExperienceCollaboratorRequest(); // UpdateWorldExperienceCollaboratorRequest | 
 
 try {
-    final result = api_instance.updateWorldExperienceCollaborator(experienceId, userId);
+    final result = api_instance.updateWorldExperienceCollaborator(experienceId, userId, updateWorldExperienceCollaboratorRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsTeamApi->updateWorldExperienceCollaborator: $e\n');
@@ -833,6 +848,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **userId** | **String**|  | 
+ **updateWorldExperienceCollaboratorRequest** | **UpdateWorldExperienceCollaboratorRequest**|  | [optional] 
 
 ### Return type
 
@@ -844,13 +860,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperiencePlaceCollabScript**
-> UpdateWorldExperiencePlaceCollabScriptResponse updateWorldExperiencePlaceCollabScript(experienceId, placeId, nodeId)
+> UpdateWorldExperiencePlaceCollabScriptResponse updateWorldExperiencePlaceCollabScript(experienceId, placeId, nodeId, updateWorldInteractiveDesignDraftRequest)
 
 Save your own draft of a script (needs edit scripts).
 
@@ -868,9 +884,10 @@ final api_instance = WorldsTeamApi();
 final experienceId = experienceId_example; // String | 
 final placeId = placeId_example; // String | 
 final nodeId = nodeId_example; // String | 
+final updateWorldInteractiveDesignDraftRequest = UpdateWorldInteractiveDesignDraftRequest(); // UpdateWorldInteractiveDesignDraftRequest | 
 
 try {
-    final result = api_instance.updateWorldExperiencePlaceCollabScript(experienceId, placeId, nodeId);
+    final result = api_instance.updateWorldExperiencePlaceCollabScript(experienceId, placeId, nodeId, updateWorldInteractiveDesignDraftRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsTeamApi->updateWorldExperiencePlaceCollabScript: $e\n');
@@ -884,6 +901,7 @@ Name | Type | Description  | Notes
  **experienceId** | **String**|  | 
  **placeId** | **String**|  | 
  **nodeId** | **String**|  | 
+ **updateWorldInteractiveDesignDraftRequest** | **UpdateWorldInteractiveDesignDraftRequest**|  | [optional] 
 
 ### Return type
 
@@ -895,13 +913,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceSplit**
-> GetWorldExperienceSplitResponse updateWorldExperienceSplit(experienceId)
+> GetWorldExperienceSplitResponse updateWorldExperienceSplit(experienceId, updateWorldExperienceSplitRequest)
 
 Owner only: split the creator share (70% of net) in basis points summing to 10000. Takes effect the 1st of next month; every party is notified. The 70% total never changes.
 
@@ -917,9 +935,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsTeamApi();
 final experienceId = experienceId_example; // String | 
+final updateWorldExperienceSplitRequest = UpdateWorldExperienceSplitRequest(); // UpdateWorldExperienceSplitRequest | 
 
 try {
-    final result = api_instance.updateWorldExperienceSplit(experienceId);
+    final result = api_instance.updateWorldExperienceSplit(experienceId, updateWorldExperienceSplitRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsTeamApi->updateWorldExperienceSplit: $e\n');
@@ -931,6 +950,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **updateWorldExperienceSplitRequest** | **UpdateWorldExperienceSplitRequest**|  | [optional] 
 
 ### Return type
 
@@ -942,7 +962,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

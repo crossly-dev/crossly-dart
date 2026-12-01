@@ -15,8 +15,8 @@ class ListWalletDefaultsItemResolved {
   ListWalletDefaultsItemResolved({
     @required this.source_,
     this.label,
-    @required this.family,
     @required this.address,
+    @required this.family,
     @required this.walletId,
     @required this.isCrosslyWallet,
   });
@@ -25,9 +25,9 @@ class ListWalletDefaultsItemResolved {
 
   String label;
 
-  ListWalletDefaultsItemResolvedFamilyEnum family;
-
   String address;
+
+  ListWalletDefaultsItemResolvedFamilyEnum family;
 
   String walletId;
 
@@ -37,8 +37,8 @@ class ListWalletDefaultsItemResolved {
   bool operator ==(Object other) => identical(this, other) || other is ListWalletDefaultsItemResolved &&
      other.source_ == source_ &&
      other.label == label &&
-     other.family == family &&
      other.address == address &&
+     other.family == family &&
      other.walletId == walletId &&
      other.isCrosslyWallet == isCrosslyWallet;
 
@@ -47,13 +47,13 @@ class ListWalletDefaultsItemResolved {
   // ignore: unnecessary_parenthesis
     (source_ == null ? 0 : source_.hashCode) +
     (label == null ? 0 : label.hashCode) +
-    (family == null ? 0 : family.hashCode) +
     (address == null ? 0 : address.hashCode) +
+    (family == null ? 0 : family.hashCode) +
     (walletId == null ? 0 : walletId.hashCode) +
     (isCrosslyWallet == null ? 0 : isCrosslyWallet.hashCode);
 
   @override
-  String toString() => 'ListWalletDefaultsItemResolved[source_=$source_, label=$label, family=$family, address=$address, walletId=$walletId, isCrosslyWallet=$isCrosslyWallet]';
+  String toString() => 'ListWalletDefaultsItemResolved[source_=$source_, label=$label, address=$address, family=$family, walletId=$walletId, isCrosslyWallet=$isCrosslyWallet]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -61,8 +61,8 @@ class ListWalletDefaultsItemResolved {
     if (label != null) {
       json[r'label'] = label;
     }
-      json[r'family'] = family;
       json[r'address'] = address;
+      json[r'family'] = family;
       json[r'walletId'] = walletId;
       json[r'isCrosslyWallet'] = isCrosslyWallet;
     return json;
@@ -77,8 +77,8 @@ class ListWalletDefaultsItemResolved {
       return ListWalletDefaultsItemResolved(
         source_: ListWalletDefaultsItemResolvedSource_Enum.fromJson(json[r'source']),
         label: mapValueOfType<String>(json, r'label'),
-        family: ListWalletDefaultsItemResolvedFamilyEnum.fromJson(json[r'family']),
         address: mapValueOfType<String>(json, r'address'),
+        family: ListWalletDefaultsItemResolvedFamilyEnum.fromJson(json[r'family']),
         walletId: mapValueOfType<String>(json, r'walletId'),
         isCrosslyWallet: mapValueOfType<bool>(json, r'isCrosslyWallet'),
       );

@@ -15,10 +15,10 @@ class CreateWorldSpaceEventResponseData {
   CreateWorldSpaceEventResponseData({
     @required this.id,
     @required this.createdAt,
+    @required this.kind,
     @required this.title,
     @required this.endsAt,
     this.cancelledAt,
-    @required this.kind,
     @required this.startsAt,
     this.createdBy,
     this.about,
@@ -31,13 +31,13 @@ class CreateWorldSpaceEventResponseData {
 
   DateTime createdAt;
 
+  String kind;
+
   String title;
 
   DateTime endsAt;
 
   DateTime cancelledAt;
-
-  String kind;
 
   DateTime startsAt;
 
@@ -55,10 +55,10 @@ class CreateWorldSpaceEventResponseData {
   bool operator ==(Object other) => identical(this, other) || other is CreateWorldSpaceEventResponseData &&
      other.id == id &&
      other.createdAt == createdAt &&
+     other.kind == kind &&
      other.title == title &&
      other.endsAt == endsAt &&
      other.cancelledAt == cancelledAt &&
-     other.kind == kind &&
      other.startsAt == startsAt &&
      other.createdBy == createdBy &&
      other.about == about &&
@@ -71,10 +71,10 @@ class CreateWorldSpaceEventResponseData {
   // ignore: unnecessary_parenthesis
     (id == null ? 0 : id.hashCode) +
     (createdAt == null ? 0 : createdAt.hashCode) +
+    (kind == null ? 0 : kind.hashCode) +
     (title == null ? 0 : title.hashCode) +
     (endsAt == null ? 0 : endsAt.hashCode) +
     (cancelledAt == null ? 0 : cancelledAt.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
     (startsAt == null ? 0 : startsAt.hashCode) +
     (createdBy == null ? 0 : createdBy.hashCode) +
     (about == null ? 0 : about.hashCode) +
@@ -83,18 +83,18 @@ class CreateWorldSpaceEventResponseData {
     (clubOnly == null ? 0 : clubOnly.hashCode);
 
   @override
-  String toString() => 'CreateWorldSpaceEventResponseData[id=$id, createdAt=$createdAt, title=$title, endsAt=$endsAt, cancelledAt=$cancelledAt, kind=$kind, startsAt=$startsAt, createdBy=$createdBy, about=$about, spaceId=$spaceId, remindedAt=$remindedAt, clubOnly=$clubOnly]';
+  String toString() => 'CreateWorldSpaceEventResponseData[id=$id, createdAt=$createdAt, kind=$kind, title=$title, endsAt=$endsAt, cancelledAt=$cancelledAt, startsAt=$startsAt, createdBy=$createdBy, about=$about, spaceId=$spaceId, remindedAt=$remindedAt, clubOnly=$clubOnly]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'id'] = id;
       json[r'createdAt'] = createdAt.toUtc().toIso8601String();
+      json[r'kind'] = kind;
       json[r'title'] = title;
       json[r'endsAt'] = endsAt.toUtc().toIso8601String();
     if (cancelledAt != null) {
       json[r'cancelledAt'] = cancelledAt.toUtc().toIso8601String();
     }
-      json[r'kind'] = kind;
       json[r'startsAt'] = startsAt.toUtc().toIso8601String();
     if (createdBy != null) {
       json[r'createdBy'] = createdBy;
@@ -119,10 +119,10 @@ class CreateWorldSpaceEventResponseData {
       return CreateWorldSpaceEventResponseData(
         id: mapValueOfType<String>(json, r'id'),
         createdAt: mapDateTime(json, r'createdAt', ''),
+        kind: mapValueOfType<String>(json, r'kind'),
         title: mapValueOfType<String>(json, r'title'),
         endsAt: mapDateTime(json, r'endsAt', ''),
         cancelledAt: mapDateTime(json, r'cancelledAt', ''),
-        kind: mapValueOfType<String>(json, r'kind'),
         startsAt: mapDateTime(json, r'startsAt', ''),
         createdBy: mapValueOfType<String>(json, r'createdBy'),
         about: mapValueOfType<String>(json, r'about'),

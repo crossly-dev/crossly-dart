@@ -13,32 +13,32 @@ part of openapi.api;
 class CreateConnectionEmailImapTestResponse {
   /// Returns a new [CreateConnectionEmailImapTestResponse] instance.
   CreateConnectionEmailImapTestResponse({
+    @required this.data,
     @required this.success,
-    @required this.message,
   });
+
+  CreateAiKeyTestResponse data;
 
   bool success;
 
-  String message;
-
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateConnectionEmailImapTestResponse &&
-     other.success == success &&
-     other.message == message;
+     other.data == data &&
+     other.success == success;
 
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
-    (success == null ? 0 : success.hashCode) +
-    (message == null ? 0 : message.hashCode);
+    (data == null ? 0 : data.hashCode) +
+    (success == null ? 0 : success.hashCode);
 
   @override
-  String toString() => 'CreateConnectionEmailImapTestResponse[success=$success, message=$message]';
+  String toString() => 'CreateConnectionEmailImapTestResponse[data=$data, success=$success]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
+      json[r'data'] = data;
       json[r'success'] = success;
-      json[r'message'] = message;
     return json;
   }
 
@@ -49,8 +49,8 @@ class CreateConnectionEmailImapTestResponse {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return CreateConnectionEmailImapTestResponse(
+        data: CreateAiKeyTestResponse.fromJson(json[r'data']),
         success: mapValueOfType<bool>(json, r'success'),
-        message: mapValueOfType<String>(json, r'message'),
       );
     }
     return null;

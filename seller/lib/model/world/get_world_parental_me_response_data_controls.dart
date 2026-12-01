@@ -181,14 +181,14 @@ class GetWorldParentalMeResponseDataControlsChatEnum {
 
   String toJson() => value;
 
-  static const friends = GetWorldParentalMeResponseDataControlsChatEnum._(r'friends');
   static const off = GetWorldParentalMeResponseDataControlsChatEnum._(r'off');
+  static const friends = GetWorldParentalMeResponseDataControlsChatEnum._(r'friends');
   static const on_ = GetWorldParentalMeResponseDataControlsChatEnum._(r'on');
 
   /// List of all possible values in this [enum][GetWorldParentalMeResponseDataControlsChatEnum].
   static const values = <GetWorldParentalMeResponseDataControlsChatEnum>[
-    friends,
     off,
+    friends,
     on_,
   ];
 
@@ -221,8 +221,8 @@ class GetWorldParentalMeResponseDataControlsChatEnumTypeTransformer {
   GetWorldParentalMeResponseDataControlsChatEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'friends': return GetWorldParentalMeResponseDataControlsChatEnum.friends;
         case r'off': return GetWorldParentalMeResponseDataControlsChatEnum.off;
+        case r'friends': return GetWorldParentalMeResponseDataControlsChatEnum.friends;
         case r'on': return GetWorldParentalMeResponseDataControlsChatEnum.on_;
         default:
           if (allowNull == false) {

@@ -32,7 +32,7 @@ class GetBrandingBrandResponseData {
 
   String story;
 
-  List<ListAppsItemDocsLinks> links;
+  List<LabelUrl> links;
 
   /// The verified badge: set by Crossly staff in the admin portal.
   String verifiedAt;
@@ -95,7 +95,7 @@ class GetBrandingBrandResponseData {
         logoUrl: mapValueOfType<String>(json, r'logoUrl'),
         bannerUrl: mapValueOfType<String>(json, r'bannerUrl'),
         story: mapValueOfType<String>(json, r'story'),
-        links: ListAppsItemDocsLinks.listFromJson(json[r'links']),
+        links: LabelUrl.listFromJson(json[r'links']),
         verifiedAt: mapValueOfType<String>(json, r'verifiedAt'),
       );
     }

@@ -18,8 +18,8 @@ class CreateWorldConventionResponseData {
     @required this.updatedAt,
     this.description,
     @required this.status,
-    @required this.title,
     this.storefrontId,
+    @required this.title,
     @required this.endsAt,
     @required this.startsAt,
     @required this.timezone,
@@ -50,9 +50,9 @@ class CreateWorldConventionResponseData {
 
   CreateWorldConventionResponseDataStatusEnum status;
 
-  String title;
-
   String storefrontId;
+
+  String title;
 
   DateTime endsAt;
 
@@ -97,8 +97,8 @@ class CreateWorldConventionResponseData {
      other.updatedAt == updatedAt &&
      other.description == description &&
      other.status == status &&
-     other.title == title &&
      other.storefrontId == storefrontId &&
+     other.title == title &&
      other.endsAt == endsAt &&
      other.startsAt == startsAt &&
      other.timezone == timezone &&
@@ -126,8 +126,8 @@ class CreateWorldConventionResponseData {
     (updatedAt == null ? 0 : updatedAt.hashCode) +
     (description == null ? 0 : description.hashCode) +
     (status == null ? 0 : status.hashCode) +
-    (title == null ? 0 : title.hashCode) +
     (storefrontId == null ? 0 : storefrontId.hashCode) +
+    (title == null ? 0 : title.hashCode) +
     (endsAt == null ? 0 : endsAt.hashCode) +
     (startsAt == null ? 0 : startsAt.hashCode) +
     (timezone == null ? 0 : timezone.hashCode) +
@@ -148,7 +148,7 @@ class CreateWorldConventionResponseData {
     (walkIns == null ? 0 : walkIns.hashCode);
 
   @override
-  String toString() => 'CreateWorldConventionResponseData[id=$id, createdAt=$createdAt, updatedAt=$updatedAt, description=$description, status=$status, title=$title, storefrontId=$storefrontId, endsAt=$endsAt, startsAt=$startsAt, timezone=$timezone, categorySlug=$categorySlug, theme=$theme, sellerEventId=$sellerEventId, sceneId=$sceneId, hostUserId=$hostUserId, entryModel=$entryModel, entryFeeCents=$entryFeeCents, revenueShareBps=$revenueShareBps, tableCount=$tableCount, venueBookingId=$venueBookingId, opensHour=$opensHour, closesHour=$closesHour, floorPlanVersion=$floorPlanVersion, bookingMode=$bookingMode, walkIns=$walkIns]';
+  String toString() => 'CreateWorldConventionResponseData[id=$id, createdAt=$createdAt, updatedAt=$updatedAt, description=$description, status=$status, storefrontId=$storefrontId, title=$title, endsAt=$endsAt, startsAt=$startsAt, timezone=$timezone, categorySlug=$categorySlug, theme=$theme, sellerEventId=$sellerEventId, sceneId=$sceneId, hostUserId=$hostUserId, entryModel=$entryModel, entryFeeCents=$entryFeeCents, revenueShareBps=$revenueShareBps, tableCount=$tableCount, venueBookingId=$venueBookingId, opensHour=$opensHour, closesHour=$closesHour, floorPlanVersion=$floorPlanVersion, bookingMode=$bookingMode, walkIns=$walkIns]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -159,10 +159,10 @@ class CreateWorldConventionResponseData {
       json[r'description'] = description;
     }
       json[r'status'] = status;
-      json[r'title'] = title;
     if (storefrontId != null) {
       json[r'storefrontId'] = storefrontId;
     }
+      json[r'title'] = title;
       json[r'endsAt'] = endsAt.toUtc().toIso8601String();
       json[r'startsAt'] = startsAt.toUtc().toIso8601String();
       json[r'timezone'] = timezone;
@@ -206,8 +206,8 @@ class CreateWorldConventionResponseData {
         updatedAt: mapDateTime(json, r'updatedAt', ''),
         description: mapValueOfType<String>(json, r'description'),
         status: CreateWorldConventionResponseDataStatusEnum.fromJson(json[r'status']),
-        title: mapValueOfType<String>(json, r'title'),
         storefrontId: mapValueOfType<String>(json, r'storefrontId'),
+        title: mapValueOfType<String>(json, r'title'),
         endsAt: mapDateTime(json, r'endsAt', ''),
         startsAt: mapDateTime(json, r'startsAt', ''),
         timezone: mapValueOfType<String>(json, r'timezone'),

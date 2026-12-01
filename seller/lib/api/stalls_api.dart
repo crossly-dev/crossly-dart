@@ -292,7 +292,11 @@ class StallsApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<Response> getStallStreetAerialWithHttpInfo(String slug,) async {
+  ///
+  /// * [String] from:
+  ///
+  /// * [num] days:
+  Future<Response> getStallStreetAerialWithHttpInfo(String slug, { String from, num days, }) async {
     // Verify required params are set.
     if (slug == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
@@ -308,6 +312,13 @@ class StallsApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (from != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'from', from));
+    }
+    if (days != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'days', days));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -330,8 +341,12 @@ class StallsApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<GetStallStreetAerialResponse> getStallStreetAerial(String slug,) async {
-    final response = await getStallStreetAerialWithHttpInfo(slug,);
+  ///
+  /// * [String] from:
+  ///
+  /// * [num] days:
+  Future<GetStallStreetAerialResponse> getStallStreetAerial(String slug, { String from, num days, }) async {
+    final response = await getStallStreetAerialWithHttpInfo(slug,  from: from, days: days, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -564,7 +579,9 @@ class StallsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateStallBookingWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateStallBookingRequest] updateStallBookingRequest:
+  Future<Response> updateStallBookingWithHttpInfo(String id, { UpdateStallBookingRequest updateStallBookingRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -575,14 +592,14 @@ class StallsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateStallBookingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -602,8 +619,10 @@ class StallsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateStallBookResponse> updateStallBooking(String id,) async {
-    final response = await updateStallBookingWithHttpInfo(id,);
+  ///
+  /// * [UpdateStallBookingRequest] updateStallBookingRequest:
+  Future<CreateStallBookResponse> updateStallBooking(String id, { UpdateStallBookingRequest updateStallBookingRequest, }) async {
+    final response = await updateStallBookingWithHttpInfo(id,  updateStallBookingRequest: updateStallBookingRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

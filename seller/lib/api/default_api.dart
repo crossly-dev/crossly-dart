@@ -22,18 +22,18 @@ class DefaultApi {
   ///
   /// Parameters:
   ///
-  /// * [Map<String, Object>] requestBody (required):
-  Future<Response> createCosmDesignerChainAutoUnlockWithHttpInfo(Map<String, Object> requestBody,) async {
+  /// * [CreateCosmDesignerChainAutoUnlockRequest] createCosmDesignerChainAutoUnlockRequest (required):
+  Future<Response> createCosmDesignerChainAutoUnlockWithHttpInfo(CreateCosmDesignerChainAutoUnlockRequest createCosmDesignerChainAutoUnlockRequest,) async {
     // Verify required params are set.
-    if (requestBody == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: requestBody');
+    if (createCosmDesignerChainAutoUnlockRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCosmDesignerChainAutoUnlockRequest');
     }
 
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/designer/chain-auto-unlock';
 
     // ignore: prefer_final_locals
-    Object postBody = requestBody;
+    Object postBody = createCosmDesignerChainAutoUnlockRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
@@ -59,9 +59,9 @@ class DefaultApi {
   ///
   /// Parameters:
   ///
-  /// * [Map<String, Object>] requestBody (required):
-  Future<CreateCosmDesignerChainAutoUnlockResponse> createCosmDesignerChainAutoUnlock(Map<String, Object> requestBody,) async {
-    final response = await createCosmDesignerChainAutoUnlockWithHttpInfo(requestBody,);
+  /// * [CreateCosmDesignerChainAutoUnlockRequest] createCosmDesignerChainAutoUnlockRequest (required):
+  Future<CreateCosmDesignerChainAutoUnlockResponse> createCosmDesignerChainAutoUnlock(CreateCosmDesignerChainAutoUnlockRequest createCosmDesignerChainAutoUnlockRequest,) async {
+    final response = await createCosmDesignerChainAutoUnlockWithHttpInfo(createCosmDesignerChainAutoUnlockRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -81,18 +81,18 @@ class DefaultApi {
   ///
   /// Parameters:
   ///
-  /// * [Map<String, Object>] requestBody (required):
-  Future<Response> createCosmDesignerChainUnlockWithHttpInfo(Map<String, Object> requestBody,) async {
+  /// * [CreateCosmDesignerChainUnlockRequest] createCosmDesignerChainUnlockRequest (required):
+  Future<Response> createCosmDesignerChainUnlockWithHttpInfo(CreateCosmDesignerChainUnlockRequest createCosmDesignerChainUnlockRequest,) async {
     // Verify required params are set.
-    if (requestBody == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: requestBody');
+    if (createCosmDesignerChainUnlockRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCosmDesignerChainUnlockRequest');
     }
 
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/designer/chain-unlock';
 
     // ignore: prefer_final_locals
-    Object postBody = requestBody;
+    Object postBody = createCosmDesignerChainUnlockRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
@@ -118,9 +118,9 @@ class DefaultApi {
   ///
   /// Parameters:
   ///
-  /// * [Map<String, Object>] requestBody (required):
-  Future<CreateCosmDesignerChainUnlockResponse> createCosmDesignerChainUnlock(Map<String, Object> requestBody,) async {
-    final response = await createCosmDesignerChainUnlockWithHttpInfo(requestBody,);
+  /// * [CreateCosmDesignerChainUnlockRequest] createCosmDesignerChainUnlockRequest (required):
+  Future<CreateCosmDesignerChainUnlockResponse> createCosmDesignerChainUnlock(CreateCosmDesignerChainUnlockRequest createCosmDesignerChainUnlockRequest,) async {
+    final response = await createCosmDesignerChainUnlockWithHttpInfo(createCosmDesignerChainUnlockRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -140,18 +140,18 @@ class DefaultApi {
   ///
   /// Parameters:
   ///
-  /// * [Map<String, Object>] requestBody (required):
-  Future<Response> createCosmDesignerMaterialiseWithHttpInfo(Map<String, Object> requestBody,) async {
+  /// * [CreateCosmDesignerMaterialiseRequest] createCosmDesignerMaterialiseRequest (required):
+  Future<Response> createCosmDesignerMaterialiseWithHttpInfo(CreateCosmDesignerMaterialiseRequest createCosmDesignerMaterialiseRequest,) async {
     // Verify required params are set.
-    if (requestBody == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: requestBody');
+    if (createCosmDesignerMaterialiseRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCosmDesignerMaterialiseRequest');
     }
 
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/designer/materialise';
 
     // ignore: prefer_final_locals
-    Object postBody = requestBody;
+    Object postBody = createCosmDesignerMaterialiseRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
@@ -177,9 +177,9 @@ class DefaultApi {
   ///
   /// Parameters:
   ///
-  /// * [Map<String, Object>] requestBody (required):
-  Future<CreateCosmDesignerMaterialiseResponse> createCosmDesignerMaterialise(Map<String, Object> requestBody,) async {
-    final response = await createCosmDesignerMaterialiseWithHttpInfo(requestBody,);
+  /// * [CreateCosmDesignerMaterialiseRequest] createCosmDesignerMaterialiseRequest (required):
+  Future<CreateCosmDesignerMaterialiseResponse> createCosmDesignerMaterialise(CreateCosmDesignerMaterialiseRequest createCosmDesignerMaterialiseRequest,) async {
+    final response = await createCosmDesignerMaterialiseWithHttpInfo(createCosmDesignerMaterialiseRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -199,18 +199,18 @@ class DefaultApi {
   ///
   /// Parameters:
   ///
-  /// * [Map<String, Object>] requestBody (required):
-  Future<Response> createCosmDesignerMaterialiseConfirmWithHttpInfo(Map<String, Object> requestBody,) async {
+  /// * [CreateCosmDesignerMaterialiseConfirmRequest] createCosmDesignerMaterialiseConfirmRequest (required):
+  Future<Response> createCosmDesignerMaterialiseConfirmWithHttpInfo(CreateCosmDesignerMaterialiseConfirmRequest createCosmDesignerMaterialiseConfirmRequest,) async {
     // Verify required params are set.
-    if (requestBody == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: requestBody');
+    if (createCosmDesignerMaterialiseConfirmRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCosmDesignerMaterialiseConfirmRequest');
     }
 
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/designer/materialise/confirm';
 
     // ignore: prefer_final_locals
-    Object postBody = requestBody;
+    Object postBody = createCosmDesignerMaterialiseConfirmRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
@@ -236,9 +236,9 @@ class DefaultApi {
   ///
   /// Parameters:
   ///
-  /// * [Map<String, Object>] requestBody (required):
-  Future<CreateCosmDesignerMaterialiseConfirmResponse> createCosmDesignerMaterialiseConfirm(Map<String, Object> requestBody,) async {
-    final response = await createCosmDesignerMaterialiseConfirmWithHttpInfo(requestBody,);
+  /// * [CreateCosmDesignerMaterialiseConfirmRequest] createCosmDesignerMaterialiseConfirmRequest (required):
+  Future<CreateCosmDesignerMaterialiseConfirmResponse> createCosmDesignerMaterialiseConfirm(CreateCosmDesignerMaterialiseConfirmRequest createCosmDesignerMaterialiseConfirmRequest,) async {
+    final response = await createCosmDesignerMaterialiseConfirmWithHttpInfo(createCosmDesignerMaterialiseConfirmRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -258,18 +258,18 @@ class DefaultApi {
   ///
   /// Parameters:
   ///
-  /// * [Map<String, Object>] requestBody (required):
-  Future<Response> createCosmDesignerMaterialiseReleaseWithHttpInfo(Map<String, Object> requestBody,) async {
+  /// * [CreateCosmDesignerMaterialiseReleaseRequest] createCosmDesignerMaterialiseReleaseRequest (required):
+  Future<Response> createCosmDesignerMaterialiseReleaseWithHttpInfo(CreateCosmDesignerMaterialiseReleaseRequest createCosmDesignerMaterialiseReleaseRequest,) async {
     // Verify required params are set.
-    if (requestBody == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: requestBody');
+    if (createCosmDesignerMaterialiseReleaseRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCosmDesignerMaterialiseReleaseRequest');
     }
 
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/designer/materialise/release';
 
     // ignore: prefer_final_locals
-    Object postBody = requestBody;
+    Object postBody = createCosmDesignerMaterialiseReleaseRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
@@ -295,9 +295,9 @@ class DefaultApi {
   ///
   /// Parameters:
   ///
-  /// * [Map<String, Object>] requestBody (required):
-  Future<CreateWorldJobShiftReleaseResponse> createCosmDesignerMaterialiseRelease(Map<String, Object> requestBody,) async {
-    final response = await createCosmDesignerMaterialiseReleaseWithHttpInfo(requestBody,);
+  /// * [CreateCosmDesignerMaterialiseReleaseRequest] createCosmDesignerMaterialiseReleaseRequest (required):
+  Future<CreateWorldJobShiftReleaseResponse> createCosmDesignerMaterialiseRelease(CreateCosmDesignerMaterialiseReleaseRequest createCosmDesignerMaterialiseReleaseRequest,) async {
+    final response = await createCosmDesignerMaterialiseReleaseWithHttpInfo(createCosmDesignerMaterialiseReleaseRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -317,18 +317,18 @@ class DefaultApi {
   ///
   /// Parameters:
   ///
-  /// * [Map<String, Object>] requestBody (required):
-  Future<Response> createCosmDesignerSubmitForReviewWithHttpInfo(Map<String, Object> requestBody,) async {
+  /// * [CreateCosmDesignerChainUnlockRequest] createCosmDesignerChainUnlockRequest (required):
+  Future<Response> createCosmDesignerSubmitForReviewWithHttpInfo(CreateCosmDesignerChainUnlockRequest createCosmDesignerChainUnlockRequest,) async {
     // Verify required params are set.
-    if (requestBody == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: requestBody');
+    if (createCosmDesignerChainUnlockRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCosmDesignerChainUnlockRequest');
     }
 
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/designer/submit-for-review';
 
     // ignore: prefer_final_locals
-    Object postBody = requestBody;
+    Object postBody = createCosmDesignerChainUnlockRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
@@ -354,9 +354,9 @@ class DefaultApi {
   ///
   /// Parameters:
   ///
-  /// * [Map<String, Object>] requestBody (required):
-  Future<CreateCosmDesignerSubmitForReviewResponse> createCosmDesignerSubmitForReview(Map<String, Object> requestBody,) async {
-    final response = await createCosmDesignerSubmitForReviewWithHttpInfo(requestBody,);
+  /// * [CreateCosmDesignerChainUnlockRequest] createCosmDesignerChainUnlockRequest (required):
+  Future<CreateCosmDesignerSubmitForReviewResponse> createCosmDesignerSubmitForReview(CreateCosmDesignerChainUnlockRequest createCosmDesignerChainUnlockRequest,) async {
+    final response = await createCosmDesignerSubmitForReviewWithHttpInfo(createCosmDesignerChainUnlockRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -376,18 +376,18 @@ class DefaultApi {
   ///
   /// Parameters:
   ///
-  /// * [Map<String, Object>] requestBody (required):
-  Future<Response> createCosmDesignerTermWithHttpInfo(Map<String, Object> requestBody,) async {
+  /// * [CreateCosmDesignerTermRequest] createCosmDesignerTermRequest (required):
+  Future<Response> createCosmDesignerTermWithHttpInfo(CreateCosmDesignerTermRequest createCosmDesignerTermRequest,) async {
     // Verify required params are set.
-    if (requestBody == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: requestBody');
+    if (createCosmDesignerTermRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCosmDesignerTermRequest');
     }
 
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/designer/terms';
 
     // ignore: prefer_final_locals
-    Object postBody = requestBody;
+    Object postBody = createCosmDesignerTermRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
@@ -413,9 +413,9 @@ class DefaultApi {
   ///
   /// Parameters:
   ///
-  /// * [Map<String, Object>] requestBody (required):
-  Future<CreateCosmDesignerTermResponse> createCosmDesignerTerm(Map<String, Object> requestBody,) async {
-    final response = await createCosmDesignerTermWithHttpInfo(requestBody,);
+  /// * [CreateCosmDesignerTermRequest] createCosmDesignerTermRequest (required):
+  Future<CreateCosmDesignerTermResponse> createCosmDesignerTerm(CreateCosmDesignerTermRequest createCosmDesignerTermRequest,) async {
+    final response = await createCosmDesignerTermWithHttpInfo(createCosmDesignerTermRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

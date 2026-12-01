@@ -69,10 +69,15 @@ class BuyerAgentApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createBuyerAgentSessionActWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateBuyerAgentSessionActRequest] createBuyerAgentSessionActRequest (required):
+  Future<Response> createBuyerAgentSessionActWithHttpInfo(String id, CreateBuyerAgentSessionActRequest createBuyerAgentSessionActRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createBuyerAgentSessionActRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBuyerAgentSessionActRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -80,14 +85,14 @@ class BuyerAgentApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerAgentSessionActRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -107,8 +112,10 @@ class BuyerAgentApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateBuyerAgentSessionActResponse> createBuyerAgentSessionAct(String id,) async {
-    final response = await createBuyerAgentSessionActWithHttpInfo(id,);
+  ///
+  /// * [CreateBuyerAgentSessionActRequest] createBuyerAgentSessionActRequest (required):
+  Future<CreateBuyerAgentSessionActResponse> createBuyerAgentSessionAct(String id, CreateBuyerAgentSessionActRequest createBuyerAgentSessionActRequest,) async {
+    final response = await createBuyerAgentSessionActWithHttpInfo(id, createBuyerAgentSessionActRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -129,10 +136,15 @@ class BuyerAgentApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createBuyerAgentSessionReactWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateBuyerAgentSessionReactRequest] createBuyerAgentSessionReactRequest (required):
+  Future<Response> createBuyerAgentSessionReactWithHttpInfo(String id, CreateBuyerAgentSessionReactRequest createBuyerAgentSessionReactRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createBuyerAgentSessionReactRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBuyerAgentSessionReactRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -140,14 +152,14 @@ class BuyerAgentApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerAgentSessionReactRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -167,8 +179,10 @@ class BuyerAgentApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<DeleteBuyerAgentSessionResponse> createBuyerAgentSessionReact(String id,) async {
-    final response = await createBuyerAgentSessionReactWithHttpInfo(id,);
+  ///
+  /// * [CreateBuyerAgentSessionReactRequest] createBuyerAgentSessionReactRequest (required):
+  Future<DeleteBuyerAgentSessionResponse> createBuyerAgentSessionReact(String id, CreateBuyerAgentSessionReactRequest createBuyerAgentSessionReactRequest,) async {
+    final response = await createBuyerAgentSessionReactWithHttpInfo(id, createBuyerAgentSessionReactRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -189,10 +203,15 @@ class BuyerAgentApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createBuyerAgentSessionTurnWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateBuyerAgentSessionTurnRequest] createBuyerAgentSessionTurnRequest (required):
+  Future<Response> createBuyerAgentSessionTurnWithHttpInfo(String id, CreateBuyerAgentSessionTurnRequest createBuyerAgentSessionTurnRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createBuyerAgentSessionTurnRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBuyerAgentSessionTurnRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -200,14 +219,14 @@ class BuyerAgentApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerAgentSessionTurnRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -227,8 +246,10 @@ class BuyerAgentApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateBuyerAgentSessionTurnResponse> createBuyerAgentSessionTurn(String id,) async {
-    final response = await createBuyerAgentSessionTurnWithHttpInfo(id,);
+  ///
+  /// * [CreateBuyerAgentSessionTurnRequest] createBuyerAgentSessionTurnRequest (required):
+  Future<CreateBuyerAgentSessionTurnResponse> createBuyerAgentSessionTurn(String id, CreateBuyerAgentSessionTurnRequest createBuyerAgentSessionTurnRequest,) async {
+    final response = await createBuyerAgentSessionTurnWithHttpInfo(id, createBuyerAgentSessionTurnRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

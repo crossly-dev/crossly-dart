@@ -19,19 +19,25 @@ class ToolboxApi {
   /// Publish an asset (place nodes). Scanned (lint, text, credits, uploads) then reviewed. Free by default; paid needs Pro and a verified identity.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createToolboxAssetWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateToolboxAssetRequest] createToolboxAssetRequest:
+  Future<Response> createToolboxAssetWithHttpInfo({ CreateToolboxAssetRequest createToolboxAssetRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/toolbox/assets';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createToolboxAssetRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -47,8 +53,12 @@ class ToolboxApi {
   }
 
   /// Publish an asset (place nodes). Scanned (lint, text, credits, uploads) then reviewed. Free by default; paid needs Pro and a verified identity.
-  Future<ToolboxAssetResponse> createToolboxAsset() async {
-    final response = await createToolboxAssetWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateToolboxAssetRequest] createToolboxAssetRequest:
+  Future<ToolboxAssetResponse> createToolboxAsset({ CreateToolboxAssetRequest createToolboxAssetRequest, }) async {
+    final response = await createToolboxAssetWithHttpInfo( createToolboxAssetRequest: createToolboxAssetRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -189,7 +199,9 @@ class ToolboxApi {
   /// Parameters:
   ///
   /// * [String] assetId (required):
-  Future<Response> createToolboxAssetUseWithHttpInfo(String assetId,) async {
+  ///
+  /// * [CreateToolboxAssetUseRequest] createToolboxAssetUseRequest:
+  Future<Response> createToolboxAssetUseWithHttpInfo(String assetId, { CreateToolboxAssetUseRequest createToolboxAssetUseRequest, }) async {
     // Verify required params are set.
     if (assetId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: assetId');
@@ -200,14 +212,14 @@ class ToolboxApi {
       .replaceAll('{assetId}', assetId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createToolboxAssetUseRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -227,8 +239,10 @@ class ToolboxApi {
   /// Parameters:
   ///
   /// * [String] assetId (required):
-  Future<CreateToolboxAssetUseResponse> createToolboxAssetUse(String assetId,) async {
-    final response = await createToolboxAssetUseWithHttpInfo(assetId,);
+  ///
+  /// * [CreateToolboxAssetUseRequest] createToolboxAssetUseRequest:
+  Future<CreateToolboxAssetUseResponse> createToolboxAssetUse(String assetId, { CreateToolboxAssetUseRequest createToolboxAssetUseRequest, }) async {
+    final response = await createToolboxAssetUseWithHttpInfo(assetId,  createToolboxAssetUseRequest: createToolboxAssetUseRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -249,7 +263,9 @@ class ToolboxApi {
   /// Parameters:
   ///
   /// * [String] assetId (required):
-  Future<Response> createToolboxAssetVersionWithHttpInfo(String assetId,) async {
+  ///
+  /// * [CreateToolboxAssetVersionRequest] createToolboxAssetVersionRequest:
+  Future<Response> createToolboxAssetVersionWithHttpInfo(String assetId, { CreateToolboxAssetVersionRequest createToolboxAssetVersionRequest, }) async {
     // Verify required params are set.
     if (assetId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: assetId');
@@ -260,14 +276,14 @@ class ToolboxApi {
       .replaceAll('{assetId}', assetId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createToolboxAssetVersionRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -287,8 +303,10 @@ class ToolboxApi {
   /// Parameters:
   ///
   /// * [String] assetId (required):
-  Future<ToolboxAssetResponse> createToolboxAssetVersion(String assetId,) async {
-    final response = await createToolboxAssetVersionWithHttpInfo(assetId,);
+  ///
+  /// * [CreateToolboxAssetVersionRequest] createToolboxAssetVersionRequest:
+  Future<ToolboxAssetResponse> createToolboxAssetVersion(String assetId, { CreateToolboxAssetVersionRequest createToolboxAssetVersionRequest, }) async {
+    final response = await createToolboxAssetVersionWithHttpInfo(assetId,  createToolboxAssetVersionRequest: createToolboxAssetVersionRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -309,7 +327,9 @@ class ToolboxApi {
   /// Parameters:
   ///
   /// * [String] purchaseId (required):
-  Future<Response> createToolboxPurchaseRefundWithHttpInfo(String purchaseId,) async {
+  ///
+  /// * [ReasonRequest2] reasonRequest2:
+  Future<Response> createToolboxPurchaseRefundWithHttpInfo(String purchaseId, { ReasonRequest2 reasonRequest2, }) async {
     // Verify required params are set.
     if (purchaseId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: purchaseId');
@@ -320,14 +340,14 @@ class ToolboxApi {
       .replaceAll('{purchaseId}', purchaseId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = reasonRequest2;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -347,8 +367,10 @@ class ToolboxApi {
   /// Parameters:
   ///
   /// * [String] purchaseId (required):
-  Future<CreateWorldMeReceiptRefundResponse> createToolboxPurchaseRefund(String purchaseId,) async {
-    final response = await createToolboxPurchaseRefundWithHttpInfo(purchaseId,);
+  ///
+  /// * [ReasonRequest2] reasonRequest2:
+  Future<CreateWorldMeReceiptRefundResponse> createToolboxPurchaseRefund(String purchaseId, { ReasonRequest2 reasonRequest2, }) async {
+    final response = await createToolboxPurchaseRefundWithHttpInfo(purchaseId,  reasonRequest2: reasonRequest2, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -605,7 +627,25 @@ class ToolboxApi {
   /// Search the Toolbox: models, scripts, sounds, images, packages. Free and paid; `owned` says whether you may insert it now.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listToolboxAssetsWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] q:
+  ///
+  /// * [String] kind:
+  ///
+  /// * [String] price:
+  ///
+  /// * [String] sort:
+  ///
+  /// * [num] minRating:
+  ///
+  /// * [String] cursor:
+  ///
+  /// * [num] limit:
+  Future<Response> listToolboxAssetsWithHttpInfo({ String q, String kind, String price, String sort, num minRating, String cursor, num limit, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/toolbox/assets';
 
@@ -615,6 +655,28 @@ class ToolboxApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (q != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+    }
+    if (kind != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'kind', kind));
+    }
+    if (price != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'price', price));
+    }
+    if (sort != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'sort', sort));
+    }
+    if (minRating != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'minRating', minRating));
+    }
+    if (cursor != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'cursor', cursor));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -633,8 +695,24 @@ class ToolboxApi {
   }
 
   /// Search the Toolbox: models, scripts, sounds, images, packages. Free and paid; `owned` says whether you may insert it now.
-  Future<ListToolboxAssetsResponse> listToolboxAssets() async {
-    final response = await listToolboxAssetsWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] q:
+  ///
+  /// * [String] kind:
+  ///
+  /// * [String] price:
+  ///
+  /// * [String] sort:
+  ///
+  /// * [num] minRating:
+  ///
+  /// * [String] cursor:
+  ///
+  /// * [num] limit:
+  Future<ListToolboxAssetsResponse> listToolboxAssets({ String q, String kind, String price, String sort, num minRating, String cursor, num limit, }) async {
+    final response = await listToolboxAssetsWithHttpInfo( q: q, kind: kind, price: price, sort: sort, minRating: minRating, cursor: cursor, limit: limit, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -743,7 +821,15 @@ class ToolboxApi {
   /// Your Toolbox sales: gross, net, your 80% share after refunds. Never who bought.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listToolboxSalesWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] cursor:
+  ///
+  /// * [num] limit:
+  Future<Response> listToolboxSalesWithHttpInfo({ String cursor, num limit, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/toolbox/sales';
 
@@ -753,6 +839,13 @@ class ToolboxApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (cursor != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'cursor', cursor));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -771,8 +864,14 @@ class ToolboxApi {
   }
 
   /// Your Toolbox sales: gross, net, your 80% share after refunds. Never who bought.
-  Future<ListToolboxSalesResponse> listToolboxSales() async {
-    final response = await listToolboxSalesWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] cursor:
+  ///
+  /// * [num] limit:
+  Future<ListToolboxSalesResponse> listToolboxSales({ String cursor, num limit, }) async {
+    final response = await listToolboxSalesWithHttpInfo( cursor: cursor, limit: limit, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -793,7 +892,9 @@ class ToolboxApi {
   /// Parameters:
   ///
   /// * [String] assetId (required):
-  Future<Response> updateToolboxAssetWithHttpInfo(String assetId,) async {
+  ///
+  /// * [UpdateToolboxAssetRequest] updateToolboxAssetRequest:
+  Future<Response> updateToolboxAssetWithHttpInfo(String assetId, { UpdateToolboxAssetRequest updateToolboxAssetRequest, }) async {
     // Verify required params are set.
     if (assetId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: assetId');
@@ -804,14 +905,14 @@ class ToolboxApi {
       .replaceAll('{assetId}', assetId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateToolboxAssetRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -831,8 +932,10 @@ class ToolboxApi {
   /// Parameters:
   ///
   /// * [String] assetId (required):
-  Future<ToolboxAssetResponse> updateToolboxAsset(String assetId,) async {
-    final response = await updateToolboxAssetWithHttpInfo(assetId,);
+  ///
+  /// * [UpdateToolboxAssetRequest] updateToolboxAssetRequest:
+  Future<ToolboxAssetResponse> updateToolboxAsset(String assetId, { UpdateToolboxAssetRequest updateToolboxAssetRequest, }) async {
+    final response = await updateToolboxAssetWithHttpInfo(assetId,  updateToolboxAssetRequest: updateToolboxAssetRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -853,7 +956,9 @@ class ToolboxApi {
   /// Parameters:
   ///
   /// * [String] assetId (required):
-  Future<Response> updateToolboxAssetRatingMineWithHttpInfo(String assetId,) async {
+  ///
+  /// * [UpdateToolboxAssetRatingMineRequest] updateToolboxAssetRatingMineRequest:
+  Future<Response> updateToolboxAssetRatingMineWithHttpInfo(String assetId, { UpdateToolboxAssetRatingMineRequest updateToolboxAssetRatingMineRequest, }) async {
     // Verify required params are set.
     if (assetId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: assetId');
@@ -864,14 +969,14 @@ class ToolboxApi {
       .replaceAll('{assetId}', assetId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateToolboxAssetRatingMineRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -891,8 +996,10 @@ class ToolboxApi {
   /// Parameters:
   ///
   /// * [String] assetId (required):
-  Future<UpdateToolboxAssetRatingMineResponse> updateToolboxAssetRatingMine(String assetId,) async {
-    final response = await updateToolboxAssetRatingMineWithHttpInfo(assetId,);
+  ///
+  /// * [UpdateToolboxAssetRatingMineRequest] updateToolboxAssetRatingMineRequest:
+  Future<UpdateToolboxAssetRatingMineResponse> updateToolboxAssetRatingMine(String assetId, { UpdateToolboxAssetRatingMineRequest updateToolboxAssetRatingMineRequest, }) async {
+    final response = await updateToolboxAssetRatingMineWithHttpInfo(assetId,  updateToolboxAssetRatingMineRequest: updateToolboxAssetRatingMineRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

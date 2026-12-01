@@ -13,32 +13,32 @@ part of openapi.api;
 class CreateWorldGamePackageCheckResponseDataFits {
   /// Returns a new [CreateWorldGamePackageCheckResponseDataFits] instance.
   CreateWorldGamePackageCheckResponseDataFits({
-    @required this.phone,
     @required this.desktop,
+    @required this.phone,
   });
-
-  bool phone;
 
   bool desktop;
 
+  bool phone;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWorldGamePackageCheckResponseDataFits &&
-     other.phone == phone &&
-     other.desktop == desktop;
+     other.desktop == desktop &&
+     other.phone == phone;
 
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
-    (phone == null ? 0 : phone.hashCode) +
-    (desktop == null ? 0 : desktop.hashCode);
+    (desktop == null ? 0 : desktop.hashCode) +
+    (phone == null ? 0 : phone.hashCode);
 
   @override
-  String toString() => 'CreateWorldGamePackageCheckResponseDataFits[phone=$phone, desktop=$desktop]';
+  String toString() => 'CreateWorldGamePackageCheckResponseDataFits[desktop=$desktop, phone=$phone]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'phone'] = phone;
       json[r'desktop'] = desktop;
+      json[r'phone'] = phone;
     return json;
   }
 
@@ -49,8 +49,8 @@ class CreateWorldGamePackageCheckResponseDataFits {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return CreateWorldGamePackageCheckResponseDataFits(
-        phone: mapValueOfType<bool>(json, r'phone'),
         desktop: mapValueOfType<bool>(json, r'desktop'),
+        phone: mapValueOfType<bool>(json, r'phone'),
       );
     }
     return null;

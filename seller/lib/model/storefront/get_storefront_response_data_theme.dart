@@ -152,18 +152,18 @@ class GetStorefrontResponseDataThemeFontEnum {
   String toJson() => value;
 
   static const system = GetStorefrontResponseDataThemeFontEnum._(r'system');
+  static const rounded = GetStorefrontResponseDataThemeFontEnum._(r'rounded');
   static const display = GetStorefrontResponseDataThemeFontEnum._(r'display');
   static const mono = GetStorefrontResponseDataThemeFontEnum._(r'mono');
   static const serif = GetStorefrontResponseDataThemeFontEnum._(r'serif');
-  static const rounded = GetStorefrontResponseDataThemeFontEnum._(r'rounded');
 
   /// List of all possible values in this [enum][GetStorefrontResponseDataThemeFontEnum].
   static const values = <GetStorefrontResponseDataThemeFontEnum>[
     system,
+    rounded,
     display,
     mono,
     serif,
-    rounded,
   ];
 
   static GetStorefrontResponseDataThemeFontEnum fromJson(dynamic value) =>
@@ -196,10 +196,10 @@ class GetStorefrontResponseDataThemeFontEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'system': return GetStorefrontResponseDataThemeFontEnum.system;
+        case r'rounded': return GetStorefrontResponseDataThemeFontEnum.rounded;
         case r'display': return GetStorefrontResponseDataThemeFontEnum.display;
         case r'mono': return GetStorefrontResponseDataThemeFontEnum.mono;
         case r'serif': return GetStorefrontResponseDataThemeFontEnum.serif;
-        case r'rounded': return GetStorefrontResponseDataThemeFontEnum.rounded;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');
@@ -298,14 +298,14 @@ class GetStorefrontResponseDataThemeButtonStyleEnum {
   String toJson() => value;
 
   static const square = GetStorefrontResponseDataThemeButtonStyleEnum._(r'square');
-  static const rounded = GetStorefrontResponseDataThemeButtonStyleEnum._(r'rounded');
   static const pill = GetStorefrontResponseDataThemeButtonStyleEnum._(r'pill');
+  static const rounded = GetStorefrontResponseDataThemeButtonStyleEnum._(r'rounded');
 
   /// List of all possible values in this [enum][GetStorefrontResponseDataThemeButtonStyleEnum].
   static const values = <GetStorefrontResponseDataThemeButtonStyleEnum>[
     square,
-    rounded,
     pill,
+    rounded,
   ];
 
   static GetStorefrontResponseDataThemeButtonStyleEnum fromJson(dynamic value) =>
@@ -338,8 +338,8 @@ class GetStorefrontResponseDataThemeButtonStyleEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'square': return GetStorefrontResponseDataThemeButtonStyleEnum.square;
-        case r'rounded': return GetStorefrontResponseDataThemeButtonStyleEnum.rounded;
         case r'pill': return GetStorefrontResponseDataThemeButtonStyleEnum.pill;
+        case r'rounded': return GetStorefrontResponseDataThemeButtonStyleEnum.rounded;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

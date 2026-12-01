@@ -76,7 +76,7 @@ class AppsApi {
     return Future<ListAppsItem>.value();
   }
 
-  /// Your OAuth app's revenue-share earnings: summary + ledger. Owner only.
+  /// Your store's OAuth app's revenue-share earnings: summary (with the store they pay out to) + ledger. The app's store owner, or a teammate with apps:read on it.
   ///
   /// Note: This method returns the HTTP [Response].
   ///
@@ -116,7 +116,7 @@ class AppsApi {
     );
   }
 
-  /// Your OAuth app's revenue-share earnings: summary + ledger. Owner only.
+  /// Your store's OAuth app's revenue-share earnings: summary (with the store they pay out to) + ledger. The app's store owner, or a teammate with apps:read on it.
   ///
   /// Parameters:
   ///

@@ -23,23 +23,23 @@ class ListDiscountCodesItemRulesChannelsItem {
 
   String toJson() => value;
 
+  static const rentals = ListDiscountCodesItemRulesChannelsItem._(r'rentals');
+  static const storefront = ListDiscountCodesItemRulesChannelsItem._(r'storefront');
   static const live = ListDiscountCodesItemRulesChannelsItem._(r'live');
   static const marketplace = ListDiscountCodesItemRulesChannelsItem._(r'marketplace');
-  static const storefront = ListDiscountCodesItemRulesChannelsItem._(r'storefront');
-  static const rentals = ListDiscountCodesItemRulesChannelsItem._(r'rentals');
   static const world = ListDiscountCodesItemRulesChannelsItem._(r'world');
-  static const website = ListDiscountCodesItemRulesChannelsItem._(r'website');
   static const pos = ListDiscountCodesItemRulesChannelsItem._(r'pos');
+  static const website = ListDiscountCodesItemRulesChannelsItem._(r'website');
 
   /// List of all possible values in this [enum][ListDiscountCodesItemRulesChannelsItem].
   static const values = <ListDiscountCodesItemRulesChannelsItem>[
+    rentals,
+    storefront,
     live,
     marketplace,
-    storefront,
-    rentals,
     world,
-    website,
     pos,
+    website,
   ];
 
   static ListDiscountCodesItemRulesChannelsItem fromJson(dynamic value) =>
@@ -71,13 +71,13 @@ class ListDiscountCodesItemRulesChannelsItemTypeTransformer {
   ListDiscountCodesItemRulesChannelsItem decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'rentals': return ListDiscountCodesItemRulesChannelsItem.rentals;
+        case r'storefront': return ListDiscountCodesItemRulesChannelsItem.storefront;
         case r'live': return ListDiscountCodesItemRulesChannelsItem.live;
         case r'marketplace': return ListDiscountCodesItemRulesChannelsItem.marketplace;
-        case r'storefront': return ListDiscountCodesItemRulesChannelsItem.storefront;
-        case r'rentals': return ListDiscountCodesItemRulesChannelsItem.rentals;
         case r'world': return ListDiscountCodesItemRulesChannelsItem.world;
-        case r'website': return ListDiscountCodesItemRulesChannelsItem.website;
         case r'pos': return ListDiscountCodesItemRulesChannelsItem.pos;
+        case r'website': return ListDiscountCodesItemRulesChannelsItem.website;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

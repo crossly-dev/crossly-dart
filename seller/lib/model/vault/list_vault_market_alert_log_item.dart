@@ -168,9 +168,10 @@ class ListVaultMarketAlertLogItemKindEnum {
 
   String toJson() => value;
 
+  static const fill = ListVaultMarketAlertLogItemKindEnum._(r'fill');
   static const account = ListVaultMarketAlertLogItemKindEnum._(r'account');
   static const price = ListVaultMarketAlertLogItemKindEnum._(r'price');
-  static const fill = ListVaultMarketAlertLogItemKindEnum._(r'fill');
+  static const follow = ListVaultMarketAlertLogItemKindEnum._(r'follow');
   static const auction = ListVaultMarketAlertLogItemKindEnum._(r'auction');
   static const prediction = ListVaultMarketAlertLogItemKindEnum._(r'prediction');
   static const optionExpiry = ListVaultMarketAlertLogItemKindEnum._(r'option_expiry');
@@ -180,7 +181,6 @@ class ListVaultMarketAlertLogItemKindEnum {
   static const marketOpen = ListVaultMarketAlertLogItemKindEnum._(r'market_open');
   static const receiptToken = ListVaultMarketAlertLogItemKindEnum._(r'receipt_token');
   static const setGoal = ListVaultMarketAlertLogItemKindEnum._(r'set_goal');
-  static const follow = ListVaultMarketAlertLogItemKindEnum._(r'follow');
   static const shareOffering = ListVaultMarketAlertLogItemKindEnum._(r'share_offering');
   static const shareVote = ListVaultMarketAlertLogItemKindEnum._(r'share_vote');
   static const optionSettlement = ListVaultMarketAlertLogItemKindEnum._(r'option_settlement');
@@ -188,9 +188,10 @@ class ListVaultMarketAlertLogItemKindEnum {
 
   /// List of all possible values in this [enum][ListVaultMarketAlertLogItemKindEnum].
   static const values = <ListVaultMarketAlertLogItemKindEnum>[
+    fill,
     account,
     price,
-    fill,
+    follow,
     auction,
     prediction,
     optionExpiry,
@@ -200,7 +201,6 @@ class ListVaultMarketAlertLogItemKindEnum {
     marketOpen,
     receiptToken,
     setGoal,
-    follow,
     shareOffering,
     shareVote,
     optionSettlement,
@@ -236,9 +236,10 @@ class ListVaultMarketAlertLogItemKindEnumTypeTransformer {
   ListVaultMarketAlertLogItemKindEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'fill': return ListVaultMarketAlertLogItemKindEnum.fill;
         case r'account': return ListVaultMarketAlertLogItemKindEnum.account;
         case r'price': return ListVaultMarketAlertLogItemKindEnum.price;
-        case r'fill': return ListVaultMarketAlertLogItemKindEnum.fill;
+        case r'follow': return ListVaultMarketAlertLogItemKindEnum.follow;
         case r'auction': return ListVaultMarketAlertLogItemKindEnum.auction;
         case r'prediction': return ListVaultMarketAlertLogItemKindEnum.prediction;
         case r'option_expiry': return ListVaultMarketAlertLogItemKindEnum.optionExpiry;
@@ -248,7 +249,6 @@ class ListVaultMarketAlertLogItemKindEnumTypeTransformer {
         case r'market_open': return ListVaultMarketAlertLogItemKindEnum.marketOpen;
         case r'receipt_token': return ListVaultMarketAlertLogItemKindEnum.receiptToken;
         case r'set_goal': return ListVaultMarketAlertLogItemKindEnum.setGoal;
-        case r'follow': return ListVaultMarketAlertLogItemKindEnum.follow;
         case r'share_offering': return ListVaultMarketAlertLogItemKindEnum.shareOffering;
         case r'share_vote': return ListVaultMarketAlertLogItemKindEnum.shareVote;
         case r'option_settlement': return ListVaultMarketAlertLogItemKindEnum.optionSettlement;

@@ -50,6 +50,7 @@ class GetRentalSettingResponseDataDefaults {
     this.photosOut,
     this.photosArrival,
     this.photosReturn,
+    this.photosBack,
     this.checklist,
     this.extensions,
     this.buyout,
@@ -146,6 +147,8 @@ class GetRentalSettingResponseDataDefaults {
 
   bool photosReturn;
 
+  GetRentalSettingResponseDataDefaultsPhotosBack photosBack;
+
   /// A checklist the seller ticks at inspection (e.g. \"lens cap\", \"strap\").
   List<String> checklist;
 
@@ -198,6 +201,7 @@ class GetRentalSettingResponseDataDefaults {
      other.photosOut == photosOut &&
      other.photosArrival == photosArrival &&
      other.photosReturn == photosReturn &&
+     other.photosBack == photosBack &&
      other.checklist == checklist &&
      other.extensions == extensions &&
      other.buyout == buyout &&
@@ -245,6 +249,7 @@ class GetRentalSettingResponseDataDefaults {
     (photosOut == null ? 0 : photosOut.hashCode) +
     (photosArrival == null ? 0 : photosArrival.hashCode) +
     (photosReturn == null ? 0 : photosReturn.hashCode) +
+    (photosBack == null ? 0 : photosBack.hashCode) +
     (checklist == null ? 0 : checklist.hashCode) +
     (extensions == null ? 0 : extensions.hashCode) +
     (buyout == null ? 0 : buyout.hashCode) +
@@ -253,7 +258,7 @@ class GetRentalSettingResponseDataDefaults {
     (returnPolicy == null ? 0 : returnPolicy.hashCode);
 
   @override
-  String toString() => 'GetRentalSettingResponseDataDefaults[mode=$mode, dailyCents=$dailyCents, weeklyCents=$weeklyCents, monthlyCents=$monthlyCents, weekendCents=$weekendCents, minDays=$minDays, maxDays=$maxDays, lengthDiscounts=$lengthDiscounts, seasonal=$seasonal, lastMinute=$lastMinute, earlyReturn=$earlyReturn, deposit=$deposit, depositWaiveLoyaltyTierId=$depositWaiveLoyaltyTierId, depositWaiveRepeatRenters=$depositWaiveRepeatRenters, damageWaiver=$damageWaiver, cleaningFeeCents=$cleaningFeeCents, lateFeePerDayCents=$lateFeePerDayCents, lateGraceHours=$lateGraceHours, lostItemCents=$lostItemCents, quantity=$quantity, bufferBeforeDays=$bufferBeforeDays, bufferAfterDays=$bufferAfterDays, blackouts=$blackouts, leadDays=$leadDays, advanceDays=$advanceDays, startDays=$startDays, shipping=$shipping, pickup=$pickup, shippingPaidBy=$shippingPaidBy, insurance=$insurance, minRenterRating=$minRenterRating, newRenterMaxConcurrent=$newRenterMaxConcurrent, approval=$approval, loyaltyTierOnlyId=$loyaltyTierOnlyId, photosOut=$photosOut, photosArrival=$photosArrival, photosReturn=$photosReturn, checklist=$checklist, extensions=$extensions, buyout=$buyout, cancellation=$cancellation, lateEscalation=$lateEscalation, returnPolicy=$returnPolicy]';
+  String toString() => 'GetRentalSettingResponseDataDefaults[mode=$mode, dailyCents=$dailyCents, weeklyCents=$weeklyCents, monthlyCents=$monthlyCents, weekendCents=$weekendCents, minDays=$minDays, maxDays=$maxDays, lengthDiscounts=$lengthDiscounts, seasonal=$seasonal, lastMinute=$lastMinute, earlyReturn=$earlyReturn, deposit=$deposit, depositWaiveLoyaltyTierId=$depositWaiveLoyaltyTierId, depositWaiveRepeatRenters=$depositWaiveRepeatRenters, damageWaiver=$damageWaiver, cleaningFeeCents=$cleaningFeeCents, lateFeePerDayCents=$lateFeePerDayCents, lateGraceHours=$lateGraceHours, lostItemCents=$lostItemCents, quantity=$quantity, bufferBeforeDays=$bufferBeforeDays, bufferAfterDays=$bufferAfterDays, blackouts=$blackouts, leadDays=$leadDays, advanceDays=$advanceDays, startDays=$startDays, shipping=$shipping, pickup=$pickup, shippingPaidBy=$shippingPaidBy, insurance=$insurance, minRenterRating=$minRenterRating, newRenterMaxConcurrent=$newRenterMaxConcurrent, approval=$approval, loyaltyTierOnlyId=$loyaltyTierOnlyId, photosOut=$photosOut, photosArrival=$photosArrival, photosReturn=$photosReturn, photosBack=$photosBack, checklist=$checklist, extensions=$extensions, buyout=$buyout, cancellation=$cancellation, lateEscalation=$lateEscalation, returnPolicy=$returnPolicy]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -368,6 +373,9 @@ class GetRentalSettingResponseDataDefaults {
     if (photosReturn != null) {
       json[r'photosReturn'] = photosReturn;
     }
+    if (photosBack != null) {
+      json[r'photosBack'] = photosBack;
+    }
     if (checklist != null) {
       json[r'checklist'] = checklist;
     }
@@ -469,6 +477,7 @@ class GetRentalSettingResponseDataDefaults {
         photosOut: GetRentalSettingResponseDataDefaultsPhotosOut.fromJson(json[r'photosOut']),
         photosArrival: mapValueOfType<bool>(json, r'photosArrival'),
         photosReturn: mapValueOfType<bool>(json, r'photosReturn'),
+        photosBack: GetRentalSettingResponseDataDefaultsPhotosBack.fromJson(json[r'photosBack']),
         checklist: json[r'checklist'] is List
           ? (json[r'checklist'] as List).cast<String>()
           : null,
@@ -732,13 +741,13 @@ class GetRentalSettingResponseDataDefaultsApprovalEnum {
 
   String toJson() => value;
 
-  static const approval = GetRentalSettingResponseDataDefaultsApprovalEnum._(r'approval');
   static const instant = GetRentalSettingResponseDataDefaultsApprovalEnum._(r'instant');
+  static const approval = GetRentalSettingResponseDataDefaultsApprovalEnum._(r'approval');
 
   /// List of all possible values in this [enum][GetRentalSettingResponseDataDefaultsApprovalEnum].
   static const values = <GetRentalSettingResponseDataDefaultsApprovalEnum>[
-    approval,
     instant,
+    approval,
   ];
 
   static GetRentalSettingResponseDataDefaultsApprovalEnum fromJson(dynamic value) =>
@@ -770,8 +779,8 @@ class GetRentalSettingResponseDataDefaultsApprovalEnumTypeTransformer {
   GetRentalSettingResponseDataDefaultsApprovalEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'approval': return GetRentalSettingResponseDataDefaultsApprovalEnum.approval;
         case r'instant': return GetRentalSettingResponseDataDefaultsApprovalEnum.instant;
+        case r'approval': return GetRentalSettingResponseDataDefaultsApprovalEnum.approval;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

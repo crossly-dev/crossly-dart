@@ -28,7 +28,7 @@ class GetAnalyticProgramResponseData {
 
   String label;
 
-  FromTo2 range;
+  CreateListingTagRenameRequest range;
 
   List<GetAnalyticProgramResponseDataKpis> kpis;
 
@@ -99,7 +99,7 @@ class GetAnalyticProgramResponseData {
       return GetAnalyticProgramResponseData(
         program: GetAnalyticProgramResponseDataProgramEnum.fromJson(json[r'program']),
         label: mapValueOfType<String>(json, r'label'),
-        range: FromTo2.fromJson(json[r'range']),
+        range: CreateListingTagRenameRequest.fromJson(json[r'range']),
         kpis: GetAnalyticProgramResponseDataKpis.listFromJson(json[r'kpis']),
         trend: GetAnalyticProgramResponseDataTrend.fromJson(json[r'trend']),
         breakdown: GetAnalyticProgramResponseDataBreakdown.fromJson(json[r'breakdown']),
@@ -159,12 +159,14 @@ class GetAnalyticProgramResponseDataProgramEnum {
 
   String toJson() => value;
 
+  static const vault = GetAnalyticProgramResponseDataProgramEnum._(r'vault');
+  static const rentals = GetAnalyticProgramResponseDataProgramEnum._(r'rentals');
+  static const live = GetAnalyticProgramResponseDataProgramEnum._(r'live');
   static const worlds = GetAnalyticProgramResponseDataProgramEnum._(r'worlds');
+  static const marketing = GetAnalyticProgramResponseDataProgramEnum._(r'marketing');
   static const wholesale = GetAnalyticProgramResponseDataProgramEnum._(r'wholesale');
   static const ads = GetAnalyticProgramResponseDataProgramEnum._(r'ads');
-  static const rentals = GetAnalyticProgramResponseDataProgramEnum._(r'rentals');
   static const funding = GetAnalyticProgramResponseDataProgramEnum._(r'funding');
-  static const vault = GetAnalyticProgramResponseDataProgramEnum._(r'vault');
   static const discounts = GetAnalyticProgramResponseDataProgramEnum._(r'discounts');
   static const branding = GetAnalyticProgramResponseDataProgramEnum._(r'branding');
   static const drops = GetAnalyticProgramResponseDataProgramEnum._(r'drops');
@@ -176,12 +178,14 @@ class GetAnalyticProgramResponseDataProgramEnum {
 
   /// List of all possible values in this [enum][GetAnalyticProgramResponseDataProgramEnum].
   static const values = <GetAnalyticProgramResponseDataProgramEnum>[
+    vault,
+    rentals,
+    live,
     worlds,
+    marketing,
     wholesale,
     ads,
-    rentals,
     funding,
-    vault,
     discounts,
     branding,
     drops,
@@ -221,12 +225,14 @@ class GetAnalyticProgramResponseDataProgramEnumTypeTransformer {
   GetAnalyticProgramResponseDataProgramEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'vault': return GetAnalyticProgramResponseDataProgramEnum.vault;
+        case r'rentals': return GetAnalyticProgramResponseDataProgramEnum.rentals;
+        case r'live': return GetAnalyticProgramResponseDataProgramEnum.live;
         case r'worlds': return GetAnalyticProgramResponseDataProgramEnum.worlds;
+        case r'marketing': return GetAnalyticProgramResponseDataProgramEnum.marketing;
         case r'wholesale': return GetAnalyticProgramResponseDataProgramEnum.wholesale;
         case r'ads': return GetAnalyticProgramResponseDataProgramEnum.ads;
-        case r'rentals': return GetAnalyticProgramResponseDataProgramEnum.rentals;
         case r'funding': return GetAnalyticProgramResponseDataProgramEnum.funding;
-        case r'vault': return GetAnalyticProgramResponseDataProgramEnum.vault;
         case r'discounts': return GetAnalyticProgramResponseDataProgramEnum.discounts;
         case r'branding': return GetAnalyticProgramResponseDataProgramEnum.branding;
         case r'drops': return GetAnalyticProgramResponseDataProgramEnum.drops;

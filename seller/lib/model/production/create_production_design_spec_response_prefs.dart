@@ -16,8 +16,8 @@ class CreateProductionDesignSpecResponsePrefs {
     @required this.id,
     @required this.createdAt,
     @required this.updatedAt,
-    @required this.cosmeticId,
     @required this.merchantId,
+    @required this.cosmeticId,
     @required this.creatorSubjectId,
     this.spec,
     @required this.physicalOptOut,
@@ -31,9 +31,9 @@ class CreateProductionDesignSpecResponsePrefs {
 
   DateTime updatedAt;
 
-  String cosmeticId;
-
   String merchantId;
+
+  String cosmeticId;
 
   String creatorSubjectId;
 
@@ -50,8 +50,8 @@ class CreateProductionDesignSpecResponsePrefs {
      other.id == id &&
      other.createdAt == createdAt &&
      other.updatedAt == updatedAt &&
-     other.cosmeticId == cosmeticId &&
      other.merchantId == merchantId &&
+     other.cosmeticId == cosmeticId &&
      other.creatorSubjectId == creatorSubjectId &&
      other.spec == spec &&
      other.physicalOptOut == physicalOptOut &&
@@ -64,8 +64,8 @@ class CreateProductionDesignSpecResponsePrefs {
     (id == null ? 0 : id.hashCode) +
     (createdAt == null ? 0 : createdAt.hashCode) +
     (updatedAt == null ? 0 : updatedAt.hashCode) +
-    (cosmeticId == null ? 0 : cosmeticId.hashCode) +
     (merchantId == null ? 0 : merchantId.hashCode) +
+    (cosmeticId == null ? 0 : cosmeticId.hashCode) +
     (creatorSubjectId == null ? 0 : creatorSubjectId.hashCode) +
     (spec == null ? 0 : spec.hashCode) +
     (physicalOptOut == null ? 0 : physicalOptOut.hashCode) +
@@ -73,15 +73,15 @@ class CreateProductionDesignSpecResponsePrefs {
     (physicalLineAt == null ? 0 : physicalLineAt.hashCode);
 
   @override
-  String toString() => 'CreateProductionDesignSpecResponsePrefs[id=$id, createdAt=$createdAt, updatedAt=$updatedAt, cosmeticId=$cosmeticId, merchantId=$merchantId, creatorSubjectId=$creatorSubjectId, spec=$spec, physicalOptOut=$physicalOptOut, brief=$brief, physicalLineAt=$physicalLineAt]';
+  String toString() => 'CreateProductionDesignSpecResponsePrefs[id=$id, createdAt=$createdAt, updatedAt=$updatedAt, merchantId=$merchantId, cosmeticId=$cosmeticId, creatorSubjectId=$creatorSubjectId, spec=$spec, physicalOptOut=$physicalOptOut, brief=$brief, physicalLineAt=$physicalLineAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'id'] = id;
       json[r'createdAt'] = createdAt.toUtc().toIso8601String();
       json[r'updatedAt'] = updatedAt.toUtc().toIso8601String();
-      json[r'cosmeticId'] = cosmeticId;
       json[r'merchantId'] = merchantId;
+      json[r'cosmeticId'] = cosmeticId;
       json[r'creatorSubjectId'] = creatorSubjectId;
     if (spec != null) {
       json[r'spec'] = spec;
@@ -106,8 +106,8 @@ class CreateProductionDesignSpecResponsePrefs {
         id: mapValueOfType<String>(json, r'id'),
         createdAt: mapDateTime(json, r'createdAt', ''),
         updatedAt: mapDateTime(json, r'updatedAt', ''),
-        cosmeticId: mapValueOfType<String>(json, r'cosmeticId'),
         merchantId: mapValueOfType<String>(json, r'merchantId'),
+        cosmeticId: mapValueOfType<String>(json, r'cosmeticId'),
         creatorSubjectId: mapValueOfType<String>(json, r'creatorSubjectId'),
         spec: CreateProductionDesignSpecResponsePrefsSpec.fromJson(json[r'spec']),
         physicalOptOut: mapValueOfType<bool>(json, r'physicalOptOut'),

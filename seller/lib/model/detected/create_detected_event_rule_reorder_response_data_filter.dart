@@ -19,6 +19,7 @@ class CreateDetectedEventRuleReorderResponseDataFilter {
     this.apps,
     this.tags,
     this.itemIds,
+    this.storefronts,
   });
 
   List<CreateDetectedEventRuleReorderResponseDataFilterKindsItem> kinds;
@@ -33,6 +34,9 @@ class CreateDetectedEventRuleReorderResponseDataFilter {
 
   List<String> itemIds;
 
+  /// The stores this rule applies in (storefront ids); unset = every store of the account. \"Copy to other stores…\" writes a copy limited to each target store (api-sale detected-events/copy-rule.ts).
+  List<String> storefronts;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateDetectedEventRuleReorderResponseDataFilter &&
      other.kinds == kinds &&
@@ -40,7 +44,8 @@ class CreateDetectedEventRuleReorderResponseDataFilter {
      other.accounts == accounts &&
      other.apps == apps &&
      other.tags == tags &&
-     other.itemIds == itemIds;
+     other.itemIds == itemIds &&
+     other.storefronts == storefronts;
 
   @override
   int get hashCode =>
@@ -50,10 +55,11 @@ class CreateDetectedEventRuleReorderResponseDataFilter {
     (accounts == null ? 0 : accounts.hashCode) +
     (apps == null ? 0 : apps.hashCode) +
     (tags == null ? 0 : tags.hashCode) +
-    (itemIds == null ? 0 : itemIds.hashCode);
+    (itemIds == null ? 0 : itemIds.hashCode) +
+    (storefronts == null ? 0 : storefronts.hashCode);
 
   @override
-  String toString() => 'CreateDetectedEventRuleReorderResponseDataFilter[kinds=$kinds, platforms=$platforms, accounts=$accounts, apps=$apps, tags=$tags, itemIds=$itemIds]';
+  String toString() => 'CreateDetectedEventRuleReorderResponseDataFilter[kinds=$kinds, platforms=$platforms, accounts=$accounts, apps=$apps, tags=$tags, itemIds=$itemIds, storefronts=$storefronts]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -72,6 +78,9 @@ class CreateDetectedEventRuleReorderResponseDataFilter {
     }
     if (itemIds != null) {
       json[r'itemIds'] = itemIds;
+    }
+    if (storefronts != null) {
+      json[r'storefronts'] = storefronts;
     }
     return json;
   }
@@ -98,6 +107,9 @@ class CreateDetectedEventRuleReorderResponseDataFilter {
           : null,
         itemIds: json[r'itemIds'] is List
           ? (json[r'itemIds'] as List).cast<String>()
+          : null,
+        storefronts: json[r'storefronts'] is List
+          ? (json[r'storefronts'] as List).cast<String>()
           : null,
       );
     }

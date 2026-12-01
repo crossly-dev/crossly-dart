@@ -40,7 +40,7 @@ class CreateListingBulkResponseData {
 
   List<Object> warnings;
 
-  CreateListingBulkResponseDataError error;
+  CreateListingBulkDuplicateResponseResultsError error;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateListingBulkResponseData &&
@@ -115,7 +115,7 @@ class CreateListingBulkResponseData {
         jobs: json[r'jobs'] is List ? (json[r'jobs'] as List).cast<Object>() : const [],
         skipped: json[r'skipped'] is List ? (json[r'skipped'] as List).cast<Object>() : const [],
         warnings: json[r'warnings'] is List ? (json[r'warnings'] as List).cast<Object>() : const [],
-        error: CreateListingBulkResponseDataError.fromJson(json[r'error']),
+        error: CreateListingBulkDuplicateResponseResultsError.fromJson(json[r'error']),
       );
     }
     return null;

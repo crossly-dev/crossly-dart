@@ -18,6 +18,7 @@ class GetAnalyticMarketplaceResponseData {
     this.headToHead,
     @required this.health,
     this.insights = const [],
+    this.returnReasons = const [],
   });
 
   GetAnalyticInventoryResponseDataPeriod period;
@@ -30,13 +31,17 @@ class GetAnalyticMarketplaceResponseData {
 
   List<GetAnalyticMarketplaceResponseDataInsights> insights;
 
+  /// Why things came back: the period's returns (returns_records by requested_at, the same rows the returnRate reads) grouped by their order's platform, the sold listing's main category and the return's reason, most returns first (top 50). A marketplace-reported return carries the platform's reason in words (api-orders returns/platform-return.ts); a return with none is `reason: null`.
+  List<GetAnalyticMarketplaceResponseDataReturnReasons> returnReasons;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetAnalyticMarketplaceResponseData &&
      other.period == period &&
      other.rows == rows &&
      other.headToHead == headToHead &&
      other.health == health &&
-     other.insights == insights;
+     other.insights == insights &&
+     other.returnReasons == returnReasons;
 
   @override
   int get hashCode =>
@@ -45,10 +50,11 @@ class GetAnalyticMarketplaceResponseData {
     (rows == null ? 0 : rows.hashCode) +
     (headToHead == null ? 0 : headToHead.hashCode) +
     (health == null ? 0 : health.hashCode) +
-    (insights == null ? 0 : insights.hashCode);
+    (insights == null ? 0 : insights.hashCode) +
+    (returnReasons == null ? 0 : returnReasons.hashCode);
 
   @override
-  String toString() => 'GetAnalyticMarketplaceResponseData[period=$period, rows=$rows, headToHead=$headToHead, health=$health, insights=$insights]';
+  String toString() => 'GetAnalyticMarketplaceResponseData[period=$period, rows=$rows, headToHead=$headToHead, health=$health, insights=$insights, returnReasons=$returnReasons]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -59,6 +65,7 @@ class GetAnalyticMarketplaceResponseData {
     }
       json[r'health'] = health;
       json[r'insights'] = insights;
+      json[r'returnReasons'] = returnReasons;
     return json;
   }
 
@@ -74,6 +81,7 @@ class GetAnalyticMarketplaceResponseData {
         headToHead: GetAnalyticMarketplaceResponseDataHeadToHead.fromJson(json[r'headToHead']),
         health: GetAnalyticInventoryResponseDataHealth.fromJson(json[r'health']),
         insights: GetAnalyticMarketplaceResponseDataInsights.listFromJson(json[r'insights']),
+        returnReasons: GetAnalyticMarketplaceResponseDataReturnReasons.listFromJson(json[r'returnReasons']),
       );
     }
     return null;

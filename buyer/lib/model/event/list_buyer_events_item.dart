@@ -167,14 +167,14 @@ class ListBuyerEventsItemPhaseEnum {
   String toJson() => value;
 
   static const live = ListBuyerEventsItemPhaseEnum._(r'live');
-  static const ended = ListBuyerEventsItemPhaseEnum._(r'ended');
   static const upcoming = ListBuyerEventsItemPhaseEnum._(r'upcoming');
+  static const ended = ListBuyerEventsItemPhaseEnum._(r'ended');
 
   /// List of all possible values in this [enum][ListBuyerEventsItemPhaseEnum].
   static const values = <ListBuyerEventsItemPhaseEnum>[
     live,
-    ended,
     upcoming,
+    ended,
   ];
 
   static ListBuyerEventsItemPhaseEnum fromJson(dynamic value) =>
@@ -207,8 +207,8 @@ class ListBuyerEventsItemPhaseEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'live': return ListBuyerEventsItemPhaseEnum.live;
-        case r'ended': return ListBuyerEventsItemPhaseEnum.ended;
         case r'upcoming': return ListBuyerEventsItemPhaseEnum.upcoming;
+        case r'ended': return ListBuyerEventsItemPhaseEnum.ended;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

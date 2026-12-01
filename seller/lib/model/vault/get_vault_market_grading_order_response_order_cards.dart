@@ -203,13 +203,13 @@ class GetVaultMarketGradingOrderResponseOrderCardsSource_Enum {
 
   String toJson() => value;
 
-  static const inventory = GetVaultMarketGradingOrderResponseOrderCardsSource_Enum._(r'inventory');
   static const vault = GetVaultMarketGradingOrderResponseOrderCardsSource_Enum._(r'vault');
+  static const inventory = GetVaultMarketGradingOrderResponseOrderCardsSource_Enum._(r'inventory');
 
   /// List of all possible values in this [enum][GetVaultMarketGradingOrderResponseOrderCardsSource_Enum].
   static const values = <GetVaultMarketGradingOrderResponseOrderCardsSource_Enum>[
-    inventory,
     vault,
+    inventory,
   ];
 
   static GetVaultMarketGradingOrderResponseOrderCardsSource_Enum fromJson(dynamic value) =>
@@ -241,8 +241,8 @@ class GetVaultMarketGradingOrderResponseOrderCardsSource_EnumTypeTransformer {
   GetVaultMarketGradingOrderResponseOrderCardsSource_Enum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'inventory': return GetVaultMarketGradingOrderResponseOrderCardsSource_Enum.inventory;
         case r'vault': return GetVaultMarketGradingOrderResponseOrderCardsSource_Enum.vault;
+        case r'inventory': return GetVaultMarketGradingOrderResponseOrderCardsSource_Enum.inventory;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

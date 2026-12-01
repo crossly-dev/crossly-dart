@@ -23,23 +23,23 @@ class ListDiscountHoldersItemChannelsItem {
 
   String toJson() => value;
 
+  static const rentals = ListDiscountHoldersItemChannelsItem._(r'rentals');
+  static const storefront = ListDiscountHoldersItemChannelsItem._(r'storefront');
   static const live = ListDiscountHoldersItemChannelsItem._(r'live');
   static const marketplace = ListDiscountHoldersItemChannelsItem._(r'marketplace');
-  static const storefront = ListDiscountHoldersItemChannelsItem._(r'storefront');
-  static const rentals = ListDiscountHoldersItemChannelsItem._(r'rentals');
   static const world = ListDiscountHoldersItemChannelsItem._(r'world');
-  static const website = ListDiscountHoldersItemChannelsItem._(r'website');
   static const pos = ListDiscountHoldersItemChannelsItem._(r'pos');
+  static const website = ListDiscountHoldersItemChannelsItem._(r'website');
 
   /// List of all possible values in this [enum][ListDiscountHoldersItemChannelsItem].
   static const values = <ListDiscountHoldersItemChannelsItem>[
+    rentals,
+    storefront,
     live,
     marketplace,
-    storefront,
-    rentals,
     world,
-    website,
     pos,
+    website,
   ];
 
   static ListDiscountHoldersItemChannelsItem fromJson(dynamic value) =>
@@ -71,13 +71,13 @@ class ListDiscountHoldersItemChannelsItemTypeTransformer {
   ListDiscountHoldersItemChannelsItem decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'rentals': return ListDiscountHoldersItemChannelsItem.rentals;
+        case r'storefront': return ListDiscountHoldersItemChannelsItem.storefront;
         case r'live': return ListDiscountHoldersItemChannelsItem.live;
         case r'marketplace': return ListDiscountHoldersItemChannelsItem.marketplace;
-        case r'storefront': return ListDiscountHoldersItemChannelsItem.storefront;
-        case r'rentals': return ListDiscountHoldersItemChannelsItem.rentals;
         case r'world': return ListDiscountHoldersItemChannelsItem.world;
-        case r'website': return ListDiscountHoldersItemChannelsItem.website;
         case r'pos': return ListDiscountHoldersItemChannelsItem.pos;
+        case r'website': return ListDiscountHoldersItemChannelsItem.website;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

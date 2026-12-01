@@ -102,20 +102,20 @@ class GetWorldHomePlaceableResponseDataItemsRefKindEnum {
 
   String toJson() => value;
 
-  static const inventory = GetWorldHomePlaceableResponseDataItemsRefKindEnum._(r'inventory');
   static const vault = GetWorldHomePlaceableResponseDataItemsRefKindEnum._(r'vault');
-  static const portal = GetWorldHomePlaceableResponseDataItemsRefKindEnum._(r'portal');
   static const token = GetWorldHomePlaceableResponseDataItemsRefKindEnum._(r'token');
+  static const inventory = GetWorldHomePlaceableResponseDataItemsRefKindEnum._(r'inventory');
+  static const portal = GetWorldHomePlaceableResponseDataItemsRefKindEnum._(r'portal');
   static const purchase = GetWorldHomePlaceableResponseDataItemsRefKindEnum._(r'purchase');
   static const nft = GetWorldHomePlaceableResponseDataItemsRefKindEnum._(r'nft');
   static const portfolio = GetWorldHomePlaceableResponseDataItemsRefKindEnum._(r'portfolio');
 
   /// List of all possible values in this [enum][GetWorldHomePlaceableResponseDataItemsRefKindEnum].
   static const values = <GetWorldHomePlaceableResponseDataItemsRefKindEnum>[
-    inventory,
     vault,
-    portal,
     token,
+    inventory,
+    portal,
     purchase,
     nft,
     portfolio,
@@ -150,10 +150,10 @@ class GetWorldHomePlaceableResponseDataItemsRefKindEnumTypeTransformer {
   GetWorldHomePlaceableResponseDataItemsRefKindEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'inventory': return GetWorldHomePlaceableResponseDataItemsRefKindEnum.inventory;
         case r'vault': return GetWorldHomePlaceableResponseDataItemsRefKindEnum.vault;
-        case r'portal': return GetWorldHomePlaceableResponseDataItemsRefKindEnum.portal;
         case r'token': return GetWorldHomePlaceableResponseDataItemsRefKindEnum.token;
+        case r'inventory': return GetWorldHomePlaceableResponseDataItemsRefKindEnum.inventory;
+        case r'portal': return GetWorldHomePlaceableResponseDataItemsRefKindEnum.portal;
         case r'purchase': return GetWorldHomePlaceableResponseDataItemsRefKindEnum.purchase;
         case r'nft': return GetWorldHomePlaceableResponseDataItemsRefKindEnum.nft;
         case r'portfolio': return GetWorldHomePlaceableResponseDataItemsRefKindEnum.portfolio;

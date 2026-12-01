@@ -9,6 +9,7 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**createApprovalDecide**](WorkflowsApi.md#createapprovaldecide) | **POST** /v1/approvals/{kind}/{id}/decide | Approve or reject one item of the Waiting-for-you queue (GET /v1/approvals): a workflow approval resumes its run, a reprice proposal applies or is skipped, a detected-event ask is confirmed or dismissed. 409 when it was already decided.
 [**createWorkflow**](WorkflowsApi.md#createworkflow) | **POST** /v1/workflows | Create a workflow: from blank ({ name, graph? }), from a template ({ from: \"template\", templateId, setup?, activate? }) or from an export document ({ from: \"import\", document }). New workflows start paused; activate one with POST /v1/workflows/{id}/activate. Returns the workflow and its validation issues.
 [**createWorkflowActivate**](WorkflowsApi.md#createworkflowactivate) | **POST** /v1/workflows/{id}/activate | Activate a workflow: its triggers start firing. A graph with blocking issues is refused (422, details.issues).
 [**createWorkflowApprovalDecide**](WorkflowsApi.md#createworkflowapprovaldecide) | **POST** /v1/workflow-approvals/{id}/decide | Approve or reject a pending flow.approval request: the waiting run resumes down the approved or rejected port. 409 when it was already decided (another device, Telegram, or the timeout).
@@ -16,6 +17,7 @@ Method | HTTP request | Description
 [**createWorkflowChainRunNow**](WorkflowsApi.md#createworkflowchainrunnow) | **POST** /v1/workflow-chains/{id}/run-now | Enqueue an ad-hoc run of a workflow chain.
 [**createWorkflowChainToggle**](WorkflowsApi.md#createworkflowchaintoggle) | **POST** /v1/workflow-chains/{id}/toggle | Flip a workflow chain between active and inactive.
 [**createWorkflowDeactivate**](WorkflowsApi.md#createworkflowdeactivate) | **POST** /v1/workflows/{id}/deactivate | Pause a workflow: its triggers stop firing. Runs already started finish.
+[**createWorkflowDraftFromPrompt**](WorkflowsApi.md#createworkflowdraftfromprompt) | **POST** /v1/workflows/draft-from-prompt | Draft a workflow from a plain-language description (\"every Monday drop 10% on Poshmark items listed 60+ days, never below cost + $5\"), on the store's AI provider (Settings › Integrations, \"Describe an automation\"). Returns a validated graph, a plain summary of each step, the validation issues and what could not be expressed. Saves nothing and never activates: create it with POST /v1/workflows.
 [**createWorkflowDuplicate**](WorkflowsApi.md#createworkflowduplicate) | **POST** /v1/workflows/{id}/duplicate | Copy a workflow (graph, description, tags) into a new paused workflow.
 [**createWorkflowExpressionPreview**](WorkflowsApi.md#createworkflowexpressionpreview) | **POST** /v1/workflows/expressions/preview | Resolve one param value (\"{{ $json.priceCents * 0.9 }}\") with the engine's evaluator against an item, the trigger item, earlier nodes' items or a stored run. A bad expression is an answer (ok=false with the message), not an HTTP error. Changes nothing.
 [**createWorkflowImport**](WorkflowsApi.md#createworkflowimport) | **POST** /v1/workflows/import | Import a crossly.workflow export document (or { document, name }) as a new, paused workflow. Integration and workflow references are cleared (they belong to the exporting account) and listed in stripped.
@@ -34,9 +36,10 @@ Method | HTTP request | Description
 [**getWorkflow**](WorkflowsApi.md#getworkflow) | **GET** /v1/workflows/{id} | Get one workflow with its full graph and current version.
 [**getWorkflowCatalog**](WorkflowsApi.md#getworkflowcatalog) | **GET** /v1/workflows/catalog | Everything needed to build a workflow: every node type (params, ports, output fields, risk, platforms capability), which platforms each capability covers and which of those you have connected, the expression helpers and bindings ({{ $json.listingId }}…) and the condition operators. Read this before composing a graph rather than guessing node types or param keys.
 [**getWorkflowChain**](WorkflowsApi.md#getworkflowchain) | **GET** /v1/workflow-chains/{id} | Get one workflow chain with its steps.
-[**getWorkflowExport**](WorkflowsApi.md#getworkflowexport) | **GET** /v1/workflows/{id}/export | Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true.
+[**getWorkflowExport**](WorkflowsApi.md#getworkflowexport) | **GET** /v1/workflows/{id}/export | Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true. The document carries \"$schema\": \"https://crossly.net/schemas/workflow-v1.json\" and downloads as <name>.crossly-workflow.json, so editors validate the saved file.
 [**getWorkflowRun**](WorkflowsApi.md#getworkflowrun) | **GET** /v1/workflow-runs/{runId} | One run: its summary, the graph version it ran, and every node execution (status, item counts per port, timing, errors). Item data per node: GET …/nodes/{nodeId}.
 [**getWorkflowRunNode**](WorkflowsApi.md#getworkflowrunnode) | **GET** /v1/workflow-runs/{runId}/nodes/{nodeId} | Every execution of one node in a run with its input and output items (each port keeps the first 50 items, 16 KB per item; truncated=true when cut). Data older than the retention window, or not kept by settings.saveSuccessData=false, is pruned: that execution has input/output null and pruned=true, and when every execution is pruned the response is { data: null, meta: { pruned: true } } (never an empty list).
+[**listApprovals**](WorkflowsApi.md#listapprovals) | **GET** /v1/approvals | Everything waiting on the seller in one queue, newest first: workflow approval steps, reprice proposals from rules that ask first, and detected events whose rule asked before acting. Each item has a `kind`. Decide one with POST /v1/approvals/{kind}/{id}/decide.
 [**listWorkflowApprovals**](WorkflowsApi.md#listworkflowapprovals) | **GET** /v1/workflow-approvals | Approval requests from flow.approval nodes, newest first (pending only unless status says otherwise). Decide one with POST /v1/workflow-approvals/{id}/decide.
 [**listWorkflowChains**](WorkflowsApi.md#listworkflowchains) | **GET** /v1/workflow-chains | List workflow chains with their step graph.
 [**listWorkflowRuns**](WorkflowsApi.md#listworkflowruns) | **GET** /v1/workflows/{id}/runs | Run history of one workflow, newest first, with per-node status and item counts.
@@ -48,6 +51,57 @@ Method | HTTP request | Description
 [**updateWorkflow**](WorkflowsApi.md#updateworkflow) | **PUT** /v1/workflows/{id} | Save a workflow. Pass the version you edited: a save over a newer version is 409 version_conflict (re-read and merge). Saving an active workflow validates it like activation does (422 with issues).
 [**updateWorkflowChain**](WorkflowsApi.md#updateworkflowchain) | **PUT** /v1/workflow-chains/{id} | Replace a workflow chain wholesale.
 
+
+# **createApprovalDecide**
+> CreateApprovalDecideResponse createApprovalDecide(kind, id, createApprovalDecideRequest)
+
+Approve or reject one item of the Waiting-for-you queue (GET /v1/approvals): a workflow approval resumes its run, a reprice proposal applies or is skipped, a detected-event ask is confirmed or dismissed. 409 when it was already decided.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = WorkflowsApi();
+final kind = kind_example; // String | The item kind from GET /v1/approvals.
+final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | The item id from GET /v1/approvals.
+final createApprovalDecideRequest = CreateApprovalDecideRequest(); // CreateApprovalDecideRequest | 
+
+try {
+    final result = api_instance.createApprovalDecide(kind, id, createApprovalDecideRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling WorkflowsApi->createApprovalDecide: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **String**| The item kind from GET /v1/approvals. | 
+ **id** | **String**| The item id from GET /v1/approvals. | 
+ **createApprovalDecideRequest** | **CreateApprovalDecideRequest**|  | 
+
+### Return type
+
+**CreateApprovalDecideResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorkflow**
 > CreateWorkflowResponse createWorkflow(createWorkflowRequest)
@@ -193,7 +247,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorkflowChain**
-> IdResponse createWorkflowChain()
+> IdResponse createWorkflowChain(createWorkflowChainRequest)
 
 Create a multi-step workflow chain.
 
@@ -210,9 +264,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorkflowsApi();
+final createWorkflowChainRequest = CreateWorkflowChainRequest(); // CreateWorkflowChainRequest | 
 
 try {
-    final result = api_instance.createWorkflowChain();
+    final result = api_instance.createWorkflowChain(createWorkflowChainRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorkflowsApi->createWorkflowChain: $e\n');
@@ -220,7 +275,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorkflowChainRequest** | **CreateWorkflowChainRequest**|  | 
 
 ### Return type
 
@@ -232,7 +290,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -382,6 +440,53 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **createWorkflowDraftFromPrompt**
+> CreateWorkflowDraftFromPromptResponse createWorkflowDraftFromPrompt(createWorkflowDraftFromPromptRequest)
+
+Draft a workflow from a plain-language description (\"every Monday drop 10% on Poshmark items listed 60+ days, never below cost + $5\"), on the store's AI provider (Settings › Integrations, \"Describe an automation\"). Returns a validated graph, a plain summary of each step, the validation issues and what could not be expressed. Saves nothing and never activates: create it with POST /v1/workflows.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = WorkflowsApi();
+final createWorkflowDraftFromPromptRequest = CreateWorkflowDraftFromPromptRequest(); // CreateWorkflowDraftFromPromptRequest | 
+
+try {
+    final result = api_instance.createWorkflowDraftFromPrompt(createWorkflowDraftFromPromptRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling WorkflowsApi->createWorkflowDraftFromPrompt: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorkflowDraftFromPromptRequest** | **CreateWorkflowDraftFromPromptRequest**|  | 
+
+### Return type
+
+**CreateWorkflowDraftFromPromptResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **createWorkflowDuplicate**
 > CreateWorkflowDuplicateResponse createWorkflowDuplicate(id, createWorkflowDuplicateRequest)
 
@@ -479,7 +584,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorkflowImport**
-> CreateWorkflowImportResponse createWorkflowImport(requestBody)
+> CreateWorkflowImportResponse createWorkflowImport(createWorkflowImportRequest)
 
 Import a crossly.workflow export document (or { document, name }) as a new, paused workflow. Integration and workflow references are cleared (they belong to the exporting account) and listed in stripped.
 
@@ -494,10 +599,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorkflowsApi();
-final requestBody = Map<String, Object>(); // Map<String, Object> | 
+final createWorkflowImportRequest = CreateWorkflowImportRequest(); // CreateWorkflowImportRequest | 
 
 try {
-    final result = api_instance.createWorkflowImport(requestBody);
+    final result = api_instance.createWorkflowImport(createWorkflowImportRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorkflowsApi->createWorkflowImport: $e\n');
@@ -508,7 +613,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **Map<String, Object>**|  | 
+ **createWorkflowImportRequest** | **CreateWorkflowImportRequest**|  | [optional] 
 
 ### Return type
 
@@ -716,7 +821,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorkflowSaleEnd**
-> CreateWorkflowSaleEndResponse createWorkflowSaleEnd(saleEventId)
+> CreateDiscountSaleEndResponse createWorkflowSaleEnd(saleEventId)
 
 End a sale now. A sale that has not started is cancelled; a live one closes and every discounted price is put back now (reverted = how many listings were restored). 404 for a sale that is not yours.
 
@@ -749,7 +854,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**CreateWorkflowSaleEndResponse**
+**CreateDiscountSaleEndResponse**
 
 ### Authorization
 
@@ -908,7 +1013,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorkflowVersionRestore**
-> WorkflowResponse createWorkflowVersionRestore(id, v)
+> WorkflowResponse createWorkflowVersionRestore(id, v, createWorkflowVersionRestoreRequest)
 
 Restore an earlier version's graph as a new version. Pass version (the current one you read) to refuse the restore when someone saved meanwhile (409). Body optional: { version?: integer }.
 
@@ -925,9 +1030,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorkflowsApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | Workflow id.
 final v = 56; // int | The version number to restore.
+final createWorkflowVersionRestoreRequest = CreateWorkflowVersionRestoreRequest(); // CreateWorkflowVersionRestoreRequest | 
 
 try {
-    final result = api_instance.createWorkflowVersionRestore(id, v);
+    final result = api_instance.createWorkflowVersionRestore(id, v, createWorkflowVersionRestoreRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorkflowsApi->createWorkflowVersionRestore: $e\n');
@@ -940,6 +1046,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**| Workflow id. | 
  **v** | **int**| The version number to restore. | 
+ **createWorkflowVersionRestoreRequest** | **CreateWorkflowVersionRestoreRequest**|  | [optional] 
 
 ### Return type
 
@@ -951,7 +1058,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1245,7 +1352,7 @@ Name | Type | Description  | Notes
 # **getWorkflowExport**
 > GetWorkflowExportResponse getWorkflowExport(id, pinnedData)
 
-Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true.
+Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true. The document carries \"$schema\": \"https://crossly.net/schemas/workflow-v1.json\" and downloads as <name>.crossly-workflow.json, so editors validate the saved file.
 
 ### Example
 ```dart
@@ -1375,6 +1482,59 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetWorkflowRunNodeResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listApprovals**
+> ListApprovalsResponse listApprovals(kinds, state, page, limit)
+
+Everything waiting on the seller in one queue, newest first: workflow approval steps, reprice proposals from rules that ask first, and detected events whose rule asked before acting. Each item has a `kind`. Decide one with POST /v1/approvals/{kind}/{id}/decide.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = WorkflowsApi();
+final kinds = kinds_example; // String | Comma-separated: workflow, reprice, detected_event. Default all.
+final state = state_example; // String | Waiting or decided.
+final page = 56; // int | 1-indexed page.
+final limit = 56; // int | Rows per page (1-100).
+
+try {
+    final result = api_instance.listApprovals(kinds, state, page, limit);
+    print(result);
+} catch (e) {
+    print('Exception when calling WorkflowsApi->listApprovals: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kinds** | **String**| Comma-separated: workflow, reprice, detected_event. Default all. | [optional] 
+ **state** | **String**| Waiting or decided. | [optional] [default to 'pending']
+ **page** | **int**| 1-indexed page. | [optional] [default to 1]
+ **limit** | **int**| Rows per page (1-100). | [optional] [default to 25]
+
+### Return type
+
+**ListApprovalsResponse**
 
 ### Authorization
 
@@ -1743,7 +1903,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWorkflows**
-> ListWorkflowsResponse listWorkflows(active, tag, trigger, q, legacyRef)
+> ListWorkflowsResponse listWorkflows(active, tag, trigger, triggerFamily, q, legacyRef)
 
 List workflows, newest change first. A workflow is a graph of nodes: one or more triggers, then actions, lookups and flow nodes (if, switch, wait, approval…). Each row carries its trigger and node types and a 7-day run sparkline, not the graph (GET /v1/workflows/{id} has it).
 
@@ -1761,11 +1921,12 @@ final api_instance = WorkflowsApi();
 final active = active_example; // String | Only active (true) or paused (false) workflows.
 final tag = tag_example; // String | Only workflows carrying this tag.
 final trigger = trigger_example; // String | Only workflows started by this trigger node type, e.g. on.listing.sold.
+final triggerFamily = triggerFamily_example; // String | Only workflows started by any trigger of this group: inbox = a buyer message or offer.
 final q = q_example; // String | Name contains (case-insensitive).
 final legacyRef = legacyRef_example; // String | The workflow an old automation became: rule:<id>, chain:<id> or sale_event:<id>.
 
 try {
-    final result = api_instance.listWorkflows(active, tag, trigger, q, legacyRef);
+    final result = api_instance.listWorkflows(active, tag, trigger, triggerFamily, q, legacyRef);
     print(result);
 } catch (e) {
     print('Exception when calling WorkflowsApi->listWorkflows: $e\n');
@@ -1779,6 +1940,7 @@ Name | Type | Description  | Notes
  **active** | **String**| Only active (true) or paused (false) workflows. | [optional] 
  **tag** | **String**| Only workflows carrying this tag. | [optional] 
  **trigger** | **String**| Only workflows started by this trigger node type, e.g. on.listing.sold. | [optional] 
+ **triggerFamily** | **String**| Only workflows started by any trigger of this group: inbox = a buyer message or offer. | [optional] 
  **q** | **String**| Name contains (case-insensitive). | [optional] 
  **legacyRef** | **String**| The workflow an old automation became: rule:<id>, chain:<id> or sale_event:<id>. | [optional] 
 
@@ -1847,7 +2009,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorkflowChain**
-> OkResponse updateWorkflowChain(id)
+> OkResponse updateWorkflowChain(id, createWorkflowChainRequest)
 
 Replace a workflow chain wholesale.
 
@@ -1865,9 +2027,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorkflowsApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createWorkflowChainRequest = CreateWorkflowChainRequest(); // CreateWorkflowChainRequest | 
 
 try {
-    final result = api_instance.updateWorkflowChain(id);
+    final result = api_instance.updateWorkflowChain(id, createWorkflowChainRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorkflowsApi->updateWorkflowChain: $e\n');
@@ -1879,6 +2042,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWorkflowChainRequest** | **CreateWorkflowChainRequest**|  | 
 
 ### Return type
 
@@ -1890,7 +2054,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -13,10 +13,10 @@ part of openapi.api;
 class GetMeTemplateSuggestResponse {
   /// Returns a new [GetMeTemplateSuggestResponse] instance.
   GetMeTemplateSuggestResponse({
-    this.template,
+    @required this.template,
   });
 
-  Object template;
+  ListMeTemplatesItem template;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetMeTemplateSuggestResponse &&
@@ -32,7 +32,7 @@ class GetMeTemplateSuggestResponse {
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'template'] = template == null ? null : template;
+      json[r'template'] = template;
     return json;
   }
 
@@ -43,7 +43,7 @@ class GetMeTemplateSuggestResponse {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return GetMeTemplateSuggestResponse(
-        template: mapValueOfType<Object>(json, r'template'),
+        template: ListMeTemplatesItem.fromJson(json[r'template']),
       );
     }
     return null;

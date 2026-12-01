@@ -20,7 +20,7 @@ class GetSponsoredAdReportResponseData {
     this.catalogs = const [],
   });
 
-  FromTo2 range;
+  CreateListingTagRenameRequest range;
 
   SponsoredAdCampaignResponseDataStats totals;
 
@@ -68,7 +68,7 @@ class GetSponsoredAdReportResponseData {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return GetSponsoredAdReportResponseData(
-        range: FromTo2.fromJson(json[r'range']),
+        range: CreateListingTagRenameRequest.fromJson(json[r'range']),
         totals: SponsoredAdCampaignResponseDataStats.fromJson(json[r'totals']),
         daily: GetSponsoredAdReportResponseDataDaily.listFromJson(json[r'daily']),
         campaigns: GetSponsoredAdReportResponseDataCampaignsItem.listFromJson(json[r'campaigns']),

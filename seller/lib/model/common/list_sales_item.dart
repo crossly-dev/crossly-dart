@@ -17,14 +17,15 @@ class ListSalesItem {
     @required this.id,
     @required this.userId,
     @required this.platform,
+    this.currency,
+    this.storefrontId,
+    this.variantId,
     this.netProfit,
     this.shippingCost,
     this.shippingCharged,
     this.inventoryItemId,
-    this.currency,
     this.listingId,
     this.platformListingId,
-    this.storefrontId,
     this.platformOrderId,
     this.costOfGoods,
     this.cancelledAt,
@@ -40,7 +41,6 @@ class ListSalesItem {
     this.refundedAmount,
     @required this.detailsPending,
     this.variantSku,
-    this.variantId,
   });
 
   GetOrderResponseAppShare appShare;
@@ -51,6 +51,12 @@ class ListSalesItem {
 
   String platform;
 
+  String currency;
+
+  String storefrontId;
+
+  String variantId;
+
   String netProfit;
 
   String shippingCost;
@@ -59,13 +65,9 @@ class ListSalesItem {
 
   String inventoryItemId;
 
-  String currency;
-
   String listingId;
 
   String platformListingId;
-
-  String storefrontId;
 
   String platformOrderId;
 
@@ -97,22 +99,21 @@ class ListSalesItem {
 
   String variantSku;
 
-  String variantId;
-
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListSalesItem &&
      other.appShare == appShare &&
      other.id == id &&
      other.userId == userId &&
      other.platform == platform &&
+     other.currency == currency &&
+     other.storefrontId == storefrontId &&
+     other.variantId == variantId &&
      other.netProfit == netProfit &&
      other.shippingCost == shippingCost &&
      other.shippingCharged == shippingCharged &&
      other.inventoryItemId == inventoryItemId &&
-     other.currency == currency &&
      other.listingId == listingId &&
      other.platformListingId == platformListingId &&
-     other.storefrontId == storefrontId &&
      other.platformOrderId == platformOrderId &&
      other.costOfGoods == costOfGoods &&
      other.cancelledAt == cancelledAt &&
@@ -127,8 +128,7 @@ class ListSalesItem {
      other.documents == documents &&
      other.refundedAmount == refundedAmount &&
      other.detailsPending == detailsPending &&
-     other.variantSku == variantSku &&
-     other.variantId == variantId;
+     other.variantSku == variantSku;
 
   @override
   int get hashCode =>
@@ -137,14 +137,15 @@ class ListSalesItem {
     (id == null ? 0 : id.hashCode) +
     (userId == null ? 0 : userId.hashCode) +
     (platform == null ? 0 : platform.hashCode) +
+    (currency == null ? 0 : currency.hashCode) +
+    (storefrontId == null ? 0 : storefrontId.hashCode) +
+    (variantId == null ? 0 : variantId.hashCode) +
     (netProfit == null ? 0 : netProfit.hashCode) +
     (shippingCost == null ? 0 : shippingCost.hashCode) +
     (shippingCharged == null ? 0 : shippingCharged.hashCode) +
     (inventoryItemId == null ? 0 : inventoryItemId.hashCode) +
-    (currency == null ? 0 : currency.hashCode) +
     (listingId == null ? 0 : listingId.hashCode) +
     (platformListingId == null ? 0 : platformListingId.hashCode) +
-    (storefrontId == null ? 0 : storefrontId.hashCode) +
     (platformOrderId == null ? 0 : platformOrderId.hashCode) +
     (costOfGoods == null ? 0 : costOfGoods.hashCode) +
     (cancelledAt == null ? 0 : cancelledAt.hashCode) +
@@ -159,11 +160,10 @@ class ListSalesItem {
     (documents == null ? 0 : documents.hashCode) +
     (refundedAmount == null ? 0 : refundedAmount.hashCode) +
     (detailsPending == null ? 0 : detailsPending.hashCode) +
-    (variantSku == null ? 0 : variantSku.hashCode) +
-    (variantId == null ? 0 : variantId.hashCode);
+    (variantSku == null ? 0 : variantSku.hashCode);
 
   @override
-  String toString() => 'ListSalesItem[appShare=$appShare, id=$id, userId=$userId, platform=$platform, netProfit=$netProfit, shippingCost=$shippingCost, shippingCharged=$shippingCharged, inventoryItemId=$inventoryItemId, currency=$currency, listingId=$listingId, platformListingId=$platformListingId, storefrontId=$storefrontId, platformOrderId=$platformOrderId, costOfGoods=$costOfGoods, cancelledAt=$cancelledAt, deletedAt=$deletedAt, orderId=$orderId, salePrice=$salePrice, platformFee=$platformFee, taxCollected=$taxCollected, feeSource=$feeSource, detectedBy=$detectedBy, detectedAt=$detectedAt, documents=$documents, refundedAmount=$refundedAmount, detailsPending=$detailsPending, variantSku=$variantSku, variantId=$variantId]';
+  String toString() => 'ListSalesItem[appShare=$appShare, id=$id, userId=$userId, platform=$platform, currency=$currency, storefrontId=$storefrontId, variantId=$variantId, netProfit=$netProfit, shippingCost=$shippingCost, shippingCharged=$shippingCharged, inventoryItemId=$inventoryItemId, listingId=$listingId, platformListingId=$platformListingId, platformOrderId=$platformOrderId, costOfGoods=$costOfGoods, cancelledAt=$cancelledAt, deletedAt=$deletedAt, orderId=$orderId, salePrice=$salePrice, platformFee=$platformFee, taxCollected=$taxCollected, feeSource=$feeSource, detectedBy=$detectedBy, detectedAt=$detectedAt, documents=$documents, refundedAmount=$refundedAmount, detailsPending=$detailsPending, variantSku=$variantSku]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -173,6 +173,15 @@ class ListSalesItem {
       json[r'id'] = id;
       json[r'userId'] = userId;
       json[r'platform'] = platform;
+    if (currency != null) {
+      json[r'currency'] = currency;
+    }
+    if (storefrontId != null) {
+      json[r'storefrontId'] = storefrontId;
+    }
+    if (variantId != null) {
+      json[r'variantId'] = variantId;
+    }
     if (netProfit != null) {
       json[r'netProfit'] = netProfit;
     }
@@ -185,17 +194,11 @@ class ListSalesItem {
     if (inventoryItemId != null) {
       json[r'inventoryItemId'] = inventoryItemId;
     }
-    if (currency != null) {
-      json[r'currency'] = currency;
-    }
     if (listingId != null) {
       json[r'listingId'] = listingId;
     }
     if (platformListingId != null) {
       json[r'platformListingId'] = platformListingId;
-    }
-    if (storefrontId != null) {
-      json[r'storefrontId'] = storefrontId;
     }
     if (platformOrderId != null) {
       json[r'platformOrderId'] = platformOrderId;
@@ -236,9 +239,6 @@ class ListSalesItem {
     if (variantSku != null) {
       json[r'variantSku'] = variantSku;
     }
-    if (variantId != null) {
-      json[r'variantId'] = variantId;
-    }
     return json;
   }
 
@@ -253,14 +253,15 @@ class ListSalesItem {
         id: mapValueOfType<String>(json, r'id'),
         userId: mapValueOfType<String>(json, r'userId'),
         platform: mapValueOfType<String>(json, r'platform'),
+        currency: mapValueOfType<String>(json, r'currency'),
+        storefrontId: mapValueOfType<String>(json, r'storefrontId'),
+        variantId: mapValueOfType<String>(json, r'variantId'),
         netProfit: mapValueOfType<String>(json, r'netProfit'),
         shippingCost: mapValueOfType<String>(json, r'shippingCost'),
         shippingCharged: mapValueOfType<String>(json, r'shippingCharged'),
         inventoryItemId: mapValueOfType<String>(json, r'inventoryItemId'),
-        currency: mapValueOfType<String>(json, r'currency'),
         listingId: mapValueOfType<String>(json, r'listingId'),
         platformListingId: mapValueOfType<String>(json, r'platformListingId'),
-        storefrontId: mapValueOfType<String>(json, r'storefrontId'),
         platformOrderId: mapValueOfType<String>(json, r'platformOrderId'),
         costOfGoods: mapValueOfType<String>(json, r'costOfGoods'),
         cancelledAt: mapDateTime(json, r'cancelledAt', ''),
@@ -276,7 +277,6 @@ class ListSalesItem {
         refundedAmount: mapValueOfType<String>(json, r'refundedAmount'),
         detailsPending: mapValueOfType<bool>(json, r'detailsPending'),
         variantSku: mapValueOfType<String>(json, r'variantSku'),
-        variantId: mapValueOfType<String>(json, r'variantId'),
       );
     }
     return null;

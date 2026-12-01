@@ -21,7 +21,7 @@ Method | HTTP request | Description
 
 
 # **createGroupBuy**
-> CreateBreakResponse createGroupBuy()
+> CreateBreakResponse createGroupBuy(createGroupBuyRequest)
 
 Run a group buy on a listing with stock: price tiers by committed quantity, a goal and minimum to proceed, a per-buyer max, a deadline, authorize-now or pay-now-refund-the-difference, a goal-miss policy (cancel, proceed, extend once), visibility, placement and share copy. The original body (tiers by buyer count, minBuyers, days) is still accepted.
 
@@ -36,9 +36,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = GroupBuysApi();
+final createGroupBuyRequest = CreateGroupBuyRequest(); // CreateGroupBuyRequest | 
 
 try {
-    final result = api_instance.createGroupBuy();
+    final result = api_instance.createGroupBuy(createGroupBuyRequest);
     print(result);
 } catch (e) {
     print('Exception when calling GroupBuysApi->createGroupBuy: $e\n');
@@ -46,7 +47,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createGroupBuyRequest** | **CreateGroupBuyRequest**|  | 
 
 ### Return type
 
@@ -58,7 +62,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -158,7 +162,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createGroupBuyExtend**
-> CreateGroupBuyExtendResponse createGroupBuyExtend(id)
+> CreateGroupBuyExtendResponse createGroupBuyExtend(id, createGroupBuyExtendRequest)
 
 Move the deadline later by N days (authorize-now pools run at most 6 days, pay-now pools 30).
 
@@ -174,9 +178,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = GroupBuysApi();
 final id = id_example; // String | 
+final createGroupBuyExtendRequest = CreateGroupBuyExtendRequest(); // CreateGroupBuyExtendRequest | 
 
 try {
-    final result = api_instance.createGroupBuyExtend(id);
+    final result = api_instance.createGroupBuyExtend(id, createGroupBuyExtendRequest);
     print(result);
 } catch (e) {
     print('Exception when calling GroupBuysApi->createGroupBuyExtend: $e\n');
@@ -188,6 +193,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createGroupBuyExtendRequest** | **CreateGroupBuyExtendRequest**|  | [optional] 
 
 ### Return type
 
@@ -199,13 +205,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createGroupBuyMessage**
-> CreateGroupBuyMessageResponse createGroupBuyMessage(id)
+> CreateGroupBuyMessageResponse createGroupBuyMessage(id, createGroupBuyMessageRequest)
 
 Send a notification to every buyer committed to the group buy.
 
@@ -221,9 +227,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = GroupBuysApi();
 final id = id_example; // String | 
+final createGroupBuyMessageRequest = CreateGroupBuyMessageRequest(); // CreateGroupBuyMessageRequest | 
 
 try {
-    final result = api_instance.createGroupBuyMessage(id);
+    final result = api_instance.createGroupBuyMessage(id, createGroupBuyMessageRequest);
     print(result);
 } catch (e) {
     print('Exception when calling GroupBuysApi->createGroupBuyMessage: $e\n');
@@ -235,6 +242,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createGroupBuyMessageRequest** | **CreateGroupBuyMessageRequest**|  | [optional] 
 
 ### Return type
 
@@ -246,7 +254,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -389,7 +397,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateGroupBuy**
-> UpdateGroupBuyResponse updateGroupBuy(id)
+> DeleteLiveClipResponse updateGroupBuy(id, updateGroupBuyRequest)
 
 Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits.
 
@@ -405,9 +413,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = GroupBuysApi();
 final id = id_example; // String | 
+final updateGroupBuyRequest = UpdateGroupBuyRequest(); // UpdateGroupBuyRequest | 
 
 try {
-    final result = api_instance.updateGroupBuy(id);
+    final result = api_instance.updateGroupBuy(id, updateGroupBuyRequest);
     print(result);
 } catch (e) {
     print('Exception when calling GroupBuysApi->updateGroupBuy: $e\n');
@@ -419,10 +428,11 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateGroupBuyRequest** | **UpdateGroupBuyRequest**|  | [optional] 
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -430,7 +440,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

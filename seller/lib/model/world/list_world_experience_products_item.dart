@@ -220,16 +220,16 @@ class ListWorldExperienceProductsItemKindEnum {
   String toJson() => value;
 
   static const product = ListWorldExperienceProductsItemKindEnum._(r'product');
-  static const subscription = ListWorldExperienceProductsItemKindEnum._(r'subscription');
   static const pass = ListWorldExperienceProductsItemKindEnum._(r'pass');
+  static const subscription = ListWorldExperienceProductsItemKindEnum._(r'subscription');
   static const privateServer = ListWorldExperienceProductsItemKindEnum._(r'private_server');
   static const paidAccess = ListWorldExperienceProductsItemKindEnum._(r'paid_access');
 
   /// List of all possible values in this [enum][ListWorldExperienceProductsItemKindEnum].
   static const values = <ListWorldExperienceProductsItemKindEnum>[
     product,
-    subscription,
     pass,
+    subscription,
     privateServer,
     paidAccess,
   ];
@@ -264,8 +264,8 @@ class ListWorldExperienceProductsItemKindEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'product': return ListWorldExperienceProductsItemKindEnum.product;
-        case r'subscription': return ListWorldExperienceProductsItemKindEnum.subscription;
         case r'pass': return ListWorldExperienceProductsItemKindEnum.pass;
+        case r'subscription': return ListWorldExperienceProductsItemKindEnum.subscription;
         case r'private_server': return ListWorldExperienceProductsItemKindEnum.privateServer;
         case r'paid_access': return ListWorldExperienceProductsItemKindEnum.paidAccess;
         default:

@@ -13,38 +13,62 @@ part of openapi.api;
 class CreateListingBulkUpdateResponse {
   /// Returns a new [CreateListingBulkUpdateResponse] instance.
   CreateListingBulkUpdateResponse({
-    @required this.success,
+    this.skipped,
+    this.rows = const [],
     @required this.updated,
-    @required this.bulkJobId,
+    this.bulkJobIds = const [],
+    this.changeSetId,
+    @required this.success,
   });
 
-  bool success;
+  CreateListingBulkUpdateResponseSkipped skipped;
+
+  List<CreateListingBulkUpdateResponseRows> rows;
 
   num updated;
 
-  String bulkJobId;
+  /// One coordinator job per group of rows sharing the same ops (the job each row's marketplace push runs in).
+  List<String> bulkJobIds;
+
+  /// The whole save's change set (one Undo), or null when none was recorded.
+  String changeSetId;
+
+  bool success;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateListingBulkUpdateResponse &&
-     other.success == success &&
+     other.skipped == skipped &&
+     other.rows == rows &&
      other.updated == updated &&
-     other.bulkJobId == bulkJobId;
+     other.bulkJobIds == bulkJobIds &&
+     other.changeSetId == changeSetId &&
+     other.success == success;
 
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
-    (success == null ? 0 : success.hashCode) +
+    (skipped == null ? 0 : skipped.hashCode) +
+    (rows == null ? 0 : rows.hashCode) +
     (updated == null ? 0 : updated.hashCode) +
-    (bulkJobId == null ? 0 : bulkJobId.hashCode);
+    (bulkJobIds == null ? 0 : bulkJobIds.hashCode) +
+    (changeSetId == null ? 0 : changeSetId.hashCode) +
+    (success == null ? 0 : success.hashCode);
 
   @override
-  String toString() => 'CreateListingBulkUpdateResponse[success=$success, updated=$updated, bulkJobId=$bulkJobId]';
+  String toString() => 'CreateListingBulkUpdateResponse[skipped=$skipped, rows=$rows, updated=$updated, bulkJobIds=$bulkJobIds, changeSetId=$changeSetId, success=$success]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'success'] = success;
+    if (skipped != null) {
+      json[r'skipped'] = skipped;
+    }
+      json[r'rows'] = rows;
       json[r'updated'] = updated;
-      json[r'bulkJobId'] = bulkJobId;
+      json[r'bulkJobIds'] = bulkJobIds;
+    if (changeSetId != null) {
+      json[r'changeSetId'] = changeSetId;
+    }
+      json[r'success'] = success;
     return json;
   }
 
@@ -55,11 +79,16 @@ class CreateListingBulkUpdateResponse {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return CreateListingBulkUpdateResponse(
-        success: mapValueOfType<bool>(json, r'success'),
+        skipped: CreateListingBulkUpdateResponseSkipped.fromJson(json[r'skipped']),
+        rows: CreateListingBulkUpdateResponseRows.listFromJson(json[r'rows']),
         updated: json[r'updated'] == null
           ? null
           : num.parse(json[r'updated'].toString()),
-        bulkJobId: mapValueOfType<String>(json, r'bulkJobId'),
+        bulkJobIds: json[r'bulkJobIds'] is List
+          ? (json[r'bulkJobIds'] as List).cast<String>()
+          : null,
+        changeSetId: mapValueOfType<String>(json, r'changeSetId'),
+        success: mapValueOfType<bool>(json, r'success'),
       );
     }
     return null;

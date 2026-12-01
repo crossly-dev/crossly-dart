@@ -102,25 +102,25 @@ class ListActionLogItemViewByKindEnum {
 
   String toJson() => value;
 
+  static const app = ListActionLogItemViewByKindEnum._(r'app');
+  static const unknown = ListActionLogItemViewByKindEnum._(r'unknown');
   static const person = ListActionLogItemViewByKindEnum._(r'person');
   static const rule = ListActionLogItemViewByKindEnum._(r'rule');
   static const sale = ListActionLogItemViewByKindEnum._(r'sale');
   static const bulk = ListActionLogItemViewByKindEnum._(r'bulk');
   static const schedule = ListActionLogItemViewByKindEnum._(r'schedule');
-  static const app = ListActionLogItemViewByKindEnum._(r'app');
   static const system = ListActionLogItemViewByKindEnum._(r'system');
-  static const unknown = ListActionLogItemViewByKindEnum._(r'unknown');
 
   /// List of all possible values in this [enum][ListActionLogItemViewByKindEnum].
   static const values = <ListActionLogItemViewByKindEnum>[
+    app,
+    unknown,
     person,
     rule,
     sale,
     bulk,
     schedule,
-    app,
     system,
-    unknown,
   ];
 
   static ListActionLogItemViewByKindEnum fromJson(dynamic value) =>
@@ -152,14 +152,14 @@ class ListActionLogItemViewByKindEnumTypeTransformer {
   ListActionLogItemViewByKindEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'app': return ListActionLogItemViewByKindEnum.app;
+        case r'unknown': return ListActionLogItemViewByKindEnum.unknown;
         case r'person': return ListActionLogItemViewByKindEnum.person;
         case r'rule': return ListActionLogItemViewByKindEnum.rule;
         case r'sale': return ListActionLogItemViewByKindEnum.sale;
         case r'bulk': return ListActionLogItemViewByKindEnum.bulk;
         case r'schedule': return ListActionLogItemViewByKindEnum.schedule;
-        case r'app': return ListActionLogItemViewByKindEnum.app;
         case r'system': return ListActionLogItemViewByKindEnum.system;
-        case r'unknown': return ListActionLogItemViewByKindEnum.unknown;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

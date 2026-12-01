@@ -20,7 +20,8 @@ class CreateDetectedEventRuleReorderResponsePagination {
 
   num limit;
 
-  Object nextCursor;
+  /// Pass back as `?cursor=` for the next page; null when this was the last.
+  String nextCursor;
 
   bool hasMore;
 
@@ -43,7 +44,9 @@ class CreateDetectedEventRuleReorderResponsePagination {
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'limit'] = limit;
-      json[r'nextCursor'] = nextCursor == null ? null : nextCursor;
+    if (nextCursor != null) {
+      json[r'nextCursor'] = nextCursor;
+    }
       json[r'hasMore'] = hasMore;
     return json;
   }
@@ -58,7 +61,7 @@ class CreateDetectedEventRuleReorderResponsePagination {
         limit: json[r'limit'] == null
           ? null
           : num.parse(json[r'limit'].toString()),
-        nextCursor: mapValueOfType<Object>(json, r'nextCursor'),
+        nextCursor: mapValueOfType<String>(json, r'nextCursor'),
         hasMore: mapValueOfType<bool>(json, r'hasMore'),
       );
     }

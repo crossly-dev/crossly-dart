@@ -17,7 +17,7 @@ Method | HTTP request | Description
 
 
 # **createBuyerMonitor**
-> ListBuyerMonitorsItem createBuyerMonitor()
+> ListBuyerMonitorsItem createBuyerMonitor(createBuyerMonitorRequest)
 
 Watch a search, and be told when it matches.
 
@@ -34,9 +34,10 @@ import 'package:crossly_buyer/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = BuyerMonitorsApi();
+final createBuyerMonitorRequest = CreateBuyerMonitorRequest(); // CreateBuyerMonitorRequest | 
 
 try {
-    final result = api_instance.createBuyerMonitor();
+    final result = api_instance.createBuyerMonitor(createBuyerMonitorRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerMonitorsApi->createBuyerMonitor: $e\n');
@@ -44,7 +45,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerMonitorRequest** | **CreateBuyerMonitorRequest**|  | 
 
 ### Return type
 
@@ -56,7 +60,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -200,7 +204,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateBuyerMonitor**
-> ListBuyerMonitorsItem updateBuyerMonitor(id)
+> ListBuyerMonitorsItem updateBuyerMonitor(id, updateBuyerMonitorRequest)
 
 Pause, resume or rename a monitor.
 
@@ -216,9 +220,10 @@ import 'package:crossly_buyer/api.dart';
 
 final api_instance = BuyerMonitorsApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final updateBuyerMonitorRequest = UpdateBuyerMonitorRequest(); // UpdateBuyerMonitorRequest | 
 
 try {
-    final result = api_instance.updateBuyerMonitor(id);
+    final result = api_instance.updateBuyerMonitor(id, updateBuyerMonitorRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerMonitorsApi->updateBuyerMonitor: $e\n');
@@ -230,6 +235,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateBuyerMonitorRequest** | **UpdateBuyerMonitorRequest**|  | [optional] 
 
 ### Return type
 
@@ -241,7 +247,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

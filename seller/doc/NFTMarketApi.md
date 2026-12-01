@@ -17,7 +17,7 @@ Method | HTTP request | Description
 
 
 # **createNftMarketExternalResale**
-> CreateNftMarketExternalResaleResponse createNftMarketExternalResale()
+> CreateNftMarketExternalResaleResponse createNftMarketExternalResale(createNftMarketExternalResaleRequest)
 
 Ops: record a Crossly NFT resold on ANY marketplace — maps mint → design and funds the pot. Admin PAT only.
 
@@ -32,9 +32,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = NFTMarketApi();
+final createNftMarketExternalResaleRequest = CreateNftMarketExternalResaleRequest(); // CreateNftMarketExternalResaleRequest | 
 
 try {
-    final result = api_instance.createNftMarketExternalResale();
+    final result = api_instance.createNftMarketExternalResale(createNftMarketExternalResaleRequest);
     print(result);
 } catch (e) {
     print('Exception when calling NFTMarketApi->createNftMarketExternalResale: $e\n');
@@ -42,7 +43,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createNftMarketExternalResaleRequest** | **CreateNftMarketExternalResaleRequest**|  | 
 
 ### Return type
 
@@ -54,13 +58,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createNftMarketListing**
-> CreateNftMarketListingResponse createNftMarketListing()
+> CreateNftMarketListingResponse createNftMarketListing(createNftMarketListingRequest)
 
 List an NFT you own for resale on the Crossly marketplace.
 
@@ -75,9 +79,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = NFTMarketApi();
+final createNftMarketListingRequest = CreateNftMarketListingRequest(); // CreateNftMarketListingRequest | 
 
 try {
-    final result = api_instance.createNftMarketListing();
+    final result = api_instance.createNftMarketListing(createNftMarketListingRequest);
     print(result);
 } catch (e) {
     print('Exception when calling NFTMarketApi->createNftMarketListing: $e\n');
@@ -85,7 +90,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createNftMarketListingRequest** | **CreateNftMarketListingRequest**|  | 
 
 ### Return type
 
@@ -97,7 +105,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -150,7 +158,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createNftMarketListingConfirmSale**
-> OkResponse createNftMarketListingConfirmSale(id)
+> OkResponse createNftMarketListingConfirmSale(id, createNftMarketListingConfirmSaleRequest)
 
 Ops: record a finalized on-Crossly NFT sale (verifies the royalty landed, funds the pot). Admin PAT only.
 
@@ -166,9 +174,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = NFTMarketApi();
 final id = id_example; // String | 
+final createNftMarketListingConfirmSaleRequest = CreateNftMarketListingConfirmSaleRequest(); // CreateNftMarketListingConfirmSaleRequest | 
 
 try {
-    final result = api_instance.createNftMarketListingConfirmSale(id);
+    final result = api_instance.createNftMarketListingConfirmSale(id, createNftMarketListingConfirmSaleRequest);
     print(result);
 } catch (e) {
     print('Exception when calling NFTMarketApi->createNftMarketListingConfirmSale: $e\n');
@@ -180,6 +189,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createNftMarketListingConfirmSaleRequest** | **CreateNftMarketListingConfirmSaleRequest**|  | 
 
 ### Return type
 
@@ -191,7 +201,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

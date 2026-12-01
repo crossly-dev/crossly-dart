@@ -16,7 +16,7 @@ class CreateTcgStarterResponse {
     @required this.data,
   });
 
-  CreateTcgStarterResponseData data;
+  DeckIdRequest data;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateTcgStarterResponse &&
@@ -43,7 +43,7 @@ class CreateTcgStarterResponse {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return CreateTcgStarterResponse(
-        data: CreateTcgStarterResponseData.fromJson(json[r'data']),
+        data: DeckIdRequest.fromJson(json[r'data']),
       );
     }
     return null;

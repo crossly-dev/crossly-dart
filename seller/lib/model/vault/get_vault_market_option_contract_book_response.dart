@@ -155,16 +155,16 @@ class GetVaultMarketOptionContractBookResponseStatusEnum {
 
   String toJson() => value;
 
-  static const open = GetVaultMarketOptionContractBookResponseStatusEnum._(r'open');
   static const expired = GetVaultMarketOptionContractBookResponseStatusEnum._(r'expired');
+  static const open = GetVaultMarketOptionContractBookResponseStatusEnum._(r'open');
   static const delisted = GetVaultMarketOptionContractBookResponseStatusEnum._(r'delisted');
   static const settled = GetVaultMarketOptionContractBookResponseStatusEnum._(r'settled');
   static const frozen = GetVaultMarketOptionContractBookResponseStatusEnum._(r'frozen');
 
   /// List of all possible values in this [enum][GetVaultMarketOptionContractBookResponseStatusEnum].
   static const values = <GetVaultMarketOptionContractBookResponseStatusEnum>[
-    open,
     expired,
+    open,
     delisted,
     settled,
     frozen,
@@ -199,8 +199,8 @@ class GetVaultMarketOptionContractBookResponseStatusEnumTypeTransformer {
   GetVaultMarketOptionContractBookResponseStatusEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'open': return GetVaultMarketOptionContractBookResponseStatusEnum.open;
         case r'expired': return GetVaultMarketOptionContractBookResponseStatusEnum.expired;
+        case r'open': return GetVaultMarketOptionContractBookResponseStatusEnum.open;
         case r'delisted': return GetVaultMarketOptionContractBookResponseStatusEnum.delisted;
         case r'settled': return GetVaultMarketOptionContractBookResponseStatusEnum.settled;
         case r'frozen': return GetVaultMarketOptionContractBookResponseStatusEnum.frozen;

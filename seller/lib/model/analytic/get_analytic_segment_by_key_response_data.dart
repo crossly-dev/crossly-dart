@@ -166,6 +166,7 @@ class GetAnalyticSegmentByKeyResponseDataDimEnum {
   String toJson() => value;
 
   static const brand = GetAnalyticSegmentByKeyResponseDataDimEnum._(r'brand');
+  static const label = GetAnalyticSegmentByKeyResponseDataDimEnum._(r'label');
   static const category = GetAnalyticSegmentByKeyResponseDataDimEnum._(r'category');
   static const source_ = GetAnalyticSegmentByKeyResponseDataDimEnum._(r'source');
   static const condition = GetAnalyticSegmentByKeyResponseDataDimEnum._(r'condition');
@@ -174,10 +175,13 @@ class GetAnalyticSegmentByKeyResponseDataDimEnum {
   static const subcategory = GetAnalyticSegmentByKeyResponseDataDimEnum._(r'subcategory');
   static const priceBand = GetAnalyticSegmentByKeyResponseDataDimEnum._(r'priceBand');
   static const ageBand = GetAnalyticSegmentByKeyResponseDataDimEnum._(r'ageBand');
+  static const tag = GetAnalyticSegmentByKeyResponseDataDimEnum._(r'tag');
+  static const buyerRegion = GetAnalyticSegmentByKeyResponseDataDimEnum._(r'buyer_region');
 
   /// List of all possible values in this [enum][GetAnalyticSegmentByKeyResponseDataDimEnum].
   static const values = <GetAnalyticSegmentByKeyResponseDataDimEnum>[
     brand,
+    label,
     category,
     source_,
     condition,
@@ -186,6 +190,8 @@ class GetAnalyticSegmentByKeyResponseDataDimEnum {
     subcategory,
     priceBand,
     ageBand,
+    tag,
+    buyerRegion,
   ];
 
   static GetAnalyticSegmentByKeyResponseDataDimEnum fromJson(dynamic value) =>
@@ -218,6 +224,7 @@ class GetAnalyticSegmentByKeyResponseDataDimEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'brand': return GetAnalyticSegmentByKeyResponseDataDimEnum.brand;
+        case r'label': return GetAnalyticSegmentByKeyResponseDataDimEnum.label;
         case r'category': return GetAnalyticSegmentByKeyResponseDataDimEnum.category;
         case r'source': return GetAnalyticSegmentByKeyResponseDataDimEnum.source_;
         case r'condition': return GetAnalyticSegmentByKeyResponseDataDimEnum.condition;
@@ -226,6 +233,8 @@ class GetAnalyticSegmentByKeyResponseDataDimEnumTypeTransformer {
         case r'subcategory': return GetAnalyticSegmentByKeyResponseDataDimEnum.subcategory;
         case r'priceBand': return GetAnalyticSegmentByKeyResponseDataDimEnum.priceBand;
         case r'ageBand': return GetAnalyticSegmentByKeyResponseDataDimEnum.ageBand;
+        case r'tag': return GetAnalyticSegmentByKeyResponseDataDimEnum.tag;
+        case r'buyer_region': return GetAnalyticSegmentByKeyResponseDataDimEnum.buyerRegion;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

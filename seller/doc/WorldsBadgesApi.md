@@ -19,7 +19,7 @@ Method | HTTP request | Description
 
 
 # **createWorldExperienceBadge**
-> CreateWorldExperienceBadgeResponse createWorldExperienceBadge(experienceId)
+> CreateWorldExperienceBadgeResponse createWorldExperienceBadge(experienceId, createWorldExperienceBadgeRequest)
 
 Add a badge (at most 100 per game). name 1-50 characters, description up to 1000, iconSha256 = the sha256 a png upload answered (POST /v1/world/interactive/assets, kind png); a new icon is shown once a person approved it.
 
@@ -35,9 +35,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsBadgesApi();
 final experienceId = experienceId_example; // String | 
+final createWorldExperienceBadgeRequest = CreateWorldExperienceBadgeRequest(); // CreateWorldExperienceBadgeRequest | 
 
 try {
-    final result = api_instance.createWorldExperienceBadge(experienceId);
+    final result = api_instance.createWorldExperienceBadge(experienceId, createWorldExperienceBadgeRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsBadgesApi->createWorldExperienceBadge: $e\n');
@@ -49,6 +50,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createWorldExperienceBadgeRequest** | **CreateWorldExperienceBadgeRequest**|  | [optional] 
 
 ### Return type
 
@@ -60,7 +62,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -250,7 +252,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldBadgeProfile**
-> UpdateWorldBadgeProfileResponse updateWorldBadgeProfile()
+> UpdateWorldBadgeProfileResponse updateWorldBadgeProfile(updateWorldBadgeProfileRequest)
 
 Show (or hide) the game badges you hold on your person page. Off by default.
 
@@ -265,9 +267,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldsBadgesApi();
+final updateWorldBadgeProfileRequest = UpdateWorldBadgeProfileRequest(); // UpdateWorldBadgeProfileRequest | 
 
 try {
-    final result = api_instance.updateWorldBadgeProfile();
+    final result = api_instance.updateWorldBadgeProfile(updateWorldBadgeProfileRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsBadgesApi->updateWorldBadgeProfile: $e\n');
@@ -275,7 +278,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldBadgeProfileRequest** | **UpdateWorldBadgeProfileRequest**|  | [optional] 
 
 ### Return type
 
@@ -287,13 +293,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceBadge**
-> CreateWorldExperienceBadgeResponse updateWorldExperienceBadge(experienceId, badgeId)
+> CreateWorldExperienceBadgeResponse updateWorldExperienceBadge(experienceId, badgeId, updateWorldExperienceBadgeRequest)
 
 Edit a badge: name, description, icon (null removes it), enabled. Badges are never deleted (players keep what they earned); turn one off to hide it and stop AwardBadge.
 
@@ -310,9 +316,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsBadgesApi();
 final experienceId = experienceId_example; // String | 
 final badgeId = badgeId_example; // String | 
+final updateWorldExperienceBadgeRequest = UpdateWorldExperienceBadgeRequest(); // UpdateWorldExperienceBadgeRequest | 
 
 try {
-    final result = api_instance.updateWorldExperienceBadge(experienceId, badgeId);
+    final result = api_instance.updateWorldExperienceBadge(experienceId, badgeId, updateWorldExperienceBadgeRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsBadgesApi->updateWorldExperienceBadge: $e\n');
@@ -325,6 +332,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **badgeId** | **String**|  | 
+ **updateWorldExperienceBadgeRequest** | **UpdateWorldExperienceBadgeRequest**|  | [optional] 
 
 ### Return type
 
@@ -336,7 +344,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -315,7 +315,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listCategorySearch**
-> ListCategorySearchResponse listCategorySearch(q, path, limit)
+> ListCategorySearchResponse listCategorySearch(q, nodePath, limit)
 
 Search or browse Crossly's canonical categories (the ids listings take as categoryId).
 
@@ -333,11 +333,11 @@ import 'package:crossly/api.dart';
 
 final api_instance = TaxonomyApi();
 final q = q_example; // String | 
-final path = path_example; // String | 
+final nodePath = nodePath_example; // String | 
 final limit = 56; // int | 
 
 try {
-    final result = api_instance.listCategorySearch(q, path, limit);
+    final result = api_instance.listCategorySearch(q, nodePath, limit);
     print(result);
 } catch (e) {
     print('Exception when calling TaxonomyApi->listCategorySearch: $e\n');
@@ -349,7 +349,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **q** | **String**|  | [optional] 
- **path** | **String**|  | [optional] 
+ **nodePath** | **String**|  | [optional] 
  **limit** | **int**|  | [optional] [default to 25]
 
 ### Return type

@@ -111,8 +111,8 @@ class CreateWorldGamePackageVersionSubmitResponseDataStateEnum {
 
   String toJson() => value;
 
-  static const pending = CreateWorldGamePackageVersionSubmitResponseDataStateEnum._(r'pending');
   static const draft = CreateWorldGamePackageVersionSubmitResponseDataStateEnum._(r'draft');
+  static const pending = CreateWorldGamePackageVersionSubmitResponseDataStateEnum._(r'pending');
   static const cancelled = CreateWorldGamePackageVersionSubmitResponseDataStateEnum._(r'cancelled');
   static const rejected = CreateWorldGamePackageVersionSubmitResponseDataStateEnum._(r'rejected');
   static const approved = CreateWorldGamePackageVersionSubmitResponseDataStateEnum._(r'approved');
@@ -120,8 +120,8 @@ class CreateWorldGamePackageVersionSubmitResponseDataStateEnum {
 
   /// List of all possible values in this [enum][CreateWorldGamePackageVersionSubmitResponseDataStateEnum].
   static const values = <CreateWorldGamePackageVersionSubmitResponseDataStateEnum>[
-    pending,
     draft,
+    pending,
     cancelled,
     rejected,
     approved,
@@ -157,8 +157,8 @@ class CreateWorldGamePackageVersionSubmitResponseDataStateEnumTypeTransformer {
   CreateWorldGamePackageVersionSubmitResponseDataStateEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'pending': return CreateWorldGamePackageVersionSubmitResponseDataStateEnum.pending;
         case r'draft': return CreateWorldGamePackageVersionSubmitResponseDataStateEnum.draft;
+        case r'pending': return CreateWorldGamePackageVersionSubmitResponseDataStateEnum.pending;
         case r'cancelled': return CreateWorldGamePackageVersionSubmitResponseDataStateEnum.cancelled;
         case r'rejected': return CreateWorldGamePackageVersionSubmitResponseDataStateEnum.rejected;
         case r'approved': return CreateWorldGamePackageVersionSubmitResponseDataStateEnum.approved;

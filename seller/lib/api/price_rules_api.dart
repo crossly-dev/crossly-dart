@@ -185,19 +185,28 @@ class PriceRulesApi {
   /// Create or replace the price rule for a platform (and optional account / category).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updatePriceRuleWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdatePriceRuleRequest] updatePriceRuleRequest (required):
+  Future<Response> updatePriceRuleWithHttpInfo(UpdatePriceRuleRequest updatePriceRuleRequest,) async {
+    // Verify required params are set.
+    if (updatePriceRuleRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updatePriceRuleRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/price-rules';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updatePriceRuleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -213,8 +222,12 @@ class PriceRulesApi {
   }
 
   /// Create or replace the price rule for a platform (and optional account / category).
-  Future<ListPriceRulesItem> updatePriceRule() async {
-    final response = await updatePriceRuleWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdatePriceRuleRequest] updatePriceRuleRequest (required):
+  Future<ListPriceRulesItem> updatePriceRule(UpdatePriceRuleRequest updatePriceRuleRequest,) async {
+    final response = await updatePriceRuleWithHttpInfo(updatePriceRuleRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -235,10 +248,15 @@ class PriceRulesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updatePriceRuleByIdWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdatePriceRuleByIdRequest] updatePriceRuleByIdRequest (required):
+  Future<Response> updatePriceRuleByIdWithHttpInfo(String id, UpdatePriceRuleByIdRequest updatePriceRuleByIdRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updatePriceRuleByIdRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updatePriceRuleByIdRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -246,14 +264,14 @@ class PriceRulesApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updatePriceRuleByIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -273,8 +291,10 @@ class PriceRulesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListPriceRulesItem> updatePriceRuleById(String id,) async {
-    final response = await updatePriceRuleByIdWithHttpInfo(id,);
+  ///
+  /// * [UpdatePriceRuleByIdRequest] updatePriceRuleByIdRequest (required):
+  Future<ListPriceRulesItem> updatePriceRuleById(String id, UpdatePriceRuleByIdRequest updatePriceRuleByIdRequest,) async {
+    final response = await updatePriceRuleByIdWithHttpInfo(id, updatePriceRuleByIdRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

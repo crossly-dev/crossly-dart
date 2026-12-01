@@ -27,6 +27,7 @@ class ListStoriesItem {
     @required this.viewCount,
     @required this.expiresAt,
     @required this.createdAt,
+    this.publishAt,
   });
 
   String id;
@@ -57,6 +58,9 @@ class ListStoriesItem {
 
   String createdAt;
 
+  /// Scheduled: when it goes up (ISO); null once it is up.
+  String publishAt;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListStoriesItem &&
      other.id == id &&
@@ -72,7 +76,8 @@ class ListStoriesItem {
      other.position == position &&
      other.viewCount == viewCount &&
      other.expiresAt == expiresAt &&
-     other.createdAt == createdAt;
+     other.createdAt == createdAt &&
+     other.publishAt == publishAt;
 
   @override
   int get hashCode =>
@@ -90,10 +95,11 @@ class ListStoriesItem {
     (position == null ? 0 : position.hashCode) +
     (viewCount == null ? 0 : viewCount.hashCode) +
     (expiresAt == null ? 0 : expiresAt.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode);
+    (createdAt == null ? 0 : createdAt.hashCode) +
+    (publishAt == null ? 0 : publishAt.hashCode);
 
   @override
-  String toString() => 'ListStoriesItem[id=$id, mediaUrl=$mediaUrl, mediaKind=$mediaKind, caption=$caption, taggedListingIds=$taggedListingIds, overlays=$overlays, fit=$fit, mediaTransform=$mediaTransform, audience=$audience, batchId=$batchId, position=$position, viewCount=$viewCount, expiresAt=$expiresAt, createdAt=$createdAt]';
+  String toString() => 'ListStoriesItem[id=$id, mediaUrl=$mediaUrl, mediaKind=$mediaKind, caption=$caption, taggedListingIds=$taggedListingIds, overlays=$overlays, fit=$fit, mediaTransform=$mediaTransform, audience=$audience, batchId=$batchId, position=$position, viewCount=$viewCount, expiresAt=$expiresAt, createdAt=$createdAt, publishAt=$publishAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -115,6 +121,9 @@ class ListStoriesItem {
       json[r'viewCount'] = viewCount;
       json[r'expiresAt'] = expiresAt;
       json[r'createdAt'] = createdAt;
+    if (publishAt != null) {
+      json[r'publishAt'] = publishAt;
+    }
     return json;
   }
 
@@ -145,6 +154,7 @@ class ListStoriesItem {
           : num.parse(json[r'viewCount'].toString()),
         expiresAt: mapValueOfType<String>(json, r'expiresAt'),
         createdAt: mapValueOfType<String>(json, r'createdAt'),
+        publishAt: mapValueOfType<String>(json, r'publishAt'),
       );
     }
     return null;

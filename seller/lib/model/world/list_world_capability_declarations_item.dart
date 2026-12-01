@@ -232,14 +232,14 @@ class ListWorldCapabilityDeclarationsItemReviewStateEnum {
 
   String toJson() => value;
 
-  static const pending = ListWorldCapabilityDeclarationsItemReviewStateEnum._(r'pending');
   static const live = ListWorldCapabilityDeclarationsItemReviewStateEnum._(r'live');
+  static const pending = ListWorldCapabilityDeclarationsItemReviewStateEnum._(r'pending');
   static const rejected = ListWorldCapabilityDeclarationsItemReviewStateEnum._(r'rejected');
 
   /// List of all possible values in this [enum][ListWorldCapabilityDeclarationsItemReviewStateEnum].
   static const values = <ListWorldCapabilityDeclarationsItemReviewStateEnum>[
-    pending,
     live,
+    pending,
     rejected,
   ];
 
@@ -272,8 +272,8 @@ class ListWorldCapabilityDeclarationsItemReviewStateEnumTypeTransformer {
   ListWorldCapabilityDeclarationsItemReviewStateEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'pending': return ListWorldCapabilityDeclarationsItemReviewStateEnum.pending;
         case r'live': return ListWorldCapabilityDeclarationsItemReviewStateEnum.live;
+        case r'pending': return ListWorldCapabilityDeclarationsItemReviewStateEnum.pending;
         case r'rejected': return ListWorldCapabilityDeclarationsItemReviewStateEnum.rejected;
         default:
           if (allowNull == false) {

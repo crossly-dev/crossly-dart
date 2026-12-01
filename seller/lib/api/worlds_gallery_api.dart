@@ -23,7 +23,9 @@ class WorldsGalleryApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<Response> createWorldExperienceGalleryWithHttpInfo(String experienceId,) async {
+  ///
+  /// * [CreateWorldExperienceGalleryRequest] createWorldExperienceGalleryRequest:
+  Future<Response> createWorldExperienceGalleryWithHttpInfo(String experienceId, { CreateWorldExperienceGalleryRequest createWorldExperienceGalleryRequest, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -34,14 +36,14 @@ class WorldsGalleryApi {
       .replaceAll('{experienceId}', experienceId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldExperienceGalleryRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -61,8 +63,10 @@ class WorldsGalleryApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<WorldExperienceGalleryResponse> createWorldExperienceGallery(String experienceId,) async {
-    final response = await createWorldExperienceGalleryWithHttpInfo(experienceId,);
+  ///
+  /// * [CreateWorldExperienceGalleryRequest] createWorldExperienceGalleryRequest:
+  Future<WorldExperienceGalleryResponse> createWorldExperienceGallery(String experienceId, { CreateWorldExperienceGalleryRequest createWorldExperienceGalleryRequest, }) async {
+    final response = await createWorldExperienceGalleryWithHttpInfo(experienceId,  createWorldExperienceGalleryRequest: createWorldExperienceGalleryRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -83,7 +87,9 @@ class WorldsGalleryApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<Response> createWorldExperienceGalleryUploadUrlWithHttpInfo(String experienceId,) async {
+  ///
+  /// * [CreateWorldExperienceGalleryUploadUrlRequest] createWorldExperienceGalleryUploadUrlRequest:
+  Future<Response> createWorldExperienceGalleryUploadUrlWithHttpInfo(String experienceId, { CreateWorldExperienceGalleryUploadUrlRequest createWorldExperienceGalleryUploadUrlRequest, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -94,14 +100,14 @@ class WorldsGalleryApi {
       .replaceAll('{experienceId}', experienceId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldExperienceGalleryUploadUrlRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -121,8 +127,10 @@ class WorldsGalleryApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<CreateWorldExperienceGalleryUploadUrlResponse> createWorldExperienceGalleryUploadUrl(String experienceId,) async {
-    final response = await createWorldExperienceGalleryUploadUrlWithHttpInfo(experienceId,);
+  ///
+  /// * [CreateWorldExperienceGalleryUploadUrlRequest] createWorldExperienceGalleryUploadUrlRequest:
+  Future<CreateWorldExperienceGalleryUploadUrlResponse> createWorldExperienceGalleryUploadUrl(String experienceId, { CreateWorldExperienceGalleryUploadUrlRequest createWorldExperienceGalleryUploadUrlRequest, }) async {
+    final response = await createWorldExperienceGalleryUploadUrlWithHttpInfo(experienceId,  createWorldExperienceGalleryUploadUrlRequest: createWorldExperienceGalleryUploadUrlRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -273,7 +281,9 @@ class WorldsGalleryApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] mediaId (required):
-  Future<Response> updateWorldExperienceGalleryWithHttpInfo(String experienceId, String mediaId,) async {
+  ///
+  /// * [UpdateWorldExperienceGalleryRequest] updateWorldExperienceGalleryRequest:
+  Future<Response> updateWorldExperienceGalleryWithHttpInfo(String experienceId, String mediaId, { UpdateWorldExperienceGalleryRequest updateWorldExperienceGalleryRequest, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -288,14 +298,14 @@ class WorldsGalleryApi {
       .replaceAll('{mediaId}', mediaId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWorldExperienceGalleryRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -317,8 +327,10 @@ class WorldsGalleryApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] mediaId (required):
-  Future<WorldExperienceGalleryResponse> updateWorldExperienceGallery(String experienceId, String mediaId,) async {
-    final response = await updateWorldExperienceGalleryWithHttpInfo(experienceId, mediaId,);
+  ///
+  /// * [UpdateWorldExperienceGalleryRequest] updateWorldExperienceGalleryRequest:
+  Future<WorldExperienceGalleryResponse> updateWorldExperienceGallery(String experienceId, String mediaId, { UpdateWorldExperienceGalleryRequest updateWorldExperienceGalleryRequest, }) async {
+    final response = await updateWorldExperienceGalleryWithHttpInfo(experienceId, mediaId,  updateWorldExperienceGalleryRequest: updateWorldExperienceGalleryRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -339,7 +351,9 @@ class WorldsGalleryApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<Response> updateWorldExperienceGalleryOrderWithHttpInfo(String experienceId,) async {
+  ///
+  /// * [CreateSaleBulkDeleteRequest] createSaleBulkDeleteRequest:
+  Future<Response> updateWorldExperienceGalleryOrderWithHttpInfo(String experienceId, { CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -350,14 +364,14 @@ class WorldsGalleryApi {
       .replaceAll('{experienceId}', experienceId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createSaleBulkDeleteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -377,8 +391,10 @@ class WorldsGalleryApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<UpdateWorldExperienceGalleryRoleResponse> updateWorldExperienceGalleryOrder(String experienceId,) async {
-    final response = await updateWorldExperienceGalleryOrderWithHttpInfo(experienceId,);
+  ///
+  /// * [CreateSaleBulkDeleteRequest] createSaleBulkDeleteRequest:
+  Future<UpdateWorldExperienceGalleryRoleResponse> updateWorldExperienceGalleryOrder(String experienceId, { CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest, }) async {
+    final response = await updateWorldExperienceGalleryOrderWithHttpInfo(experienceId,  createSaleBulkDeleteRequest: createSaleBulkDeleteRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -401,7 +417,9 @@ class WorldsGalleryApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] mediaId (required):
-  Future<Response> updateWorldExperienceGalleryRoleWithHttpInfo(String experienceId, String mediaId,) async {
+  ///
+  /// * [UpdateWorldExperienceGalleryRoleRequest] updateWorldExperienceGalleryRoleRequest:
+  Future<Response> updateWorldExperienceGalleryRoleWithHttpInfo(String experienceId, String mediaId, { UpdateWorldExperienceGalleryRoleRequest updateWorldExperienceGalleryRoleRequest, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -416,14 +434,14 @@ class WorldsGalleryApi {
       .replaceAll('{mediaId}', mediaId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWorldExperienceGalleryRoleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -445,8 +463,10 @@ class WorldsGalleryApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] mediaId (required):
-  Future<UpdateWorldExperienceGalleryRoleResponse> updateWorldExperienceGalleryRole(String experienceId, String mediaId,) async {
-    final response = await updateWorldExperienceGalleryRoleWithHttpInfo(experienceId, mediaId,);
+  ///
+  /// * [UpdateWorldExperienceGalleryRoleRequest] updateWorldExperienceGalleryRoleRequest:
+  Future<UpdateWorldExperienceGalleryRoleResponse> updateWorldExperienceGalleryRole(String experienceId, String mediaId, { UpdateWorldExperienceGalleryRoleRequest updateWorldExperienceGalleryRoleRequest, }) async {
+    final response = await updateWorldExperienceGalleryRoleWithHttpInfo(experienceId, mediaId,  updateWorldExperienceGalleryRoleRequest: updateWorldExperienceGalleryRoleRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -467,7 +487,9 @@ class WorldsGalleryApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<Response> updateWorldExperienceGalleryTrailerUrlWithHttpInfo(String experienceId,) async {
+  ///
+  /// * [UpdateWorldExperienceGalleryTrailerUrlRequest] updateWorldExperienceGalleryTrailerUrlRequest:
+  Future<Response> updateWorldExperienceGalleryTrailerUrlWithHttpInfo(String experienceId, { UpdateWorldExperienceGalleryTrailerUrlRequest updateWorldExperienceGalleryTrailerUrlRequest, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -478,14 +500,14 @@ class WorldsGalleryApi {
       .replaceAll('{experienceId}', experienceId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWorldExperienceGalleryTrailerUrlRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -505,8 +527,10 @@ class WorldsGalleryApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<WorldExperienceGalleryResponse> updateWorldExperienceGalleryTrailerUrl(String experienceId,) async {
-    final response = await updateWorldExperienceGalleryTrailerUrlWithHttpInfo(experienceId,);
+  ///
+  /// * [UpdateWorldExperienceGalleryTrailerUrlRequest] updateWorldExperienceGalleryTrailerUrlRequest:
+  Future<WorldExperienceGalleryResponse> updateWorldExperienceGalleryTrailerUrl(String experienceId, { UpdateWorldExperienceGalleryTrailerUrlRequest updateWorldExperienceGalleryTrailerUrlRequest, }) async {
+    final response = await updateWorldExperienceGalleryTrailerUrlWithHttpInfo(experienceId,  updateWorldExperienceGalleryTrailerUrlRequest: updateWorldExperienceGalleryTrailerUrlRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

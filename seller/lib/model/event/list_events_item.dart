@@ -76,7 +76,7 @@ class ListEventsItem {
 
   String liveStreamId;
 
-  ListEventsItemDropRef dropRef;
+  TypeId2 dropRef;
 
   String discountCodeId;
 
@@ -240,7 +240,7 @@ class ListEventsItem {
           ? (json[r'listingIds'] as List).cast<String>()
           : null,
         liveStreamId: mapValueOfType<String>(json, r'liveStreamId'),
-        dropRef: ListEventsItemDropRef.fromJson(json[r'dropRef']),
+        dropRef: TypeId2.fromJson(json[r'dropRef']),
         discountCodeId: mapValueOfType<String>(json, r'discountCodeId'),
         featureOnStorefront: mapValueOfType<bool>(json, r'featureOnStorefront'),
         notifyFollowers: mapValueOfType<bool>(json, r'notifyFollowers'),
@@ -308,14 +308,14 @@ class ListEventsItemPhaseEnum {
   String toJson() => value;
 
   static const live = ListEventsItemPhaseEnum._(r'live');
-  static const ended = ListEventsItemPhaseEnum._(r'ended');
   static const upcoming = ListEventsItemPhaseEnum._(r'upcoming');
+  static const ended = ListEventsItemPhaseEnum._(r'ended');
 
   /// List of all possible values in this [enum][ListEventsItemPhaseEnum].
   static const values = <ListEventsItemPhaseEnum>[
     live,
-    ended,
     upcoming,
+    ended,
   ];
 
   static ListEventsItemPhaseEnum fromJson(dynamic value) =>
@@ -348,8 +348,8 @@ class ListEventsItemPhaseEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'live': return ListEventsItemPhaseEnum.live;
-        case r'ended': return ListEventsItemPhaseEnum.ended;
         case r'upcoming': return ListEventsItemPhaseEnum.upcoming;
+        case r'ended': return ListEventsItemPhaseEnum.ended;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

@@ -16,6 +16,8 @@ class GetOrderResponse {
     this.appShare,
     @required this.carrierTracking,
     this.trade,
+    this.buyerCompany,
+    this.buyerAddress,
     this.salePrice,
     this.platformFee,
     this.taxCollected,
@@ -32,13 +34,15 @@ class GetOrderResponse {
     @required this.platform,
     @required this.status,
     this.notes,
+    this.storefrontId,
     this.source_,
+    this.assigneeMemberId,
     this.inventoryItemId,
     this.listingId,
     this.platformListingId,
-    this.storefrontId,
     this.handlingTimeDays,
     this.platformOrderId,
+    this.orderNumber,
     this.reportedByAppId,
     this.buyerUsername,
     this.pickupPoint,
@@ -78,6 +82,7 @@ class GetOrderResponse {
     @required this.oversoldBy,
     this.lastStatusCheckAt,
     this.lastChatCheckAt,
+    this.lastTrackingCheckAt,
     @required this.isDisputed,
     this.disputeReason,
     this.disputePlatformCaseId,
@@ -106,6 +111,10 @@ class GetOrderResponse {
   GetOrderResponseCarrierTrackingEnum carrierTracking;
 
   GetOrderResponseTrade trade;
+
+  GetOrderResponseBuyerCompany buyerCompany;
+
+  GetOrderResponseBuyerAddress buyerAddress;
 
   /// DOLLARS (numbers, as order.created sends them). null = not known (no sale row, or details pending).
   num salePrice;
@@ -143,7 +152,11 @@ class GetOrderResponse {
 
   String notes;
 
+  String storefrontId;
+
   String source_;
+
+  String assigneeMemberId;
 
   String inventoryItemId;
 
@@ -151,11 +164,11 @@ class GetOrderResponse {
 
   String platformListingId;
 
-  String storefrontId;
-
   num handlingTimeDays;
 
   String platformOrderId;
+
+  String orderNumber;
 
   String reportedByAppId;
 
@@ -235,6 +248,8 @@ class GetOrderResponse {
 
   DateTime lastChatCheckAt;
 
+  DateTime lastTrackingCheckAt;
+
   bool isDisputed;
 
   String disputeReason;
@@ -282,6 +297,8 @@ class GetOrderResponse {
      other.appShare == appShare &&
      other.carrierTracking == carrierTracking &&
      other.trade == trade &&
+     other.buyerCompany == buyerCompany &&
+     other.buyerAddress == buyerAddress &&
      other.salePrice == salePrice &&
      other.platformFee == platformFee &&
      other.taxCollected == taxCollected &&
@@ -298,13 +315,15 @@ class GetOrderResponse {
      other.platform == platform &&
      other.status == status &&
      other.notes == notes &&
+     other.storefrontId == storefrontId &&
      other.source_ == source_ &&
+     other.assigneeMemberId == assigneeMemberId &&
      other.inventoryItemId == inventoryItemId &&
      other.listingId == listingId &&
      other.platformListingId == platformListingId &&
-     other.storefrontId == storefrontId &&
      other.handlingTimeDays == handlingTimeDays &&
      other.platformOrderId == platformOrderId &&
+     other.orderNumber == orderNumber &&
      other.reportedByAppId == reportedByAppId &&
      other.buyerUsername == buyerUsername &&
      other.pickupPoint == pickupPoint &&
@@ -344,6 +363,7 @@ class GetOrderResponse {
      other.oversoldBy == oversoldBy &&
      other.lastStatusCheckAt == lastStatusCheckAt &&
      other.lastChatCheckAt == lastChatCheckAt &&
+     other.lastTrackingCheckAt == lastTrackingCheckAt &&
      other.isDisputed == isDisputed &&
      other.disputeReason == disputeReason &&
      other.disputePlatformCaseId == disputePlatformCaseId &&
@@ -372,6 +392,8 @@ class GetOrderResponse {
     (appShare == null ? 0 : appShare.hashCode) +
     (carrierTracking == null ? 0 : carrierTracking.hashCode) +
     (trade == null ? 0 : trade.hashCode) +
+    (buyerCompany == null ? 0 : buyerCompany.hashCode) +
+    (buyerAddress == null ? 0 : buyerAddress.hashCode) +
     (salePrice == null ? 0 : salePrice.hashCode) +
     (platformFee == null ? 0 : platformFee.hashCode) +
     (taxCollected == null ? 0 : taxCollected.hashCode) +
@@ -388,13 +410,15 @@ class GetOrderResponse {
     (platform == null ? 0 : platform.hashCode) +
     (status == null ? 0 : status.hashCode) +
     (notes == null ? 0 : notes.hashCode) +
+    (storefrontId == null ? 0 : storefrontId.hashCode) +
     (source_ == null ? 0 : source_.hashCode) +
+    (assigneeMemberId == null ? 0 : assigneeMemberId.hashCode) +
     (inventoryItemId == null ? 0 : inventoryItemId.hashCode) +
     (listingId == null ? 0 : listingId.hashCode) +
     (platformListingId == null ? 0 : platformListingId.hashCode) +
-    (storefrontId == null ? 0 : storefrontId.hashCode) +
     (handlingTimeDays == null ? 0 : handlingTimeDays.hashCode) +
     (platformOrderId == null ? 0 : platformOrderId.hashCode) +
+    (orderNumber == null ? 0 : orderNumber.hashCode) +
     (reportedByAppId == null ? 0 : reportedByAppId.hashCode) +
     (buyerUsername == null ? 0 : buyerUsername.hashCode) +
     (pickupPoint == null ? 0 : pickupPoint.hashCode) +
@@ -434,6 +458,7 @@ class GetOrderResponse {
     (oversoldBy == null ? 0 : oversoldBy.hashCode) +
     (lastStatusCheckAt == null ? 0 : lastStatusCheckAt.hashCode) +
     (lastChatCheckAt == null ? 0 : lastChatCheckAt.hashCode) +
+    (lastTrackingCheckAt == null ? 0 : lastTrackingCheckAt.hashCode) +
     (isDisputed == null ? 0 : isDisputed.hashCode) +
     (disputeReason == null ? 0 : disputeReason.hashCode) +
     (disputePlatformCaseId == null ? 0 : disputePlatformCaseId.hashCode) +
@@ -457,7 +482,7 @@ class GetOrderResponse {
     (deletedAt == null ? 0 : deletedAt.hashCode);
 
   @override
-  String toString() => 'GetOrderResponse[appShare=$appShare, carrierTracking=$carrierTracking, trade=$trade, salePrice=$salePrice, platformFee=$platformFee, taxCollected=$taxCollected, shippingCharged=$shippingCharged, feeSource=$feeSource, detailsPending=$detailsPending, sku=$sku, quantity=$quantity, lineItems=$lineItems, id=$id, createdAt=$createdAt, updatedAt=$updatedAt, userId=$userId, platform=$platform, status=$status, notes=$notes, source_=$source_, inventoryItemId=$inventoryItemId, listingId=$listingId, platformListingId=$platformListingId, storefrontId=$storefrontId, handlingTimeDays=$handlingTimeDays, platformOrderId=$platformOrderId, reportedByAppId=$reportedByAppId, buyerUsername=$buyerUsername, pickupPoint=$pickupPoint, consolidationId=$consolidationId, dutiesCents=$dutiesCents, dutiesRefundedAt=$dutiesRefundedAt, salesChannel=$salesChannel, channelLocationId=$channelLocationId, channel=$channel, invoiceId=$invoiceId, buyerCompanyId=$buyerCompanyId, packagePresetId=$packagePresetId, carrier=$carrier, service=$service, trackingNumber=$trackingNumber, easypostShipmentId=$easypostShipmentId, easypostTrackerId=$easypostTrackerId, easypostRateId=$easypostRateId, shippingLabelUrl=$shippingLabelUrl, labelPurchasedAt=$labelPurchasedAt, shippedAt=$shippedAt, estimatedDelivery=$estimatedDelivery, deliveredAt=$deliveredAt, carrierStatus=$carrierStatus, carrierStatusDetail=$carrierStatusDetail, trackingHistory=$trackingHistory, deliveryLocation=$deliveryLocation, deliverySignature=$deliverySignature, trackingSubmittedAt=$trackingSubmittedAt, trackingSubmitStatus=$trackingSubmitStatus, labelCost=$labelCost, costOfGoods=$costOfGoods, requestedCarrier=$requestedCarrier, requestedService=$requestedService, shipByAt=$shipByAt, shipByAlertedAt=$shipByAlertedAt, oversoldBy=$oversoldBy, lastStatusCheckAt=$lastStatusCheckAt, lastChatCheckAt=$lastChatCheckAt, isDisputed=$isDisputed, disputeReason=$disputeReason, disputePlatformCaseId=$disputePlatformCaseId, disputeResolvedAt=$disputeResolvedAt, refundAmount=$refundAmount, refundReason=$refundReason, refundPlatformId=$refundPlatformId, refundedAt=$refundedAt, cancelledAt=$cancelledAt, cancellationReason=$cancellationReason, arrivalConditionRequestedAt=$arrivalConditionRequestedAt, arrivalConditionSubmittedAt=$arrivalConditionSubmittedAt, arrivalConditionDeclinedAt=$arrivalConditionDeclinedAt, deliveryPhotoUrl=$deliveryPhotoUrl, deliveryPhotoSource=$deliveryPhotoSource, purchaseOrderRef=$purchaseOrderRef, arrivalConditionPhotos=$arrivalConditionPhotos, buyerEmail=$buyerEmail, fulfillmentMethod=$fulfillmentMethod, platformConfirmedAt=$platformConfirmedAt, deletedAt=$deletedAt]';
+  String toString() => 'GetOrderResponse[appShare=$appShare, carrierTracking=$carrierTracking, trade=$trade, buyerCompany=$buyerCompany, buyerAddress=$buyerAddress, salePrice=$salePrice, platformFee=$platformFee, taxCollected=$taxCollected, shippingCharged=$shippingCharged, feeSource=$feeSource, detailsPending=$detailsPending, sku=$sku, quantity=$quantity, lineItems=$lineItems, id=$id, createdAt=$createdAt, updatedAt=$updatedAt, userId=$userId, platform=$platform, status=$status, notes=$notes, storefrontId=$storefrontId, source_=$source_, assigneeMemberId=$assigneeMemberId, inventoryItemId=$inventoryItemId, listingId=$listingId, platformListingId=$platformListingId, handlingTimeDays=$handlingTimeDays, platformOrderId=$platformOrderId, orderNumber=$orderNumber, reportedByAppId=$reportedByAppId, buyerUsername=$buyerUsername, pickupPoint=$pickupPoint, consolidationId=$consolidationId, dutiesCents=$dutiesCents, dutiesRefundedAt=$dutiesRefundedAt, salesChannel=$salesChannel, channelLocationId=$channelLocationId, channel=$channel, invoiceId=$invoiceId, buyerCompanyId=$buyerCompanyId, packagePresetId=$packagePresetId, carrier=$carrier, service=$service, trackingNumber=$trackingNumber, easypostShipmentId=$easypostShipmentId, easypostTrackerId=$easypostTrackerId, easypostRateId=$easypostRateId, shippingLabelUrl=$shippingLabelUrl, labelPurchasedAt=$labelPurchasedAt, shippedAt=$shippedAt, estimatedDelivery=$estimatedDelivery, deliveredAt=$deliveredAt, carrierStatus=$carrierStatus, carrierStatusDetail=$carrierStatusDetail, trackingHistory=$trackingHistory, deliveryLocation=$deliveryLocation, deliverySignature=$deliverySignature, trackingSubmittedAt=$trackingSubmittedAt, trackingSubmitStatus=$trackingSubmitStatus, labelCost=$labelCost, costOfGoods=$costOfGoods, requestedCarrier=$requestedCarrier, requestedService=$requestedService, shipByAt=$shipByAt, shipByAlertedAt=$shipByAlertedAt, oversoldBy=$oversoldBy, lastStatusCheckAt=$lastStatusCheckAt, lastChatCheckAt=$lastChatCheckAt, lastTrackingCheckAt=$lastTrackingCheckAt, isDisputed=$isDisputed, disputeReason=$disputeReason, disputePlatformCaseId=$disputePlatformCaseId, disputeResolvedAt=$disputeResolvedAt, refundAmount=$refundAmount, refundReason=$refundReason, refundPlatformId=$refundPlatformId, refundedAt=$refundedAt, cancelledAt=$cancelledAt, cancellationReason=$cancellationReason, arrivalConditionRequestedAt=$arrivalConditionRequestedAt, arrivalConditionSubmittedAt=$arrivalConditionSubmittedAt, arrivalConditionDeclinedAt=$arrivalConditionDeclinedAt, deliveryPhotoUrl=$deliveryPhotoUrl, deliveryPhotoSource=$deliveryPhotoSource, purchaseOrderRef=$purchaseOrderRef, arrivalConditionPhotos=$arrivalConditionPhotos, buyerEmail=$buyerEmail, fulfillmentMethod=$fulfillmentMethod, platformConfirmedAt=$platformConfirmedAt, deletedAt=$deletedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -467,6 +492,12 @@ class GetOrderResponse {
       json[r'carrierTracking'] = carrierTracking;
     if (trade != null) {
       json[r'trade'] = trade;
+    }
+    if (buyerCompany != null) {
+      json[r'buyerCompany'] = buyerCompany;
+    }
+    if (buyerAddress != null) {
+      json[r'buyerAddress'] = buyerAddress;
     }
     if (salePrice != null) {
       json[r'salePrice'] = salePrice;
@@ -498,8 +529,14 @@ class GetOrderResponse {
     if (notes != null) {
       json[r'notes'] = notes;
     }
+    if (storefrontId != null) {
+      json[r'storefrontId'] = storefrontId;
+    }
     if (source_ != null) {
       json[r'source'] = source_;
+    }
+    if (assigneeMemberId != null) {
+      json[r'assigneeMemberId'] = assigneeMemberId;
     }
     if (inventoryItemId != null) {
       json[r'inventoryItemId'] = inventoryItemId;
@@ -510,14 +547,14 @@ class GetOrderResponse {
     if (platformListingId != null) {
       json[r'platformListingId'] = platformListingId;
     }
-    if (storefrontId != null) {
-      json[r'storefrontId'] = storefrontId;
-    }
     if (handlingTimeDays != null) {
       json[r'handlingTimeDays'] = handlingTimeDays;
     }
     if (platformOrderId != null) {
       json[r'platformOrderId'] = platformOrderId;
+    }
+    if (orderNumber != null) {
+      json[r'orderNumber'] = orderNumber;
     }
     if (reportedByAppId != null) {
       json[r'reportedByAppId'] = reportedByAppId;
@@ -628,6 +665,9 @@ class GetOrderResponse {
     if (lastChatCheckAt != null) {
       json[r'lastChatCheckAt'] = lastChatCheckAt.toUtc().toIso8601String();
     }
+    if (lastTrackingCheckAt != null) {
+      json[r'lastTrackingCheckAt'] = lastTrackingCheckAt.toUtc().toIso8601String();
+    }
       json[r'isDisputed'] = isDisputed;
     if (disputeReason != null) {
       json[r'disputeReason'] = disputeReason;
@@ -698,6 +738,8 @@ class GetOrderResponse {
         appShare: GetOrderResponseAppShare.fromJson(json[r'appShare']),
         carrierTracking: GetOrderResponseCarrierTrackingEnum.fromJson(json[r'carrierTracking']),
         trade: GetOrderResponseTrade.fromJson(json[r'trade']),
+        buyerCompany: GetOrderResponseBuyerCompany.fromJson(json[r'buyerCompany']),
+        buyerAddress: GetOrderResponseBuyerAddress.fromJson(json[r'buyerAddress']),
         salePrice: json[r'salePrice'] == null
           ? null
           : num.parse(json[r'salePrice'].toString()),
@@ -724,15 +766,17 @@ class GetOrderResponse {
         platform: mapValueOfType<String>(json, r'platform'),
         status: mapValueOfType<String>(json, r'status'),
         notes: mapValueOfType<String>(json, r'notes'),
+        storefrontId: mapValueOfType<String>(json, r'storefrontId'),
         source_: mapValueOfType<String>(json, r'source'),
+        assigneeMemberId: mapValueOfType<String>(json, r'assigneeMemberId'),
         inventoryItemId: mapValueOfType<String>(json, r'inventoryItemId'),
         listingId: mapValueOfType<String>(json, r'listingId'),
         platformListingId: mapValueOfType<String>(json, r'platformListingId'),
-        storefrontId: mapValueOfType<String>(json, r'storefrontId'),
         handlingTimeDays: json[r'handlingTimeDays'] == null
           ? null
           : num.parse(json[r'handlingTimeDays'].toString()),
         platformOrderId: mapValueOfType<String>(json, r'platformOrderId'),
+        orderNumber: mapValueOfType<String>(json, r'orderNumber'),
         reportedByAppId: mapValueOfType<String>(json, r'reportedByAppId'),
         buyerUsername: mapValueOfType<String>(json, r'buyerUsername'),
         pickupPoint: mapValueOfType<Map<String, Object>>(json, r'pickupPoint'),
@@ -776,6 +820,7 @@ class GetOrderResponse {
           : num.parse(json[r'oversoldBy'].toString()),
         lastStatusCheckAt: mapDateTime(json, r'lastStatusCheckAt', ''),
         lastChatCheckAt: mapDateTime(json, r'lastChatCheckAt', ''),
+        lastTrackingCheckAt: mapDateTime(json, r'lastTrackingCheckAt', ''),
         isDisputed: mapValueOfType<bool>(json, r'isDisputed'),
         disputeReason: mapValueOfType<String>(json, r'disputeReason'),
         disputePlatformCaseId: mapValueOfType<String>(json, r'disputePlatformCaseId'),
@@ -850,18 +895,18 @@ class GetOrderResponseCarrierTrackingEnum {
 
   String toJson() => value;
 
-  static const platform = GetOrderResponseCarrierTrackingEnum._(r'platform');
-  static const none = GetOrderResponseCarrierTrackingEnum._(r'none');
-  static const crossly = GetOrderResponseCarrierTrackingEnum._(r'crossly');
   static const off = GetOrderResponseCarrierTrackingEnum._(r'off');
+  static const platform = GetOrderResponseCarrierTrackingEnum._(r'platform');
+  static const crossly = GetOrderResponseCarrierTrackingEnum._(r'crossly');
+  static const none = GetOrderResponseCarrierTrackingEnum._(r'none');
   static const crosslyLabel = GetOrderResponseCarrierTrackingEnum._(r'crossly_label');
 
   /// List of all possible values in this [enum][GetOrderResponseCarrierTrackingEnum].
   static const values = <GetOrderResponseCarrierTrackingEnum>[
-    platform,
-    none,
-    crossly,
     off,
+    platform,
+    crossly,
+    none,
     crosslyLabel,
   ];
 
@@ -894,10 +939,10 @@ class GetOrderResponseCarrierTrackingEnumTypeTransformer {
   GetOrderResponseCarrierTrackingEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'platform': return GetOrderResponseCarrierTrackingEnum.platform;
-        case r'none': return GetOrderResponseCarrierTrackingEnum.none;
-        case r'crossly': return GetOrderResponseCarrierTrackingEnum.crossly;
         case r'off': return GetOrderResponseCarrierTrackingEnum.off;
+        case r'platform': return GetOrderResponseCarrierTrackingEnum.platform;
+        case r'crossly': return GetOrderResponseCarrierTrackingEnum.crossly;
+        case r'none': return GetOrderResponseCarrierTrackingEnum.none;
         case r'crossly_label': return GetOrderResponseCarrierTrackingEnum.crosslyLabel;
         default:
           if (allowNull == false) {

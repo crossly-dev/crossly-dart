@@ -83,7 +83,9 @@ class AppManagedListingsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createListingCommandCompleteWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateListingCommandCompleteRequest] createListingCommandCompleteRequest:
+  Future<Response> createListingCommandCompleteWithHttpInfo(String id, { CreateListingCommandCompleteRequest createListingCommandCompleteRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -94,14 +96,14 @@ class AppManagedListingsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createListingCommandCompleteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -121,8 +123,10 @@ class AppManagedListingsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListListingCommandsItem> createListingCommandComplete(String id,) async {
-    final response = await createListingCommandCompleteWithHttpInfo(id,);
+  ///
+  /// * [CreateListingCommandCompleteRequest] createListingCommandCompleteRequest:
+  Future<ListListingCommandsItem> createListingCommandComplete(String id, { CreateListingCommandCompleteRequest createListingCommandCompleteRequest, }) async {
+    final response = await createListingCommandCompleteWithHttpInfo(id,  createListingCommandCompleteRequest: createListingCommandCompleteRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -143,10 +147,15 @@ class AppManagedListingsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createListingCommandFailWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateListingCommandFailRequest] createListingCommandFailRequest (required):
+  Future<Response> createListingCommandFailWithHttpInfo(String id, CreateListingCommandFailRequest createListingCommandFailRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createListingCommandFailRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createListingCommandFailRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -154,14 +163,14 @@ class AppManagedListingsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createListingCommandFailRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -181,8 +190,10 @@ class AppManagedListingsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListListingCommandsItem> createListingCommandFail(String id,) async {
-    final response = await createListingCommandFailWithHttpInfo(id,);
+  ///
+  /// * [CreateListingCommandFailRequest] createListingCommandFailRequest (required):
+  Future<ListListingCommandsItem> createListingCommandFail(String id, CreateListingCommandFailRequest createListingCommandFailRequest,) async {
+    final response = await createListingCommandFailWithHttpInfo(id, createListingCommandFailRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -205,10 +216,15 @@ class AppManagedListingsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createListingEventWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateListingEventRequest] createListingEventRequest (required):
+  Future<Response> createListingEventWithHttpInfo(String id, CreateListingEventRequest createListingEventRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createListingEventRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createListingEventRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -216,14 +232,14 @@ class AppManagedListingsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createListingEventRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -245,8 +261,10 @@ class AppManagedListingsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateListingEventResponse> createListingEvent(String id,) async {
-    final response = await createListingEventWithHttpInfo(id,);
+  ///
+  /// * [CreateListingEventRequest] createListingEventRequest (required):
+  Future<CreateListingEventResponse> createListingEvent(String id, CreateListingEventRequest createListingEventRequest,) async {
+    final response = await createListingEventWithHttpInfo(id, createListingEventRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -263,19 +281,28 @@ class AppManagedListingsApi {
   /// Report up to 100 marketplace events keyed by platform + externalId. One bad event never fails the rest.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createListingEvent2WithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateListingEvent2Request] createListingEvent2Request (required):
+  Future<Response> createListingEvent2WithHttpInfo(CreateListingEvent2Request createListingEvent2Request,) async {
+    // Verify required params are set.
+    if (createListingEvent2Request == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createListingEvent2Request');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/listings/events';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createListingEvent2Request;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -291,8 +318,12 @@ class AppManagedListingsApi {
   }
 
   /// Report up to 100 marketplace events keyed by platform + externalId. One bad event never fails the rest.
-  Future<CreateListingEvent2Response> createListingEvent2() async {
-    final response = await createListingEvent2WithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateListingEvent2Request] createListingEvent2Request (required):
+  Future<CreateListingEvent2Response> createListingEvent2(CreateListingEvent2Request createListingEvent2Request,) async {
+    final response = await createListingEvent2WithHttpInfo(createListingEvent2Request,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -311,19 +342,28 @@ class AppManagedListingsApi {
   /// Direct when Crossly holds the seller's own connection (verified by item id: exists, active, theirs); relayed otherwise, on your attestation plus `snapshot`. The listing shows \"Managed by <your app>\". Your revenue share is charged only on sales made on Crossly Shop; sales on eBay or any other marketplace never carry an app fee.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createListingLinkWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateListingLinkRequest] createListingLinkRequest (required):
+  Future<Response> createListingLinkWithHttpInfo(CreateListingLinkRequest createListingLinkRequest,) async {
+    // Verify required params are set.
+    if (createListingLinkRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createListingLinkRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/listings/link';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createListingLinkRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -341,8 +381,12 @@ class AppManagedListingsApi {
   /// Link a live marketplace listing your app already manages into Crossly (no re-listing). Idempotent.
   ///
   /// Direct when Crossly holds the seller's own connection (verified by item id: exists, active, theirs); relayed otherwise, on your attestation plus `snapshot`. The listing shows \"Managed by <your app>\". Your revenue share is charged only on sales made on Crossly Shop; sales on eBay or any other marketplace never carry an app fee.
-  Future<CreateListingLinkResponse> createListingLink() async {
-    final response = await createListingLinkWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateListingLinkRequest] createListingLinkRequest (required):
+  Future<CreateListingLinkResponse> createListingLink(CreateListingLinkRequest createListingLinkRequest,) async {
+    final response = await createListingLinkWithHttpInfo(createListingLinkRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -359,19 +403,28 @@ class AppManagedListingsApi {
   /// Link up to 100 live marketplace listings. Each item succeeds or fails on its own; re-sending is safe.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createListingLinkBulkWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateListingLinkBulkRequest] createListingLinkBulkRequest (required):
+  Future<Response> createListingLinkBulkWithHttpInfo(CreateListingLinkBulkRequest createListingLinkBulkRequest,) async {
+    // Verify required params are set.
+    if (createListingLinkBulkRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createListingLinkBulkRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/listings/link/bulk';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createListingLinkBulkRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -387,8 +440,12 @@ class AppManagedListingsApi {
   }
 
   /// Link up to 100 live marketplace listings. Each item succeeds or fails on its own; re-sending is safe.
-  Future<CreateListingLinkBulkResponse> createListingLinkBulk() async {
-    final response = await createListingLinkBulkWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateListingLinkBulkRequest] createListingLinkBulkRequest (required):
+  Future<CreateListingLinkBulkResponse> createListingLinkBulk(CreateListingLinkBulkRequest createListingLinkBulkRequest,) async {
+    final response = await createListingLinkBulkWithHttpInfo(createListingLinkBulkRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -413,7 +470,9 @@ class AppManagedListingsApi {
   /// * [String] id (required):
   ///
   /// * [String] platform (required):
-  Future<Response> createListingPlatformRecloneWithHttpInfo(String id, String platform,) async {
+  ///
+  /// * [CreateListingPlatformRecloneRequest] createListingPlatformRecloneRequest:
+  Future<Response> createListingPlatformRecloneWithHttpInfo(String id, String platform, { CreateListingPlatformRecloneRequest createListingPlatformRecloneRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -428,14 +487,14 @@ class AppManagedListingsApi {
       .replaceAll('{platform}', platform);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createListingPlatformRecloneRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -459,8 +518,10 @@ class AppManagedListingsApi {
   /// * [String] id (required):
   ///
   /// * [String] platform (required):
-  Future<CreateListingPlatformRecloneResponse> createListingPlatformReclone(String id, String platform,) async {
-    final response = await createListingPlatformRecloneWithHttpInfo(id, platform,);
+  ///
+  /// * [CreateListingPlatformRecloneRequest] createListingPlatformRecloneRequest:
+  Future<CreateListingPlatformRecloneResponse> createListingPlatformReclone(String id, String platform, { CreateListingPlatformRecloneRequest createListingPlatformRecloneRequest, }) async {
+    final response = await createListingPlatformRecloneWithHttpInfo(id, platform,  createListingPlatformRecloneRequest: createListingPlatformRecloneRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -621,7 +682,9 @@ class AppManagedListingsApi {
   /// * [String] id (required):
   ///
   /// * [String] platform (required):
-  Future<Response> createListingPlatformTakeOverWithHttpInfo(String id, String platform,) async {
+  ///
+  /// * [CreateOrderTakeOverRequest] createOrderTakeOverRequest:
+  Future<Response> createListingPlatformTakeOverWithHttpInfo(String id, String platform, { CreateOrderTakeOverRequest createOrderTakeOverRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -636,14 +699,14 @@ class AppManagedListingsApi {
       .replaceAll('{platform}', platform);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createOrderTakeOverRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -667,8 +730,10 @@ class AppManagedListingsApi {
   /// * [String] id (required):
   ///
   /// * [String] platform (required):
-  Future<CreateListingPlatformTakeOverResponse> createListingPlatformTakeOver(String id, String platform,) async {
-    final response = await createListingPlatformTakeOverWithHttpInfo(id, platform,);
+  ///
+  /// * [CreateOrderTakeOverRequest] createOrderTakeOverRequest:
+  Future<CreateListingPlatformTakeOverResponse> createListingPlatformTakeOver(String id, String platform, { CreateOrderTakeOverRequest createOrderTakeOverRequest, }) async {
+    final response = await createListingPlatformTakeOverWithHttpInfo(id, platform,  createOrderTakeOverRequest: createOrderTakeOverRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -745,19 +810,28 @@ class AppManagedListingsApi {
   /// Report up to 100 order events (shipped, cancelled, refunded, delivered) keyed by platform + platformOrderId. Each completes the matching open order command. One bad event never fails the rest.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createOrderEventWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderEventRequest] createOrderEventRequest (required):
+  Future<Response> createOrderEventWithHttpInfo(CreateOrderEventRequest createOrderEventRequest,) async {
+    // Verify required params are set.
+    if (createOrderEventRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createOrderEventRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/orders/events';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createOrderEventRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -773,8 +847,12 @@ class AppManagedListingsApi {
   }
 
   /// Report up to 100 order events (shipped, cancelled, refunded, delivered) keyed by platform + platformOrderId. Each completes the matching open order command. One bad event never fails the rest.
-  Future<CreateOrderEventResponse> createOrderEvent() async {
-    final response = await createOrderEventWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderEventRequest] createOrderEventRequest (required):
+  Future<CreateOrderEventResponse> createOrderEvent(CreateOrderEventRequest createOrderEventRequest,) async {
+    final response = await createOrderEventWithHttpInfo(createOrderEventRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -795,7 +873,9 @@ class AppManagedListingsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createOrderTakeOverWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateOrderTakeOverRequest] createOrderTakeOverRequest:
+  Future<Response> createOrderTakeOverWithHttpInfo(String id, { CreateOrderTakeOverRequest createOrderTakeOverRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -806,14 +886,14 @@ class AppManagedListingsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createOrderTakeOverRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -833,8 +913,10 @@ class AppManagedListingsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateOrderTakeOverResponse> createOrderTakeOver(String id,) async {
-    final response = await createOrderTakeOverWithHttpInfo(id,);
+  ///
+  /// * [CreateOrderTakeOverRequest] createOrderTakeOverRequest:
+  Future<CreateOrderTakeOverResponse> createOrderTakeOver(String id, { CreateOrderTakeOverRequest createOrderTakeOverRequest, }) async {
+    final response = await createOrderTakeOverWithHttpInfo(id,  createOrderTakeOverRequest: createOrderTakeOverRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

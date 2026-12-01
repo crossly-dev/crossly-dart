@@ -126,17 +126,17 @@ class GetShowroomResponseDataRoomSizeEnum {
   String toJson() => value;
 
   static const auto = GetShowroomResponseDataRoomSizeEnum._(r'auto');
+  static const compact = GetShowroomResponseDataRoomSizeEnum._(r'compact');
   static const standard = GetShowroomResponseDataRoomSizeEnum._(r'standard');
   static const large = GetShowroomResponseDataRoomSizeEnum._(r'large');
-  static const compact = GetShowroomResponseDataRoomSizeEnum._(r'compact');
   static const flagship = GetShowroomResponseDataRoomSizeEnum._(r'flagship');
 
   /// List of all possible values in this [enum][GetShowroomResponseDataRoomSizeEnum].
   static const values = <GetShowroomResponseDataRoomSizeEnum>[
     auto,
+    compact,
     standard,
     large,
-    compact,
     flagship,
   ];
 
@@ -170,9 +170,9 @@ class GetShowroomResponseDataRoomSizeEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'auto': return GetShowroomResponseDataRoomSizeEnum.auto;
+        case r'compact': return GetShowroomResponseDataRoomSizeEnum.compact;
         case r'standard': return GetShowroomResponseDataRoomSizeEnum.standard;
         case r'large': return GetShowroomResponseDataRoomSizeEnum.large;
-        case r'compact': return GetShowroomResponseDataRoomSizeEnum.compact;
         case r'flagship': return GetShowroomResponseDataRoomSizeEnum.flagship;
         default:
           if (allowNull == false) {

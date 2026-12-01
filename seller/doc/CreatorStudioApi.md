@@ -9,6 +9,9 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**createCreatorCardGame**](CreatorStudioApi.md#createcreatorcardgame) | **POST** /v1/creator/cards/games | Compose a card game from your card sets: a game id, its own set code, a name and the set ids; optionally the deck size (8-40), copies per card (1-4), the win condition (most points, or first to N) and the cover (a card with art, or a colour). Paid seller plans only.
+[**createCreatorCardGameCheck**](CreatorStudioApi.md#createcreatorcardgamecheck) | **POST** /v1/creator/cards/games/{id}/check | The full check publish runs: issues, tcgStaticConformance and bot-vs-bot games of the composed rules.
+[**createCreatorCardGamePublish**](CreatorStudioApi.md#createcreatorcardgamepublish) | **POST** /v1/creator/cards/games/{id}/publish | Publish: the composition must pass its check; its cards, the composed rules, art and cover are packaged and submitted as a new immutable version for review, through the same intake as every card game.
 [**createCreatorCardSet**](CreatorStudioApi.md#createcreatorcardset) | **POST** /v1/creator/cards/sets | Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
 [**createCreatorCardSetArt**](CreatorStudioApi.md#createcreatorcardsetart) | **POST** /v1/creator/cards/sets/{id}/art/{slug} | One card's art: a PNG (base64, at most 1 MB and 2048 px), scanned and stored until the version is approved.
 [**createCreatorCardSetCheck**](CreatorStudioApi.md#createcreatorcardsetcheck) | **POST** /v1/creator/cards/sets/{id}/check | The full check publish runs: draft issues, tcgStaticConformance and bot-vs-bot games of the set.
@@ -26,9 +29,11 @@ Method | HTTP request | Description
 [**createCreatorReviewReply**](CreatorStudioApi.md#createcreatorreviewreply) | **POST** /v1/creator/reviews/{reviewId}/reply | Reply to a buyer review of your creation (or change your reply).
 [**createCreatorReviewReport**](CreatorStudioApi.md#createcreatorreviewreport) | **POST** /v1/creator/reviews/{reviewId}/report | Report a buyer review to Crossly (abuse, spam, not a real buyer).
 [**createCreatorReviewUnhide**](CreatorStudioApi.md#createcreatorreviewunhide) | **POST** /v1/creator/reviews/{reviewId}/unhide | Show a hidden buyer review on your page again.
+[**deleteCreatorCardGame**](CreatorStudioApi.md#deletecreatorcardgame) | **DELETE** /v1/creator/cards/games/{id} | Delete a composed card game that was never published.
 [**deleteCreatorCardSet**](CreatorStudioApi.md#deletecreatorcardset) | **DELETE** /v1/creator/cards/sets/{id} | Delete a set draft that was never published.
 [**deleteCreatorItemModel**](CreatorStudioApi.md#deletecreatoritemmodel) | **DELETE** /v1/creator/items/models/{id} | Delete a draft or rejected model.
 [**deleteCreatorItemWearable**](CreatorStudioApi.md#deletecreatoritemwearable) | **DELETE** /v1/creator/items/wearables/{id} | Delete a draft wearable.
+[**getCreatorCardGame**](CreatorStudioApi.md#getcreatorcardgame) | **GET** /v1/creator/cards/games/{id} | One composed card game with its check: issues by field and conformance problems.
 [**getCreatorCardSet**](CreatorStudioApi.md#getcreatorcardset) | **GET** /v1/creator/cards/sets/{id} | One set draft with its check: draft issues by field and tcgStaticConformance problems.
 [**getCreatorCardSetProgress**](CreatorStudioApi.md#getcreatorcardsetprogress) | **GET** /v1/creator/cards/sets/{id}/progress | A set's three steps: live on COSM, the mint threshold toward NFTs, and the print-run cost (trading_cards estimate) against production funding banked.
 [**getCreatorCollection**](CreatorStudioApi.md#getcreatorcollection) | **GET** /v1/creator/collections/{collectionId} | One collection (a card set, a launch or a claimed contract): its six-stage road to the chain, the launch (phase timeline, proceeds, recent mints), sales by marketplace, royalty estimate, holders, its cards or creations with their earnings, holder perks set at mint, and which actions apply.
@@ -45,6 +50,7 @@ Method | HTTP request | Description
 [**getCreatorOverview**](CreatorStudioApi.md#getcreatoroverview) | **GET** /v1/creator/overview | Creator Studio overview: earnings this month and last by rail, live creations, review queue, publish lock and next steps.
 [**getCreatorTemplate**](CreatorStudioApi.md#getcreatortemplate) | **GET** /v1/creator/templates/{format} | The template files for a format (wearable, model, decor, interactive, card_set): crossly-creation.json, creations.csv where it applies, and a README.
 [**getCreatorTemplateZip**](CreatorStudioApi.md#getcreatortemplatezip) | **GET** /v1/creator/templates/{format}/zip | A format's template as a .zip download (the same files as GET /templates/:format, plus its empty folders).
+[**listCreatorCardGames**](CreatorStudioApi.md#listcreatorcardgames) | **GET** /v1/creator/cards/games | Your card games composed from several card sets: the sets, deck size, copies per card, win condition and cover, each with its check.
 [**listCreatorCardSets**](CreatorStudioApi.md#listcreatorcardsets) | **GET** /v1/creator/cards/sets | Your card set drafts, each with its road from COSM to print: live on COSM, the mint threshold (collectors, packs opened, resales) and the print-run cost against what NFT sales have banked.
 [**listCreatorCreationReviews**](CreatorStudioApi.md#listcreatorcreationreviews) | **GET** /v1/creator/creations/{format}/{id}/reviews | Buyer reviews of one creation, newest first (hidden ones included).
 [**listCreatorCreations**](CreatorStudioApi.md#listcreatorcreations) | **GET** /v1/creator/creations | Every creation of your shop in one list: wearables, 3D objects, decor, interactive objects, each card of your card sets, Classic games and card games, with status, collection, rating, earnings and mint status.
@@ -54,15 +60,16 @@ Method | HTTP request | Description
 [**listCreatorItemWearables**](CreatorStudioApi.md#listcreatoritemwearables) | **GET** /v1/creator/items/wearables | Your wearables: drafts, in review, live or with changes requested, each with its automated checks and per-colourway designs.
 [**listCreatorItems**](CreatorStudioApi.md#listcreatoritems) | **GET** /v1/creator/items | Every creation of your shop — wearables, decor, uploaded 3D models, interactive objects, Classic games, card games (incl. unpublished designer sets), physical runs — with status, price and earnings.
 [**listCreatorReviews**](CreatorStudioApi.md#listcreatorreviews) | **GET** /v1/creator/reviews | Every creator submission (items, interactive objects, Classic games, card games) and its review decision with the reviewer note.
+[**updateCreatorCardGame**](CreatorStudioApi.md#updatecreatorcardgame) | **PUT** /v1/creator/cards/games/{id} | Save the whole composition: name, description, setTitle, the set ids, deck size, copies per card, win condition and cover. Every word goes through the text filter. Answers the check.
 [**updateCreatorCardSet**](CreatorStudioApi.md#updatecreatorcardset) | **PUT** /v1/creator/cards/sets/{id} | Save the whole draft: cards (name, type, rarity, rules text, flavour, power/draw/guard), COSM prices and supply, frame colours, print plan. Every word goes through the text filter. Art is merged: a card without `art` (or with art as read) keeps its stored art, `art: null` clears it; only the art upload sets art. Answers the check.
 [**updateCreatorCollectionPerk**](CreatorStudioApi.md#updatecreatorcollectionperk) | **PUT** /v1/creator/collections/{collectionId}/perks | Replace a collection's holder perks: `{ perks: [...] }`, at most one of each type: percent_off { percent 1-50 }, early_access { hours 1-720 }, world_item { creationRef, name }, loyalty_tier { tierId, tierName } (one of your loyalty tiers), each with an optional note. 409 when the collection has no launch yet.
 [**updateCreatorItemWearable**](CreatorStudioApi.md#updatecreatoritemwearable) | **PATCH** /v1/creator/items/wearables/{id} | Edit a draft wearable (name, description, colourways, price, edition). Submitted wearables are frozen.
 
 
-# **createCreatorCardSet**
-> CreatorCardSetResponse createCreatorCardSet()
+# **createCreatorCardGame**
+> CreatorCardGameResponse createCreatorCardGame()
 
-Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
+Compose a card game from your card sets: a game id, its own set code, a name and the set ids; optionally the deck size (8-40), copies per card (1-4), the win condition (most points, or first to N) and the cover (a card with art, or a colour). Paid seller plans only.
 
 ### Example
 ```dart
@@ -77,10 +84,10 @@ import 'package:crossly/api.dart';
 final api_instance = CreatorStudioApi();
 
 try {
-    final result = api_instance.createCreatorCardSet();
+    final result = api_instance.createCreatorCardGame();
     print(result);
 } catch (e) {
-    print('Exception when calling CreatorStudioApi->createCreatorCardSet: $e\n');
+    print('Exception when calling CreatorStudioApi->createCreatorCardGame: $e\n');
 }
 ```
 
@@ -89,7 +96,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**CreatorCardSetResponse**
+**CreatorCardGameResponse**
 
 ### Authorization
 
@@ -102,8 +109,149 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **createCreatorCardGameCheck**
+> CreatorCardGameResponse createCreatorCardGameCheck(id)
+
+The full check publish runs: issues, tcgStaticConformance and bot-vs-bot games of the composed rules.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = CreatorStudioApi();
+final id = id_example; // String | 
+
+try {
+    final result = api_instance.createCreatorCardGameCheck(id);
+    print(result);
+} catch (e) {
+    print('Exception when calling CreatorStudioApi->createCreatorCardGameCheck: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**CreatorCardGameResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createCreatorCardGamePublish**
+> CreateCreatorCardGamePublishResponse createCreatorCardGamePublish(id)
+
+Publish: the composition must pass its check; its cards, the composed rules, art and cover are packaged and submitted as a new immutable version for review, through the same intake as every card game.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = CreatorStudioApi();
+final id = id_example; // String | 
+
+try {
+    final result = api_instance.createCreatorCardGamePublish(id);
+    print(result);
+} catch (e) {
+    print('Exception when calling CreatorStudioApi->createCreatorCardGamePublish: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**CreateCreatorCardGamePublishResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createCreatorCardSet**
+> CreatorCardSetResponse createCreatorCardSet(createCreatorCardSetRequest)
+
+Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = CreatorStudioApi();
+final createCreatorCardSetRequest = CreateCreatorCardSetRequest(); // CreateCreatorCardSetRequest | 
+
+try {
+    final result = api_instance.createCreatorCardSet(createCreatorCardSetRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling CreatorStudioApi->createCreatorCardSet: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorCardSetRequest** | **CreateCreatorCardSetRequest**|  | [optional] 
+
+### Return type
+
+**CreatorCardSetResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **createCreatorCardSetArt**
-> CreatorCardSetResponse createCreatorCardSetArt(id, slug)
+> CreatorCardSetResponse createCreatorCardSetArt(id, slug, createCreatorCardSetArtRequest)
 
 One card's art: a PNG (base64, at most 1 MB and 2048 px), scanned and stored until the version is approved.
 
@@ -120,9 +268,10 @@ import 'package:crossly/api.dart';
 final api_instance = CreatorStudioApi();
 final id = id_example; // String | 
 final slug = slug_example; // String | 
+final createCreatorCardSetArtRequest = CreateCreatorCardSetArtRequest(); // CreateCreatorCardSetArtRequest | 
 
 try {
-    final result = api_instance.createCreatorCardSetArt(id, slug);
+    final result = api_instance.createCreatorCardSetArt(id, slug, createCreatorCardSetArtRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CreatorStudioApi->createCreatorCardSetArt: $e\n');
@@ -135,6 +284,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
  **slug** | **String**|  | 
+ **createCreatorCardSetArtRequest** | **CreateCreatorCardSetArtRequest**|  | [optional] 
 
 ### Return type
 
@@ -146,7 +296,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -246,7 +396,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCreatorCreationSubmit**
-> CreateCreatorCreationSubmitResponse createCreatorCreationSubmit(format, id)
+> CreateCreatorCreationSubmitResponse createCreatorCreationSubmit(format, id, createCreatorCreationSubmitRequest)
 
 Send one creation to review through its format's own submit (wearable, model, decor, interactive, card: its whole set). Games are published from world-kit.
 
@@ -263,9 +413,10 @@ import 'package:crossly/api.dart';
 final api_instance = CreatorStudioApi();
 final format = format_example; // String | 
 final id = id_example; // String | 
+final createCreatorCreationSubmitRequest = CreateCreatorCreationSubmitRequest(); // CreateCreatorCreationSubmitRequest | 
 
 try {
-    final result = api_instance.createCreatorCreationSubmit(format, id);
+    final result = api_instance.createCreatorCreationSubmit(format, id, createCreatorCreationSubmitRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CreatorStudioApi->createCreatorCreationSubmit: $e\n');
@@ -278,6 +429,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **format** | **String**|  | 
  **id** | **String**|  | 
+ **createCreatorCreationSubmitRequest** | **CreateCreatorCreationSubmitRequest**|  | [optional] 
 
 ### Return type
 
@@ -289,13 +441,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCreatorImport**
-> GetCreatorImportResponse createCreatorImport()
+> GetCreatorImportResponse createCreatorImport(createCreatorImportRequest)
 
 Validate a filled-in template (manifest text, CSV text, every path in the upload): issues with file, line and column, and a preview. Creates nothing.
 
@@ -310,9 +462,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CreatorStudioApi();
+final createCreatorImportRequest = CreateCreatorImportRequest(); // CreateCreatorImportRequest | 
 
 try {
-    final result = api_instance.createCreatorImport();
+    final result = api_instance.createCreatorImport(createCreatorImportRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CreatorStudioApi->createCreatorImport: $e\n');
@@ -320,7 +473,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorImportRequest** | **CreateCreatorImportRequest**|  | [optional] 
 
 ### Return type
 
@@ -332,7 +488,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -385,7 +541,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCreatorItemModel**
-> CreatorItemModelResponse createCreatorItemModel()
+> CreatorItemModelResponse createCreatorItemModel(createCreatorItemModelRequest)
 
 Upload a .glb (base64, 4 MB): validated, measured and stored (quarantined until approved). An over-budget model is refused with every failing number.
 
@@ -400,9 +556,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CreatorStudioApi();
+final createCreatorItemModelRequest = CreateCreatorItemModelRequest(); // CreateCreatorItemModelRequest | 
 
 try {
-    final result = api_instance.createCreatorItemModel();
+    final result = api_instance.createCreatorItemModel(createCreatorItemModelRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CreatorStudioApi->createCreatorItemModel: $e\n');
@@ -410,7 +567,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorItemModelRequest** | **CreateCreatorItemModelRequest**|  | [optional] 
 
 ### Return type
 
@@ -422,13 +582,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCreatorItemModelCheck**
-> CreateCreatorItemModelCheckResponse createCreatorItemModelCheck()
+> CreateCreatorItemModelCheckResponse createCreatorItemModelCheck(createCreatorItemModelCheckRequest)
 
 The budget report for a .glb (base64), storing nothing: every limit (triangles, draw calls, texture edge per phone/desktop; size, nodes, meshes, images, animations; bones for wearables) with pass/fail, problems and LOD suggestions.
 
@@ -443,9 +603,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CreatorStudioApi();
+final createCreatorItemModelCheckRequest = CreateCreatorItemModelCheckRequest(); // CreateCreatorItemModelCheckRequest | 
 
 try {
-    final result = api_instance.createCreatorItemModelCheck();
+    final result = api_instance.createCreatorItemModelCheck(createCreatorItemModelCheckRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CreatorStudioApi->createCreatorItemModelCheck: $e\n');
@@ -453,7 +614,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorItemModelCheckRequest** | **CreateCreatorItemModelCheckRequest**|  | [optional] 
 
 ### Return type
 
@@ -465,7 +629,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -518,7 +682,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCreatorItemPreview**
-> CreateCreatorItemPreviewResponse createCreatorItemPreview()
+> CreateCreatorItemPreviewResponse createCreatorItemPreview(createCreatorCardSetArtRequest)
 
 Upload a preview PNG (base64, at most 1 MB and 2048 px): parsed, scanned and stored on the Crossly CDN; answers its https URL.
 
@@ -533,9 +697,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CreatorStudioApi();
+final createCreatorCardSetArtRequest = CreateCreatorCardSetArtRequest(); // CreateCreatorCardSetArtRequest | 
 
 try {
-    final result = api_instance.createCreatorItemPreview();
+    final result = api_instance.createCreatorItemPreview(createCreatorCardSetArtRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CreatorStudioApi->createCreatorItemPreview: $e\n');
@@ -543,7 +708,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorCardSetArtRequest** | **CreateCreatorCardSetArtRequest**|  | [optional] 
 
 ### Return type
 
@@ -555,13 +723,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCreatorItemWearable**
-> CreatorItemWearableResponse createCreatorItemWearable()
+> CreatorItemWearableResponse createCreatorItemWearable(createCreatorItemWearableRequest)
 
 Start a wearable from a template: slug, name, colourways (panel -> #rrggbb), a COSM price and optional edition size. Text is filtered; answers the automated checks. Paid seller plans only.
 
@@ -576,9 +744,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CreatorStudioApi();
+final createCreatorItemWearableRequest = CreateCreatorItemWearableRequest(); // CreateCreatorItemWearableRequest | 
 
 try {
-    final result = api_instance.createCreatorItemWearable();
+    final result = api_instance.createCreatorItemWearable(createCreatorItemWearableRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CreatorStudioApi->createCreatorItemWearable: $e\n');
@@ -586,7 +755,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorItemWearableRequest** | **CreateCreatorItemWearableRequest**|  | [optional] 
 
 ### Return type
 
@@ -598,13 +770,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCreatorItemWearableSubmit**
-> CreatorItemWearableResponse createCreatorItemWearableSubmit(id)
+> CreatorItemWearableResponse createCreatorItemWearableSubmit(id, createCreatorItemWearableSubmitRequest)
 
 Submit a wearable whose checks pass: each colourway becomes a COSM design (inactive) filed for review. Needs an https preview image (POST /v1/creator/items/previews).
 
@@ -620,9 +792,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = CreatorStudioApi();
 final id = id_example; // String | 
+final createCreatorItemWearableSubmitRequest = CreateCreatorItemWearableSubmitRequest(); // CreateCreatorItemWearableSubmitRequest | 
 
 try {
-    final result = api_instance.createCreatorItemWearableSubmit(id);
+    final result = api_instance.createCreatorItemWearableSubmit(id, createCreatorItemWearableSubmitRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CreatorStudioApi->createCreatorItemWearableSubmit: $e\n');
@@ -634,6 +807,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createCreatorItemWearableSubmitRequest** | **CreateCreatorItemWearableSubmitRequest**|  | [optional] 
 
 ### Return type
 
@@ -645,13 +819,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCreatorReviewHide**
-> CreatorReviewResponse createCreatorReviewHide(reviewId)
+> CreatorReviewResponse createCreatorReviewHide(reviewId, reasonRequest2)
 
 Hide a buyer review from your public page (it is kept, and its rating still counts).
 
@@ -667,9 +841,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = CreatorStudioApi();
 final reviewId = reviewId_example; // String | 
+final reasonRequest2 = ReasonRequest2(); // ReasonRequest2 | 
 
 try {
-    final result = api_instance.createCreatorReviewHide(reviewId);
+    final result = api_instance.createCreatorReviewHide(reviewId, reasonRequest2);
     print(result);
 } catch (e) {
     print('Exception when calling CreatorStudioApi->createCreatorReviewHide: $e\n');
@@ -681,6 +856,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **reviewId** | **String**|  | 
+ **reasonRequest2** | **ReasonRequest2**|  | [optional] 
 
 ### Return type
 
@@ -692,13 +868,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCreatorReviewReply**
-> CreatorReviewResponse createCreatorReviewReply(reviewId)
+> CreatorReviewResponse createCreatorReviewReply(reviewId, createCreatorReviewReplyRequest)
 
 Reply to a buyer review of your creation (or change your reply).
 
@@ -714,9 +890,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = CreatorStudioApi();
 final reviewId = reviewId_example; // String | 
+final createCreatorReviewReplyRequest = CreateCreatorReviewReplyRequest(); // CreateCreatorReviewReplyRequest | 
 
 try {
-    final result = api_instance.createCreatorReviewReply(reviewId);
+    final result = api_instance.createCreatorReviewReply(reviewId, createCreatorReviewReplyRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CreatorStudioApi->createCreatorReviewReply: $e\n');
@@ -728,6 +905,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **reviewId** | **String**|  | 
+ **createCreatorReviewReplyRequest** | **CreateCreatorReviewReplyRequest**|  | [optional] 
 
 ### Return type
 
@@ -739,13 +917,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCreatorReviewReport**
-> CreatorReviewResponse createCreatorReviewReport(reviewId)
+> CreatorReviewResponse createCreatorReviewReport(reviewId, reasonRequest)
 
 Report a buyer review to Crossly (abuse, spam, not a real buyer).
 
@@ -761,9 +939,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = CreatorStudioApi();
 final reviewId = reviewId_example; // String | 
+final reasonRequest = ReasonRequest(); // ReasonRequest | 
 
 try {
-    final result = api_instance.createCreatorReviewReport(reviewId);
+    final result = api_instance.createCreatorReviewReport(reviewId, reasonRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CreatorStudioApi->createCreatorReviewReport: $e\n');
@@ -775,6 +954,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **reviewId** | **String**|  | 
+ **reasonRequest** | **ReasonRequest**|  | [optional] 
 
 ### Return type
 
@@ -786,7 +966,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -826,6 +1006,52 @@ Name | Type | Description  | Notes
 ### Return type
 
 **CreatorReviewResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **deleteCreatorCardGame**
+> deleteCreatorCardGame(id)
+
+Delete a composed card game that was never published.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = CreatorStudioApi();
+final id = id_example; // String | 
+
+try {
+    api_instance.deleteCreatorCardGame(id);
+} catch (e) {
+    print('Exception when calling CreatorStudioApi->deleteCreatorCardGame: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+void (empty response body)
 
 ### Authorization
 
@@ -964,6 +1190,53 @@ Name | Type | Description  | Notes
 ### Return type
 
 void (empty response body)
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getCreatorCardGame**
+> CreatorCardGameResponse getCreatorCardGame(id)
+
+One composed card game with its check: issues by field and conformance problems.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = CreatorStudioApi();
+final id = id_example; // String | 
+
+try {
+    final result = api_instance.getCreatorCardGame(id);
+    print(result);
+} catch (e) {
+    print('Exception when calling CreatorStudioApi->getCreatorCardGame: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**CreatorCardGameResponse**
 
 ### Authorization
 
@@ -1730,6 +2003,49 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **listCreatorCardGames**
+> ListCreatorCardGamesResponse listCreatorCardGames()
+
+Your card games composed from several card sets: the sets, deck size, copies per card, win condition and cover, each with its check.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = CreatorStudioApi();
+
+try {
+    final result = api_instance.listCreatorCardGames();
+    print(result);
+} catch (e) {
+    print('Exception when calling CreatorStudioApi->listCreatorCardGames: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListCreatorCardGamesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **listCreatorCardSets**
 > ListCreatorCardSetsResponse listCreatorCardSets()
 
@@ -1774,7 +2090,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listCreatorCreationReviews**
-> ListCreatorCreationReviewsResponse listCreatorCreationReviews(format, id)
+> ListCreatorCreationReviewsResponse listCreatorCreationReviews(format, id, cursor, limit)
 
 Buyer reviews of one creation, newest first (hidden ones included).
 
@@ -1791,9 +2107,11 @@ import 'package:crossly/api.dart';
 final api_instance = CreatorStudioApi();
 final format = format_example; // String | 
 final id = id_example; // String | 
+final cursor = cursor_example; // String | 
+final limit = 8.14; // num | 
 
 try {
-    final result = api_instance.listCreatorCreationReviews(format, id);
+    final result = api_instance.listCreatorCreationReviews(format, id, cursor, limit);
     print(result);
 } catch (e) {
     print('Exception when calling CreatorStudioApi->listCreatorCreationReviews: $e\n');
@@ -1806,6 +2124,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **format** | **String**|  | 
  **id** | **String**|  | 
+ **cursor** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 
@@ -1823,7 +2143,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listCreatorCreations**
-> ListCreatorCreationsResponse listCreatorCreations()
+> ListCreatorCreationsResponse listCreatorCreations(kind, format, status, collection, q)
 
 Every creation of your shop in one list: wearables, 3D objects, decor, interactive objects, each card of your card sets, Classic games and card games, with status, collection, rating, earnings and mint status.
 
@@ -1838,9 +2158,14 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = CreatorStudioApi();
+final kind = kind_example; // String | 
+final format = format_example; // String | 
+final status = status_example; // String | 
+final collection = collection_example; // String | 
+final q = q_example; // String | 
 
 try {
-    final result = api_instance.listCreatorCreations();
+    final result = api_instance.listCreatorCreations(kind, format, status, collection, q);
     print(result);
 } catch (e) {
     print('Exception when calling CreatorStudioApi->listCreatorCreations: $e\n');
@@ -1848,7 +2173,14 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **String**|  | [optional] 
+ **format** | **String**|  | [optional] 
+ **status** | **String**|  | [optional] 
+ **collection** | **String**|  | [optional] 
+ **q** | **String**|  | [optional] 
 
 ### Return type
 
@@ -2173,6 +2505,53 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **updateCreatorCardGame**
+> CreatorCardGameResponse updateCreatorCardGame(id)
+
+Save the whole composition: name, description, setTitle, the set ids, deck size, copies per card, win condition and cover. Every word goes through the text filter. Answers the check.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = CreatorStudioApi();
+final id = id_example; // String | 
+
+try {
+    final result = api_instance.updateCreatorCardGame(id);
+    print(result);
+} catch (e) {
+    print('Exception when calling CreatorStudioApi->updateCreatorCardGame: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**CreatorCardGameResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **updateCreatorCardSet**
 > CreatorCardSetResponse updateCreatorCardSet(id)
 
@@ -2268,7 +2647,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateCreatorItemWearable**
-> CreatorItemWearableResponse updateCreatorItemWearable(id)
+> CreatorItemWearableResponse updateCreatorItemWearable(id, updateCreatorItemWearableRequest)
 
 Edit a draft wearable (name, description, colourways, price, edition). Submitted wearables are frozen.
 
@@ -2284,9 +2663,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = CreatorStudioApi();
 final id = id_example; // String | 
+final updateCreatorItemWearableRequest = UpdateCreatorItemWearableRequest(); // UpdateCreatorItemWearableRequest | 
 
 try {
-    final result = api_instance.updateCreatorItemWearable(id);
+    final result = api_instance.updateCreatorItemWearable(id, updateCreatorItemWearableRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CreatorStudioApi->updateCreatorItemWearable: $e\n');
@@ -2298,6 +2678,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateCreatorItemWearableRequest** | **UpdateCreatorItemWearableRequest**|  | [optional] 
 
 ### Return type
 
@@ -2309,7 +2690,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

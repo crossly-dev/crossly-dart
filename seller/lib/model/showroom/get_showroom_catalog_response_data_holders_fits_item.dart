@@ -24,20 +24,20 @@ class GetShowroomCatalogResponseDataHoldersFitsItem {
   String toJson() => value;
 
   static const table = GetShowroomCatalogResponseDataHoldersFitsItem._(r'table');
-  static const case_ = GetShowroomCatalogResponseDataHoldersFitsItem._(r'case');
-  static const wall = GetShowroomCatalogResponseDataHoldersFitsItem._(r'wall');
-  static const shelf = GetShowroomCatalogResponseDataHoldersFitsItem._(r'shelf');
-  static const rack = GetShowroomCatalogResponseDataHoldersFitsItem._(r'rack');
   static const bin = GetShowroomCatalogResponseDataHoldersFitsItem._(r'bin');
+  static const case_ = GetShowroomCatalogResponseDataHoldersFitsItem._(r'case');
+  static const shelf = GetShowroomCatalogResponseDataHoldersFitsItem._(r'shelf');
+  static const wall = GetShowroomCatalogResponseDataHoldersFitsItem._(r'wall');
+  static const rack = GetShowroomCatalogResponseDataHoldersFitsItem._(r'rack');
 
   /// List of all possible values in this [enum][GetShowroomCatalogResponseDataHoldersFitsItem].
   static const values = <GetShowroomCatalogResponseDataHoldersFitsItem>[
     table,
-    case_,
-    wall,
-    shelf,
-    rack,
     bin,
+    case_,
+    shelf,
+    wall,
+    rack,
   ];
 
   static GetShowroomCatalogResponseDataHoldersFitsItem fromJson(dynamic value) =>
@@ -70,11 +70,11 @@ class GetShowroomCatalogResponseDataHoldersFitsItemTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'table': return GetShowroomCatalogResponseDataHoldersFitsItem.table;
-        case r'case': return GetShowroomCatalogResponseDataHoldersFitsItem.case_;
-        case r'wall': return GetShowroomCatalogResponseDataHoldersFitsItem.wall;
-        case r'shelf': return GetShowroomCatalogResponseDataHoldersFitsItem.shelf;
-        case r'rack': return GetShowroomCatalogResponseDataHoldersFitsItem.rack;
         case r'bin': return GetShowroomCatalogResponseDataHoldersFitsItem.bin;
+        case r'case': return GetShowroomCatalogResponseDataHoldersFitsItem.case_;
+        case r'shelf': return GetShowroomCatalogResponseDataHoldersFitsItem.shelf;
+        case r'wall': return GetShowroomCatalogResponseDataHoldersFitsItem.wall;
+        case r'rack': return GetShowroomCatalogResponseDataHoldersFitsItem.rack;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

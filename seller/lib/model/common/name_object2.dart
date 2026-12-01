@@ -13,7 +13,7 @@ part of openapi.api;
 class NameObject2 {
   /// Returns a new [NameObject2] instance.
   NameObject2({
-    @required this.name,
+    this.name,
   });
 
   String name;
@@ -32,7 +32,9 @@ class NameObject2 {
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
+    if (name != null) {
       json[r'name'] = name;
+    }
     return json;
   }
 

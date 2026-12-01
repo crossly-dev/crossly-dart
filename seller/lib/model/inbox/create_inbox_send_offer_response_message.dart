@@ -39,6 +39,8 @@ class CreateInboxSendOfferResponseMessage {
     this.deliveryStatus,
     this.deliveryError,
     this.automation,
+    this.automationWorkflowId,
+    this.automationRunId,
   });
 
   String id;
@@ -93,6 +95,10 @@ class CreateInboxSendOfferResponseMessage {
 
   CreateInboxSendOfferResponseMessageAutomationEnum automation;
 
+  String automationWorkflowId;
+
+  String automationRunId;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateInboxSendOfferResponseMessage &&
      other.id == id &&
@@ -120,7 +126,9 @@ class CreateInboxSendOfferResponseMessage {
      other.readAt == readAt &&
      other.deliveryStatus == deliveryStatus &&
      other.deliveryError == deliveryError &&
-     other.automation == automation;
+     other.automation == automation &&
+     other.automationWorkflowId == automationWorkflowId &&
+     other.automationRunId == automationRunId;
 
   @override
   int get hashCode =>
@@ -150,10 +158,12 @@ class CreateInboxSendOfferResponseMessage {
     (readAt == null ? 0 : readAt.hashCode) +
     (deliveryStatus == null ? 0 : deliveryStatus.hashCode) +
     (deliveryError == null ? 0 : deliveryError.hashCode) +
-    (automation == null ? 0 : automation.hashCode);
+    (automation == null ? 0 : automation.hashCode) +
+    (automationWorkflowId == null ? 0 : automationWorkflowId.hashCode) +
+    (automationRunId == null ? 0 : automationRunId.hashCode);
 
   @override
-  String toString() => 'CreateInboxSendOfferResponseMessage[id=$id, videoUrl=$videoUrl, syncedAt=$syncedAt, offerAmount=$offerAmount, offerStatus=$offerStatus, conversationId=$conversationId, platformMessageId=$platformMessageId, sender=$sender, body=$body, authorUserId=$authorUserId, attachments=$attachments, sentAt=$sentAt, aiIntent=$aiIntent, aiUrgency=$aiUrgency, aiScamScore=$aiScamScore, aiSuggestedReply=$aiSuggestedReply, aiTriagedAt=$aiTriagedAt, stickerId=$stickerId, gifUrl=$gifUrl, videoThumbUrl=$videoThumbUrl, voiceUrl=$voiceUrl, voiceDurationSeconds=$voiceDurationSeconds, readAt=$readAt, deliveryStatus=$deliveryStatus, deliveryError=$deliveryError, automation=$automation]';
+  String toString() => 'CreateInboxSendOfferResponseMessage[id=$id, videoUrl=$videoUrl, syncedAt=$syncedAt, offerAmount=$offerAmount, offerStatus=$offerStatus, conversationId=$conversationId, platformMessageId=$platformMessageId, sender=$sender, body=$body, authorUserId=$authorUserId, attachments=$attachments, sentAt=$sentAt, aiIntent=$aiIntent, aiUrgency=$aiUrgency, aiScamScore=$aiScamScore, aiSuggestedReply=$aiSuggestedReply, aiTriagedAt=$aiTriagedAt, stickerId=$stickerId, gifUrl=$gifUrl, videoThumbUrl=$videoThumbUrl, voiceUrl=$voiceUrl, voiceDurationSeconds=$voiceDurationSeconds, readAt=$readAt, deliveryStatus=$deliveryStatus, deliveryError=$deliveryError, automation=$automation, automationWorkflowId=$automationWorkflowId, automationRunId=$automationRunId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -227,6 +237,12 @@ class CreateInboxSendOfferResponseMessage {
     if (automation != null) {
       json[r'automation'] = automation;
     }
+    if (automationWorkflowId != null) {
+      json[r'automationWorkflowId'] = automationWorkflowId;
+    }
+    if (automationRunId != null) {
+      json[r'automationRunId'] = automationRunId;
+    }
     return json;
   }
 
@@ -269,6 +285,8 @@ class CreateInboxSendOfferResponseMessage {
         deliveryStatus: CreateInboxSendOfferResponseMessageDeliveryStatusEnum.fromJson(json[r'deliveryStatus']),
         deliveryError: mapValueOfType<String>(json, r'deliveryError'),
         automation: CreateInboxSendOfferResponseMessageAutomationEnum.fromJson(json[r'automation']),
+        automationWorkflowId: mapValueOfType<String>(json, r'automationWorkflowId'),
+        automationRunId: mapValueOfType<String>(json, r'automationRunId'),
       );
     }
     return null;
@@ -320,18 +338,18 @@ class CreateInboxSendOfferResponseMessageOfferStatusEnum {
 
   String toJson() => value;
 
+  static const expired = CreateInboxSendOfferResponseMessageOfferStatusEnum._(r'expired');
   static const pending = CreateInboxSendOfferResponseMessageOfferStatusEnum._(r'pending');
   static const accepted = CreateInboxSendOfferResponseMessageOfferStatusEnum._(r'accepted');
   static const declined = CreateInboxSendOfferResponseMessageOfferStatusEnum._(r'declined');
-  static const expired = CreateInboxSendOfferResponseMessageOfferStatusEnum._(r'expired');
   static const voided = CreateInboxSendOfferResponseMessageOfferStatusEnum._(r'voided');
 
   /// List of all possible values in this [enum][CreateInboxSendOfferResponseMessageOfferStatusEnum].
   static const values = <CreateInboxSendOfferResponseMessageOfferStatusEnum>[
+    expired,
     pending,
     accepted,
     declined,
-    expired,
     voided,
   ];
 
@@ -364,10 +382,10 @@ class CreateInboxSendOfferResponseMessageOfferStatusEnumTypeTransformer {
   CreateInboxSendOfferResponseMessageOfferStatusEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'expired': return CreateInboxSendOfferResponseMessageOfferStatusEnum.expired;
         case r'pending': return CreateInboxSendOfferResponseMessageOfferStatusEnum.pending;
         case r'accepted': return CreateInboxSendOfferResponseMessageOfferStatusEnum.accepted;
         case r'declined': return CreateInboxSendOfferResponseMessageOfferStatusEnum.declined;
-        case r'expired': return CreateInboxSendOfferResponseMessageOfferStatusEnum.expired;
         case r'voided': return CreateInboxSendOfferResponseMessageOfferStatusEnum.voided;
         default:
           if (allowNull == false) {

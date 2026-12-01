@@ -209,14 +209,14 @@ class CreateDetectedEventRulePlaceResponseDataItemsSource_Enum {
   String toJson() => value;
 
   static const default_ = CreateDetectedEventRulePlaceResponseDataItemsSource_Enum._(r'default');
-  static const seller = CreateDetectedEventRulePlaceResponseDataItemsSource_Enum._(r'seller');
   static const legacy = CreateDetectedEventRulePlaceResponseDataItemsSource_Enum._(r'legacy');
+  static const seller = CreateDetectedEventRulePlaceResponseDataItemsSource_Enum._(r'seller');
 
   /// List of all possible values in this [enum][CreateDetectedEventRulePlaceResponseDataItemsSource_Enum].
   static const values = <CreateDetectedEventRulePlaceResponseDataItemsSource_Enum>[
     default_,
-    seller,
     legacy,
+    seller,
   ];
 
   static CreateDetectedEventRulePlaceResponseDataItemsSource_Enum fromJson(dynamic value) =>
@@ -249,8 +249,8 @@ class CreateDetectedEventRulePlaceResponseDataItemsSource_EnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'default': return CreateDetectedEventRulePlaceResponseDataItemsSource_Enum.default_;
-        case r'seller': return CreateDetectedEventRulePlaceResponseDataItemsSource_Enum.seller;
         case r'legacy': return CreateDetectedEventRulePlaceResponseDataItemsSource_Enum.legacy;
+        case r'seller': return CreateDetectedEventRulePlaceResponseDataItemsSource_Enum.seller;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

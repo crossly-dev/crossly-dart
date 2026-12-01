@@ -131,13 +131,13 @@ class CreateLookbookResponseDataDesignBrandHeadingFontEnum {
 
   static const system = CreateLookbookResponseDataDesignBrandHeadingFontEnum._(r'system');
   static const inter = CreateLookbookResponseDataDesignBrandHeadingFontEnum._(r'inter');
-  static const playfair = CreateLookbookResponseDataDesignBrandHeadingFontEnum._(r'playfair');
-  static const dmSerif = CreateLookbookResponseDataDesignBrandHeadingFontEnum._(r'dm-serif');
-  static const cormorant = CreateLookbookResponseDataDesignBrandHeadingFontEnum._(r'cormorant');
   static const spaceGrotesk = CreateLookbookResponseDataDesignBrandHeadingFontEnum._(r'space-grotesk');
+  static const playfair = CreateLookbookResponseDataDesignBrandHeadingFontEnum._(r'playfair');
+  static const cormorant = CreateLookbookResponseDataDesignBrandHeadingFontEnum._(r'cormorant');
+  static const archivoBlack = CreateLookbookResponseDataDesignBrandHeadingFontEnum._(r'archivo-black');
+  static const dmSerif = CreateLookbookResponseDataDesignBrandHeadingFontEnum._(r'dm-serif');
   static const syne = CreateLookbookResponseDataDesignBrandHeadingFontEnum._(r'syne');
   static const bebas = CreateLookbookResponseDataDesignBrandHeadingFontEnum._(r'bebas');
-  static const archivoBlack = CreateLookbookResponseDataDesignBrandHeadingFontEnum._(r'archivo-black');
   static const caveat = CreateLookbookResponseDataDesignBrandHeadingFontEnum._(r'caveat');
   static const mono = CreateLookbookResponseDataDesignBrandHeadingFontEnum._(r'mono');
   static const serif = CreateLookbookResponseDataDesignBrandHeadingFontEnum._(r'serif');
@@ -146,13 +146,13 @@ class CreateLookbookResponseDataDesignBrandHeadingFontEnum {
   static const values = <CreateLookbookResponseDataDesignBrandHeadingFontEnum>[
     system,
     inter,
-    playfair,
-    dmSerif,
-    cormorant,
     spaceGrotesk,
+    playfair,
+    cormorant,
+    archivoBlack,
+    dmSerif,
     syne,
     bebas,
-    archivoBlack,
     caveat,
     mono,
     serif,
@@ -189,13 +189,13 @@ class CreateLookbookResponseDataDesignBrandHeadingFontEnumTypeTransformer {
       switch (data.toString()) {
         case r'system': return CreateLookbookResponseDataDesignBrandHeadingFontEnum.system;
         case r'inter': return CreateLookbookResponseDataDesignBrandHeadingFontEnum.inter;
-        case r'playfair': return CreateLookbookResponseDataDesignBrandHeadingFontEnum.playfair;
-        case r'dm-serif': return CreateLookbookResponseDataDesignBrandHeadingFontEnum.dmSerif;
-        case r'cormorant': return CreateLookbookResponseDataDesignBrandHeadingFontEnum.cormorant;
         case r'space-grotesk': return CreateLookbookResponseDataDesignBrandHeadingFontEnum.spaceGrotesk;
+        case r'playfair': return CreateLookbookResponseDataDesignBrandHeadingFontEnum.playfair;
+        case r'cormorant': return CreateLookbookResponseDataDesignBrandHeadingFontEnum.cormorant;
+        case r'archivo-black': return CreateLookbookResponseDataDesignBrandHeadingFontEnum.archivoBlack;
+        case r'dm-serif': return CreateLookbookResponseDataDesignBrandHeadingFontEnum.dmSerif;
         case r'syne': return CreateLookbookResponseDataDesignBrandHeadingFontEnum.syne;
         case r'bebas': return CreateLookbookResponseDataDesignBrandHeadingFontEnum.bebas;
-        case r'archivo-black': return CreateLookbookResponseDataDesignBrandHeadingFontEnum.archivoBlack;
         case r'caveat': return CreateLookbookResponseDataDesignBrandHeadingFontEnum.caveat;
         case r'mono': return CreateLookbookResponseDataDesignBrandHeadingFontEnum.mono;
         case r'serif': return CreateLookbookResponseDataDesignBrandHeadingFontEnum.serif;
@@ -228,13 +228,13 @@ class CreateLookbookResponseDataDesignBrandBodyFontEnum {
 
   static const system = CreateLookbookResponseDataDesignBrandBodyFontEnum._(r'system');
   static const inter = CreateLookbookResponseDataDesignBrandBodyFontEnum._(r'inter');
-  static const playfair = CreateLookbookResponseDataDesignBrandBodyFontEnum._(r'playfair');
-  static const dmSerif = CreateLookbookResponseDataDesignBrandBodyFontEnum._(r'dm-serif');
-  static const cormorant = CreateLookbookResponseDataDesignBrandBodyFontEnum._(r'cormorant');
   static const spaceGrotesk = CreateLookbookResponseDataDesignBrandBodyFontEnum._(r'space-grotesk');
+  static const playfair = CreateLookbookResponseDataDesignBrandBodyFontEnum._(r'playfair');
+  static const cormorant = CreateLookbookResponseDataDesignBrandBodyFontEnum._(r'cormorant');
+  static const archivoBlack = CreateLookbookResponseDataDesignBrandBodyFontEnum._(r'archivo-black');
+  static const dmSerif = CreateLookbookResponseDataDesignBrandBodyFontEnum._(r'dm-serif');
   static const syne = CreateLookbookResponseDataDesignBrandBodyFontEnum._(r'syne');
   static const bebas = CreateLookbookResponseDataDesignBrandBodyFontEnum._(r'bebas');
-  static const archivoBlack = CreateLookbookResponseDataDesignBrandBodyFontEnum._(r'archivo-black');
   static const caveat = CreateLookbookResponseDataDesignBrandBodyFontEnum._(r'caveat');
   static const mono = CreateLookbookResponseDataDesignBrandBodyFontEnum._(r'mono');
   static const serif = CreateLookbookResponseDataDesignBrandBodyFontEnum._(r'serif');
@@ -243,13 +243,13 @@ class CreateLookbookResponseDataDesignBrandBodyFontEnum {
   static const values = <CreateLookbookResponseDataDesignBrandBodyFontEnum>[
     system,
     inter,
-    playfair,
-    dmSerif,
-    cormorant,
     spaceGrotesk,
+    playfair,
+    cormorant,
+    archivoBlack,
+    dmSerif,
     syne,
     bebas,
-    archivoBlack,
     caveat,
     mono,
     serif,
@@ -286,13 +286,13 @@ class CreateLookbookResponseDataDesignBrandBodyFontEnumTypeTransformer {
       switch (data.toString()) {
         case r'system': return CreateLookbookResponseDataDesignBrandBodyFontEnum.system;
         case r'inter': return CreateLookbookResponseDataDesignBrandBodyFontEnum.inter;
-        case r'playfair': return CreateLookbookResponseDataDesignBrandBodyFontEnum.playfair;
-        case r'dm-serif': return CreateLookbookResponseDataDesignBrandBodyFontEnum.dmSerif;
-        case r'cormorant': return CreateLookbookResponseDataDesignBrandBodyFontEnum.cormorant;
         case r'space-grotesk': return CreateLookbookResponseDataDesignBrandBodyFontEnum.spaceGrotesk;
+        case r'playfair': return CreateLookbookResponseDataDesignBrandBodyFontEnum.playfair;
+        case r'cormorant': return CreateLookbookResponseDataDesignBrandBodyFontEnum.cormorant;
+        case r'archivo-black': return CreateLookbookResponseDataDesignBrandBodyFontEnum.archivoBlack;
+        case r'dm-serif': return CreateLookbookResponseDataDesignBrandBodyFontEnum.dmSerif;
         case r'syne': return CreateLookbookResponseDataDesignBrandBodyFontEnum.syne;
         case r'bebas': return CreateLookbookResponseDataDesignBrandBodyFontEnum.bebas;
-        case r'archivo-black': return CreateLookbookResponseDataDesignBrandBodyFontEnum.archivoBlack;
         case r'caveat': return CreateLookbookResponseDataDesignBrandBodyFontEnum.caveat;
         case r'mono': return CreateLookbookResponseDataDesignBrandBodyFontEnum.mono;
         case r'serif': return CreateLookbookResponseDataDesignBrandBodyFontEnum.serif;

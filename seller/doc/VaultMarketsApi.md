@@ -529,6 +529,7 @@ Method | HTTP request | Description
 [**listVaultMarketGradeToVault**](VaultMarketsApi.md#listvaultmarketgradetovault) | **GET** /v1/vault-markets/grade-to-vault | Your Grade to Vault flows, newest first, each brought up to date: its step, the grading submission, the unit, the grade, the market for it, and the ask once listed. `live=1` for those still going.
 [**listVaultMarketGrading**](VaultMarketsApi.md#listvaultmarketgrading) | **GET** /v1/vault-markets/grading | Your vault units sent to grading: where each card is in its run, and the grade once it is back.
 [**listVaultMarketHallLenders**](VaultMarketsApi.md#listvaultmarkethalllenders) | **GET** /v1/vault-markets/hall/lenders | The vault units lent to this week's Hall of Grails exhibition and on show now, in plinth order: the item (skuId, name, imageUrl, grade), the lender as the plate names them (a display name, or \"a collector\"), the plate lines and how many exhibitions the unit has stood in. meta.exhibition is the week (key, title, endsAt). Names no ids and no amounts.
+[**listVaultMarketHoldingSellSources**](VaultMarketsApi.md#listvaultmarketholdingsellsources) | **GET** /v1/vault-markets/holdings/sell-sources | Your vault holdings a live show or a drop can sell straight from the vault: each unit with what it is worth (`valueCents`, `valueSource`), the Crossly listing of its inventory item (`platformListingId`, `listingId`, `priceCents`) and, when it cannot go on the block yet, why (`blocked`: not_sent_in | not_on_shelf | no_crossly_listing). Put one in a lineup with PUT /api/v1/live-streams/:id/lineup `fromVault`, or POST /api/v1/live-streams/next/lineup.
 [**listVaultMarketHoldings**](VaultMarketsApi.md#listvaultmarketholdings) | **GET** /v1/vault-markets/holdings | Everything you own in the Crossly vault, newest activity first: each unit with its status (inbound, stored, listed, withdraw_requested…) and situation (lent, pledged, in_grading…), what it is worth (`valueCents` with `valueSource` mark | last_sale | declared | none), declared and insured value, storage owed, its open ask, the deposit toggles when you sent it in, and what you may do with it now (`actions`). Units sold or shipped home in the last 90 days have `past: true`. `meta` carries the totals (units, value, declared, insured, storage owed), your recent boxes and their labels, the ship-home prices and the lending gate.
 [**listVaultMarketIndexCommitteeMinutes**](VaultMarketsApi.md#listvaultmarketindexcommitteeminutes) | **GET** /v1/vault-markets/index-committee/minutes | Published Index Committee minutes, newest first: attendees (names and roles), quorum, agenda, minutes and decisions.
 [**listVaultMarketIndexComplaints**](VaultMarketsApi.md#listvaultmarketindexcomplaints) | **GET** /v1/vault-markets/index-complaints | Your complaints and their answers, newest first.
@@ -1308,7 +1309,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketBlock**
-> ListVaultMarketBlocksItem createVaultMarketBlock()
+> ListVaultMarketBlocksItem createVaultMarketBlock(createVaultMarketBlockRequest)
 
 Place a block buy for an entity: one order booked to the first sub-account in `plan` (it pays from its custodian account), split across every sub-account in the plan at the average price, fees included, once it is done and the custodian confirmed each payment. Each share's cash moves between the entity's own custodian accounts; its units move only after that settles. Every sub-account must be one you may trade, and its share must fit its limits.
 
@@ -1323,9 +1324,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final createVaultMarketBlockRequest = CreateVaultMarketBlockRequest(); // CreateVaultMarketBlockRequest | 
 
 try {
-    final result = api_instance.createVaultMarketBlock();
+    final result = api_instance.createVaultMarketBlock(createVaultMarketBlockRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketBlock: $e\n');
@@ -1333,7 +1335,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketBlockRequest** | **CreateVaultMarketBlockRequest**|  | 
 
 ### Return type
 
@@ -1345,7 +1350,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1664,7 +1669,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketDcmLink**
-> CreateVaultMarketDcmLinkResponse createVaultMarketDcmLink()
+> CreateVaultMarketDcmLinkResponse createVaultMarketDcmLink(createVaultMarketDcmLinkRequest)
 
 Link a partner exchange account to your account (or to a firm sub-account you manage, `subaccountId`) so Crossly can show its positions: `accountRef` (the account id there) and `code` (the one-time link code it gave you). The partner must confirm the code; the code is never stored. Read-only: Crossly never trades on it.
 
@@ -1679,9 +1684,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final createVaultMarketDcmLinkRequest = CreateVaultMarketDcmLinkRequest(); // CreateVaultMarketDcmLinkRequest | 
 
 try {
-    final result = api_instance.createVaultMarketDcmLink();
+    final result = api_instance.createVaultMarketDcmLink(createVaultMarketDcmLinkRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketDcmLink: $e\n');
@@ -1689,7 +1695,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketDcmLinkRequest** | **CreateVaultMarketDcmLinkRequest**|  | 
 
 ### Return type
 
@@ -1701,13 +1710,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketDcmUnlink**
-> CreateVaultMarketDcmUnlinkResponse createVaultMarketDcmUnlink()
+> CreateVaultMarketDcmUnlinkResponse createVaultMarketDcmUnlink(createVaultMarketDcmUnlinkRequest)
 
 Unlink the partner exchange account from your account (or the firm sub-account `subaccountId`): Crossly stops reading it and its hedges leave portfolio margin.
 
@@ -1722,9 +1731,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final createVaultMarketDcmUnlinkRequest = CreateVaultMarketDcmUnlinkRequest(); // CreateVaultMarketDcmUnlinkRequest | 
 
 try {
-    final result = api_instance.createVaultMarketDcmUnlink();
+    final result = api_instance.createVaultMarketDcmUnlink(createVaultMarketDcmUnlinkRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketDcmUnlink: $e\n');
@@ -1732,7 +1742,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketDcmUnlinkRequest** | **CreateVaultMarketDcmUnlinkRequest**|  | [optional] 
 
 ### Return type
 
@@ -1744,7 +1757,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2055,7 +2068,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketEntity**
-> CreateVaultMarketEntityResponse createVaultMarketEntity()
+> CreateVaultMarketEntityResponse createVaultMarketEntity(createVaultMarketEntityRequest)
 
 Open an entity account: you become its admin and the custodian partner starts KYB (its own flow; Crossly keeps only its reference). Needs a verified ID and the custodian (503 names what is missing).
 
@@ -2070,9 +2083,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final createVaultMarketEntityRequest = CreateVaultMarketEntityRequest(); // CreateVaultMarketEntityRequest | 
 
 try {
-    final result = api_instance.createVaultMarketEntity();
+    final result = api_instance.createVaultMarketEntity(createVaultMarketEntityRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketEntity: $e\n');
@@ -2080,7 +2094,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketEntityRequest** | **CreateVaultMarketEntityRequest**|  | 
 
 ### Return type
 
@@ -2092,7 +2109,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2145,7 +2162,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketEntityHalt**
-> CreateVaultMarketEntityHaltResponse createVaultMarketEntityHalt(id)
+> CreateVaultMarketEntityHaltResponse createVaultMarketEntityHalt(id, createVaultMarketEntityHaltRequest)
 
 Admin or risk: the firm kill switch. Halts the entity (no `subaccountId`) or one sub-account: open orders on it are cancelled and no new ones are placed until cleared.
 
@@ -2161,9 +2178,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createVaultMarketEntityHaltRequest = CreateVaultMarketEntityHaltRequest(); // CreateVaultMarketEntityHaltRequest | 
 
 try {
-    final result = api_instance.createVaultMarketEntityHalt(id);
+    final result = api_instance.createVaultMarketEntityHalt(id, createVaultMarketEntityHaltRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketEntityHalt: $e\n');
@@ -2175,6 +2193,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultMarketEntityHaltRequest** | **CreateVaultMarketEntityHaltRequest**|  | 
 
 ### Return type
 
@@ -2186,7 +2205,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2241,7 +2260,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketEntityInvitation**
-> GetVaultMarketEntityResponse createVaultMarketEntityInvitation(id)
+> GetVaultMarketEntityResponse createVaultMarketEntityInvitation(id, createWorldSpaceRequestByUserIdRequest)
 
 Accept or decline an invitation (`accept`). Trading, admin and risk roles need a verified ID to accept.
 
@@ -2257,9 +2276,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createWorldSpaceRequestByUserIdRequest = CreateWorldSpaceRequestByUserIdRequest(); // CreateWorldSpaceRequestByUserIdRequest | 
 
 try {
-    final result = api_instance.createVaultMarketEntityInvitation(id);
+    final result = api_instance.createVaultMarketEntityInvitation(id, createWorldSpaceRequestByUserIdRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketEntityInvitation: $e\n');
@@ -2271,6 +2291,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWorldSpaceRequestByUserIdRequest** | **CreateWorldSpaceRequestByUserIdRequest**|  | 
 
 ### Return type
 
@@ -2282,7 +2303,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2335,7 +2356,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketEntityMember**
-> GetVaultMarketEntityByIdResponse createVaultMarketEntityMember(id)
+> GetVaultMarketEntityByIdResponse createVaultMarketEntityMember(id, createVaultMarketEntityMemberRequest)
 
 Admin: invite a Crossly user by email as admin, trader, risk, ops or viewer (a viewer can never place an order), with optional limits and sub-accounts.
 
@@ -2351,9 +2372,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createVaultMarketEntityMemberRequest = CreateVaultMarketEntityMemberRequest(); // CreateVaultMarketEntityMemberRequest | 
 
 try {
-    final result = api_instance.createVaultMarketEntityMember(id);
+    final result = api_instance.createVaultMarketEntityMember(id, createVaultMarketEntityMemberRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketEntityMember: $e\n');
@@ -2365,6 +2387,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultMarketEntityMemberRequest** | **CreateVaultMarketEntityMemberRequest**|  | 
 
 ### Return type
 
@@ -2376,13 +2399,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketEntitySubaccount**
-> GetVaultMarketEntityByIdResponse createVaultMarketEntitySubaccount(id)
+> GetVaultMarketEntityByIdResponse createVaultMarketEntitySubaccount(id, createVaultMarketEntitySubaccountRequest)
 
 Admin: open a sub-account once the custodian approved the entity; its limits are held to the entity's caps.
 
@@ -2398,9 +2421,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createVaultMarketEntitySubaccountRequest = CreateVaultMarketEntitySubaccountRequest(); // CreateVaultMarketEntitySubaccountRequest | 
 
 try {
-    final result = api_instance.createVaultMarketEntitySubaccount(id);
+    final result = api_instance.createVaultMarketEntitySubaccount(id, createVaultMarketEntitySubaccountRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketEntitySubaccount: $e\n');
@@ -2412,6 +2436,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultMarketEntitySubaccountRequest** | **CreateVaultMarketEntitySubaccountRequest**|  | 
 
 ### Return type
 
@@ -2423,7 +2448,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2705,7 +2730,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketGradeToVault**
-> ListVaultMarketGradeToVaultItem createVaultMarketGradeToVault()
+> ListVaultMarketGradeToVaultItem createVaultMarketGradeToVault(createVaultMarketGradeToVaultRequest)
 
 Start Grade to Vault on one item (`source` inventory or vault_unit). With `runId` the grading slot is booked at once (free; your saved card is charged only if the run locks). Nothing is listed until you confirm a price after the grade.
 
@@ -2720,9 +2745,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final createVaultMarketGradeToVaultRequest = CreateVaultMarketGradeToVaultRequest(); // CreateVaultMarketGradeToVaultRequest | 
 
 try {
-    final result = api_instance.createVaultMarketGradeToVault();
+    final result = api_instance.createVaultMarketGradeToVault(createVaultMarketGradeToVaultRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketGradeToVault: $e\n');
@@ -2730,7 +2756,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketGradeToVaultRequest** | **CreateVaultMarketGradeToVaultRequest**|  | [optional] 
 
 ### Return type
 
@@ -2742,13 +2771,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketGradeToVaultBook**
-> ListVaultMarketGradeToVaultItem createVaultMarketGradeToVaultBook(id)
+> ListVaultMarketGradeToVaultItem createVaultMarketGradeToVaultBook(id, createVaultMarketGradeToVaultBookRequest)
 
 Book (or re-book) the grading slot of a flow still at \"picked\". Answers 503 naming GRADING_HUB_ADDRESS when runs are not open.
 
@@ -2764,9 +2793,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createVaultMarketGradeToVaultBookRequest = CreateVaultMarketGradeToVaultBookRequest(); // CreateVaultMarketGradeToVaultBookRequest | 
 
 try {
-    final result = api_instance.createVaultMarketGradeToVaultBook(id);
+    final result = api_instance.createVaultMarketGradeToVaultBook(id, createVaultMarketGradeToVaultBookRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketGradeToVaultBook: $e\n');
@@ -2778,6 +2808,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultMarketGradeToVaultBookRequest** | **CreateVaultMarketGradeToVaultBookRequest**|  | [optional] 
 
 ### Return type
 
@@ -2789,7 +2820,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2889,7 +2920,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketGradeToVaultList**
-> ListVaultMarketGradeToVaultItem createVaultMarketGradeToVaultList(id)
+> ListVaultMarketGradeToVaultItem createVaultMarketGradeToVaultList(id, createVaultMarketGradeToVaultListRequest)
 
 Confirm the price for the grade the unit came back with (`confirm: true`, `gradeKey` must match the unit). Pre-trade risk, the price band and the ID line apply, then one shelf ask is placed on the Crossly order book.
 
@@ -2905,9 +2936,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createVaultMarketGradeToVaultListRequest = CreateVaultMarketGradeToVaultListRequest(); // CreateVaultMarketGradeToVaultListRequest | 
 
 try {
-    final result = api_instance.createVaultMarketGradeToVaultList(id);
+    final result = api_instance.createVaultMarketGradeToVaultList(id, createVaultMarketGradeToVaultListRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketGradeToVaultList: $e\n');
@@ -2919,6 +2951,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultMarketGradeToVaultListRequest** | **CreateVaultMarketGradeToVaultListRequest**|  | [optional] 
 
 ### Return type
 
@@ -2930,13 +2963,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketGradeToVaultShipped**
-> ListVaultMarketGradeToVaultItem createVaultMarketGradeToVaultShipped(id)
+> ListVaultMarketGradeToVaultItem createVaultMarketGradeToVaultShipped(id, createGradingSubmissionShippedRequest)
 
 You mailed the card to the grading hub (an inventory card, once its run locked).
 
@@ -2952,9 +2985,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createGradingSubmissionShippedRequest = CreateGradingSubmissionShippedRequest(); // CreateGradingSubmissionShippedRequest | 
 
 try {
-    final result = api_instance.createVaultMarketGradeToVaultShipped(id);
+    final result = api_instance.createVaultMarketGradeToVaultShipped(id, createGradingSubmissionShippedRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketGradeToVaultShipped: $e\n');
@@ -2966,6 +3000,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createGradingSubmissionShippedRequest** | **CreateGradingSubmissionShippedRequest**|  | [optional] 
 
 ### Return type
 
@@ -2977,7 +3012,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -4813,7 +4848,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketOptionCombo**
-> CreateVaultMarketOptionComboResponse createVaultMarketOptionCombo()
+> CreateVaultMarketOptionComboResponse createVaultMarketOptionCombo(createVaultMarketOptionComboRequest)
 
 Place a strategy: 2 to 4 legs on one underlying with ratios, a quantity (units, three decimals) and ONE signed net limit per unit (+ the most you pay, - the least credit you take). Margined on the combined scenario loss of all its legs; matched against the combo book, then the legs' own books; every leg fills at once or none does. Crossly venue only (409 combos_self_venue_only on the partner venue).
 
@@ -4828,9 +4863,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final createVaultMarketOptionComboRequest = CreateVaultMarketOptionComboRequest(); // CreateVaultMarketOptionComboRequest | 
 
 try {
-    final result = api_instance.createVaultMarketOptionCombo();
+    final result = api_instance.createVaultMarketOptionCombo(createVaultMarketOptionComboRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketOptionCombo: $e\n');
@@ -4838,7 +4874,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketOptionComboRequest** | **CreateVaultMarketOptionComboRequest**|  | 
 
 ### Return type
 
@@ -4850,7 +4889,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -5134,7 +5173,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketOptionCoveredCall**
-> CreateVaultMarketOptionCoveredCallResponse createVaultMarketOptionCoveredCall()
+> CreateVaultMarketOptionCoveredCallResponse createVaultMarketOptionCoveredCall(createVaultMarketOptionCoveredCallRequest)
 
 Write a covered call: lock a stored vault unit (`vaultItemId`) as collateral and sell up to one call on its own key (`contractId`, `quantity` <= 1) at a price or an implied vol. The unit cannot be sold, moved, lent or withdrawn until the call is bought back or expires; if assigned you pay cash, or the unit sells at the vault auction to cover.
 
@@ -5149,9 +5188,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final createVaultMarketOptionCoveredCallRequest = CreateVaultMarketOptionCoveredCallRequest(); // CreateVaultMarketOptionCoveredCallRequest | 
 
 try {
-    final result = api_instance.createVaultMarketOptionCoveredCall();
+    final result = api_instance.createVaultMarketOptionCoveredCall(createVaultMarketOptionCoveredCallRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketOptionCoveredCall: $e\n');
@@ -5159,7 +5199,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketOptionCoveredCallRequest** | **CreateVaultMarketOptionCoveredCallRequest**|  | 
 
 ### Return type
 
@@ -5171,7 +5214,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -5353,7 +5396,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketOptionOrder**
-> CreateVaultMarketOptionOrderResponse createVaultMarketOptionOrder()
+> CreateVaultMarketOptionOrderResponse createVaultMarketOptionOrder(createVaultMarketOptionOrderRequest)
 
 Place an options order: `contractId`, `side`, `quantity` in contracts (three decimals), a `priceCents` or an `iv` (`quoteMode`), `tif` gtc / gtd (with `expiresAt`) / ioc, `postOnly`. Idempotent on `clientOrderId`. On the Crossly venue it matches price-time with self-trade prevention after a scenario-margin check; on the partner venue it routes to the partner (accept its `termsVersion`). `subaccountId` trades for a firm sub-account you may trade.
 
@@ -5368,9 +5411,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final createVaultMarketOptionOrderRequest = CreateVaultMarketOptionOrderRequest(); // CreateVaultMarketOptionOrderRequest | 
 
 try {
-    final result = api_instance.createVaultMarketOptionOrder();
+    final result = api_instance.createVaultMarketOptionOrder(createVaultMarketOptionOrderRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketOptionOrder: $e\n');
@@ -5378,7 +5422,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketOptionOrderRequest** | **CreateVaultMarketOptionOrderRequest**|  | 
 
 ### Return type
 
@@ -5390,7 +5437,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -5619,7 +5666,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketOptionQuote**
-> CreateVaultMarketOptionQuoteResponse createVaultMarketOptionQuote()
+> CreateVaultMarketOptionQuoteResponse createVaultMarketOptionQuote(createVaultMarketOptionQuoteRequest)
 
 Price a ticket without placing it: give a price per contract or an implied vol (`quoteMode`), get the other back, the premium and fee, the Greeks for your size, the payoff at expiry and the margin it would need on your account (authoritative on the Crossly venue, an estimate when the partner clears). A bad entry is reported, not thrown.
 
@@ -5634,9 +5681,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final createVaultMarketOptionQuoteRequest = CreateVaultMarketOptionQuoteRequest(); // CreateVaultMarketOptionQuoteRequest | 
 
 try {
-    final result = api_instance.createVaultMarketOptionQuote();
+    final result = api_instance.createVaultMarketOptionQuote(createVaultMarketOptionQuoteRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketOptionQuote: $e\n');
@@ -5644,7 +5692,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketOptionQuoteRequest** | **CreateVaultMarketOptionQuoteRequest**|  | 
 
 ### Return type
 
@@ -5656,7 +5707,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -5893,7 +5944,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketOptionRoll**
-> CreateVaultMarketOptionRollResponse createVaultMarketOptionRoll()
+> CreateVaultMarketOptionRollResponse createVaultMarketOptionRoll(createVaultMarketOptionRollRequest)
 
 Roll a position to another contract as one strategy order at one net price (+ you pay, - you receive): the close and the open fill together or not at all. `practice` rolls a practice position.
 
@@ -5908,9 +5959,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final createVaultMarketOptionRollRequest = CreateVaultMarketOptionRollRequest(); // CreateVaultMarketOptionRollRequest | 
 
 try {
-    final result = api_instance.createVaultMarketOptionRoll();
+    final result = api_instance.createVaultMarketOptionRoll(createVaultMarketOptionRollRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketOptionRoll: $e\n');
@@ -5918,7 +5970,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketOptionRollRequest** | **CreateVaultMarketOptionRollRequest**|  | 
 
 ### Return type
 
@@ -5930,7 +5985,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6073,7 +6128,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketP2pLoanRefiAuction**
-> GetVaultMarketP2pLoanResponse createVaultMarketP2pLoanRefiAuction(id)
+> GetVaultMarketP2pLoanResponse createVaultMarketP2pLoanRefiAuction(id, createVaultMarketP2pLoanRefiAuctionRequest)
 
 Borrower: look for a cheaper lender. A refinancing auction runs for `hours` (1-72, default 24); the rate a new lender gets climbs from `startAprBps` (default half the loan rate) to just under the loan rate now. The first lender to take it pays your lender off and the loan carries on at that lower rate. Nobody by the end: nothing changes.
 
@@ -6089,9 +6144,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createVaultMarketP2pLoanRefiAuctionRequest = CreateVaultMarketP2pLoanRefiAuctionRequest(); // CreateVaultMarketP2pLoanRefiAuctionRequest | 
 
 try {
-    final result = api_instance.createVaultMarketP2pLoanRefiAuction(id);
+    final result = api_instance.createVaultMarketP2pLoanRefiAuction(id, createVaultMarketP2pLoanRefiAuctionRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketP2pLoanRefiAuction: $e\n');
@@ -6103,6 +6159,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultMarketP2pLoanRefiAuctionRequest** | **CreateVaultMarketP2pLoanRefiAuctionRequest**|  | [optional] 
 
 ### Return type
 
@@ -6114,7 +6171,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6167,7 +6224,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketP2pLoanRefinance**
-> GetVaultMarketP2pLoanResponse createVaultMarketP2pLoanRefinance(id)
+> GetVaultMarketP2pLoanResponse createVaultMarketP2pLoanRefinance(id, createVaultMarketP2pLoanRefinanceRequest)
 
 Take over a loan in a refinancing auction (a lender call or a borrower search for a cheaper lender): you pay the old lender everything owed now (refused above `maxPayoffCents`), which becomes your loan to the same borrower at the auction rate now. Needs a verified ID, an active account and the current lending terms. Pass `requestId` to make a retry safe.
 
@@ -6183,9 +6240,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createVaultMarketP2pLoanRefinanceRequest = CreateVaultMarketP2pLoanRefinanceRequest(); // CreateVaultMarketP2pLoanRefinanceRequest | 
 
 try {
-    final result = api_instance.createVaultMarketP2pLoanRefinance(id);
+    final result = api_instance.createVaultMarketP2pLoanRefinance(id, createVaultMarketP2pLoanRefinanceRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketP2pLoanRefinance: $e\n');
@@ -6197,6 +6255,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultMarketP2pLoanRefinanceRequest** | **CreateVaultMarketP2pLoanRefinanceRequest**|  | [optional] 
 
 ### Return type
 
@@ -6208,13 +6267,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketP2pLoanRepay**
-> GetVaultMarketP2pLoanResponse createVaultMarketP2pLoanRepay(id)
+> GetVaultMarketP2pLoanResponse createVaultMarketP2pLoanRepay(id, createVaultMarketP2pLoanRepayRequest)
 
 Borrower: repay from your custodian account to the lender. Without `amountCents`, in full (principal plus interest to the second; the unit is free once the custodian has it). With `amountCents` below what is owed, a part payment: interest first, then principal, at least the interest owed now and at least $1; the loan stays open on the principal left. Pass `requestId` to make a retry safe.
 
@@ -6230,9 +6289,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createVaultMarketP2pLoanRepayRequest = CreateVaultMarketP2pLoanRepayRequest(); // CreateVaultMarketP2pLoanRepayRequest | 
 
 try {
-    final result = api_instance.createVaultMarketP2pLoanRepay(id);
+    final result = api_instance.createVaultMarketP2pLoanRepay(id, createVaultMarketP2pLoanRepayRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketP2pLoanRepay: $e\n');
@@ -6244,6 +6304,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultMarketP2pLoanRepayRequest** | **CreateVaultMarketP2pLoanRepayRequest**|  | [optional] 
 
 ### Return type
 
@@ -6255,13 +6316,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketP2pOffer**
-> ListVaultMarketP2pOffersItem createVaultMarketP2pOffer()
+> ListVaultMarketP2pOffersItem createVaultMarketP2pOffer(createVaultMarketP2pOfferRequest)
 
 Offer to lend: `principalCents` per loan at `aprBps` a year against an item (`bookKey`) or one unit (`vaultItemId`), for up to `maxLoans` loans, lasting `expiresInDays` (default 90). Nothing is held: the custodian pays from your own account when a borrower takes it. Needs a verified ID, an active account and the current lending terms.
 
@@ -6276,9 +6337,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final createVaultMarketP2pOfferRequest = CreateVaultMarketP2pOfferRequest(); // CreateVaultMarketP2pOfferRequest | 
 
 try {
-    final result = api_instance.createVaultMarketP2pOffer();
+    final result = api_instance.createVaultMarketP2pOffer(createVaultMarketP2pOfferRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketP2pOffer: $e\n');
@@ -6286,7 +6348,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketP2pOfferRequest** | **CreateVaultMarketP2pOfferRequest**|  | 
 
 ### Return type
 
@@ -6298,7 +6363,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6351,7 +6416,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketP2pOfferTake**
-> GetVaultMarketP2pLoanResponse createVaultMarketP2pOfferTake(id)
+> GetVaultMarketP2pLoanResponse createVaultMarketP2pOfferTake(id, createVaultMarketP2pOfferTakeRequest)
 
 Borrow: take an offer against one of your stored vault units (`vaultItemId`). The unit is pledged (no listing, lending or withdrawal) and the principal is paid into your custodian account. Interest accrues by the second; repay any time. Pass `requestId` to make a retry safe.
 
@@ -6367,9 +6432,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createVaultMarketP2pOfferTakeRequest = CreateVaultMarketP2pOfferTakeRequest(); // CreateVaultMarketP2pOfferTakeRequest | 
 
 try {
-    final result = api_instance.createVaultMarketP2pOfferTake(id);
+    final result = api_instance.createVaultMarketP2pOfferTake(id, createVaultMarketP2pOfferTakeRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketP2pOfferTake: $e\n');
@@ -6381,6 +6447,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultMarketP2pOfferTakeRequest** | **CreateVaultMarketP2pOfferTakeRequest**|  | 
 
 ### Return type
 
@@ -6392,7 +6459,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6750,7 +6817,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketPortfolioMarginEnroll**
-> CreateVaultMarketPortfolioMarginEnrollResponse createVaultMarketPortfolioMarginEnroll()
+> CreateVaultMarketPortfolioMarginEnrollResponse createVaultMarketPortfolioMarginEnroll(createVaultMarketPortfolioMarginLeaveRequest)
 
 Admin: put a firm sub-account under portfolio margin. Needs VAULT_LEVERAGE_VENUE, your ID, an ECP-attested entity that passed KYB, and the minimum equity. Its positions are then margined on the whole account, recalculated every 5 minutes; calls and auctions are unchanged. Audited.
 
@@ -6765,9 +6832,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final createVaultMarketPortfolioMarginLeaveRequest = CreateVaultMarketPortfolioMarginLeaveRequest(); // CreateVaultMarketPortfolioMarginLeaveRequest | 
 
 try {
-    final result = api_instance.createVaultMarketPortfolioMarginEnroll();
+    final result = api_instance.createVaultMarketPortfolioMarginEnroll(createVaultMarketPortfolioMarginLeaveRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketPortfolioMarginEnroll: $e\n');
@@ -6775,7 +6843,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketPortfolioMarginLeaveRequest** | **CreateVaultMarketPortfolioMarginLeaveRequest**|  | 
 
 ### Return type
 
@@ -6787,13 +6858,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketPortfolioMarginLeave**
-> CreateVaultMarketPortfolioMarginLeaveResponse createVaultMarketPortfolioMarginLeave()
+> CreateVaultMarketPortfolioMarginLeaveResponse createVaultMarketPortfolioMarginLeave(createVaultMarketPortfolioMarginLeaveRequest)
 
 Admin: take a firm sub-account off portfolio margin. Each position is then held to its own tier floors again and may be called at once. Audited.
 
@@ -6808,9 +6879,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final createVaultMarketPortfolioMarginLeaveRequest = CreateVaultMarketPortfolioMarginLeaveRequest(); // CreateVaultMarketPortfolioMarginLeaveRequest | 
 
 try {
-    final result = api_instance.createVaultMarketPortfolioMarginLeave();
+    final result = api_instance.createVaultMarketPortfolioMarginLeave(createVaultMarketPortfolioMarginLeaveRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketPortfolioMarginLeave: $e\n');
@@ -6818,7 +6890,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketPortfolioMarginLeaveRequest** | **CreateVaultMarketPortfolioMarginLeaveRequest**|  | 
 
 ### Return type
 
@@ -6830,7 +6905,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8526,7 +8601,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketProOrder**
-> CreateVaultMarketProOrderResponse createVaultMarketProOrder()
+> CreateVaultMarketProOrderResponse createVaultMarketProOrder(createVaultMarketProOrderRequest)
 
 Place an order on a vault book: limit, market (protected, IOC), stop or stop-limit; GTC, GTD, IOC or FOK; post-only; an iceberg `displayQuantity`; a TWAP or VWAP algo over a window. Idempotent on `clientOrderId`. `subaccountId` trades for a firm sub-account you may trade (your role, its KYB, its limits, no firm halt; buys pay from its custodian account and land in it).
 
@@ -8541,9 +8616,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final createVaultMarketProOrderRequest = CreateVaultMarketProOrderRequest(); // CreateVaultMarketProOrderRequest | 
 
 try {
-    final result = api_instance.createVaultMarketProOrder();
+    final result = api_instance.createVaultMarketProOrder(createVaultMarketProOrderRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketProOrder: $e\n');
@@ -8551,7 +8627,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketProOrderRequest** | **CreateVaultMarketProOrderRequest**|  | 
 
 ### Return type
 
@@ -8563,7 +8642,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -8616,7 +8695,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketProOrderCancelAll**
-> CreateVaultMarketProOrderCancelAllResponse createVaultMarketProOrderCancelAll()
+> CreateVaultMarketProOrderCancelAllResponse createVaultMarketProOrderCancelAll(createVaultMarketProOrderCancelAllRequest)
 
 Cancel every open order, or every one on a book key. Returns `{ cancelled }`.
 
@@ -8631,9 +8710,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final createVaultMarketProOrderCancelAllRequest = CreateVaultMarketProOrderCancelAllRequest(); // CreateVaultMarketProOrderCancelAllRequest | 
 
 try {
-    final result = api_instance.createVaultMarketProOrderCancelAll();
+    final result = api_instance.createVaultMarketProOrderCancelAll(createVaultMarketProOrderCancelAllRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketProOrderCancelAll: $e\n');
@@ -8641,7 +8721,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketProOrderCancelAllRequest** | **CreateVaultMarketProOrderCancelAllRequest**|  | [optional] 
 
 ### Return type
 
@@ -8653,7 +8736,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -9293,7 +9376,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareAutoInvest**
-> ListVaultMarketShareAutoInvestItem createVaultMarketShareAutoInvest()
+> ListVaultMarketShareAutoInvestItem createVaultMarketShareAutoInvest(createVaultMarketShareAutoInvestRequest)
 
 Start auto-invest: `amountCents` ($5-$10,000) `every` week or month into `seriesIds` (equal weights) or `targets` (seriesId + weightBps summing to 10,000) or a `basketId` (with `rebalance` to keep your own shares on its weights). Whole shares only; the rest rolls over. Offerings are subscribed at their price; trading books are bought at the best ask up to `maxPremiumBps` over the indicative value. `practice` runs it on paper.
 
@@ -9308,9 +9391,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final createVaultMarketShareAutoInvestRequest = CreateVaultMarketShareAutoInvestRequest(); // CreateVaultMarketShareAutoInvestRequest | 
 
 try {
-    final result = api_instance.createVaultMarketShareAutoInvest();
+    final result = api_instance.createVaultMarketShareAutoInvest(createVaultMarketShareAutoInvestRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketShareAutoInvest: $e\n');
@@ -9318,7 +9402,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketShareAutoInvestRequest** | **CreateVaultMarketShareAutoInvestRequest**|  | 
 
 ### Return type
 
@@ -9330,7 +9417,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -9383,7 +9470,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareAutoInvestUpdate**
-> ListVaultMarketShareAutoInvestItem createVaultMarketShareAutoInvestUpdate(id)
+> ListVaultMarketShareAutoInvestItem createVaultMarketShareAutoInvestUpdate(id, createVaultMarketShareAutoInvestUpdateRequest)
 
 Change a plan (amount, cadence, series or weights, cap, rebalance) or set its `status` active, paused or cancelled.
 
@@ -9399,9 +9486,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createVaultMarketShareAutoInvestUpdateRequest = CreateVaultMarketShareAutoInvestUpdateRequest(); // CreateVaultMarketShareAutoInvestUpdateRequest | 
 
 try {
-    final result = api_instance.createVaultMarketShareAutoInvestUpdate(id);
+    final result = api_instance.createVaultMarketShareAutoInvestUpdate(id, createVaultMarketShareAutoInvestUpdateRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketShareAutoInvestUpdate: $e\n');
@@ -9413,6 +9501,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultMarketShareAutoInvestUpdateRequest** | **CreateVaultMarketShareAutoInvestUpdateRequest**|  | 
 
 ### Return type
 
@@ -9424,13 +9513,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareBasketBuy**
-> CreateVaultMarketShareBasketBuyResponse createVaultMarketShareBasketBuy(id)
+> CreateVaultMarketShareBasketBuyResponse createVaultMarketShareBasketBuy(id, createVaultMarketShareBasketBuyRequest)
 
 Buy a basket once: `amountCents` split by its live weights into whole shares of each series, in your own name (offerings subscribed, trading books at the best ask up to `maxPremiumBps`). `practice` buys on paper.
 
@@ -9446,9 +9535,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createVaultMarketShareBasketBuyRequest = CreateVaultMarketShareBasketBuyRequest(); // CreateVaultMarketShareBasketBuyRequest | 
 
 try {
-    final result = api_instance.createVaultMarketShareBasketBuy(id);
+    final result = api_instance.createVaultMarketShareBasketBuy(id, createVaultMarketShareBasketBuyRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketShareBasketBuy: $e\n');
@@ -9460,6 +9550,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultMarketShareBasketBuyRequest** | **CreateVaultMarketShareBasketBuyRequest**|  | 
 
 ### Return type
 
@@ -9471,7 +9562,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -9524,7 +9615,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareBuyoutVote**
-> CreateVaultMarketShareBuyoutFundResponse createVaultMarketShareBuyoutVote(id)
+> CreateVaultMarketShareBuyoutFundResponse createVaultMarketShareBuyoutVote(id, createVaultMarketShareBuyoutVoteRequest)
 
 Vote `yes` or `no` on a buyout with the shares you held when the vote opened. You can change your vote while it is open.
 
@@ -9540,9 +9631,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createVaultMarketShareBuyoutVoteRequest = CreateVaultMarketShareBuyoutVoteRequest(); // CreateVaultMarketShareBuyoutVoteRequest | 
 
 try {
-    final result = api_instance.createVaultMarketShareBuyoutVote(id);
+    final result = api_instance.createVaultMarketShareBuyoutVote(id, createVaultMarketShareBuyoutVoteRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketShareBuyoutVote: $e\n');
@@ -9554,6 +9646,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultMarketShareBuyoutVoteRequest** | **CreateVaultMarketShareBuyoutVoteRequest**|  | 
 
 ### Return type
 
@@ -9565,7 +9658,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -9802,7 +9895,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareInvestor**
-> GetVaultMarketShareInvestorResponse createVaultMarketShareInvestor()
+> GetVaultMarketShareInvestorResponse createVaultMarketShareInvestor(createVaultMarketShareInvestorRequest)
 
 Open or update your investor account at the venue: accept the current investor terms (`acceptTerms`), and state accredited status or your annual income and net worth for the Reg A+ limit. Needs a verified ID.
 
@@ -9817,9 +9910,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final createVaultMarketShareInvestorRequest = CreateVaultMarketShareInvestorRequest(); // CreateVaultMarketShareInvestorRequest | 
 
 try {
-    final result = api_instance.createVaultMarketShareInvestor();
+    final result = api_instance.createVaultMarketShareInvestor(createVaultMarketShareInvestorRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketShareInvestor: $e\n');
@@ -9827,7 +9921,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketShareInvestorRequest** | **CreateVaultMarketShareInvestorRequest**|  | 
 
 ### Return type
 
@@ -9839,7 +9936,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -9982,7 +10079,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketSharePaperSeryOrder**
-> CreateVaultMarketSharePaperSeryOrderResponse createVaultMarketSharePaperSeryOrder(id)
+> CreateVaultMarketSharePaperSeryOrderResponse createVaultMarketSharePaperSeryOrder(id, createVaultMarketShareSeryOrderRequest)
 
 Place a practice order (play money) with the same rules as the real share book.
 
@@ -9998,9 +10095,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createVaultMarketShareSeryOrderRequest = CreateVaultMarketShareSeryOrderRequest(); // CreateVaultMarketShareSeryOrderRequest | 
 
 try {
-    final result = api_instance.createVaultMarketSharePaperSeryOrder(id);
+    final result = api_instance.createVaultMarketSharePaperSeryOrder(id, createVaultMarketShareSeryOrderRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketSharePaperSeryOrder: $e\n');
@@ -10012,6 +10110,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultMarketShareSeryOrderRequest** | **CreateVaultMarketShareSeryOrderRequest**|  | 
 
 ### Return type
 
@@ -10023,13 +10122,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketSharePaperSerySubscribe**
-> GetVaultMarketSharePaperResponse createVaultMarketSharePaperSerySubscribe(id)
+> GetVaultMarketSharePaperResponse createVaultMarketSharePaperSerySubscribe(id, createVaultMarketSharePaperSerySubscribeRequest)
 
 Subscribe with play money to a practice series’ offering.
 
@@ -10045,9 +10144,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createVaultMarketSharePaperSerySubscribeRequest = CreateVaultMarketSharePaperSerySubscribeRequest(); // CreateVaultMarketSharePaperSerySubscribeRequest | 
 
 try {
-    final result = api_instance.createVaultMarketSharePaperSerySubscribe(id);
+    final result = api_instance.createVaultMarketSharePaperSerySubscribe(id, createVaultMarketSharePaperSerySubscribeRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketSharePaperSerySubscribe: $e\n');
@@ -10059,6 +10159,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultMarketSharePaperSerySubscribeRequest** | **CreateVaultMarketSharePaperSerySubscribeRequest**|  | 
 
 ### Return type
 
@@ -10070,13 +10171,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareRoomHide**
-> CreateVaultMarketShareRoomHideResponse createVaultMarketShareRoomHide(id)
+> CreateVaultMarketShareRoomHideResponse createVaultMarketShareRoomHide(id, reasonRequest)
 
 Take down one of your own holder-room posts (`reason`).
 
@@ -10092,9 +10193,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final reasonRequest = ReasonRequest(); // ReasonRequest | 
 
 try {
-    final result = api_instance.createVaultMarketShareRoomHide(id);
+    final result = api_instance.createVaultMarketShareRoomHide(id, reasonRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketShareRoomHide: $e\n');
@@ -10106,6 +10208,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **reasonRequest** | **ReasonRequest**|  | 
 
 ### Return type
 
@@ -10117,13 +10220,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareSery**
-> ListVaultMarketShareSeriesItem createVaultMarketShareSery()
+> ListVaultMarketShareSeriesItem createVaultMarketShareSery(createVaultMarketShareSeryRequest)
 
 Propose a Vault Shares series for one of your units (`vaultItemId`), keeping `retainedShares` (0-50%), with an optional minimum raise, offering length (7-60 days) and reserve. Ops then qualify it, attach the offering circular and open the offering. With no venue it is a practice series. Pass `requestId` to make a retry safe.
 
@@ -10138,9 +10241,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final createVaultMarketShareSeryRequest = CreateVaultMarketShareSeryRequest(); // CreateVaultMarketShareSeryRequest | 
 
 try {
-    final result = api_instance.createVaultMarketShareSery();
+    final result = api_instance.createVaultMarketShareSery(createVaultMarketShareSeryRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketShareSery: $e\n');
@@ -10148,7 +10252,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketShareSeryRequest** | **CreateVaultMarketShareSeryRequest**|  | 
 
 ### Return type
 
@@ -10160,13 +10267,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareSeryBuyout**
-> CreateVaultMarketShareBuyoutFundResponse createVaultMarketShareSeryBuyout(id)
+> CreateVaultMarketShareBuyoutFundResponse createVaultMarketShareSeryBuyout(id, createVaultMarketShareSeryBuyoutRequest)
 
 Bid for the whole item (`offerCents`, at least the mark x 1.10). The bid is escrowed at the venue, then holders vote by shares: two-thirds yes accepts, a majority against rejects, 14 days with no majority against accepts. Accepted, the item is yours and the price is paid out pro rata after storage and insurance.
 
@@ -10182,9 +10289,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createVaultMarketShareSeryBuyoutRequest = CreateVaultMarketShareSeryBuyoutRequest(); // CreateVaultMarketShareSeryBuyoutRequest | 
 
 try {
-    final result = api_instance.createVaultMarketShareSeryBuyout(id);
+    final result = api_instance.createVaultMarketShareSeryBuyout(id, createVaultMarketShareSeryBuyoutRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketShareSeryBuyout: $e\n');
@@ -10196,6 +10304,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultMarketShareSeryBuyoutRequest** | **CreateVaultMarketShareSeryBuyoutRequest**|  | 
 
 ### Return type
 
@@ -10207,13 +10316,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareSeryGift**
-> ListVaultMarketShareGiftsItem createVaultMarketShareSeryGift(id)
+> ListVaultMarketShareGiftsItem createVaultMarketShareSeryGift(id, createVaultMarketShareSeryGiftRequest)
 
 Give whole `shares` of a series to someone (`to`: their @handle, email or user id), with an optional `message`. The shares are set aside until they accept (14 days). On acceptance the broker-dealer or transfer agent verifies them and moves the shares on the register: no money moves, and your cost basis and holding date carry over.
 
@@ -10229,9 +10338,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createVaultMarketShareSeryGiftRequest = CreateVaultMarketShareSeryGiftRequest(); // CreateVaultMarketShareSeryGiftRequest | 
 
 try {
-    final result = api_instance.createVaultMarketShareSeryGift(id);
+    final result = api_instance.createVaultMarketShareSeryGift(id, createVaultMarketShareSeryGiftRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketShareSeryGift: $e\n');
@@ -10243,6 +10353,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultMarketShareSeryGiftRequest** | **CreateVaultMarketShareSeryGiftRequest**|  | 
 
 ### Return type
 
@@ -10254,13 +10365,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareSeryOrder**
-> ListVaultMarketShareOrdersItem createVaultMarketShareSeryOrder(id)
+> ListVaultMarketShareOrdersItem createVaultMarketShareSeryOrder(id, createVaultMarketShareSeryOrderRequest)
 
 Place an order on a series’ share book: `side`, `type` limit or market (immediate-or-cancel inside a 10% band), `tif` gtc / gtd (`expiresAt`) / ioc, whole `shares` or a buy’s `amountCents` (turned into whole shares at the most it could pay), integer `limitCents` a share, `postOnly`. Fees: maker 0, taker 100 bps plus the broker-dealer pass-through. Self-trades are prevented. Pass `requestId` to make a retry safe.
 
@@ -10276,9 +10387,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createVaultMarketShareSeryOrderRequest = CreateVaultMarketShareSeryOrderRequest(); // CreateVaultMarketShareSeryOrderRequest | 
 
 try {
-    final result = api_instance.createVaultMarketShareSeryOrder(id);
+    final result = api_instance.createVaultMarketShareSeryOrder(id, createVaultMarketShareSeryOrderRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketShareSeryOrder: $e\n');
@@ -10290,6 +10402,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultMarketShareSeryOrderRequest** | **CreateVaultMarketShareSeryOrderRequest**|  | 
 
 ### Return type
 
@@ -10301,13 +10414,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareSeryRecombine**
-> CreateVaultMarketShareSeryRecombineResponse createVaultMarketShareSeryRecombine(id)
+> CreateVaultMarketShareSeryRecombineResponse createVaultMarketShareSeryRecombine(id, createVaultMarketShareSeryRecombineRequest)
 
 You hold every share: take the item back whole. With `withdraw`, it ships home at once (any receipt token is burned as it leaves). Storage and insurance the series owed stay with the unit.
 
@@ -10323,9 +10436,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createVaultMarketShareSeryRecombineRequest = CreateVaultMarketShareSeryRecombineRequest(); // CreateVaultMarketShareSeryRecombineRequest | 
 
 try {
-    final result = api_instance.createVaultMarketShareSeryRecombine(id);
+    final result = api_instance.createVaultMarketShareSeryRecombine(id, createVaultMarketShareSeryRecombineRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketShareSeryRecombine: $e\n');
@@ -10337,6 +10451,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultMarketShareSeryRecombineRequest** | **CreateVaultMarketShareSeryRecombineRequest**|  | [optional] 
 
 ### Return type
 
@@ -10348,13 +10463,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareSeryRoom**
-> CreateVaultMarketShareSeryRoomResponse createVaultMarketShareSeryRoom(id)
+> CreateVaultMarketShareSeryRoomResponse createVaultMarketShareSeryRoom(id, bodyRequest)
 
 Post in the holder room (shareholders only), up to 1,000 characters.
 
@@ -10370,9 +10485,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final bodyRequest = BodyRequest(); // BodyRequest | 
 
 try {
-    final result = api_instance.createVaultMarketShareSeryRoom(id);
+    final result = api_instance.createVaultMarketShareSeryRoom(id, bodyRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketShareSeryRoom: $e\n');
@@ -10384,6 +10500,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **bodyRequest** | **BodyRequest**|  | 
 
 ### Return type
 
@@ -10395,13 +10512,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareSerySubscribe**
-> ListVaultMarketShareSubscriptionsItem createVaultMarketShareSerySubscribe(id)
+> ListVaultMarketShareSubscriptionsItem createVaultMarketShareSerySubscribe(id, createVaultMarketShareSerySubscribeRequest)
 
 Subscribe for whole `shares` in an open offering at its fixed price. The money goes into the venue’s escrow in your own name and is refunded if the offering misses its minimum. Reg A+ limits apply. A joint vault member with trade rights may pass `jointVaultId`. Pass `requestId` to make a retry safe.
 
@@ -10417,9 +10534,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createVaultMarketShareSerySubscribeRequest = CreateVaultMarketShareSerySubscribeRequest(); // CreateVaultMarketShareSerySubscribeRequest | 
 
 try {
-    final result = api_instance.createVaultMarketShareSerySubscribe(id);
+    final result = api_instance.createVaultMarketShareSerySubscribe(id, createVaultMarketShareSerySubscribeRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketShareSerySubscribe: $e\n');
@@ -10431,6 +10549,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultMarketShareSerySubscribeRequest** | **CreateVaultMarketShareSerySubscribeRequest**|  | 
 
 ### Return type
 
@@ -10442,13 +10561,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareSeryUnwatch**
-> CreateVaultMarketShareSeryWatchResponse createVaultMarketShareSeryUnwatch(id)
+> CreateVaultMarketShareSeryWatchResponse createVaultMarketShareSeryUnwatch(id, createVaultMarketShareSeryUnwatchRequest)
 
 Stop being told about a drop (`kind` notify) or leave its waitlist (`kind` waitlist).
 
@@ -10464,9 +10583,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createVaultMarketShareSeryUnwatchRequest = CreateVaultMarketShareSeryUnwatchRequest(); // CreateVaultMarketShareSeryUnwatchRequest | 
 
 try {
-    final result = api_instance.createVaultMarketShareSeryUnwatch(id);
+    final result = api_instance.createVaultMarketShareSeryUnwatch(id, createVaultMarketShareSeryUnwatchRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketShareSeryUnwatch: $e\n');
@@ -10478,6 +10598,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultMarketShareSeryUnwatchRequest** | **CreateVaultMarketShareSeryUnwatchRequest**|  | [optional] 
 
 ### Return type
 
@@ -10489,13 +10610,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareSeryUpdate**
-> IdResponse createVaultMarketShareSeryUpdate(id)
+> IdResponse createVaultMarketShareSeryUpdate(id, createVaultMarketShareSeryUpdateRequest)
 
 Post an update on your own item’s series (you are its originator): `kind` story, provenance, condition, appraisal, exhibition or event, a `title`, a `body`, an optional https `mediaUrl`, `holdersOnly`. Holders are told.
 
@@ -10511,9 +10632,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createVaultMarketShareSeryUpdateRequest = CreateVaultMarketShareSeryUpdateRequest(); // CreateVaultMarketShareSeryUpdateRequest | 
 
 try {
-    final result = api_instance.createVaultMarketShareSeryUpdate(id);
+    final result = api_instance.createVaultMarketShareSeryUpdate(id, createVaultMarketShareSeryUpdateRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketShareSeryUpdate: $e\n');
@@ -10525,6 +10647,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultMarketShareSeryUpdateRequest** | **CreateVaultMarketShareSeryUpdateRequest**|  | 
 
 ### Return type
 
@@ -10536,13 +10659,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareSeryWatch**
-> CreateVaultMarketShareSeryWatchResponse createVaultMarketShareSeryWatch(id)
+> CreateVaultMarketShareSeryWatchResponse createVaultMarketShareSeryWatch(id, createVaultMarketShareSeryWatchRequest)
 
 Ask to be told about a drop (`kind` notify: when your early access opens and when it opens to everyone) or join the waitlist of a sold-out first-come offering (`kind` waitlist, with the `shares` you want).
 
@@ -10558,9 +10681,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createVaultMarketShareSeryWatchRequest = CreateVaultMarketShareSeryWatchRequest(); // CreateVaultMarketShareSeryWatchRequest | 
 
 try {
-    final result = api_instance.createVaultMarketShareSeryWatch(id);
+    final result = api_instance.createVaultMarketShareSeryWatch(id, createVaultMarketShareSeryWatchRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketShareSeryWatch: $e\n');
@@ -10572,6 +10696,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultMarketShareSeryWatchRequest** | **CreateVaultMarketShareSeryWatchRequest**|  | 
 
 ### Return type
 
@@ -10583,7 +10708,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -10683,7 +10808,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareViewingBook**
-> CreateVaultMarketShareViewingBookResponse createVaultMarketShareViewingBook(id)
+> CreateVaultMarketShareViewingBookResponse createVaultMarketShareViewingBook(id, createVaultMarketShareViewingBookRequest)
 
 Book a place on a viewing day (shareholders only), with up to the day’s `guests`. Bookings close a day before; booking again changes your guests.
 
@@ -10699,9 +10824,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createVaultMarketShareViewingBookRequest = CreateVaultMarketShareViewingBookRequest(); // CreateVaultMarketShareViewingBookRequest | 
 
 try {
-    final result = api_instance.createVaultMarketShareViewingBook(id);
+    final result = api_instance.createVaultMarketShareViewingBook(id, createVaultMarketShareViewingBookRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketShareViewingBook: $e\n');
@@ -10713,6 +10839,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultMarketShareViewingBookRequest** | **CreateVaultMarketShareViewingBookRequest**|  | [optional] 
 
 ### Return type
 
@@ -10724,7 +10851,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -10820,7 +10947,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketSupplyBatchLabel**
-> GetVaultMarketSupplyBatchResponse createVaultMarketSupplyBatchLabel(id)
+> GetVaultMarketSupplyBatchResponse createVaultMarketSupplyBatchLabel(id, createVaultMarketSupplyBatchLabelRequest)
 
 Buy a box's prepaid label again after it failed (for example once a ship-from address is saved). A box that has a label keeps it.
 
@@ -10836,9 +10963,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createVaultMarketSupplyBatchLabelRequest = CreateVaultMarketSupplyBatchLabelRequest(); // CreateVaultMarketSupplyBatchLabelRequest | 
 
 try {
-    final result = api_instance.createVaultMarketSupplyBatchLabel(id);
+    final result = api_instance.createVaultMarketSupplyBatchLabel(id, createVaultMarketSupplyBatchLabelRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketSupplyBatchLabel: $e\n');
@@ -10850,6 +10978,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultMarketSupplyBatchLabelRequest** | **CreateVaultMarketSupplyBatchLabelRequest**|  | [optional] 
 
 ### Return type
 
@@ -10861,7 +10990,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -10914,7 +11043,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketSupplySend**
-> CreateVaultMarketSupplySendResponse createVaultMarketSupplySend()
+> CreateVaultMarketSupplySendResponse createVaultMarketSupplySend(createVaultMarketSupplySendRequest)
 
 Send inventory items matched to a catalogue variant to the vault as one box: each becomes an inbound vault unit, and the box gets one prepaid inbound label (a PDF to print). Optional: auto-list each unit in the vault book at a share of the mark once stored, and lend when idle. Items that cannot go say why. Crosslisted listings stay live.
 
@@ -10929,9 +11058,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final createVaultMarketSupplySendRequest = CreateVaultMarketSupplySendRequest(); // CreateVaultMarketSupplySendRequest | 
 
 try {
-    final result = api_instance.createVaultMarketSupplySend();
+    final result = api_instance.createVaultMarketSupplySend(createVaultMarketSupplySendRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketSupplySend: $e\n');
@@ -10939,7 +11069,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketSupplySendRequest** | **CreateVaultMarketSupplySendRequest**|  | 
 
 ### Return type
 
@@ -10951,13 +11084,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketSupplySendIn**
-> CreateVaultMarketSupplySendInResponse createVaultMarketSupplySendIn()
+> CreateVaultMarketSupplySendInResponse createVaultMarketSupplySendIn(createVaultMarketSupplySendInRequest)
 
 Send inventory items to the vault: `method: label` (one box on a prepaid label) or `dropoff` at a partner (`partnerId`, from the finder; you get a counter code). Each item can carry its declared value; `insured` insures the box for it.
 
@@ -10972,9 +11105,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final createVaultMarketSupplySendInRequest = CreateVaultMarketSupplySendInRequest(); // CreateVaultMarketSupplySendInRequest | 
 
 try {
-    final result = api_instance.createVaultMarketSupplySendIn();
+    final result = api_instance.createVaultMarketSupplySendIn(createVaultMarketSupplySendInRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketSupplySendIn: $e\n');
@@ -10982,7 +11116,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketSupplySendInRequest** | **CreateVaultMarketSupplySendInRequest**|  | 
 
 ### Return type
 
@@ -10994,7 +11131,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -11411,7 +11548,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketValuationStatement**
-> CreateVaultMarketValuationStatementResponse createVaultMarketValuationStatement()
+> CreateVaultMarketValuationStatementResponse createVaultMarketValuationStatement(createVaultMarketValuationStatementRequest)
 
 Issue an insurance or appraisal statement for a day: frozen with the sha256 of its record, sealed in the Crossly audit chain, with a public verify link. preparedFor and policyRef are printed on it and never shown on verify. Moves no money.
 
@@ -11426,9 +11563,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final createVaultMarketValuationStatementRequest = CreateVaultMarketValuationStatementRequest(); // CreateVaultMarketValuationStatementRequest | 
 
 try {
-    final result = api_instance.createVaultMarketValuationStatement();
+    final result = api_instance.createVaultMarketValuationStatement(createVaultMarketValuationStatementRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketValuationStatement: $e\n');
@@ -11436,7 +11574,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketValuationStatementRequest** | **CreateVaultMarketValuationStatementRequest**|  | 
 
 ### Return type
 
@@ -11448,7 +11589,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -11497,7 +11638,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketWidgetToken**
-> CreateVaultMarketWidgetTokenResponse createVaultMarketWidgetToken()
+> CreateVaultMarketWidgetTokenResponse createVaultMarketWidgetToken(createVaultMarketWidgetTokenRequest)
 
 Mint a widget token for one phone (`deviceName`, `installId`); minting again with the same pair replaces that phone token. The token reads the widget summary and nothing else, and is returned once. At most five phones.
 
@@ -11512,9 +11653,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final createVaultMarketWidgetTokenRequest = CreateVaultMarketWidgetTokenRequest(); // CreateVaultMarketWidgetTokenRequest | 
 
 try {
-    final result = api_instance.createVaultMarketWidgetToken();
+    final result = api_instance.createVaultMarketWidgetToken(createVaultMarketWidgetTokenRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketWidgetToken: $e\n');
@@ -11522,7 +11664,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketWidgetTokenRequest** | **CreateVaultMarketWidgetTokenRequest**|  | [optional] 
 
 ### Return type
 
@@ -11534,13 +11679,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultReceiptTokenConfirm**
-> CreateVaultReceiptTokenConfirmResponse createVaultReceiptTokenConfirm(id)
+> CreateVaultReceiptTokenConfirmResponse createVaultReceiptTokenConfirm(id, createVaultReceiptTokenConfirmRequest)
 
 After your wallet sent the export: read the chain and mark the token live once its one token exists. Pass the `signature` your wallet returned to record it (kept only if it landed).
 
@@ -11556,9 +11701,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createVaultReceiptTokenConfirmRequest = CreateVaultReceiptTokenConfirmRequest(); // CreateVaultReceiptTokenConfirmRequest | 
 
 try {
-    final result = api_instance.createVaultReceiptTokenConfirm(id);
+    final result = api_instance.createVaultReceiptTokenConfirm(id, createVaultReceiptTokenConfirmRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultReceiptTokenConfirm: $e\n');
@@ -11570,6 +11716,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultReceiptTokenConfirmRequest** | **CreateVaultReceiptTokenConfirmRequest**|  | [optional] 
 
 ### Return type
 
@@ -11581,13 +11728,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultReceiptTokenExport**
-> CreateVaultReceiptTokenExportResponse createVaultReceiptTokenExport()
+> CreateVaultReceiptTokenExportResponse createVaultReceiptTokenExport(createVaultReceiptTokenExportRequest)
 
 Send one unit (`vaultItemId`) warehouse receipt to one of your verified Solana wallets (`wallet`) as a token, accepting the current terms (`acceptTerms`). Returns a base64 transaction already signed by the new mint and the receipts authority: your wallet pays the rent and must sign and send it within about two minutes, then call confirm. Nothing is minted until it does. Needs a verified ID; the unit must be stored, unpledged, not lent and not for sale.
 
@@ -11602,9 +11749,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final createVaultReceiptTokenExportRequest = CreateVaultReceiptTokenExportRequest(); // CreateVaultReceiptTokenExportRequest | 
 
 try {
-    final result = api_instance.createVaultReceiptTokenExport();
+    final result = api_instance.createVaultReceiptTokenExport(createVaultReceiptTokenExportRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultReceiptTokenExport: $e\n');
@@ -11612,7 +11760,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultReceiptTokenExportRequest** | **CreateVaultReceiptTokenExportRequest**|  | 
 
 ### Return type
 
@@ -11624,13 +11775,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultReceiptTokenRedeem**
-> CreateVaultReceiptTokenRedeemResponse createVaultReceiptTokenRedeem(id)
+> CreateVaultReceiptTokenRedeemResponse createVaultReceiptTokenRedeem(id, createVaultReceiptTokenRedeemRequest)
 
 Redeem a receipt token held in one of your verified Solana wallets (`wallet`): returns an unsigned base64 burn your wallet signs and sends (it also closes the token account and returns its rent to you). Once it lands, call redeem/confirm and the unit is yours in the vault. Refused while the token is frozen.
 
@@ -11646,9 +11797,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createVaultReceiptTokenRedeemRequest = CreateVaultReceiptTokenRedeemRequest(); // CreateVaultReceiptTokenRedeemRequest | 
 
 try {
-    final result = api_instance.createVaultReceiptTokenRedeem(id);
+    final result = api_instance.createVaultReceiptTokenRedeem(id, createVaultReceiptTokenRedeemRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultReceiptTokenRedeem: $e\n');
@@ -11660,6 +11812,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultReceiptTokenRedeemRequest** | **CreateVaultReceiptTokenRedeemRequest**|  | 
 
 ### Return type
 
@@ -11671,13 +11824,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultReceiptTokenRedeemConfirm**
-> CreateVaultReceiptTokenRedeemConfirmResponse createVaultReceiptTokenRedeemConfirm(id)
+> CreateVaultReceiptTokenRedeemConfirmResponse createVaultReceiptTokenRedeemConfirm(id, createVaultReceiptTokenConfirmRequest)
 
 After your wallet sent the redeem: read the chain; once the token is burned the unit moves into your vault (if it was not yours already). Pass the `signature` to record it.
 
@@ -11693,9 +11846,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final createVaultReceiptTokenConfirmRequest = CreateVaultReceiptTokenConfirmRequest(); // CreateVaultReceiptTokenConfirmRequest | 
 
 try {
-    final result = api_instance.createVaultReceiptTokenRedeemConfirm(id);
+    final result = api_instance.createVaultReceiptTokenRedeemConfirm(id, createVaultReceiptTokenConfirmRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultReceiptTokenRedeemConfirm: $e\n');
@@ -11707,6 +11861,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createVaultReceiptTokenConfirmRequest** | **CreateVaultReceiptTokenConfirmRequest**|  | [optional] 
 
 ### Return type
 
@@ -11718,13 +11873,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultReceiptTokenWalletAllow**
-> CreateVaultReceiptTokenWalletAllowResponse createVaultReceiptTokenWalletAllow()
+> CreateVaultReceiptTokenWalletAllowResponse createVaultReceiptTokenWalletAllow(createVaultReceiptTokenRedeemRequest)
 
 Put one of your verified Solana wallets (`wallet`) on the receipt-token allow-list so it can hold and receive receipt tokens. Returns a base64 transaction already signed by the receipts authority: the wallet pays the small rent (about 0.001 SOL) and must sign and send it within about two minutes. Needs a verified ID and a wallet that passes the sanctions screen.
 
@@ -11739,9 +11894,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final createVaultReceiptTokenRedeemRequest = CreateVaultReceiptTokenRedeemRequest(); // CreateVaultReceiptTokenRedeemRequest | 
 
 try {
-    final result = api_instance.createVaultReceiptTokenWalletAllow();
+    final result = api_instance.createVaultReceiptTokenWalletAllow(createVaultReceiptTokenRedeemRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultReceiptTokenWalletAllow: $e\n');
@@ -11749,7 +11905,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultReceiptTokenRedeemRequest** | **CreateVaultReceiptTokenRedeemRequest**|  | 
 
 ### Return type
 
@@ -11761,7 +11920,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -15428,7 +15587,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getVaultMarketIndexFeedFunding**
-> GetVaultMarketIndexFeedFundingResponse getVaultMarketIndexFeedFunding(slug)
+> GetVaultMarketIndexFeedFundingResponse getVaultMarketIndexFeedFunding(slug, premiumBps, interestBps)
 
 Reference funding for a perpetual-style future on the index: your premium `premiumBps` (TWAP of (impact mid - index)/index) through F = P + clamp(I - P, ±0.05%) per 8 h, |F| capped at 0.5%/day, with the index level it is relative to. The partner DCM computes and settles funding; this is the reference math.
 
@@ -15444,9 +15603,11 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final slug = slug_example; // String | 
+final premiumBps = 8.14; // num | 
+final interestBps = 8.14; // num | 
 
 try {
-    final result = api_instance.getVaultMarketIndexFeedFunding(slug);
+    final result = api_instance.getVaultMarketIndexFeedFunding(slug, premiumBps, interestBps);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->getVaultMarketIndexFeedFunding: $e\n');
@@ -15458,6 +15619,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  | 
+ **premiumBps** | **num**|  | 
+ **interestBps** | **num**|  | [optional] 
 
 ### Return type
 
@@ -15475,7 +15638,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getVaultMarketIndexFeedSettlement**
-> GetVaultMarketIndexFeedSettlementResponse getVaultMarketIndexFeedSettlement(slug)
+> GetVaultMarketIndexFeedSettlementResponse getVaultMarketIndexFeedSettlement(slug, days)
 
 The frozen 7-day TWAP settlement series for a licensed index (written once a day, never restated), with the closes behind each value. Signed like the feed.
 
@@ -15491,9 +15654,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final slug = slug_example; // String | 
+final days = 8.14; // num | 
 
 try {
-    final result = api_instance.getVaultMarketIndexFeedSettlement(slug);
+    final result = api_instance.getVaultMarketIndexFeedSettlement(slug, days);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->getVaultMarketIndexFeedSettlement: $e\n');
@@ -15505,6 +15669,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  | 
+ **days** | **num**|  | [optional] 
 
 ### Return type
 
@@ -19143,7 +19308,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getVaultMarketPredictionStream**
-> String getVaultMarketPredictionStream()
+> String getVaultMarketPredictionStream(markets)
 
 A server-sent event stream for up to 50 markets (`markets`=id,id): `ready`, then `pm_depth`, `pm_trades`, `pm_probability`, `pm_status` and `pm_settlement`, each carrying its marketId.
 
@@ -19158,9 +19323,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final markets = markets_example; // String | 
 
 try {
-    final result = api_instance.getVaultMarketPredictionStream();
+    final result = api_instance.getVaultMarketPredictionStream(markets);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->getVaultMarketPredictionStream: $e\n');
@@ -19168,7 +19334,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **markets** | **String**|  | 
 
 ### Return type
 
@@ -19538,7 +19707,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getVaultMarketProStream**
-> String getVaultMarketProStream()
+> String getVaultMarketProStream(bookKey)
 
 A long-lived text/event-stream for a book key: `snapshot` first, then `depth`, `trades`, `mark` and `halt` events as they change.
 
@@ -19553,9 +19722,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final bookKey = bookKey_example; // String | 
 
 try {
-    final result = api_instance.getVaultMarketProStream();
+    final result = api_instance.getVaultMarketProStream(bookKey);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->getVaultMarketProStream: $e\n');
@@ -19563,7 +19733,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **bookKey** | **String**|  | 
 
 ### Return type
 
@@ -23941,7 +24114,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listVaultMarketGradeToVault**
-> ListVaultMarketGradeToVaultResponse listVaultMarketGradeToVault()
+> ListVaultMarketGradeToVaultResponse listVaultMarketGradeToVault(live)
 
 Your Grade to Vault flows, newest first, each brought up to date: its step, the grading submission, the unit, the grade, the market for it, and the ask once listed. `live=1` for those still going.
 
@@ -23956,9 +24129,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final live = live_example; // String | 
 
 try {
-    final result = api_instance.listVaultMarketGradeToVault();
+    final result = api_instance.listVaultMarketGradeToVault(live);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->listVaultMarketGradeToVault: $e\n');
@@ -23966,7 +24140,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **live** | **String**|  | [optional] 
 
 ### Return type
 
@@ -24057,6 +24234,49 @@ This endpoint does not need any parameter.
 ### Return type
 
 **ListVaultMarketHallLendersResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listVaultMarketHoldingSellSources**
+> ListVaultMarketHoldingSellSourcesResponse listVaultMarketHoldingSellSources()
+
+Your vault holdings a live show or a drop can sell straight from the vault: each unit with what it is worth (`valueCents`, `valueSource`), the Crossly listing of its inventory item (`platformListingId`, `listingId`, `priceCents`) and, when it cannot go on the block yet, why (`blocked`: not_sent_in | not_on_shelf | no_crossly_listing). Put one in a lineup with PUT /api/v1/live-streams/:id/lineup `fromVault`, or POST /api/v1/live-streams/next/lineup.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = VaultMarketsApi();
+
+try {
+    final result = api_instance.listVaultMarketHoldingSellSources();
+    print(result);
+} catch (e) {
+    print('Exception when calling VaultMarketsApi->listVaultMarketHoldingSellSources: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListVaultMarketHoldingSellSourcesResponse**
 
 ### Authorization
 
@@ -26248,7 +26468,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listVaultMarketPartnerFinder**
-> ListVaultMarketPartnerFinderResponse listVaultMarketPartnerFinder()
+> ListVaultMarketPartnerFinderResponse listVaultMarketPartnerFinder(postalCode, service)
 
 Vault drop-off partners near a `postalCode`, optionally offering a `service`: address, hours and services.
 
@@ -26263,9 +26483,11 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final postalCode = postalCode_example; // String | 
+final service = service_example; // String | 
 
 try {
-    final result = api_instance.listVaultMarketPartnerFinder();
+    final result = api_instance.listVaultMarketPartnerFinder(postalCode, service);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->listVaultMarketPartnerFinder: $e\n');
@@ -26273,7 +26495,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **postalCode** | **String**|  | [optional] 
+ **service** | **String**|  | [optional] 
 
 ### Return type
 
@@ -28473,7 +28699,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listVaultMarketSupplyDeclaredValues**
-> ListVaultMarketSupplyDeclaredValuesResponse listVaultMarketSupplyDeclaredValues()
+> ListVaultMarketSupplyDeclaredValuesResponse listVaultMarketSupplyDeclaredValues(inventoryItemIds)
 
 What each item's declared value starts at, by your insurance rule (market, cost or price). `inventoryItemIds` comma-separated.
 
@@ -28488,9 +28714,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final inventoryItemIds = inventoryItemIds_example; // String | 
 
 try {
-    final result = api_instance.listVaultMarketSupplyDeclaredValues();
+    final result = api_instance.listVaultMarketSupplyDeclaredValues(inventoryItemIds);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->listVaultMarketSupplyDeclaredValues: $e\n');
@@ -28498,7 +28725,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inventoryItemIds** | **String**|  | [optional] 
 
 ### Return type
 
@@ -28516,7 +28746,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listVaultMarketSupplyDeposits**
-> ListVaultMarketSupplyDepositsResponse listVaultMarketSupplyDeposits()
+> ListVaultMarketSupplyDepositsResponse listVaultMarketSupplyDeposits(inventoryItemIds)
 
 Your units sent to the vault, newest first, each with its state and its key's Instant Exit line (\"Instant Exit now: $X (N% of mark)\" or \"No market yet\"). Filter with `inventoryItemIds` (comma-separated).
 
@@ -28531,9 +28761,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final inventoryItemIds = inventoryItemIds_example; // String | 
 
 try {
-    final result = api_instance.listVaultMarketSupplyDeposits();
+    final result = api_instance.listVaultMarketSupplyDeposits(inventoryItemIds);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->listVaultMarketSupplyDeposits: $e\n');
@@ -28541,7 +28772,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inventoryItemIds** | **String**|  | [optional] 
 
 ### Return type
 
@@ -28559,7 +28793,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listVaultMarketSupplyEligibility**
-> ListVaultMarketSupplyEligibilityResponse listVaultMarketSupplyEligibility()
+> ListVaultMarketSupplyEligibilityResponse listVaultMarketSupplyEligibility(inventoryItemIds, listingId)
 
 Can these inventory items (`inventoryItemIds`, comma-separated, or every item linked to `listingId`) be sent to the vault now? Each says why not.
 
@@ -28574,9 +28808,11 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final inventoryItemIds = inventoryItemIds_example; // String | 
+final listingId = listingId_example; // String | 
 
 try {
-    final result = api_instance.listVaultMarketSupplyEligibility();
+    final result = api_instance.listVaultMarketSupplyEligibility(inventoryItemIds, listingId);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->listVaultMarketSupplyEligibility: $e\n');
@@ -28584,7 +28820,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inventoryItemIds** | **String**|  | [optional] 
+ **listingId** | **String**|  | [optional] 
 
 ### Return type
 
@@ -29204,7 +29444,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateVaultMarketAutoBuy**
-> UpdateVaultMarketAutoBuyResponse updateVaultMarketAutoBuy()
+> UpdateVaultMarketAutoBuyResponse updateVaultMarketAutoBuy(updateVaultMarketAutoBuyRequest)
 
 Set up or change Auto-buy with payouts: `shareBps` (1–50%) and the whole want list in order, each with an optional `maxPriceCents` (fee included).
 
@@ -29219,9 +29459,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final updateVaultMarketAutoBuyRequest = UpdateVaultMarketAutoBuyRequest(); // UpdateVaultMarketAutoBuyRequest | 
 
 try {
-    final result = api_instance.updateVaultMarketAutoBuy();
+    final result = api_instance.updateVaultMarketAutoBuy(updateVaultMarketAutoBuyRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->updateVaultMarketAutoBuy: $e\n');
@@ -29229,7 +29470,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateVaultMarketAutoBuyRequest** | **UpdateVaultMarketAutoBuyRequest**|  | 
 
 ### Return type
 
@@ -29241,13 +29485,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateVaultMarketBlockAllocation**
-> ListVaultMarketBlocksItem updateVaultMarketBlockAllocation(orderId)
+> ListVaultMarketBlocksItem updateVaultMarketBlockAllocation(orderId, updateVaultMarketBlockAllocationRequest)
 
 Post-trade allocation: set or replace the plan for a buy you placed for one of the entity's sub-accounts (that sub-account leads). Refused once any share has moved.
 
@@ -29263,9 +29507,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final orderId = orderId_example; // String | 
+final updateVaultMarketBlockAllocationRequest = UpdateVaultMarketBlockAllocationRequest(); // UpdateVaultMarketBlockAllocationRequest | 
 
 try {
-    final result = api_instance.updateVaultMarketBlockAllocation(orderId);
+    final result = api_instance.updateVaultMarketBlockAllocation(orderId, updateVaultMarketBlockAllocationRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->updateVaultMarketBlockAllocation: $e\n');
@@ -29277,6 +29522,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orderId** | **String**|  | 
+ **updateVaultMarketBlockAllocationRequest** | **UpdateVaultMarketBlockAllocationRequest**|  | 
 
 ### Return type
 
@@ -29288,7 +29534,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -29427,7 +29673,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateVaultMarketEntityMember**
-> GetVaultMarketEntityByIdResponse updateVaultMarketEntityMember(id, memberId)
+> GetVaultMarketEntityByIdResponse updateVaultMarketEntityMember(id, memberId, updateVaultMarketEntityMemberRequest)
 
 Admin: change a member's role, limits or sub-accounts. The last admin cannot be demoted.
 
@@ -29444,9 +29690,10 @@ import 'package:crossly/api.dart';
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
 final memberId = memberId_example; // String | 
+final updateVaultMarketEntityMemberRequest = UpdateVaultMarketEntityMemberRequest(); // UpdateVaultMarketEntityMemberRequest | 
 
 try {
-    final result = api_instance.updateVaultMarketEntityMember(id, memberId);
+    final result = api_instance.updateVaultMarketEntityMember(id, memberId, updateVaultMarketEntityMemberRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->updateVaultMarketEntityMember: $e\n');
@@ -29459,6 +29706,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
  **memberId** | **String**|  | 
+ **updateVaultMarketEntityMemberRequest** | **UpdateVaultMarketEntityMemberRequest**|  | [optional] 
 
 ### Return type
 
@@ -29470,13 +29718,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateVaultMarketEntitySubaccountLimit**
-> GetVaultMarketEntityByIdResponse updateVaultMarketEntitySubaccountLimit(id, subId)
+> GetVaultMarketEntityByIdResponse updateVaultMarketEntitySubaccountLimit(id, subId, updateVaultMarketEntitySubaccountLimitRequest)
 
 Admin: set a sub-account's limits (per-order notional, units per key, gross, net, leverage), held to the entity's caps. `limits: null` clears them.
 
@@ -29493,9 +29741,10 @@ import 'package:crossly/api.dart';
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
 final subId = subId_example; // String | 
+final updateVaultMarketEntitySubaccountLimitRequest = UpdateVaultMarketEntitySubaccountLimitRequest(); // UpdateVaultMarketEntitySubaccountLimitRequest | 
 
 try {
-    final result = api_instance.updateVaultMarketEntitySubaccountLimit(id, subId);
+    final result = api_instance.updateVaultMarketEntitySubaccountLimit(id, subId, updateVaultMarketEntitySubaccountLimitRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->updateVaultMarketEntitySubaccountLimit: $e\n');
@@ -29508,6 +29757,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
  **subId** | **String**|  | 
+ **updateVaultMarketEntitySubaccountLimitRequest** | **UpdateVaultMarketEntitySubaccountLimitRequest**|  | 
 
 ### Return type
 
@@ -29519,13 +29769,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateVaultMarketEntityUsdElection**
-> GetVaultMarketEntityByIdResponse updateVaultMarketEntityUsdElection(id)
+> GetVaultMarketEntityByIdResponse updateVaultMarketEntityUsdElection(id, updateVaultMarketEntityUsdElectionRequest)
 
 Admin: elect USD for the entity (`usdOnly`). Its sub-accounts then post collateral in USD only and pay every fee in USD, and any CBX reward paid to one of them is converted to USD by the custodian in that account. Audited; it can be turned off again.
 
@@ -29541,9 +29791,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final updateVaultMarketEntityUsdElectionRequest = UpdateVaultMarketEntityUsdElectionRequest(); // UpdateVaultMarketEntityUsdElectionRequest | 
 
 try {
-    final result = api_instance.updateVaultMarketEntityUsdElection(id);
+    final result = api_instance.updateVaultMarketEntityUsdElection(id, updateVaultMarketEntityUsdElectionRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->updateVaultMarketEntityUsdElection: $e\n');
@@ -29555,6 +29806,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateVaultMarketEntityUsdElectionRequest** | **UpdateVaultMarketEntityUsdElectionRequest**|  | 
 
 ### Return type
 
@@ -29566,7 +29818,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -29752,7 +30004,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateVaultMarketItemSellFrom**
-> GetVaultMarketItemLocationResponse updateVaultMarketItemSellFrom(inventoryItemId)
+> GetVaultMarketItemLocationResponse updateVaultMarketItemSellFrom(inventoryItemId, updateVaultMarketItemSellFromRequest)
 
 Set which unit a sale of this item ships first: `vault_first`, `warehouse_first` or `cheapest` (to ship); null = your default. Quantities stay the same on every channel: only who ships changes.
 
@@ -29768,9 +30020,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final inventoryItemId = inventoryItemId_example; // String | 
+final updateVaultMarketItemSellFromRequest = UpdateVaultMarketItemSellFromRequest(); // UpdateVaultMarketItemSellFromRequest | 
 
 try {
-    final result = api_instance.updateVaultMarketItemSellFrom(inventoryItemId);
+    final result = api_instance.updateVaultMarketItemSellFrom(inventoryItemId, updateVaultMarketItemSellFromRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->updateVaultMarketItemSellFrom: $e\n');
@@ -29782,6 +30035,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **inventoryItemId** | **String**|  | 
+ **updateVaultMarketItemSellFromRequest** | **UpdateVaultMarketItemSellFromRequest**|  | 
 
 ### Return type
 
@@ -29793,7 +30047,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -30057,7 +30311,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateVaultMarketPartnerMe**
-> UpdateVaultMarketPartnerMeResponse updateVaultMarketPartnerMe()
+> UpdateVaultMarketPartnerMeResponse updateVaultMarketPartnerMe(updateVaultMarketPartnerMeRequest)
 
 Your drop-off partnership's finder profile: postal code, opening hours, services and whether you are listed.
 
@@ -30072,9 +30326,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final updateVaultMarketPartnerMeRequest = UpdateVaultMarketPartnerMeRequest(); // UpdateVaultMarketPartnerMeRequest | 
 
 try {
-    final result = api_instance.updateVaultMarketPartnerMe();
+    final result = api_instance.updateVaultMarketPartnerMe(updateVaultMarketPartnerMeRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->updateVaultMarketPartnerMe: $e\n');
@@ -30082,7 +30337,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateVaultMarketPartnerMeRequest** | **UpdateVaultMarketPartnerMeRequest**|  | [optional] 
 
 ### Return type
 
@@ -30094,7 +30352,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -30464,7 +30722,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateVaultMarketSetting**
-> GetVaultMarketSettingResponse updateVaultMarketSetting()
+> GetVaultMarketSettingResponse updateVaultMarketSetting(updateVaultMarketSettingRequest)
 
 Change your vault defaults; send only the fields you change.
 
@@ -30479,9 +30737,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = VaultMarketsApi();
+final updateVaultMarketSettingRequest = UpdateVaultMarketSettingRequest(); // UpdateVaultMarketSettingRequest | 
 
 try {
-    final result = api_instance.updateVaultMarketSetting();
+    final result = api_instance.updateVaultMarketSetting(updateVaultMarketSettingRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->updateVaultMarketSetting: $e\n');
@@ -30489,7 +30748,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateVaultMarketSettingRequest** | **UpdateVaultMarketSettingRequest**|  | [optional] 
 
 ### Return type
 
@@ -30501,7 +30763,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -30554,7 +30816,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateVaultMarketSupplyDeposit**
-> UpdateVaultMarketSupplyDepositResponse updateVaultMarketSupplyDeposit(id)
+> UpdateVaultMarketSupplyDepositResponse updateVaultMarketSupplyDeposit(id, updateVaultMarketSupplyDepositRequest)
 
 Change a deposit's toggles: `autoListBps` (list at that share of the mark once stored; null = do not) and `lendWhenIdle`.
 
@@ -30570,9 +30832,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
+final updateVaultMarketSupplyDepositRequest = UpdateVaultMarketSupplyDepositRequest(); // UpdateVaultMarketSupplyDepositRequest | 
 
 try {
-    final result = api_instance.updateVaultMarketSupplyDeposit(id);
+    final result = api_instance.updateVaultMarketSupplyDeposit(id, updateVaultMarketSupplyDepositRequest);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->updateVaultMarketSupplyDeposit: $e\n');
@@ -30584,6 +30847,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateVaultMarketSupplyDepositRequest** | **UpdateVaultMarketSupplyDepositRequest**|  | 
 
 ### Return type
 
@@ -30595,7 +30859,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

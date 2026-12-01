@@ -122,15 +122,15 @@ class CreateWorldDecorRetractResponseDataInventorySpacesKindEnum {
   String toJson() => value;
 
   static const home = CreateWorldDecorRetractResponseDataInventorySpacesKindEnum._(r'home');
-  static const street = CreateWorldDecorRetractResponseDataInventorySpacesKindEnum._(r'street');
   static const shop = CreateWorldDecorRetractResponseDataInventorySpacesKindEnum._(r'shop');
+  static const street = CreateWorldDecorRetractResponseDataInventorySpacesKindEnum._(r'street');
   static const stall = CreateWorldDecorRetractResponseDataInventorySpacesKindEnum._(r'stall');
 
   /// List of all possible values in this [enum][CreateWorldDecorRetractResponseDataInventorySpacesKindEnum].
   static const values = <CreateWorldDecorRetractResponseDataInventorySpacesKindEnum>[
     home,
-    street,
     shop,
+    street,
     stall,
   ];
 
@@ -164,8 +164,8 @@ class CreateWorldDecorRetractResponseDataInventorySpacesKindEnumTypeTransformer 
     if (data != null) {
       switch (data.toString()) {
         case r'home': return CreateWorldDecorRetractResponseDataInventorySpacesKindEnum.home;
-        case r'street': return CreateWorldDecorRetractResponseDataInventorySpacesKindEnum.street;
         case r'shop': return CreateWorldDecorRetractResponseDataInventorySpacesKindEnum.shop;
+        case r'street': return CreateWorldDecorRetractResponseDataInventorySpacesKindEnum.street;
         case r'stall': return CreateWorldDecorRetractResponseDataInventorySpacesKindEnum.stall;
         default:
           if (allowNull == false) {

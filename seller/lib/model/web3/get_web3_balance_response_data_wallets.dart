@@ -233,15 +233,15 @@ class GetWeb3BalanceResponseDataWalletsStatusEnum {
 
   static const unavailable = GetWeb3BalanceResponseDataWalletsStatusEnum._(r'unavailable');
   static const read = GetWeb3BalanceResponseDataWalletsStatusEnum._(r'read');
-  static const notSolana = GetWeb3BalanceResponseDataWalletsStatusEnum._(r'not_solana');
   static const notLive = GetWeb3BalanceResponseDataWalletsStatusEnum._(r'not_live');
+  static const notSolana = GetWeb3BalanceResponseDataWalletsStatusEnum._(r'not_solana');
 
   /// List of all possible values in this [enum][GetWeb3BalanceResponseDataWalletsStatusEnum].
   static const values = <GetWeb3BalanceResponseDataWalletsStatusEnum>[
     unavailable,
     read,
-    notSolana,
     notLive,
+    notSolana,
   ];
 
   static GetWeb3BalanceResponseDataWalletsStatusEnum fromJson(dynamic value) =>
@@ -275,8 +275,8 @@ class GetWeb3BalanceResponseDataWalletsStatusEnumTypeTransformer {
       switch (data.toString()) {
         case r'unavailable': return GetWeb3BalanceResponseDataWalletsStatusEnum.unavailable;
         case r'read': return GetWeb3BalanceResponseDataWalletsStatusEnum.read;
-        case r'not_solana': return GetWeb3BalanceResponseDataWalletsStatusEnum.notSolana;
         case r'not_live': return GetWeb3BalanceResponseDataWalletsStatusEnum.notLive;
+        case r'not_solana': return GetWeb3BalanceResponseDataWalletsStatusEnum.notSolana;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

@@ -24,21 +24,21 @@ class ListBrandingDropsItemConfigAccessModesItem {
   String toJson() => value;
 
   static const public = ListBrandingDropsItemConfigAccessModesItem._(r'public');
-  static const loyaltyTier = ListBrandingDropsItemConfigAccessModesItem._(r'loyalty_tier');
   static const followers = ListBrandingDropsItemConfigAccessModesItem._(r'followers');
+  static const loyaltyTier = ListBrandingDropsItemConfigAccessModesItem._(r'loyalty_tier');
+  static const wholesaleBuyers = ListBrandingDropsItemConfigAccessModesItem._(r'wholesale_buyers');
   static const tokenHolders = ListBrandingDropsItemConfigAccessModesItem._(r'token_holders');
   static const invite = ListBrandingDropsItemConfigAccessModesItem._(r'invite');
-  static const wholesaleBuyers = ListBrandingDropsItemConfigAccessModesItem._(r'wholesale_buyers');
   static const verifiedBuyers = ListBrandingDropsItemConfigAccessModesItem._(r'verified_buyers');
 
   /// List of all possible values in this [enum][ListBrandingDropsItemConfigAccessModesItem].
   static const values = <ListBrandingDropsItemConfigAccessModesItem>[
     public,
-    loyaltyTier,
     followers,
+    loyaltyTier,
+    wholesaleBuyers,
     tokenHolders,
     invite,
-    wholesaleBuyers,
     verifiedBuyers,
   ];
 
@@ -72,11 +72,11 @@ class ListBrandingDropsItemConfigAccessModesItemTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'public': return ListBrandingDropsItemConfigAccessModesItem.public;
-        case r'loyalty_tier': return ListBrandingDropsItemConfigAccessModesItem.loyaltyTier;
         case r'followers': return ListBrandingDropsItemConfigAccessModesItem.followers;
+        case r'loyalty_tier': return ListBrandingDropsItemConfigAccessModesItem.loyaltyTier;
+        case r'wholesale_buyers': return ListBrandingDropsItemConfigAccessModesItem.wholesaleBuyers;
         case r'token_holders': return ListBrandingDropsItemConfigAccessModesItem.tokenHolders;
         case r'invite': return ListBrandingDropsItemConfigAccessModesItem.invite;
-        case r'wholesale_buyers': return ListBrandingDropsItemConfigAccessModesItem.wholesaleBuyers;
         case r'verified_buyers': return ListBrandingDropsItemConfigAccessModesItem.verifiedBuyers;
         default:
           if (allowNull == false) {

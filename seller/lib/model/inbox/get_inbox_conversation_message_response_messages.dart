@@ -219,18 +219,18 @@ class GetInboxConversationMessageResponseMessagesOfferStatusEnum {
 
   String toJson() => value;
 
+  static const expired = GetInboxConversationMessageResponseMessagesOfferStatusEnum._(r'expired');
   static const pending = GetInboxConversationMessageResponseMessagesOfferStatusEnum._(r'pending');
   static const accepted = GetInboxConversationMessageResponseMessagesOfferStatusEnum._(r'accepted');
   static const declined = GetInboxConversationMessageResponseMessagesOfferStatusEnum._(r'declined');
-  static const expired = GetInboxConversationMessageResponseMessagesOfferStatusEnum._(r'expired');
   static const voided = GetInboxConversationMessageResponseMessagesOfferStatusEnum._(r'voided');
 
   /// List of all possible values in this [enum][GetInboxConversationMessageResponseMessagesOfferStatusEnum].
   static const values = <GetInboxConversationMessageResponseMessagesOfferStatusEnum>[
+    expired,
     pending,
     accepted,
     declined,
-    expired,
     voided,
   ];
 
@@ -263,10 +263,10 @@ class GetInboxConversationMessageResponseMessagesOfferStatusEnumTypeTransformer 
   GetInboxConversationMessageResponseMessagesOfferStatusEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'expired': return GetInboxConversationMessageResponseMessagesOfferStatusEnum.expired;
         case r'pending': return GetInboxConversationMessageResponseMessagesOfferStatusEnum.pending;
         case r'accepted': return GetInboxConversationMessageResponseMessagesOfferStatusEnum.accepted;
         case r'declined': return GetInboxConversationMessageResponseMessagesOfferStatusEnum.declined;
-        case r'expired': return GetInboxConversationMessageResponseMessagesOfferStatusEnum.expired;
         case r'voided': return GetInboxConversationMessageResponseMessagesOfferStatusEnum.voided;
         default:
           if (allowNull == false) {

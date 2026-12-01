@@ -131,13 +131,13 @@ class GetEventPolicyResponseDataMatrixEffectiveActionEnum {
 
   static const record = GetEventPolicyResponseDataMatrixEffectiveActionEnum._(r'record');
   static const ignore = GetEventPolicyResponseDataMatrixEffectiveActionEnum._(r'ignore');
+  static const notify = GetEventPolicyResponseDataMatrixEffectiveActionEnum._(r'notify');
   static const review = GetEventPolicyResponseDataMatrixEffectiveActionEnum._(r'review');
   static const markEnded = GetEventPolicyResponseDataMatrixEffectiveActionEnum._(r'mark_ended');
-  static const notify = GetEventPolicyResponseDataMatrixEffectiveActionEnum._(r'notify');
+  static const import_ = GetEventPolicyResponseDataMatrixEffectiveActionEnum._(r'import');
   static const recordAndDelist = GetEventPolicyResponseDataMatrixEffectiveActionEnum._(r'record_and_delist');
   static const importAndRecord = GetEventPolicyResponseDataMatrixEffectiveActionEnum._(r'import_and_record');
   static const markEndedAndDelist = GetEventPolicyResponseDataMatrixEffectiveActionEnum._(r'mark_ended_and_delist');
-  static const import_ = GetEventPolicyResponseDataMatrixEffectiveActionEnum._(r'import');
   static const apply = GetEventPolicyResponseDataMatrixEffectiveActionEnum._(r'apply');
   static const applyAndRestock = GetEventPolicyResponseDataMatrixEffectiveActionEnum._(r'apply_and_restock');
 
@@ -145,13 +145,13 @@ class GetEventPolicyResponseDataMatrixEffectiveActionEnum {
   static const values = <GetEventPolicyResponseDataMatrixEffectiveActionEnum>[
     record,
     ignore,
+    notify,
     review,
     markEnded,
-    notify,
+    import_,
     recordAndDelist,
     importAndRecord,
     markEndedAndDelist,
-    import_,
     apply,
     applyAndRestock,
   ];
@@ -187,13 +187,13 @@ class GetEventPolicyResponseDataMatrixEffectiveActionEnumTypeTransformer {
       switch (data.toString()) {
         case r'record': return GetEventPolicyResponseDataMatrixEffectiveActionEnum.record;
         case r'ignore': return GetEventPolicyResponseDataMatrixEffectiveActionEnum.ignore;
+        case r'notify': return GetEventPolicyResponseDataMatrixEffectiveActionEnum.notify;
         case r'review': return GetEventPolicyResponseDataMatrixEffectiveActionEnum.review;
         case r'mark_ended': return GetEventPolicyResponseDataMatrixEffectiveActionEnum.markEnded;
-        case r'notify': return GetEventPolicyResponseDataMatrixEffectiveActionEnum.notify;
+        case r'import': return GetEventPolicyResponseDataMatrixEffectiveActionEnum.import_;
         case r'record_and_delist': return GetEventPolicyResponseDataMatrixEffectiveActionEnum.recordAndDelist;
         case r'import_and_record': return GetEventPolicyResponseDataMatrixEffectiveActionEnum.importAndRecord;
         case r'mark_ended_and_delist': return GetEventPolicyResponseDataMatrixEffectiveActionEnum.markEndedAndDelist;
-        case r'import': return GetEventPolicyResponseDataMatrixEffectiveActionEnum.import_;
         case r'apply': return GetEventPolicyResponseDataMatrixEffectiveActionEnum.apply;
         case r'apply_and_restock': return GetEventPolicyResponseDataMatrixEffectiveActionEnum.applyAndRestock;
         default:
@@ -225,13 +225,13 @@ class GetEventPolicyResponseDataMatrixEffectiveRequestedEnum {
 
   static const record = GetEventPolicyResponseDataMatrixEffectiveRequestedEnum._(r'record');
   static const ignore = GetEventPolicyResponseDataMatrixEffectiveRequestedEnum._(r'ignore');
+  static const notify = GetEventPolicyResponseDataMatrixEffectiveRequestedEnum._(r'notify');
   static const review = GetEventPolicyResponseDataMatrixEffectiveRequestedEnum._(r'review');
   static const markEnded = GetEventPolicyResponseDataMatrixEffectiveRequestedEnum._(r'mark_ended');
-  static const notify = GetEventPolicyResponseDataMatrixEffectiveRequestedEnum._(r'notify');
+  static const import_ = GetEventPolicyResponseDataMatrixEffectiveRequestedEnum._(r'import');
   static const recordAndDelist = GetEventPolicyResponseDataMatrixEffectiveRequestedEnum._(r'record_and_delist');
   static const importAndRecord = GetEventPolicyResponseDataMatrixEffectiveRequestedEnum._(r'import_and_record');
   static const markEndedAndDelist = GetEventPolicyResponseDataMatrixEffectiveRequestedEnum._(r'mark_ended_and_delist');
-  static const import_ = GetEventPolicyResponseDataMatrixEffectiveRequestedEnum._(r'import');
   static const apply = GetEventPolicyResponseDataMatrixEffectiveRequestedEnum._(r'apply');
   static const applyAndRestock = GetEventPolicyResponseDataMatrixEffectiveRequestedEnum._(r'apply_and_restock');
 
@@ -239,13 +239,13 @@ class GetEventPolicyResponseDataMatrixEffectiveRequestedEnum {
   static const values = <GetEventPolicyResponseDataMatrixEffectiveRequestedEnum>[
     record,
     ignore,
+    notify,
     review,
     markEnded,
-    notify,
+    import_,
     recordAndDelist,
     importAndRecord,
     markEndedAndDelist,
-    import_,
     apply,
     applyAndRestock,
   ];
@@ -281,13 +281,13 @@ class GetEventPolicyResponseDataMatrixEffectiveRequestedEnumTypeTransformer {
       switch (data.toString()) {
         case r'record': return GetEventPolicyResponseDataMatrixEffectiveRequestedEnum.record;
         case r'ignore': return GetEventPolicyResponseDataMatrixEffectiveRequestedEnum.ignore;
+        case r'notify': return GetEventPolicyResponseDataMatrixEffectiveRequestedEnum.notify;
         case r'review': return GetEventPolicyResponseDataMatrixEffectiveRequestedEnum.review;
         case r'mark_ended': return GetEventPolicyResponseDataMatrixEffectiveRequestedEnum.markEnded;
-        case r'notify': return GetEventPolicyResponseDataMatrixEffectiveRequestedEnum.notify;
+        case r'import': return GetEventPolicyResponseDataMatrixEffectiveRequestedEnum.import_;
         case r'record_and_delist': return GetEventPolicyResponseDataMatrixEffectiveRequestedEnum.recordAndDelist;
         case r'import_and_record': return GetEventPolicyResponseDataMatrixEffectiveRequestedEnum.importAndRecord;
         case r'mark_ended_and_delist': return GetEventPolicyResponseDataMatrixEffectiveRequestedEnum.markEndedAndDelist;
-        case r'import': return GetEventPolicyResponseDataMatrixEffectiveRequestedEnum.import_;
         case r'apply': return GetEventPolicyResponseDataMatrixEffectiveRequestedEnum.apply;
         case r'apply_and_restock': return GetEventPolicyResponseDataMatrixEffectiveRequestedEnum.applyAndRestock;
         default:
@@ -318,15 +318,15 @@ class GetEventPolicyResponseDataMatrixEffectiveScopeEnum {
   String toJson() => value;
 
   static const default_ = GetEventPolicyResponseDataMatrixEffectiveScopeEnum._(r'default');
-  static const platform = GetEventPolicyResponseDataMatrixEffectiveScopeEnum._(r'platform');
   static const app = GetEventPolicyResponseDataMatrixEffectiveScopeEnum._(r'app');
+  static const platform = GetEventPolicyResponseDataMatrixEffectiveScopeEnum._(r'platform');
   static const global = GetEventPolicyResponseDataMatrixEffectiveScopeEnum._(r'global');
 
   /// List of all possible values in this [enum][GetEventPolicyResponseDataMatrixEffectiveScopeEnum].
   static const values = <GetEventPolicyResponseDataMatrixEffectiveScopeEnum>[
     default_,
-    platform,
     app,
+    platform,
     global,
   ];
 
@@ -360,8 +360,8 @@ class GetEventPolicyResponseDataMatrixEffectiveScopeEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'default': return GetEventPolicyResponseDataMatrixEffectiveScopeEnum.default_;
-        case r'platform': return GetEventPolicyResponseDataMatrixEffectiveScopeEnum.platform;
         case r'app': return GetEventPolicyResponseDataMatrixEffectiveScopeEnum.app;
+        case r'platform': return GetEventPolicyResponseDataMatrixEffectiveScopeEnum.platform;
         case r'global': return GetEventPolicyResponseDataMatrixEffectiveScopeEnum.global;
         default:
           if (allowNull == false) {

@@ -19,19 +19,25 @@ class CreatorApi {
   /// Issue an experience API key for a back-end or CI: name, creator scopes (worlds:*, items:write — only ones your token holds), an IP allowlist (CIDRs; 0.0.0.0/0 + ::/0 for anywhere), optional experienceIds and expiresInDays. The token is in the response ONCE.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCreatorExperienceKeyWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCreatorExperienceKeyRequest] createCreatorExperienceKeyRequest:
+  Future<Response> createCreatorExperienceKeyWithHttpInfo({ CreateCreatorExperienceKeyRequest createCreatorExperienceKeyRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/creator/experience-keys';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCreatorExperienceKeyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -47,8 +53,12 @@ class CreatorApi {
   }
 
   /// Issue an experience API key for a back-end or CI: name, creator scopes (worlds:*, items:write — only ones your token holds), an IP allowlist (CIDRs; 0.0.0.0/0 + ::/0 for anywhere), optional experienceIds and expiresInDays. The token is in the response ONCE.
-  Future<CreateCreatorExperienceKeyResponse> createCreatorExperienceKey() async {
-    final response = await createCreatorExperienceKeyWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCreatorExperienceKeyRequest] createCreatorExperienceKeyRequest:
+  Future<CreateCreatorExperienceKeyResponse> createCreatorExperienceKey({ CreateCreatorExperienceKeyRequest createCreatorExperienceKeyRequest, }) async {
+    final response = await createCreatorExperienceKeyWithHttpInfo( createCreatorExperienceKeyRequest: createCreatorExperienceKeyRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -69,7 +79,9 @@ class CreatorApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createCreatorExperienceKeyRotateWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateCreatorExperienceKeyRotateRequest] createCreatorExperienceKeyRotateRequest:
+  Future<Response> createCreatorExperienceKeyRotateWithHttpInfo(String id, { CreateCreatorExperienceKeyRotateRequest createCreatorExperienceKeyRotateRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -80,14 +92,14 @@ class CreatorApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCreatorExperienceKeyRotateRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -107,8 +119,10 @@ class CreatorApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateCreatorExperienceKeyRotateResponse> createCreatorExperienceKeyRotate(String id,) async {
-    final response = await createCreatorExperienceKeyRotateWithHttpInfo(id,);
+  ///
+  /// * [CreateCreatorExperienceKeyRotateRequest] createCreatorExperienceKeyRotateRequest:
+  Future<CreateCreatorExperienceKeyRotateResponse> createCreatorExperienceKeyRotate(String id, { CreateCreatorExperienceKeyRotateRequest createCreatorExperienceKeyRotateRequest, }) async {
+    final response = await createCreatorExperienceKeyRotateWithHttpInfo(id,  createCreatorExperienceKeyRotateRequest: createCreatorExperienceKeyRotateRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -231,7 +245,15 @@ class CreatorApi {
   /// Your experience API keys, newest first (never the secret). ?includeRevoked=true for the history; ?experienceId= for the keys that reach one game (a game's own keys are narrowed to it alone). Cursor-paged: pass pagination.nextCursor back as ?cursor=.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listCreatorExperienceKeysWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [bool] includeRevoked:
+  ///
+  /// * [String] experienceId:
+  Future<Response> listCreatorExperienceKeysWithHttpInfo({ bool includeRevoked, String experienceId, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/creator/experience-keys';
 
@@ -241,6 +263,13 @@ class CreatorApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (includeRevoked != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'includeRevoked', includeRevoked));
+    }
+    if (experienceId != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'experienceId', experienceId));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -259,8 +288,14 @@ class CreatorApi {
   }
 
   /// Your experience API keys, newest first (never the secret). ?includeRevoked=true for the history; ?experienceId= for the keys that reach one game (a game's own keys are narrowed to it alone). Cursor-paged: pass pagination.nextCursor back as ?cursor=.
-  Future<ListCreatorExperienceKeysResponse> listCreatorExperienceKeys() async {
-    final response = await listCreatorExperienceKeysWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [bool] includeRevoked:
+  ///
+  /// * [String] experienceId:
+  Future<ListCreatorExperienceKeysResponse> listCreatorExperienceKeys({ bool includeRevoked, String experienceId, }) async {
+    final response = await listCreatorExperienceKeysWithHttpInfo( includeRevoked: includeRevoked, experienceId: experienceId, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

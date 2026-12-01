@@ -21,19 +21,28 @@ class BuyerCheckoutApi {
   /// An Idempotency-Key header is REQUIRED — this endpoint refuses without one, because a retried request would otherwise buy the item twice and a retry is the most likely thing an automated buyer does. Derive the key from what you are buying and reuse it across retries; a fresh random value per attempt satisfies the check and keeps the bug. The item is QUOTED first and the delivered total is checked against both your maxTotalCents and this key's limits before anything is charged. Pass shippingServiceId to choose the shipping speed (default: the cheapest). On a listing with options (catalog detail `variants`), pass listingVariantId: without one the quote is refused and `details.options` names them. A card that demands 3-D Secure cannot be charged unattended; that answers 402 with `authentication_required` and the purchase must be finished on Crossly. Optional payInCurrency (e.g. \"eur\") charges the card in that currency at the rate quoted in this request, including a 3% conversion charge; the response then carries chargeCurrency + chargeAmountMinor. Limits and maxTotalCents stay in USD cents. Pre-orders cannot be paid in another currency (422 currency_unavailable).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createBuyerCheckoutWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateBuyerCheckoutRequest] createBuyerCheckoutRequest (required):
+  Future<Response> createBuyerCheckoutWithHttpInfo(CreateBuyerCheckoutRequest createBuyerCheckoutRequest,) async {
+    // Verify required params are set.
+    if (createBuyerCheckoutRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBuyerCheckoutRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/checkout';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerCheckoutRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -51,8 +60,12 @@ class BuyerCheckoutApi {
   /// Buy a listing without being present.
   ///
   /// An Idempotency-Key header is REQUIRED — this endpoint refuses without one, because a retried request would otherwise buy the item twice and a retry is the most likely thing an automated buyer does. Derive the key from what you are buying and reuse it across retries; a fresh random value per attempt satisfies the check and keeps the bug. The item is QUOTED first and the delivered total is checked against both your maxTotalCents and this key's limits before anything is charged. Pass shippingServiceId to choose the shipping speed (default: the cheapest). On a listing with options (catalog detail `variants`), pass listingVariantId: without one the quote is refused and `details.options` names them. A card that demands 3-D Secure cannot be charged unattended; that answers 402 with `authentication_required` and the purchase must be finished on Crossly. Optional payInCurrency (e.g. \"eur\") charges the card in that currency at the rate quoted in this request, including a 3% conversion charge; the response then carries chargeCurrency + chargeAmountMinor. Limits and maxTotalCents stay in USD cents. Pre-orders cannot be paid in another currency (422 currency_unavailable).
-  Future<CreateBuyerCheckoutResponse> createBuyerCheckout() async {
-    final response = await createBuyerCheckoutWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateBuyerCheckoutRequest] createBuyerCheckoutRequest (required):
+  Future<CreateBuyerCheckoutResponse> createBuyerCheckout(CreateBuyerCheckoutRequest createBuyerCheckoutRequest,) async {
+    final response = await createBuyerCheckoutWithHttpInfo(createBuyerCheckoutRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -121,19 +134,28 @@ class BuyerCheckoutApi {
   /// A key can only ever raise or lower ITS OWN limits, and only if the token already carries buyer:checkout:write. Turning it off takes effect immediately.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateBuyerCheckoutControlWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateBuyerCheckoutControlRequest] updateBuyerCheckoutControlRequest (required):
+  Future<Response> updateBuyerCheckoutControlWithHttpInfo(UpdateBuyerCheckoutControlRequest updateBuyerCheckoutControlRequest,) async {
+    // Verify required params are set.
+    if (updateBuyerCheckoutControlRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateBuyerCheckoutControlRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/checkout/controls';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateBuyerCheckoutControlRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -151,8 +173,12 @@ class BuyerCheckoutApi {
   /// Switch this key on for spending, and set its limits.
   ///
   /// A key can only ever raise or lower ITS OWN limits, and only if the token already carries buyer:checkout:write. Turning it off takes effect immediately.
-  Future<GetBuyerCheckoutControlResponse> updateBuyerCheckoutControl() async {
-    final response = await updateBuyerCheckoutControlWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateBuyerCheckoutControlRequest] updateBuyerCheckoutControlRequest (required):
+  Future<GetBuyerCheckoutControlResponse> updateBuyerCheckoutControl(UpdateBuyerCheckoutControlRequest updateBuyerCheckoutControlRequest,) async {
+    final response = await updateBuyerCheckoutControlWithHttpInfo(updateBuyerCheckoutControlRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

@@ -16,8 +16,8 @@ class UpdateWholesaleBuyerTermResponseData {
     @required this.id,
     @required this.active,
     @required this.createdAt,
-    @required this.buyerUserId,
     @required this.sellerUserId,
+    @required this.buyerUserId,
     @required this.netDays,
     this.creditLimitCents,
     @required this.discountPercentBps,
@@ -29,9 +29,9 @@ class UpdateWholesaleBuyerTermResponseData {
 
   DateTime createdAt;
 
-  String buyerUserId;
-
   String sellerUserId;
+
+  String buyerUserId;
 
   num netDays;
 
@@ -44,8 +44,8 @@ class UpdateWholesaleBuyerTermResponseData {
      other.id == id &&
      other.active == active &&
      other.createdAt == createdAt &&
-     other.buyerUserId == buyerUserId &&
      other.sellerUserId == sellerUserId &&
+     other.buyerUserId == buyerUserId &&
      other.netDays == netDays &&
      other.creditLimitCents == creditLimitCents &&
      other.discountPercentBps == discountPercentBps;
@@ -56,22 +56,22 @@ class UpdateWholesaleBuyerTermResponseData {
     (id == null ? 0 : id.hashCode) +
     (active == null ? 0 : active.hashCode) +
     (createdAt == null ? 0 : createdAt.hashCode) +
-    (buyerUserId == null ? 0 : buyerUserId.hashCode) +
     (sellerUserId == null ? 0 : sellerUserId.hashCode) +
+    (buyerUserId == null ? 0 : buyerUserId.hashCode) +
     (netDays == null ? 0 : netDays.hashCode) +
     (creditLimitCents == null ? 0 : creditLimitCents.hashCode) +
     (discountPercentBps == null ? 0 : discountPercentBps.hashCode);
 
   @override
-  String toString() => 'UpdateWholesaleBuyerTermResponseData[id=$id, active=$active, createdAt=$createdAt, buyerUserId=$buyerUserId, sellerUserId=$sellerUserId, netDays=$netDays, creditLimitCents=$creditLimitCents, discountPercentBps=$discountPercentBps]';
+  String toString() => 'UpdateWholesaleBuyerTermResponseData[id=$id, active=$active, createdAt=$createdAt, sellerUserId=$sellerUserId, buyerUserId=$buyerUserId, netDays=$netDays, creditLimitCents=$creditLimitCents, discountPercentBps=$discountPercentBps]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'id'] = id;
       json[r'active'] = active;
       json[r'createdAt'] = createdAt.toUtc().toIso8601String();
-      json[r'buyerUserId'] = buyerUserId;
       json[r'sellerUserId'] = sellerUserId;
+      json[r'buyerUserId'] = buyerUserId;
       json[r'netDays'] = netDays;
     if (creditLimitCents != null) {
       json[r'creditLimitCents'] = creditLimitCents;
@@ -90,8 +90,8 @@ class UpdateWholesaleBuyerTermResponseData {
         id: mapValueOfType<String>(json, r'id'),
         active: mapValueOfType<bool>(json, r'active'),
         createdAt: mapDateTime(json, r'createdAt', ''),
-        buyerUserId: mapValueOfType<String>(json, r'buyerUserId'),
         sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
+        buyerUserId: mapValueOfType<String>(json, r'buyerUserId'),
         netDays: json[r'netDays'] == null
           ? null
           : num.parse(json[r'netDays'].toString()),

@@ -151,20 +151,20 @@ class GetShowroomCatalogResponseDataFixturesTypeEnum {
   String toJson() => value;
 
   static const table = GetShowroomCatalogResponseDataFixturesTypeEnum._(r'table');
-  static const case_ = GetShowroomCatalogResponseDataFixturesTypeEnum._(r'case');
-  static const wall = GetShowroomCatalogResponseDataFixturesTypeEnum._(r'wall');
-  static const shelf = GetShowroomCatalogResponseDataFixturesTypeEnum._(r'shelf');
-  static const rack = GetShowroomCatalogResponseDataFixturesTypeEnum._(r'rack');
   static const bin = GetShowroomCatalogResponseDataFixturesTypeEnum._(r'bin');
+  static const case_ = GetShowroomCatalogResponseDataFixturesTypeEnum._(r'case');
+  static const shelf = GetShowroomCatalogResponseDataFixturesTypeEnum._(r'shelf');
+  static const wall = GetShowroomCatalogResponseDataFixturesTypeEnum._(r'wall');
+  static const rack = GetShowroomCatalogResponseDataFixturesTypeEnum._(r'rack');
 
   /// List of all possible values in this [enum][GetShowroomCatalogResponseDataFixturesTypeEnum].
   static const values = <GetShowroomCatalogResponseDataFixturesTypeEnum>[
     table,
-    case_,
-    wall,
-    shelf,
-    rack,
     bin,
+    case_,
+    shelf,
+    wall,
+    rack,
   ];
 
   static GetShowroomCatalogResponseDataFixturesTypeEnum fromJson(dynamic value) =>
@@ -197,11 +197,11 @@ class GetShowroomCatalogResponseDataFixturesTypeEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'table': return GetShowroomCatalogResponseDataFixturesTypeEnum.table;
-        case r'case': return GetShowroomCatalogResponseDataFixturesTypeEnum.case_;
-        case r'wall': return GetShowroomCatalogResponseDataFixturesTypeEnum.wall;
-        case r'shelf': return GetShowroomCatalogResponseDataFixturesTypeEnum.shelf;
-        case r'rack': return GetShowroomCatalogResponseDataFixturesTypeEnum.rack;
         case r'bin': return GetShowroomCatalogResponseDataFixturesTypeEnum.bin;
+        case r'case': return GetShowroomCatalogResponseDataFixturesTypeEnum.case_;
+        case r'shelf': return GetShowroomCatalogResponseDataFixturesTypeEnum.shelf;
+        case r'wall': return GetShowroomCatalogResponseDataFixturesTypeEnum.wall;
+        case r'rack': return GetShowroomCatalogResponseDataFixturesTypeEnum.rack;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

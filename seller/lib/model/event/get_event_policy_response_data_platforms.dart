@@ -116,15 +116,15 @@ class GetEventPolicyResponseDataPlatformsKindEnum {
 
   String toJson() => value;
 
+  static const api = GetEventPolicyResponseDataPlatformsKindEnum._(r'api');
   static const cookie = GetEventPolicyResponseDataPlatformsKindEnum._(r'cookie');
   static const crossly = GetEventPolicyResponseDataPlatformsKindEnum._(r'crossly');
-  static const api = GetEventPolicyResponseDataPlatformsKindEnum._(r'api');
 
   /// List of all possible values in this [enum][GetEventPolicyResponseDataPlatformsKindEnum].
   static const values = <GetEventPolicyResponseDataPlatformsKindEnum>[
+    api,
     cookie,
     crossly,
-    api,
   ];
 
   static GetEventPolicyResponseDataPlatformsKindEnum fromJson(dynamic value) =>
@@ -156,9 +156,9 @@ class GetEventPolicyResponseDataPlatformsKindEnumTypeTransformer {
   GetEventPolicyResponseDataPlatformsKindEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'api': return GetEventPolicyResponseDataPlatformsKindEnum.api;
         case r'cookie': return GetEventPolicyResponseDataPlatformsKindEnum.cookie;
         case r'crossly': return GetEventPolicyResponseDataPlatformsKindEnum.crossly;
-        case r'api': return GetEventPolicyResponseDataPlatformsKindEnum.api;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

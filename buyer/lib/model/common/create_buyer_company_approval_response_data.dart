@@ -17,13 +17,13 @@ class CreateBuyerCompanyApprovalResponseData {
     @required this.createdAt,
     this.expiresAt,
     @required this.status,
-    @required this.amountCents,
-    this.decidedAt,
-    this.usedAt,
-    @required this.sellerUserId,
-    this.poReference,
     this.note,
+    @required this.sellerUserId,
+    @required this.amountCents,
+    this.poReference,
+    this.decidedAt,
     this.decisionNote,
+    this.usedAt,
     @required this.requesterUserId,
     @required this.companyId,
     this.decidedByUserId,
@@ -37,19 +37,19 @@ class CreateBuyerCompanyApprovalResponseData {
 
   String status;
 
-  num amountCents;
-
-  DateTime decidedAt;
-
-  DateTime usedAt;
+  String note;
 
   String sellerUserId;
 
+  num amountCents;
+
   String poReference;
 
-  String note;
+  DateTime decidedAt;
 
   String decisionNote;
+
+  DateTime usedAt;
 
   String requesterUserId;
 
@@ -63,13 +63,13 @@ class CreateBuyerCompanyApprovalResponseData {
      other.createdAt == createdAt &&
      other.expiresAt == expiresAt &&
      other.status == status &&
-     other.amountCents == amountCents &&
-     other.decidedAt == decidedAt &&
-     other.usedAt == usedAt &&
-     other.sellerUserId == sellerUserId &&
-     other.poReference == poReference &&
      other.note == note &&
+     other.sellerUserId == sellerUserId &&
+     other.amountCents == amountCents &&
+     other.poReference == poReference &&
+     other.decidedAt == decidedAt &&
      other.decisionNote == decisionNote &&
+     other.usedAt == usedAt &&
      other.requesterUserId == requesterUserId &&
      other.companyId == companyId &&
      other.decidedByUserId == decidedByUserId;
@@ -81,19 +81,19 @@ class CreateBuyerCompanyApprovalResponseData {
     (createdAt == null ? 0 : createdAt.hashCode) +
     (expiresAt == null ? 0 : expiresAt.hashCode) +
     (status == null ? 0 : status.hashCode) +
-    (amountCents == null ? 0 : amountCents.hashCode) +
-    (decidedAt == null ? 0 : decidedAt.hashCode) +
-    (usedAt == null ? 0 : usedAt.hashCode) +
-    (sellerUserId == null ? 0 : sellerUserId.hashCode) +
-    (poReference == null ? 0 : poReference.hashCode) +
     (note == null ? 0 : note.hashCode) +
+    (sellerUserId == null ? 0 : sellerUserId.hashCode) +
+    (amountCents == null ? 0 : amountCents.hashCode) +
+    (poReference == null ? 0 : poReference.hashCode) +
+    (decidedAt == null ? 0 : decidedAt.hashCode) +
     (decisionNote == null ? 0 : decisionNote.hashCode) +
+    (usedAt == null ? 0 : usedAt.hashCode) +
     (requesterUserId == null ? 0 : requesterUserId.hashCode) +
     (companyId == null ? 0 : companyId.hashCode) +
     (decidedByUserId == null ? 0 : decidedByUserId.hashCode);
 
   @override
-  String toString() => 'CreateBuyerCompanyApprovalResponseData[id=$id, createdAt=$createdAt, expiresAt=$expiresAt, status=$status, amountCents=$amountCents, decidedAt=$decidedAt, usedAt=$usedAt, sellerUserId=$sellerUserId, poReference=$poReference, note=$note, decisionNote=$decisionNote, requesterUserId=$requesterUserId, companyId=$companyId, decidedByUserId=$decidedByUserId]';
+  String toString() => 'CreateBuyerCompanyApprovalResponseData[id=$id, createdAt=$createdAt, expiresAt=$expiresAt, status=$status, note=$note, sellerUserId=$sellerUserId, amountCents=$amountCents, poReference=$poReference, decidedAt=$decidedAt, decisionNote=$decisionNote, usedAt=$usedAt, requesterUserId=$requesterUserId, companyId=$companyId, decidedByUserId=$decidedByUserId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -103,22 +103,22 @@ class CreateBuyerCompanyApprovalResponseData {
       json[r'expiresAt'] = expiresAt.toUtc().toIso8601String();
     }
       json[r'status'] = status;
-      json[r'amountCents'] = amountCents;
-    if (decidedAt != null) {
-      json[r'decidedAt'] = decidedAt.toUtc().toIso8601String();
-    }
-    if (usedAt != null) {
-      json[r'usedAt'] = usedAt.toUtc().toIso8601String();
-    }
-      json[r'sellerUserId'] = sellerUserId;
-    if (poReference != null) {
-      json[r'poReference'] = poReference;
-    }
     if (note != null) {
       json[r'note'] = note;
     }
+      json[r'sellerUserId'] = sellerUserId;
+      json[r'amountCents'] = amountCents;
+    if (poReference != null) {
+      json[r'poReference'] = poReference;
+    }
+    if (decidedAt != null) {
+      json[r'decidedAt'] = decidedAt.toUtc().toIso8601String();
+    }
     if (decisionNote != null) {
       json[r'decisionNote'] = decisionNote;
+    }
+    if (usedAt != null) {
+      json[r'usedAt'] = usedAt.toUtc().toIso8601String();
     }
       json[r'requesterUserId'] = requesterUserId;
       json[r'companyId'] = companyId;
@@ -139,15 +139,15 @@ class CreateBuyerCompanyApprovalResponseData {
         createdAt: mapDateTime(json, r'createdAt', ''),
         expiresAt: mapDateTime(json, r'expiresAt', ''),
         status: mapValueOfType<String>(json, r'status'),
+        note: mapValueOfType<String>(json, r'note'),
+        sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
         amountCents: json[r'amountCents'] == null
           ? null
           : num.parse(json[r'amountCents'].toString()),
-        decidedAt: mapDateTime(json, r'decidedAt', ''),
-        usedAt: mapDateTime(json, r'usedAt', ''),
-        sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
         poReference: mapValueOfType<String>(json, r'poReference'),
-        note: mapValueOfType<String>(json, r'note'),
+        decidedAt: mapDateTime(json, r'decidedAt', ''),
         decisionNote: mapValueOfType<String>(json, r'decisionNote'),
+        usedAt: mapDateTime(json, r'usedAt', ''),
         requesterUserId: mapValueOfType<String>(json, r'requesterUserId'),
         companyId: mapValueOfType<String>(json, r'companyId'),
         decidedByUserId: mapValueOfType<String>(json, r'decidedByUserId'),

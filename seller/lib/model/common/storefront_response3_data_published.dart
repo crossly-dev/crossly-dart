@@ -20,6 +20,7 @@ class StorefrontResponse3DataPublished {
     @required this.footer,
     @required this.popup,
     @required this.seo,
+    @required this.tracking,
     this.pages = const [],
     @required this.templates,
   });
@@ -38,6 +39,8 @@ class StorefrontResponse3DataPublished {
 
   StorefrontResponse3DataDraftSeo seo;
 
+  StorefrontResponse3DataDraftTracking tracking;
+
   List<StorefrontResponse3DataDraftPages> pages;
 
   StorefrontResponse3DataDraftTemplates templates;
@@ -51,6 +54,7 @@ class StorefrontResponse3DataPublished {
      other.footer == footer &&
      other.popup == popup &&
      other.seo == seo &&
+     other.tracking == tracking &&
      other.pages == pages &&
      other.templates == templates;
 
@@ -64,11 +68,12 @@ class StorefrontResponse3DataPublished {
     (footer == null ? 0 : footer.hashCode) +
     (popup == null ? 0 : popup.hashCode) +
     (seo == null ? 0 : seo.hashCode) +
+    (tracking == null ? 0 : tracking.hashCode) +
     (pages == null ? 0 : pages.hashCode) +
     (templates == null ? 0 : templates.hashCode);
 
   @override
-  String toString() => 'StorefrontResponse3DataPublished[version=$version, theme=$theme, header=$header, announcement=$announcement, footer=$footer, popup=$popup, seo=$seo, pages=$pages, templates=$templates]';
+  String toString() => 'StorefrontResponse3DataPublished[version=$version, theme=$theme, header=$header, announcement=$announcement, footer=$footer, popup=$popup, seo=$seo, tracking=$tracking, pages=$pages, templates=$templates]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -79,6 +84,7 @@ class StorefrontResponse3DataPublished {
       json[r'footer'] = footer;
       json[r'popup'] = popup;
       json[r'seo'] = seo;
+      json[r'tracking'] = tracking;
       json[r'pages'] = pages;
       json[r'templates'] = templates;
     return json;
@@ -100,6 +106,7 @@ class StorefrontResponse3DataPublished {
         footer: StorefrontResponse3DataDraftFooter.fromJson(json[r'footer']),
         popup: StorefrontResponse3DataDraftPopup.fromJson(json[r'popup']),
         seo: StorefrontResponse3DataDraftSeo.fromJson(json[r'seo']),
+        tracking: StorefrontResponse3DataDraftTracking.fromJson(json[r'tracking']),
         pages: StorefrontResponse3DataDraftPages.listFromJson(json[r'pages']),
         templates: StorefrontResponse3DataDraftTemplates.fromJson(json[r'templates']),
       );

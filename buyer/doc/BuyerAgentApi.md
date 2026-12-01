@@ -62,7 +62,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerAgentSessionAct**
-> CreateBuyerAgentSessionActResponse createBuyerAgentSessionAct(id)
+> CreateBuyerAgentSessionActResponse createBuyerAgentSessionAct(id, createBuyerAgentSessionActRequest)
 
 Act on an option: save, cart, alert, registry, price (real-sales check), offer (prepare / confirm), or buy (quote — complete with POST /api/v1/buyer/checkout). Needs the action’s own scope too.
 
@@ -78,9 +78,10 @@ import 'package:crossly_buyer/api.dart';
 
 final api_instance = BuyerAgentApi();
 final id = id_example; // String | 
+final createBuyerAgentSessionActRequest = CreateBuyerAgentSessionActRequest(); // CreateBuyerAgentSessionActRequest | 
 
 try {
-    final result = api_instance.createBuyerAgentSessionAct(id);
+    final result = api_instance.createBuyerAgentSessionAct(id, createBuyerAgentSessionActRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerAgentApi->createBuyerAgentSessionAct: $e\n');
@@ -92,6 +93,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createBuyerAgentSessionActRequest** | **CreateBuyerAgentSessionActRequest**|  | 
 
 ### Return type
 
@@ -103,13 +105,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerAgentSessionReact**
-> DeleteBuyerAgentSessionResponse createBuyerAgentSessionReact(id)
+> DeleteBuyerAgentSessionResponse createBuyerAgentSessionReact(id, createBuyerAgentSessionReactRequest)
 
 Like or dislike an option; the next search leans toward likes and drops dislikes.
 
@@ -125,9 +127,10 @@ import 'package:crossly_buyer/api.dart';
 
 final api_instance = BuyerAgentApi();
 final id = id_example; // String | 
+final createBuyerAgentSessionReactRequest = CreateBuyerAgentSessionReactRequest(); // CreateBuyerAgentSessionReactRequest | 
 
 try {
-    final result = api_instance.createBuyerAgentSessionReact(id);
+    final result = api_instance.createBuyerAgentSessionReact(id, createBuyerAgentSessionReactRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerAgentApi->createBuyerAgentSessionReact: $e\n');
@@ -139,6 +142,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createBuyerAgentSessionReactRequest** | **CreateBuyerAgentSessionReactRequest**|  | 
 
 ### Return type
 
@@ -150,13 +154,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerAgentSessionTurn**
-> CreateBuyerAgentSessionTurnResponse createBuyerAgentSessionTurn(id)
+> CreateBuyerAgentSessionTurnResponse createBuyerAgentSessionTurn(id, createBuyerAgentSessionTurnRequest)
 
 Say something to the agent: what you want, a critique of the options (\"cheaper\", \"more like #2\"), or send a photo (imageBase64) to find things like it. Returns its reply and the new numbered options.
 
@@ -172,9 +176,10 @@ import 'package:crossly_buyer/api.dart';
 
 final api_instance = BuyerAgentApi();
 final id = id_example; // String | 
+final createBuyerAgentSessionTurnRequest = CreateBuyerAgentSessionTurnRequest(); // CreateBuyerAgentSessionTurnRequest | 
 
 try {
-    final result = api_instance.createBuyerAgentSessionTurn(id);
+    final result = api_instance.createBuyerAgentSessionTurn(id, createBuyerAgentSessionTurnRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerAgentApi->createBuyerAgentSessionTurn: $e\n');
@@ -186,6 +191,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createBuyerAgentSessionTurnRequest** | **CreateBuyerAgentSessionTurnRequest**|  | 
 
 ### Return type
 
@@ -197,7 +203,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

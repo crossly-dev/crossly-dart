@@ -136,17 +136,17 @@ class GetSpatialSpaceResponseDataWarehouseUnitsSegmentKindEnum {
 
   String toJson() => value;
 
-  static const level = GetSpatialSpaceResponseDataWarehouseUnitsSegmentKindEnum._(r'level');
   static const bin = GetSpatialSpaceResponseDataWarehouseUnitsSegmentKindEnum._(r'bin');
   static const zone = GetSpatialSpaceResponseDataWarehouseUnitsSegmentKindEnum._(r'zone');
+  static const level = GetSpatialSpaceResponseDataWarehouseUnitsSegmentKindEnum._(r'level');
   static const aisle = GetSpatialSpaceResponseDataWarehouseUnitsSegmentKindEnum._(r'aisle');
   static const bay = GetSpatialSpaceResponseDataWarehouseUnitsSegmentKindEnum._(r'bay');
 
   /// List of all possible values in this [enum][GetSpatialSpaceResponseDataWarehouseUnitsSegmentKindEnum].
   static const values = <GetSpatialSpaceResponseDataWarehouseUnitsSegmentKindEnum>[
-    level,
     bin,
     zone,
+    level,
     aisle,
     bay,
   ];
@@ -180,9 +180,9 @@ class GetSpatialSpaceResponseDataWarehouseUnitsSegmentKindEnumTypeTransformer {
   GetSpatialSpaceResponseDataWarehouseUnitsSegmentKindEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'level': return GetSpatialSpaceResponseDataWarehouseUnitsSegmentKindEnum.level;
         case r'bin': return GetSpatialSpaceResponseDataWarehouseUnitsSegmentKindEnum.bin;
         case r'zone': return GetSpatialSpaceResponseDataWarehouseUnitsSegmentKindEnum.zone;
+        case r'level': return GetSpatialSpaceResponseDataWarehouseUnitsSegmentKindEnum.level;
         case r'aisle': return GetSpatialSpaceResponseDataWarehouseUnitsSegmentKindEnum.aisle;
         case r'bay': return GetSpatialSpaceResponseDataWarehouseUnitsSegmentKindEnum.bay;
         default:

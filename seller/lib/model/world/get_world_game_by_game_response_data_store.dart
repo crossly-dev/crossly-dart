@@ -165,16 +165,16 @@ class GetWorldGameByGameResponseDataStoreKindEnum {
   String toJson() => value;
 
   static const product = GetWorldGameByGameResponseDataStoreKindEnum._(r'product');
-  static const subscription = GetWorldGameByGameResponseDataStoreKindEnum._(r'subscription');
   static const pass = GetWorldGameByGameResponseDataStoreKindEnum._(r'pass');
+  static const subscription = GetWorldGameByGameResponseDataStoreKindEnum._(r'subscription');
   static const privateServer = GetWorldGameByGameResponseDataStoreKindEnum._(r'private_server');
   static const paidAccess = GetWorldGameByGameResponseDataStoreKindEnum._(r'paid_access');
 
   /// List of all possible values in this [enum][GetWorldGameByGameResponseDataStoreKindEnum].
   static const values = <GetWorldGameByGameResponseDataStoreKindEnum>[
     product,
-    subscription,
     pass,
+    subscription,
     privateServer,
     paidAccess,
   ];
@@ -209,8 +209,8 @@ class GetWorldGameByGameResponseDataStoreKindEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'product': return GetWorldGameByGameResponseDataStoreKindEnum.product;
-        case r'subscription': return GetWorldGameByGameResponseDataStoreKindEnum.subscription;
         case r'pass': return GetWorldGameByGameResponseDataStoreKindEnum.pass;
+        case r'subscription': return GetWorldGameByGameResponseDataStoreKindEnum.subscription;
         case r'private_server': return GetWorldGameByGameResponseDataStoreKindEnum.privateServer;
         case r'paid_access': return GetWorldGameByGameResponseDataStoreKindEnum.paidAccess;
         default:

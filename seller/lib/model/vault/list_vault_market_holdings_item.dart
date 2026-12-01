@@ -40,6 +40,7 @@ class ListVaultMarketHoldingsItem {
     @required this.createdAt,
     @required this.updatedAt,
     this.deposit,
+    this.inventoryItemId,
     @required this.actions,
   });
 
@@ -98,6 +99,9 @@ class ListVaultMarketHoldingsItem {
 
   ListVaultMarketHoldingsItemDeposit deposit;
 
+  /// The seller's inventory item for this unit (p5-13: a holding opens its item page): the one it was sent in from,  else the one it got when it was bought on the book (migration 1496). 1496 backfilled older units.
+  String inventoryItemId;
+
   ListVaultMarketHoldingsItemActions actions;
 
   @override
@@ -129,6 +133,7 @@ class ListVaultMarketHoldingsItem {
      other.createdAt == createdAt &&
      other.updatedAt == updatedAt &&
      other.deposit == deposit &&
+     other.inventoryItemId == inventoryItemId &&
      other.actions == actions;
 
   @override
@@ -161,10 +166,11 @@ class ListVaultMarketHoldingsItem {
     (createdAt == null ? 0 : createdAt.hashCode) +
     (updatedAt == null ? 0 : updatedAt.hashCode) +
     (deposit == null ? 0 : deposit.hashCode) +
+    (inventoryItemId == null ? 0 : inventoryItemId.hashCode) +
     (actions == null ? 0 : actions.hashCode);
 
   @override
-  String toString() => 'ListVaultMarketHoldingsItem[id=$id, status=$status, situation=$situation, past=$past, source_=$source_, name=$name, imageUrl=$imageUrl, variantLabel=$variantLabel, condition=$condition, gradeKey=$gradeKey, bookKey=$bookKey, location=$location, valueCents=$valueCents, valueSource=$valueSource, markCents=$markCents, lastSaleCents=$lastSaleCents, declaredValueCents=$declaredValueCents, insuredValueCents=$insuredValueCents, storageAccruedCents=$storageAccruedCents, askPriceCents=$askPriceCents, earlyWithdrawFeeCents=$earlyWithdrawFeeCents, withdrawSpeed=$withdrawSpeed, withdrawTracking=$withdrawTracking, receivedAt=$receivedAt, createdAt=$createdAt, updatedAt=$updatedAt, deposit=$deposit, actions=$actions]';
+  String toString() => 'ListVaultMarketHoldingsItem[id=$id, status=$status, situation=$situation, past=$past, source_=$source_, name=$name, imageUrl=$imageUrl, variantLabel=$variantLabel, condition=$condition, gradeKey=$gradeKey, bookKey=$bookKey, location=$location, valueCents=$valueCents, valueSource=$valueSource, markCents=$markCents, lastSaleCents=$lastSaleCents, declaredValueCents=$declaredValueCents, insuredValueCents=$insuredValueCents, storageAccruedCents=$storageAccruedCents, askPriceCents=$askPriceCents, earlyWithdrawFeeCents=$earlyWithdrawFeeCents, withdrawSpeed=$withdrawSpeed, withdrawTracking=$withdrawTracking, receivedAt=$receivedAt, createdAt=$createdAt, updatedAt=$updatedAt, deposit=$deposit, inventoryItemId=$inventoryItemId, actions=$actions]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -227,6 +233,9 @@ class ListVaultMarketHoldingsItem {
     if (deposit != null) {
       json[r'deposit'] = deposit;
     }
+    if (inventoryItemId != null) {
+      json[r'inventoryItemId'] = inventoryItemId;
+    }
       json[r'actions'] = actions;
     return json;
   }
@@ -281,6 +290,7 @@ class ListVaultMarketHoldingsItem {
         createdAt: mapValueOfType<String>(json, r'createdAt'),
         updatedAt: mapValueOfType<String>(json, r'updatedAt'),
         deposit: ListVaultMarketHoldingsItemDeposit.fromJson(json[r'deposit']),
+        inventoryItemId: mapValueOfType<String>(json, r'inventoryItemId'),
         actions: ListVaultMarketHoldingsItemActions.fromJson(json[r'actions']),
       );
     }

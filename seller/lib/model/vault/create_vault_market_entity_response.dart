@@ -142,16 +142,16 @@ class CreateVaultMarketEntityResponseMyRoleEnum {
   static const viewer = CreateVaultMarketEntityResponseMyRoleEnum._(r'viewer');
   static const trader = CreateVaultMarketEntityResponseMyRoleEnum._(r'trader');
   static const admin = CreateVaultMarketEntityResponseMyRoleEnum._(r'admin');
-  static const risk = CreateVaultMarketEntityResponseMyRoleEnum._(r'risk');
   static const ops = CreateVaultMarketEntityResponseMyRoleEnum._(r'ops');
+  static const risk = CreateVaultMarketEntityResponseMyRoleEnum._(r'risk');
 
   /// List of all possible values in this [enum][CreateVaultMarketEntityResponseMyRoleEnum].
   static const values = <CreateVaultMarketEntityResponseMyRoleEnum>[
     viewer,
     trader,
     admin,
-    risk,
     ops,
+    risk,
   ];
 
   static CreateVaultMarketEntityResponseMyRoleEnum fromJson(dynamic value) =>
@@ -186,8 +186,8 @@ class CreateVaultMarketEntityResponseMyRoleEnumTypeTransformer {
         case r'viewer': return CreateVaultMarketEntityResponseMyRoleEnum.viewer;
         case r'trader': return CreateVaultMarketEntityResponseMyRoleEnum.trader;
         case r'admin': return CreateVaultMarketEntityResponseMyRoleEnum.admin;
-        case r'risk': return CreateVaultMarketEntityResponseMyRoleEnum.risk;
         case r'ops': return CreateVaultMarketEntityResponseMyRoleEnum.ops;
+        case r'risk': return CreateVaultMarketEntityResponseMyRoleEnum.risk;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

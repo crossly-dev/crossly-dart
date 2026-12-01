@@ -32,7 +32,7 @@ Method | HTTP request | Description
 
 
 # **createBuyerIdentify**
-> CreateBuyerIdentifyResponse createBuyerIdentify()
+> CreateBuyerIdentifyResponse createBuyerIdentify(createBuyerIdentifyRequest)
 
 Identify a held object and return a HUD-ready answer.
 
@@ -49,9 +49,10 @@ import 'package:crossly_buyer/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = BuyerCatalogApi();
+final createBuyerIdentifyRequest = CreateBuyerIdentifyRequest(); // CreateBuyerIdentifyRequest | 
 
 try {
-    final result = api_instance.createBuyerIdentify();
+    final result = api_instance.createBuyerIdentify(createBuyerIdentifyRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerCatalogApi->createBuyerIdentify: $e\n');
@@ -59,7 +60,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerIdentifyRequest** | **CreateBuyerIdentifyRequest**|  | 
 
 ### Return type
 
@@ -71,13 +75,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerLockon**
-> CreateBuyerLockonResponse createBuyerLockon()
+> CreateBuyerLockonResponse createBuyerLockon(createBuyerLockonRequest)
 
 Lock on to an object the buyer is holding.
 
@@ -94,9 +98,10 @@ import 'package:crossly_buyer/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = BuyerCatalogApi();
+final createBuyerLockonRequest = CreateBuyerLockonRequest(); // CreateBuyerLockonRequest | 
 
 try {
-    final result = api_instance.createBuyerLockon();
+    final result = api_instance.createBuyerLockon(createBuyerLockonRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerCatalogApi->createBuyerLockon: $e\n');
@@ -104,7 +109,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerLockonRequest** | **CreateBuyerLockonRequest**|  | 
 
 ### Return type
 
@@ -116,13 +124,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerLockonConfirm**
-> CreateBuyerLockonConfirmResponse createBuyerLockonConfirm(id)
+> CreateBuyerLockonConfirmResponse createBuyerLockonConfirm(id, createBuyerLockonConfirmRequest)
 
 The buyer picked one of the candidates.
 
@@ -140,9 +148,10 @@ import 'package:crossly_buyer/api.dart';
 
 final api_instance = BuyerCatalogApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createBuyerLockonConfirmRequest = CreateBuyerLockonConfirmRequest(); // CreateBuyerLockonConfirmRequest | 
 
 try {
-    final result = api_instance.createBuyerLockonConfirm(id);
+    final result = api_instance.createBuyerLockonConfirm(id, createBuyerLockonConfirmRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerCatalogApi->createBuyerLockonConfirm: $e\n');
@@ -154,6 +163,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createBuyerLockonConfirmRequest** | **CreateBuyerLockonConfirmRequest**|  | 
 
 ### Return type
 
@@ -165,13 +175,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerLockonObserve**
-> CreateBuyerLockonConfirmResponse createBuyerLockonObserve(id)
+> CreateBuyerLockonConfirmResponse createBuyerLockonObserve(id, createBuyerLockonObserveRequest)
 
 Add what this frame revealed, and get the current best answer.
 
@@ -189,9 +199,10 @@ import 'package:crossly_buyer/api.dart';
 
 final api_instance = BuyerCatalogApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createBuyerLockonObserveRequest = CreateBuyerLockonObserveRequest(); // CreateBuyerLockonObserveRequest | 
 
 try {
-    final result = api_instance.createBuyerLockonObserve(id);
+    final result = api_instance.createBuyerLockonObserve(id, createBuyerLockonObserveRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerCatalogApi->createBuyerLockonObserve: $e\n');
@@ -203,6 +214,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createBuyerLockonObserveRequest** | **CreateBuyerLockonObserveRequest**|  | [optional] 
 
 ### Return type
 
@@ -214,13 +226,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerScan**
-> CreateBuyerScanResponse createBuyerScan()
+> CreateBuyerScanResponse createBuyerScan(createBuyerScanRequest)
 
 Identify a physical item and find the cheapest place to buy it.
 
@@ -237,9 +249,10 @@ import 'package:crossly_buyer/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = BuyerCatalogApi();
+final createBuyerScanRequest = CreateBuyerScanRequest(); // CreateBuyerScanRequest | 
 
 try {
-    final result = api_instance.createBuyerScan();
+    final result = api_instance.createBuyerScan(createBuyerScanRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerCatalogApi->createBuyerScan: $e\n');
@@ -247,7 +260,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerScanRequest** | **CreateBuyerScanRequest**|  | 
 
 ### Return type
 
@@ -259,13 +275,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerScanSession**
-> CreateBuyerScanSessionResponse createBuyerScanSession()
+> CreateBuyerScanSessionResponse createBuyerScanSession(createBuyerScanSessionRequest)
 
 Open a Live Shop session.
 
@@ -282,9 +298,10 @@ import 'package:crossly_buyer/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = BuyerCatalogApi();
+final createBuyerScanSessionRequest = CreateBuyerScanSessionRequest(); // CreateBuyerScanSessionRequest | 
 
 try {
-    final result = api_instance.createBuyerScanSession();
+    final result = api_instance.createBuyerScanSession(createBuyerScanSessionRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerCatalogApi->createBuyerScanSession: $e\n');
@@ -292,7 +309,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerScanSessionRequest** | **CreateBuyerScanSessionRequest**|  | [optional] 
 
 ### Return type
 
@@ -304,7 +324,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -357,7 +377,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getBuyerAnywhere**
-> GetBuyerAnywhereResponse getBuyerAnywhere()
+> GetBuyerAnywhereResponse getBuyerAnywhere(ns, value, pagePriceCents, currency)
 
 Cheapest source for an item — Crossly first, then other retailers.
 
@@ -374,9 +394,13 @@ import 'package:crossly_buyer/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = BuyerCatalogApi();
+final ns = ns_example; // String | An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \"cheaper elsewhere\" is a claim about a different product.  The ALLOW-LIST, not a free string. `compare.ts` explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue's provenance. Reusing the same list here keeps the two from drifting.
+final value = value_example; // String | 
+final pagePriceCents = 8.14; // num | What the buyer is looking at, so \"cheaper\" means cheaper than THAT.
+final currency = currency_example; // String | 
 
 try {
-    final result = api_instance.getBuyerAnywhere();
+    final result = api_instance.getBuyerAnywhere(ns, value, pagePriceCents, currency);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerCatalogApi->getBuyerAnywhere: $e\n');
@@ -384,7 +408,13 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **ns** | **String**| An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \"cheaper elsewhere\" is a claim about a different product.  The ALLOW-LIST, not a free string. `compare.ts` explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue's provenance. Reusing the same list here keeps the two from drifting. | 
+ **value** | **String**|  | 
+ **pagePriceCents** | **num**| What the buyer is looking at, so \"cheaper\" means cheaper than THAT. | [optional] 
+ **currency** | **String**|  | [optional] 
 
 ### Return type
 
@@ -749,7 +779,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listBuyerCatalogBrowse**
-> ListBuyerCatalogBrowseResponse listBuyerCatalogBrowse(q, format, returns, sold, size, color, shipsTo, sort, minPriceCents, maxPriceCents, page, limit)
+> ListBuyerCatalogBrowseResponse listBuyerCatalogBrowse(q, format, returns, sold, size, color, shipsTo, sort, minPriceCents, maxPriceCents, page, limit, brand, condition, category, subcategory, freeShipping, localPickup, deals, state, zip)
 
 Browse the way the shop does — buying format, returns, size, color, sold items, Best Match.
 
@@ -778,9 +808,18 @@ final minPriceCents = 56; // int | Lowest price, in cents.
 final maxPriceCents = 56; // int | Highest price, in cents.
 final page = 56; // int | 1-indexed page.
 final limit = 56; // int | Rows per page.
+final brand = brand_example; // String | 
+final condition = condition_example; // String | 
+final category = category_example; // String | 
+final subcategory = subcategory_example; // String | 
+final freeShipping = freeShipping_example; // String | 
+final localPickup = localPickup_example; // String | 
+final deals = deals_example; // String | 
+final state = state_example; // String | 
+final zip = zip_example; // String | 
 
 try {
-    final result = api_instance.listBuyerCatalogBrowse(q, format, returns, sold, size, color, shipsTo, sort, minPriceCents, maxPriceCents, page, limit);
+    final result = api_instance.listBuyerCatalogBrowse(q, format, returns, sold, size, color, shipsTo, sort, minPriceCents, maxPriceCents, page, limit, brand, condition, category, subcategory, freeShipping, localPickup, deals, state, zip);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerCatalogApi->listBuyerCatalogBrowse: $e\n');
@@ -803,6 +842,15 @@ Name | Type | Description  | Notes
  **maxPriceCents** | **int**| Highest price, in cents. | [optional] 
  **page** | **int**| 1-indexed page. | [optional] [default to 1]
  **limit** | **int**| Rows per page. | [optional] [default to 24]
+ **brand** | **String**|  | [optional] 
+ **condition** | **String**|  | [optional] 
+ **category** | **String**|  | [optional] 
+ **subcategory** | **String**|  | [optional] 
+ **freeShipping** | **String**|  | [optional] 
+ **localPickup** | **String**|  | [optional] 
+ **deals** | **String**|  | [optional] 
+ **state** | **String**|  | [optional] 
+ **zip** | **String**|  | [optional] 
 
 ### Return type
 
@@ -869,7 +917,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listBuyerCatalogSearch**
-> ListBuyerCatalogSearchResponse listBuyerCatalogSearch()
+> ListBuyerCatalogSearchResponse listBuyerCatalogSearch(q, brand, category, condition, seller, minPriceCents, maxPriceCents, listedAfter, inStockOnly, sort, limit, cursor)
 
 Search the Crossly catalogue.
 
@@ -886,9 +934,21 @@ import 'package:crossly_buyer/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = BuyerCatalogApi();
+final q = q_example; // String | 
+final brand = brand_example; // String | 
+final category = category_example; // String | 
+final condition = condition_example; // String | 
+final seller = seller_example; // String | 
+final minPriceCents = 8.14; // num | 
+final maxPriceCents = 8.14; // num | 
+final listedAfter = listedAfter_example; // String | 
+final inStockOnly = inStockOnly_example; // String | 
+final sort = sort_example; // String | 
+final limit = 8.14; // num | 
+final cursor = cursor_example; // String | 
 
 try {
-    final result = api_instance.listBuyerCatalogSearch();
+    final result = api_instance.listBuyerCatalogSearch(q, brand, category, condition, seller, minPriceCents, maxPriceCents, listedAfter, inStockOnly, sort, limit, cursor);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerCatalogApi->listBuyerCatalogSearch: $e\n');
@@ -896,7 +956,21 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **String**|  | [optional] 
+ **brand** | **String**|  | [optional] 
+ **category** | **String**|  | [optional] 
+ **condition** | **String**|  | [optional] 
+ **seller** | **String**|  | [optional] 
+ **minPriceCents** | **num**|  | [optional] 
+ **maxPriceCents** | **num**|  | [optional] 
+ **listedAfter** | **String**|  | [optional] 
+ **inStockOnly** | **String**|  | [optional] 
+ **sort** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
+ **cursor** | **String**|  | [optional] 
 
 ### Return type
 

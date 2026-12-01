@@ -120,11 +120,11 @@ class GetSearchResponseGroupsTypeEnum {
 
   String toJson() => value;
 
+  static const sales = GetSearchResponseGroupsTypeEnum._(r'sales');
   static const listings = GetSearchResponseGroupsTypeEnum._(r'listings');
   static const inventory = GetSearchResponseGroupsTypeEnum._(r'inventory');
   static const orders = GetSearchResponseGroupsTypeEnum._(r'orders');
   static const offers = GetSearchResponseGroupsTypeEnum._(r'offers');
-  static const sales = GetSearchResponseGroupsTypeEnum._(r'sales');
   static const conversations = GetSearchResponseGroupsTypeEnum._(r'conversations');
   static const returns = GetSearchResponseGroupsTypeEnum._(r'returns');
   static const customers = GetSearchResponseGroupsTypeEnum._(r'customers');
@@ -132,11 +132,11 @@ class GetSearchResponseGroupsTypeEnum {
 
   /// List of all possible values in this [enum][GetSearchResponseGroupsTypeEnum].
   static const values = <GetSearchResponseGroupsTypeEnum>[
+    sales,
     listings,
     inventory,
     orders,
     offers,
-    sales,
     conversations,
     returns,
     customers,
@@ -172,11 +172,11 @@ class GetSearchResponseGroupsTypeEnumTypeTransformer {
   GetSearchResponseGroupsTypeEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'sales': return GetSearchResponseGroupsTypeEnum.sales;
         case r'listings': return GetSearchResponseGroupsTypeEnum.listings;
         case r'inventory': return GetSearchResponseGroupsTypeEnum.inventory;
         case r'orders': return GetSearchResponseGroupsTypeEnum.orders;
         case r'offers': return GetSearchResponseGroupsTypeEnum.offers;
-        case r'sales': return GetSearchResponseGroupsTypeEnum.sales;
         case r'conversations': return GetSearchResponseGroupsTypeEnum.conversations;
         case r'returns': return GetSearchResponseGroupsTypeEnum.returns;
         case r'customers': return GetSearchResponseGroupsTypeEnum.customers;

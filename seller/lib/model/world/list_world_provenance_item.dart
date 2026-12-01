@@ -138,23 +138,23 @@ class ListWorldProvenanceItemKindEnum {
   String toJson() => value;
 
   static const window = ListWorldProvenanceItemKindEnum._(r'window');
+  static const drop = ListWorldProvenanceItemKindEnum._(r'drop');
   static const auction = ListWorldProvenanceItemKindEnum._(r'auction');
   static const room = ListWorldProvenanceItemKindEnum._(r'room');
   static const agent = ListWorldProvenanceItemKindEnum._(r'agent');
   static const stall = ListWorldProvenanceItemKindEnum._(r'stall');
   static const worn = ListWorldProvenanceItemKindEnum._(r'worn');
-  static const drop = ListWorldProvenanceItemKindEnum._(r'drop');
   static const space = ListWorldProvenanceItemKindEnum._(r'space');
 
   /// List of all possible values in this [enum][ListWorldProvenanceItemKindEnum].
   static const values = <ListWorldProvenanceItemKindEnum>[
     window,
+    drop,
     auction,
     room,
     agent,
     stall,
     worn,
-    drop,
     space,
   ];
 
@@ -188,12 +188,12 @@ class ListWorldProvenanceItemKindEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'window': return ListWorldProvenanceItemKindEnum.window;
+        case r'drop': return ListWorldProvenanceItemKindEnum.drop;
         case r'auction': return ListWorldProvenanceItemKindEnum.auction;
         case r'room': return ListWorldProvenanceItemKindEnum.room;
         case r'agent': return ListWorldProvenanceItemKindEnum.agent;
         case r'stall': return ListWorldProvenanceItemKindEnum.stall;
         case r'worn': return ListWorldProvenanceItemKindEnum.worn;
-        case r'drop': return ListWorldProvenanceItemKindEnum.drop;
         case r'space': return ListWorldProvenanceItemKindEnum.space;
         default:
           if (allowNull == false) {

@@ -79,19 +79,28 @@ class MagicApi {
   /// Scan one item and match it automatically (drafts only, never publishes).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createMagicAutoItemWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateMagicAutoItemRequest] createMagicAutoItemRequest (required):
+  Future<Response> createMagicAutoItemWithHttpInfo(CreateMagicAutoItemRequest createMagicAutoItemRequest,) async {
+    // Verify required params are set.
+    if (createMagicAutoItemRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createMagicAutoItemRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/magic/auto/items';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createMagicAutoItemRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -107,8 +116,12 @@ class MagicApi {
   }
 
   /// Scan one item and match it automatically (drafts only, never publishes).
-  Future<CreateMagicAutoItemResponse> createMagicAutoItem() async {
-    final response = await createMagicAutoItemWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateMagicAutoItemRequest] createMagicAutoItemRequest (required):
+  Future<CreateMagicAutoItemResponse> createMagicAutoItem(CreateMagicAutoItemRequest createMagicAutoItemRequest,) async {
+    final response = await createMagicAutoItemWithHttpInfo(createMagicAutoItemRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -129,7 +142,9 @@ class MagicApi {
   /// Parameters:
   ///
   /// * [String] runId (required):
-  Future<Response> createMagicAutoRunWithHttpInfo(String runId,) async {
+  ///
+  /// * [CreateMagicAutoRunRequest] createMagicAutoRunRequest:
+  Future<Response> createMagicAutoRunWithHttpInfo(String runId, { CreateMagicAutoRunRequest createMagicAutoRunRequest, }) async {
     // Verify required params are set.
     if (runId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: runId');
@@ -140,14 +155,14 @@ class MagicApi {
       .replaceAll('{runId}', runId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createMagicAutoRunRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -167,8 +182,10 @@ class MagicApi {
   /// Parameters:
   ///
   /// * [String] runId (required):
-  Future<CreateMagicAutoRunResponse> createMagicAutoRun(String runId,) async {
-    final response = await createMagicAutoRunWithHttpInfo(runId,);
+  ///
+  /// * [CreateMagicAutoRunRequest] createMagicAutoRunRequest:
+  Future<CreateMagicAutoRunResponse> createMagicAutoRun(String runId, { CreateMagicAutoRunRequest createMagicAutoRunRequest, }) async {
+    final response = await createMagicAutoRunWithHttpInfo(runId,  createMagicAutoRunRequest: createMagicAutoRunRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -189,7 +206,9 @@ class MagicApi {
   /// Parameters:
   ///
   /// * [String] runId (required):
-  Future<Response> createMagicAutoRunSwipeWithHttpInfo(String runId,) async {
+  ///
+  /// * [CreateMagicAutoRunSwipeRequest] createMagicAutoRunSwipeRequest:
+  Future<Response> createMagicAutoRunSwipeWithHttpInfo(String runId, { CreateMagicAutoRunSwipeRequest createMagicAutoRunSwipeRequest, }) async {
     // Verify required params are set.
     if (runId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: runId');
@@ -200,14 +219,14 @@ class MagicApi {
       .replaceAll('{runId}', runId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createMagicAutoRunSwipeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -227,8 +246,10 @@ class MagicApi {
   /// Parameters:
   ///
   /// * [String] runId (required):
-  Future<CreateMagicAutoRunSwipeResponse> createMagicAutoRunSwipe(String runId,) async {
-    final response = await createMagicAutoRunSwipeWithHttpInfo(runId,);
+  ///
+  /// * [CreateMagicAutoRunSwipeRequest] createMagicAutoRunSwipeRequest:
+  Future<CreateMagicAutoRunSwipeResponse> createMagicAutoRunSwipe(String runId, { CreateMagicAutoRunSwipeRequest createMagicAutoRunSwipeRequest, }) async {
+    final response = await createMagicAutoRunSwipeWithHttpInfo(runId,  createMagicAutoRunSwipeRequest: createMagicAutoRunSwipeRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -242,22 +263,31 @@ class MagicApi {
     return Future<CreateMagicAutoRunSwipeResponse>.value();
   }
 
-  /// Run a Magic List image scan.
+  /// Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan's automated matching; omitted = your remembered default.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createMagicScanWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateMagicScanRequest] createMagicScanRequest (required):
+  Future<Response> createMagicScanWithHttpInfo(CreateMagicScanRequest createMagicScanRequest,) async {
+    // Verify required params are set.
+    if (createMagicScanRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createMagicScanRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/magic/scan';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createMagicScanRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -272,9 +302,13 @@ class MagicApi {
     );
   }
 
-  /// Run a Magic List image scan.
-  Future<CreateMagicScanResponse> createMagicScan() async {
-    final response = await createMagicScanWithHttpInfo();
+  /// Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan's automated matching; omitted = your remembered default.
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateMagicScanRequest] createMagicScanRequest (required):
+  Future<CreateMagicScanResponse> createMagicScan(CreateMagicScanRequest createMagicScanRequest,) async {
+    final response = await createMagicScanWithHttpInfo(createMagicScanRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -295,10 +329,15 @@ class MagicApi {
   /// Parameters:
   ///
   /// * [String] runId (required):
-  Future<Response> createMagicScanSynthesizeWithHttpInfo(String runId,) async {
+  ///
+  /// * [CreateMagicScanSynthesizeRequest] createMagicScanSynthesizeRequest (required):
+  Future<Response> createMagicScanSynthesizeWithHttpInfo(String runId, CreateMagicScanSynthesizeRequest createMagicScanSynthesizeRequest,) async {
     // Verify required params are set.
     if (runId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: runId');
+    }
+    if (createMagicScanSynthesizeRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createMagicScanSynthesizeRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -306,14 +345,14 @@ class MagicApi {
       .replaceAll('{runId}', runId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createMagicScanSynthesizeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -333,8 +372,10 @@ class MagicApi {
   /// Parameters:
   ///
   /// * [String] runId (required):
-  Future<CreateMagicScanSynthesizeResponse> createMagicScanSynthesize(String runId,) async {
-    final response = await createMagicScanSynthesizeWithHttpInfo(runId,);
+  ///
+  /// * [CreateMagicScanSynthesizeRequest] createMagicScanSynthesizeRequest (required):
+  Future<CreateMagicScanSynthesizeResponse> createMagicScanSynthesize(String runId, CreateMagicScanSynthesizeRequest createMagicScanSynthesizeRequest,) async {
+    final response = await createMagicScanSynthesizeWithHttpInfo(runId, createMagicScanSynthesizeRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -570,18 +611,18 @@ class MagicApi {
   ///
   /// Parameters:
   ///
-  /// * [UpdateMagicAutoSettingRequest] updateMagicAutoSettingRequest (required):
-  Future<Response> updateMagicAutoSettingWithHttpInfo(UpdateMagicAutoSettingRequest updateMagicAutoSettingRequest,) async {
+  /// * [GetMagicAutoSettingResponse] getMagicAutoSettingResponse (required):
+  Future<Response> updateMagicAutoSettingWithHttpInfo(GetMagicAutoSettingResponse getMagicAutoSettingResponse,) async {
     // Verify required params are set.
-    if (updateMagicAutoSettingRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateMagicAutoSettingRequest');
+    if (getMagicAutoSettingResponse == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: getMagicAutoSettingResponse');
     }
 
     // ignore: prefer_const_declarations
     final path = r'/v1/magic/auto/settings';
 
     // ignore: prefer_final_locals
-    Object postBody = updateMagicAutoSettingRequest;
+    Object postBody = getMagicAutoSettingResponse;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
@@ -607,9 +648,9 @@ class MagicApi {
   ///
   /// Parameters:
   ///
-  /// * [UpdateMagicAutoSettingRequest] updateMagicAutoSettingRequest (required):
-  Future<GetMagicAutoSettingResponse> updateMagicAutoSetting(UpdateMagicAutoSettingRequest updateMagicAutoSettingRequest,) async {
-    final response = await updateMagicAutoSettingWithHttpInfo(updateMagicAutoSettingRequest,);
+  /// * [GetMagicAutoSettingResponse] getMagicAutoSettingResponse (required):
+  Future<GetMagicAutoSettingResponse> updateMagicAutoSetting(GetMagicAutoSettingResponse getMagicAutoSettingResponse,) async {
+    final response = await updateMagicAutoSettingWithHttpInfo(getMagicAutoSettingResponse,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

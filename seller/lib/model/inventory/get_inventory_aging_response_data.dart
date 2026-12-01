@@ -203,14 +203,14 @@ class GetInventoryAgingResponseDataSizeByEnum {
   String toJson() => value;
 
   static const valueOption = GetInventoryAgingResponseDataSizeByEnum._(r'value');
-  static const cost = GetInventoryAgingResponseDataSizeByEnum._(r'cost');
   static const units = GetInventoryAgingResponseDataSizeByEnum._(r'units');
+  static const cost = GetInventoryAgingResponseDataSizeByEnum._(r'cost');
 
   /// List of all possible values in this [enum][GetInventoryAgingResponseDataSizeByEnum].
   static const values = <GetInventoryAgingResponseDataSizeByEnum>[
     valueOption,
-    cost,
     units,
+    cost,
   ];
 
   static GetInventoryAgingResponseDataSizeByEnum fromJson(dynamic value) =>
@@ -243,8 +243,8 @@ class GetInventoryAgingResponseDataSizeByEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'value': return GetInventoryAgingResponseDataSizeByEnum.valueOption;
-        case r'cost': return GetInventoryAgingResponseDataSizeByEnum.cost;
         case r'units': return GetInventoryAgingResponseDataSizeByEnum.units;
+        case r'cost': return GetInventoryAgingResponseDataSizeByEnum.cost;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

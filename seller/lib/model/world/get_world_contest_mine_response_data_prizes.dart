@@ -18,8 +18,8 @@ class GetWorldContestMineResponseDataPrizes {
     @required this.createdAt,
     @required this.userId,
     @required this.status,
-    @required this.amount,
     @required this.kind,
+    @required this.amount,
     this.note,
     @required this.place,
     @required this.contestId,
@@ -35,9 +35,9 @@ class GetWorldContestMineResponseDataPrizes {
 
   GetWorldContestMineResponseDataPrizesStatusEnum status;
 
-  num amount;
-
   String kind;
+
+  num amount;
 
   String note;
 
@@ -52,8 +52,8 @@ class GetWorldContestMineResponseDataPrizes {
      other.createdAt == createdAt &&
      other.userId == userId &&
      other.status == status &&
-     other.amount == amount &&
      other.kind == kind &&
+     other.amount == amount &&
      other.note == note &&
      other.place == place &&
      other.contestId == contestId;
@@ -66,14 +66,14 @@ class GetWorldContestMineResponseDataPrizes {
     (createdAt == null ? 0 : createdAt.hashCode) +
     (userId == null ? 0 : userId.hashCode) +
     (status == null ? 0 : status.hashCode) +
-    (amount == null ? 0 : amount.hashCode) +
     (kind == null ? 0 : kind.hashCode) +
+    (amount == null ? 0 : amount.hashCode) +
     (note == null ? 0 : note.hashCode) +
     (place == null ? 0 : place.hashCode) +
     (contestId == null ? 0 : contestId.hashCode);
 
   @override
-  String toString() => 'GetWorldContestMineResponseDataPrizes[id=$id, ref=$ref, createdAt=$createdAt, userId=$userId, status=$status, amount=$amount, kind=$kind, note=$note, place=$place, contestId=$contestId]';
+  String toString() => 'GetWorldContestMineResponseDataPrizes[id=$id, ref=$ref, createdAt=$createdAt, userId=$userId, status=$status, kind=$kind, amount=$amount, note=$note, place=$place, contestId=$contestId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -84,8 +84,8 @@ class GetWorldContestMineResponseDataPrizes {
       json[r'createdAt'] = createdAt.toUtc().toIso8601String();
       json[r'userId'] = userId;
       json[r'status'] = status;
-      json[r'amount'] = amount;
       json[r'kind'] = kind;
+      json[r'amount'] = amount;
     if (note != null) {
       json[r'note'] = note;
     }
@@ -106,10 +106,10 @@ class GetWorldContestMineResponseDataPrizes {
         createdAt: mapDateTime(json, r'createdAt', ''),
         userId: mapValueOfType<String>(json, r'userId'),
         status: GetWorldContestMineResponseDataPrizesStatusEnum.fromJson(json[r'status']),
+        kind: mapValueOfType<String>(json, r'kind'),
         amount: json[r'amount'] == null
           ? null
           : num.parse(json[r'amount'].toString()),
-        kind: mapValueOfType<String>(json, r'kind'),
         note: mapValueOfType<String>(json, r'note'),
         place: json[r'place'] == null
           ? null

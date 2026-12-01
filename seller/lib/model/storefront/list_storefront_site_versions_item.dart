@@ -130,15 +130,15 @@ class ListStorefrontSiteVersionsItemReasonEnum {
 
   static const template = ListStorefrontSiteVersionsItemReasonEnum._(r'template');
   static const publish = ListStorefrontSiteVersionsItemReasonEnum._(r'publish');
-  static const autosave = ListStorefrontSiteVersionsItemReasonEnum._(r'autosave');
   static const restore = ListStorefrontSiteVersionsItemReasonEnum._(r'restore');
+  static const autosave = ListStorefrontSiteVersionsItemReasonEnum._(r'autosave');
 
   /// List of all possible values in this [enum][ListStorefrontSiteVersionsItemReasonEnum].
   static const values = <ListStorefrontSiteVersionsItemReasonEnum>[
     template,
     publish,
-    autosave,
     restore,
+    autosave,
   ];
 
   static ListStorefrontSiteVersionsItemReasonEnum fromJson(dynamic value) =>
@@ -172,8 +172,8 @@ class ListStorefrontSiteVersionsItemReasonEnumTypeTransformer {
       switch (data.toString()) {
         case r'template': return ListStorefrontSiteVersionsItemReasonEnum.template;
         case r'publish': return ListStorefrontSiteVersionsItemReasonEnum.publish;
-        case r'autosave': return ListStorefrontSiteVersionsItemReasonEnum.autosave;
         case r'restore': return ListStorefrontSiteVersionsItemReasonEnum.restore;
+        case r'autosave': return ListStorefrontSiteVersionsItemReasonEnum.autosave;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

@@ -71,7 +71,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceRewardDefinition**
-> CreateWorldExperienceRewardDefinitionResponse createWorldExperienceRewardDefinition(experienceId)
+> CreateWorldExperienceRewardDefinitionResponse createWorldExperienceRewardDefinition(experienceId, createWorldExperienceRewardDefinitionRequest)
 
 Add a reward scripts can grant: pin, emote, decor, item (your own COSM design), cosm or cbx (with an amount).
 
@@ -87,9 +87,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsRewardsApi();
 final experienceId = experienceId_example; // String | 
+final createWorldExperienceRewardDefinitionRequest = CreateWorldExperienceRewardDefinitionRequest(); // CreateWorldExperienceRewardDefinitionRequest | 
 
 try {
-    final result = api_instance.createWorldExperienceRewardDefinition(experienceId);
+    final result = api_instance.createWorldExperienceRewardDefinition(experienceId, createWorldExperienceRewardDefinitionRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsRewardsApi->createWorldExperienceRewardDefinition: $e\n');
@@ -101,6 +102,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createWorldExperienceRewardDefinitionRequest** | **CreateWorldExperienceRewardDefinitionRequest**|  | [optional] 
 
 ### Return type
 
@@ -112,13 +114,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceRewardDeposit**
-> CreateWorldExperienceRewardDepositResponse createWorldExperienceRewardDeposit(experienceId)
+> CreateWorldExperienceRewardDepositResponse createWorldExperienceRewardDeposit(experienceId, createWorldExperienceRewardDepositRequest)
 
 Move available Crossly Carnival earnings into the pool ($1-$10,000). Owner only; idempotent on idempotencyKey.
 
@@ -134,9 +136,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsRewardsApi();
 final experienceId = experienceId_example; // String | 
+final createWorldExperienceRewardDepositRequest = CreateWorldExperienceRewardDepositRequest(); // CreateWorldExperienceRewardDepositRequest | 
 
 try {
-    final result = api_instance.createWorldExperienceRewardDeposit(experienceId);
+    final result = api_instance.createWorldExperienceRewardDeposit(experienceId, createWorldExperienceRewardDepositRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsRewardsApi->createWorldExperienceRewardDeposit: $e\n');
@@ -148,6 +151,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createWorldExperienceRewardDepositRequest** | **CreateWorldExperienceRewardDepositRequest**|  | [optional] 
 
 ### Return type
 
@@ -159,13 +163,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceRewardTopup**
-> CreateWorldExperienceRewardTopupResponse createWorldExperienceRewardTopup(experienceId)
+> CreateWorldExperienceRewardTopupResponse createWorldExperienceRewardTopup(experienceId, createFundingDrawQuoteRequest)
 
 Open a card top-up ($5-$10,000 into the pool; the 2.9% + 30¢ card fee is added on top). Returns checkoutUrl, where the owner pays with Crossly checkout; the pool is credited once when the payment lands. Owner only.
 
@@ -181,9 +185,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsRewardsApi();
 final experienceId = experienceId_example; // String | 
+final createFundingDrawQuoteRequest = CreateFundingDrawQuoteRequest(); // CreateFundingDrawQuoteRequest | 
 
 try {
-    final result = api_instance.createWorldExperienceRewardTopup(experienceId);
+    final result = api_instance.createWorldExperienceRewardTopup(experienceId, createFundingDrawQuoteRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsRewardsApi->createWorldExperienceRewardTopup: $e\n');
@@ -195,6 +200,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createFundingDrawQuoteRequest** | **CreateFundingDrawQuoteRequest**|  | [optional] 
 
 ### Return type
 
@@ -206,7 +212,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -353,7 +359,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWorldExperienceRewardGrants**
-> ListWorldExperienceRewardGrantsResponse listWorldExperienceRewardGrants(experienceId)
+> ListWorldExperienceRewardGrantsResponse listWorldExperienceRewardGrants(experienceId, cursor, limit, sub)
 
 Every grant, newest first: reward, player sub, amount, cost, status. Cursor-paged; ?sub= for one player.
 
@@ -369,9 +375,12 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsRewardsApi();
 final experienceId = experienceId_example; // String | 
+final cursor = cursor_example; // String | 
+final limit = 8.14; // num | 
+final sub = sub_example; // String | 
 
 try {
-    final result = api_instance.listWorldExperienceRewardGrants(experienceId);
+    final result = api_instance.listWorldExperienceRewardGrants(experienceId, cursor, limit, sub);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsRewardsApi->listWorldExperienceRewardGrants: $e\n');
@@ -383,6 +392,9 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **cursor** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
+ **sub** | **String**|  | [optional] 
 
 ### Return type
 
@@ -400,7 +412,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWorldExperienceRewardLedger**
-> ListWorldExperienceRewardLedgerResponse listWorldExperienceRewardLedger(experienceId)
+> ListWorldExperienceRewardLedgerResponse listWorldExperienceRewardLedger(experienceId, cursor, limit)
 
 The pool's own ledger: deposits, grant draw-downs, refunds. Cursor-paged.
 
@@ -416,9 +428,11 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsRewardsApi();
 final experienceId = experienceId_example; // String | 
+final cursor = cursor_example; // String | 
+final limit = 8.14; // num | 
 
 try {
-    final result = api_instance.listWorldExperienceRewardLedger(experienceId);
+    final result = api_instance.listWorldExperienceRewardLedger(experienceId, cursor, limit);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsRewardsApi->listWorldExperienceRewardLedger: $e\n');
@@ -430,6 +444,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **cursor** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 
@@ -494,7 +510,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceRewardDefinition**
-> CreateWorldExperienceRewardDefinitionResponse updateWorldExperienceRewardDefinition(experienceId, rewardId)
+> CreateWorldExperienceRewardDefinitionResponse updateWorldExperienceRewardDefinition(experienceId, rewardId, updateWorldExperienceRewardDefinitionRequest)
 
 Edit a reward: name, description, image, amount, per-player daily cap, on/off. Key and kind never change.
 
@@ -511,9 +527,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsRewardsApi();
 final experienceId = experienceId_example; // String | 
 final rewardId = rewardId_example; // String | 
+final updateWorldExperienceRewardDefinitionRequest = UpdateWorldExperienceRewardDefinitionRequest(); // UpdateWorldExperienceRewardDefinitionRequest | 
 
 try {
-    final result = api_instance.updateWorldExperienceRewardDefinition(experienceId, rewardId);
+    final result = api_instance.updateWorldExperienceRewardDefinition(experienceId, rewardId, updateWorldExperienceRewardDefinitionRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsRewardsApi->updateWorldExperienceRewardDefinition: $e\n');
@@ -526,6 +543,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **rewardId** | **String**|  | 
+ **updateWorldExperienceRewardDefinitionRequest** | **UpdateWorldExperienceRewardDefinitionRequest**|  | [optional] 
 
 ### Return type
 
@@ -537,13 +555,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceRewardPool**
-> UpdateWorldExperienceRewardPoolResponse updateWorldExperienceRewardPool(experienceId)
+> UpdateWorldExperienceRewardPoolResponse updateWorldExperienceRewardPool(experienceId, updateWorldExperienceRewardPoolRequest)
 
 Set the pool's daily caps: total value per day, value and grant count per player per day.
 
@@ -559,9 +577,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsRewardsApi();
 final experienceId = experienceId_example; // String | 
+final updateWorldExperienceRewardPoolRequest = UpdateWorldExperienceRewardPoolRequest(); // UpdateWorldExperienceRewardPoolRequest | 
 
 try {
-    final result = api_instance.updateWorldExperienceRewardPool(experienceId);
+    final result = api_instance.updateWorldExperienceRewardPool(experienceId, updateWorldExperienceRewardPoolRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsRewardsApi->updateWorldExperienceRewardPool: $e\n');
@@ -573,6 +592,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **updateWorldExperienceRewardPoolRequest** | **UpdateWorldExperienceRewardPoolRequest**|  | [optional] 
 
 ### Return type
 
@@ -584,7 +604,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

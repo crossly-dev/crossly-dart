@@ -24,7 +24,7 @@ Method | HTTP request | Description
 
 
 # **createWorldExperiencePlacePackage**
-> CreateWorldExperiencePlacePackageResponse createWorldExperiencePlacePackage(experienceId, placeId)
+> CreateWorldExperiencePlacePackageResponse createWorldExperiencePlacePackage(experienceId, placeId, createWorldExperiencePlacePackageRequest)
 
 Insert a copy of a package (default: the newest version, auto-update on).
 
@@ -41,9 +41,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsPackagesApi();
 final experienceId = experienceId_example; // String | 
 final placeId = placeId_example; // String | 
+final createWorldExperiencePlacePackageRequest = CreateWorldExperiencePlacePackageRequest(); // CreateWorldExperiencePlacePackageRequest | 
 
 try {
-    final result = api_instance.createWorldExperiencePlacePackage(experienceId, placeId);
+    final result = api_instance.createWorldExperiencePlacePackage(experienceId, placeId, createWorldExperiencePlacePackageRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsPackagesApi->createWorldExperiencePlacePackage: $e\n');
@@ -56,6 +57,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **placeId** | **String**|  | 
+ **createWorldExperiencePlacePackageRequest** | **CreateWorldExperiencePlacePackageRequest**|  | [optional] 
 
 ### Return type
 
@@ -67,13 +69,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperiencePlacePackageUpdate**
-> CreateWorldExperiencePlacePackageUpdateResponse createWorldExperiencePlacePackageUpdate(experienceId, placeId, nodeId)
+> CreateWorldExperiencePlacePackageUpdateResponse createWorldExperiencePlacePackageUpdate(experienceId, placeId, nodeId, createWorldExperiencePlacePackageUpdateRequest)
 
 Update a copy to a version (default newest). A copy edited in the place needs force: true (its edits are replaced).
 
@@ -91,9 +93,10 @@ final api_instance = WorldsPackagesApi();
 final experienceId = experienceId_example; // String | 
 final placeId = placeId_example; // String | 
 final nodeId = nodeId_example; // String | 
+final createWorldExperiencePlacePackageUpdateRequest = CreateWorldExperiencePlacePackageUpdateRequest(); // CreateWorldExperiencePlacePackageUpdateRequest | 
 
 try {
-    final result = api_instance.createWorldExperiencePlacePackageUpdate(experienceId, placeId, nodeId);
+    final result = api_instance.createWorldExperiencePlacePackageUpdate(experienceId, placeId, nodeId, createWorldExperiencePlacePackageUpdateRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsPackagesApi->createWorldExperiencePlacePackageUpdate: $e\n');
@@ -107,6 +110,7 @@ Name | Type | Description  | Notes
  **experienceId** | **String**|  | 
  **placeId** | **String**|  | 
  **nodeId** | **String**|  | 
+ **createWorldExperiencePlacePackageUpdateRequest** | **CreateWorldExperiencePlacePackageUpdateRequest**|  | [optional] 
 
 ### Return type
 
@@ -118,13 +122,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldPackage**
-> GetWorldPackageResponse createWorldPackage()
+> GetWorldPackageResponse createWorldPackage(createWorldPackageRequest)
 
 Create a package (v1) from one node (place JSON) or from a node in a place — which then becomes copy v1, auto-updating.
 
@@ -139,9 +143,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldsPackagesApi();
+final createWorldPackageRequest = CreateWorldPackageRequest(); // CreateWorldPackageRequest | 
 
 try {
-    final result = api_instance.createWorldPackage();
+    final result = api_instance.createWorldPackage(createWorldPackageRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsPackagesApi->createWorldPackage: $e\n');
@@ -149,7 +154,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldPackageRequest** | **CreateWorldPackageRequest**|  | [optional] 
 
 ### Return type
 
@@ -161,13 +169,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldPackageToolbox**
-> CreateWorldPackageToolboxResponse createWorldPackageToolbox(packageId)
+> CreateWorldPackageToolboxResponse createWorldPackageToolbox(packageId, createWorldPackageToolboxRequest)
 
 List the latest version in the Toolbox as an asset of kind package (Toolbox review and pricing rules apply).
 
@@ -183,9 +191,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsPackagesApi();
 final packageId = packageId_example; // String | 
+final createWorldPackageToolboxRequest = CreateWorldPackageToolboxRequest(); // CreateWorldPackageToolboxRequest | 
 
 try {
-    final result = api_instance.createWorldPackageToolbox(packageId);
+    final result = api_instance.createWorldPackageToolbox(packageId, createWorldPackageToolboxRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsPackagesApi->createWorldPackageToolbox: $e\n');
@@ -197,6 +206,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **packageId** | **String**|  | 
+ **createWorldPackageToolboxRequest** | **CreateWorldPackageToolboxRequest**|  | [optional] 
 
 ### Return type
 
@@ -208,13 +218,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldPackageVersion**
-> CreateWorldPackageVersionResponse createWorldPackageVersion(packageId)
+> CreateWorldPackageVersionResponse createWorldPackageVersion(packageId, createWorldPackageVersionRequest)
 
 Publish a new version; every auto-updating, unmodified copy in your places is updated through its co-editing session. Returns what happened per place.
 
@@ -230,9 +240,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsPackagesApi();
 final packageId = packageId_example; // String | 
+final createWorldPackageVersionRequest = CreateWorldPackageVersionRequest(); // CreateWorldPackageVersionRequest | 
 
 try {
-    final result = api_instance.createWorldPackageVersion(packageId);
+    final result = api_instance.createWorldPackageVersion(packageId, createWorldPackageVersionRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsPackagesApi->createWorldPackageVersion: $e\n');
@@ -244,6 +255,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **packageId** | **String**|  | 
+ **createWorldPackageVersionRequest** | **CreateWorldPackageVersionRequest**|  | [optional] 
 
 ### Return type
 
@@ -255,7 +267,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -453,7 +465,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWorldPackages**
-> ListWorldPackagesResponse listWorldPackages()
+> ListWorldPackagesResponse listWorldPackages(archived)
 
 Your package library: reusable models and modules, newest first, with how many places hold copies.
 
@@ -468,9 +480,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldsPackagesApi();
+final archived = true; // bool | 
 
 try {
-    final result = api_instance.listWorldPackages();
+    final result = api_instance.listWorldPackages(archived);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsPackagesApi->listWorldPackages: $e\n');
@@ -478,7 +491,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **archived** | **bool**|  | [optional] 
 
 ### Return type
 
@@ -496,7 +512,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperiencePlacePackage**
-> UpdateWorldExperiencePlacePackageResponse updateWorldExperiencePlacePackage(experienceId, placeId, nodeId)
+> UpdateWorldExperiencePlacePackageResponse updateWorldExperiencePlacePackage(experienceId, placeId, nodeId, updateWorldExperiencePlacePackageRequest)
 
 Turn auto-update on or off for one copy.
 
@@ -514,9 +530,10 @@ final api_instance = WorldsPackagesApi();
 final experienceId = experienceId_example; // String | 
 final placeId = placeId_example; // String | 
 final nodeId = nodeId_example; // String | 
+final updateWorldExperiencePlacePackageRequest = UpdateWorldExperiencePlacePackageRequest(); // UpdateWorldExperiencePlacePackageRequest | 
 
 try {
-    final result = api_instance.updateWorldExperiencePlacePackage(experienceId, placeId, nodeId);
+    final result = api_instance.updateWorldExperiencePlacePackage(experienceId, placeId, nodeId, updateWorldExperiencePlacePackageRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsPackagesApi->updateWorldExperiencePlacePackage: $e\n');
@@ -530,6 +547,7 @@ Name | Type | Description  | Notes
  **experienceId** | **String**|  | 
  **placeId** | **String**|  | 
  **nodeId** | **String**|  | 
+ **updateWorldExperiencePlacePackageRequest** | **UpdateWorldExperiencePlacePackageRequest**|  | [optional] 
 
 ### Return type
 
@@ -541,13 +559,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldPackage**
-> DeleteWorldPackageResponse updateWorldPackage(packageId)
+> DeleteWorldPackageResponse updateWorldPackage(packageId, updateWorldPackageRequest)
 
 Rename a package or change its description.
 
@@ -563,9 +581,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsPackagesApi();
 final packageId = packageId_example; // String | 
+final updateWorldPackageRequest = UpdateWorldPackageRequest(); // UpdateWorldPackageRequest | 
 
 try {
-    final result = api_instance.updateWorldPackage(packageId);
+    final result = api_instance.updateWorldPackage(packageId, updateWorldPackageRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsPackagesApi->updateWorldPackage: $e\n');
@@ -577,6 +596,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **packageId** | **String**|  | 
+ **updateWorldPackageRequest** | **UpdateWorldPackageRequest**|  | [optional] 
 
 ### Return type
 
@@ -588,7 +608,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -13,6 +13,7 @@ part of openapi.api;
 class ListConnectionsItem {
   /// Returns a new [ListConnectionsItem] instance.
   ListConnectionsItem({
+    this.attachedToStore,
     @required this.id,
     @required this.platform,
     @required this.isActive,
@@ -21,6 +22,8 @@ class ListConnectionsItem {
     this.tokenExpiresAt,
     this.createdAt,
   });
+
+  bool attachedToStore;
 
   String id;
 
@@ -38,6 +41,7 @@ class ListConnectionsItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListConnectionsItem &&
+     other.attachedToStore == attachedToStore &&
      other.id == id &&
      other.platform == platform &&
      other.isActive == isActive &&
@@ -49,6 +53,7 @@ class ListConnectionsItem {
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
+    (attachedToStore == null ? 0 : attachedToStore.hashCode) +
     (id == null ? 0 : id.hashCode) +
     (platform == null ? 0 : platform.hashCode) +
     (isActive == null ? 0 : isActive.hashCode) +
@@ -58,10 +63,13 @@ class ListConnectionsItem {
     (createdAt == null ? 0 : createdAt.hashCode);
 
   @override
-  String toString() => 'ListConnectionsItem[id=$id, platform=$platform, isActive=$isActive, shopUrl=$shopUrl, lastSeenActive=$lastSeenActive, tokenExpiresAt=$tokenExpiresAt, createdAt=$createdAt]';
+  String toString() => 'ListConnectionsItem[attachedToStore=$attachedToStore, id=$id, platform=$platform, isActive=$isActive, shopUrl=$shopUrl, lastSeenActive=$lastSeenActive, tokenExpiresAt=$tokenExpiresAt, createdAt=$createdAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
+    if (attachedToStore != null) {
+      json[r'attachedToStore'] = attachedToStore;
+    }
       json[r'id'] = id;
       json[r'platform'] = platform;
       json[r'isActive'] = isActive;
@@ -87,6 +95,7 @@ class ListConnectionsItem {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return ListConnectionsItem(
+        attachedToStore: mapValueOfType<bool>(json, r'attachedToStore'),
         id: mapValueOfType<String>(json, r'id'),
         platform: mapValueOfType<String>(json, r'platform'),
         isActive: mapValueOfType<bool>(json, r'isActive'),

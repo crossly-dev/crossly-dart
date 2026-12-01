@@ -79,7 +79,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceDropTable**
-> CreateWorldExperienceDropTableResponse createWorldExperienceDropTable(experienceId)
+> CreateWorldExperienceDropTableResponse createWorldExperienceDropTable(experienceId, createWorldExperienceDropTableRequest)
 
 Declare a drop table for a paid random item: cosmetic or in-experience outcomes only. Crossly pre-simulates and hashes it.
 
@@ -95,9 +95,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsMoneyApi();
 final experienceId = experienceId_example; // String | 
+final createWorldExperienceDropTableRequest = CreateWorldExperienceDropTableRequest(); // CreateWorldExperienceDropTableRequest | 
 
 try {
-    final result = api_instance.createWorldExperienceDropTable(experienceId);
+    final result = api_instance.createWorldExperienceDropTable(experienceId, createWorldExperienceDropTableRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsMoneyApi->createWorldExperienceDropTable: $e\n');
@@ -109,6 +110,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createWorldExperienceDropTableRequest** | **CreateWorldExperienceDropTableRequest**|  | [optional] 
 
 ### Return type
 
@@ -120,13 +122,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceProduct**
-> WorldExperienceProductResponse createWorldExperienceProduct(experienceId)
+> WorldExperienceProductResponse createWorldExperienceProduct(experienceId, createWorldExperienceProductRequest)
 
 Create a product: price 50-100,000 cents (a private server may be free), optional per-country prices. Paid random items need an approved drop table and are never tradeable.
 
@@ -142,9 +144,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsMoneyApi();
 final experienceId = experienceId_example; // String | 
+final createWorldExperienceProductRequest = CreateWorldExperienceProductRequest(); // CreateWorldExperienceProductRequest | 
 
 try {
-    final result = api_instance.createWorldExperienceProduct(experienceId);
+    final result = api_instance.createWorldExperienceProduct(experienceId, createWorldExperienceProductRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsMoneyApi->createWorldExperienceProduct: $e\n');
@@ -156,6 +159,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createWorldExperienceProductRequest** | **CreateWorldExperienceProductRequest**|  | [optional] 
 
 ### Return type
 
@@ -167,7 +171,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -222,7 +226,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperiencePurchase**
-> CreateWorldExperiencePurchaseResponse createWorldExperiencePurchase(experienceId)
+> CreateWorldExperiencePurchaseResponse createWorldExperiencePurchase(experienceId, createWorldExperiencePurchaseRequest)
 
 Open a purchase sheet for a product (paid access, a pass…). Returns checkoutPath: the player pays only in the Crossly checkout.
 
@@ -238,9 +242,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsMoneyApi();
 final experienceId = experienceId_example; // String | 
+final createWorldExperiencePurchaseRequest = CreateWorldExperiencePurchaseRequest(); // CreateWorldExperiencePurchaseRequest | 
 
 try {
-    final result = api_instance.createWorldExperiencePurchase(experienceId);
+    final result = api_instance.createWorldExperiencePurchase(experienceId, createWorldExperiencePurchaseRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsMoneyApi->createWorldExperiencePurchase: $e\n');
@@ -252,6 +257,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createWorldExperiencePurchaseRequest** | **CreateWorldExperiencePurchaseRequest**|  | [optional] 
 
 ### Return type
 
@@ -263,7 +269,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -819,7 +825,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWorldEarningLedger**
-> ListWorldEarningLedgerResponse listWorldEarningLedger()
+> ListWorldEarningLedgerResponse listWorldEarningLedger(cursor, limit)
 
 Your creator ledger, newest first: every earning and reversal. Cursor-paged.
 
@@ -834,9 +840,11 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldsMoneyApi();
+final cursor = cursor_example; // String | 
+final limit = 8.14; // num | 
 
 try {
-    final result = api_instance.listWorldEarningLedger();
+    final result = api_instance.listWorldEarningLedger(cursor, limit);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsMoneyApi->listWorldEarningLedger: $e\n');
@@ -844,7 +852,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cursor** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 
@@ -999,7 +1011,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWorldExperienceReceipts**
-> ListWorldExperienceReceiptsResponse listWorldExperienceReceipts(experienceId)
+> ListWorldExperienceReceiptsResponse listWorldExperienceReceipts(experienceId, cursor, limit, since)
 
 Every purchase: orderId, sub, product, price, net, state (paid/delivered/granted/refunded/revoked). Cursor-paged; ?since=.
 
@@ -1015,9 +1027,12 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsMoneyApi();
 final experienceId = experienceId_example; // String | 
+final cursor = cursor_example; // String | 
+final limit = 8.14; // num | 
+final since = since_example; // String | 
 
 try {
-    final result = api_instance.listWorldExperienceReceipts(experienceId);
+    final result = api_instance.listWorldExperienceReceipts(experienceId, cursor, limit, since);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsMoneyApi->listWorldExperienceReceipts: $e\n');
@@ -1029,6 +1044,9 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **cursor** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
+ **since** | **String**|  | [optional] 
 
 ### Return type
 
@@ -1089,7 +1107,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceProduct**
-> WorldExperienceProductResponse updateWorldExperienceProduct(experienceId, productId)
+> WorldExperienceProductResponse updateWorldExperienceProduct(experienceId, productId, updateWorldExperienceProductRequest)
 
 Edit a product: name, description, icon, price, regional prices, hourly limit, on/off sale. Kind and place never change.
 
@@ -1106,9 +1124,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsMoneyApi();
 final experienceId = experienceId_example; // String | 
 final productId = productId_example; // String | 
+final updateWorldExperienceProductRequest = UpdateWorldExperienceProductRequest(); // UpdateWorldExperienceProductRequest | 
 
 try {
-    final result = api_instance.updateWorldExperienceProduct(experienceId, productId);
+    final result = api_instance.updateWorldExperienceProduct(experienceId, productId, updateWorldExperienceProductRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsMoneyApi->updateWorldExperienceProduct: $e\n');
@@ -1121,6 +1140,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **productId** | **String**|  | 
+ **updateWorldExperienceProductRequest** | **UpdateWorldExperienceProductRequest**|  | [optional] 
 
 ### Return type
 
@@ -1132,7 +1152,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

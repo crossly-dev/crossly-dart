@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**createCatalogMatchConfirm**](InventoryApi.md#createcatalogmatchconfirm) | **POST** /v1/catalog-matches/{id}/confirm | Confirm a catalog-match suggestion: links the item to the catalog product (sets its market_sku_id), so sold comps and market pricing apply to it.
 [**createCatalogMatchDismiss**](InventoryApi.md#createcatalogmatchdismiss) | **POST** /v1/catalog-matches/{id}/dismiss | Dismiss a catalog-match suggestion. That product is never suggested for this item again.
 [**createInventory**](InventoryApi.md#createinventory) | **POST** /v1/inventory | Create a new inventory item.
+[**createInventoryAdjust**](InventoryApi.md#createinventoryadjust) | **POST** /v1/inventory/{id}/adjust | Adjust stock with a reason.
 [**createInventoryBulkArchive**](InventoryApi.md#createinventorybulkarchive) | **POST** /v1/inventory/bulk-archive | Bulk archive inventory items (soft).
 [**createInventoryBulkDelete**](InventoryApi.md#createinventorybulkdelete) | **POST** /v1/inventory/bulk-delete | Bulk delete inventory items (delinks listings).
 [**createInventoryBulkLabel**](InventoryApi.md#createinventorybulklabel) | **POST** /v1/inventory/bulk-labels | Bulk add/remove labels on inventory items.
@@ -20,10 +21,18 @@ Method | HTTP request | Description
 [**createInventoryCatalogMatchRefresh**](InventoryApi.md#createinventorycatalogmatchrefresh) | **POST** /v1/inventory/{id}/catalog-matches/refresh | Run catalog matching for one item now. An identifier (UPC, style code, catalogue number) that resolves to exactly one product links it; otherwise likely products are returned as suggestions to confirm.
 [**createInventoryCsvExport**](InventoryApi.md#createinventorycsvexport) | **POST** /v1/inventory/csv/export | Export inventory as CSV. Round-trips back through csv/import.
 [**createInventoryCsvImport**](InventoryApi.md#createinventorycsvimport) | **POST** /v1/inventory/csv/import | Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.
+[**createInventoryHoldRelease**](InventoryApi.md#createinventoryholdrelease) | **POST** /v1/inventory/holds/{holdId}/release | Release an inventory hold.
+[**createInventoryLabelPrint**](InventoryApi.md#createinventorylabelprint) | **POST** /v1/inventory/labels/print | Print inventory labels: SKU / QR labels for items, or bin labels for locations.
 [**createInventoryLabelRename**](InventoryApi.md#createinventorylabelrename) | **POST** /v1/inventory/labels/rename | Rename a label across every inventory item.
 [**createInventoryMerge**](InventoryApi.md#createinventorymerge) | **POST** /v1/inventory/merge | Merge inventory items that are the same physical item into one (stock is not summed).
+[**createInventoryMove**](InventoryApi.md#createinventorymove) | **POST** /v1/inventory/move | Move inventory items to a location.
+[**createInventoryStockCountApply**](InventoryApi.md#createinventorystockcountapply) | **POST** /v1/inventory/stock-counts/{id}/apply | Apply a stock count as a recount.
 [**createInventoryUnitIdentifier**](InventoryApi.md#createinventoryunitidentifier) | **POST** /v1/inventory/{id}/units/identifiers | Record a serial, IMEI, or licence key against an inventory item.
-[**createInventoryUnitLookup**](InventoryApi.md#createinventoryunitlookup) | **POST** /v1/inventory/units/lookup | Find a unit by identifier.
+[**createInventoryUnitLookup**](InventoryApi.md#createinventoryunitlookup) | **POST** /v1/inventory/units/lookup | Find a unit by identifier, or by any scanned code.
+[**createLocation**](InventoryApi.md#createlocation) | **POST** /v1/locations | Create an inventory location.
+[**createRestockOrder**](InventoryApi.md#createrestockorder) | **POST** /v1/restock-orders | Create a restock purchase order.
+[**createRestockOrderPayWithFunding**](InventoryApi.md#createrestockorderpaywithfunding) | **POST** /v1/restock-orders/{id}/pay-with-funding | Pay a restock purchase order with Crossly Funding.
+[**createRestockOrderReceive**](InventoryApi.md#createrestockorderreceive) | **POST** /v1/restock-orders/{id}/receive | Receive units of a restock purchase order into stock.
 [**createSpatialPropertyDeedLease**](InventoryApi.md#createspatialpropertydeedlease) | **POST** /v1/spatial/property/deeds/{id}/lease | Offer your plot for lease.
 [**createSpatialPropertyDeedList**](InventoryApi.md#createspatialpropertydeedlist) | **POST** /v1/spatial/property/deeds/{id}/list | List your plot for resale.
 [**createSpatialPropertyDeedMaintenance**](InventoryApi.md#createspatialpropertydeedmaintenance) | **POST** /v1/spatial/property/deeds/{id}/maintenance | Pay a plot's maintenance forward.
@@ -39,8 +48,9 @@ Method | HTTP request | Description
 [**createSpatialStreetRequest**](InventoryApi.md#createspatialstreetrequest) | **POST** /v1/spatial/streets/requests | Ask to found a street.
 [**createSpatialStreetRequestFound**](InventoryApi.md#createspatialstreetrequestfound) | **POST** /v1/spatial/streets/requests/{id}/found | Found an approved street, in CBX.
 [**deleteInventory**](InventoryApi.md#deleteinventory) | **DELETE** /v1/inventory/{id} | Soft-archive an inventory item.
+[**deleteLocation**](InventoryApi.md#deletelocation) | **DELETE** /v1/locations/{id} | Archive an inventory location.
+[**deleteRestockOrder**](InventoryApi.md#deleterestockorder) | **DELETE** /v1/restock-orders/{id} | Delete a draft restock purchase order.
 [**deleteSpatialStreetPlot**](InventoryApi.md#deletespatialstreetplot) | **DELETE** /v1/spatial/streets/{slug}/plot | Take your shop off a street.
-[**getAnalyticInventory**](InventoryApi.md#getanalyticinventory) | **GET** /v1/analytics/inventory | Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
 [**getGameEventSummary**](InventoryApi.md#getgameeventsummary) | **GET** /v1/games/events/{eventId}/summary | The results of one of your metaverse events (a Branding event of type scavenger_hunt or pack_break): for a hunt -- status, place, coins and clues, players, finishers, winners (place, masked name, when) and the rewards paid or failed per kind; for a pack break -- status, whether it is live on the stage, spots, spots sold and hits revealed. 404 for an event that is not a World event of yours.
 [**getGameHuntBuild**](InventoryApi.md#getgamehuntbuild) | **GET** /v1/games/hunts/{id}/build | One of your scavenger hunts as the in-world builder sees it: place, rules (days, time limit, hints, winners, ordered), rewards, the build document (coins and clue signs with positions), what still blocks publishing, and buildLink -- the Worlds app link that opens the builder. Read-only: coins are placed in the World.
 [**getGameLeaderboard**](InventoryApi.md#getgameleaderboard) | **GET** /v1/games/leaderboards | Game leaderboards: for each of Price Guess (wins, then points), scavenger hunts (finished) and speed trades (won), the top ten this week (Monday 00:00 UTC on) under week and of all time under all -- rank, name, named, value and, for Price Guess, score. A name appears only for somebody who chose to be seen by name in Crossly World; everyone else is \"A player\" in their place.
@@ -50,15 +60,22 @@ Method | HTTP request | Description
 [**getInventoryAging**](InventoryApi.md#getinventoryaging) | **GET** /v1/inventory/aging | Unsold stock by days since first listed (unlisted, 0-7, 7-30, 30-90, 90+), each bucket with items, units, known cost (items without a cost counted separately) and listed value.
 [**getInventoryCatalogMatch**](InventoryApi.md#getinventorycatalogmatch) | **GET** /v1/inventory/{id}/catalog-matches | One inventory item's catalog binding (if confirmed) and its pending match suggestions.
 [**getInventoryFacet**](InventoryApi.md#getinventoryfacet) | **GET** /v1/inventory/facets | Distinct brands + categories across this user's inventory.
+[**getInventoryKit**](InventoryApi.md#getinventorykit) | **GET** /v1/inventory/{id}/kit | Get an inventory kit's contents.
 [**getInventoryLabel**](InventoryApi.md#getinventorylabel) | **GET** /v1/inventory/labels | List every distinct label across this user's inventory.
+[**getInventoryLabelPrintSetting**](InventoryApi.md#getinventorylabelprintsetting) | **GET** /v1/inventory/labels/print-settings | The store's default label template and fields, and every template.
 [**getInventoryLabelStat**](InventoryApi.md#getinventorylabelstat) | **GET** /v1/inventory/labels/stats | List distinct labels with usage counts + colors.
 [**getInventorySellThrough**](InventoryApi.md#getinventorysellthrough) | **GET** /v1/inventory/sell-through | Cohort sell-through: of the items first listed in the window (default 30-60 days ago), the share sold within 30 days of listing, with n, immature items left out, and the change vs the previous window in percentage points (pp).
 [**getInventorySkuExist**](InventoryApi.md#getinventoryskuexist) | **GET** /v1/inventory/sku-exists | Check whether a SKU is already in use on this user's inventory.
+[**getInventoryStale**](InventoryApi.md#getinventorystale) | **GET** /v1/inventory/stale | Stale listings: active listings live at least `days` (60, 90 default, or 180) since they first went live, oldest first, each with days listed, likes and known shelf cost in cents (null when unknown); the page carries the cost tied up in the whole set and how many have no known cost.
+[**getInventoryStockCount**](InventoryApi.md#getinventorystockcount) | **GET** /v1/inventory/stock-counts/{id} | Get a stock count with its lines.
+[**getInventoryStockCountVariance**](InventoryApi.md#getinventorystockcountvariance) | **GET** /v1/inventory/stock-counts/{id}/variance | Get what a stock count found against the books.
 [**getInventoryValueHistory**](InventoryApi.md#getinventoryvaluehistory) | **GET** /v1/inventory/value-history | Cost and listed value of unsold stock over time, oldest first (one point per nightly snapshot).
+[**getLocationContent**](InventoryApi.md#getlocationcontent) | **GET** /v1/locations/{id}/contents | Get what is stored in one inventory location.
 [**getMainStage**](InventoryApi.md#getmainstage) | **GET** /v1/main-stage | The Crossly World Main Stage right now: the live show (title, kind, host lineup), the stream on its big screen while a lineup host is on air, how many people are there (it holds 64 per copy and opens copies as it fills) and what is on next.
 [**getPetMine**](InventoryApi.md#getpetmine) | **GET** /v1/pets/mine | Your Crossly World pets: every kind (cat, dog, slab bot) with whether you own it, when it was earned and the ways to earn it (a quest or a reputation level -- pets are never sold), plus the pet walking beside you and the one greeting visitors at your shop door.
 [**getReputation**](InventoryApi.md#getreputation) | **GET** /v1/reputation/{profile} | Somebody's public reputation levels by their storefront handle: the level on each track and their nameplate badge. 404 for an unknown handle.
 [**getReputationMine**](InventoryApi.md#getreputationmine) | **GET** /v1/reputation/mine | Your Crossly World reputation: four tracks (trader, collector, seller, host) with points, level, what each level has unlocked and the next unlock, and how the points were earned (recency-weighted; a lost dispute or a failed authentication costs points). Earned from real activity only; nothing buys a level.
+[**getRestockOrder**](InventoryApi.md#getrestockorder) | **GET** /v1/restock-orders/{id} | Get a restock purchase order with its lines and receipts.
 [**getSpatialAddress**](InventoryApi.md#getspatialaddress) | **GET** /v1/spatial/address/{street}/{number} | The shop at an address.
 [**getSpatialAuctionPublic**](InventoryApi.md#getspatialauctionpublic) | **GET** /v1/spatial/auction/public/{slug} | A shared saleroom, opened by its public share handle.
 [**getSpatialAuctionRoom**](InventoryApi.md#getspatialauctionroom) | **GET** /v1/spatial/auction/rooms/{sceneId} | What the rostrum says in this room, right now.
@@ -87,11 +104,18 @@ Method | HTTP request | Description
 [**listHomeOfTheWeek**](InventoryApi.md#listhomeoftheweek) | **GET** /v1/homes/of-the-week | Home of the week: open homes by how many different people signed their guestbook in the last 7 days, most first.
 [**listInventory**](InventoryApi.md#listinventory) | **GET** /v1/inventory | List inventory items.
 [**listInventoryActivity**](InventoryApi.md#listinventoryactivity) | **GET** /v1/inventory/{id}/activity | Activity log for an inventory item (created/sold/edited/etc.).
+[**listInventoryAdjustments**](InventoryApi.md#listinventoryadjustments) | **GET** /v1/inventory/adjustments | List stock adjustments (the adjustments ledger).
+[**listInventoryHoldIssues**](InventoryApi.md#listinventoryholdissues) | **GET** /v1/inventory/holds/issues | List the stock problems the holds ledger finds.
+[**listInventoryHolds**](InventoryApi.md#listinventoryholds) | **GET** /v1/inventory/{id}/holds | List the holds on an inventory item.
 [**listInventoryIds**](InventoryApi.md#listinventoryids) | **GET** /v1/inventory/ids | Filter inventory → return matching id list.
+[**listInventoryReorder**](InventoryApi.md#listinventoryreorder) | **GET** /v1/inventory/reorder | List items due a restock (at or below their reorder point).
+[**listInventoryStockCounts**](InventoryApi.md#listinventorystockcounts) | **GET** /v1/inventory/stock-counts | List stock counts.
 [**listInventoryUnits**](InventoryApi.md#listinventoryunits) | **GET** /v1/inventory/{id}/units | List the individually identified units of an inventory item.
 [**listJobAppraisals**](InventoryApi.md#listjobappraisals) | **GET** /v1/jobs/appraisals | Open price checks appraisers can answer (Collector level 3+ holding 3+ pieces in the category), newest first, optionally one market category. Each has its bounty; meta.payOn says whether bounties are paid yet.
 [**listJobShifts**](InventoryApi.md#listjobshifts) | **GET** /v1/jobs/shifts | Open shifts on the Crossly World Jobs board, soonest first: shop staff shifts in boutiques and grading-desk helper shifts, each with its window, place and pay. meta.payOn says whether Crossly is paying jobs yet.
+[**listLocations**](InventoryApi.md#listlocations) | **GET** /v1/locations | List the store's inventory locations (warehouses, zones, shelves, bins).
 [**listMainStageEvents**](InventoryApi.md#listmainstageevents) | **GET** /v1/main-stage/events | Live and upcoming Main Stage events, soonest first: brand launches, creator meetups, talks, live sales and festival shows, each with its window and host lineup.
+[**listRestockOrders**](InventoryApi.md#listrestockorders) | **GET** /v1/restock-orders | List restock purchase orders.
 [**listSpatialAuctionRoomLots**](InventoryApi.md#listspatialauctionroomlots) | **GET** /v1/spatial/auction/rooms/{sceneId}/lots | The catalogue: every lot in the session this room is hosting.
 [**listSpatialAuctionRooms**](InventoryApi.md#listspatialauctionrooms) | **GET** /v1/spatial/auction/rooms | Rooms of yours that are hosting an auction.
 [**listSpatialDeedListings**](InventoryApi.md#listspatialdeedlistings) | **GET** /v1/spatial/deeds/listings | Plots for resale.
@@ -105,12 +129,19 @@ Method | HTTP request | Description
 [**listSpatialScenes**](InventoryApi.md#listspatialscenes) | **GET** /v1/spatial/scenes | The rooms this account has.
 [**listSpatialShopAddresses**](InventoryApi.md#listspatialshopaddresses) | **GET** /v1/spatial/shop/addresses | Your shop's addresses.
 [**listSpatialStaffing**](InventoryApi.md#listspatialstaffing) | **GET** /v1/spatial/staffing | Shops you work in.
-[**listSpatialStreetMine**](InventoryApi.md#listspatialstreetmine) | **GET** /v1/spatial/streets/mine | Your streets.
+[**listSpatialStreetMine**](InventoryApi.md#listspatialstreetmine) | **GET** /v1/spatial/streets/mine | Streets your store holds.
 [**listSpatialStreets**](InventoryApi.md#listspatialstreets) | **GET** /v1/spatial/streets | Every street in the world.
 [**listWorldBlocks**](InventoryApi.md#listworldblocks) | **GET** /v1/world/blocks | The people you blocked in Crossly World, as you saw them (label, never the account behind a pseudonym), oldest first. Blocks are made in a room, on the person.
 [**listWorldItemSearch**](InventoryApi.md#listworlditemsearch) | **GET** /v1/world/items/search | Find an item on a shelf anywhere in Crossly World: what public rooms have for sale now, by title or catalogue name (q, 2+ characters). Each hit names the room (roomSlug) and the item (itemId); /c/<roomSlug>?item=<itemId> opens it there.
 [**listWorldRoomWants**](InventoryApi.md#listworldroomwants) | **GET** /v1/world/rooms/{sceneId}/wants | Items your room shows but does not sell that visitors said they would buy (\"I'd buy this\"), most wanted first: itemId and how many people.
+[**searchInventoryUnits**](InventoryApi.md#searchinventoryunits) | **GET** /v1/inventory/units | Search the identified units of your store (serials, IMEIs) across every item.
 [**updateInventory**](InventoryApi.md#updateinventory) | **PATCH** /v1/inventory/{id} | Update an inventory item (partial).
+[**updateInventoryAssignee**](InventoryApi.md#updateinventoryassignee) | **PATCH** /v1/inventory/assignee | Assign many inventory items to a teammate, round robin across several, or unassign them (null).
+[**updateInventoryAssigneeById**](InventoryApi.md#updateinventoryassigneebyid) | **PATCH** /v1/inventory/{id}/assignee | Assign one inventory item to a teammate, or unassign it (null).
+[**updateInventoryKit**](InventoryApi.md#updateinventorykit) | **PUT** /v1/inventory/{id}/kit | Set an inventory kit's contents.
+[**updateInventoryLabelPrintSetting**](InventoryApi.md#updateinventorylabelprintsetting) | **PUT** /v1/inventory/labels/print-settings | Set the store's default label template and fields.
+[**updateLocation**](InventoryApi.md#updatelocation) | **PATCH** /v1/locations/{id} | Change an inventory location.
+[**updateRestockOrder**](InventoryApi.md#updaterestockorder) | **PATCH** /v1/restock-orders/{id} | Update a restock purchase order, send it or close it.
 [**updateSpatialEmployeeConfig**](InventoryApi.md#updatespatialemployeeconfig) | **PUT** /v1/spatial/employee/config | Create or replace the shop employee in one of your rooms.
 [**updateSpatialShopStaffWage**](InventoryApi.md#updatespatialshopstaffwage) | **PUT** /v1/spatial/shop/staff/{grantId}/wage | Set a staff member's weekly wage.
 
@@ -210,7 +241,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createInventory**
-> CreateInventoryResponse createInventory()
+> CreateInventoryResponse createInventory(createInventoryRequest)
 
 Create a new inventory item.
 
@@ -225,9 +256,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = InventoryApi();
+final createInventoryRequest = CreateInventoryRequest(); // CreateInventoryRequest | 
 
 try {
-    final result = api_instance.createInventory();
+    final result = api_instance.createInventory(createInventoryRequest);
     print(result);
 } catch (e) {
     print('Exception when calling InventoryApi->createInventory: $e\n');
@@ -235,7 +267,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryRequest** | **CreateInventoryRequest**|  | 
 
 ### Return type
 
@@ -247,13 +282,64 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createInventoryAdjust**
+> CreateInventoryAdjustResponse createInventoryAdjust(id, createInventoryAdjustRequest)
+
+Adjust stock with a reason.
+
+Send `delta` (signed) or `setTo`, and a `reason`: received, recount, damaged, lost, found, written_off, returned, transfer or correction. `note` is kept on the ledger row. `unitIds` (damaged / lost / written_off only) marks those identified units written off; with no delta it removes one per unit. Returns the ledger row (`adjustment`), the new counters and, when the marketplaces were updated, `cascade`. 400 `stock_adjustment_direction` when the reason runs the other way, `stock_adjustment_insufficient` when removing more than is available, `stock_adjustment_noop` for no change, `stock_adjustment_units_invalid` for units that are not on the shelf for this item.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final id = id_example; // String | 
+final createInventoryAdjustRequest = CreateInventoryAdjustRequest(); // CreateInventoryAdjustRequest | 
+
+try {
+    final result = api_instance.createInventoryAdjust(id, createInventoryAdjustRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->createInventoryAdjust: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **createInventoryAdjustRequest** | **CreateInventoryAdjustRequest**|  | 
+
+### Return type
+
+**CreateInventoryAdjustResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createInventoryBulkArchive**
-> CreateInventoryBulkArchiveResponse createInventoryBulkArchive()
+> CreateInventoryBulkArchiveResponse createInventoryBulkArchive(createSaleBulkDeleteRequest)
 
 Bulk archive inventory items (soft).
 
@@ -268,9 +354,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = InventoryApi();
+final createSaleBulkDeleteRequest = CreateSaleBulkDeleteRequest(); // CreateSaleBulkDeleteRequest | 
 
 try {
-    final result = api_instance.createInventoryBulkArchive();
+    final result = api_instance.createInventoryBulkArchive(createSaleBulkDeleteRequest);
     print(result);
 } catch (e) {
     print('Exception when calling InventoryApi->createInventoryBulkArchive: $e\n');
@@ -278,7 +365,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSaleBulkDeleteRequest** | **CreateSaleBulkDeleteRequest**|  | 
 
 ### Return type
 
@@ -290,13 +380,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createInventoryBulkDelete**
-> CreateInventoryBulkDeleteResponse createInventoryBulkDelete()
+> CreateInventoryBulkDeleteResponse createInventoryBulkDelete(createInventoryBulkDeleteRequest)
 
 Bulk delete inventory items (delinks listings).
 
@@ -311,9 +401,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = InventoryApi();
+final createInventoryBulkDeleteRequest = CreateInventoryBulkDeleteRequest(); // CreateInventoryBulkDeleteRequest | 
 
 try {
-    final result = api_instance.createInventoryBulkDelete();
+    final result = api_instance.createInventoryBulkDelete(createInventoryBulkDeleteRequest);
     print(result);
 } catch (e) {
     print('Exception when calling InventoryApi->createInventoryBulkDelete: $e\n');
@@ -321,7 +412,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryBulkDeleteRequest** | **CreateInventoryBulkDeleteRequest**|  | 
 
 ### Return type
 
@@ -333,13 +427,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createInventoryBulkLabel**
-> CreateListingBulkUpdateResponse createInventoryBulkLabel()
+> CreateInventoryBulkLabelResponse createInventoryBulkLabel(createInventoryBulkLabelRequest)
 
 Bulk add/remove labels on inventory items.
 
@@ -354,9 +448,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = InventoryApi();
+final createInventoryBulkLabelRequest = CreateInventoryBulkLabelRequest(); // CreateInventoryBulkLabelRequest | 
 
 try {
-    final result = api_instance.createInventoryBulkLabel();
+    final result = api_instance.createInventoryBulkLabel(createInventoryBulkLabelRequest);
     print(result);
 } catch (e) {
     print('Exception when calling InventoryApi->createInventoryBulkLabel: $e\n');
@@ -364,11 +459,14 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryBulkLabelRequest** | **CreateInventoryBulkLabelRequest**|  | 
 
 ### Return type
 
-**CreateListingBulkUpdateResponse**
+**CreateInventoryBulkLabelResponse**
 
 ### Authorization
 
@@ -376,7 +474,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -427,7 +525,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createInventoryBulkRestore**
-> CreateInventoryBulkRestoreResponse createInventoryBulkRestore()
+> CreateInventoryBulkRestoreResponse createInventoryBulkRestore(createSaleBulkDeleteRequest)
 
 Restore archived inventory items (status returns to active, or sold_out when no stock).
 
@@ -442,9 +540,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = InventoryApi();
+final createSaleBulkDeleteRequest = CreateSaleBulkDeleteRequest(); // CreateSaleBulkDeleteRequest | 
 
 try {
-    final result = api_instance.createInventoryBulkRestore();
+    final result = api_instance.createInventoryBulkRestore(createSaleBulkDeleteRequest);
     print(result);
 } catch (e) {
     print('Exception when calling InventoryApi->createInventoryBulkRestore: $e\n');
@@ -452,7 +551,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSaleBulkDeleteRequest** | **CreateSaleBulkDeleteRequest**|  | 
 
 ### Return type
 
@@ -464,7 +566,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -517,7 +619,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createInventoryCsvExport**
-> String createInventoryCsvExport()
+> String createInventoryCsvExport(createInventoryCsvExportRequest)
 
 Export inventory as CSV. Round-trips back through csv/import.
 
@@ -532,9 +634,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = InventoryApi();
+final createInventoryCsvExportRequest = CreateInventoryCsvExportRequest(); // CreateInventoryCsvExportRequest | 
 
 try {
-    final result = api_instance.createInventoryCsvExport();
+    final result = api_instance.createInventoryCsvExport(createInventoryCsvExportRequest);
     print(result);
 } catch (e) {
     print('Exception when calling InventoryApi->createInventoryCsvExport: $e\n');
@@ -542,7 +645,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryCsvExportRequest** | **CreateInventoryCsvExportRequest**|  | [optional] 
 
 ### Return type
 
@@ -554,13 +660,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Content-Type**: application/json
+ - **Accept**: text/csv, application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createInventoryCsvImport**
-> CreateInventoryCsvImportResponse createInventoryCsvImport()
+> CreateInventoryCsvImportResponse createInventoryCsvImport(createInventoryCsvImportRequest)
 
 Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.
 
@@ -575,9 +681,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = InventoryApi();
+final createInventoryCsvImportRequest = CreateInventoryCsvImportRequest(); // CreateInventoryCsvImportRequest | 
 
 try {
-    final result = api_instance.createInventoryCsvImport();
+    final result = api_instance.createInventoryCsvImport(createInventoryCsvImportRequest);
     print(result);
 } catch (e) {
     print('Exception when calling InventoryApi->createInventoryCsvImport: $e\n');
@@ -585,7 +692,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryCsvImportRequest** | **CreateInventoryCsvImportRequest**|  | 
 
 ### Return type
 
@@ -597,13 +707,113 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createInventoryHoldRelease**
+> CreateInventoryHoldReleaseResponse createInventoryHoldRelease(holdId, createInventoryHoldReleaseRequest)
+
+Release an inventory hold.
+
+Ends a hold now and puts its units back on sale. 404 for a hold that is not yours; 409 `hold_already_released` for one that already ended (released, converted to an order or expired).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final holdId = holdId_example; // String | 
+final createInventoryHoldReleaseRequest = CreateInventoryHoldReleaseRequest(); // CreateInventoryHoldReleaseRequest | 
+
+try {
+    final result = api_instance.createInventoryHoldRelease(holdId, createInventoryHoldReleaseRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->createInventoryHoldRelease: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **holdId** | **String**|  | 
+ **createInventoryHoldReleaseRequest** | **CreateInventoryHoldReleaseRequest**|  | [optional] 
+
+### Return type
+
+**CreateInventoryHoldReleaseResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createInventoryLabelPrint**
+> CreateInventoryLabelPrintResponse createInventoryLabelPrint(createInventoryLabelPrintRequest)
+
+Print inventory labels: SKU / QR labels for items, or bin labels for locations.
+
+Send `itemIds` OR `locationIds` (up to 500), optionally `template`, `fields` and `copies` (1-10); a missing template or field list is the store's default. Every label carries a QR of the item's (or location's) Crossly page, and a Code 128 barcode of its SKU (location code) where the template has one. Sent to your print station (the Crossly desktop app includes one) when it is online and prints the size: `{ mode: \"agent\", jobId, pdfUrl }`; otherwise, or with `pdfOnly`, `{ mode: \"pdf\", url, reason }`, a signed PDF link valid 10 minutes. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`. 404 when an id is not yours.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final createInventoryLabelPrintRequest = CreateInventoryLabelPrintRequest(); // CreateInventoryLabelPrintRequest | 
+
+try {
+    final result = api_instance.createInventoryLabelPrint(createInventoryLabelPrintRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->createInventoryLabelPrint: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryLabelPrintRequest** | **CreateInventoryLabelPrintRequest**|  | [optional] 
+
+### Return type
+
+**CreateInventoryLabelPrintResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createInventoryLabelRename**
-> UpdatedResponse createInventoryLabelRename()
+> UpdatedResponse createInventoryLabelRename(createListingTagRenameRequest)
 
 Rename a label across every inventory item.
 
@@ -618,9 +828,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = InventoryApi();
+final createListingTagRenameRequest = CreateListingTagRenameRequest(); // CreateListingTagRenameRequest | 
 
 try {
-    final result = api_instance.createInventoryLabelRename();
+    final result = api_instance.createInventoryLabelRename(createListingTagRenameRequest);
     print(result);
 } catch (e) {
     print('Exception when calling InventoryApi->createInventoryLabelRename: $e\n');
@@ -628,7 +839,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingTagRenameRequest** | **CreateListingTagRenameRequest**|  | 
 
 ### Return type
 
@@ -640,13 +854,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createInventoryMerge**
-> CreateInventoryMergeResponse createInventoryMerge()
+> CreateInventoryMergeResponse createInventoryMerge(createInventoryMergeRequest)
 
 Merge inventory items that are the same physical item into one (stock is not summed).
 
@@ -661,9 +875,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = InventoryApi();
+final createInventoryMergeRequest = CreateInventoryMergeRequest(); // CreateInventoryMergeRequest | 
 
 try {
-    final result = api_instance.createInventoryMerge();
+    final result = api_instance.createInventoryMerge(createInventoryMergeRequest);
     print(result);
 } catch (e) {
     print('Exception when calling InventoryApi->createInventoryMerge: $e\n');
@@ -671,7 +886,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryMergeRequest** | **CreateInventoryMergeRequest**|  | 
 
 ### Return type
 
@@ -683,13 +901,113 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createInventoryMove**
+> CreateInventoryMoveResponse createInventoryMove(createInventoryMoveRequest)
+
+Move inventory items to a location.
+
+Sets each item's location and its storage bin to the location's code; identified units that sat with the item move too. `unitIds` places single units (copies kept in another bin). `locationId: null` clears the location. Ids that are not yours come back in `skipped`. At most 500 of each.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final createInventoryMoveRequest = CreateInventoryMoveRequest(); // CreateInventoryMoveRequest | 
+
+try {
+    final result = api_instance.createInventoryMove(createInventoryMoveRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->createInventoryMove: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryMoveRequest** | **CreateInventoryMoveRequest**|  | 
+
+### Return type
+
+**CreateInventoryMoveResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createInventoryStockCountApply**
+> CreateInventoryStockCountApplyResponse createInventoryStockCountApply(id, createInventoryStockCountApplyRequest)
+
+Apply a stock count as a recount.
+
+Moves each counted item by counted minus expected and closes the count (`applied`). `summary` says how many items moved, units added and removed, and units marked lost. 404 for a count that is not yours; 409 `stock_count_closed` for one already applied or cancelled.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final id = id_example; // String | 
+final createInventoryStockCountApplyRequest = CreateInventoryStockCountApplyRequest(); // CreateInventoryStockCountApplyRequest | 
+
+try {
+    final result = api_instance.createInventoryStockCountApply(id, createInventoryStockCountApplyRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->createInventoryStockCountApply: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **createInventoryStockCountApplyRequest** | **CreateInventoryStockCountApplyRequest**|  | [optional] 
+
+### Return type
+
+**CreateInventoryStockCountApplyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createInventoryUnitIdentifier**
-> CreateInventoryUnitIdentifierResponse createInventoryUnitIdentifier(id)
+> CreateInventoryUnitIdentifierResponse createInventoryUnitIdentifier(id, createInventoryUnitIdentifierRequest)
 
 Record a serial, IMEI, or licence key against an inventory item.
 
@@ -707,9 +1025,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = InventoryApi();
 final id = id_example; // String | 
+final createInventoryUnitIdentifierRequest = CreateInventoryUnitIdentifierRequest(); // CreateInventoryUnitIdentifierRequest | 
 
 try {
-    final result = api_instance.createInventoryUnitIdentifier(id);
+    final result = api_instance.createInventoryUnitIdentifier(id, createInventoryUnitIdentifierRequest);
     print(result);
 } catch (e) {
     print('Exception when calling InventoryApi->createInventoryUnitIdentifier: $e\n');
@@ -721,6 +1040,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createInventoryUnitIdentifierRequest** | **CreateInventoryUnitIdentifierRequest**|  | 
 
 ### Return type
 
@@ -732,17 +1052,17 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createInventoryUnitLookup**
-> CreateInventoryUnitLookupResponse createInventoryUnitLookup()
+> CreateInventoryUnitLookupResponse createInventoryUnitLookup(createInventoryUnitLookupRequest)
 
-Find a unit by identifier.
+Find a unit by identifier, or by any scanned code.
 
-\"Have I ever seen this serial?\" — for when something arrives back and nobody knows which order it belongs to. Scoped to the caller, so it can never be used to probe another seller's stock.
+\"Have I ever seen this serial?\" — for when something arrives back and nobody knows which order it belongs to. Scoped to the caller, so it can never be used to probe another seller's stock. Send { namespace, value } for one namespace, or { code } with whatever a scanner read: a product passport code or passport URL, else an identifier in any namespace; the code form answers with the unit's status, order, serial and passport code.
 
 ### Example
 ```dart
@@ -755,9 +1075,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = InventoryApi();
+final createInventoryUnitLookupRequest = CreateInventoryUnitLookupRequest(); // CreateInventoryUnitLookupRequest | 
 
 try {
-    final result = api_instance.createInventoryUnitLookup();
+    final result = api_instance.createInventoryUnitLookup(createInventoryUnitLookupRequest);
     print(result);
 } catch (e) {
     print('Exception when calling InventoryApi->createInventoryUnitLookup: $e\n');
@@ -765,7 +1086,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryUnitLookupRequest** | **CreateInventoryUnitLookupRequest**|  | 
 
 ### Return type
 
@@ -777,7 +1101,207 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createLocation**
+> LocationResponse createLocation(createLocationRequest)
+
+Create an inventory location.
+
+`code` is what is printed on the shelf (A-3), unique among its live siblings (409 `location_code_taken`). `parentId` nests it (null = a root); `kind` defaults to one level below its parent (warehouse › zone › shelf › bin). `capacity` = units it holds at most. Trees nest at most 6 deep.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final createLocationRequest = CreateLocationRequest(); // CreateLocationRequest | 
+
+try {
+    final result = api_instance.createLocation(createLocationRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->createLocation: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createLocationRequest** | **CreateLocationRequest**|  | 
+
+### Return type
+
+**LocationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createRestockOrder**
+> CreateRestockOrderResponse createRestockOrder(createRestockOrderRequest)
+
+Create a restock purchase order.
+
+A supplier, `lines` (each an existing `inventoryItemId` or a `newItem` { title, sku }, with `qty` and `unitCostCents`), optional `shippingCents` (split over the lines by value into the landed cost), `reference`, `expectedAt` and `note`. `status: ordered` creates it already sent; default `draft`.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final createRestockOrderRequest = CreateRestockOrderRequest(); // CreateRestockOrderRequest | 
+
+try {
+    final result = api_instance.createRestockOrder(createRestockOrderRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->createRestockOrder: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createRestockOrderRequest** | **CreateRestockOrderRequest**|  | 
+
+### Return type
+
+**CreateRestockOrderResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createRestockOrderPayWithFunding**
+> CreateRestockOrderPayWithFundingResponse createRestockOrderPayWithFunding(id, createRestockOrderPayWithFundingRequest)
+
+Pay a restock purchase order with Crossly Funding.
+
+Draws the order total on the Crossly Funding line at `acceptedAprBps` (the APR from POST /v1/funding/draws/quote; a rate that moved is a 409). A supplier with a Crossly account is paid through the spend controls as an approved supplier (the draw may wait for approval: see `draw.stage`); any other supplier needs `invoiceRef` or `invoiceUrl`. One draw per order (409 `restock_order_already_paid`).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final id = id_example; // String | 
+final createRestockOrderPayWithFundingRequest = CreateRestockOrderPayWithFundingRequest(); // CreateRestockOrderPayWithFundingRequest | 
+
+try {
+    final result = api_instance.createRestockOrderPayWithFunding(id, createRestockOrderPayWithFundingRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->createRestockOrderPayWithFunding: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **createRestockOrderPayWithFundingRequest** | **CreateRestockOrderPayWithFundingRequest**|  | 
+
+### Return type
+
+**CreateRestockOrderPayWithFundingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createRestockOrderReceive**
+> CreateRestockOrderReceiveResponse createRestockOrderReceive(id, createRestockOrderReceiveRequest)
+
+Receive units of a restock purchase order into stock.
+
+`lines: [{ lineId, qty }]`, never more than a line still has due (400 `restock_order_receive_invalid`). Units come into Available, a new-item line creates its item, each item's cost moves to the weighted average with the landed unit cost, and the receipt posts to Books as an Inventory purchases expense (`booksPosted`). The order is `received` once nothing is due.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final id = id_example; // String | 
+final createRestockOrderReceiveRequest = CreateRestockOrderReceiveRequest(); // CreateRestockOrderReceiveRequest | 
+
+try {
+    final result = api_instance.createRestockOrderReceive(id, createRestockOrderReceiveRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->createRestockOrderReceive: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **createRestockOrderReceiveRequest** | **CreateRestockOrderReceiveRequest**|  | 
+
+### Return type
+
+**CreateRestockOrderReceiveResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1513,6 +2037,104 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **deleteLocation**
+> LocationResponse deleteLocation(id)
+
+Archive an inventory location.
+
+Hides it from pickers; its history stays. 409 `location_not_empty` while items, units or live child locations are in it: move them first.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+
+try {
+    final result = api_instance.deleteLocation(id);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->deleteLocation: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**LocationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **deleteRestockOrder**
+> DeleteWorldOutfitResponse deleteRestockOrder(id)
+
+Delete a draft restock purchase order.
+
+A sent order is closed instead (409 `restock_order_locked`).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final id = id_example; // String | 
+
+try {
+    final result = api_instance.deleteRestockOrder(id);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->deleteRestockOrder: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**DeleteWorldOutfitResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **deleteSpatialStreetPlot**
 > CreateWorldCrewLeaveResponse deleteSpatialStreetPlot(slug)
 
@@ -1550,75 +2172,6 @@ Name | Type | Description  | Notes
 ### Return type
 
 **CreateWorldCrewLeaveResponse**
-
-### Authorization
-
-[PersonalAccessToken](../README.md#PersonalAccessToken)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-# **getAnalyticInventory**
-> GetAnalyticInventoryResponse getAnalyticInventory(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, maturity)
-
-Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
-
-### Example
-```dart
-import 'package:crossly/api.dart';
-// TODO Configure HTTP Bearer authorization: PersonalAccessToken
-// Case 1. Use String Token
-//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
-// Case 2. Use Function which generate token.
-// String yourTokenGeneratorFunction() { ... }
-//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
-
-final api_instance = InventoryApi();
-final range = range_example; // String | Reporting window. Default 30d. custom needs from and to.
-final from = from_example; // String | YYYY-MM-DD, inclusive, in tz. Only with range=custom.
-final to = to_example; // String | YYYY-MM-DD, inclusive, in tz. Only with range=custom.
-final compare = compare_example; // String | Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo).
-final cmpFrom = cmpFrom_example; // String | YYYY-MM-DD. Only with compare=custom.
-final cmpTo = cmpTo_example; // String | YYYY-MM-DD. Only with compare=custom.
-final labels = labels_example; // String | Comma-separated inventory labels (any of them).
-final platforms = platforms_example; // String | Comma-separated platform ids.
-final category = category_example; // String | Canonical main-category key.
-final brand = brand_example; // String | Brand name.
-final tz = tz_example; // String | IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
-final maturity = 56; // int | Days an item has to sell within to count as sold in the cohort. Default 30.
-
-try {
-    final result = api_instance.getAnalyticInventory(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, maturity);
-    print(result);
-} catch (e) {
-    print('Exception when calling InventoryApi->getAnalyticInventory: $e\n');
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **range** | **String**| Reporting window. Default 30d. custom needs from and to. | [optional] 
- **from** | **String**| YYYY-MM-DD, inclusive, in tz. Only with range=custom. | [optional] 
- **to** | **String**| YYYY-MM-DD, inclusive, in tz. Only with range=custom. | [optional] 
- **compare** | **String**| Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). | [optional] 
- **cmpFrom** | **String**| YYYY-MM-DD. Only with compare=custom. | [optional] 
- **cmpTo** | **String**| YYYY-MM-DD. Only with compare=custom. | [optional] 
- **labels** | **String**| Comma-separated inventory labels (any of them). | [optional] 
- **platforms** | **String**| Comma-separated platform ids. | [optional] 
- **category** | **String**| Canonical main-category key. | [optional] 
- **brand** | **String**| Brand name. | [optional] 
- **tz** | **String**| IANA time zone for day boundaries. Default UTC. An invalid name is a 400. | [optional] 
- **maturity** | **int**| Days an item has to sell within to count as sold in the cohort. Default 30. | [optional] 
-
-### Return type
-
-**GetAnalyticInventoryResponse**
 
 ### Authorization
 
@@ -2038,6 +2591,55 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **getInventoryKit**
+> GetInventoryKitResponse getInventoryKit(id)
+
+Get an inventory kit's contents.
+
+A kit is an inventory item made of other items (a card lot, a gift set, a multi-pack). `isKit` says whether this item is one; `components` lists each item with its `qty` per kit, its `available` stock, the `kitsPossible` it alone allows and whether it is the `limiting` one. `available` is the number of complete kits the components make: what every marketplace the kit is listed on advertises. A plain item returns `isKit: false` and no components. 404 when the item is not yours.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final id = id_example; // String | 
+
+try {
+    final result = api_instance.getInventoryKit(id);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->getInventoryKit: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**GetInventoryKitResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **getInventoryLabel**
 > GetInventoryLabelResponse getInventoryLabel()
 
@@ -2069,6 +2671,51 @@ This endpoint does not need any parameter.
 ### Return type
 
 **GetInventoryLabelResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getInventoryLabelPrintSetting**
+> GetInventoryLabelPrintSettingResponse getInventoryLabelPrintSetting()
+
+The store's default label template and fields, and every template.
+
+What Print labels starts with when a print names no template or fields. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+
+try {
+    final result = api_instance.getInventoryLabelPrintSetting();
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->getInventoryLabelPrintSetting: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetInventoryLabelPrintSettingResponse**
 
 ### Authorization
 
@@ -2125,7 +2772,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getInventorySellThrough**
-> GetInventorySellThroughResponse getInventorySellThrough()
+> GetInventorySellThroughResponse getInventorySellThrough(start, end)
 
 Cohort sell-through: of the items first listed in the window (default 30-60 days ago), the share sold within 30 days of listing, with n, immature items left out, and the change vs the previous window in percentage points (pp).
 
@@ -2140,9 +2787,11 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = InventoryApi();
+final start = start_example; // String | 
+final end = end_example; // String | 
 
 try {
-    final result = api_instance.getInventorySellThrough();
+    final result = api_instance.getInventorySellThrough(start, end);
     print(result);
 } catch (e) {
     print('Exception when calling InventoryApi->getInventorySellThrough: $e\n');
@@ -2150,7 +2799,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **start** | **String**|  | [optional] 
+ **end** | **String**|  | [optional] 
 
 ### Return type
 
@@ -2214,8 +2867,157 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **getInventoryStale**
+> GetInventoryStaleResponse getInventoryStale(days, page, pageSize)
+
+Stale listings: active listings live at least `days` (60, 90 default, or 180) since they first went live, oldest first, each with days listed, likes and known shelf cost in cents (null when unknown); the page carries the cost tied up in the whole set and how many have no known cost.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final days = 8.14; // num | 
+final page = 8.14; // num | 
+final pageSize = 8.14; // num | 
+
+try {
+    final result = api_instance.getInventoryStale(days, page, pageSize);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->getInventoryStale: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **days** | **num**|  | [optional] 
+ **page** | **num**|  | [optional] 
+ **pageSize** | **num**|  | [optional] 
+
+### Return type
+
+**GetInventoryStaleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getInventoryStockCount**
+> GetInventoryStockCountResponse getInventoryStockCount(id)
+
+Get a stock count with its lines.
+
+One line per item (`unitId` null) with `expectedQty` (units the books expected in the scope when the count opened) and `countedQty`, plus one line per identified unit (`unitId` set, expected 1). `unexpected` lines were scanned here but are outside the scope: reported, never applied.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final id = id_example; // String | 
+
+try {
+    final result = api_instance.getInventoryStockCount(id);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->getInventoryStockCount: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**GetInventoryStockCountResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getInventoryStockCountVariance**
+> GetInventoryStockCountVarianceResponse getInventoryStockCountVariance(id)
+
+Get what a stock count found against the books.
+
+Item lines worst first with `variance` (counted minus expected) and `kind`: missing, short, over, unexpected, uncounted or match; `missingUnits` lists identified units expected and not scanned; `totals` sums them. Applying the count moves each item by its variance.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final id = id_example; // String | 
+
+try {
+    final result = api_instance.getInventoryStockCountVariance(id);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->getInventoryStockCountVariance: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**GetInventoryStockCountVarianceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **getInventoryValueHistory**
-> GetInventoryValueHistoryResponse getInventoryValueHistory()
+> GetInventoryValueHistoryResponse getInventoryValueHistory(days)
 
 Cost and listed value of unsold stock over time, oldest first (one point per nightly snapshot).
 
@@ -2230,9 +3032,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = InventoryApi();
+final days = 8.14; // num | 
 
 try {
-    final result = api_instance.getInventoryValueHistory();
+    final result = api_instance.getInventoryValueHistory(days);
     print(result);
 } catch (e) {
     print('Exception when calling InventoryApi->getInventoryValueHistory: $e\n');
@@ -2240,11 +3043,63 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **days** | **num**|  | [optional] 
 
 ### Return type
 
 **GetInventoryValueHistoryResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getLocationContent**
+> GetLocationContentResponse getLocationContent(id)
+
+Get what is stored in one inventory location.
+
+The location, its `path` of codes from the root, its live `children`, the `items` whose location it is (with `quantity` and how many of their identified units sit elsewhere), the identified `units` placed there whose item lives elsewhere, and `fill` (used of capacity, null without a capacity). 404 for a location that is not yours.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+
+try {
+    final result = api_instance.getLocationContent(id);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->getLocationContent: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**GetLocationContentResponse**
 
 ### Authorization
 
@@ -2421,6 +3276,55 @@ This endpoint does not need any parameter.
 ### Return type
 
 **GetReputationMineResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getRestockOrder**
+> GetRestockOrderResponse getRestockOrder(id)
+
+Get a restock purchase order with its lines and receipts.
+
+Each line is an existing item (`inventoryItemId`) or a new one (`newItem`, created on its first receipt), with `qty`, `unitCostCents`, `receivedQty`, its share of the shipping and `landedUnitCostCents`, the cost each unit is received at. `receipts` lists what came in, newest first.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final id = id_example; // String | 
+
+try {
+    final result = api_instance.getRestockOrder(id);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->getRestockOrder: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**GetRestockOrderResponse**
 
 ### Authorization
 
@@ -3640,7 +4544,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listInventory**
-> ListInventoryResponse listInventory(page, limit, search, status, kind, platforms, platformMode, sku, updatedSince)
+> ListInventoryResponse listInventory(page, limit, search, status, kind, platforms, platformMode, kits, assignee, sku, updatedSince)
 
 List inventory items.
 
@@ -3662,11 +4566,13 @@ final status = status_example; // String |
 final kind = kind_example; // String | Physical goods or Web3 assets (NFTs). Omit for both.
 final platforms = platforms_example; // String | Comma-separated marketplaces, e.g. \"ebay,vinted\". Items live (an active listing) on any of them.
 final platformMode = platformMode_example; // String | \"not_listed\" inverts `platforms`: items live on none of them. Default \"listed\".
+final kits = kits_example; // String | \"true\" = only kits (items made of other items), \"false\" = only plain items. Omit for both.
+final assignee = assignee_example; // String | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
 final sku = sku_example; // String | Exact SKU match: look up the row a supplier product maps to.
 final updatedSince = 2013-10-20T19:20:30+01:00; // DateTime | Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw.
 
 try {
-    final result = api_instance.listInventory(page, limit, search, status, kind, platforms, platformMode, sku, updatedSince);
+    final result = api_instance.listInventory(page, limit, search, status, kind, platforms, platformMode, kits, assignee, sku, updatedSince);
     print(result);
 } catch (e) {
     print('Exception when calling InventoryApi->listInventory: $e\n');
@@ -3684,6 +4590,8 @@ Name | Type | Description  | Notes
  **kind** | **String**| Physical goods or Web3 assets (NFTs). Omit for both. | [optional] 
  **platforms** | **String**| Comma-separated marketplaces, e.g. \"ebay,vinted\". Items live (an active listing) on any of them. | [optional] 
  **platformMode** | **String**| \"not_listed\" inverts `platforms`: items live on none of them. Default \"listed\". | [optional] 
+ **kits** | **String**| \"true\" = only kits (items made of other items), \"false\" = only plain items. Omit for both. | [optional] 
+ **assignee** | **String**| Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id. | [optional] 
  **sku** | **String**| Exact SKU match: look up the row a supplier product maps to. | [optional] 
  **updatedSince** | **DateTime**| Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. | [optional] 
 
@@ -3751,10 +4659,71 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
-# **listInventoryIds**
-> ListListingIdsResponse listInventoryIds()
+# **listInventoryAdjustments**
+> ListInventoryAdjustmentsResponse listInventoryAdjustments(reason, from, to, itemId, limit, before)
 
-Filter inventory → return matching id list.
+List stock adjustments (the adjustments ledger).
+
+Every stock move newest first: `delta` with `quantityBefore` / `quantityAfter`, `reason` (received, recount, damaged, lost, found, written_off, returned, sold, reserved, released, transfer, correction; null when the move predates reasons and none can be derived), `note`, `actorUserId` and `writeOffCents` (lost / written off at cost, the amount Books posts). Filter with `reason`, `from` / `to` (UTC days, YYYY-MM-DD, inclusive) and `itemId`. Pages by keyset: pass `meta.nextBefore` as `before`; absent on the last page.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final reason = reason_example; // String | 
+final from = from_example; // String | 
+final to = to_example; // String | 
+final itemId = itemId_example; // String | 
+final limit = 8.14; // num | 
+final before = before_example; // String | 
+
+try {
+    final result = api_instance.listInventoryAdjustments(reason, from, to, itemId, limit, before);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->listInventoryAdjustments: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **reason** | **String**|  | [optional] 
+ **from** | **String**|  | [optional] 
+ **to** | **String**|  | [optional] 
+ **itemId** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
+ **before** | **String**|  | [optional] 
+
+### Return type
+
+**ListInventoryAdjustmentsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listInventoryHoldIssues**
+> ListInventoryHoldIssuesResponse listInventoryHoldIssues()
+
+List the stock problems the holds ledger finds.
+
+`held_but_listed`: every unit of an item is held for a program while a marketplace listing is still live. `expired_hold_unreleased`: a hold ran past its expiry and still keeps its units off sale.
 
 ### Example
 ```dart
@@ -3769,10 +4738,10 @@ import 'package:crossly/api.dart';
 final api_instance = InventoryApi();
 
 try {
-    final result = api_instance.listInventoryIds();
+    final result = api_instance.listInventoryHoldIssues();
     print(result);
 } catch (e) {
-    print('Exception when calling InventoryApi->listInventoryIds: $e\n');
+    print('Exception when calling InventoryApi->listInventoryHoldIssues: $e\n');
 }
 ```
 
@@ -3781,7 +4750,217 @@ This endpoint does not need any parameter.
 
 ### Return type
 
+**ListInventoryHoldIssuesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listInventoryHolds**
+> ListInventoryHoldsResponse listInventoryHolds(id, history)
+
+List the holds on an inventory item.
+
+Each hold names the program that set units aside (`sourceKind`: wholesale_quote, rental_booking, live_lineup, cart, vault_submission, consignment, manual), its record (`sourceId`), how many units and until when. `state` is `active`, `lapsed` (past its expiry, not released yet) or `released`. Holds in force by default; `history=true` adds released ones.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final id = id_example; // String | 
+final history = true; // bool | 
+
+try {
+    final result = api_instance.listInventoryHolds(id, history);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->listInventoryHolds: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **history** | **bool**|  | [optional] 
+
+### Return type
+
+**ListInventoryHoldsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listInventoryIds**
+> ListListingIdsResponse listInventoryIds(status, search, category, platform, labels, kind, assignee)
+
+Filter inventory → return matching id list.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final status = status_example; // String | Exact inventory status (e.g. active, archived).
+final search = search_example; // String | Matches the title or brand (case-insensitive substring).
+final category = category_example; // String | Top-level category of a listing the item is on (category.main).
+final platform = platform_example; // String | Only items with a platform listing on this platform.
+final labels = labels_example; // String | Comma-separated labels; an item needs at least one of them.
+final kind = kind_example; // String | 'physical' or 'web3' (NFTs). Omit, or any other value, for both.
+final assignee = assignee_example; // String | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
+
+try {
+    final result = api_instance.listInventoryIds(status, search, category, platform, labels, kind, assignee);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->listInventoryIds: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **String**| Exact inventory status (e.g. active, archived). | [optional] 
+ **search** | **String**| Matches the title or brand (case-insensitive substring). | [optional] 
+ **category** | **String**| Top-level category of a listing the item is on (category.main). | [optional] 
+ **platform** | **String**| Only items with a platform listing on this platform. | [optional] 
+ **labels** | **String**| Comma-separated labels; an item needs at least one of them. | [optional] 
+ **kind** | **String**| 'physical' or 'web3' (NFTs). Omit, or any other value, for both. | [optional] 
+ **assignee** | **String**| Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id. | [optional] 
+
+### Return type
+
 **ListListingIdsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listInventoryReorder**
+> ListInventoryReorderResponse listInventoryReorder(limit)
+
+List items due a restock (at or below their reorder point).
+
+Items whose `available` stock is at or below their `reorderPoint`, most urgent first (fewest `daysOfCover`, then furthest below the point). `suggestedQty` is `parLevel` minus available (null without a par level), `sold30d` / `dailyVelocity` count live sales of the last 30 days, `lastCostCents` is the unit cost of goods and `preferredSupplier` who the seller reorders from. `meta.total` is every due item; `limit` (1-500, default 100) caps the page.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final limit = 8.14; // num | 
+
+try {
+    final result = api_instance.listInventoryReorder(limit);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->listInventoryReorder: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **num**|  | [optional] 
+
+### Return type
+
+**ListInventoryReorderResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listInventoryStockCounts**
+> ListInventoryStockCountsResponse listInventoryStockCounts(status, limit)
+
+List stock counts.
+
+Cycle counts of one location, one label or the whole store, newest first. `status` is `open` (scanning), `reviewing`, `applied` or `cancelled`. `itemLines` is how many items the count covers and `countedLines` how many of them were scanned or typed so far.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final status = status_example; // String | 
+final limit = 8.14; // num | 
+
+try {
+    final result = api_instance.listInventoryStockCounts(status, limit);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->listInventoryStockCounts: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
+
+### Return type
+
+**ListInventoryStockCountsResponse**
 
 ### Authorization
 
@@ -3939,6 +5118,55 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **listLocations**
+> ListLocationsResponse listLocations(archived)
+
+List the store's inventory locations (warehouses, zones, shelves, bins).
+
+Flat, each with `parentId` (null = a root), `kind` (warehouse, zone, shelf, bin), `code` (what is printed on the shelf), `capacity` (units it holds at most, or null) and what is there now: `itemCount`, `unitCount` (identified units placed there) and `used` (units). Siblings come in pick-path order (`sortOrder`, then code). `archived=true` adds archived locations.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final archived = true; // bool | true = archived locations too.
+
+try {
+    final result = api_instance.listLocations(archived);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->listLocations: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **archived** | **bool**| true = archived locations too. | [optional] 
+
+### Return type
+
+**ListLocationsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **listMainStageEvents**
 > ListMainStageEventsResponse listMainStageEvents()
 
@@ -3970,6 +5198,57 @@ This endpoint does not need any parameter.
 ### Return type
 
 **ListMainStageEventsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listRestockOrders**
+> ListRestockOrdersResponse listRestockOrders(status, limit)
+
+List restock purchase orders.
+
+Purchase orders to restock from a supplier, newest first. `status` is `draft`, `ordered`, `received` or `closed`. `totalCents` is the lines plus `shippingCents`; `unitsReceived` of `unitsOrdered` have come in; `fundingDrawId` is set once it was paid with Crossly Funding.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final status = status_example; // String | 
+final limit = 8.14; // num | 
+
+try {
+    final result = api_instance.listRestockOrders(status, limit);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->listRestockOrders: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
+
+### Return type
+
+**ListRestockOrdersResponse**
 
 ### Authorization
 
@@ -4606,9 +5885,9 @@ This endpoint does not need any parameter.
 # **listSpatialStreetMine**
 > ListSpatialStreetMineResponse listSpatialStreetMine()
 
-Your streets.
+Streets your store holds.
 
-Streets you hold or asked to found, newest first: `status` (pending review, approved, founding, active, dormant, rejected, released), `upkeep` (active, grace, delinquent -- a delinquent owner collects no stall rent; three weeks late the street is foreclosed and closed), `paidThrough`, `admission`, `occupied` of `plotCount`, `pendingApplications`, and Crossly's `reviewNote`.
+Streets the store (`X-Storefront-Id`, else your default store) holds or asked to found, newest first: `status` (pending review, approved, founding, active, dormant, rejected, released), `upkeep` (active, grace, delinquent -- a delinquent owner collects no stall rent; three weeks late the street is foreclosed and closed), `paidThrough`, `admission`, `occupied` of `plotCount`, `pendingApplications`, and Crossly's `reviewNote`.
 
 ### Example
 ```dart
@@ -4830,8 +6109,67 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **searchInventoryUnits**
+> SearchInventoryUnitsResponse searchInventoryUnits(q, status, locationId, itemId, limit, offset)
+
+Search the identified units of your store (serials, IMEIs) across every item.
+
+`q` matches a serial / IMEI anywhere in an identifier after normalisation (uppercase, spaces and dashes ignored), or the item title / SKU. Filter with `status` (available, reserved, sold, returned, written_off), `locationId` (units placed there) and `itemId`. Newest change first; `limit` 1-100 (default 50) and `offset`. `meta.total` is the match count, `meta.nextOffset` the next page (absent on the last). Each identifier carries its `strength` (strong / good / weak), graded from when it was recorded relative to the sale. The store is the one the `X-Storefront-Id` header names (the default store without one).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final q = q_example; // String | 
+final status = status_example; // String | 
+final locationId = locationId_example; // String | 
+final itemId = itemId_example; // String | 
+final limit = 8.14; // num | 
+final offset = 8.14; // num | 
+
+try {
+    final result = api_instance.searchInventoryUnits(q, status, locationId, itemId, limit, offset);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->searchInventoryUnits: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **String**|  | [optional] 
+ **status** | **String**|  | [optional] 
+ **locationId** | **String**|  | [optional] 
+ **itemId** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
+ **offset** | **num**|  | [optional] 
+
+### Return type
+
+**SearchInventoryUnitsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **updateInventory**
-> CreateInventoryResponse updateInventory(id)
+> CreateInventoryResponse updateInventory(id, updateInventoryRequest)
 
 Update an inventory item (partial).
 
@@ -4847,9 +6185,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = InventoryApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final updateInventoryRequest = UpdateInventoryRequest(); // UpdateInventoryRequest | 
 
 try {
-    final result = api_instance.updateInventory(id);
+    final result = api_instance.updateInventory(id, updateInventoryRequest);
     print(result);
 } catch (e) {
     print('Exception when calling InventoryApi->updateInventory: $e\n');
@@ -4861,10 +6200,54 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateInventoryRequest** | **UpdateInventoryRequest**|  | 
 
 ### Return type
 
 **CreateInventoryResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateInventoryAssignee**
+> UpdateOrderAssigneeResponse updateInventoryAssignee()
+
+Assign many inventory items to a teammate, round robin across several, or unassign them (null).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+
+try {
+    final result = api_instance.updateInventoryAssignee();
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->updateInventoryAssignee: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**UpdateOrderAssigneeResponse**
 
 ### Authorization
 
@@ -4877,8 +6260,253 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **updateInventoryAssigneeById**
+> UpdateOrderAssigneeByIdResponse updateInventoryAssigneeById(id)
+
+Assign one inventory item to a teammate, or unassign it (null).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final id = id_example; // String | 
+
+try {
+    final result = api_instance.updateInventoryAssigneeById(id);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->updateInventoryAssigneeById: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**UpdateOrderAssigneeByIdResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateInventoryKit**
+> UpdateInventoryKitResponse updateInventoryKit(id, updateInventoryKitRequest)
+
+Set an inventory kit's contents.
+
+Send `components`: `[{ componentItemId, qty }]`, the full contents (qty = units of that item one kit uses). The item becomes a kit; an empty list makes it a plain item again. Returns the kit (`kit`, as GET /v1/inventory/:id/kit) and, when its count changed and was pushed to its marketplaces, `cascade`. 400 `inventory_kit_self` (a kit cannot contain itself), `inventory_kit_duplicate`, `inventory_kit_qty`, `inventory_kit_too_many`, `inventory_kit_nested` (a kit inside a kit, or this item is already in a kit), `inventory_kit_component_not_found`. A kit's stock cannot be adjusted directly: `inventory_kit_stock_derived`.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final id = id_example; // String | 
+final updateInventoryKitRequest = UpdateInventoryKitRequest(); // UpdateInventoryKitRequest | 
+
+try {
+    final result = api_instance.updateInventoryKit(id, updateInventoryKitRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->updateInventoryKit: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **updateInventoryKitRequest** | **UpdateInventoryKitRequest**|  | 
+
+### Return type
+
+**UpdateInventoryKitResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateInventoryLabelPrintSetting**
+> GetInventoryLabelPrintSettingResponse updateInventoryLabelPrintSetting()
+
+Set the store's default label template and fields.
+
+Send `template` and/or `fields` (the full list); unknown keys are a 400. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+
+try {
+    final result = api_instance.updateInventoryLabelPrintSetting();
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->updateInventoryLabelPrintSetting: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetInventoryLabelPrintSettingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateLocation**
+> LocationResponse updateLocation(id, updateLocationRequest)
+
+Change an inventory location.
+
+Any of `code`, `name`, `kind`, `capacity` (null = no limit), `parentId` (null = top level; never inside itself or another store) and `sortOrder`. A new code is written onto every item there (their storage bin) at once.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final updateLocationRequest = UpdateLocationRequest(); // UpdateLocationRequest | 
+
+try {
+    final result = api_instance.updateLocation(id, updateLocationRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->updateLocation: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **updateLocationRequest** | **UpdateLocationRequest**|  | 
+
+### Return type
+
+**LocationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateRestockOrder**
+> CreateRestockOrderResponse updateRestockOrder(id, updateRestockOrderRequest)
+
+Update a restock purchase order, send it or close it.
+
+Lines and the supplier change only on a `draft` (409 `restock_order_locked` after); shipping until the first receipt. `status: ordered` sends a draft; `status: closed` finishes any open order, received in part or not at all. 409 `restock_order_closed` once closed.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = InventoryApi();
+final id = id_example; // String | 
+final updateRestockOrderRequest = UpdateRestockOrderRequest(); // UpdateRestockOrderRequest | 
+
+try {
+    final result = api_instance.updateRestockOrder(id, updateRestockOrderRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling InventoryApi->updateRestockOrder: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **updateRestockOrderRequest** | **UpdateRestockOrderRequest**|  | [optional] 
+
+### Return type
+
+**CreateRestockOrderResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **updateSpatialEmployeeConfig**
-> UpdateSpatialEmployeeConfigResponse updateSpatialEmployeeConfig()
+> UpdateSpatialEmployeeConfigResponse updateSpatialEmployeeConfig(updateSpatialEmployeeConfigRequest)
 
 Create or replace the shop employee in one of your rooms.
 
@@ -4895,9 +6523,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = InventoryApi();
+final updateSpatialEmployeeConfigRequest = UpdateSpatialEmployeeConfigRequest(); // UpdateSpatialEmployeeConfigRequest | 
 
 try {
-    final result = api_instance.updateSpatialEmployeeConfig();
+    final result = api_instance.updateSpatialEmployeeConfig(updateSpatialEmployeeConfigRequest);
     print(result);
 } catch (e) {
     print('Exception when calling InventoryApi->updateSpatialEmployeeConfig: $e\n');
@@ -4905,7 +6534,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateSpatialEmployeeConfigRequest** | **UpdateSpatialEmployeeConfigRequest**|  | [optional] 
 
 ### Return type
 
@@ -4917,7 +6549,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

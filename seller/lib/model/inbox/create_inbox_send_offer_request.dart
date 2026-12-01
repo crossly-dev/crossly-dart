@@ -17,6 +17,7 @@ class CreateInboxSendOfferRequest {
     this.note,
   });
 
+  // minimum: 0
   num amount;
 
   /// Optional text sent with the offer; the marketplace shows it as a message of its own.

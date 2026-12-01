@@ -28,6 +28,8 @@ class GetBuyerRentalResponseData {
     this.inspection = const [],
     this.checklist = const [],
     this.returnPolicy,
+    this.policy,
+    @required this.claimWindowDays,
     @required this.cancellation,
     this.claimWindowEndsAt,
     this.daysLeft,
@@ -111,6 +113,10 @@ class GetBuyerRentalResponseData {
   List<String> checklist;
 
   String returnPolicy;
+
+  Map<String, Object> policy;
+
+  num claimWindowDays;
 
   CreateBuyerCatalogListingRentalQuoteResponseDataCancellation cancellation;
 
@@ -233,6 +239,8 @@ class GetBuyerRentalResponseData {
      other.inspection == inspection &&
      other.checklist == checklist &&
      other.returnPolicy == returnPolicy &&
+     other.policy == policy &&
+     other.claimWindowDays == claimWindowDays &&
      other.cancellation == cancellation &&
      other.claimWindowEndsAt == claimWindowEndsAt &&
      other.daysLeft == daysLeft &&
@@ -304,6 +312,8 @@ class GetBuyerRentalResponseData {
     (inspection == null ? 0 : inspection.hashCode) +
     (checklist == null ? 0 : checklist.hashCode) +
     (returnPolicy == null ? 0 : returnPolicy.hashCode) +
+    (policy == null ? 0 : policy.hashCode) +
+    (claimWindowDays == null ? 0 : claimWindowDays.hashCode) +
     (cancellation == null ? 0 : cancellation.hashCode) +
     (claimWindowEndsAt == null ? 0 : claimWindowEndsAt.hashCode) +
     (daysLeft == null ? 0 : daysLeft.hashCode) +
@@ -358,7 +368,7 @@ class GetBuyerRentalResponseData {
     (boughtOutAt == null ? 0 : boughtOutAt.hashCode);
 
   @override
-  String toString() => 'GetBuyerRentalResponseData[listingId=$listingId, threadId=$threadId, shipping=$shipping, depositStatus=$depositStatus, statusLabel=$statusLabel, overdue=$overdue, renterName=$renterName, timeline=$timeline, events=$events, extensions=$extensions, extension_=$extension_, buyout=$buyout, inspection=$inspection, checklist=$checklist, returnPolicy=$returnPolicy, cancellation=$cancellation, claimWindowEndsAt=$claimWindowEndsAt, daysLeft=$daysLeft, actions=$actions, payments=$payments, shippedAt=$shippedAt, returnedAt=$returnedAt, closedAt=$closedAt, createdAt=$createdAt, shipTo=$shipTo, platformListingId=$platformListingId, payoutTiming=$payoutTiming, payoutReleasedAt=$payoutReleasedAt, orderId=$orderId, crosslyFeeCents=$crosslyFeeCents, id=$id, status=$status, slug=$slug, title=$title, imageUrl=$imageUrl, startDate=$startDate, endDate=$endDate, days=$days, rentCents=$rentCents, shippingCents=$shippingCents, depositCents=$depositCents, outboundTracking=$outboundTracking, returnTracking=$returnTracking, labelUrl=$labelUrl, claimCents=$claimCents, claimNote=$claimNote, claimPhotos=$claimPhotos, claimDisputed=$claimDisputed, conditionPhotosOut=$conditionPhotosOut, conditionPhotosIn=$conditionPhotosIn, approvalDueAt=$approvalDueAt, depositRefundedCents=$depositRefundedCents, unit=$unit, fulfilment=$fulfilment, cleaningFeeCents=$cleaningFeeCents, damageWaiver=$damageWaiver, damageWaiverCents=$damageWaiverCents, lateFeeCents=$lateFeeCents, rentRefundedCents=$rentRefundedCents, buyoutCents=$buyoutCents, charges=$charges, conditionPhotosReturn=$conditionPhotosReturn, approvedAt=$approvedAt, deliveredAt=$deliveredAt, returnShippedAt=$returnShippedAt, inspectedAt=$inspectedAt, boughtOutAt=$boughtOutAt]';
+  String toString() => 'GetBuyerRentalResponseData[listingId=$listingId, threadId=$threadId, shipping=$shipping, depositStatus=$depositStatus, statusLabel=$statusLabel, overdue=$overdue, renterName=$renterName, timeline=$timeline, events=$events, extensions=$extensions, extension_=$extension_, buyout=$buyout, inspection=$inspection, checklist=$checklist, returnPolicy=$returnPolicy, policy=$policy, claimWindowDays=$claimWindowDays, cancellation=$cancellation, claimWindowEndsAt=$claimWindowEndsAt, daysLeft=$daysLeft, actions=$actions, payments=$payments, shippedAt=$shippedAt, returnedAt=$returnedAt, closedAt=$closedAt, createdAt=$createdAt, shipTo=$shipTo, platformListingId=$platformListingId, payoutTiming=$payoutTiming, payoutReleasedAt=$payoutReleasedAt, orderId=$orderId, crosslyFeeCents=$crosslyFeeCents, id=$id, status=$status, slug=$slug, title=$title, imageUrl=$imageUrl, startDate=$startDate, endDate=$endDate, days=$days, rentCents=$rentCents, shippingCents=$shippingCents, depositCents=$depositCents, outboundTracking=$outboundTracking, returnTracking=$returnTracking, labelUrl=$labelUrl, claimCents=$claimCents, claimNote=$claimNote, claimPhotos=$claimPhotos, claimDisputed=$claimDisputed, conditionPhotosOut=$conditionPhotosOut, conditionPhotosIn=$conditionPhotosIn, approvalDueAt=$approvalDueAt, depositRefundedCents=$depositRefundedCents, unit=$unit, fulfilment=$fulfilment, cleaningFeeCents=$cleaningFeeCents, damageWaiver=$damageWaiver, damageWaiverCents=$damageWaiverCents, lateFeeCents=$lateFeeCents, rentRefundedCents=$rentRefundedCents, buyoutCents=$buyoutCents, charges=$charges, conditionPhotosReturn=$conditionPhotosReturn, approvedAt=$approvedAt, deliveredAt=$deliveredAt, returnShippedAt=$returnShippedAt, inspectedAt=$inspectedAt, boughtOutAt=$boughtOutAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -385,6 +395,10 @@ class GetBuyerRentalResponseData {
     if (returnPolicy != null) {
       json[r'returnPolicy'] = returnPolicy;
     }
+    if (policy != null) {
+      json[r'policy'] = policy;
+    }
+      json[r'claimWindowDays'] = claimWindowDays;
       json[r'cancellation'] = cancellation;
     if (claimWindowEndsAt != null) {
       json[r'claimWindowEndsAt'] = claimWindowEndsAt;
@@ -510,6 +524,10 @@ class GetBuyerRentalResponseData {
           ? (json[r'checklist'] as List).cast<String>()
           : null,
         returnPolicy: mapValueOfType<String>(json, r'returnPolicy'),
+        policy: mapValueOfType<Map<String, Object>>(json, r'policy'),
+        claimWindowDays: json[r'claimWindowDays'] == null
+          ? null
+          : num.parse(json[r'claimWindowDays'].toString()),
         cancellation: CreateBuyerCatalogListingRentalQuoteResponseDataCancellation.fromJson(json[r'cancellation']),
         claimWindowEndsAt: mapValueOfType<String>(json, r'claimWindowEndsAt'),
         daysLeft: json[r'daysLeft'] == null

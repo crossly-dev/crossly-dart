@@ -15,6 +15,8 @@ class ListOrdersItem {
   ListOrdersItem({
     this.appShare,
     this.trade,
+    this.buyerCompany,
+    this.buyerAddress,
     this.salePrice,
     this.platformFee,
     this.taxCollected,
@@ -31,6 +33,7 @@ class ListOrdersItem {
     this.platformListingId,
     @required this.platform,
     this.platformOrderId,
+    this.orderNumber,
     this.reportedByAppId,
     this.storefrontId,
     this.buyerUsername,
@@ -73,6 +76,7 @@ class ListOrdersItem {
     @required this.oversoldBy,
     this.lastStatusCheckAt,
     this.lastChatCheckAt,
+    this.lastTrackingCheckAt,
     @required this.isDisputed,
     this.disputeReason,
     this.disputePlatformCaseId,
@@ -95,6 +99,7 @@ class ListOrdersItem {
     @required this.fulfillmentMethod,
     this.source_,
     this.platformConfirmedAt,
+    this.assigneeMemberId,
     @required this.createdAt,
     @required this.updatedAt,
     this.deletedAt,
@@ -103,6 +108,10 @@ class ListOrdersItem {
   GetOrderResponseAppShare appShare;
 
   GetOrderResponseTrade trade;
+
+  GetOrderResponseBuyerCompany buyerCompany;
+
+  GetOrderResponseBuyerAddress buyerAddress;
 
   /// DOLLARS (numbers, as order.created sends them). null = not known (no sale row, or details pending).
   num salePrice;
@@ -139,6 +148,9 @@ class ListOrdersItem {
   String platform;
 
   String platformOrderId;
+
+  /// 1570: a Crossly sale's readable checkout number (services/order-numbers); null elsewhere. platformOrderId = pi id.
+  String orderNumber;
 
   /// 1066 (order relay): the developer app that reported this order through an inbound item.sold (FK oauth_apps.id ON DELETE SET NULL in SQL). Null for every order Crossly detected itself. Read by action authority.
   String reportedByAppId;
@@ -241,6 +253,9 @@ class ListOrdersItem {
   /// Last time this order's platform CHAT thread was pulled. NULL = never. Separate from lastStatusCheckAt because the cadences differ by an order of magnitude — a buyer question needs answering in minutes, a status reconcile can wait an hour. See migration 0158.
   DateTime lastChatCheckAt;
 
+  /// Last time the shipping-tracking poller refreshed this order's tracking. NULL = never. The sweep's cursor (oldest first, NULLS FIRST) so in-transit orders past the batch size can't starve. See migration 1611.
+  DateTime lastTrackingCheckAt;
+
   bool isDisputed;
 
   String disputeReason;
@@ -293,6 +308,9 @@ class ListOrdersItem {
   /// 1074 — when the platform itself reported this email-found order (same order id). Clears the banner.
   DateTime platformConfirmedAt;
 
+  /// The teammate this order is assigned to (team_members.id, migration 1613); NULL = unassigned. Written only through the work-assignment service (api-orders services/work-assignment). Hot table: nullable, no default; the partial index is built CONCURRENTLY in 1613.
+  String assigneeMemberId;
+
   DateTime createdAt;
 
   DateTime updatedAt;
@@ -304,6 +322,8 @@ class ListOrdersItem {
   bool operator ==(Object other) => identical(this, other) || other is ListOrdersItem &&
      other.appShare == appShare &&
      other.trade == trade &&
+     other.buyerCompany == buyerCompany &&
+     other.buyerAddress == buyerAddress &&
      other.salePrice == salePrice &&
      other.platformFee == platformFee &&
      other.taxCollected == taxCollected &&
@@ -320,6 +340,7 @@ class ListOrdersItem {
      other.platformListingId == platformListingId &&
      other.platform == platform &&
      other.platformOrderId == platformOrderId &&
+     other.orderNumber == orderNumber &&
      other.reportedByAppId == reportedByAppId &&
      other.storefrontId == storefrontId &&
      other.buyerUsername == buyerUsername &&
@@ -362,6 +383,7 @@ class ListOrdersItem {
      other.oversoldBy == oversoldBy &&
      other.lastStatusCheckAt == lastStatusCheckAt &&
      other.lastChatCheckAt == lastChatCheckAt &&
+     other.lastTrackingCheckAt == lastTrackingCheckAt &&
      other.isDisputed == isDisputed &&
      other.disputeReason == disputeReason &&
      other.disputePlatformCaseId == disputePlatformCaseId &&
@@ -384,6 +406,7 @@ class ListOrdersItem {
      other.fulfillmentMethod == fulfillmentMethod &&
      other.source_ == source_ &&
      other.platformConfirmedAt == platformConfirmedAt &&
+     other.assigneeMemberId == assigneeMemberId &&
      other.createdAt == createdAt &&
      other.updatedAt == updatedAt &&
      other.deletedAt == deletedAt;
@@ -393,6 +416,8 @@ class ListOrdersItem {
   // ignore: unnecessary_parenthesis
     (appShare == null ? 0 : appShare.hashCode) +
     (trade == null ? 0 : trade.hashCode) +
+    (buyerCompany == null ? 0 : buyerCompany.hashCode) +
+    (buyerAddress == null ? 0 : buyerAddress.hashCode) +
     (salePrice == null ? 0 : salePrice.hashCode) +
     (platformFee == null ? 0 : platformFee.hashCode) +
     (taxCollected == null ? 0 : taxCollected.hashCode) +
@@ -409,6 +434,7 @@ class ListOrdersItem {
     (platformListingId == null ? 0 : platformListingId.hashCode) +
     (platform == null ? 0 : platform.hashCode) +
     (platformOrderId == null ? 0 : platformOrderId.hashCode) +
+    (orderNumber == null ? 0 : orderNumber.hashCode) +
     (reportedByAppId == null ? 0 : reportedByAppId.hashCode) +
     (storefrontId == null ? 0 : storefrontId.hashCode) +
     (buyerUsername == null ? 0 : buyerUsername.hashCode) +
@@ -451,6 +477,7 @@ class ListOrdersItem {
     (oversoldBy == null ? 0 : oversoldBy.hashCode) +
     (lastStatusCheckAt == null ? 0 : lastStatusCheckAt.hashCode) +
     (lastChatCheckAt == null ? 0 : lastChatCheckAt.hashCode) +
+    (lastTrackingCheckAt == null ? 0 : lastTrackingCheckAt.hashCode) +
     (isDisputed == null ? 0 : isDisputed.hashCode) +
     (disputeReason == null ? 0 : disputeReason.hashCode) +
     (disputePlatformCaseId == null ? 0 : disputePlatformCaseId.hashCode) +
@@ -473,12 +500,13 @@ class ListOrdersItem {
     (fulfillmentMethod == null ? 0 : fulfillmentMethod.hashCode) +
     (source_ == null ? 0 : source_.hashCode) +
     (platformConfirmedAt == null ? 0 : platformConfirmedAt.hashCode) +
+    (assigneeMemberId == null ? 0 : assigneeMemberId.hashCode) +
     (createdAt == null ? 0 : createdAt.hashCode) +
     (updatedAt == null ? 0 : updatedAt.hashCode) +
     (deletedAt == null ? 0 : deletedAt.hashCode);
 
   @override
-  String toString() => 'ListOrdersItem[appShare=$appShare, trade=$trade, salePrice=$salePrice, platformFee=$platformFee, taxCollected=$taxCollected, shippingCharged=$shippingCharged, feeSource=$feeSource, detailsPending=$detailsPending, sku=$sku, quantity=$quantity, lineItems=$lineItems, id=$id, userId=$userId, inventoryItemId=$inventoryItemId, listingId=$listingId, platformListingId=$platformListingId, platform=$platform, platformOrderId=$platformOrderId, reportedByAppId=$reportedByAppId, storefrontId=$storefrontId, buyerUsername=$buyerUsername, pickupPoint=$pickupPoint, consolidationId=$consolidationId, dutiesCents=$dutiesCents, dutiesRefundedAt=$dutiesRefundedAt, status=$status, salesChannel=$salesChannel, channelLocationId=$channelLocationId, channel=$channel, invoiceId=$invoiceId, buyerCompanyId=$buyerCompanyId, packagePresetId=$packagePresetId, carrier=$carrier, service=$service, trackingNumber=$trackingNumber, easypostShipmentId=$easypostShipmentId, easypostTrackerId=$easypostTrackerId, easypostRateId=$easypostRateId, shippingLabelUrl=$shippingLabelUrl, labelPurchasedAt=$labelPurchasedAt, shippedAt=$shippedAt, estimatedDelivery=$estimatedDelivery, deliveredAt=$deliveredAt, carrierStatus=$carrierStatus, carrierStatusDetail=$carrierStatusDetail, trackingHistory=$trackingHistory, deliveryLocation=$deliveryLocation, deliverySignature=$deliverySignature, trackingSubmittedAt=$trackingSubmittedAt, trackingSubmitStatus=$trackingSubmitStatus, labelCost=$labelCost, costOfGoods=$costOfGoods, requestedCarrier=$requestedCarrier, requestedService=$requestedService, handlingTimeDays=$handlingTimeDays, shipByAt=$shipByAt, shipByAlertedAt=$shipByAlertedAt, oversoldBy=$oversoldBy, lastStatusCheckAt=$lastStatusCheckAt, lastChatCheckAt=$lastChatCheckAt, isDisputed=$isDisputed, disputeReason=$disputeReason, disputePlatformCaseId=$disputePlatformCaseId, disputeResolvedAt=$disputeResolvedAt, refundAmount=$refundAmount, refundReason=$refundReason, refundPlatformId=$refundPlatformId, refundedAt=$refundedAt, cancelledAt=$cancelledAt, cancellationReason=$cancellationReason, notes=$notes, arrivalConditionRequestedAt=$arrivalConditionRequestedAt, arrivalConditionSubmittedAt=$arrivalConditionSubmittedAt, arrivalConditionDeclinedAt=$arrivalConditionDeclinedAt, deliveryPhotoUrl=$deliveryPhotoUrl, deliveryPhotoSource=$deliveryPhotoSource, purchaseOrderRef=$purchaseOrderRef, arrivalConditionPhotos=$arrivalConditionPhotos, buyerEmail=$buyerEmail, fulfillmentMethod=$fulfillmentMethod, source_=$source_, platformConfirmedAt=$platformConfirmedAt, createdAt=$createdAt, updatedAt=$updatedAt, deletedAt=$deletedAt]';
+  String toString() => 'ListOrdersItem[appShare=$appShare, trade=$trade, buyerCompany=$buyerCompany, buyerAddress=$buyerAddress, salePrice=$salePrice, platformFee=$platformFee, taxCollected=$taxCollected, shippingCharged=$shippingCharged, feeSource=$feeSource, detailsPending=$detailsPending, sku=$sku, quantity=$quantity, lineItems=$lineItems, id=$id, userId=$userId, inventoryItemId=$inventoryItemId, listingId=$listingId, platformListingId=$platformListingId, platform=$platform, platformOrderId=$platformOrderId, orderNumber=$orderNumber, reportedByAppId=$reportedByAppId, storefrontId=$storefrontId, buyerUsername=$buyerUsername, pickupPoint=$pickupPoint, consolidationId=$consolidationId, dutiesCents=$dutiesCents, dutiesRefundedAt=$dutiesRefundedAt, status=$status, salesChannel=$salesChannel, channelLocationId=$channelLocationId, channel=$channel, invoiceId=$invoiceId, buyerCompanyId=$buyerCompanyId, packagePresetId=$packagePresetId, carrier=$carrier, service=$service, trackingNumber=$trackingNumber, easypostShipmentId=$easypostShipmentId, easypostTrackerId=$easypostTrackerId, easypostRateId=$easypostRateId, shippingLabelUrl=$shippingLabelUrl, labelPurchasedAt=$labelPurchasedAt, shippedAt=$shippedAt, estimatedDelivery=$estimatedDelivery, deliveredAt=$deliveredAt, carrierStatus=$carrierStatus, carrierStatusDetail=$carrierStatusDetail, trackingHistory=$trackingHistory, deliveryLocation=$deliveryLocation, deliverySignature=$deliverySignature, trackingSubmittedAt=$trackingSubmittedAt, trackingSubmitStatus=$trackingSubmitStatus, labelCost=$labelCost, costOfGoods=$costOfGoods, requestedCarrier=$requestedCarrier, requestedService=$requestedService, handlingTimeDays=$handlingTimeDays, shipByAt=$shipByAt, shipByAlertedAt=$shipByAlertedAt, oversoldBy=$oversoldBy, lastStatusCheckAt=$lastStatusCheckAt, lastChatCheckAt=$lastChatCheckAt, lastTrackingCheckAt=$lastTrackingCheckAt, isDisputed=$isDisputed, disputeReason=$disputeReason, disputePlatformCaseId=$disputePlatformCaseId, disputeResolvedAt=$disputeResolvedAt, refundAmount=$refundAmount, refundReason=$refundReason, refundPlatformId=$refundPlatformId, refundedAt=$refundedAt, cancelledAt=$cancelledAt, cancellationReason=$cancellationReason, notes=$notes, arrivalConditionRequestedAt=$arrivalConditionRequestedAt, arrivalConditionSubmittedAt=$arrivalConditionSubmittedAt, arrivalConditionDeclinedAt=$arrivalConditionDeclinedAt, deliveryPhotoUrl=$deliveryPhotoUrl, deliveryPhotoSource=$deliveryPhotoSource, purchaseOrderRef=$purchaseOrderRef, arrivalConditionPhotos=$arrivalConditionPhotos, buyerEmail=$buyerEmail, fulfillmentMethod=$fulfillmentMethod, source_=$source_, platformConfirmedAt=$platformConfirmedAt, assigneeMemberId=$assigneeMemberId, createdAt=$createdAt, updatedAt=$updatedAt, deletedAt=$deletedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -487,6 +515,12 @@ class ListOrdersItem {
     }
     if (trade != null) {
       json[r'trade'] = trade;
+    }
+    if (buyerCompany != null) {
+      json[r'buyerCompany'] = buyerCompany;
+    }
+    if (buyerAddress != null) {
+      json[r'buyerAddress'] = buyerAddress;
     }
     if (salePrice != null) {
       json[r'salePrice'] = salePrice;
@@ -525,6 +559,9 @@ class ListOrdersItem {
       json[r'platform'] = platform;
     if (platformOrderId != null) {
       json[r'platformOrderId'] = platformOrderId;
+    }
+    if (orderNumber != null) {
+      json[r'orderNumber'] = orderNumber;
     }
     if (reportedByAppId != null) {
       json[r'reportedByAppId'] = reportedByAppId;
@@ -642,6 +679,9 @@ class ListOrdersItem {
     if (lastChatCheckAt != null) {
       json[r'lastChatCheckAt'] = lastChatCheckAt.toUtc().toIso8601String();
     }
+    if (lastTrackingCheckAt != null) {
+      json[r'lastTrackingCheckAt'] = lastTrackingCheckAt.toUtc().toIso8601String();
+    }
       json[r'isDisputed'] = isDisputed;
     if (disputeReason != null) {
       json[r'disputeReason'] = disputeReason;
@@ -702,6 +742,9 @@ class ListOrdersItem {
     if (platformConfirmedAt != null) {
       json[r'platformConfirmedAt'] = platformConfirmedAt.toUtc().toIso8601String();
     }
+    if (assigneeMemberId != null) {
+      json[r'assigneeMemberId'] = assigneeMemberId;
+    }
       json[r'createdAt'] = createdAt.toUtc().toIso8601String();
       json[r'updatedAt'] = updatedAt.toUtc().toIso8601String();
     if (deletedAt != null) {
@@ -719,6 +762,8 @@ class ListOrdersItem {
       return ListOrdersItem(
         appShare: GetOrderResponseAppShare.fromJson(json[r'appShare']),
         trade: GetOrderResponseTrade.fromJson(json[r'trade']),
+        buyerCompany: GetOrderResponseBuyerCompany.fromJson(json[r'buyerCompany']),
+        buyerAddress: GetOrderResponseBuyerAddress.fromJson(json[r'buyerAddress']),
         salePrice: json[r'salePrice'] == null
           ? null
           : num.parse(json[r'salePrice'].toString()),
@@ -745,6 +790,7 @@ class ListOrdersItem {
         platformListingId: mapValueOfType<String>(json, r'platformListingId'),
         platform: mapValueOfType<String>(json, r'platform'),
         platformOrderId: mapValueOfType<String>(json, r'platformOrderId'),
+        orderNumber: mapValueOfType<String>(json, r'orderNumber'),
         reportedByAppId: mapValueOfType<String>(json, r'reportedByAppId'),
         storefrontId: mapValueOfType<String>(json, r'storefrontId'),
         buyerUsername: mapValueOfType<String>(json, r'buyerUsername'),
@@ -793,6 +839,7 @@ class ListOrdersItem {
           : num.parse(json[r'oversoldBy'].toString()),
         lastStatusCheckAt: mapDateTime(json, r'lastStatusCheckAt', ''),
         lastChatCheckAt: mapDateTime(json, r'lastChatCheckAt', ''),
+        lastTrackingCheckAt: mapDateTime(json, r'lastTrackingCheckAt', ''),
         isDisputed: mapValueOfType<bool>(json, r'isDisputed'),
         disputeReason: mapValueOfType<String>(json, r'disputeReason'),
         disputePlatformCaseId: mapValueOfType<String>(json, r'disputePlatformCaseId'),
@@ -817,6 +864,7 @@ class ListOrdersItem {
         fulfillmentMethod: mapValueOfType<String>(json, r'fulfillmentMethod'),
         source_: mapValueOfType<String>(json, r'source'),
         platformConfirmedAt: mapDateTime(json, r'platformConfirmedAt', ''),
+        assigneeMemberId: mapValueOfType<String>(json, r'assigneeMemberId'),
         createdAt: mapDateTime(json, r'createdAt', ''),
         updatedAt: mapDateTime(json, r'updatedAt', ''),
         deletedAt: mapDateTime(json, r'deletedAt', ''),

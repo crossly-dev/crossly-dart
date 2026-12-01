@@ -77,7 +77,7 @@ class CreateMagicScanSynthesizeResponsePayload {
 
   num weightOz;
 
-  CreateMagicScanSynthesizeResponsePayloadDimensions dimensions;
+  CreateMeTemplateRequestDimensions dimensions;
 
   /// Echoed user-selected price (cents). Set on every synthesize call so the master form's defaultPrice input gets populated regardless of which path (AI or heuristic) generated the rest.
   num priceCents;
@@ -107,12 +107,12 @@ class CreateMagicScanSynthesizeResponsePayload {
   /// What the seller paid, per physical unit, in cents — the auto-created inventory item's `costBasisCents`. Nothing wrote that column from any create path, so every Magic List item had a NULL cost basis and every sale of one reported its full sale price as profit. Undefined = unknown, which stays NULL (0 would be a claim that the item was free).
   num costBasisCents;
 
-  CreateMagicScanSynthesizeResponsePayloadDimensions chosenDimensions;
+  CreateMeTemplateRequestDimensions chosenDimensions;
 
   /// Every photo the seller uploaded for the source scan, primary first. The NewListingPage hydrator drops these straight into the form's images state so the seller doesn't have to re-upload.
   List<String> imageUrls;
 
-  CreateMagicScanSynthesizeResponsePayloadCategory category;
+  CreateMeTemplateRequestCategoryPath category;
 
   /// eBay item-specifics: Department/Gender/Style/Pattern/Type. These drive the eBay-required aspects on the form's Item Details section. Mostly only eBay matches have them.
   String department;
@@ -379,7 +379,7 @@ class CreateMagicScanSynthesizeResponsePayload {
         weightOz: json[r'weightOz'] == null
           ? null
           : num.parse(json[r'weightOz'].toString()),
-        dimensions: CreateMagicScanSynthesizeResponsePayloadDimensions.fromJson(json[r'dimensions']),
+        dimensions: CreateMeTemplateRequestDimensions.fromJson(json[r'dimensions']),
         priceCents: json[r'priceCents'] == null
           ? null
           : num.parse(json[r'priceCents'].toString()),
@@ -406,11 +406,11 @@ class CreateMagicScanSynthesizeResponsePayload {
         costBasisCents: json[r'costBasisCents'] == null
           ? null
           : num.parse(json[r'costBasisCents'].toString()),
-        chosenDimensions: CreateMagicScanSynthesizeResponsePayloadDimensions.fromJson(json[r'chosenDimensions']),
+        chosenDimensions: CreateMeTemplateRequestDimensions.fromJson(json[r'chosenDimensions']),
         imageUrls: json[r'imageUrls'] is List
           ? (json[r'imageUrls'] as List).cast<String>()
           : null,
-        category: CreateMagicScanSynthesizeResponsePayloadCategory.fromJson(json[r'category']),
+        category: CreateMeTemplateRequestCategoryPath.fromJson(json[r'category']),
         department: mapValueOfType<String>(json, r'department'),
         gender: mapValueOfType<String>(json, r'gender'),
         style: mapValueOfType<String>(json, r'style'),
@@ -484,8 +484,8 @@ class CreateMagicScanSynthesizeResponsePayloadConditionEnum {
 
   static const new_ = CreateMagicScanSynthesizeResponsePayloadConditionEnum._(r'new');
   static const good = CreateMagicScanSynthesizeResponsePayloadConditionEnum._(r'good');
-  static const fair = CreateMagicScanSynthesizeResponsePayloadConditionEnum._(r'fair');
   static const likeNew = CreateMagicScanSynthesizeResponsePayloadConditionEnum._(r'like_new');
+  static const fair = CreateMagicScanSynthesizeResponsePayloadConditionEnum._(r'fair');
   static const poor = CreateMagicScanSynthesizeResponsePayloadConditionEnum._(r'poor');
   static const refurbished = CreateMagicScanSynthesizeResponsePayloadConditionEnum._(r'refurbished');
 
@@ -493,8 +493,8 @@ class CreateMagicScanSynthesizeResponsePayloadConditionEnum {
   static const values = <CreateMagicScanSynthesizeResponsePayloadConditionEnum>[
     new_,
     good,
-    fair,
     likeNew,
+    fair,
     poor,
     refurbished,
   ];
@@ -530,8 +530,8 @@ class CreateMagicScanSynthesizeResponsePayloadConditionEnumTypeTransformer {
       switch (data.toString()) {
         case r'new': return CreateMagicScanSynthesizeResponsePayloadConditionEnum.new_;
         case r'good': return CreateMagicScanSynthesizeResponsePayloadConditionEnum.good;
-        case r'fair': return CreateMagicScanSynthesizeResponsePayloadConditionEnum.fair;
         case r'like_new': return CreateMagicScanSynthesizeResponsePayloadConditionEnum.likeNew;
+        case r'fair': return CreateMagicScanSynthesizeResponsePayloadConditionEnum.fair;
         case r'poor': return CreateMagicScanSynthesizeResponsePayloadConditionEnum.poor;
         case r'refurbished': return CreateMagicScanSynthesizeResponsePayloadConditionEnum.refurbished;
         default:

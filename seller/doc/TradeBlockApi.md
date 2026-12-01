@@ -69,7 +69,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createTradeBlockEvolutionRecipe**
-> CreateTradeBlockEvolutionRecipeResponse createTradeBlockEvolutionRecipe()
+> CreateTradeBlockEvolutionRecipeResponse createTradeBlockEvolutionRecipe(createTradeBlockEvolutionRecipeRequest)
 
 Author a Trade Evolution recipe (a graded item or pair that, when swapped, unlocks a cosmetic you designed). Born unreviewed until ops approves.
 
@@ -84,9 +84,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = TradeBlockApi();
+final createTradeBlockEvolutionRecipeRequest = CreateTradeBlockEvolutionRecipeRequest(); // CreateTradeBlockEvolutionRecipeRequest | 
 
 try {
-    final result = api_instance.createTradeBlockEvolutionRecipe();
+    final result = api_instance.createTradeBlockEvolutionRecipe(createTradeBlockEvolutionRecipeRequest);
     print(result);
 } catch (e) {
     print('Exception when calling TradeBlockApi->createTradeBlockEvolutionRecipe: $e\n');
@@ -94,7 +95,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createTradeBlockEvolutionRecipeRequest** | **CreateTradeBlockEvolutionRecipeRequest**|  | 
 
 ### Return type
 
@@ -106,13 +110,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createTradeBlockOfferRespond**
-> CreateTradeBlockOfferRespondResponse createTradeBlockOfferRespond(id)
+> CreateTradeBlockOfferRespondResponse createTradeBlockOfferRespond(id, createTradeBlockOfferRespondRequest)
 
 Accept, decline, counter, or withdraw a Trade Block offer.
 
@@ -128,9 +132,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = TradeBlockApi();
 final id = id_example; // String | 
+final createTradeBlockOfferRespondRequest = CreateTradeBlockOfferRespondRequest(); // CreateTradeBlockOfferRespondRequest | 
 
 try {
-    final result = api_instance.createTradeBlockOfferRespond(id);
+    final result = api_instance.createTradeBlockOfferRespond(id, createTradeBlockOfferRespondRequest);
     print(result);
 } catch (e) {
     print('Exception when calling TradeBlockApi->createTradeBlockOfferRespond: $e\n');
@@ -142,6 +147,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createTradeBlockOfferRespondRequest** | **CreateTradeBlockOfferRespondRequest**|  | 
 
 ### Return type
 
@@ -153,7 +159,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -206,7 +212,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createTradeBlockPostOffer**
-> IdResponse createTradeBlockPostOffer(id)
+> IdResponse createTradeBlockPostOffer(id, createTradeBlockPostOfferRequest)
 
 Respond to a post with a concrete swap: items on each side (0..N), optional cash.
 
@@ -222,9 +228,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = TradeBlockApi();
 final id = id_example; // String | 
+final createTradeBlockPostOfferRequest = CreateTradeBlockPostOfferRequest(); // CreateTradeBlockPostOfferRequest | 
 
 try {
-    final result = api_instance.createTradeBlockPostOffer(id);
+    final result = api_instance.createTradeBlockPostOffer(id, createTradeBlockPostOfferRequest);
     print(result);
 } catch (e) {
     print('Exception when calling TradeBlockApi->createTradeBlockPostOffer: $e\n');
@@ -236,6 +243,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createTradeBlockPostOfferRequest** | **CreateTradeBlockPostOfferRequest**|  | 
 
 ### Return type
 
@@ -247,13 +255,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createTradeBlockSetRecipe**
-> CreateTradeBlockSetRecipeResponse createTradeBlockSetRecipe()
+> CreateTradeBlockSetRecipeResponse createTradeBlockSetRecipe(createTradeBlockSetRecipeRequest)
 
 Author a set-completion recipe (a set of items that, once assembled through trading, unlocks a set-master cosmetic you designed). Born unreviewed until ops approves.
 
@@ -268,9 +276,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = TradeBlockApi();
+final createTradeBlockSetRecipeRequest = CreateTradeBlockSetRecipeRequest(); // CreateTradeBlockSetRecipeRequest | 
 
 try {
-    final result = api_instance.createTradeBlockSetRecipe();
+    final result = api_instance.createTradeBlockSetRecipe(createTradeBlockSetRecipeRequest);
     print(result);
 } catch (e) {
     print('Exception when calling TradeBlockApi->createTradeBlockSetRecipe: $e\n');
@@ -278,7 +287,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createTradeBlockSetRecipeRequest** | **CreateTradeBlockSetRecipeRequest**|  | 
 
 ### Return type
 
@@ -290,7 +302,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -14,42 +14,59 @@ class CreatePlatformAccountHistoryImportResponse {
   /// Returns a new [CreatePlatformAccountHistoryImportResponse] instance.
   CreatePlatformAccountHistoryImportResponse({
     @required this.pendingAccounts,
+    this.accountIds,
     @required this.ledgerFired,
     @required this.listingsFired,
+    this.messagesFired,
     @required this.ok,
   });
 
   num pendingAccounts;
 
+  /// The account rows the window was saved on (user_platform_accounts / platform_connections ids).
+  List<String> accountIds;
+
   bool ledgerFired;
 
   bool listingsFired;
+
+  bool messagesFired;
 
   bool ok;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreatePlatformAccountHistoryImportResponse &&
      other.pendingAccounts == pendingAccounts &&
+     other.accountIds == accountIds &&
      other.ledgerFired == ledgerFired &&
      other.listingsFired == listingsFired &&
+     other.messagesFired == messagesFired &&
      other.ok == ok;
 
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
     (pendingAccounts == null ? 0 : pendingAccounts.hashCode) +
+    (accountIds == null ? 0 : accountIds.hashCode) +
     (ledgerFired == null ? 0 : ledgerFired.hashCode) +
     (listingsFired == null ? 0 : listingsFired.hashCode) +
+    (messagesFired == null ? 0 : messagesFired.hashCode) +
     (ok == null ? 0 : ok.hashCode);
 
   @override
-  String toString() => 'CreatePlatformAccountHistoryImportResponse[pendingAccounts=$pendingAccounts, ledgerFired=$ledgerFired, listingsFired=$listingsFired, ok=$ok]';
+  String toString() => 'CreatePlatformAccountHistoryImportResponse[pendingAccounts=$pendingAccounts, accountIds=$accountIds, ledgerFired=$ledgerFired, listingsFired=$listingsFired, messagesFired=$messagesFired, ok=$ok]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'pendingAccounts'] = pendingAccounts;
+    if (accountIds != null) {
+      json[r'accountIds'] = accountIds;
+    }
       json[r'ledgerFired'] = ledgerFired;
       json[r'listingsFired'] = listingsFired;
+    if (messagesFired != null) {
+      json[r'messagesFired'] = messagesFired;
+    }
       json[r'ok'] = ok;
     return json;
   }
@@ -64,8 +81,12 @@ class CreatePlatformAccountHistoryImportResponse {
         pendingAccounts: json[r'pendingAccounts'] == null
           ? null
           : num.parse(json[r'pendingAccounts'].toString()),
+        accountIds: json[r'accountIds'] is List
+          ? (json[r'accountIds'] as List).cast<String>()
+          : null,
         ledgerFired: mapValueOfType<bool>(json, r'ledgerFired'),
         listingsFired: mapValueOfType<bool>(json, r'listingsFired'),
+        messagesFired: mapValueOfType<bool>(json, r'messagesFired'),
         ok: mapValueOfType<bool>(json, r'ok'),
       );
     }

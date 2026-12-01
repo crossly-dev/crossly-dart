@@ -32,8 +32,8 @@ class GetSpatialPublicResponseDataProfileDefaultSortByItem {
   static const title = GetSpatialPublicResponseDataProfileDefaultSortByItem._(r'title');
   static const valueOption = GetSpatialPublicResponseDataProfileDefaultSortByItem._(r'value');
   static const set = GetSpatialPublicResponseDataProfileDefaultSortByItem._(r'set');
-  static const team = GetSpatialPublicResponseDataProfileDefaultSortByItem._(r'team');
   static const year = GetSpatialPublicResponseDataProfileDefaultSortByItem._(r'year');
+  static const team = GetSpatialPublicResponseDataProfileDefaultSortByItem._(r'team');
   static const grade = GetSpatialPublicResponseDataProfileDefaultSortByItem._(r'grade');
   static const game = GetSpatialPublicResponseDataProfileDefaultSortByItem._(r'game');
   static const franchise = GetSpatialPublicResponseDataProfileDefaultSortByItem._(r'franchise');
@@ -53,8 +53,8 @@ class GetSpatialPublicResponseDataProfileDefaultSortByItem {
     title,
     valueOption,
     set,
-    team,
     year,
+    team,
     grade,
     game,
     franchise,
@@ -102,8 +102,8 @@ class GetSpatialPublicResponseDataProfileDefaultSortByItemTypeTransformer {
         case r'title': return GetSpatialPublicResponseDataProfileDefaultSortByItem.title;
         case r'value': return GetSpatialPublicResponseDataProfileDefaultSortByItem.valueOption;
         case r'set': return GetSpatialPublicResponseDataProfileDefaultSortByItem.set;
-        case r'team': return GetSpatialPublicResponseDataProfileDefaultSortByItem.team;
         case r'year': return GetSpatialPublicResponseDataProfileDefaultSortByItem.year;
+        case r'team': return GetSpatialPublicResponseDataProfileDefaultSortByItem.team;
         case r'grade': return GetSpatialPublicResponseDataProfileDefaultSortByItem.grade;
         case r'game': return GetSpatialPublicResponseDataProfileDefaultSortByItem.game;
         case r'franchise': return GetSpatialPublicResponseDataProfileDefaultSortByItem.franchise;

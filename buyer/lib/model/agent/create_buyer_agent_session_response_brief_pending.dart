@@ -132,14 +132,14 @@ class CreateBuyerAgentSessionResponseBriefPendingKindEnum {
 
   String toJson() => value;
 
-  static const return_ = CreateBuyerAgentSessionResponseBriefPendingKindEnum._(r'return');
   static const cancel = CreateBuyerAgentSessionResponseBriefPendingKindEnum._(r'cancel');
+  static const return_ = CreateBuyerAgentSessionResponseBriefPendingKindEnum._(r'return');
   static const dispute = CreateBuyerAgentSessionResponseBriefPendingKindEnum._(r'dispute');
 
   /// List of all possible values in this [enum][CreateBuyerAgentSessionResponseBriefPendingKindEnum].
   static const values = <CreateBuyerAgentSessionResponseBriefPendingKindEnum>[
-    return_,
     cancel,
+    return_,
     dispute,
   ];
 
@@ -172,8 +172,8 @@ class CreateBuyerAgentSessionResponseBriefPendingKindEnumTypeTransformer {
   CreateBuyerAgentSessionResponseBriefPendingKindEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'return': return CreateBuyerAgentSessionResponseBriefPendingKindEnum.return_;
         case r'cancel': return CreateBuyerAgentSessionResponseBriefPendingKindEnum.cancel;
+        case r'return': return CreateBuyerAgentSessionResponseBriefPendingKindEnum.return_;
         case r'dispute': return CreateBuyerAgentSessionResponseBriefPendingKindEnum.dispute;
         default:
           if (allowNull == false) {

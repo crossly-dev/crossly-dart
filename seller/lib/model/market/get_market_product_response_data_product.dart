@@ -20,11 +20,12 @@ class GetMarketProductResponseDataProduct {
     @required this.createdAt,
     @required this.status,
     this.retailCents,
+    this.externalId,
+    this.approvedAt,
     this.imageUrl,
+    @required this.featured,
     @required this.categorySlug,
     this.approvedByUserId,
-    this.approvedAt,
-    this.externalId,
     this.model,
     this.colorway,
     this.styleCode,
@@ -39,7 +40,6 @@ class GetMarketProductResponseDataProduct {
     this.preferredProviderSlug,
     @required this.allowPreBid,
     this.preBidOpensAt,
-    @required this.featured,
     this.externalSource,
     this.externalSyncedAt,
     this.gradedGradeKeys = const [],
@@ -69,15 +69,17 @@ class GetMarketProductResponseDataProduct {
 
   num retailCents;
 
+  String externalId;
+
+  DateTime approvedAt;
+
   String imageUrl;
+
+  bool featured;
 
   String categorySlug;
 
   String approvedByUserId;
-
-  DateTime approvedAt;
-
-  String externalId;
 
   String model;
 
@@ -106,8 +108,6 @@ class GetMarketProductResponseDataProduct {
   bool allowPreBid;
 
   DateTime preBidOpensAt;
-
-  bool featured;
 
   String externalSource;
 
@@ -144,11 +144,12 @@ class GetMarketProductResponseDataProduct {
      other.createdAt == createdAt &&
      other.status == status &&
      other.retailCents == retailCents &&
+     other.externalId == externalId &&
+     other.approvedAt == approvedAt &&
      other.imageUrl == imageUrl &&
+     other.featured == featured &&
      other.categorySlug == categorySlug &&
      other.approvedByUserId == approvedByUserId &&
-     other.approvedAt == approvedAt &&
-     other.externalId == externalId &&
      other.model == model &&
      other.colorway == colorway &&
      other.styleCode == styleCode &&
@@ -163,7 +164,6 @@ class GetMarketProductResponseDataProduct {
      other.preferredProviderSlug == preferredProviderSlug &&
      other.allowPreBid == allowPreBid &&
      other.preBidOpensAt == preBidOpensAt &&
-     other.featured == featured &&
      other.externalSource == externalSource &&
      other.externalSyncedAt == externalSyncedAt &&
      other.gradedGradeKeys == gradedGradeKeys &&
@@ -188,11 +188,12 @@ class GetMarketProductResponseDataProduct {
     (createdAt == null ? 0 : createdAt.hashCode) +
     (status == null ? 0 : status.hashCode) +
     (retailCents == null ? 0 : retailCents.hashCode) +
+    (externalId == null ? 0 : externalId.hashCode) +
+    (approvedAt == null ? 0 : approvedAt.hashCode) +
     (imageUrl == null ? 0 : imageUrl.hashCode) +
+    (featured == null ? 0 : featured.hashCode) +
     (categorySlug == null ? 0 : categorySlug.hashCode) +
     (approvedByUserId == null ? 0 : approvedByUserId.hashCode) +
-    (approvedAt == null ? 0 : approvedAt.hashCode) +
-    (externalId == null ? 0 : externalId.hashCode) +
     (model == null ? 0 : model.hashCode) +
     (colorway == null ? 0 : colorway.hashCode) +
     (styleCode == null ? 0 : styleCode.hashCode) +
@@ -207,7 +208,6 @@ class GetMarketProductResponseDataProduct {
     (preferredProviderSlug == null ? 0 : preferredProviderSlug.hashCode) +
     (allowPreBid == null ? 0 : allowPreBid.hashCode) +
     (preBidOpensAt == null ? 0 : preBidOpensAt.hashCode) +
-    (featured == null ? 0 : featured.hashCode) +
     (externalSource == null ? 0 : externalSource.hashCode) +
     (externalSyncedAt == null ? 0 : externalSyncedAt.hashCode) +
     (gradedGradeKeys == null ? 0 : gradedGradeKeys.hashCode) +
@@ -223,7 +223,7 @@ class GetMarketProductResponseDataProduct {
     (metalForm == null ? 0 : metalForm.hashCode);
 
   @override
-  String toString() => 'GetMarketProductResponseDataProduct[images=$images, id=$id, brand=$brand, name=$name, createdAt=$createdAt, status=$status, retailCents=$retailCents, imageUrl=$imageUrl, categorySlug=$categorySlug, approvedByUserId=$approvedByUserId, approvedAt=$approvedAt, externalId=$externalId, model=$model, colorway=$colorway, styleCode=$styleCode, releaseDate=$releaseDate, submittedByUserId=$submittedByUserId, rejectionReason=$rejectionReason, proposedVariants=$proposedVariants, verification=$verification, aiVerdict=$aiVerdict, submissionSource=$submissionSource, duplicateOfSkuId=$duplicateOfSkuId, preferredProviderSlug=$preferredProviderSlug, allowPreBid=$allowPreBid, preBidOpensAt=$preBidOpensAt, featured=$featured, externalSource=$externalSource, externalSyncedAt=$externalSyncedAt, gradedGradeKeys=$gradedGradeKeys, lowestAskCents=$lowestAskCents, highestBidCents=$highestBidCents, lastSaleCents=$lastSaleCents, tradesCount=$tradesCount, popularity=$popularity, colorFamily=$colorFamily, metal=$metal, grossWeightMg=$grossWeightMg, finenessPpm=$finenessPpm, metalForm=$metalForm]';
+  String toString() => 'GetMarketProductResponseDataProduct[images=$images, id=$id, brand=$brand, name=$name, createdAt=$createdAt, status=$status, retailCents=$retailCents, externalId=$externalId, approvedAt=$approvedAt, imageUrl=$imageUrl, featured=$featured, categorySlug=$categorySlug, approvedByUserId=$approvedByUserId, model=$model, colorway=$colorway, styleCode=$styleCode, releaseDate=$releaseDate, submittedByUserId=$submittedByUserId, rejectionReason=$rejectionReason, proposedVariants=$proposedVariants, verification=$verification, aiVerdict=$aiVerdict, submissionSource=$submissionSource, duplicateOfSkuId=$duplicateOfSkuId, preferredProviderSlug=$preferredProviderSlug, allowPreBid=$allowPreBid, preBidOpensAt=$preBidOpensAt, externalSource=$externalSource, externalSyncedAt=$externalSyncedAt, gradedGradeKeys=$gradedGradeKeys, lowestAskCents=$lowestAskCents, highestBidCents=$highestBidCents, lastSaleCents=$lastSaleCents, tradesCount=$tradesCount, popularity=$popularity, colorFamily=$colorFamily, metal=$metal, grossWeightMg=$grossWeightMg, finenessPpm=$finenessPpm, metalForm=$metalForm]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -238,18 +238,19 @@ class GetMarketProductResponseDataProduct {
     if (retailCents != null) {
       json[r'retailCents'] = retailCents;
     }
-    if (imageUrl != null) {
-      json[r'imageUrl'] = imageUrl;
-    }
-      json[r'categorySlug'] = categorySlug;
-    if (approvedByUserId != null) {
-      json[r'approvedByUserId'] = approvedByUserId;
+    if (externalId != null) {
+      json[r'externalId'] = externalId;
     }
     if (approvedAt != null) {
       json[r'approvedAt'] = approvedAt.toUtc().toIso8601String();
     }
-    if (externalId != null) {
-      json[r'externalId'] = externalId;
+    if (imageUrl != null) {
+      json[r'imageUrl'] = imageUrl;
+    }
+      json[r'featured'] = featured;
+      json[r'categorySlug'] = categorySlug;
+    if (approvedByUserId != null) {
+      json[r'approvedByUserId'] = approvedByUserId;
     }
     if (model != null) {
       json[r'model'] = model;
@@ -287,7 +288,6 @@ class GetMarketProductResponseDataProduct {
     if (preBidOpensAt != null) {
       json[r'preBidOpensAt'] = preBidOpensAt.toUtc().toIso8601String();
     }
-      json[r'featured'] = featured;
     if (externalSource != null) {
       json[r'externalSource'] = externalSource;
     }
@@ -338,11 +338,12 @@ class GetMarketProductResponseDataProduct {
         retailCents: json[r'retailCents'] == null
           ? null
           : num.parse(json[r'retailCents'].toString()),
+        externalId: mapValueOfType<String>(json, r'externalId'),
+        approvedAt: mapDateTime(json, r'approvedAt', ''),
         imageUrl: mapValueOfType<String>(json, r'imageUrl'),
+        featured: mapValueOfType<bool>(json, r'featured'),
         categorySlug: mapValueOfType<String>(json, r'categorySlug'),
         approvedByUserId: mapValueOfType<String>(json, r'approvedByUserId'),
-        approvedAt: mapDateTime(json, r'approvedAt', ''),
-        externalId: mapValueOfType<String>(json, r'externalId'),
         model: mapValueOfType<String>(json, r'model'),
         colorway: mapValueOfType<String>(json, r'colorway'),
         styleCode: mapValueOfType<String>(json, r'styleCode'),
@@ -357,7 +358,6 @@ class GetMarketProductResponseDataProduct {
         preferredProviderSlug: mapValueOfType<String>(json, r'preferredProviderSlug'),
         allowPreBid: mapValueOfType<bool>(json, r'allowPreBid'),
         preBidOpensAt: mapDateTime(json, r'preBidOpensAt', ''),
-        featured: mapValueOfType<bool>(json, r'featured'),
         externalSource: mapValueOfType<String>(json, r'externalSource'),
         externalSyncedAt: mapDateTime(json, r'externalSyncedAt', ''),
         gradedGradeKeys: json[r'gradedGradeKeys'] is List

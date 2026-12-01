@@ -17,10 +17,10 @@ class CreateInboxCannedResponseResponseCannedResponse {
     @required this.name,
     @required this.createdAt,
     @required this.userId,
+    @required this.sortOrder,
     this.title,
     @required this.body,
     @required this.surface,
-    @required this.sortOrder,
   });
 
   String id;
@@ -31,13 +31,13 @@ class CreateInboxCannedResponseResponseCannedResponse {
 
   String userId;
 
+  num sortOrder;
+
   String title;
 
   String body;
 
   String surface;
-
-  num sortOrder;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateInboxCannedResponseResponseCannedResponse &&
@@ -45,10 +45,10 @@ class CreateInboxCannedResponseResponseCannedResponse {
      other.name == name &&
      other.createdAt == createdAt &&
      other.userId == userId &&
+     other.sortOrder == sortOrder &&
      other.title == title &&
      other.body == body &&
-     other.surface == surface &&
-     other.sortOrder == sortOrder;
+     other.surface == surface;
 
   @override
   int get hashCode =>
@@ -57,13 +57,13 @@ class CreateInboxCannedResponseResponseCannedResponse {
     (name == null ? 0 : name.hashCode) +
     (createdAt == null ? 0 : createdAt.hashCode) +
     (userId == null ? 0 : userId.hashCode) +
+    (sortOrder == null ? 0 : sortOrder.hashCode) +
     (title == null ? 0 : title.hashCode) +
     (body == null ? 0 : body.hashCode) +
-    (surface == null ? 0 : surface.hashCode) +
-    (sortOrder == null ? 0 : sortOrder.hashCode);
+    (surface == null ? 0 : surface.hashCode);
 
   @override
-  String toString() => 'CreateInboxCannedResponseResponseCannedResponse[id=$id, name=$name, createdAt=$createdAt, userId=$userId, title=$title, body=$body, surface=$surface, sortOrder=$sortOrder]';
+  String toString() => 'CreateInboxCannedResponseResponseCannedResponse[id=$id, name=$name, createdAt=$createdAt, userId=$userId, sortOrder=$sortOrder, title=$title, body=$body, surface=$surface]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -71,12 +71,12 @@ class CreateInboxCannedResponseResponseCannedResponse {
       json[r'name'] = name;
       json[r'createdAt'] = createdAt.toUtc().toIso8601String();
       json[r'userId'] = userId;
+      json[r'sortOrder'] = sortOrder;
     if (title != null) {
       json[r'title'] = title;
     }
       json[r'body'] = body;
       json[r'surface'] = surface;
-      json[r'sortOrder'] = sortOrder;
     return json;
   }
 
@@ -91,12 +91,12 @@ class CreateInboxCannedResponseResponseCannedResponse {
         name: mapValueOfType<String>(json, r'name'),
         createdAt: mapDateTime(json, r'createdAt', ''),
         userId: mapValueOfType<String>(json, r'userId'),
-        title: mapValueOfType<String>(json, r'title'),
-        body: mapValueOfType<String>(json, r'body'),
-        surface: mapValueOfType<String>(json, r'surface'),
         sortOrder: json[r'sortOrder'] == null
           ? null
           : num.parse(json[r'sortOrder'].toString()),
+        title: mapValueOfType<String>(json, r'title'),
+        body: mapValueOfType<String>(json, r'body'),
+        surface: mapValueOfType<String>(json, r'surface'),
       );
     }
     return null;

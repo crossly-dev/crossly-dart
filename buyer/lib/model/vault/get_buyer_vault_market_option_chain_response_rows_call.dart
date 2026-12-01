@@ -368,13 +368,13 @@ class GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum {
 
   String toJson() => value;
 
-  static const monthly = GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum._(r'monthly');
   static const weekly = GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum._(r'weekly');
+  static const monthly = GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum._(r'monthly');
 
   /// List of all possible values in this [enum][GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum].
   static const values = <GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum>[
-    monthly,
     weekly,
+    monthly,
   ];
 
   static GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum fromJson(dynamic value) =>
@@ -406,8 +406,8 @@ class GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnumTypeTransformer {
   GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'monthly': return GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum.monthly;
         case r'weekly': return GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum.weekly;
+        case r'monthly': return GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum.monthly;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');
@@ -435,16 +435,16 @@ class GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum {
 
   String toJson() => value;
 
-  static const open = GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum._(r'open');
   static const expired = GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum._(r'expired');
+  static const open = GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum._(r'open');
   static const delisted = GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum._(r'delisted');
   static const settled = GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum._(r'settled');
   static const frozen = GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum._(r'frozen');
 
   /// List of all possible values in this [enum][GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum].
   static const values = <GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum>[
-    open,
     expired,
+    open,
     delisted,
     settled,
     frozen,
@@ -479,8 +479,8 @@ class GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnumTypeTransformer {
   GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'open': return GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum.open;
         case r'expired': return GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum.expired;
+        case r'open': return GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum.open;
         case r'delisted': return GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum.delisted;
         case r'settled': return GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum.settled;
         case r'frozen': return GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum.frozen;

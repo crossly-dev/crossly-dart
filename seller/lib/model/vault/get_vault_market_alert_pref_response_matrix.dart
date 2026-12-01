@@ -13,9 +13,10 @@ part of openapi.api;
 class GetVaultMarketAlertPrefResponseMatrix {
   /// Returns a new [GetVaultMarketAlertPrefResponseMatrix] instance.
   GetVaultMarketAlertPrefResponseMatrix({
+    @required this.fill,
     @required this.account,
     @required this.price,
-    @required this.fill,
+    @required this.follow,
     @required this.auction,
     @required this.prediction,
     @required this.optionExpiry,
@@ -25,52 +26,52 @@ class GetVaultMarketAlertPrefResponseMatrix {
     @required this.marketOpen,
     @required this.receiptToken,
     @required this.setGoal,
-    @required this.follow,
     @required this.shareOffering,
     @required this.shareVote,
     @required this.optionSettlement,
     @required this.predictionOdds,
   });
 
-  GetVaultMarketAlertPrefResponseMatrixAccount account;
+  GetVaultMarketAlertPrefResponseMatrixFill fill;
 
-  GetVaultMarketAlertPrefResponseMatrixAccount price;
+  GetVaultMarketAlertPrefResponseMatrixFill account;
 
-  GetVaultMarketAlertPrefResponseMatrixAccount fill;
+  GetVaultMarketAlertPrefResponseMatrixFill price;
 
-  GetVaultMarketAlertPrefResponseMatrixAccount auction;
+  GetVaultMarketAlertPrefResponseMatrixFill follow;
 
-  GetVaultMarketAlertPrefResponseMatrixAccount prediction;
+  GetVaultMarketAlertPrefResponseMatrixFill auction;
 
-  GetVaultMarketAlertPrefResponseMatrixAccount optionExpiry;
+  GetVaultMarketAlertPrefResponseMatrixFill prediction;
 
-  GetVaultMarketAlertPrefResponseMatrixAccount marginCall;
+  GetVaultMarketAlertPrefResponseMatrixFill optionExpiry;
 
-  GetVaultMarketAlertPrefResponseMatrixAccount adl;
+  GetVaultMarketAlertPrefResponseMatrixFill marginCall;
 
-  GetVaultMarketAlertPrefResponseMatrixAccount p2pLoan;
+  GetVaultMarketAlertPrefResponseMatrixFill adl;
 
-  GetVaultMarketAlertPrefResponseMatrixAccount marketOpen;
+  GetVaultMarketAlertPrefResponseMatrixFill p2pLoan;
 
-  GetVaultMarketAlertPrefResponseMatrixAccount receiptToken;
+  GetVaultMarketAlertPrefResponseMatrixFill marketOpen;
 
-  GetVaultMarketAlertPrefResponseMatrixAccount setGoal;
+  GetVaultMarketAlertPrefResponseMatrixFill receiptToken;
 
-  GetVaultMarketAlertPrefResponseMatrixAccount follow;
+  GetVaultMarketAlertPrefResponseMatrixFill setGoal;
 
-  GetVaultMarketAlertPrefResponseMatrixAccount shareOffering;
+  GetVaultMarketAlertPrefResponseMatrixFill shareOffering;
 
-  GetVaultMarketAlertPrefResponseMatrixAccount shareVote;
+  GetVaultMarketAlertPrefResponseMatrixFill shareVote;
 
-  GetVaultMarketAlertPrefResponseMatrixAccount optionSettlement;
+  GetVaultMarketAlertPrefResponseMatrixFill optionSettlement;
 
-  GetVaultMarketAlertPrefResponseMatrixAccount predictionOdds;
+  GetVaultMarketAlertPrefResponseMatrixFill predictionOdds;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketAlertPrefResponseMatrix &&
+     other.fill == fill &&
      other.account == account &&
      other.price == price &&
-     other.fill == fill &&
+     other.follow == follow &&
      other.auction == auction &&
      other.prediction == prediction &&
      other.optionExpiry == optionExpiry &&
@@ -80,7 +81,6 @@ class GetVaultMarketAlertPrefResponseMatrix {
      other.marketOpen == marketOpen &&
      other.receiptToken == receiptToken &&
      other.setGoal == setGoal &&
-     other.follow == follow &&
      other.shareOffering == shareOffering &&
      other.shareVote == shareVote &&
      other.optionSettlement == optionSettlement &&
@@ -89,9 +89,10 @@ class GetVaultMarketAlertPrefResponseMatrix {
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
+    (fill == null ? 0 : fill.hashCode) +
     (account == null ? 0 : account.hashCode) +
     (price == null ? 0 : price.hashCode) +
-    (fill == null ? 0 : fill.hashCode) +
+    (follow == null ? 0 : follow.hashCode) +
     (auction == null ? 0 : auction.hashCode) +
     (prediction == null ? 0 : prediction.hashCode) +
     (optionExpiry == null ? 0 : optionExpiry.hashCode) +
@@ -101,20 +102,20 @@ class GetVaultMarketAlertPrefResponseMatrix {
     (marketOpen == null ? 0 : marketOpen.hashCode) +
     (receiptToken == null ? 0 : receiptToken.hashCode) +
     (setGoal == null ? 0 : setGoal.hashCode) +
-    (follow == null ? 0 : follow.hashCode) +
     (shareOffering == null ? 0 : shareOffering.hashCode) +
     (shareVote == null ? 0 : shareVote.hashCode) +
     (optionSettlement == null ? 0 : optionSettlement.hashCode) +
     (predictionOdds == null ? 0 : predictionOdds.hashCode);
 
   @override
-  String toString() => 'GetVaultMarketAlertPrefResponseMatrix[account=$account, price=$price, fill=$fill, auction=$auction, prediction=$prediction, optionExpiry=$optionExpiry, marginCall=$marginCall, adl=$adl, p2pLoan=$p2pLoan, marketOpen=$marketOpen, receiptToken=$receiptToken, setGoal=$setGoal, follow=$follow, shareOffering=$shareOffering, shareVote=$shareVote, optionSettlement=$optionSettlement, predictionOdds=$predictionOdds]';
+  String toString() => 'GetVaultMarketAlertPrefResponseMatrix[fill=$fill, account=$account, price=$price, follow=$follow, auction=$auction, prediction=$prediction, optionExpiry=$optionExpiry, marginCall=$marginCall, adl=$adl, p2pLoan=$p2pLoan, marketOpen=$marketOpen, receiptToken=$receiptToken, setGoal=$setGoal, shareOffering=$shareOffering, shareVote=$shareVote, optionSettlement=$optionSettlement, predictionOdds=$predictionOdds]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
+      json[r'fill'] = fill;
       json[r'account'] = account;
       json[r'price'] = price;
-      json[r'fill'] = fill;
+      json[r'follow'] = follow;
       json[r'auction'] = auction;
       json[r'prediction'] = prediction;
       json[r'option_expiry'] = optionExpiry;
@@ -124,7 +125,6 @@ class GetVaultMarketAlertPrefResponseMatrix {
       json[r'market_open'] = marketOpen;
       json[r'receipt_token'] = receiptToken;
       json[r'set_goal'] = setGoal;
-      json[r'follow'] = follow;
       json[r'share_offering'] = shareOffering;
       json[r'share_vote'] = shareVote;
       json[r'option_settlement'] = optionSettlement;
@@ -139,23 +139,23 @@ class GetVaultMarketAlertPrefResponseMatrix {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return GetVaultMarketAlertPrefResponseMatrix(
-        account: GetVaultMarketAlertPrefResponseMatrixAccount.fromJson(json[r'account']),
-        price: GetVaultMarketAlertPrefResponseMatrixAccount.fromJson(json[r'price']),
-        fill: GetVaultMarketAlertPrefResponseMatrixAccount.fromJson(json[r'fill']),
-        auction: GetVaultMarketAlertPrefResponseMatrixAccount.fromJson(json[r'auction']),
-        prediction: GetVaultMarketAlertPrefResponseMatrixAccount.fromJson(json[r'prediction']),
-        optionExpiry: GetVaultMarketAlertPrefResponseMatrixAccount.fromJson(json[r'option_expiry']),
-        marginCall: GetVaultMarketAlertPrefResponseMatrixAccount.fromJson(json[r'margin_call']),
-        adl: GetVaultMarketAlertPrefResponseMatrixAccount.fromJson(json[r'adl']),
-        p2pLoan: GetVaultMarketAlertPrefResponseMatrixAccount.fromJson(json[r'p2p_loan']),
-        marketOpen: GetVaultMarketAlertPrefResponseMatrixAccount.fromJson(json[r'market_open']),
-        receiptToken: GetVaultMarketAlertPrefResponseMatrixAccount.fromJson(json[r'receipt_token']),
-        setGoal: GetVaultMarketAlertPrefResponseMatrixAccount.fromJson(json[r'set_goal']),
-        follow: GetVaultMarketAlertPrefResponseMatrixAccount.fromJson(json[r'follow']),
-        shareOffering: GetVaultMarketAlertPrefResponseMatrixAccount.fromJson(json[r'share_offering']),
-        shareVote: GetVaultMarketAlertPrefResponseMatrixAccount.fromJson(json[r'share_vote']),
-        optionSettlement: GetVaultMarketAlertPrefResponseMatrixAccount.fromJson(json[r'option_settlement']),
-        predictionOdds: GetVaultMarketAlertPrefResponseMatrixAccount.fromJson(json[r'prediction_odds']),
+        fill: GetVaultMarketAlertPrefResponseMatrixFill.fromJson(json[r'fill']),
+        account: GetVaultMarketAlertPrefResponseMatrixFill.fromJson(json[r'account']),
+        price: GetVaultMarketAlertPrefResponseMatrixFill.fromJson(json[r'price']),
+        follow: GetVaultMarketAlertPrefResponseMatrixFill.fromJson(json[r'follow']),
+        auction: GetVaultMarketAlertPrefResponseMatrixFill.fromJson(json[r'auction']),
+        prediction: GetVaultMarketAlertPrefResponseMatrixFill.fromJson(json[r'prediction']),
+        optionExpiry: GetVaultMarketAlertPrefResponseMatrixFill.fromJson(json[r'option_expiry']),
+        marginCall: GetVaultMarketAlertPrefResponseMatrixFill.fromJson(json[r'margin_call']),
+        adl: GetVaultMarketAlertPrefResponseMatrixFill.fromJson(json[r'adl']),
+        p2pLoan: GetVaultMarketAlertPrefResponseMatrixFill.fromJson(json[r'p2p_loan']),
+        marketOpen: GetVaultMarketAlertPrefResponseMatrixFill.fromJson(json[r'market_open']),
+        receiptToken: GetVaultMarketAlertPrefResponseMatrixFill.fromJson(json[r'receipt_token']),
+        setGoal: GetVaultMarketAlertPrefResponseMatrixFill.fromJson(json[r'set_goal']),
+        shareOffering: GetVaultMarketAlertPrefResponseMatrixFill.fromJson(json[r'share_offering']),
+        shareVote: GetVaultMarketAlertPrefResponseMatrixFill.fromJson(json[r'share_vote']),
+        optionSettlement: GetVaultMarketAlertPrefResponseMatrixFill.fromJson(json[r'option_settlement']),
+        predictionOdds: GetVaultMarketAlertPrefResponseMatrixFill.fromJson(json[r'prediction_odds']),
       );
     }
     return null;

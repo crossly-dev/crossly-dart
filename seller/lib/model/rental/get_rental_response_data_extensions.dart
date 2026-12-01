@@ -16,6 +16,7 @@ class GetRentalResponseDataExtensions {
     @required this.id,
     @required this.days,
     @required this.cents,
+    @required this.freeDays,
     @required this.status,
     @required this.createdAt,
     this.decidedAt,
@@ -26,6 +27,8 @@ class GetRentalResponseDataExtensions {
   num days;
 
   num cents;
+
+  num freeDays;
 
   String status;
 
@@ -38,6 +41,7 @@ class GetRentalResponseDataExtensions {
      other.id == id &&
      other.days == days &&
      other.cents == cents &&
+     other.freeDays == freeDays &&
      other.status == status &&
      other.createdAt == createdAt &&
      other.decidedAt == decidedAt;
@@ -48,18 +52,20 @@ class GetRentalResponseDataExtensions {
     (id == null ? 0 : id.hashCode) +
     (days == null ? 0 : days.hashCode) +
     (cents == null ? 0 : cents.hashCode) +
+    (freeDays == null ? 0 : freeDays.hashCode) +
     (status == null ? 0 : status.hashCode) +
     (createdAt == null ? 0 : createdAt.hashCode) +
     (decidedAt == null ? 0 : decidedAt.hashCode);
 
   @override
-  String toString() => 'GetRentalResponseDataExtensions[id=$id, days=$days, cents=$cents, status=$status, createdAt=$createdAt, decidedAt=$decidedAt]';
+  String toString() => 'GetRentalResponseDataExtensions[id=$id, days=$days, cents=$cents, freeDays=$freeDays, status=$status, createdAt=$createdAt, decidedAt=$decidedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'id'] = id;
       json[r'days'] = days;
       json[r'cents'] = cents;
+      json[r'freeDays'] = freeDays;
       json[r'status'] = status;
       json[r'createdAt'] = createdAt;
     if (decidedAt != null) {
@@ -82,6 +88,9 @@ class GetRentalResponseDataExtensions {
         cents: json[r'cents'] == null
           ? null
           : num.parse(json[r'cents'].toString()),
+        freeDays: json[r'freeDays'] == null
+          ? null
+          : num.parse(json[r'freeDays'].toString()),
         status: mapValueOfType<String>(json, r'status'),
         createdAt: mapValueOfType<String>(json, r'createdAt'),
         decidedAt: mapValueOfType<String>(json, r'decidedAt'),

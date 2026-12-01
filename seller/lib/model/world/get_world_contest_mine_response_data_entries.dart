@@ -16,8 +16,8 @@ class GetWorldContestMineResponseDataEntries {
     @required this.id,
     @required this.createdAt,
     @required this.userId,
-    this.stripePaymentIntentId,
     @required this.attempts,
+    this.stripePaymentIntentId,
     @required this.contestId,
     this.bestScore,
     this.bestAt,
@@ -30,9 +30,9 @@ class GetWorldContestMineResponseDataEntries {
 
   String userId;
 
-  String stripePaymentIntentId;
-
   num attempts;
+
+  String stripePaymentIntentId;
 
   String contestId;
 
@@ -47,8 +47,8 @@ class GetWorldContestMineResponseDataEntries {
      other.id == id &&
      other.createdAt == createdAt &&
      other.userId == userId &&
-     other.stripePaymentIntentId == stripePaymentIntentId &&
      other.attempts == attempts &&
+     other.stripePaymentIntentId == stripePaymentIntentId &&
      other.contestId == contestId &&
      other.bestScore == bestScore &&
      other.bestAt == bestAt &&
@@ -60,25 +60,25 @@ class GetWorldContestMineResponseDataEntries {
     (id == null ? 0 : id.hashCode) +
     (createdAt == null ? 0 : createdAt.hashCode) +
     (userId == null ? 0 : userId.hashCode) +
-    (stripePaymentIntentId == null ? 0 : stripePaymentIntentId.hashCode) +
     (attempts == null ? 0 : attempts.hashCode) +
+    (stripePaymentIntentId == null ? 0 : stripePaymentIntentId.hashCode) +
     (contestId == null ? 0 : contestId.hashCode) +
     (bestScore == null ? 0 : bestScore.hashCode) +
     (bestAt == null ? 0 : bestAt.hashCode) +
     (paymentState == null ? 0 : paymentState.hashCode);
 
   @override
-  String toString() => 'GetWorldContestMineResponseDataEntries[id=$id, createdAt=$createdAt, userId=$userId, stripePaymentIntentId=$stripePaymentIntentId, attempts=$attempts, contestId=$contestId, bestScore=$bestScore, bestAt=$bestAt, paymentState=$paymentState]';
+  String toString() => 'GetWorldContestMineResponseDataEntries[id=$id, createdAt=$createdAt, userId=$userId, attempts=$attempts, stripePaymentIntentId=$stripePaymentIntentId, contestId=$contestId, bestScore=$bestScore, bestAt=$bestAt, paymentState=$paymentState]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'id'] = id;
       json[r'createdAt'] = createdAt.toUtc().toIso8601String();
       json[r'userId'] = userId;
+      json[r'attempts'] = attempts;
     if (stripePaymentIntentId != null) {
       json[r'stripePaymentIntentId'] = stripePaymentIntentId;
     }
-      json[r'attempts'] = attempts;
       json[r'contestId'] = contestId;
     if (bestScore != null) {
       json[r'bestScore'] = bestScore;
@@ -100,10 +100,10 @@ class GetWorldContestMineResponseDataEntries {
         id: mapValueOfType<String>(json, r'id'),
         createdAt: mapDateTime(json, r'createdAt', ''),
         userId: mapValueOfType<String>(json, r'userId'),
-        stripePaymentIntentId: mapValueOfType<String>(json, r'stripePaymentIntentId'),
         attempts: json[r'attempts'] == null
           ? null
           : num.parse(json[r'attempts'].toString()),
+        stripePaymentIntentId: mapValueOfType<String>(json, r'stripePaymentIntentId'),
         contestId: mapValueOfType<String>(json, r'contestId'),
         bestScore: json[r'bestScore'] == null
           ? null

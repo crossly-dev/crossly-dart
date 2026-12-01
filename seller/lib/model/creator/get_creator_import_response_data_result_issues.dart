@@ -149,25 +149,25 @@ class GetCreatorImportResponseDataResultIssuesCodeEnum {
 
   static const format = GetCreatorImportResponseDataResultIssuesCodeEnum._(r'format');
   static const enum_ = GetCreatorImportResponseDataResultIssuesCodeEnum._(r'enum');
+  static const plan = GetCreatorImportResponseDataResultIssuesCodeEnum._(r'plan');
   static const budget = GetCreatorImportResponseDataResultIssuesCodeEnum._(r'budget');
   static const required_ = GetCreatorImportResponseDataResultIssuesCodeEnum._(r'required');
   static const duplicate = GetCreatorImportResponseDataResultIssuesCodeEnum._(r'duplicate');
   static const tooLarge = GetCreatorImportResponseDataResultIssuesCodeEnum._(r'too_large');
   static const missingFile = GetCreatorImportResponseDataResultIssuesCodeEnum._(r'missing_file');
   static const moderation = GetCreatorImportResponseDataResultIssuesCodeEnum._(r'moderation');
-  static const plan = GetCreatorImportResponseDataResultIssuesCodeEnum._(r'plan');
 
   /// List of all possible values in this [enum][GetCreatorImportResponseDataResultIssuesCodeEnum].
   static const values = <GetCreatorImportResponseDataResultIssuesCodeEnum>[
     format,
     enum_,
+    plan,
     budget,
     required_,
     duplicate,
     tooLarge,
     missingFile,
     moderation,
-    plan,
   ];
 
   static GetCreatorImportResponseDataResultIssuesCodeEnum fromJson(dynamic value) =>
@@ -201,13 +201,13 @@ class GetCreatorImportResponseDataResultIssuesCodeEnumTypeTransformer {
       switch (data.toString()) {
         case r'format': return GetCreatorImportResponseDataResultIssuesCodeEnum.format;
         case r'enum': return GetCreatorImportResponseDataResultIssuesCodeEnum.enum_;
+        case r'plan': return GetCreatorImportResponseDataResultIssuesCodeEnum.plan;
         case r'budget': return GetCreatorImportResponseDataResultIssuesCodeEnum.budget;
         case r'required': return GetCreatorImportResponseDataResultIssuesCodeEnum.required_;
         case r'duplicate': return GetCreatorImportResponseDataResultIssuesCodeEnum.duplicate;
         case r'too_large': return GetCreatorImportResponseDataResultIssuesCodeEnum.tooLarge;
         case r'missing_file': return GetCreatorImportResponseDataResultIssuesCodeEnum.missingFile;
         case r'moderation': return GetCreatorImportResponseDataResultIssuesCodeEnum.moderation;
-        case r'plan': return GetCreatorImportResponseDataResultIssuesCodeEnum.plan;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

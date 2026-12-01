@@ -15,31 +15,39 @@ class CreateBillingUpgradeRequest {
   CreateBillingUpgradeRequest({
     @required this.tier,
     this.interval = const CreateBillingUpgradeRequestIntervalEnum._('monthly'),
+    this.separate = false,
   });
 
   CreateBillingUpgradeRequestTierEnum tier;
 
   CreateBillingUpgradeRequestIntervalEnum interval;
 
+  bool separate;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateBillingUpgradeRequest &&
      other.tier == tier &&
-     other.interval == interval;
+     other.interval == interval &&
+     other.separate == separate;
 
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
     (tier == null ? 0 : tier.hashCode) +
-    (interval == null ? 0 : interval.hashCode);
+    (interval == null ? 0 : interval.hashCode) +
+    (separate == null ? 0 : separate.hashCode);
 
   @override
-  String toString() => 'CreateBillingUpgradeRequest[tier=$tier, interval=$interval]';
+  String toString() => 'CreateBillingUpgradeRequest[tier=$tier, interval=$interval, separate=$separate]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'tier'] = tier;
     if (interval != null) {
       json[r'interval'] = interval;
+    }
+    if (separate != null) {
+      json[r'separate'] = separate;
     }
     return json;
   }
@@ -53,6 +61,7 @@ class CreateBillingUpgradeRequest {
       return CreateBillingUpgradeRequest(
         tier: CreateBillingUpgradeRequestTierEnum.fromJson(json[r'tier']),
         interval: CreateBillingUpgradeRequestIntervalEnum.fromJson(json[r'interval']),
+        separate: mapValueOfType<bool>(json, r'separate'),
       );
     }
     return null;

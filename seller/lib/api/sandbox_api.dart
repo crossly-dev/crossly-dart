@@ -65,19 +65,28 @@ class SandboxApi {
   /// Change stock (set, increase or decrease); the new quantity is pushed to every channel.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createSandboxSimulateInventoryWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateSandboxSimulateInventoryRequest] createSandboxSimulateInventoryRequest (required):
+  Future<Response> createSandboxSimulateInventoryWithHttpInfo(CreateSandboxSimulateInventoryRequest createSandboxSimulateInventoryRequest,) async {
+    // Verify required params are set.
+    if (createSandboxSimulateInventoryRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSandboxSimulateInventoryRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/sandbox/simulate/inventory';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createSandboxSimulateInventoryRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -93,8 +102,12 @@ class SandboxApi {
   }
 
   /// Change stock (set, increase or decrease); the new quantity is pushed to every channel.
-  Future<CreateInboxConversationBulkResponse> createSandboxSimulateInventory() async {
-    final response = await createSandboxSimulateInventoryWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateSandboxSimulateInventoryRequest] createSandboxSimulateInventoryRequest (required):
+  Future<CreateInboxConversationBulkResponse> createSandboxSimulateInventory(CreateSandboxSimulateInventoryRequest createSandboxSimulateInventoryRequest,) async {
+    final response = await createSandboxSimulateInventoryWithHttpInfo(createSandboxSimulateInventoryRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -111,19 +124,28 @@ class SandboxApi {
   /// A listing sells out on a marketplace with no order (stock moves, other channels delist).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createSandboxSimulateListingSoldOutWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateSandboxSimulateListingSoldOutRequest] createSandboxSimulateListingSoldOutRequest (required):
+  Future<Response> createSandboxSimulateListingSoldOutWithHttpInfo(CreateSandboxSimulateListingSoldOutRequest createSandboxSimulateListingSoldOutRequest,) async {
+    // Verify required params are set.
+    if (createSandboxSimulateListingSoldOutRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSandboxSimulateListingSoldOutRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/sandbox/simulate/listing.sold_out';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createSandboxSimulateListingSoldOutRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -139,8 +161,12 @@ class SandboxApi {
   }
 
   /// A listing sells out on a marketplace with no order (stock moves, other channels delist).
-  Future<CreateSandboxSimulateListingSoldOutResponse> createSandboxSimulateListingSoldOut() async {
-    final response = await createSandboxSimulateListingSoldOutWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateSandboxSimulateListingSoldOutRequest] createSandboxSimulateListingSoldOutRequest (required):
+  Future<CreateSandboxSimulateListingSoldOutResponse> createSandboxSimulateListingSoldOut(CreateSandboxSimulateListingSoldOutRequest createSandboxSimulateListingSoldOutRequest,) async {
+    final response = await createSandboxSimulateListingSoldOutWithHttpInfo(createSandboxSimulateListingSoldOutRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -157,19 +183,28 @@ class SandboxApi {
   /// Simulate a sale through the real sale pipeline (order.created, sale.detected, stock and cross-channel updates).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createSandboxSimulateOrderWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateSandboxSimulateOrderRequest] createSandboxSimulateOrderRequest (required):
+  Future<Response> createSandboxSimulateOrderWithHttpInfo(CreateSandboxSimulateOrderRequest createSandboxSimulateOrderRequest,) async {
+    // Verify required params are set.
+    if (createSandboxSimulateOrderRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSandboxSimulateOrderRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/sandbox/simulate/order';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createSandboxSimulateOrderRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -185,8 +220,12 @@ class SandboxApi {
   }
 
   /// Simulate a sale through the real sale pipeline (order.created, sale.detected, stock and cross-channel updates).
-  Future<CreateSandboxSimulateOrderResponse> createSandboxSimulateOrder() async {
-    final response = await createSandboxSimulateOrderWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateSandboxSimulateOrderRequest] createSandboxSimulateOrderRequest (required):
+  Future<CreateSandboxSimulateOrderResponse> createSandboxSimulateOrder(CreateSandboxSimulateOrderRequest createSandboxSimulateOrderRequest,) async {
+    final response = await createSandboxSimulateOrderWithHttpInfo(createSandboxSimulateOrderRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -203,19 +242,28 @@ class SandboxApi {
   /// The buyer address of an order simulated with address \"delayed\" arrives now (order.address_available).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createSandboxSimulateOrderAddressWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateSandboxSimulateOrderAddressRequest] createSandboxSimulateOrderAddressRequest (required):
+  Future<Response> createSandboxSimulateOrderAddressWithHttpInfo(CreateSandboxSimulateOrderAddressRequest createSandboxSimulateOrderAddressRequest,) async {
+    // Verify required params are set.
+    if (createSandboxSimulateOrderAddressRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSandboxSimulateOrderAddressRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/sandbox/simulate/order.address';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createSandboxSimulateOrderAddressRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -231,8 +279,12 @@ class SandboxApi {
   }
 
   /// The buyer address of an order simulated with address \"delayed\" arrives now (order.address_available).
-  Future<CreateSandboxSimulateOrderAddressResponse> createSandboxSimulateOrderAddress() async {
-    final response = await createSandboxSimulateOrderAddressWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateSandboxSimulateOrderAddressRequest] createSandboxSimulateOrderAddressRequest (required):
+  Future<CreateSandboxSimulateOrderAddressResponse> createSandboxSimulateOrderAddress(CreateSandboxSimulateOrderAddressRequest createSandboxSimulateOrderAddressRequest,) async {
+    final response = await createSandboxSimulateOrderAddressWithHttpInfo(createSandboxSimulateOrderAddressRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -249,19 +301,28 @@ class SandboxApi {
   /// The buyer or the marketplace cancels an order (order.cancelled).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createSandboxSimulateOrderCancelledWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateSandboxSimulateOrderCancelledRequest] createSandboxSimulateOrderCancelledRequest (required):
+  Future<Response> createSandboxSimulateOrderCancelledWithHttpInfo(CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest,) async {
+    // Verify required params are set.
+    if (createSandboxSimulateOrderCancelledRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSandboxSimulateOrderCancelledRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/sandbox/simulate/order.cancelled';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createSandboxSimulateOrderCancelledRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -277,8 +338,12 @@ class SandboxApi {
   }
 
   /// The buyer or the marketplace cancels an order (order.cancelled).
-  Future<CreateSandboxSimulateOrderCancelledResponse> createSandboxSimulateOrderCancelled() async {
-    final response = await createSandboxSimulateOrderCancelledWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateSandboxSimulateOrderCancelledRequest] createSandboxSimulateOrderCancelledRequest (required):
+  Future<CreateSandboxSimulateOrderCancelledResponse> createSandboxSimulateOrderCancelled(CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest,) async {
+    final response = await createSandboxSimulateOrderCancelledWithHttpInfo(createSandboxSimulateOrderCancelledRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -295,19 +360,28 @@ class SandboxApi {
   /// The carrier delivers a shipped order (order.delivered).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createSandboxSimulateOrderDeliveredWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateSandboxSimulateOrderCancelledRequest] createSandboxSimulateOrderCancelledRequest (required):
+  Future<Response> createSandboxSimulateOrderDeliveredWithHttpInfo(CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest,) async {
+    // Verify required params are set.
+    if (createSandboxSimulateOrderCancelledRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSandboxSimulateOrderCancelledRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/sandbox/simulate/order.delivered';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createSandboxSimulateOrderCancelledRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -323,8 +397,12 @@ class SandboxApi {
   }
 
   /// The carrier delivers a shipped order (order.delivered).
-  Future<CreateSandboxSimulateOrderDeliveredResponse> createSandboxSimulateOrderDelivered() async {
-    final response = await createSandboxSimulateOrderDeliveredWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateSandboxSimulateOrderCancelledRequest] createSandboxSimulateOrderCancelledRequest (required):
+  Future<CreateSandboxSimulateOrderDeliveredResponse> createSandboxSimulateOrderDelivered(CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest,) async {
+    final response = await createSandboxSimulateOrderDeliveredWithHttpInfo(createSandboxSimulateOrderCancelledRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -341,19 +419,28 @@ class SandboxApi {
   /// Refund an order in full or in part (refund.issued).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createSandboxSimulateRefundWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateSandboxSimulateRefundRequest] createSandboxSimulateRefundRequest (required):
+  Future<Response> createSandboxSimulateRefundWithHttpInfo(CreateSandboxSimulateRefundRequest createSandboxSimulateRefundRequest,) async {
+    // Verify required params are set.
+    if (createSandboxSimulateRefundRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSandboxSimulateRefundRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/sandbox/simulate/refund';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createSandboxSimulateRefundRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -369,8 +456,12 @@ class SandboxApi {
   }
 
   /// Refund an order in full or in part (refund.issued).
-  Future<CreateSandboxSimulateRefundResponse> createSandboxSimulateRefund() async {
-    final response = await createSandboxSimulateRefundWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateSandboxSimulateRefundRequest] createSandboxSimulateRefundRequest (required):
+  Future<CreateSandboxSimulateRefundResponse> createSandboxSimulateRefund(CreateSandboxSimulateRefundRequest createSandboxSimulateRefundRequest,) async {
+    final response = await createSandboxSimulateRefundWithHttpInfo(createSandboxSimulateRefundRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -433,7 +524,13 @@ class SandboxApi {
   /// The simulated marketplaces' call log: verb, channel, outcome, latency.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listSandboxEventsWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [num] limit:
+  Future<Response> listSandboxEventsWithHttpInfo({ num limit, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/sandbox/events';
 
@@ -443,6 +540,10 @@ class SandboxApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -461,8 +562,12 @@ class SandboxApi {
   }
 
   /// The simulated marketplaces' call log: verb, channel, outcome, latency.
-  Future<ListSandboxEventsResponse> listSandboxEvents() async {
-    final response = await listSandboxEventsWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [num] limit:
+  Future<ListSandboxEventsResponse> listSandboxEvents({ num limit, }) async {
+    final response = await listSandboxEventsWithHttpInfo( limit: limit, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

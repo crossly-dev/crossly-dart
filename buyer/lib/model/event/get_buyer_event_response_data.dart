@@ -289,14 +289,14 @@ class GetBuyerEventResponseDataPhaseEnum {
   String toJson() => value;
 
   static const live = GetBuyerEventResponseDataPhaseEnum._(r'live');
-  static const ended = GetBuyerEventResponseDataPhaseEnum._(r'ended');
   static const upcoming = GetBuyerEventResponseDataPhaseEnum._(r'upcoming');
+  static const ended = GetBuyerEventResponseDataPhaseEnum._(r'ended');
 
   /// List of all possible values in this [enum][GetBuyerEventResponseDataPhaseEnum].
   static const values = <GetBuyerEventResponseDataPhaseEnum>[
     live,
-    ended,
     upcoming,
+    ended,
   ];
 
   static GetBuyerEventResponseDataPhaseEnum fromJson(dynamic value) =>
@@ -329,8 +329,8 @@ class GetBuyerEventResponseDataPhaseEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'live': return GetBuyerEventResponseDataPhaseEnum.live;
-        case r'ended': return GetBuyerEventResponseDataPhaseEnum.ended;
         case r'upcoming': return GetBuyerEventResponseDataPhaseEnum.upcoming;
+        case r'ended': return GetBuyerEventResponseDataPhaseEnum.ended;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

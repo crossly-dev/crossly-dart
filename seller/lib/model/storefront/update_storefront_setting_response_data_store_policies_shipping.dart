@@ -135,18 +135,18 @@ class UpdateStorefrontSettingResponseDataStorePoliciesShippingLevelEnum {
 
   static const default_ = UpdateStorefrontSettingResponseDataStorePoliciesShippingLevelEnum._(r'default');
   static const override = UpdateStorefrontSettingResponseDataStorePoliciesShippingLevelEnum._(r'override');
-  static const store = UpdateStorefrontSettingResponseDataStorePoliciesShippingLevelEnum._(r'store');
-  static const listing = UpdateStorefrontSettingResponseDataStorePoliciesShippingLevelEnum._(r'listing');
   static const legacy = UpdateStorefrontSettingResponseDataStorePoliciesShippingLevelEnum._(r'legacy');
+  static const listing = UpdateStorefrontSettingResponseDataStorePoliciesShippingLevelEnum._(r'listing');
+  static const store = UpdateStorefrontSettingResponseDataStorePoliciesShippingLevelEnum._(r'store');
   static const sellerDefault = UpdateStorefrontSettingResponseDataStorePoliciesShippingLevelEnum._(r'seller_default');
 
   /// List of all possible values in this [enum][UpdateStorefrontSettingResponseDataStorePoliciesShippingLevelEnum].
   static const values = <UpdateStorefrontSettingResponseDataStorePoliciesShippingLevelEnum>[
     default_,
     override,
-    store,
-    listing,
     legacy,
+    listing,
+    store,
     sellerDefault,
   ];
 
@@ -181,9 +181,9 @@ class UpdateStorefrontSettingResponseDataStorePoliciesShippingLevelEnumTypeTrans
       switch (data.toString()) {
         case r'default': return UpdateStorefrontSettingResponseDataStorePoliciesShippingLevelEnum.default_;
         case r'override': return UpdateStorefrontSettingResponseDataStorePoliciesShippingLevelEnum.override;
-        case r'store': return UpdateStorefrontSettingResponseDataStorePoliciesShippingLevelEnum.store;
-        case r'listing': return UpdateStorefrontSettingResponseDataStorePoliciesShippingLevelEnum.listing;
         case r'legacy': return UpdateStorefrontSettingResponseDataStorePoliciesShippingLevelEnum.legacy;
+        case r'listing': return UpdateStorefrontSettingResponseDataStorePoliciesShippingLevelEnum.listing;
+        case r'store': return UpdateStorefrontSettingResponseDataStorePoliciesShippingLevelEnum.store;
         case r'seller_default': return UpdateStorefrontSettingResponseDataStorePoliciesShippingLevelEnum.sellerDefault;
         default:
           if (allowNull == false) {

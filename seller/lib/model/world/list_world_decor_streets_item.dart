@@ -18,6 +18,8 @@ class ListWorldDecorStreetsItem {
     @required this.platform,
     @required this.canEdit,
     @required this.decor,
+    this.storeId,
+    this.store,
   });
 
   String street;
@@ -32,13 +34,20 @@ class ListWorldDecorStreetsItem {
 
   ListWorldDecorStreetsItemDecor decor;
 
+  /// The store the street belongs to (s5-65; null: a platform street, or not stamped yet = the default store).
+  String storeId;
+
+  IdName store;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListWorldDecorStreetsItem &&
      other.street == street &&
      other.name == name &&
      other.platform == platform &&
      other.canEdit == canEdit &&
-     other.decor == decor;
+     other.decor == decor &&
+     other.storeId == storeId &&
+     other.store == store;
 
   @override
   int get hashCode =>
@@ -47,10 +56,12 @@ class ListWorldDecorStreetsItem {
     (name == null ? 0 : name.hashCode) +
     (platform == null ? 0 : platform.hashCode) +
     (canEdit == null ? 0 : canEdit.hashCode) +
-    (decor == null ? 0 : decor.hashCode);
+    (decor == null ? 0 : decor.hashCode) +
+    (storeId == null ? 0 : storeId.hashCode) +
+    (store == null ? 0 : store.hashCode);
 
   @override
-  String toString() => 'ListWorldDecorStreetsItem[street=$street, name=$name, platform=$platform, canEdit=$canEdit, decor=$decor]';
+  String toString() => 'ListWorldDecorStreetsItem[street=$street, name=$name, platform=$platform, canEdit=$canEdit, decor=$decor, storeId=$storeId, store=$store]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -59,6 +70,12 @@ class ListWorldDecorStreetsItem {
       json[r'platform'] = platform;
       json[r'canEdit'] = canEdit;
       json[r'decor'] = decor;
+    if (storeId != null) {
+      json[r'storeId'] = storeId;
+    }
+    if (store != null) {
+      json[r'store'] = store;
+    }
     return json;
   }
 
@@ -74,6 +91,8 @@ class ListWorldDecorStreetsItem {
         platform: mapValueOfType<bool>(json, r'platform'),
         canEdit: mapValueOfType<bool>(json, r'canEdit'),
         decor: ListWorldDecorStreetsItemDecor.fromJson(json[r'decor']),
+        storeId: mapValueOfType<String>(json, r'storeId'),
+        store: IdName.fromJson(json[r'store']),
       );
     }
     return null;

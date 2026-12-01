@@ -20,7 +20,7 @@ Method | HTTP request | Description
 
 
 # **createWorldExperienceGallery**
-> WorldExperienceGalleryResponse createWorldExperienceGallery(experienceId)
+> WorldExperienceGalleryResponse createWorldExperienceGallery(experienceId, createWorldExperienceGalleryRequest)
 
 Add an uploaded screenshot or video (your own upload's publicUrl; a video may carry a poster image). Images are scanned at once; every item waits for a person and shows on the game's page once approved.
 
@@ -36,9 +36,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsGalleryApi();
 final experienceId = experienceId_example; // String | 
+final createWorldExperienceGalleryRequest = CreateWorldExperienceGalleryRequest(); // CreateWorldExperienceGalleryRequest | 
 
 try {
-    final result = api_instance.createWorldExperienceGallery(experienceId);
+    final result = api_instance.createWorldExperienceGallery(experienceId, createWorldExperienceGalleryRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsGalleryApi->createWorldExperienceGallery: $e\n');
@@ -50,6 +51,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createWorldExperienceGalleryRequest** | **CreateWorldExperienceGalleryRequest**|  | [optional] 
 
 ### Return type
 
@@ -61,13 +63,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceGalleryUploadUrl**
-> CreateWorldExperienceGalleryUploadUrlResponse createWorldExperienceGalleryUploadUrl(experienceId)
+> CreateWorldExperienceGalleryUploadUrlResponse createWorldExperienceGalleryUploadUrl(experienceId, createWorldExperienceGalleryUploadUrlRequest)
 
 A presigned upload for a gallery screenshot (JPEG/PNG/WebP/GIF, ≤ 10 MB) or video (MP4/QuickTime/WebM): PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then add publicUrl to the gallery.
 
@@ -83,9 +85,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsGalleryApi();
 final experienceId = experienceId_example; // String | 
+final createWorldExperienceGalleryUploadUrlRequest = CreateWorldExperienceGalleryUploadUrlRequest(); // CreateWorldExperienceGalleryUploadUrlRequest | 
 
 try {
-    final result = api_instance.createWorldExperienceGalleryUploadUrl(experienceId);
+    final result = api_instance.createWorldExperienceGalleryUploadUrl(experienceId, createWorldExperienceGalleryUploadUrlRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsGalleryApi->createWorldExperienceGalleryUploadUrl: $e\n');
@@ -97,6 +100,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createWorldExperienceGalleryUploadUrlRequest** | **CreateWorldExperienceGalleryUploadUrlRequest**|  | [optional] 
 
 ### Return type
 
@@ -108,7 +112,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -210,7 +214,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceGallery**
-> WorldExperienceGalleryResponse updateWorldExperienceGallery(experienceId, mediaId)
+> WorldExperienceGalleryResponse updateWorldExperienceGallery(experienceId, mediaId, updateWorldExperienceGalleryRequest)
 
 Change an item's caption (filtered; an approved item with a new caption goes back to review).
 
@@ -227,9 +231,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsGalleryApi();
 final experienceId = experienceId_example; // String | 
 final mediaId = mediaId_example; // String | 
+final updateWorldExperienceGalleryRequest = UpdateWorldExperienceGalleryRequest(); // UpdateWorldExperienceGalleryRequest | 
 
 try {
-    final result = api_instance.updateWorldExperienceGallery(experienceId, mediaId);
+    final result = api_instance.updateWorldExperienceGallery(experienceId, mediaId, updateWorldExperienceGalleryRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsGalleryApi->updateWorldExperienceGallery: $e\n');
@@ -242,6 +247,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **mediaId** | **String**|  | 
+ **updateWorldExperienceGalleryRequest** | **UpdateWorldExperienceGalleryRequest**|  | [optional] 
 
 ### Return type
 
@@ -253,13 +259,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceGalleryOrder**
-> UpdateWorldExperienceGalleryRoleResponse updateWorldExperienceGalleryOrder(experienceId)
+> UpdateWorldExperienceGalleryRoleResponse updateWorldExperienceGalleryOrder(experienceId, createSaleBulkDeleteRequest)
 
 Set the order on the game's page: the ids you list first, the rest after in their current order.
 
@@ -275,9 +281,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsGalleryApi();
 final experienceId = experienceId_example; // String | 
+final createSaleBulkDeleteRequest = CreateSaleBulkDeleteRequest(); // CreateSaleBulkDeleteRequest | 
 
 try {
-    final result = api_instance.updateWorldExperienceGalleryOrder(experienceId);
+    final result = api_instance.updateWorldExperienceGalleryOrder(experienceId, createSaleBulkDeleteRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsGalleryApi->updateWorldExperienceGalleryOrder: $e\n');
@@ -289,6 +296,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createSaleBulkDeleteRequest** | **CreateSaleBulkDeleteRequest**|  | [optional] 
 
 ### Return type
 
@@ -300,13 +308,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceGalleryRole**
-> UpdateWorldExperienceGalleryRoleResponse updateWorldExperienceGalleryRole(experienceId, mediaId)
+> UpdateWorldExperienceGalleryRoleResponse updateWorldExperienceGalleryRole(experienceId, mediaId, updateWorldExperienceGalleryRoleRequest)
 
 Make an item the game's icon or thumbnail (an image), its trailer (a video), or put it back in the gallery. The previous holder of that role goes back to the gallery.
 
@@ -323,9 +331,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsGalleryApi();
 final experienceId = experienceId_example; // String | 
 final mediaId = mediaId_example; // String | 
+final updateWorldExperienceGalleryRoleRequest = UpdateWorldExperienceGalleryRoleRequest(); // UpdateWorldExperienceGalleryRoleRequest | 
 
 try {
-    final result = api_instance.updateWorldExperienceGalleryRole(experienceId, mediaId);
+    final result = api_instance.updateWorldExperienceGalleryRole(experienceId, mediaId, updateWorldExperienceGalleryRoleRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsGalleryApi->updateWorldExperienceGalleryRole: $e\n');
@@ -338,6 +347,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **mediaId** | **String**|  | 
+ **updateWorldExperienceGalleryRoleRequest** | **UpdateWorldExperienceGalleryRoleRequest**|  | [optional] 
 
 ### Return type
 
@@ -349,13 +359,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceGalleryTrailerUrl**
-> WorldExperienceGalleryResponse updateWorldExperienceGalleryTrailerUrl(experienceId)
+> WorldExperienceGalleryResponse updateWorldExperienceGalleryTrailerUrl(experienceId, updateWorldExperienceGalleryTrailerUrlRequest)
 
 Set the game's trailer to a YouTube or Vimeo video link (https; youtube.com, youtu.be, vimeo.com, player.vimeo.com only; any other host is 400 trailer_host_not_allowed). It waits for a person like any gallery item; the current trailer goes back to the gallery (an uploaded clip) or off the page (a link).
 
@@ -371,9 +381,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsGalleryApi();
 final experienceId = experienceId_example; // String | 
+final updateWorldExperienceGalleryTrailerUrlRequest = UpdateWorldExperienceGalleryTrailerUrlRequest(); // UpdateWorldExperienceGalleryTrailerUrlRequest | 
 
 try {
-    final result = api_instance.updateWorldExperienceGalleryTrailerUrl(experienceId);
+    final result = api_instance.updateWorldExperienceGalleryTrailerUrl(experienceId, updateWorldExperienceGalleryTrailerUrlRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsGalleryApi->updateWorldExperienceGalleryTrailerUrl: $e\n');
@@ -385,6 +396,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **updateWorldExperienceGalleryTrailerUrlRequest** | **UpdateWorldExperienceGalleryTrailerUrlRequest**|  | [optional] 
 
 ### Return type
 
@@ -396,7 +408,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -133,18 +133,18 @@ class ListListingAdPlatformsItemProgramsKindEnum {
   String toJson() => value;
 
   static const none = ListListingAdPlatformsItemProgramsKindEnum._(r'none');
-  static const promotedListingRate = ListListingAdPlatformsItemProgramsKindEnum._(r'promoted_listing_rate');
-  static const cpcCampaign = ListListingAdPlatformsItemProgramsKindEnum._(r'cpc_campaign');
   static const bump = ListListingAdPlatformsItemProgramsKindEnum._(r'bump');
   static const boost = ListListingAdPlatformsItemProgramsKindEnum._(r'boost');
+  static const promotedListingRate = ListListingAdPlatformsItemProgramsKindEnum._(r'promoted_listing_rate');
+  static const cpcCampaign = ListListingAdPlatformsItemProgramsKindEnum._(r'cpc_campaign');
 
   /// List of all possible values in this [enum][ListListingAdPlatformsItemProgramsKindEnum].
   static const values = <ListListingAdPlatformsItemProgramsKindEnum>[
     none,
-    promotedListingRate,
-    cpcCampaign,
     bump,
     boost,
+    promotedListingRate,
+    cpcCampaign,
   ];
 
   static ListListingAdPlatformsItemProgramsKindEnum fromJson(dynamic value) =>
@@ -177,10 +177,10 @@ class ListListingAdPlatformsItemProgramsKindEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'none': return ListListingAdPlatformsItemProgramsKindEnum.none;
-        case r'promoted_listing_rate': return ListListingAdPlatformsItemProgramsKindEnum.promotedListingRate;
-        case r'cpc_campaign': return ListListingAdPlatformsItemProgramsKindEnum.cpcCampaign;
         case r'bump': return ListListingAdPlatformsItemProgramsKindEnum.bump;
         case r'boost': return ListListingAdPlatformsItemProgramsKindEnum.boost;
+        case r'promoted_listing_rate': return ListListingAdPlatformsItemProgramsKindEnum.promotedListingRate;
+        case r'cpc_campaign': return ListListingAdPlatformsItemProgramsKindEnum.cpcCampaign;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

@@ -19,19 +19,28 @@ class Web3Api {
   /// Set a price alert on a token, or on a whole collection without tokenId: you are notified when one is listed at or below `price` (the chain's native coin). Setting it again moves the price.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWeb3AlertWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3AlertRequest] createWeb3AlertRequest (required):
+  Future<Response> createWeb3AlertWithHttpInfo(CreateWeb3AlertRequest createWeb3AlertRequest,) async {
+    // Verify required params are set.
+    if (createWeb3AlertRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3AlertRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/alerts';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3AlertRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -47,8 +56,12 @@ class Web3Api {
   }
 
   /// Set a price alert on a token, or on a whole collection without tokenId: you are notified when one is listed at or below `price` (the chain's native coin). Setting it again moves the price.
-  Future<IdResponse> createWeb3Alert() async {
-    final response = await createWeb3AlertWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3AlertRequest] createWeb3AlertRequest (required):
+  Future<IdResponse> createWeb3Alert(CreateWeb3AlertRequest createWeb3AlertRequest,) async {
+    final response = await createWeb3AlertWithHttpInfo(createWeb3AlertRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -65,19 +78,28 @@ class Web3Api {
   /// Start an English auction on a token in your linked wallet: `reserve` is the opening bid in the chain's native coin, `hours` its length (1–720). Bids must rise 5%; a late bid extends the end by 10 minutes.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWeb3AuctionWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3AuctionRequest] createWeb3AuctionRequest (required):
+  Future<Response> createWeb3AuctionWithHttpInfo(CreateWeb3AuctionRequest createWeb3AuctionRequest,) async {
+    // Verify required params are set.
+    if (createWeb3AuctionRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3AuctionRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/auctions';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3AuctionRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -93,8 +115,12 @@ class Web3Api {
   }
 
   /// Start an English auction on a token in your linked wallet: `reserve` is the opening bid in the chain's native coin, `hours` its length (1–720). Bids must rise 5%; a late bid extends the end by 10 minutes.
-  Future<CreateWeb3AuctionResponse> createWeb3Auction() async {
-    final response = await createWeb3AuctionWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3AuctionRequest] createWeb3AuctionRequest (required):
+  Future<CreateWeb3AuctionResponse> createWeb3Auction(CreateWeb3AuctionRequest createWeb3AuctionRequest,) async {
+    final response = await createWeb3AuctionWithHttpInfo(createWeb3AuctionRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -171,19 +197,28 @@ class Web3Api {
   /// Claim an EVM collection as its creator: its owner() must be one of your verified wallets. Returns `{ chain, contract }`.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWeb3CreatorClaimWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3CreatorClaimRequest] createWeb3CreatorClaimRequest (required):
+  Future<Response> createWeb3CreatorClaimWithHttpInfo(CreateWeb3CreatorClaimRequest createWeb3CreatorClaimRequest,) async {
+    // Verify required params are set.
+    if (createWeb3CreatorClaimRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3CreatorClaimRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/creator/claims';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3CreatorClaimRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -199,8 +234,12 @@ class Web3Api {
   }
 
   /// Claim an EVM collection as its creator: its owner() must be one of your verified wallets. Returns `{ chain, contract }`.
-  Future<CreateWeb3CreatorClaimResponse> createWeb3CreatorClaim() async {
-    final response = await createWeb3CreatorClaimWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3CreatorClaimRequest] createWeb3CreatorClaimRequest (required):
+  Future<CreateWeb3CreatorClaimResponse> createWeb3CreatorClaim(CreateWeb3CreatorClaimRequest createWeb3CreatorClaimRequest,) async {
+    final response = await createWeb3CreatorClaimWithHttpInfo(createWeb3CreatorClaimRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -217,19 +256,28 @@ class Web3Api {
   /// Submit signed Seaport listings for several marketplaces at once (crossly, opensea); results per marketplace.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWeb3CrosslistWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3CrosslistRequest] createWeb3CrosslistRequest (required):
+  Future<Response> createWeb3CrosslistWithHttpInfo(CreateWeb3CrosslistRequest createWeb3CrosslistRequest,) async {
+    // Verify required params are set.
+    if (createWeb3CrosslistRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3CrosslistRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/crosslist';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3CrosslistRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -245,8 +293,12 @@ class Web3Api {
   }
 
   /// Submit signed Seaport listings for several marketplaces at once (crossly, opensea); results per marketplace.
-  Future<CreateWeb3CrosslistResponse> createWeb3Crosslist() async {
-    final response = await createWeb3CrosslistWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3CrosslistRequest] createWeb3CrosslistRequest (required):
+  Future<CreateWeb3CrosslistResponse> createWeb3Crosslist(CreateWeb3CrosslistRequest createWeb3CrosslistRequest,) async {
+    final response = await createWeb3CrosslistWithHttpInfo(createWeb3CrosslistRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -323,19 +375,28 @@ class Web3Api {
   /// Favourite an NFT, or unfavourite it if it already is. Returns `{ favorited }`.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWeb3FavoriteWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3FavoriteRequest] createWeb3FavoriteRequest (required):
+  Future<Response> createWeb3FavoriteWithHttpInfo(CreateWeb3FavoriteRequest createWeb3FavoriteRequest,) async {
+    // Verify required params are set.
+    if (createWeb3FavoriteRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3FavoriteRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/favorites';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3FavoriteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -351,8 +412,12 @@ class Web3Api {
   }
 
   /// Favourite an NFT, or unfavourite it if it already is. Returns `{ favorited }`.
-  Future<CreateWeb3FavoriteResponse> createWeb3Favorite() async {
-    final response = await createWeb3FavoriteWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3FavoriteRequest] createWeb3FavoriteRequest (required):
+  Future<CreateWeb3FavoriteResponse> createWeb3Favorite(CreateWeb3FavoriteRequest createWeb3FavoriteRequest,) async {
+    final response = await createWeb3FavoriteWithHttpInfo(createWeb3FavoriteRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -369,19 +434,28 @@ class Web3Api {
   /// Draft a launchpad collection: name, symbol, supply, mint price (wei of the chain’s native currency), schedule, optional holder phase and royalty. Crossly takes 5% of each mint inside the contract.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWeb3LaunchWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3LaunchRequest] createWeb3LaunchRequest (required):
+  Future<Response> createWeb3LaunchWithHttpInfo(CreateWeb3LaunchRequest createWeb3LaunchRequest,) async {
+    // Verify required params are set.
+    if (createWeb3LaunchRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3LaunchRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/launches';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3LaunchRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -397,8 +471,12 @@ class Web3Api {
   }
 
   /// Draft a launchpad collection: name, symbol, supply, mint price (wei of the chain’s native currency), schedule, optional holder phase and royalty. Crossly takes 5% of each mint inside the contract.
-  Future<ListWeb3LaunchesItem> createWeb3Launch() async {
-    final response = await createWeb3LaunchWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3LaunchRequest] createWeb3LaunchRequest (required):
+  Future<ListWeb3LaunchesItem> createWeb3Launch(CreateWeb3LaunchRequest createWeb3LaunchRequest,) async {
+    final response = await createWeb3LaunchWithHttpInfo(createWeb3LaunchRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -715,19 +793,28 @@ class Web3Api {
   /// Place a signed Seaport 1.6 order (listing, offer or collection offer) in the Crossly book.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWeb3OrderWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3OrderRequest] createWeb3OrderRequest (required):
+  Future<Response> createWeb3OrderWithHttpInfo(CreateWeb3OrderRequest createWeb3OrderRequest,) async {
+    // Verify required params are set.
+    if (createWeb3OrderRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3OrderRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/orders';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3OrderRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -743,8 +830,12 @@ class Web3Api {
   }
 
   /// Place a signed Seaport 1.6 order (listing, offer or collection offer) in the Crossly book.
-  Future<CreateWeb3OrderResponse> createWeb3Order() async {
-    final response = await createWeb3OrderWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3OrderRequest] createWeb3OrderRequest (required):
+  Future<CreateWeb3OrderResponse> createWeb3Order(CreateWeb3OrderRequest createWeb3OrderRequest,) async {
+    final response = await createWeb3OrderWithHttpInfo(createWeb3OrderRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -829,19 +920,28 @@ class Web3Api {
   /// Fulfilments for sweeping several listings in one Seaport transaction; unfillable ones are skipped with a reason.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWeb3OrderFulfillmentBatchWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3OrderFulfillmentBatchRequest] createWeb3OrderFulfillmentBatchRequest (required):
+  Future<Response> createWeb3OrderFulfillmentBatchWithHttpInfo(CreateWeb3OrderFulfillmentBatchRequest createWeb3OrderFulfillmentBatchRequest,) async {
+    // Verify required params are set.
+    if (createWeb3OrderFulfillmentBatchRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3OrderFulfillmentBatchRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/orders/fulfillment-batch';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3OrderFulfillmentBatchRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -857,8 +957,12 @@ class Web3Api {
   }
 
   /// Fulfilments for sweeping several listings in one Seaport transaction; unfillable ones are skipped with a reason.
-  Future<CreateWeb3OrderFulfillmentBatchResponse> createWeb3OrderFulfillmentBatch() async {
-    final response = await createWeb3OrderFulfillmentBatchWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3OrderFulfillmentBatchRequest] createWeb3OrderFulfillmentBatchRequest (required):
+  Future<CreateWeb3OrderFulfillmentBatchResponse> createWeb3OrderFulfillmentBatch(CreateWeb3OrderFulfillmentBatchRequest createWeb3OrderFulfillmentBatchRequest,) async {
+    final response = await createWeb3OrderFulfillmentBatchWithHttpInfo(createWeb3OrderFulfillmentBatchRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -875,19 +979,28 @@ class Web3Api {
   /// Make an NFT you hold redeemable for one of your physical inventory items.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWeb3PhygitalWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3PhygitalRequest] createWeb3PhygitalRequest (required):
+  Future<Response> createWeb3PhygitalWithHttpInfo(CreateWeb3PhygitalRequest createWeb3PhygitalRequest,) async {
+    // Verify required params are set.
+    if (createWeb3PhygitalRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3PhygitalRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/phygitals';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3PhygitalRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -903,8 +1016,12 @@ class Web3Api {
   }
 
   /// Make an NFT you hold redeemable for one of your physical inventory items.
-  Future<CreateWeb3PhygitalResponse> createWeb3Phygital() async {
-    final response = await createWeb3PhygitalWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3PhygitalRequest] createWeb3PhygitalRequest (required):
+  Future<CreateWeb3PhygitalResponse> createWeb3Phygital(CreateWeb3PhygitalRequest createWeb3PhygitalRequest,) async {
+    final response = await createWeb3PhygitalWithHttpInfo(createWeb3PhygitalRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -925,10 +1042,15 @@ class Web3Api {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWeb3PhygitalRedeemWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWeb3PhygitalRedeemRequest] createWeb3PhygitalRedeemRequest (required):
+  Future<Response> createWeb3PhygitalRedeemWithHttpInfo(String id, CreateWeb3PhygitalRedeemRequest createWeb3PhygitalRedeemRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createWeb3PhygitalRedeemRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3PhygitalRedeemRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -936,14 +1058,14 @@ class Web3Api {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3PhygitalRedeemRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -963,8 +1085,10 @@ class Web3Api {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWeb3PhygitalRedeemResponse> createWeb3PhygitalRedeem(String id,) async {
-    final response = await createWeb3PhygitalRedeemWithHttpInfo(id,);
+  ///
+  /// * [CreateWeb3PhygitalRedeemRequest] createWeb3PhygitalRedeemRequest (required):
+  Future<CreateWeb3PhygitalRedeemResponse> createWeb3PhygitalRedeem(String id, CreateWeb3PhygitalRedeemRequest createWeb3PhygitalRedeemRequest,) async {
+    final response = await createWeb3PhygitalRedeemWithHttpInfo(id, createWeb3PhygitalRedeemRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -985,10 +1109,15 @@ class Web3Api {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWeb3PhygitalRedemptionShipWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWeb3PhygitalRedemptionShipRequest] createWeb3PhygitalRedemptionShipRequest (required):
+  Future<Response> createWeb3PhygitalRedemptionShipWithHttpInfo(String id, CreateWeb3PhygitalRedemptionShipRequest createWeb3PhygitalRedemptionShipRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createWeb3PhygitalRedemptionShipRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3PhygitalRedemptionShipRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -996,14 +1125,14 @@ class Web3Api {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3PhygitalRedemptionShipRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1023,8 +1152,10 @@ class Web3Api {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<OkResponse> createWeb3PhygitalRedemptionShip(String id,) async {
-    final response = await createWeb3PhygitalRedemptionShipWithHttpInfo(id,);
+  ///
+  /// * [CreateWeb3PhygitalRedemptionShipRequest] createWeb3PhygitalRedemptionShipRequest (required):
+  Future<OkResponse> createWeb3PhygitalRedemptionShip(String id, CreateWeb3PhygitalRedemptionShipRequest createWeb3PhygitalRedemptionShipRequest,) async {
+    final response = await createWeb3PhygitalRedemptionShipWithHttpInfo(id, createWeb3PhygitalRedemptionShipRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1041,19 +1172,28 @@ class Web3Api {
   /// Draft a Rarible V2 listing for an NFT in your linked wallet: the EIP-712 order to sign and whether Rarible's transfer proxy is approved.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWeb3RaribleDraftWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3RaribleDraftRequest] createWeb3RaribleDraftRequest (required):
+  Future<Response> createWeb3RaribleDraftWithHttpInfo(CreateWeb3RaribleDraftRequest createWeb3RaribleDraftRequest,) async {
+    // Verify required params are set.
+    if (createWeb3RaribleDraftRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3RaribleDraftRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/rarible/draft';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3RaribleDraftRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1069,8 +1209,12 @@ class Web3Api {
   }
 
   /// Draft a Rarible V2 listing for an NFT in your linked wallet: the EIP-712 order to sign and whether Rarible's transfer proxy is approved.
-  Future<CreateWeb3RaribleDraftResponse> createWeb3RaribleDraft() async {
-    final response = await createWeb3RaribleDraftWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3RaribleDraftRequest] createWeb3RaribleDraftRequest (required):
+  Future<CreateWeb3RaribleDraftResponse> createWeb3RaribleDraft(CreateWeb3RaribleDraftRequest createWeb3RaribleDraftRequest,) async {
+    final response = await createWeb3RaribleDraftWithHttpInfo(createWeb3RaribleDraftRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1087,19 +1231,28 @@ class Web3Api {
   /// Submit a signed Rarible V2 listing: the signature is verified, then the order is posted to Rarible and recorded.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWeb3RaribleListingWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3RaribleListingRequest] createWeb3RaribleListingRequest (required):
+  Future<Response> createWeb3RaribleListingWithHttpInfo(CreateWeb3RaribleListingRequest createWeb3RaribleListingRequest,) async {
+    // Verify required params are set.
+    if (createWeb3RaribleListingRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3RaribleListingRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/rarible/listings';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3RaribleListingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1115,8 +1268,12 @@ class Web3Api {
   }
 
   /// Submit a signed Rarible V2 listing: the signature is verified, then the order is posted to Rarible and recorded.
-  Future<OrderHashResponse> createWeb3RaribleListing() async {
-    final response = await createWeb3RaribleListingWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3RaribleListingRequest] createWeb3RaribleListingRequest (required):
+  Future<OrderHashResponse> createWeb3RaribleListing(CreateWeb3RaribleListingRequest createWeb3RaribleListingRequest,) async {
+    final response = await createWeb3RaribleListingWithHttpInfo(createWeb3RaribleListingRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1137,10 +1294,15 @@ class Web3Api {
   /// Parameters:
   ///
   /// * [String] marketplace (required):
-  Future<Response> createWeb3SolanaListTxWithHttpInfo(String marketplace,) async {
+  ///
+  /// * [CreateWeb3SolanaListTxRequest] createWeb3SolanaListTxRequest (required):
+  Future<Response> createWeb3SolanaListTxWithHttpInfo(String marketplace, CreateWeb3SolanaListTxRequest createWeb3SolanaListTxRequest,) async {
     // Verify required params are set.
     if (marketplace == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: marketplace');
+    }
+    if (createWeb3SolanaListTxRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3SolanaListTxRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -1148,14 +1310,14 @@ class Web3Api {
       .replaceAll('{marketplace}', marketplace);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3SolanaListTxRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1175,8 +1337,10 @@ class Web3Api {
   /// Parameters:
   ///
   /// * [String] marketplace (required):
-  Future<CreateWeb3SolanaListTxResponse> createWeb3SolanaListTx(String marketplace,) async {
-    final response = await createWeb3SolanaListTxWithHttpInfo(marketplace,);
+  ///
+  /// * [CreateWeb3SolanaListTxRequest] createWeb3SolanaListTxRequest (required):
+  Future<CreateWeb3SolanaListTxResponse> createWeb3SolanaListTx(String marketplace, CreateWeb3SolanaListTxRequest createWeb3SolanaListTxRequest,) async {
+    final response = await createWeb3SolanaListTxWithHttpInfo(marketplace, createWeb3SolanaListTxRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1197,10 +1361,15 @@ class Web3Api {
   /// Parameters:
   ///
   /// * [String] marketplace (required):
-  Future<Response> createWeb3SolanaListingWithHttpInfo(String marketplace,) async {
+  ///
+  /// * [CreateWeb3SolanaListingRequest] createWeb3SolanaListingRequest (required):
+  Future<Response> createWeb3SolanaListingWithHttpInfo(String marketplace, CreateWeb3SolanaListingRequest createWeb3SolanaListingRequest,) async {
     // Verify required params are set.
     if (marketplace == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: marketplace');
+    }
+    if (createWeb3SolanaListingRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3SolanaListingRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -1208,14 +1377,14 @@ class Web3Api {
       .replaceAll('{marketplace}', marketplace);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3SolanaListingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1235,8 +1404,10 @@ class Web3Api {
   /// Parameters:
   ///
   /// * [String] marketplace (required):
-  Future<OrderHashResponse> createWeb3SolanaListing(String marketplace,) async {
-    final response = await createWeb3SolanaListingWithHttpInfo(marketplace,);
+  ///
+  /// * [CreateWeb3SolanaListingRequest] createWeb3SolanaListingRequest (required):
+  Future<OrderHashResponse> createWeb3SolanaListing(String marketplace, CreateWeb3SolanaListingRequest createWeb3SolanaListingRequest,) async {
+    final response = await createWeb3SolanaListingWithHttpInfo(marketplace, createWeb3SolanaListingRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1253,19 +1424,28 @@ class Web3Api {
   /// Record a sent bid; it is recorded only once its trade state exists on chain.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWeb3SolanaOfferWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3SolanaOfferRequest] createWeb3SolanaOfferRequest (required):
+  Future<Response> createWeb3SolanaOfferWithHttpInfo(CreateWeb3SolanaOfferRequest createWeb3SolanaOfferRequest,) async {
+    // Verify required params are set.
+    if (createWeb3SolanaOfferRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3SolanaOfferRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/solana/offers';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3SolanaOfferRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1281,8 +1461,12 @@ class Web3Api {
   }
 
   /// Record a sent bid; it is recorded only once its trade state exists on chain.
-  Future<OrderHashResponse> createWeb3SolanaOffer() async {
-    final response = await createWeb3SolanaOfferWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3SolanaOfferRequest] createWeb3SolanaOfferRequest (required):
+  Future<OrderHashResponse> createWeb3SolanaOffer(CreateWeb3SolanaOfferRequest createWeb3SolanaOfferRequest,) async {
+    final response = await createWeb3SolanaOfferWithHttpInfo(createWeb3SolanaOfferRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1303,10 +1487,15 @@ class Web3Api {
   /// Parameters:
   ///
   /// * [String] hash (required):
-  Future<Response> createWeb3SolanaOfferAcceptTxWithHttpInfo(String hash,) async {
+  ///
+  /// * [CreateWeb3SolanaOfferAcceptTxRequest] createWeb3SolanaOfferAcceptTxRequest (required):
+  Future<Response> createWeb3SolanaOfferAcceptTxWithHttpInfo(String hash, CreateWeb3SolanaOfferAcceptTxRequest createWeb3SolanaOfferAcceptTxRequest,) async {
     // Verify required params are set.
     if (hash == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: hash');
+    }
+    if (createWeb3SolanaOfferAcceptTxRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3SolanaOfferAcceptTxRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -1314,14 +1503,14 @@ class Web3Api {
       .replaceAll('{hash}', hash);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3SolanaOfferAcceptTxRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1341,8 +1530,10 @@ class Web3Api {
   /// Parameters:
   ///
   /// * [String] hash (required):
-  Future<CreateWeb3SolanaListTxResponse> createWeb3SolanaOfferAcceptTx(String hash,) async {
-    final response = await createWeb3SolanaOfferAcceptTxWithHttpInfo(hash,);
+  ///
+  /// * [CreateWeb3SolanaOfferAcceptTxRequest] createWeb3SolanaOfferAcceptTxRequest (required):
+  Future<CreateWeb3SolanaListTxResponse> createWeb3SolanaOfferAcceptTx(String hash, CreateWeb3SolanaOfferAcceptTxRequest createWeb3SolanaOfferAcceptTxRequest,) async {
+    final response = await createWeb3SolanaOfferAcceptTxWithHttpInfo(hash, createWeb3SolanaOfferAcceptTxRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1363,10 +1554,15 @@ class Web3Api {
   /// Parameters:
   ///
   /// * [String] hash (required):
-  Future<Response> createWeb3SolanaOfferCancelTxWithHttpInfo(String hash,) async {
+  ///
+  /// * [CreateWeb3SolanaOfferCancelTxRequest] createWeb3SolanaOfferCancelTxRequest (required):
+  Future<Response> createWeb3SolanaOfferCancelTxWithHttpInfo(String hash, CreateWeb3SolanaOfferCancelTxRequest createWeb3SolanaOfferCancelTxRequest,) async {
     // Verify required params are set.
     if (hash == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: hash');
+    }
+    if (createWeb3SolanaOfferCancelTxRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3SolanaOfferCancelTxRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -1374,14 +1570,14 @@ class Web3Api {
       .replaceAll('{hash}', hash);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3SolanaOfferCancelTxRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1401,8 +1597,10 @@ class Web3Api {
   /// Parameters:
   ///
   /// * [String] hash (required):
-  Future<CreateWeb3SolanaListTxResponse> createWeb3SolanaOfferCancelTx(String hash,) async {
-    final response = await createWeb3SolanaOfferCancelTxWithHttpInfo(hash,);
+  ///
+  /// * [CreateWeb3SolanaOfferCancelTxRequest] createWeb3SolanaOfferCancelTxRequest (required):
+  Future<CreateWeb3SolanaListTxResponse> createWeb3SolanaOfferCancelTx(String hash, CreateWeb3SolanaOfferCancelTxRequest createWeb3SolanaOfferCancelTxRequest,) async {
+    final response = await createWeb3SolanaOfferCancelTxWithHttpInfo(hash, createWeb3SolanaOfferCancelTxRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1423,10 +1621,15 @@ class Web3Api {
   /// Parameters:
   ///
   /// * [String] hash (required):
-  Future<Response> createWeb3SolanaOfferConfirmWithHttpInfo(String hash,) async {
+  ///
+  /// * [CreateWeb3SolanaOfferConfirmRequest] createWeb3SolanaOfferConfirmRequest (required):
+  Future<Response> createWeb3SolanaOfferConfirmWithHttpInfo(String hash, CreateWeb3SolanaOfferConfirmRequest createWeb3SolanaOfferConfirmRequest,) async {
     // Verify required params are set.
     if (hash == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: hash');
+    }
+    if (createWeb3SolanaOfferConfirmRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3SolanaOfferConfirmRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -1434,14 +1637,14 @@ class Web3Api {
       .replaceAll('{hash}', hash);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3SolanaOfferConfirmRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1461,8 +1664,10 @@ class Web3Api {
   /// Parameters:
   ///
   /// * [String] hash (required):
-  Future<CreateWeb3SolanaOfferConfirmResponse> createWeb3SolanaOfferConfirm(String hash,) async {
-    final response = await createWeb3SolanaOfferConfirmWithHttpInfo(hash,);
+  ///
+  /// * [CreateWeb3SolanaOfferConfirmRequest] createWeb3SolanaOfferConfirmRequest (required):
+  Future<CreateWeb3SolanaOfferConfirmResponse> createWeb3SolanaOfferConfirm(String hash, CreateWeb3SolanaOfferConfirmRequest createWeb3SolanaOfferConfirmRequest,) async {
+    final response = await createWeb3SolanaOfferConfirmWithHttpInfo(hash, createWeb3SolanaOfferConfirmRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1479,19 +1684,28 @@ class Web3Api {
   /// Build a bid on a Solana NFT on Crossly's book for your linked wallet to sign; the SOL goes into your Auction House escrow.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWeb3SolanaOfferTxWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3SolanaOfferTxRequest] createWeb3SolanaOfferTxRequest (required):
+  Future<Response> createWeb3SolanaOfferTxWithHttpInfo(CreateWeb3SolanaOfferTxRequest createWeb3SolanaOfferTxRequest,) async {
+    // Verify required params are set.
+    if (createWeb3SolanaOfferTxRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3SolanaOfferTxRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/solana/offers/tx';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3SolanaOfferTxRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1507,8 +1721,12 @@ class Web3Api {
   }
 
   /// Build a bid on a Solana NFT on Crossly's book for your linked wallet to sign; the SOL goes into your Auction House escrow.
-  Future<CreateWeb3SolanaOfferTxResponse> createWeb3SolanaOfferTx() async {
-    final response = await createWeb3SolanaOfferTxWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3SolanaOfferTxRequest] createWeb3SolanaOfferTxRequest (required):
+  Future<CreateWeb3SolanaOfferTxResponse> createWeb3SolanaOfferTx(CreateWeb3SolanaOfferTxRequest createWeb3SolanaOfferTxRequest,) async {
+    final response = await createWeb3SolanaOfferTxWithHttpInfo(createWeb3SolanaOfferTxRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1529,10 +1747,15 @@ class Web3Api {
   /// Parameters:
   ///
   /// * [String] hash (required):
-  Future<Response> createWeb3SolanaOrderBuyTxWithHttpInfo(String hash,) async {
+  ///
+  /// * [CreateWeb3SolanaOrderBuyTxRequest] createWeb3SolanaOrderBuyTxRequest (required):
+  Future<Response> createWeb3SolanaOrderBuyTxWithHttpInfo(String hash, CreateWeb3SolanaOrderBuyTxRequest createWeb3SolanaOrderBuyTxRequest,) async {
     // Verify required params are set.
     if (hash == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: hash');
+    }
+    if (createWeb3SolanaOrderBuyTxRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3SolanaOrderBuyTxRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -1540,14 +1763,14 @@ class Web3Api {
       .replaceAll('{hash}', hash);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3SolanaOrderBuyTxRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1567,8 +1790,10 @@ class Web3Api {
   /// Parameters:
   ///
   /// * [String] hash (required):
-  Future<CreateWeb3SolanaOrderBuyTxResponse> createWeb3SolanaOrderBuyTx(String hash,) async {
-    final response = await createWeb3SolanaOrderBuyTxWithHttpInfo(hash,);
+  ///
+  /// * [CreateWeb3SolanaOrderBuyTxRequest] createWeb3SolanaOrderBuyTxRequest (required):
+  Future<CreateWeb3SolanaOrderBuyTxResponse> createWeb3SolanaOrderBuyTx(String hash, CreateWeb3SolanaOrderBuyTxRequest createWeb3SolanaOrderBuyTxRequest,) async {
+    final response = await createWeb3SolanaOrderBuyTxWithHttpInfo(hash, createWeb3SolanaOrderBuyTxRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1589,10 +1814,15 @@ class Web3Api {
   /// Parameters:
   ///
   /// * [String] hash (required):
-  Future<Response> createWeb3SolanaOrderConfirmWithHttpInfo(String hash,) async {
+  ///
+  /// * [CreateWeb3SolanaOrderConfirmRequest] createWeb3SolanaOrderConfirmRequest (required):
+  Future<Response> createWeb3SolanaOrderConfirmWithHttpInfo(String hash, CreateWeb3SolanaOrderConfirmRequest createWeb3SolanaOrderConfirmRequest,) async {
     // Verify required params are set.
     if (hash == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: hash');
+    }
+    if (createWeb3SolanaOrderConfirmRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3SolanaOrderConfirmRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -1600,14 +1830,14 @@ class Web3Api {
       .replaceAll('{hash}', hash);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3SolanaOrderConfirmRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1627,8 +1857,10 @@ class Web3Api {
   /// Parameters:
   ///
   /// * [String] hash (required):
-  Future<CreateWeb3SolanaOfferConfirmResponse> createWeb3SolanaOrderConfirm(String hash,) async {
-    final response = await createWeb3SolanaOrderConfirmWithHttpInfo(hash,);
+  ///
+  /// * [CreateWeb3SolanaOrderConfirmRequest] createWeb3SolanaOrderConfirmRequest (required):
+  Future<CreateWeb3SolanaOfferConfirmResponse> createWeb3SolanaOrderConfirm(String hash, CreateWeb3SolanaOrderConfirmRequest createWeb3SolanaOrderConfirmRequest,) async {
+    final response = await createWeb3SolanaOrderConfirmWithHttpInfo(hash, createWeb3SolanaOrderConfirmRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1649,10 +1881,15 @@ class Web3Api {
   /// Parameters:
   ///
   /// * [String] hash (required):
-  Future<Response> createWeb3SolanaOrderDelistTxWithHttpInfo(String hash,) async {
+  ///
+  /// * [CreateWeb3SolanaOfferCancelTxRequest] createWeb3SolanaOfferCancelTxRequest (required):
+  Future<Response> createWeb3SolanaOrderDelistTxWithHttpInfo(String hash, CreateWeb3SolanaOfferCancelTxRequest createWeb3SolanaOfferCancelTxRequest,) async {
     // Verify required params are set.
     if (hash == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: hash');
+    }
+    if (createWeb3SolanaOfferCancelTxRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3SolanaOfferCancelTxRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -1660,14 +1897,14 @@ class Web3Api {
       .replaceAll('{hash}', hash);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3SolanaOfferCancelTxRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1687,8 +1924,10 @@ class Web3Api {
   /// Parameters:
   ///
   /// * [String] hash (required):
-  Future<CreateWeb3SolanaListTxResponse> createWeb3SolanaOrderDelistTx(String hash,) async {
-    final response = await createWeb3SolanaOrderDelistTxWithHttpInfo(hash,);
+  ///
+  /// * [CreateWeb3SolanaOfferCancelTxRequest] createWeb3SolanaOfferCancelTxRequest (required):
+  Future<CreateWeb3SolanaListTxResponse> createWeb3SolanaOrderDelistTx(String hash, CreateWeb3SolanaOfferCancelTxRequest createWeb3SolanaOfferCancelTxRequest,) async {
+    final response = await createWeb3SolanaOrderDelistTxWithHttpInfo(hash, createWeb3SolanaOfferCancelTxRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1981,19 +2220,28 @@ class Web3Api {
   /// Link one of your verified wallets to the store so it sells NFTs from it and is paid into it.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWeb3StoreWalletWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3StoreWalletRequest] createWeb3StoreWalletRequest (required):
+  Future<Response> createWeb3StoreWalletWithHttpInfo(CreateWeb3StoreWalletRequest createWeb3StoreWalletRequest,) async {
+    // Verify required params are set.
+    if (createWeb3StoreWalletRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3StoreWalletRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/store-wallets';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3StoreWalletRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2009,8 +2257,12 @@ class Web3Api {
   }
 
   /// Link one of your verified wallets to the store so it sells NFTs from it and is paid into it.
-  Future<CreateWeb3StoreWalletResponse> createWeb3StoreWallet() async {
-    final response = await createWeb3StoreWalletWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3StoreWalletRequest] createWeb3StoreWalletRequest (required):
+  Future<CreateWeb3StoreWalletResponse> createWeb3StoreWallet(CreateWeb3StoreWalletRequest createWeb3StoreWalletRequest,) async {
+    final response = await createWeb3StoreWalletWithHttpInfo(createWeb3StoreWalletRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2027,19 +2279,28 @@ class Web3Api {
   /// Start adding a selling wallet to the store: the message the wallet signs.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWeb3StoreWalletChallengeWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3WalletChallengeRequest] createWeb3WalletChallengeRequest (required):
+  Future<Response> createWeb3StoreWalletChallengeWithHttpInfo(CreateWeb3WalletChallengeRequest createWeb3WalletChallengeRequest,) async {
+    // Verify required params are set.
+    if (createWeb3WalletChallengeRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3WalletChallengeRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/store-wallets/challenge';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3WalletChallengeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2055,8 +2316,12 @@ class Web3Api {
   }
 
   /// Start adding a selling wallet to the store: the message the wallet signs.
-  Future<CreateWeb3WalletChallengeResponse> createWeb3StoreWalletChallenge() async {
-    final response = await createWeb3StoreWalletChallengeWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3WalletChallengeRequest] createWeb3WalletChallengeRequest (required):
+  Future<CreateWeb3WalletChallengeResponse> createWeb3StoreWalletChallenge(CreateWeb3WalletChallengeRequest createWeb3WalletChallengeRequest,) async {
+    final response = await createWeb3StoreWalletChallengeWithHttpInfo(createWeb3WalletChallengeRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2077,10 +2342,15 @@ class Web3Api {
   /// Parameters:
   ///
   /// * [String] walletId (required):
-  Future<Response> createWeb3StoreWalletImportWithHttpInfo(String walletId,) async {
+  ///
+  /// * [CreateWeb3StoreWalletImportRequest] createWeb3StoreWalletImportRequest (required):
+  Future<Response> createWeb3StoreWalletImportWithHttpInfo(String walletId, CreateWeb3StoreWalletImportRequest createWeb3StoreWalletImportRequest,) async {
     // Verify required params are set.
     if (walletId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: walletId');
+    }
+    if (createWeb3StoreWalletImportRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3StoreWalletImportRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -2088,14 +2358,14 @@ class Web3Api {
       .replaceAll('{walletId}', walletId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3StoreWalletImportRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2115,8 +2385,10 @@ class Web3Api {
   /// Parameters:
   ///
   /// * [String] walletId (required):
-  Future<CreateWeb3WalletImportResponse> createWeb3StoreWalletImport(String walletId,) async {
-    final response = await createWeb3StoreWalletImportWithHttpInfo(walletId,);
+  ///
+  /// * [CreateWeb3StoreWalletImportRequest] createWeb3StoreWalletImportRequest (required):
+  Future<CreateWeb3WalletImportResponse> createWeb3StoreWalletImport(String walletId, CreateWeb3StoreWalletImportRequest createWeb3StoreWalletImportRequest,) async {
+    final response = await createWeb3StoreWalletImportWithHttpInfo(walletId, createWeb3StoreWalletImportRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2193,19 +2465,28 @@ class Web3Api {
   /// Finish adding a selling wallet: verify its signature and link it to the store.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWeb3StoreWalletVerifyWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3StoreWalletVerifyRequest] createWeb3StoreWalletVerifyRequest (required):
+  Future<Response> createWeb3StoreWalletVerifyWithHttpInfo(CreateWeb3StoreWalletVerifyRequest createWeb3StoreWalletVerifyRequest,) async {
+    // Verify required params are set.
+    if (createWeb3StoreWalletVerifyRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3StoreWalletVerifyRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/store-wallets/verify';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3StoreWalletVerifyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2221,8 +2502,12 @@ class Web3Api {
   }
 
   /// Finish adding a selling wallet: verify its signature and link it to the store.
-  Future<CreateWeb3StoreWalletResponse> createWeb3StoreWalletVerify() async {
-    final response = await createWeb3StoreWalletVerifyWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3StoreWalletVerifyRequest] createWeb3StoreWalletVerifyRequest (required):
+  Future<CreateWeb3StoreWalletResponse> createWeb3StoreWalletVerify(CreateWeb3StoreWalletVerifyRequest createWeb3StoreWalletVerifyRequest,) async {
+    final response = await createWeb3StoreWalletVerifyWithHttpInfo(createWeb3StoreWalletVerifyRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2315,19 +2600,28 @@ class Web3Api {
   /// Apply a Seaport transaction's fills and cancels to the Crossly book (read from the receipt).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWeb3TransactionWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3TransactionRequest] createWeb3TransactionRequest (required):
+  Future<Response> createWeb3TransactionWithHttpInfo(CreateWeb3TransactionRequest createWeb3TransactionRequest,) async {
+    // Verify required params are set.
+    if (createWeb3TransactionRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3TransactionRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/transactions';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3TransactionRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2343,8 +2637,12 @@ class Web3Api {
   }
 
   /// Apply a Seaport transaction's fills and cancels to the Crossly book (read from the receipt).
-  Future<CreateWeb3TransactionResponse> createWeb3Transaction() async {
-    final response = await createWeb3TransactionWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3TransactionRequest] createWeb3TransactionRequest (required):
+  Future<CreateWeb3TransactionResponse> createWeb3Transaction(CreateWeb3TransactionRequest createWeb3TransactionRequest,) async {
+    final response = await createWeb3TransactionWithHttpInfo(createWeb3TransactionRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2361,19 +2659,28 @@ class Web3Api {
   /// Start linking a wallet: returns the message the wallet must sign.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWeb3WalletChallengeWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3WalletChallengeRequest] createWeb3WalletChallengeRequest (required):
+  Future<Response> createWeb3WalletChallengeWithHttpInfo(CreateWeb3WalletChallengeRequest createWeb3WalletChallengeRequest,) async {
+    // Verify required params are set.
+    if (createWeb3WalletChallengeRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3WalletChallengeRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/wallets/challenge';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3WalletChallengeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2389,8 +2696,12 @@ class Web3Api {
   }
 
   /// Start linking a wallet: returns the message the wallet must sign.
-  Future<CreateWeb3WalletChallengeResponse> createWeb3WalletChallenge() async {
-    final response = await createWeb3WalletChallengeWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3WalletChallengeRequest] createWeb3WalletChallengeRequest (required):
+  Future<CreateWeb3WalletChallengeResponse> createWeb3WalletChallenge(CreateWeb3WalletChallengeRequest createWeb3WalletChallengeRequest,) async {
+    final response = await createWeb3WalletChallengeWithHttpInfo(createWeb3WalletChallengeRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2527,19 +2838,28 @@ class Web3Api {
   /// Finish linking a wallet with its signature over the challenge message.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWeb3WalletVerifyWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3WalletVerifyRequest] createWeb3WalletVerifyRequest (required):
+  Future<Response> createWeb3WalletVerifyWithHttpInfo(CreateWeb3WalletVerifyRequest createWeb3WalletVerifyRequest,) async {
+    // Verify required params are set.
+    if (createWeb3WalletVerifyRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWeb3WalletVerifyRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/wallets/verify';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWeb3WalletVerifyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2555,8 +2875,12 @@ class Web3Api {
   }
 
   /// Finish linking a wallet with its signature over the challenge message.
-  Future<CreateWeb3WalletVerifyResponse> createWeb3WalletVerify() async {
-    final response = await createWeb3WalletVerifyWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWeb3WalletVerifyRequest] createWeb3WalletVerifyRequest (required):
+  Future<CreateWeb3WalletVerifyResponse> createWeb3WalletVerify(CreateWeb3WalletVerifyRequest createWeb3WalletVerifyRequest,) async {
+    final response = await createWeb3WalletVerifyWithHttpInfo(createWeb3WalletVerifyRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -3163,7 +3487,15 @@ class Web3Api {
   /// The Web3 directory's categories and chains, with how many collections each holds.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getWeb3BrowseWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] chain:
+  ///
+  /// * [String] category:
+  Future<Response> getWeb3BrowseWithHttpInfo({ String chain, String category, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/browse';
 
@@ -3173,6 +3505,13 @@ class Web3Api {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (chain != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'chain', chain));
+    }
+    if (category != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -3191,8 +3530,14 @@ class Web3Api {
   }
 
   /// The Web3 directory's categories and chains, with how many collections each holds.
-  Future<GetWeb3BrowseResponse> getWeb3Browse() async {
-    final response = await getWeb3BrowseWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] chain:
+  ///
+  /// * [String] category:
+  Future<GetWeb3BrowseResponse> getWeb3Browse({ String chain, String category, }) async {
+    final response = await getWeb3BrowseWithHttpInfo( chain: chain, category: category, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -3419,7 +3764,21 @@ class Web3Api {
   /// * [String] chain (required):
   ///
   /// * [String] contract (required):
-  Future<Response> getWeb3CollectionItemWithHttpInfo(String chain, String contract,) async {
+  ///
+  /// * [num] offset:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [String] q:
+  ///
+  /// * [String] sort:
+  ///
+  /// * [String] trait:
+  ///
+  /// * [bool] listed:
+  ///
+  /// * [String] pageKey:
+  Future<Response> getWeb3CollectionItemWithHttpInfo(String chain, String contract, { num offset, num limit, String q, String sort, String trait, bool listed, String pageKey, }) async {
     // Verify required params are set.
     if (chain == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: chain');
@@ -3439,6 +3798,28 @@ class Web3Api {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (offset != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'offset', offset));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
+    if (q != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+    }
+    if (sort != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'sort', sort));
+    }
+    if (trait != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'trait', trait));
+    }
+    if (listed != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'listed', listed));
+    }
+    if (pageKey != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'pageKey', pageKey));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -3463,8 +3844,22 @@ class Web3Api {
   /// * [String] chain (required):
   ///
   /// * [String] contract (required):
-  Future<GetWeb3CollectionItemResponse> getWeb3CollectionItem(String chain, String contract,) async {
-    final response = await getWeb3CollectionItemWithHttpInfo(chain, contract,);
+  ///
+  /// * [num] offset:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [String] q:
+  ///
+  /// * [String] sort:
+  ///
+  /// * [String] trait:
+  ///
+  /// * [bool] listed:
+  ///
+  /// * [String] pageKey:
+  Future<GetWeb3CollectionItemResponse> getWeb3CollectionItem(String chain, String contract, { num offset, num limit, String q, String sort, String trait, bool listed, String pageKey, }) async {
+    final response = await getWeb3CollectionItemWithHttpInfo(chain, contract,  offset: offset, limit: limit, q: q, sort: sort, trait: trait, listed: listed, pageKey: pageKey, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -3555,13 +3950,23 @@ class Web3Api {
   /// * [String] chain (required):
   ///
   /// * [String] contract (required):
-  Future<Response> getWeb3CollectionTraitTokenWithHttpInfo(String chain, String contract,) async {
+  ///
+  /// * [String] type (required):
+  ///
+  /// * [String] value (required):
+  Future<Response> getWeb3CollectionTraitTokenWithHttpInfo(String chain, String contract, String type, String value,) async {
     // Verify required params are set.
     if (chain == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: chain');
     }
     if (contract == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: contract');
+    }
+    if (type == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: type');
+    }
+    if (value == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: value');
     }
 
     // ignore: prefer_const_declarations
@@ -3575,6 +3980,9 @@ class Web3Api {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'type', type));
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'value', value));
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -3599,8 +4007,12 @@ class Web3Api {
   /// * [String] chain (required):
   ///
   /// * [String] contract (required):
-  Future<GetWeb3CollectionTraitTokenResponse> getWeb3CollectionTraitToken(String chain, String contract,) async {
-    final response = await getWeb3CollectionTraitTokenWithHttpInfo(chain, contract,);
+  ///
+  /// * [String] type (required):
+  ///
+  /// * [String] value (required):
+  Future<GetWeb3CollectionTraitTokenResponse> getWeb3CollectionTraitToken(String chain, String contract, String type, String value,) async {
+    final response = await getWeb3CollectionTraitTokenWithHttpInfo(chain, contract, type, value,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -3731,7 +4143,26 @@ class Web3Api {
   /// Each marketplace's terms for listing a token: Crossly fee, OpenSea required fees and zone, Tensor availability.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getWeb3CrosslistQuoteWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] chain (required):
+  ///
+  /// * [String] contract (required):
+  ///
+  /// * [String] tokenId (required):
+  Future<Response> getWeb3CrosslistQuoteWithHttpInfo(String chain, String contract, String tokenId,) async {
+    // Verify required params are set.
+    if (chain == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: chain');
+    }
+    if (contract == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: contract');
+    }
+    if (tokenId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: tokenId');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/crosslist/quote';
 
@@ -3741,6 +4172,10 @@ class Web3Api {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'chain', chain));
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'contract', contract));
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'tokenId', tokenId));
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -3759,8 +4194,16 @@ class Web3Api {
   }
 
   /// Each marketplace's terms for listing a token: Crossly fee, OpenSea required fees and zone, Tensor availability.
-  Future<GetWeb3CrosslistQuoteResponse> getWeb3CrosslistQuote() async {
-    final response = await getWeb3CrosslistQuoteWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] chain (required):
+  ///
+  /// * [String] contract (required):
+  ///
+  /// * [String] tokenId (required):
+  Future<GetWeb3CrosslistQuoteResponse> getWeb3CrosslistQuote(String chain, String contract, String tokenId,) async {
+    final response = await getWeb3CrosslistQuoteWithHttpInfo(chain, contract, tokenId,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -4129,7 +4572,9 @@ class Web3Api {
   /// * [String] chain (required):
   ///
   /// * [String] hash (required):
-  Future<Response> getWeb3OrderFulfillmentWithHttpInfo(String chain, String hash,) async {
+  ///
+  /// * [String] tokenId:
+  Future<Response> getWeb3OrderFulfillmentWithHttpInfo(String chain, String hash, { String tokenId, }) async {
     // Verify required params are set.
     if (chain == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: chain');
@@ -4149,6 +4594,10 @@ class Web3Api {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (tokenId != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'tokenId', tokenId));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -4173,8 +4622,10 @@ class Web3Api {
   /// * [String] chain (required):
   ///
   /// * [String] hash (required):
-  Future<GetWeb3OrderFulfillmentResponse> getWeb3OrderFulfillment(String chain, String hash,) async {
-    final response = await getWeb3OrderFulfillmentWithHttpInfo(chain, hash,);
+  ///
+  /// * [String] tokenId:
+  Future<GetWeb3OrderFulfillmentResponse> getWeb3OrderFulfillment(String chain, String hash, { String tokenId, }) async {
+    final response = await getWeb3OrderFulfillmentWithHttpInfo(chain, hash,  tokenId: tokenId, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -4359,7 +4810,16 @@ class Web3Api {
   /// One calendar year of NFT disposals from your linked wallets as CSV text: acquired, sold, proceeds, cost basis, gain (coin and USD).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getWeb3PortfolioTaxWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [num] year (required):
+  Future<Response> getWeb3PortfolioTaxWithHttpInfo(num year,) async {
+    // Verify required params are set.
+    if (year == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: year');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/portfolio/tax';
 
@@ -4369,6 +4829,8 @@ class Web3Api {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'year', year));
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -4387,8 +4849,12 @@ class Web3Api {
   }
 
   /// One calendar year of NFT disposals from your linked wallets as CSV text: acquired, sold, proceeds, cost basis, gain (coin and USD).
-  Future<GetWeb3PortfolioTaxResponse> getWeb3PortfolioTax() async {
-    final response = await getWeb3PortfolioTaxWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [num] year (required):
+  Future<GetWeb3PortfolioTaxResponse> getWeb3PortfolioTax(num year,) async {
+    final response = await getWeb3PortfolioTaxWithHttpInfo(year,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -4885,7 +5351,19 @@ class Web3Api {
   /// Listings, offers, sales and cancels in the Crossly book, newest first.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listWeb3ActivityWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] chain:
+  ///
+  /// * [String] contract:
+  ///
+  /// * [String] tokenId:
+  ///
+  /// * [num] limit:
+  Future<Response> listWeb3ActivityWithHttpInfo({ String chain, String contract, String tokenId, num limit, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/activity';
 
@@ -4895,6 +5373,19 @@ class Web3Api {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (chain != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'chain', chain));
+    }
+    if (contract != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'contract', contract));
+    }
+    if (tokenId != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'tokenId', tokenId));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -4913,8 +5404,18 @@ class Web3Api {
   }
 
   /// Listings, offers, sales and cancels in the Crossly book, newest first.
-  Future<ListWeb3ActivityResponse> listWeb3Activity() async {
-    final response = await listWeb3ActivityWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] chain:
+  ///
+  /// * [String] contract:
+  ///
+  /// * [String] tokenId:
+  ///
+  /// * [num] limit:
+  Future<ListWeb3ActivityResponse> listWeb3Activity({ String chain, String contract, String tokenId, num limit, }) async {
+    final response = await listWeb3ActivityWithHttpInfo( chain: chain, contract: contract, tokenId: tokenId, limit: limit, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5023,7 +5524,15 @@ class Web3Api {
   /// Live English auctions on the Crossly book, ending soonest first, each with its top bid and the least the next bid can be.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listWeb3AuctionsWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] chain:
+  ///
+  /// * [num] limit:
+  Future<Response> listWeb3AuctionsWithHttpInfo({ String chain, num limit, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/auctions';
 
@@ -5033,6 +5542,13 @@ class Web3Api {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (chain != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'chain', chain));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -5051,8 +5567,14 @@ class Web3Api {
   }
 
   /// Live English auctions on the Crossly book, ending soonest first, each with its top bid and the least the next bid can be.
-  Future<ListWeb3AuctionsResponse> listWeb3Auctions() async {
-    final response = await listWeb3AuctionsWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] chain:
+  ///
+  /// * [num] limit:
+  Future<ListWeb3AuctionsResponse> listWeb3Auctions({ String chain, num limit, }) async {
+    final response = await listWeb3AuctionsWithHttpInfo( chain: chain, limit: limit, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5069,7 +5591,32 @@ class Web3Api {
   /// Browse NFT collections by chain, category and name; sort hot (Crossly sales, listings, favourites), new, volume, floor or name.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listWeb3BrowseCollectionsWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] chain:
+  ///
+  /// * [String] category:
+  ///
+  /// * [String] q:
+  ///
+  /// * [String] sort:
+  ///
+  /// * [bool] listed:
+  ///
+  /// * [bool] verified:
+  ///
+  /// * [String] floorMin:
+  ///   Floor range in the chosen chain's native coin, e.g. 0.5 (ETH); ignored without a chain.
+  ///
+  /// * [String] floorMax:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [num] offset:
+  Future<Response> listWeb3BrowseCollectionsWithHttpInfo({ String chain, String category, String q, String sort, bool listed, bool verified, String floorMin, String floorMax, num limit, num offset, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/browse/collections';
 
@@ -5079,6 +5626,37 @@ class Web3Api {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (chain != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'chain', chain));
+    }
+    if (category != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
+    }
+    if (q != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+    }
+    if (sort != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'sort', sort));
+    }
+    if (listed != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'listed', listed));
+    }
+    if (verified != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'verified', verified));
+    }
+    if (floorMin != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'floorMin', floorMin));
+    }
+    if (floorMax != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'floorMax', floorMax));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
+    if (offset != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'offset', offset));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -5097,8 +5675,31 @@ class Web3Api {
   }
 
   /// Browse NFT collections by chain, category and name; sort hot (Crossly sales, listings, favourites), new, volume, floor or name.
-  Future<ListWeb3BrowseCollectionsResponse> listWeb3BrowseCollections() async {
-    final response = await listWeb3BrowseCollectionsWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] chain:
+  ///
+  /// * [String] category:
+  ///
+  /// * [String] q:
+  ///
+  /// * [String] sort:
+  ///
+  /// * [bool] listed:
+  ///
+  /// * [bool] verified:
+  ///
+  /// * [String] floorMin:
+  ///   Floor range in the chosen chain's native coin, e.g. 0.5 (ETH); ignored without a chain.
+  ///
+  /// * [String] floorMax:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [num] offset:
+  Future<ListWeb3BrowseCollectionsResponse> listWeb3BrowseCollections({ String chain, String category, String q, String sort, bool listed, bool verified, String floorMin, String floorMax, num limit, num offset, }) async {
+    final response = await listWeb3BrowseCollectionsWithHttpInfo( chain: chain, category: category, q: q, sort: sort, listed: listed, verified: verified, floorMin: floorMin, floorMax: floorMax, limit: limit, offset: offset, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5115,7 +5716,17 @@ class Web3Api {
   /// Hot NFTs: what is for sale on Crossly first, then tokens from the hottest collections.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listWeb3BrowseTokensWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] chain:
+  ///
+  /// * [String] category:
+  ///
+  /// * [num] limit:
+  Future<Response> listWeb3BrowseTokensWithHttpInfo({ String chain, String category, num limit, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/browse/tokens';
 
@@ -5125,6 +5736,16 @@ class Web3Api {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (chain != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'chain', chain));
+    }
+    if (category != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -5143,8 +5764,16 @@ class Web3Api {
   }
 
   /// Hot NFTs: what is for sale on Crossly first, then tokens from the hottest collections.
-  Future<ListWeb3BrowseTokensResponse> listWeb3BrowseTokens() async {
-    final response = await listWeb3BrowseTokensWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] chain:
+  ///
+  /// * [String] category:
+  ///
+  /// * [num] limit:
+  Future<ListWeb3BrowseTokensResponse> listWeb3BrowseTokens({ String chain, String category, num limit, }) async {
+    final response = await listWeb3BrowseTokensWithHttpInfo( chain: chain, category: category, limit: limit, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5161,7 +5790,17 @@ class Web3Api {
   /// Open bundle listings (2–30 NFTs for one price), newest first, by chain or by a contract any item is from.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listWeb3BundlesWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] chain:
+  ///
+  /// * [String] contract:
+  ///
+  /// * [num] limit:
+  Future<Response> listWeb3BundlesWithHttpInfo({ String chain, String contract, num limit, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/bundles';
 
@@ -5171,6 +5810,16 @@ class Web3Api {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (chain != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'chain', chain));
+    }
+    if (contract != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'contract', contract));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -5189,8 +5838,16 @@ class Web3Api {
   }
 
   /// Open bundle listings (2–30 NFTs for one price), newest first, by chain or by a contract any item is from.
-  Future<ListWeb3BundlesResponse> listWeb3Bundles() async {
-    final response = await listWeb3BundlesWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] chain:
+  ///
+  /// * [String] contract:
+  ///
+  /// * [num] limit:
+  Future<ListWeb3BundlesResponse> listWeb3Bundles({ String chain, String contract, num limit, }) async {
+    final response = await listWeb3BundlesWithHttpInfo( chain: chain, contract: contract, limit: limit, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5213,7 +5870,9 @@ class Web3Api {
   /// * [String] chain (required):
   ///
   /// * [String] contract (required):
-  Future<Response> listWeb3CollectionHistoryWithHttpInfo(String chain, String contract,) async {
+  ///
+  /// * [num] days:
+  Future<Response> listWeb3CollectionHistoryWithHttpInfo(String chain, String contract, { num days, }) async {
     // Verify required params are set.
     if (chain == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: chain');
@@ -5233,6 +5892,10 @@ class Web3Api {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (days != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'days', days));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -5257,8 +5920,10 @@ class Web3Api {
   /// * [String] chain (required):
   ///
   /// * [String] contract (required):
-  Future<ListWeb3CollectionHistoryResponse> listWeb3CollectionHistory(String chain, String contract,) async {
-    final response = await listWeb3CollectionHistoryWithHttpInfo(chain, contract,);
+  ///
+  /// * [num] days:
+  Future<ListWeb3CollectionHistoryResponse> listWeb3CollectionHistory(String chain, String contract, { num days, }) async {
+    final response = await listWeb3CollectionHistoryWithHttpInfo(chain, contract,  days: days, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5275,7 +5940,15 @@ class Web3Api {
   /// Collections ranked by 30-day Crossly volume, with floor and listed count.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listWeb3CollectionsWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] chain:
+  ///
+  /// * [num] limit:
+  Future<Response> listWeb3CollectionsWithHttpInfo({ String chain, num limit, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/collections';
 
@@ -5285,6 +5958,13 @@ class Web3Api {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (chain != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'chain', chain));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -5303,8 +5983,14 @@ class Web3Api {
   }
 
   /// Collections ranked by 30-day Crossly volume, with floor and listed count.
-  Future<ListWeb3CollectionsResponse> listWeb3Collections() async {
-    final response = await listWeb3CollectionsWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] chain:
+  ///
+  /// * [num] limit:
+  Future<ListWeb3CollectionsResponse> listWeb3Collections({ String chain, num limit, }) async {
+    final response = await listWeb3CollectionsWithHttpInfo( chain: chain, limit: limit, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5565,7 +6251,21 @@ class Web3Api {
   /// Open NFT listings in the Crossly book — the cheapest per token.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listWeb3ListingsWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [num] page:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [String] chain:
+  ///
+  /// * [String] contract:
+  ///
+  /// * [String] sort:
+  Future<Response> listWeb3ListingsWithHttpInfo({ num page, num limit, String chain, String contract, String sort, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/listings';
 
@@ -5575,6 +6275,22 @@ class Web3Api {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (page != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
+    if (chain != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'chain', chain));
+    }
+    if (contract != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'contract', contract));
+    }
+    if (sort != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'sort', sort));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -5593,8 +6309,20 @@ class Web3Api {
   }
 
   /// Open NFT listings in the Crossly book — the cheapest per token.
-  Future<ListWeb3ListingsResponse> listWeb3Listings() async {
-    final response = await listWeb3ListingsWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [num] page:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [String] chain:
+  ///
+  /// * [String] contract:
+  ///
+  /// * [String] sort:
+  Future<ListWeb3ListingsResponse> listWeb3Listings({ num page, num limit, String chain, String contract, String sort, }) async {
+    final response = await listWeb3ListingsWithHttpInfo( page: page, limit: limit, chain: chain, contract: contract, sort: sort, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5830,7 +6558,19 @@ class Web3Api {
   /// Collections by sales volume over 24h, 7d or 30d, in one coin: the ETH chains together, or Polygon / Solana on their own.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listWeb3RankingsWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] window:
+  ///
+  /// * [String] chain:
+  ///
+  /// * [String] category:
+  ///
+  /// * [num] limit:
+  Future<Response> listWeb3RankingsWithHttpInfo({ String window, String chain, String category, num limit, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/rankings';
 
@@ -5840,6 +6580,19 @@ class Web3Api {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (window != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'window', window));
+    }
+    if (chain != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'chain', chain));
+    }
+    if (category != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -5858,8 +6611,18 @@ class Web3Api {
   }
 
   /// Collections by sales volume over 24h, 7d or 30d, in one coin: the ETH chains together, or Polygon / Solana on their own.
-  Future<ListWeb3RankingsResponse> listWeb3Rankings() async {
-    final response = await listWeb3RankingsWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] window:
+  ///
+  /// * [String] chain:
+  ///
+  /// * [String] category:
+  ///
+  /// * [num] limit:
+  Future<ListWeb3RankingsResponse> listWeb3Rankings({ String window, String chain, String category, num limit, }) async {
+    final response = await listWeb3RankingsWithHttpInfo( window: window, chain: chain, category: category, limit: limit, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5922,7 +6685,19 @@ class Web3Api {
   /// The latest NFT sales across the directory, from the chain (Seaport and Blur) and the Crossly book, newest first; page with `before`.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listWeb3SalesWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] chain:
+  ///
+  /// * [String] category:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [String] before:
+  Future<Response> listWeb3SalesWithHttpInfo({ String chain, String category, num limit, String before, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/sales';
 
@@ -5932,6 +6707,19 @@ class Web3Api {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (chain != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'chain', chain));
+    }
+    if (category != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
+    if (before != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'before', before));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -5950,8 +6738,18 @@ class Web3Api {
   }
 
   /// The latest NFT sales across the directory, from the chain (Seaport and Blur) and the Crossly book, newest first; page with `before`.
-  Future<ListWeb3SalesResponse> listWeb3Sales() async {
-    final response = await listWeb3SalesWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] chain:
+  ///
+  /// * [String] category:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [String] before:
+  Future<ListWeb3SalesResponse> listWeb3Sales({ String chain, String category, num limit, String before, }) async {
+    final response = await listWeb3SalesWithHttpInfo( chain: chain, category: category, limit: limit, before: before, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5968,7 +6766,16 @@ class Web3Api {
   /// Find collections by contract address (every chain) or by name.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listWeb3SearchWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] q (required):
+  Future<Response> listWeb3SearchWithHttpInfo(String q,) async {
+    // Verify required params are set.
+    if (q == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: q');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/search';
 
@@ -5978,6 +6785,8 @@ class Web3Api {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -5996,8 +6805,12 @@ class Web3Api {
   }
 
   /// Find collections by contract address (every chain) or by name.
-  Future<ListWeb3SearchResponse> listWeb3Search() async {
-    final response = await listWeb3SearchWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] q (required):
+  Future<ListWeb3SearchResponse> listWeb3Search(String q,) async {
+    final response = await listWeb3SearchWithHttpInfo(q,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -6014,7 +6827,16 @@ class Web3Api {
   /// Find tokens by collection name and number: 'pudgy 42', 'Bored Ape #1234'.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listWeb3SearchTokensWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] q (required):
+  Future<Response> listWeb3SearchTokensWithHttpInfo(String q,) async {
+    // Verify required params are set.
+    if (q == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: q');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/search/tokens';
 
@@ -6024,6 +6846,8 @@ class Web3Api {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -6042,8 +6866,12 @@ class Web3Api {
   }
 
   /// Find tokens by collection name and number: 'pudgy 42', 'Bored Ape #1234'.
-  Future<ListWeb3SearchTokensResponse> listWeb3SearchTokens() async {
-    final response = await listWeb3SearchTokensWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] q (required):
+  Future<ListWeb3SearchTokensResponse> listWeb3SearchTokens(String q,) async {
+    final response = await listWeb3SearchTokensWithHttpInfo(q,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -6101,6 +6929,52 @@ class Web3Api {
     
     }
     return Future<ListWeb3StoreWalletBalancesResponse>.value();
+  }
+
+  /// Each NFT marketplace's status for this store: Live only with a usable API key AND a verified store wallet of its network switched on for it. `keyMode` is `crossly` (Crossly's key, nothing to set up) or `own_key` (connect your own key).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> listWeb3StoreWalletMarketplacesWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/web3/store-wallets/marketplaces';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Each NFT marketplace's status for this store: Live only with a usable API key AND a verified store wallet of its network switched on for it. `keyMode` is `crossly` (Crossly's key, nothing to set up) or `own_key` (connect your own key).
+  Future<ListWeb3StoreWalletMarketplacesResponse> listWeb3StoreWalletMarketplaces() async {
+    final response = await listWeb3StoreWalletMarketplacesWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListWeb3StoreWalletMarketplacesResponse',) as ListWeb3StoreWalletMarketplacesResponse;
+    
+    }
+    return Future<ListWeb3StoreWalletMarketplacesResponse>.value();
   }
 
   /// List the store's selling wallets (X-Storefront-Id; default store when omitted).
@@ -6244,19 +7118,28 @@ class Web3Api {
   /// DEPRECATED: use /api/v1/discounts/holders. Set the percent off (100–5000 bps) holders of a collection get in your store (the key’s store, else the default); one per collection.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateWeb3HolderPerkWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateWeb3HolderPerkRequest] updateWeb3HolderPerkRequest (required):
+  Future<Response> updateWeb3HolderPerkWithHttpInfo(UpdateWeb3HolderPerkRequest updateWeb3HolderPerkRequest,) async {
+    // Verify required params are set.
+    if (updateWeb3HolderPerkRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateWeb3HolderPerkRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/web3/holder-perks';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWeb3HolderPerkRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -6272,8 +7155,12 @@ class Web3Api {
   }
 
   /// DEPRECATED: use /api/v1/discounts/holders. Set the percent off (100–5000 bps) holders of a collection get in your store (the key’s store, else the default); one per collection.
-  Future<UpdateWeb3HolderPerkResponse> updateWeb3HolderPerk() async {
-    final response = await updateWeb3HolderPerkWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateWeb3HolderPerkRequest] updateWeb3HolderPerkRequest (required):
+  Future<UpdateWeb3HolderPerkResponse> updateWeb3HolderPerk(UpdateWeb3HolderPerkRequest updateWeb3HolderPerkRequest,) async {
+    final response = await updateWeb3HolderPerkWithHttpInfo(updateWeb3HolderPerkRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -6474,10 +7361,15 @@ class Web3Api {
   /// Parameters:
   ///
   /// * [String] marketplace (required):
-  Future<Response> updateWeb3MarketplaceKeyWithHttpInfo(String marketplace,) async {
+  ///
+  /// * [UpdateWeb3MarketplaceKeyRequest] updateWeb3MarketplaceKeyRequest (required):
+  Future<Response> updateWeb3MarketplaceKeyWithHttpInfo(String marketplace, UpdateWeb3MarketplaceKeyRequest updateWeb3MarketplaceKeyRequest,) async {
     // Verify required params are set.
     if (marketplace == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: marketplace');
+    }
+    if (updateWeb3MarketplaceKeyRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateWeb3MarketplaceKeyRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -6485,14 +7377,14 @@ class Web3Api {
       .replaceAll('{marketplace}', marketplace);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWeb3MarketplaceKeyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -6512,8 +7404,10 @@ class Web3Api {
   /// Parameters:
   ///
   /// * [String] marketplace (required):
-  Future<ListWeb3MarketplaceKeysItem> updateWeb3MarketplaceKey(String marketplace,) async {
-    final response = await updateWeb3MarketplaceKeyWithHttpInfo(marketplace,);
+  ///
+  /// * [UpdateWeb3MarketplaceKeyRequest] updateWeb3MarketplaceKeyRequest (required):
+  Future<ListWeb3MarketplaceKeysItem> updateWeb3MarketplaceKey(String marketplace, UpdateWeb3MarketplaceKeyRequest updateWeb3MarketplaceKeyRequest,) async {
+    final response = await updateWeb3MarketplaceKeyWithHttpInfo(marketplace, updateWeb3MarketplaceKeyRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -6534,10 +7428,15 @@ class Web3Api {
   /// Parameters:
   ///
   /// * [String] walletId (required):
-  Future<Response> updateWeb3StoreWalletWithHttpInfo(String walletId,) async {
+  ///
+  /// * [UpdateWeb3StoreWalletRequest] updateWeb3StoreWalletRequest (required):
+  Future<Response> updateWeb3StoreWalletWithHttpInfo(String walletId, UpdateWeb3StoreWalletRequest updateWeb3StoreWalletRequest,) async {
     // Verify required params are set.
     if (walletId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: walletId');
+    }
+    if (updateWeb3StoreWalletRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateWeb3StoreWalletRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -6545,14 +7444,14 @@ class Web3Api {
       .replaceAll('{walletId}', walletId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWeb3StoreWalletRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -6572,8 +7471,10 @@ class Web3Api {
   /// Parameters:
   ///
   /// * [String] walletId (required):
-  Future<UpdateWeb3StoreWalletResponse> updateWeb3StoreWallet(String walletId,) async {
-    final response = await updateWeb3StoreWalletWithHttpInfo(walletId,);
+  ///
+  /// * [UpdateWeb3StoreWalletRequest] updateWeb3StoreWalletRequest (required):
+  Future<UpdateWeb3StoreWalletResponse> updateWeb3StoreWallet(String walletId, UpdateWeb3StoreWalletRequest updateWeb3StoreWalletRequest,) async {
+    final response = await updateWeb3StoreWalletWithHttpInfo(walletId, updateWeb3StoreWalletRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -6645,6 +7546,81 @@ class Web3Api {
     
     }
     return Future<ListWeb3StoreWalletsResponse>.value();
+  }
+
+  /// Switch one NFT marketplace (opensea, rarible on EVM; magic_eden, tensor on Solana) on or off for a store wallet: `{ enabled }`.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] walletId (required):
+  ///
+  /// * [String] marketplace (required):
+  ///
+  /// * [EnabledRequest] enabledRequest (required):
+  Future<Response> updateWeb3StoreWalletMarketplaceWithHttpInfo(String walletId, String marketplace, EnabledRequest enabledRequest,) async {
+    // Verify required params are set.
+    if (walletId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: walletId');
+    }
+    if (marketplace == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: marketplace');
+    }
+    if (enabledRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: enabledRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/web3/store-wallets/{walletId}/marketplaces/{marketplace}'
+      .replaceAll('{walletId}', walletId)
+      .replaceAll('{marketplace}', marketplace);
+
+    // ignore: prefer_final_locals
+    Object postBody = enabledRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PUT',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Switch one NFT marketplace (opensea, rarible on EVM; magic_eden, tensor on Solana) on or off for a store wallet: `{ enabled }`.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] walletId (required):
+  ///
+  /// * [String] marketplace (required):
+  ///
+  /// * [EnabledRequest] enabledRequest (required):
+  Future<UpdateWeb3StoreWalletResponse> updateWeb3StoreWalletMarketplace(String walletId, String marketplace, EnabledRequest enabledRequest,) async {
+    final response = await updateWeb3StoreWalletMarketplaceWithHttpInfo(walletId, marketplace, enabledRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateWeb3StoreWalletResponse',) as UpdateWeb3StoreWalletResponse;
+    
+    }
+    return Future<UpdateWeb3StoreWalletResponse>.value();
   }
 
   /// Change a linked wallet: `autoImport` (a sync adds new NFTs to inventory; off, it only refreshes the ones there) and `label`.

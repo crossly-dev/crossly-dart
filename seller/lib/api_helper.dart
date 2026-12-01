@@ -60,11 +60,23 @@ String parameterToString(dynamic value) {
   if (value is DateTime) {
     return value.toUtc().toIso8601String();
   }
+  if (value is CreateAutomaticDiscountPreviewRequestDraftChannelsItem) {
+    return CreateAutomaticDiscountPreviewRequestDraftChannelsItemTypeTransformer().encode(value).toString();
+  }
+  if (value is CreateAutomaticDiscountRequestChannelsItem) {
+    return CreateAutomaticDiscountRequestChannelsItemTypeTransformer().encode(value).toString();
+  }
   if (value is CreateBrandingDropPublishResponseDataConfigAccessModesItem) {
     return CreateBrandingDropPublishResponseDataConfigAccessModesItemTypeTransformer().encode(value).toString();
   }
   if (value is CreateBrandingDropPublishResponseDataConfigWhatKindsItem) {
     return CreateBrandingDropPublishResponseDataConfigWhatKindsItemTypeTransformer().encode(value).toString();
+  }
+  if (value is CreateConnectionEmailImapRequestWatchedPlatformsItem) {
+    return CreateConnectionEmailImapRequestWatchedPlatformsItemTypeTransformer().encode(value).toString();
+  }
+  if (value is CreateCrmIntegrationRequestSyncSourcesItem) {
+    return CreateCrmIntegrationRequestSyncSourcesItemTypeTransformer().encode(value).toString();
   }
   if (value is CreateDetectedEventRuleReorderResponseDataCandidatePoolStatusesItem) {
     return CreateDetectedEventRuleReorderResponseDataCandidatePoolStatusesItemTypeTransformer().encode(value).toString();
@@ -72,20 +84,92 @@ String parameterToString(dynamic value) {
   if (value is CreateDetectedEventRuleReorderResponseDataFilterKindsItem) {
     return CreateDetectedEventRuleReorderResponseDataFilterKindsItemTypeTransformer().encode(value).toString();
   }
+  if (value is CreateDiscountCodeRequestRulesChannelsItem) {
+    return CreateDiscountCodeRequestRulesChannelsItemTypeTransformer().encode(value).toString();
+  }
+  if (value is CreateFundingApplyRequestUsesItem) {
+    return CreateFundingApplyRequestUsesItemTypeTransformer().encode(value).toString();
+  }
+  if (value is CreateInventoryLabelPrintRequestFieldsItem) {
+    return CreateInventoryLabelPrintRequestFieldsItemTypeTransformer().encode(value).toString();
+  }
+  if (value is CreateListingProposalApplyResponseDataProposalFieldsItem) {
+    return CreateListingProposalApplyResponseDataProposalFieldsItemTypeTransformer().encode(value).toString();
+  }
+  if (value is CreateListingProposalRequestGenerateFieldsItem) {
+    return CreateListingProposalRequestGenerateFieldsItemTypeTransformer().encode(value).toString();
+  }
+  if (value is CreateListingWordRuleResponseDataFieldsItem) {
+    return CreateListingWordRuleResponseDataFieldsItemTypeTransformer().encode(value).toString();
+  }
   if (value is CreateMeTemplateRenderResponseMissingTokensItem) {
     return CreateMeTemplateRenderResponseMissingTokensItemTypeTransformer().encode(value).toString();
   }
   if (value is CreateMeTemplateRenderResponseTokensUsedItem) {
     return CreateMeTemplateRenderResponseTokensUsedItemTypeTransformer().encode(value).toString();
   }
+  if (value is CreateOfferRuleRequestConfigExclusionsConditionsItem) {
+    return CreateOfferRuleRequestConfigExclusionsConditionsItemTypeTransformer().encode(value).toString();
+  }
+  if (value is CreateOfferRuleResponseDataConfigExclusionsConditionsItem) {
+    return CreateOfferRuleResponseDataConfigExclusionsConditionsItemTypeTransformer().encode(value).toString();
+  }
+  if (value is CreateProductFeedCopyResponseCreatedFormatsItem) {
+    return CreateProductFeedCopyResponseCreatedFormatsItemTypeTransformer().encode(value).toString();
+  }
+  if (value is CreateProductFeedRequestFiltersConditionsItem) {
+    return CreateProductFeedRequestFiltersConditionsItemTypeTransformer().encode(value).toString();
+  }
+  if (value is CreateProductFeedRequestFiltersStatusesItem) {
+    return CreateProductFeedRequestFiltersStatusesItemTypeTransformer().encode(value).toString();
+  }
+  if (value is CreateProductSetRequestFiltersStatusesItem) {
+    return CreateProductSetRequestFiltersStatusesItemTypeTransformer().encode(value).toString();
+  }
+  if (value is CreateSavedViewRequestLayoutMobileMetaItem) {
+    return CreateSavedViewRequestLayoutMobileMetaItemTypeTransformer().encode(value).toString();
+  }
+  if (value is CreateSponsoredAdCampaignRequestPlacementsItem) {
+    return CreateSponsoredAdCampaignRequestPlacementsItemTypeTransformer().encode(value).toString();
+  }
+  if (value is CreateSponsoredAdCampaignRequestTargetDevicesItem) {
+    return CreateSponsoredAdCampaignRequestTargetDevicesItemTypeTransformer().encode(value).toString();
+  }
   if (value is CreateWorldAvatarEquipResponseDataLoadoutSlotsItem) {
     return CreateWorldAvatarEquipResponseDataLoadoutSlotsItemTypeTransformer().encode(value).toString();
   }
-  if (value is GetAiStatusResponseImageSupportedProvidersItem) {
-    return GetAiStatusResponseImageSupportedProvidersItemTypeTransformer().encode(value).toString();
+  if (value is CreateWorldExperienceLocalizationImportResponseDataLocalesItem) {
+    return CreateWorldExperienceLocalizationImportResponseDataLocalesItemTypeTransformer().encode(value).toString();
+  }
+  if (value is DeleteListingWordRuleResponseDataRuleFieldsItem) {
+    return DeleteListingWordRuleResponseDataRuleFieldsItemTypeTransformer().encode(value).toString();
+  }
+  if (value is GetAccountNotificationPreferenceResponseChannelsItem) {
+    return GetAccountNotificationPreferenceResponseChannelsItemTypeTransformer().encode(value).toString();
+  }
+  if (value is GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem) {
+    return GetAccountNotificationPreferenceResponseScheduleDigestGroupsItemTypeTransformer().encode(value).toString();
+  }
+  if (value is GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem) {
+    return GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItemTypeTransformer().encode(value).toString();
+  }
+  if (value is GetAiRoutingResponseImageSupportedProvidersItem) {
+    return GetAiRoutingResponseImageSupportedProvidersItemTypeTransformer().encode(value).toString();
+  }
+  if (value is GetAutomationActivityResponseDataNextItemsActionsItem) {
+    return GetAutomationActivityResponseDataNextItemsActionsItemTypeTransformer().encode(value).toString();
   }
   if (value is GetCbxMeResponseDataScopesItem) {
     return GetCbxMeResponseDataScopesItemTypeTransformer().encode(value).toString();
+  }
+  if (value is GetDeviceSettingResponseDataPrintMediaItem) {
+    return GetDeviceSettingResponseDataPrintMediaItemTypeTransformer().encode(value).toString();
+  }
+  if (value is GetDiscordResponseDataAlertsMutedItem) {
+    return GetDiscordResponseDataAlertsMutedItemTypeTransformer().encode(value).toString();
+  }
+  if (value is GetDiscordResponseDataFeedsEventsItem) {
+    return GetDiscordResponseDataFeedsEventsItemTypeTransformer().encode(value).toString();
   }
   if (value is GetDiscountHolderResponseDataChannelsItem) {
     return GetDiscountHolderResponseDataChannelsItemTypeTransformer().encode(value).toString();
@@ -99,11 +183,29 @@ String parameterToString(dynamic value) {
   if (value is GetFundingControlResponseDataPolicyAllowedUsesItem) {
     return GetFundingControlResponseDataPolicyAllowedUsesItemTypeTransformer().encode(value).toString();
   }
+  if (value is GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem) {
+    return GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItemTypeTransformer().encode(value).toString();
+  }
+  if (value is GetProductFeedResponseFormatsItem) {
+    return GetProductFeedResponseFormatsItemTypeTransformer().encode(value).toString();
+  }
+  if (value is GetProfileResponseDataDraftHeroButtonsItem) {
+    return GetProfileResponseDataDraftHeroButtonsItemTypeTransformer().encode(value).toString();
+  }
+  if (value is GetReturnBackToSellingResponseChoicesItem) {
+    return GetReturnBackToSellingResponseChoicesItemTypeTransformer().encode(value).toString();
+  }
+  if (value is GetReturnBackToSellingResponseDowngradesItem) {
+    return GetReturnBackToSellingResponseDowngradesItemTypeTransformer().encode(value).toString();
+  }
   if (value is GetSandboxResponseSimulateValuesItem) {
     return GetSandboxResponseSimulateValuesItemTypeTransformer().encode(value).toString();
   }
   if (value is GetSearchResponseParsedTypesItem) {
     return GetSearchResponseParsedTypesItemTypeTransformer().encode(value).toString();
+  }
+  if (value is GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem) {
+    return GetSellerProfileResponseDataResolvedDocumentHeroButtonsItemTypeTransformer().encode(value).toString();
   }
   if (value is GetShowroomCatalogResponseDataHoldersFitsItem) {
     return GetShowroomCatalogResponseDataHoldersFitsItemTypeTransformer().encode(value).toString();
@@ -140,6 +242,9 @@ String parameterToString(dynamic value) {
   }
   if (value is GetStorefrontProfileResponseDataProfileAllItemsProgramChipsItem) {
     return GetStorefrontProfileResponseDataProfileAllItemsProgramChipsItemTypeTransformer().encode(value).toString();
+  }
+  if (value is GetStorefrontRequirementResponseDataMissingItem) {
+    return GetStorefrontRequirementResponseDataMissingItemTypeTransformer().encode(value).toString();
   }
   if (value is GetVaultAttestationResponseKindsItem) {
     return GetVaultAttestationResponseKindsItemTypeTransformer().encode(value).toString();
@@ -198,6 +303,9 @@ String parameterToString(dynamic value) {
   if (value is ListAutomaticDiscountsItemChannelsItem) {
     return ListAutomaticDiscountsItemChannelsItemTypeTransformer().encode(value).toString();
   }
+  if (value is ListAutomationSharingScheduleOptionsItemActionsItem) {
+    return ListAutomationSharingScheduleOptionsItemActionsItemTypeTransformer().encode(value).toString();
+  }
   if (value is ListBrandingDropsItemConfigAccessModesItem) {
     return ListBrandingDropsItemConfigAccessModesItemTypeTransformer().encode(value).toString();
   }
@@ -207,8 +315,11 @@ String parameterToString(dynamic value) {
   if (value is ListBrandingDropsItemConfigWherePlacementsItem) {
     return ListBrandingDropsItemConfigWherePlacementsItemTypeTransformer().encode(value).toString();
   }
-  if (value is ListChannelInventoryItemCapabilitiesOutOfStockActionsItem) {
-    return ListChannelInventoryItemCapabilitiesOutOfStockActionsItemTypeTransformer().encode(value).toString();
+  if (value is ListChannelAccountsItemCapabilitiesOutOfStockActionsItem) {
+    return ListChannelAccountsItemCapabilitiesOutOfStockActionsItemTypeTransformer().encode(value).toString();
+  }
+  if (value is ListCrmIntegrationsItemSyncSourcesItem) {
+    return ListCrmIntegrationsItemSyncSourcesItemTypeTransformer().encode(value).toString();
   }
   if (value is ListDetectedEventEventsItemGuardsHeldItem) {
     return ListDetectedEventEventsItemGuardsHeldItemTypeTransformer().encode(value).toString();
@@ -218,6 +329,18 @@ String parameterToString(dynamic value) {
   }
   if (value is ListDiscountHoldersItemChannelsItem) {
     return ListDiscountHoldersItemChannelsItemTypeTransformer().encode(value).toString();
+  }
+  if (value is ListListingChangeSetsItemFieldsItem) {
+    return ListListingChangeSetsItemFieldsItemTypeTransformer().encode(value).toString();
+  }
+  if (value is ListListingProposalsItemFieldsItem) {
+    return ListListingProposalsItemFieldsItemTypeTransformer().encode(value).toString();
+  }
+  if (value is ListProductFeedsItemFiltersConditionsItem) {
+    return ListProductFeedsItemFiltersConditionsItemTypeTransformer().encode(value).toString();
+  }
+  if (value is ListProductFeedsItemFiltersStatusesItem) {
+    return ListProductFeedsItemFiltersStatusesItemTypeTransformer().encode(value).toString();
   }
   if (value is ListProductFeedsItemFormatsItem) {
     return ListProductFeedsItemFormatsItemTypeTransformer().encode(value).toString();
@@ -237,6 +360,9 @@ String parameterToString(dynamic value) {
   if (value is ListWalletDefaultsItemRefKindsItem) {
     return ListWalletDefaultsItemRefKindsItemTypeTransformer().encode(value).toString();
   }
+  if (value is ListWeb3StoreWalletsItemMarketplacesItem) {
+    return ListWeb3StoreWalletsItemMarketplacesItemTypeTransformer().encode(value).toString();
+  }
   if (value is ListWorldDecorCatalogueItemBuyWithItem) {
     return ListWorldDecorCatalogueItemBuyWithItemTypeTransformer().encode(value).toString();
   }
@@ -249,14 +375,38 @@ String parameterToString(dynamic value) {
   if (value is ListWorldTransferRequestsItemActionsItem) {
     return ListWorldTransferRequestsItemActionsItemTypeTransformer().encode(value).toString();
   }
+  if (value is ListingProposalResponseDataFieldsItem) {
+    return ListingProposalResponseDataFieldsItemTypeTransformer().encode(value).toString();
+  }
   if (value is SponsoredAdCampaignResponseDataPlacementsItem) {
     return SponsoredAdCampaignResponseDataPlacementsItemTypeTransformer().encode(value).toString();
+  }
+  if (value is UpdateAccountNotificationPreference2RequestInheritItem) {
+    return UpdateAccountNotificationPreference2RequestInheritItemTypeTransformer().encode(value).toString();
+  }
+  if (value is UpdateConnectionEmailImapRequestWatchedPlatformsItem) {
+    return UpdateConnectionEmailImapRequestWatchedPlatformsItemTypeTransformer().encode(value).toString();
   }
   if (value is UpdateDeveloperAppListingResponseDataDecisionChangedItem) {
     return UpdateDeveloperAppListingResponseDataDecisionChangedItemTypeTransformer().encode(value).toString();
   }
   if (value is UpdateDeveloperAppProfileResponseDataDecisionChangedItem) {
     return UpdateDeveloperAppProfileResponseDataDecisionChangedItemTypeTransformer().encode(value).toString();
+  }
+  if (value is UpdateDeveloperAppResponseDataReReviewItem) {
+    return UpdateDeveloperAppResponseDataReReviewItemTypeTransformer().encode(value).toString();
+  }
+  if (value is UpdateDiscordAlertRequestMutedItem) {
+    return UpdateDiscordAlertRequestMutedItemTypeTransformer().encode(value).toString();
+  }
+  if (value is UpdateEmailProviderUsRequestUsesItem) {
+    return UpdateEmailProviderUsRequestUsesItemTypeTransformer().encode(value).toString();
+  }
+  if (value is UpdateEmailProviderUsResponseDataUsesItem) {
+    return UpdateEmailProviderUsResponseDataUsesItemTypeTransformer().encode(value).toString();
+  }
+  if (value is UpdateFundingControlRequestAllowedUsesItem) {
+    return UpdateFundingControlRequestAllowedUsesItemTypeTransformer().encode(value).toString();
   }
   if (value is UpdateShowroom2ResponseDataItemsBadgesItem) {
     return UpdateShowroom2ResponseDataItemsBadgesItemTypeTransformer().encode(value).toString();
@@ -266,6 +416,36 @@ String parameterToString(dynamic value) {
   }
   if (value is UpdateShowroom2ResponseDataSettingsSortByItem) {
     return UpdateShowroom2ResponseDataSettingsSortByItemTypeTransformer().encode(value).toString();
+  }
+  if (value is UpdateShowroomRequestSettingsGroupByItem) {
+    return UpdateShowroomRequestSettingsGroupByItemTypeTransformer().encode(value).toString();
+  }
+  if (value is UpdateShowroomRequestSettingsSortByItem) {
+    return UpdateShowroomRequestSettingsSortByItemTypeTransformer().encode(value).toString();
+  }
+  if (value is UpdateSourceSyncRequestSourceOwnedFieldsItem) {
+    return UpdateSourceSyncRequestSourceOwnedFieldsItemTypeTransformer().encode(value).toString();
+  }
+  if (value is UpdateSponsoredAdCampaignRequestPlacementsItem) {
+    return UpdateSponsoredAdCampaignRequestPlacementsItemTypeTransformer().encode(value).toString();
+  }
+  if (value is UpdateSponsoredAdCampaignRequestTargetDevicesItem) {
+    return UpdateSponsoredAdCampaignRequestTargetDevicesItemTypeTransformer().encode(value).toString();
+  }
+  if (value is UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem) {
+    return UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItemTypeTransformer().encode(value).toString();
+  }
+  if (value is UpdateStorefrontShippingRequestShippingPolicyInternationalCarriersItem) {
+    return UpdateStorefrontShippingRequestShippingPolicyInternationalCarriersItemTypeTransformer().encode(value).toString();
+  }
+  if (value is UpdateVaultMarketPartnerMeRequestServicesItem) {
+    return UpdateVaultMarketPartnerMeRequestServicesItemTypeTransformer().encode(value).toString();
+  }
+  if (value is UpdateWholesaleProfileRequestPaymentTermsOfferedItem) {
+    return UpdateWholesaleProfileRequestPaymentTermsOfferedItemTypeTransformer().encode(value).toString();
+  }
+  if (value is UpdateWorldAttendantRequestLanguagesItem) {
+    return UpdateWorldAttendantRequestLanguagesItemTypeTransformer().encode(value).toString();
   }
   if (value is UpdateWorldAttendantResponseDataLanguagesItem) {
     return UpdateWorldAttendantResponseDataLanguagesItemTypeTransformer().encode(value).toString();

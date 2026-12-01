@@ -24,7 +24,10 @@ class GetListingResponse {
     @required this.userId,
     this.description,
     @required this.status,
+    this.currency,
+    this.storefrontId,
     @required this.source_,
+    this.images,
     this.sku,
     @required this.quantity,
     @required this.quantityAvailable,
@@ -38,11 +41,11 @@ class GetListingResponse {
     this.itemType,
     this.sizeSystem,
     this.color = const [],
-    this.images,
     this.videoUrl,
     this.tags = const [],
     this.gradeKey,
     this.grading,
+    this.firstListedAt,
     this.priceFloorCents,
     @required this.floorIsNet,
     this.weightLb,
@@ -50,10 +53,10 @@ class GetListingResponse {
     this.dimensionLIn,
     this.dimensionWIn,
     this.dimensionHIn,
+    this.assigneeMemberId,
     this.title,
     this.descriptionHtml,
     this.price,
-    this.currency,
     this.aiMediaUrls = const [],
     @required this.aiMediaDeclared,
     this.aiMediaDetectedUrls = const [],
@@ -75,10 +78,13 @@ class GetListingResponse {
     this.soldAt,
     this.ebayAttributesEnrichedAt,
     this.duplicateOfListingId,
+    this.duplicatedFromId,
     this.clientDraftId,
     this.attributedOauthAppId,
     this.attributedGrantId,
     this.quotaBucket,
+    this.lastPriceChangeAt,
+    this.qualityScore,
   });
 
   bool aiMedia;
@@ -103,7 +109,13 @@ class GetListingResponse {
 
   String status;
 
+  String currency;
+
+  String storefrontId;
+
   String source_;
+
+  List<String> images;
 
   String sku;
 
@@ -131,8 +143,6 @@ class GetListingResponse {
 
   List<String> color;
 
-  List<String> images;
-
   String videoUrl;
 
   List<String> tags;
@@ -140,6 +150,8 @@ class GetListingResponse {
   String gradeKey;
 
   CreateBulkBatchItemResponseGrading grading;
+
+  DateTime firstListedAt;
 
   num priceFloorCents;
 
@@ -155,13 +167,13 @@ class GetListingResponse {
 
   String dimensionHIn;
 
+  String assigneeMemberId;
+
   String title;
 
   String descriptionHtml;
 
   String price;
-
-  String currency;
 
   List<String> aiMediaUrls;
 
@@ -205,6 +217,8 @@ class GetListingResponse {
 
   String duplicateOfListingId;
 
+  String duplicatedFromId;
+
   String clientDraftId;
 
   String attributedOauthAppId;
@@ -212,6 +226,10 @@ class GetListingResponse {
   String attributedGrantId;
 
   String quotaBucket;
+
+  DateTime lastPriceChangeAt;
+
+  num qualityScore;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetListingResponse &&
@@ -226,7 +244,10 @@ class GetListingResponse {
      other.userId == userId &&
      other.description == description &&
      other.status == status &&
+     other.currency == currency &&
+     other.storefrontId == storefrontId &&
      other.source_ == source_ &&
+     other.images == images &&
      other.sku == sku &&
      other.quantity == quantity &&
      other.quantityAvailable == quantityAvailable &&
@@ -240,11 +261,11 @@ class GetListingResponse {
      other.itemType == itemType &&
      other.sizeSystem == sizeSystem &&
      other.color == color &&
-     other.images == images &&
      other.videoUrl == videoUrl &&
      other.tags == tags &&
      other.gradeKey == gradeKey &&
      other.grading == grading &&
+     other.firstListedAt == firstListedAt &&
      other.priceFloorCents == priceFloorCents &&
      other.floorIsNet == floorIsNet &&
      other.weightLb == weightLb &&
@@ -252,10 +273,10 @@ class GetListingResponse {
      other.dimensionLIn == dimensionLIn &&
      other.dimensionWIn == dimensionWIn &&
      other.dimensionHIn == dimensionHIn &&
+     other.assigneeMemberId == assigneeMemberId &&
      other.title == title &&
      other.descriptionHtml == descriptionHtml &&
      other.price == price &&
-     other.currency == currency &&
      other.aiMediaUrls == aiMediaUrls &&
      other.aiMediaDeclared == aiMediaDeclared &&
      other.aiMediaDetectedUrls == aiMediaDetectedUrls &&
@@ -277,10 +298,13 @@ class GetListingResponse {
      other.soldAt == soldAt &&
      other.ebayAttributesEnrichedAt == ebayAttributesEnrichedAt &&
      other.duplicateOfListingId == duplicateOfListingId &&
+     other.duplicatedFromId == duplicatedFromId &&
      other.clientDraftId == clientDraftId &&
      other.attributedOauthAppId == attributedOauthAppId &&
      other.attributedGrantId == attributedGrantId &&
-     other.quotaBucket == quotaBucket;
+     other.quotaBucket == quotaBucket &&
+     other.lastPriceChangeAt == lastPriceChangeAt &&
+     other.qualityScore == qualityScore;
 
   @override
   int get hashCode =>
@@ -296,7 +320,10 @@ class GetListingResponse {
     (userId == null ? 0 : userId.hashCode) +
     (description == null ? 0 : description.hashCode) +
     (status == null ? 0 : status.hashCode) +
+    (currency == null ? 0 : currency.hashCode) +
+    (storefrontId == null ? 0 : storefrontId.hashCode) +
     (source_ == null ? 0 : source_.hashCode) +
+    (images == null ? 0 : images.hashCode) +
     (sku == null ? 0 : sku.hashCode) +
     (quantity == null ? 0 : quantity.hashCode) +
     (quantityAvailable == null ? 0 : quantityAvailable.hashCode) +
@@ -310,11 +337,11 @@ class GetListingResponse {
     (itemType == null ? 0 : itemType.hashCode) +
     (sizeSystem == null ? 0 : sizeSystem.hashCode) +
     (color == null ? 0 : color.hashCode) +
-    (images == null ? 0 : images.hashCode) +
     (videoUrl == null ? 0 : videoUrl.hashCode) +
     (tags == null ? 0 : tags.hashCode) +
     (gradeKey == null ? 0 : gradeKey.hashCode) +
     (grading == null ? 0 : grading.hashCode) +
+    (firstListedAt == null ? 0 : firstListedAt.hashCode) +
     (priceFloorCents == null ? 0 : priceFloorCents.hashCode) +
     (floorIsNet == null ? 0 : floorIsNet.hashCode) +
     (weightLb == null ? 0 : weightLb.hashCode) +
@@ -322,10 +349,10 @@ class GetListingResponse {
     (dimensionLIn == null ? 0 : dimensionLIn.hashCode) +
     (dimensionWIn == null ? 0 : dimensionWIn.hashCode) +
     (dimensionHIn == null ? 0 : dimensionHIn.hashCode) +
+    (assigneeMemberId == null ? 0 : assigneeMemberId.hashCode) +
     (title == null ? 0 : title.hashCode) +
     (descriptionHtml == null ? 0 : descriptionHtml.hashCode) +
     (price == null ? 0 : price.hashCode) +
-    (currency == null ? 0 : currency.hashCode) +
     (aiMediaUrls == null ? 0 : aiMediaUrls.hashCode) +
     (aiMediaDeclared == null ? 0 : aiMediaDeclared.hashCode) +
     (aiMediaDetectedUrls == null ? 0 : aiMediaDetectedUrls.hashCode) +
@@ -347,13 +374,16 @@ class GetListingResponse {
     (soldAt == null ? 0 : soldAt.hashCode) +
     (ebayAttributesEnrichedAt == null ? 0 : ebayAttributesEnrichedAt.hashCode) +
     (duplicateOfListingId == null ? 0 : duplicateOfListingId.hashCode) +
+    (duplicatedFromId == null ? 0 : duplicatedFromId.hashCode) +
     (clientDraftId == null ? 0 : clientDraftId.hashCode) +
     (attributedOauthAppId == null ? 0 : attributedOauthAppId.hashCode) +
     (attributedGrantId == null ? 0 : attributedGrantId.hashCode) +
-    (quotaBucket == null ? 0 : quotaBucket.hashCode);
+    (quotaBucket == null ? 0 : quotaBucket.hashCode) +
+    (lastPriceChangeAt == null ? 0 : lastPriceChangeAt.hashCode) +
+    (qualityScore == null ? 0 : qualityScore.hashCode);
 
   @override
-  String toString() => 'GetListingResponse[aiMedia=$aiMedia, aiMediaDetected=$aiMediaDetected, platformListings=$platformListings, id=$id, brand=$brand, name=$name, createdAt=$createdAt, updatedAt=$updatedAt, userId=$userId, description=$description, status=$status, source_=$source_, sku=$sku, quantity=$quantity, quantityAvailable=$quantityAvailable, condition=$condition, size=$size, material=$material, style=$style, pattern=$pattern, department=$department, gender=$gender, itemType=$itemType, sizeSystem=$sizeSystem, color=$color, images=$images, videoUrl=$videoUrl, tags=$tags, gradeKey=$gradeKey, grading=$grading, priceFloorCents=$priceFloorCents, floorIsNet=$floorIsNet, weightLb=$weightLb, weightOz=$weightOz, dimensionLIn=$dimensionLIn, dimensionWIn=$dimensionWIn, dimensionHIn=$dimensionHIn, title=$title, descriptionHtml=$descriptionHtml, price=$price, currency=$currency, aiMediaUrls=$aiMediaUrls, aiMediaDeclared=$aiMediaDeclared, aiMediaDetectedUrls=$aiMediaDetectedUrls, isDigital=$isDigital, publishAt=$publishAt, scheduledPlatforms=$scheduledPlatforms, parentListingId=$parentListingId, groupKind=$groupKind, isBundle=$isBundle, automationAssignedRuleIds=$automationAssignedRuleIds, automationBlockedRuleIds=$automationBlockedRuleIds, automationAssignedChainIds=$automationAssignedChainIds, automationBlockedChainIds=$automationBlockedChainIds, workflowBlockedIds=$workflowBlockedIds, workflowAssignedIds=$workflowAssignedIds, hsCode=$hsCode, countryOfOrigin=$countryOfOrigin, delistedAt=$delistedAt, soldAt=$soldAt, ebayAttributesEnrichedAt=$ebayAttributesEnrichedAt, duplicateOfListingId=$duplicateOfListingId, clientDraftId=$clientDraftId, attributedOauthAppId=$attributedOauthAppId, attributedGrantId=$attributedGrantId, quotaBucket=$quotaBucket]';
+  String toString() => 'GetListingResponse[aiMedia=$aiMedia, aiMediaDetected=$aiMediaDetected, platformListings=$platformListings, id=$id, brand=$brand, name=$name, createdAt=$createdAt, updatedAt=$updatedAt, userId=$userId, description=$description, status=$status, currency=$currency, storefrontId=$storefrontId, source_=$source_, images=$images, sku=$sku, quantity=$quantity, quantityAvailable=$quantityAvailable, condition=$condition, size=$size, material=$material, style=$style, pattern=$pattern, department=$department, gender=$gender, itemType=$itemType, sizeSystem=$sizeSystem, color=$color, videoUrl=$videoUrl, tags=$tags, gradeKey=$gradeKey, grading=$grading, firstListedAt=$firstListedAt, priceFloorCents=$priceFloorCents, floorIsNet=$floorIsNet, weightLb=$weightLb, weightOz=$weightOz, dimensionLIn=$dimensionLIn, dimensionWIn=$dimensionWIn, dimensionHIn=$dimensionHIn, assigneeMemberId=$assigneeMemberId, title=$title, descriptionHtml=$descriptionHtml, price=$price, aiMediaUrls=$aiMediaUrls, aiMediaDeclared=$aiMediaDeclared, aiMediaDetectedUrls=$aiMediaDetectedUrls, isDigital=$isDigital, publishAt=$publishAt, scheduledPlatforms=$scheduledPlatforms, parentListingId=$parentListingId, groupKind=$groupKind, isBundle=$isBundle, automationAssignedRuleIds=$automationAssignedRuleIds, automationBlockedRuleIds=$automationBlockedRuleIds, automationAssignedChainIds=$automationAssignedChainIds, automationBlockedChainIds=$automationBlockedChainIds, workflowBlockedIds=$workflowBlockedIds, workflowAssignedIds=$workflowAssignedIds, hsCode=$hsCode, countryOfOrigin=$countryOfOrigin, delistedAt=$delistedAt, soldAt=$soldAt, ebayAttributesEnrichedAt=$ebayAttributesEnrichedAt, duplicateOfListingId=$duplicateOfListingId, duplicatedFromId=$duplicatedFromId, clientDraftId=$clientDraftId, attributedOauthAppId=$attributedOauthAppId, attributedGrantId=$attributedGrantId, quotaBucket=$quotaBucket, lastPriceChangeAt=$lastPriceChangeAt, qualityScore=$qualityScore]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -374,7 +404,16 @@ class GetListingResponse {
       json[r'description'] = description;
     }
       json[r'status'] = status;
+    if (currency != null) {
+      json[r'currency'] = currency;
+    }
+    if (storefrontId != null) {
+      json[r'storefrontId'] = storefrontId;
+    }
       json[r'source'] = source_;
+    if (images != null) {
+      json[r'images'] = images;
+    }
     if (sku != null) {
       json[r'sku'] = sku;
     }
@@ -408,9 +447,6 @@ class GetListingResponse {
       json[r'sizeSystem'] = sizeSystem;
     }
       json[r'color'] = color;
-    if (images != null) {
-      json[r'images'] = images;
-    }
     if (videoUrl != null) {
       json[r'videoUrl'] = videoUrl;
     }
@@ -420,6 +456,9 @@ class GetListingResponse {
     }
     if (grading != null) {
       json[r'grading'] = grading;
+    }
+    if (firstListedAt != null) {
+      json[r'firstListedAt'] = firstListedAt.toUtc().toIso8601String();
     }
     if (priceFloorCents != null) {
       json[r'priceFloorCents'] = priceFloorCents;
@@ -440,6 +479,9 @@ class GetListingResponse {
     if (dimensionHIn != null) {
       json[r'dimensionHIn'] = dimensionHIn;
     }
+    if (assigneeMemberId != null) {
+      json[r'assigneeMemberId'] = assigneeMemberId;
+    }
     if (title != null) {
       json[r'title'] = title;
     }
@@ -448,9 +490,6 @@ class GetListingResponse {
     }
     if (price != null) {
       json[r'price'] = price;
-    }
-    if (currency != null) {
-      json[r'currency'] = currency;
     }
       json[r'aiMediaUrls'] = aiMediaUrls;
       json[r'aiMediaDeclared'] = aiMediaDeclared;
@@ -493,6 +532,9 @@ class GetListingResponse {
     if (duplicateOfListingId != null) {
       json[r'duplicateOfListingId'] = duplicateOfListingId;
     }
+    if (duplicatedFromId != null) {
+      json[r'duplicatedFromId'] = duplicatedFromId;
+    }
     if (clientDraftId != null) {
       json[r'clientDraftId'] = clientDraftId;
     }
@@ -504,6 +546,12 @@ class GetListingResponse {
     }
     if (quotaBucket != null) {
       json[r'quotaBucket'] = quotaBucket;
+    }
+    if (lastPriceChangeAt != null) {
+      json[r'lastPriceChangeAt'] = lastPriceChangeAt.toUtc().toIso8601String();
+    }
+    if (qualityScore != null) {
+      json[r'qualityScore'] = qualityScore;
     }
     return json;
   }
@@ -526,7 +574,12 @@ class GetListingResponse {
         userId: mapValueOfType<String>(json, r'userId'),
         description: mapValueOfType<String>(json, r'description'),
         status: mapValueOfType<String>(json, r'status'),
+        currency: mapValueOfType<String>(json, r'currency'),
+        storefrontId: mapValueOfType<String>(json, r'storefrontId'),
         source_: mapValueOfType<String>(json, r'source'),
+        images: json[r'images'] is List
+          ? (json[r'images'] as List).cast<String>()
+          : null,
         sku: mapValueOfType<String>(json, r'sku'),
         quantity: json[r'quantity'] == null
           ? null
@@ -546,15 +599,13 @@ class GetListingResponse {
         color: json[r'color'] is List
           ? (json[r'color'] as List).cast<String>()
           : null,
-        images: json[r'images'] is List
-          ? (json[r'images'] as List).cast<String>()
-          : null,
         videoUrl: mapValueOfType<String>(json, r'videoUrl'),
         tags: json[r'tags'] is List
           ? (json[r'tags'] as List).cast<String>()
           : null,
         gradeKey: mapValueOfType<String>(json, r'gradeKey'),
         grading: CreateBulkBatchItemResponseGrading.fromJson(json[r'grading']),
+        firstListedAt: mapDateTime(json, r'firstListedAt', ''),
         priceFloorCents: json[r'priceFloorCents'] == null
           ? null
           : num.parse(json[r'priceFloorCents'].toString()),
@@ -564,10 +615,10 @@ class GetListingResponse {
         dimensionLIn: mapValueOfType<String>(json, r'dimensionLIn'),
         dimensionWIn: mapValueOfType<String>(json, r'dimensionWIn'),
         dimensionHIn: mapValueOfType<String>(json, r'dimensionHIn'),
+        assigneeMemberId: mapValueOfType<String>(json, r'assigneeMemberId'),
         title: mapValueOfType<String>(json, r'title'),
         descriptionHtml: mapValueOfType<String>(json, r'descriptionHtml'),
         price: mapValueOfType<String>(json, r'price'),
-        currency: mapValueOfType<String>(json, r'currency'),
         aiMediaUrls: json[r'aiMediaUrls'] is List
           ? (json[r'aiMediaUrls'] as List).cast<String>()
           : null,
@@ -607,10 +658,15 @@ class GetListingResponse {
         soldAt: mapDateTime(json, r'soldAt', ''),
         ebayAttributesEnrichedAt: mapDateTime(json, r'ebayAttributesEnrichedAt', ''),
         duplicateOfListingId: mapValueOfType<String>(json, r'duplicateOfListingId'),
+        duplicatedFromId: mapValueOfType<String>(json, r'duplicatedFromId'),
         clientDraftId: mapValueOfType<String>(json, r'clientDraftId'),
         attributedOauthAppId: mapValueOfType<String>(json, r'attributedOauthAppId'),
         attributedGrantId: mapValueOfType<String>(json, r'attributedGrantId'),
         quotaBucket: mapValueOfType<String>(json, r'quotaBucket'),
+        lastPriceChangeAt: mapDateTime(json, r'lastPriceChangeAt', ''),
+        qualityScore: json[r'qualityScore'] == null
+          ? null
+          : num.parse(json[r'qualityScore'].toString()),
       );
     }
     return null;

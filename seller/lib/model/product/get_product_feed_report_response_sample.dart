@@ -31,12 +31,19 @@ class GetProductFeedReportResponseSample {
     this.googleProductCategory,
     this.productType,
     this.itemGroupId,
+    this.sku,
     this.color,
     this.size,
     this.material,
     this.gender,
     this.shippingWeight,
     @required this.identifierExists,
+    this.customLabels = const [],
+    this.shipping = const [],
+    this.tags = const [],
+    this.publishedAt,
+    this.updatedAt,
+    this.extra = const {},
     this.issues = const [],
   });
 
@@ -52,7 +59,7 @@ class GetProductFeedReportResponseSample {
 
   List<String> additionalImageLinks;
 
-  /// \"12.50 USD\".
+  /// \"12.50 USD\" (or the feed's currency).
   String price;
 
   String salePrice;
@@ -80,6 +87,8 @@ class GetProductFeedReportResponseSample {
 
   String itemGroupId;
 
+  String sku;
+
   String color;
 
   String size;
@@ -92,6 +101,22 @@ class GetProductFeedReportResponseSample {
   String shippingWeight;
 
   bool identifierExists;
+
+  /// custom_label_0..4 (mapping or per-item override).
+  List<String> customLabels;
+
+  /// Per-item shipping rates, already in the feed's currency (\"4.95 USD\").
+  List<Map<String, Object>> shipping;
+
+  /// The listing's tags and dates, for generic feeds.
+  List<String> tags;
+
+  String publishedAt;
+
+  String updatedAt;
+
+  /// Values a field mapping produced for columns that have no typed field (generic feeds).
+  Map<String, Object> extra;
 
   List<Map<String, Object>> issues;
 
@@ -115,12 +140,19 @@ class GetProductFeedReportResponseSample {
      other.googleProductCategory == googleProductCategory &&
      other.productType == productType &&
      other.itemGroupId == itemGroupId &&
+     other.sku == sku &&
      other.color == color &&
      other.size == size &&
      other.material == material &&
      other.gender == gender &&
      other.shippingWeight == shippingWeight &&
      other.identifierExists == identifierExists &&
+     other.customLabels == customLabels &&
+     other.shipping == shipping &&
+     other.tags == tags &&
+     other.publishedAt == publishedAt &&
+     other.updatedAt == updatedAt &&
+     other.extra == extra &&
      other.issues == issues;
 
   @override
@@ -144,16 +176,23 @@ class GetProductFeedReportResponseSample {
     (googleProductCategory == null ? 0 : googleProductCategory.hashCode) +
     (productType == null ? 0 : productType.hashCode) +
     (itemGroupId == null ? 0 : itemGroupId.hashCode) +
+    (sku == null ? 0 : sku.hashCode) +
     (color == null ? 0 : color.hashCode) +
     (size == null ? 0 : size.hashCode) +
     (material == null ? 0 : material.hashCode) +
     (gender == null ? 0 : gender.hashCode) +
     (shippingWeight == null ? 0 : shippingWeight.hashCode) +
     (identifierExists == null ? 0 : identifierExists.hashCode) +
+    (customLabels == null ? 0 : customLabels.hashCode) +
+    (shipping == null ? 0 : shipping.hashCode) +
+    (tags == null ? 0 : tags.hashCode) +
+    (publishedAt == null ? 0 : publishedAt.hashCode) +
+    (updatedAt == null ? 0 : updatedAt.hashCode) +
+    (extra == null ? 0 : extra.hashCode) +
     (issues == null ? 0 : issues.hashCode);
 
   @override
-  String toString() => 'GetProductFeedReportResponseSample[id=$id, title=$title, description=$description, link=$link, imageLink=$imageLink, additionalImageLinks=$additionalImageLinks, price=$price, salePrice=$salePrice, salePriceEffectiveDate=$salePriceEffectiveDate, availability=$availability, quantity=$quantity, condition=$condition, brand=$brand, gtin=$gtin, mpn=$mpn, googleProductCategory=$googleProductCategory, productType=$productType, itemGroupId=$itemGroupId, color=$color, size=$size, material=$material, gender=$gender, shippingWeight=$shippingWeight, identifierExists=$identifierExists, issues=$issues]';
+  String toString() => 'GetProductFeedReportResponseSample[id=$id, title=$title, description=$description, link=$link, imageLink=$imageLink, additionalImageLinks=$additionalImageLinks, price=$price, salePrice=$salePrice, salePriceEffectiveDate=$salePriceEffectiveDate, availability=$availability, quantity=$quantity, condition=$condition, brand=$brand, gtin=$gtin, mpn=$mpn, googleProductCategory=$googleProductCategory, productType=$productType, itemGroupId=$itemGroupId, sku=$sku, color=$color, size=$size, material=$material, gender=$gender, shippingWeight=$shippingWeight, identifierExists=$identifierExists, customLabels=$customLabels, shipping=$shipping, tags=$tags, publishedAt=$publishedAt, updatedAt=$updatedAt, extra=$extra, issues=$issues]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -195,6 +234,9 @@ class GetProductFeedReportResponseSample {
     if (itemGroupId != null) {
       json[r'itemGroupId'] = itemGroupId;
     }
+    if (sku != null) {
+      json[r'sku'] = sku;
+    }
     if (color != null) {
       json[r'color'] = color;
     }
@@ -211,6 +253,16 @@ class GetProductFeedReportResponseSample {
       json[r'shippingWeight'] = shippingWeight;
     }
       json[r'identifierExists'] = identifierExists;
+      json[r'customLabels'] = customLabels;
+      json[r'shipping'] = shipping;
+      json[r'tags'] = tags;
+    if (publishedAt != null) {
+      json[r'publishedAt'] = publishedAt;
+    }
+    if (updatedAt != null) {
+      json[r'updatedAt'] = updatedAt;
+    }
+      json[r'extra'] = extra;
       json[r'issues'] = issues;
     return json;
   }
@@ -244,12 +296,23 @@ class GetProductFeedReportResponseSample {
         googleProductCategory: mapValueOfType<String>(json, r'googleProductCategory'),
         productType: mapValueOfType<String>(json, r'productType'),
         itemGroupId: mapValueOfType<String>(json, r'itemGroupId'),
+        sku: mapValueOfType<String>(json, r'sku'),
         color: mapValueOfType<String>(json, r'color'),
         size: mapValueOfType<String>(json, r'size'),
         material: mapValueOfType<String>(json, r'material'),
         gender: GetProductFeedReportResponseSampleGenderEnum.fromJson(json[r'gender']),
         shippingWeight: mapValueOfType<String>(json, r'shippingWeight'),
         identifierExists: mapValueOfType<bool>(json, r'identifierExists'),
+        customLabels: json[r'customLabels'] is List
+          ? (json[r'customLabels'] as List).cast<String>()
+          : null,
+        shipping: json[r'shipping'] is List ? (json[r'shipping'] as List).cast<Map<String, Object>>() : const [],
+        tags: json[r'tags'] is List
+          ? (json[r'tags'] as List).cast<String>()
+          : null,
+        publishedAt: mapValueOfType<String>(json, r'publishedAt'),
+        updatedAt: mapValueOfType<String>(json, r'updatedAt'),
+        extra: mapValueOfType<Map<String, Object>>(json, r'extra'),
         issues: json[r'issues'] is List ? (json[r'issues'] as List).cast<Map<String, Object>>() : const [],
       );
     }

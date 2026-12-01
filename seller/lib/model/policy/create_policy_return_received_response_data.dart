@@ -14,25 +14,33 @@ class CreatePolicyReturnReceivedResponseData {
   /// Returns a new [CreatePolicyReturnReceivedResponseData] instance.
   CreatePolicyReturnReceivedResponseData({
     @required this.refundCents,
+    this.storeCreditCents,
   });
 
   num refundCents;
 
+  num storeCreditCents;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreatePolicyReturnReceivedResponseData &&
-     other.refundCents == refundCents;
+     other.refundCents == refundCents &&
+     other.storeCreditCents == storeCreditCents;
 
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
-    (refundCents == null ? 0 : refundCents.hashCode);
+    (refundCents == null ? 0 : refundCents.hashCode) +
+    (storeCreditCents == null ? 0 : storeCreditCents.hashCode);
 
   @override
-  String toString() => 'CreatePolicyReturnReceivedResponseData[refundCents=$refundCents]';
+  String toString() => 'CreatePolicyReturnReceivedResponseData[refundCents=$refundCents, storeCreditCents=$storeCreditCents]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'refundCents'] = refundCents;
+    if (storeCreditCents != null) {
+      json[r'storeCreditCents'] = storeCreditCents;
+    }
     return json;
   }
 
@@ -46,6 +54,9 @@ class CreatePolicyReturnReceivedResponseData {
         refundCents: json[r'refundCents'] == null
           ? null
           : num.parse(json[r'refundCents'].toString()),
+        storeCreditCents: json[r'storeCreditCents'] == null
+          ? null
+          : num.parse(json[r'storeCreditCents'].toString()),
       );
     }
     return null;

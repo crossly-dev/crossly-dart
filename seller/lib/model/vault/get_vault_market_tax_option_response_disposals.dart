@@ -20,8 +20,8 @@ class GetVaultMarketTaxOptionResponseDisposals {
     @required this.contractId,
     @required this.proceedsCents,
     @required this.how,
-    @required this.gainCents,
     @required this.term,
+    @required this.gainCents,
     @required this.section1256,
     @required this.openedAt,
     @required this.closedAt,
@@ -41,9 +41,9 @@ class GetVaultMarketTaxOptionResponseDisposals {
 
   GetVaultMarketTaxOptionResponseDisposalsHowEnum how;
 
-  num gainCents;
-
   GetVaultMarketTaxOptionResponseDisposalsTermEnum term;
+
+  num gainCents;
 
   bool section1256;
 
@@ -60,8 +60,8 @@ class GetVaultMarketTaxOptionResponseDisposals {
      other.contractId == contractId &&
      other.proceedsCents == proceedsCents &&
      other.how == how &&
-     other.gainCents == gainCents &&
      other.term == term &&
+     other.gainCents == gainCents &&
      other.section1256 == section1256 &&
      other.openedAt == openedAt &&
      other.closedAt == closedAt;
@@ -76,14 +76,14 @@ class GetVaultMarketTaxOptionResponseDisposals {
     (contractId == null ? 0 : contractId.hashCode) +
     (proceedsCents == null ? 0 : proceedsCents.hashCode) +
     (how == null ? 0 : how.hashCode) +
-    (gainCents == null ? 0 : gainCents.hashCode) +
     (term == null ? 0 : term.hashCode) +
+    (gainCents == null ? 0 : gainCents.hashCode) +
     (section1256 == null ? 0 : section1256.hashCode) +
     (openedAt == null ? 0 : openedAt.hashCode) +
     (closedAt == null ? 0 : closedAt.hashCode);
 
   @override
-  String toString() => 'GetVaultMarketTaxOptionResponseDisposals[symbol=$symbol, costCents=$costCents, position=$position, qtyMilli=$qtyMilli, contractId=$contractId, proceedsCents=$proceedsCents, how=$how, gainCents=$gainCents, term=$term, section1256=$section1256, openedAt=$openedAt, closedAt=$closedAt]';
+  String toString() => 'GetVaultMarketTaxOptionResponseDisposals[symbol=$symbol, costCents=$costCents, position=$position, qtyMilli=$qtyMilli, contractId=$contractId, proceedsCents=$proceedsCents, how=$how, term=$term, gainCents=$gainCents, section1256=$section1256, openedAt=$openedAt, closedAt=$closedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -94,8 +94,8 @@ class GetVaultMarketTaxOptionResponseDisposals {
       json[r'contractId'] = contractId;
       json[r'proceedsCents'] = proceedsCents;
       json[r'how'] = how;
-      json[r'gainCents'] = gainCents;
       json[r'term'] = term;
+      json[r'gainCents'] = gainCents;
       json[r'section1256'] = section1256;
       json[r'openedAt'] = openedAt;
       json[r'closedAt'] = closedAt;
@@ -122,10 +122,10 @@ class GetVaultMarketTaxOptionResponseDisposals {
           ? null
           : num.parse(json[r'proceedsCents'].toString()),
         how: GetVaultMarketTaxOptionResponseDisposalsHowEnum.fromJson(json[r'how']),
+        term: GetVaultMarketTaxOptionResponseDisposalsTermEnum.fromJson(json[r'term']),
         gainCents: json[r'gainCents'] == null
           ? null
           : num.parse(json[r'gainCents'].toString()),
-        term: GetVaultMarketTaxOptionResponseDisposalsTermEnum.fromJson(json[r'term']),
         section1256: mapValueOfType<bool>(json, r'section1256'),
         openedAt: mapValueOfType<String>(json, r'openedAt'),
         closedAt: mapValueOfType<String>(json, r'closedAt'),

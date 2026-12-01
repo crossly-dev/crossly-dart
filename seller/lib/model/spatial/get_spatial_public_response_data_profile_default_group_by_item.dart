@@ -32,8 +32,8 @@ class GetSpatialPublicResponseDataProfileDefaultGroupByItem {
   static const title = GetSpatialPublicResponseDataProfileDefaultGroupByItem._(r'title');
   static const valueOption = GetSpatialPublicResponseDataProfileDefaultGroupByItem._(r'value');
   static const set = GetSpatialPublicResponseDataProfileDefaultGroupByItem._(r'set');
-  static const team = GetSpatialPublicResponseDataProfileDefaultGroupByItem._(r'team');
   static const year = GetSpatialPublicResponseDataProfileDefaultGroupByItem._(r'year');
+  static const team = GetSpatialPublicResponseDataProfileDefaultGroupByItem._(r'team');
   static const grade = GetSpatialPublicResponseDataProfileDefaultGroupByItem._(r'grade');
   static const game = GetSpatialPublicResponseDataProfileDefaultGroupByItem._(r'game');
   static const franchise = GetSpatialPublicResponseDataProfileDefaultGroupByItem._(r'franchise');
@@ -53,8 +53,8 @@ class GetSpatialPublicResponseDataProfileDefaultGroupByItem {
     title,
     valueOption,
     set,
-    team,
     year,
+    team,
     grade,
     game,
     franchise,
@@ -102,8 +102,8 @@ class GetSpatialPublicResponseDataProfileDefaultGroupByItemTypeTransformer {
         case r'title': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.title;
         case r'value': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.valueOption;
         case r'set': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.set;
-        case r'team': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.team;
         case r'year': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.year;
+        case r'team': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.team;
         case r'grade': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.grade;
         case r'game': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.game;
         case r'franchise': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.franchise;

@@ -244,19 +244,19 @@ class ListWorldTransferRequestsItemStatusEnum {
 
   String toJson() => value;
 
+  static const expired = ListWorldTransferRequestsItemStatusEnum._(r'expired');
   static const pending = ListWorldTransferRequestsItemStatusEnum._(r'pending');
   static const cancelled = ListWorldTransferRequestsItemStatusEnum._(r'cancelled');
   static const accepted = ListWorldTransferRequestsItemStatusEnum._(r'accepted');
   static const declined = ListWorldTransferRequestsItemStatusEnum._(r'declined');
-  static const expired = ListWorldTransferRequestsItemStatusEnum._(r'expired');
 
   /// List of all possible values in this [enum][ListWorldTransferRequestsItemStatusEnum].
   static const values = <ListWorldTransferRequestsItemStatusEnum>[
+    expired,
     pending,
     cancelled,
     accepted,
     declined,
-    expired,
   ];
 
   static ListWorldTransferRequestsItemStatusEnum fromJson(dynamic value) =>
@@ -288,11 +288,11 @@ class ListWorldTransferRequestsItemStatusEnumTypeTransformer {
   ListWorldTransferRequestsItemStatusEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'expired': return ListWorldTransferRequestsItemStatusEnum.expired;
         case r'pending': return ListWorldTransferRequestsItemStatusEnum.pending;
         case r'cancelled': return ListWorldTransferRequestsItemStatusEnum.cancelled;
         case r'accepted': return ListWorldTransferRequestsItemStatusEnum.accepted;
         case r'declined': return ListWorldTransferRequestsItemStatusEnum.declined;
-        case r'expired': return ListWorldTransferRequestsItemStatusEnum.expired;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

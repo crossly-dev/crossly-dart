@@ -21,10 +21,10 @@ class DiscountCodeResponseData {
     this.expiresAt,
     @required this.status,
     this.storefrontId,
-    this.batchId,
     this.kind,
     @required this.code,
     this.sellerUserId,
+    this.batchId,
     this.startsAt,
     @required this.discountType,
     this.percentOffBps,
@@ -55,13 +55,13 @@ class DiscountCodeResponseData {
 
   String storefrontId;
 
-  String batchId;
-
   String kind;
 
   String code;
 
   String sellerUserId;
+
+  String batchId;
 
   DateTime startsAt;
 
@@ -97,10 +97,10 @@ class DiscountCodeResponseData {
      other.expiresAt == expiresAt &&
      other.status == status &&
      other.storefrontId == storefrontId &&
-     other.batchId == batchId &&
      other.kind == kind &&
      other.code == code &&
      other.sellerUserId == sellerUserId &&
+     other.batchId == batchId &&
      other.startsAt == startsAt &&
      other.discountType == discountType &&
      other.percentOffBps == percentOffBps &&
@@ -125,10 +125,10 @@ class DiscountCodeResponseData {
     (expiresAt == null ? 0 : expiresAt.hashCode) +
     (status == null ? 0 : status.hashCode) +
     (storefrontId == null ? 0 : storefrontId.hashCode) +
-    (batchId == null ? 0 : batchId.hashCode) +
     (kind == null ? 0 : kind.hashCode) +
     (code == null ? 0 : code.hashCode) +
     (sellerUserId == null ? 0 : sellerUserId.hashCode) +
+    (batchId == null ? 0 : batchId.hashCode) +
     (startsAt == null ? 0 : startsAt.hashCode) +
     (discountType == null ? 0 : discountType.hashCode) +
     (percentOffBps == null ? 0 : percentOffBps.hashCode) +
@@ -143,7 +143,7 @@ class DiscountCodeResponseData {
     (autoApply == null ? 0 : autoApply.hashCode);
 
   @override
-  String toString() => 'DiscountCodeResponseData[id=$id, name=$name, active=$active, createdAt=$createdAt, updatedAt=$updatedAt, expiresAt=$expiresAt, status=$status, storefrontId=$storefrontId, batchId=$batchId, kind=$kind, code=$code, sellerUserId=$sellerUserId, startsAt=$startsAt, discountType=$discountType, percentOffBps=$percentOffBps, fixedOffCents=$fixedOffCents, minOrderCents=$minOrderCents, platformListingIds=$platformListingIds, maxRedemptions=$maxRedemptions, redemptionCount=$redemptionCount, rules=$rules, givenCents=$givenCents, parentCodeId=$parentCodeId, autoApply=$autoApply]';
+  String toString() => 'DiscountCodeResponseData[id=$id, name=$name, active=$active, createdAt=$createdAt, updatedAt=$updatedAt, expiresAt=$expiresAt, status=$status, storefrontId=$storefrontId, kind=$kind, code=$code, sellerUserId=$sellerUserId, batchId=$batchId, startsAt=$startsAt, discountType=$discountType, percentOffBps=$percentOffBps, fixedOffCents=$fixedOffCents, minOrderCents=$minOrderCents, platformListingIds=$platformListingIds, maxRedemptions=$maxRedemptions, redemptionCount=$redemptionCount, rules=$rules, givenCents=$givenCents, parentCodeId=$parentCodeId, autoApply=$autoApply]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -161,15 +161,15 @@ class DiscountCodeResponseData {
     if (storefrontId != null) {
       json[r'storefrontId'] = storefrontId;
     }
-    if (batchId != null) {
-      json[r'batchId'] = batchId;
-    }
     if (kind != null) {
       json[r'kind'] = kind;
     }
       json[r'code'] = code;
     if (sellerUserId != null) {
       json[r'sellerUserId'] = sellerUserId;
+    }
+    if (batchId != null) {
+      json[r'batchId'] = batchId;
     }
     if (startsAt != null) {
       json[r'startsAt'] = startsAt.toUtc().toIso8601String();
@@ -215,10 +215,10 @@ class DiscountCodeResponseData {
         expiresAt: mapDateTime(json, r'expiresAt', ''),
         status: mapValueOfType<String>(json, r'status'),
         storefrontId: mapValueOfType<String>(json, r'storefrontId'),
-        batchId: mapValueOfType<String>(json, r'batchId'),
         kind: mapValueOfType<String>(json, r'kind'),
         code: mapValueOfType<String>(json, r'code'),
         sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
+        batchId: mapValueOfType<String>(json, r'batchId'),
         startsAt: mapDateTime(json, r'startsAt', ''),
         discountType: mapValueOfType<String>(json, r'discountType'),
         percentOffBps: json[r'percentOffBps'] == null

@@ -135,14 +135,14 @@ class GetBrandingSettingResponseDataLeftoversEnum {
 
   String toJson() => value;
 
-  static const close = GetBrandingSettingResponseDataLeftoversEnum._(r'close');
   static const relist = GetBrandingSettingResponseDataLeftoversEnum._(r'relist');
+  static const close = GetBrandingSettingResponseDataLeftoversEnum._(r'close');
   static const waitlistNext = GetBrandingSettingResponseDataLeftoversEnum._(r'waitlist_next');
 
   /// List of all possible values in this [enum][GetBrandingSettingResponseDataLeftoversEnum].
   static const values = <GetBrandingSettingResponseDataLeftoversEnum>[
-    close,
     relist,
+    close,
     waitlistNext,
   ];
 
@@ -175,8 +175,8 @@ class GetBrandingSettingResponseDataLeftoversEnumTypeTransformer {
   GetBrandingSettingResponseDataLeftoversEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'close': return GetBrandingSettingResponseDataLeftoversEnum.close;
         case r'relist': return GetBrandingSettingResponseDataLeftoversEnum.relist;
+        case r'close': return GetBrandingSettingResponseDataLeftoversEnum.close;
         case r'waitlist_next': return GetBrandingSettingResponseDataLeftoversEnum.waitlistNext;
         default:
           if (allowNull == false) {

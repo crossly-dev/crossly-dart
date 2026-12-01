@@ -17,7 +17,7 @@ Method | HTTP request | Description
 
 
 # **createWorldExperienceHttpDomain**
-> CreateWorldExperienceHttpDomainResponse createWorldExperienceHttpDomain(experienceId)
+> CreateWorldExperienceHttpDomainResponse createWorldExperienceHttpDomain(experienceId, createWorldExperienceHttpDomainRequest)
 
 Declare a domain server scripts may call (example.com or *.example.com). It is reviewed by a person before it works.
 
@@ -33,9 +33,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsHttpApi();
 final experienceId = experienceId_example; // String | 
+final createWorldExperienceHttpDomainRequest = CreateWorldExperienceHttpDomainRequest(); // CreateWorldExperienceHttpDomainRequest | 
 
 try {
-    final result = api_instance.createWorldExperienceHttpDomain(experienceId);
+    final result = api_instance.createWorldExperienceHttpDomain(experienceId, createWorldExperienceHttpDomainRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsHttpApi->createWorldExperienceHttpDomain: $e\n');
@@ -47,6 +48,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createWorldExperienceHttpDomainRequest** | **CreateWorldExperienceHttpDomainRequest**|  | [optional] 
 
 ### Return type
 
@@ -58,7 +60,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -209,7 +211,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceHttpSecret**
-> UpdateWorldExperienceHttpSecretResponse updateWorldExperienceHttpSecret(experienceId, name)
+> UpdateWorldExperienceHttpSecretResponse updateWorldExperienceHttpSecret(experienceId, name, updateWorldExperienceHttpSecretRequest)
 
 Set a secret (UPPER_SNAKE name). Scripts reference it as Http.secret(\"NAME\"); the value is never returned.
 
@@ -226,9 +228,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsHttpApi();
 final experienceId = experienceId_example; // String | 
 final name = name_example; // String | 
+final updateWorldExperienceHttpSecretRequest = UpdateWorldExperienceHttpSecretRequest(); // UpdateWorldExperienceHttpSecretRequest | 
 
 try {
-    final result = api_instance.updateWorldExperienceHttpSecret(experienceId, name);
+    final result = api_instance.updateWorldExperienceHttpSecret(experienceId, name, updateWorldExperienceHttpSecretRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsHttpApi->updateWorldExperienceHttpSecret: $e\n');
@@ -241,6 +244,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **name** | **String**|  | 
+ **updateWorldExperienceHttpSecretRequest** | **UpdateWorldExperienceHttpSecretRequest**|  | [optional] 
 
 ### Return type
 
@@ -252,7 +256,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

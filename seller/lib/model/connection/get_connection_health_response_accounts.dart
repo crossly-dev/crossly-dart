@@ -18,6 +18,7 @@ class GetConnectionHealthResponseAccounts {
     this.accountSlot,
     this.label,
     this.platformUsername,
+    this.accountStatus,
     @required this.summary,
     @required this.action,
     @required this.liveness,
@@ -39,6 +40,9 @@ class GetConnectionHealthResponseAccounts {
   String label;
 
   String platformUsername;
+
+  /// The row's own status (null = never connected). The CN1 alert sweep reads it: only an `active` account alerts here, a needs_reauth one is connection_incidents'.
+  GetConnectionHealthResponseAccountsAccountStatusEnum accountStatus;
 
   /// Plain-English \"what is true\" + \"what to do\". Never empty.
   String summary;
@@ -69,6 +73,7 @@ class GetConnectionHealthResponseAccounts {
      other.accountSlot == accountSlot &&
      other.label == label &&
      other.platformUsername == platformUsername &&
+     other.accountStatus == accountStatus &&
      other.summary == summary &&
      other.action == action &&
      other.liveness == liveness &&
@@ -88,6 +93,7 @@ class GetConnectionHealthResponseAccounts {
     (accountSlot == null ? 0 : accountSlot.hashCode) +
     (label == null ? 0 : label.hashCode) +
     (platformUsername == null ? 0 : platformUsername.hashCode) +
+    (accountStatus == null ? 0 : accountStatus.hashCode) +
     (summary == null ? 0 : summary.hashCode) +
     (action == null ? 0 : action.hashCode) +
     (liveness == null ? 0 : liveness.hashCode) +
@@ -100,7 +106,7 @@ class GetConnectionHealthResponseAccounts {
     (notes == null ? 0 : notes.hashCode);
 
   @override
-  String toString() => 'GetConnectionHealthResponseAccounts[platformName=$platformName, accountId=$accountId, accountSlot=$accountSlot, label=$label, platformUsername=$platformUsername, summary=$summary, action=$action, liveness=$liveness, browser=$browser, platform=$platform, state=$state, severity=$severity, audience=$audience, anchors=$anchors, notes=$notes]';
+  String toString() => 'GetConnectionHealthResponseAccounts[platformName=$platformName, accountId=$accountId, accountSlot=$accountSlot, label=$label, platformUsername=$platformUsername, accountStatus=$accountStatus, summary=$summary, action=$action, liveness=$liveness, browser=$browser, platform=$platform, state=$state, severity=$severity, audience=$audience, anchors=$anchors, notes=$notes]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -116,6 +122,9 @@ class GetConnectionHealthResponseAccounts {
     }
     if (platformUsername != null) {
       json[r'platformUsername'] = platformUsername;
+    }
+    if (accountStatus != null) {
+      json[r'accountStatus'] = accountStatus;
     }
       json[r'summary'] = summary;
       json[r'action'] = action;
@@ -148,6 +157,7 @@ class GetConnectionHealthResponseAccounts {
           : num.parse(json[r'accountSlot'].toString()),
         label: mapValueOfType<String>(json, r'label'),
         platformUsername: mapValueOfType<String>(json, r'platformUsername'),
+        accountStatus: GetConnectionHealthResponseAccountsAccountStatusEnum.fromJson(json[r'accountStatus']),
         summary: mapValueOfType<String>(json, r'summary'),
         action: mapValueOfType<String>(json, r'action'),
         liveness: GetConnectionHealthResponseAccountsLiveness.fromJson(json[r'liveness']),
@@ -197,6 +207,76 @@ class GetConnectionHealthResponseAccounts {
     return map;
   }
 }
+
+/// The row's own status (null = never connected). The CN1 alert sweep reads it: only an `active` account alerts here, a needs_reauth one is connection_incidents'.
+class GetConnectionHealthResponseAccountsAccountStatusEnum {
+  /// Instantiate a new enum with the provided [value].
+  const GetConnectionHealthResponseAccountsAccountStatusEnum._(this.value);
+
+  /// The underlying value of this enum member.
+  final String value;
+
+  @override
+  String toString() => value ?? '';
+
+  String toJson() => value;
+
+  static const active = GetConnectionHealthResponseAccountsAccountStatusEnum._(r'active');
+  static const archived = GetConnectionHealthResponseAccountsAccountStatusEnum._(r'archived');
+  static const needsReauth = GetConnectionHealthResponseAccountsAccountStatusEnum._(r'needs_reauth');
+
+  /// List of all possible values in this [enum][GetConnectionHealthResponseAccountsAccountStatusEnum].
+  static const values = <GetConnectionHealthResponseAccountsAccountStatusEnum>[
+    active,
+    archived,
+    needsReauth,
+  ];
+
+  static GetConnectionHealthResponseAccountsAccountStatusEnum fromJson(dynamic value) =>
+    GetConnectionHealthResponseAccountsAccountStatusEnumTypeTransformer().decode(value);
+
+  static List<GetConnectionHealthResponseAccountsAccountStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
+    json is List && json.isNotEmpty
+      ? json.map(GetConnectionHealthResponseAccountsAccountStatusEnum.fromJson).toList(growable: true == growable)
+      : true == emptyIsNull ? null : <GetConnectionHealthResponseAccountsAccountStatusEnum>[];
+}
+
+/// Transformation class that can [encode] an instance of [GetConnectionHealthResponseAccountsAccountStatusEnum] to String,
+/// and [decode] dynamic data back to [GetConnectionHealthResponseAccountsAccountStatusEnum].
+class GetConnectionHealthResponseAccountsAccountStatusEnumTypeTransformer {
+  factory GetConnectionHealthResponseAccountsAccountStatusEnumTypeTransformer() => _instance ??= const GetConnectionHealthResponseAccountsAccountStatusEnumTypeTransformer._();
+
+  const GetConnectionHealthResponseAccountsAccountStatusEnumTypeTransformer._();
+
+  String encode(GetConnectionHealthResponseAccountsAccountStatusEnum data) => data.value;
+
+  /// Decodes a [dynamic value][data] to a GetConnectionHealthResponseAccountsAccountStatusEnum.
+  ///
+  /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
+  /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
+  /// cannot be decoded successfully, then an [UnimplementedError] is thrown.
+  ///
+  /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
+  /// and users are still using an old app with the old code.
+  GetConnectionHealthResponseAccountsAccountStatusEnum decode(dynamic data, {bool allowNull}) {
+    if (data != null) {
+      switch (data.toString()) {
+        case r'active': return GetConnectionHealthResponseAccountsAccountStatusEnum.active;
+        case r'archived': return GetConnectionHealthResponseAccountsAccountStatusEnum.archived;
+        case r'needs_reauth': return GetConnectionHealthResponseAccountsAccountStatusEnum.needsReauth;
+        default:
+          if (allowNull == false) {
+            throw ArgumentError('Unknown enum value to decode: $data');
+          }
+      }
+    }
+    return null;
+  }
+
+  /// Singleton [GetConnectionHealthResponseAccountsAccountStatusEnumTypeTransformer] instance.
+  static GetConnectionHealthResponseAccountsAccountStatusEnumTypeTransformer _instance;
+}
+
 
 
 class GetConnectionHealthResponseAccountsStateEnum {
@@ -302,19 +382,19 @@ class GetConnectionHealthResponseAccountsSeverityEnum {
 
   String toJson() => value;
 
-  static const info = GetConnectionHealthResponseAccountsSeverityEnum._(r'info');
   static const unknown = GetConnectionHealthResponseAccountsSeverityEnum._(r'unknown');
+  static const info = GetConnectionHealthResponseAccountsSeverityEnum._(r'info');
+  static const ok = GetConnectionHealthResponseAccountsSeverityEnum._(r'ok');
   static const error = GetConnectionHealthResponseAccountsSeverityEnum._(r'error');
   static const warn = GetConnectionHealthResponseAccountsSeverityEnum._(r'warn');
-  static const ok = GetConnectionHealthResponseAccountsSeverityEnum._(r'ok');
 
   /// List of all possible values in this [enum][GetConnectionHealthResponseAccountsSeverityEnum].
   static const values = <GetConnectionHealthResponseAccountsSeverityEnum>[
-    info,
     unknown,
+    info,
+    ok,
     error,
     warn,
-    ok,
   ];
 
   static GetConnectionHealthResponseAccountsSeverityEnum fromJson(dynamic value) =>
@@ -346,11 +426,11 @@ class GetConnectionHealthResponseAccountsSeverityEnumTypeTransformer {
   GetConnectionHealthResponseAccountsSeverityEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'info': return GetConnectionHealthResponseAccountsSeverityEnum.info;
         case r'unknown': return GetConnectionHealthResponseAccountsSeverityEnum.unknown;
+        case r'info': return GetConnectionHealthResponseAccountsSeverityEnum.info;
+        case r'ok': return GetConnectionHealthResponseAccountsSeverityEnum.ok;
         case r'error': return GetConnectionHealthResponseAccountsSeverityEnum.error;
         case r'warn': return GetConnectionHealthResponseAccountsSeverityEnum.warn;
-        case r'ok': return GetConnectionHealthResponseAccountsSeverityEnum.ok;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');
@@ -378,14 +458,14 @@ class GetConnectionHealthResponseAccountsAudienceEnum {
 
   String toJson() => value;
 
-  static const seller = GetConnectionHealthResponseAccountsAudienceEnum._(r'seller');
   static const crossly = GetConnectionHealthResponseAccountsAudienceEnum._(r'crossly');
+  static const seller = GetConnectionHealthResponseAccountsAudienceEnum._(r'seller');
   static const nobody = GetConnectionHealthResponseAccountsAudienceEnum._(r'nobody');
 
   /// List of all possible values in this [enum][GetConnectionHealthResponseAccountsAudienceEnum].
   static const values = <GetConnectionHealthResponseAccountsAudienceEnum>[
-    seller,
     crossly,
+    seller,
     nobody,
   ];
 
@@ -418,8 +498,8 @@ class GetConnectionHealthResponseAccountsAudienceEnumTypeTransformer {
   GetConnectionHealthResponseAccountsAudienceEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'seller': return GetConnectionHealthResponseAccountsAudienceEnum.seller;
         case r'crossly': return GetConnectionHealthResponseAccountsAudienceEnum.crossly;
+        case r'seller': return GetConnectionHealthResponseAccountsAudienceEnum.seller;
         case r'nobody': return GetConnectionHealthResponseAccountsAudienceEnum.nobody;
         default:
           if (allowNull == false) {

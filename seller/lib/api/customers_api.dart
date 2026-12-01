@@ -19,19 +19,28 @@ class CustomersApi {
   /// Bulk blocklist customer handles.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCustomerBulkDeleteWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCustomerBulkDeleteRequest] createCustomerBulkDeleteRequest (required):
+  Future<Response> createCustomerBulkDeleteWithHttpInfo(CreateCustomerBulkDeleteRequest createCustomerBulkDeleteRequest,) async {
+    // Verify required params are set.
+    if (createCustomerBulkDeleteRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCustomerBulkDeleteRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/customers/bulk-delete';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCustomerBulkDeleteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -47,8 +56,12 @@ class CustomersApi {
   }
 
   /// Bulk blocklist customer handles.
-  Future<CreateCustomerBulkDeleteResponse> createCustomerBulkDelete() async {
-    final response = await createCustomerBulkDeleteWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCustomerBulkDeleteRequest] createCustomerBulkDeleteRequest (required):
+  Future<CreateCustomerBulkDeleteResponse> createCustomerBulkDelete(CreateCustomerBulkDeleteRequest createCustomerBulkDeleteRequest,) async {
+    final response = await createCustomerBulkDeleteWithHttpInfo(createCustomerBulkDeleteRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -65,19 +78,28 @@ class CustomersApi {
   /// Bulk export aggregated customers as CSV.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCustomerBulkExportWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCustomerBulkDeleteRequest] createCustomerBulkDeleteRequest (required):
+  Future<Response> createCustomerBulkExportWithHttpInfo(CreateCustomerBulkDeleteRequest createCustomerBulkDeleteRequest,) async {
+    // Verify required params are set.
+    if (createCustomerBulkDeleteRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCustomerBulkDeleteRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/customers/bulk-export';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCustomerBulkDeleteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -93,8 +115,12 @@ class CustomersApi {
   }
 
   /// Bulk export aggregated customers as CSV.
-  Future<String> createCustomerBulkExport() async {
-    final response = await createCustomerBulkExportWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCustomerBulkDeleteRequest] createCustomerBulkDeleteRequest (required):
+  Future<String> createCustomerBulkExport(CreateCustomerBulkDeleteRequest createCustomerBulkDeleteRequest,) async {
+    final response = await createCustomerBulkExportWithHttpInfo(createCustomerBulkDeleteRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -166,6 +192,73 @@ class CustomersApi {
     
     }
     return Future<CreateCustomerRefreshProfileResponse>.value();
+  }
+
+  /// Make a single-use coupon for a customer (a quick % off, or a copy of one of your codes) and send it in the buyer's thread.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] handle (required):
+  ///
+  /// * [CreateCustomerSendCouponRequest] createCustomerSendCouponRequest (required):
+  Future<Response> createCustomerSendCouponWithHttpInfo(String handle, CreateCustomerSendCouponRequest createCustomerSendCouponRequest,) async {
+    // Verify required params are set.
+    if (handle == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: handle');
+    }
+    if (createCustomerSendCouponRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCustomerSendCouponRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/customers/{handle}/send-coupon'
+      .replaceAll('{handle}', handle);
+
+    // ignore: prefer_final_locals
+    Object postBody = createCustomerSendCouponRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Make a single-use coupon for a customer (a quick % off, or a copy of one of your codes) and send it in the buyer's thread.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] handle (required):
+  ///
+  /// * [CreateCustomerSendCouponRequest] createCustomerSendCouponRequest (required):
+  Future<CreateCustomerSendCouponResponse> createCustomerSendCoupon(String handle, CreateCustomerSendCouponRequest createCustomerSendCouponRequest,) async {
+    final response = await createCustomerSendCouponWithHttpInfo(handle, createCustomerSendCouponRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCustomerSendCouponResponse',) as CreateCustomerSendCouponResponse;
+    
+    }
+    return Future<CreateCustomerSendCouponResponse>.value();
   }
 
   /// Cancel a queued or failed airdrop (one already sent is the member’s).
@@ -355,10 +448,15 @@ class CustomersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createLoyaltyAirdropSubmitWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateLoyaltyAirdropSubmitRequest] createLoyaltyAirdropSubmitRequest (required):
+  Future<Response> createLoyaltyAirdropSubmitWithHttpInfo(String id, CreateLoyaltyAirdropSubmitRequest createLoyaltyAirdropSubmitRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createLoyaltyAirdropSubmitRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createLoyaltyAirdropSubmitRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -366,14 +464,14 @@ class CustomersApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createLoyaltyAirdropSubmitRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -393,8 +491,10 @@ class CustomersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<LoyaltyAirdropResponse> createLoyaltyAirdropSubmit(String id,) async {
-    final response = await createLoyaltyAirdropSubmitWithHttpInfo(id,);
+  ///
+  /// * [CreateLoyaltyAirdropSubmitRequest] createLoyaltyAirdropSubmitRequest (required):
+  Future<LoyaltyAirdropResponse> createLoyaltyAirdropSubmit(String id, CreateLoyaltyAirdropSubmitRequest createLoyaltyAirdropSubmitRequest,) async {
+    final response = await createLoyaltyAirdropSubmitWithHttpInfo(id, createLoyaltyAirdropSubmitRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -411,19 +511,28 @@ class CustomersApi {
   /// Invite Crossly buyers to your loyalty program by user id (up to 500); returns how many were newly invited.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createLoyaltyProgramInviteWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateLoyaltyProgramInviteRequest] createLoyaltyProgramInviteRequest (required):
+  Future<Response> createLoyaltyProgramInviteWithHttpInfo(CreateLoyaltyProgramInviteRequest createLoyaltyProgramInviteRequest,) async {
+    // Verify required params are set.
+    if (createLoyaltyProgramInviteRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createLoyaltyProgramInviteRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/loyalty/program/invite';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createLoyaltyProgramInviteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -439,8 +548,12 @@ class CustomersApi {
   }
 
   /// Invite Crossly buyers to your loyalty program by user id (up to 500); returns how many were newly invited.
-  Future<CreateLoyaltyProgramInviteResponse> createLoyaltyProgramInvite() async {
-    final response = await createLoyaltyProgramInviteWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateLoyaltyProgramInviteRequest] createLoyaltyProgramInviteRequest (required):
+  Future<CreateLoyaltyProgramInviteResponse> createLoyaltyProgramInvite(CreateLoyaltyProgramInviteRequest createLoyaltyProgramInviteRequest,) async {
+    final response = await createLoyaltyProgramInviteWithHttpInfo(createLoyaltyProgramInviteRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -461,10 +574,15 @@ class CustomersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createLoyaltyProgramMemberOverrideWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateLoyaltyProgramMemberOverrideRequest] createLoyaltyProgramMemberOverrideRequest (required):
+  Future<Response> createLoyaltyProgramMemberOverrideWithHttpInfo(String id, CreateLoyaltyProgramMemberOverrideRequest createLoyaltyProgramMemberOverrideRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createLoyaltyProgramMemberOverrideRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createLoyaltyProgramMemberOverrideRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -472,14 +590,14 @@ class CustomersApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createLoyaltyProgramMemberOverrideRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -499,8 +617,10 @@ class CustomersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetLoyaltyProgramMemberResponse> createLoyaltyProgramMemberOverride(String id,) async {
-    final response = await createLoyaltyProgramMemberOverrideWithHttpInfo(id,);
+  ///
+  /// * [CreateLoyaltyProgramMemberOverrideRequest] createLoyaltyProgramMemberOverrideRequest (required):
+  Future<GetLoyaltyProgramMemberResponse> createLoyaltyProgramMemberOverride(String id, CreateLoyaltyProgramMemberOverrideRequest createLoyaltyProgramMemberOverrideRequest,) async {
+    final response = await createLoyaltyProgramMemberOverrideWithHttpInfo(id, createLoyaltyProgramMemberOverrideRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -512,6 +632,73 @@ class CustomersApi {
     
     }
     return Future<GetLoyaltyProgramMemberResponse>.value();
+  }
+
+  /// Give a member points by hand (Idempotency-Key required: the same key awards once). Fires loyalty.points_awarded.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [CreateLoyaltyProgramMemberPointRequest] createLoyaltyProgramMemberPointRequest (required):
+  Future<Response> createLoyaltyProgramMemberPointWithHttpInfo(String id, CreateLoyaltyProgramMemberPointRequest createLoyaltyProgramMemberPointRequest,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createLoyaltyProgramMemberPointRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createLoyaltyProgramMemberPointRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/loyalty/program/members/{id}/points'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody = createLoyaltyProgramMemberPointRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Give a member points by hand (Idempotency-Key required: the same key awards once). Fires loyalty.points_awarded.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [CreateLoyaltyProgramMemberPointRequest] createLoyaltyProgramMemberPointRequest (required):
+  Future<CreateLoyaltyProgramMemberPointResponse> createLoyaltyProgramMemberPoint(String id, CreateLoyaltyProgramMemberPointRequest createLoyaltyProgramMemberPointRequest,) async {
+    final response = await createLoyaltyProgramMemberPointWithHttpInfo(id, createLoyaltyProgramMemberPointRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateLoyaltyProgramMemberPointResponse',) as CreateLoyaltyProgramMemberPointResponse;
+    
+    }
+    return Future<CreateLoyaltyProgramMemberPointResponse>.value();
   }
 
   /// Add a tier: name, look, threshold and typed perks (% off, free shipping, early access, members-only listings, wholesale access, token gates, airdrops, Bucks, World items, event tickets, …).
@@ -560,6 +747,172 @@ class CustomersApi {
     return Future<CreateLoyaltyTierResponse>.value();
   }
 
+  /// Issue store credit to a buyer who has bought from you: amountCents, reason (goodwill, return, loyalty_reward, gift_card), an optional note and expiry (else the store policy). Idempotency-Key makes a retry issue once.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> createStoreCreditWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/store-credit';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Issue store credit to a buyer who has bought from you: amountCents, reason (goodwill, return, loyalty_reward, gift_card), an optional note and expiry (else the store policy). Idempotency-Key makes a retry issue once.
+  Future<CreateStoreCreditResponse> createStoreCredit() async {
+    final response = await createStoreCreditWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateStoreCreditResponse',) as CreateStoreCreditResponse;
+    
+    }
+    return Future<CreateStoreCreditResponse>.value();
+  }
+
+  /// Adjust a store credit balance up or down (deltaCents, never below 0) with a note. Idempotency-Key makes a retry apply once.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> createStoreCreditAccountAdjustWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/store-credit/accounts/{id}/adjust'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Adjust a store credit balance up or down (deltaCents, never below 0) with a note. Idempotency-Key makes a retry apply once.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<CreateStoreCreditResponse> createStoreCreditAccountAdjust(String id,) async {
+    final response = await createStoreCreditAccountAdjustWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateStoreCreditResponse',) as CreateStoreCreditResponse;
+    
+    }
+    return Future<CreateStoreCreditResponse>.value();
+  }
+
+  /// Take a reward off the shelf. Perks already redeemed stay with their buyers.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] rewardId (required):
+  Future<Response> deleteLoyaltyRewardWithHttpInfo(String rewardId,) async {
+    // Verify required params are set.
+    if (rewardId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: rewardId');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/loyalty/rewards/{rewardId}'
+      .replaceAll('{rewardId}', rewardId);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'DELETE',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Take a reward off the shelf. Perks already redeemed stay with their buyers.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] rewardId (required):
+  Future<DeleteLiveClipResponse> deleteLoyaltyReward(String rewardId,) async {
+    final response = await deleteLoyaltyRewardWithHttpInfo(rewardId,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteLiveClipResponse',) as DeleteLiveClipResponse;
+    
+    }
+    return Future<DeleteLiveClipResponse>.value();
+  }
+
   /// Delete a tier; its members are re-evaluated.
   ///
   /// Note: This method returns the HTTP [Response].
@@ -605,7 +958,7 @@ class CustomersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<UpdateGroupBuyResponse> deleteLoyaltyTier(String id,) async {
+  Future<DeleteLiveClipResponse> deleteLoyaltyTier(String id,) async {
     final response = await deleteLoyaltyTierWithHttpInfo(id,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
@@ -614,10 +967,10 @@ class CustomersApi {
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
     if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateGroupBuyResponse',) as UpdateGroupBuyResponse;
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteLiveClipResponse',) as DeleteLiveClipResponse;
     
     }
-    return Future<UpdateGroupBuyResponse>.value();
+    return Future<DeleteLiveClipResponse>.value();
   }
 
   /// Get one customer: recent 50 orders, buyer profiles per platform, and stats over all of their orders.
@@ -738,6 +1091,76 @@ class CustomersApi {
     
     }
     return Future<GetCustomerNoteResponse>.value();
+  }
+
+  /// The buyer panel for one buyer handle: lifetime orders and spend across platforms, returns, disputes, last order, loyalty tier and points, open offers, notes and VIP / Problem flags.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] handle (required):
+  ///
+  /// * [String] platform:
+  ///   The platform the buyer is on in this thread / order.
+  Future<Response> getCustomerResolveWithHttpInfo(String handle, { String platform, }) async {
+    // Verify required params are set.
+    if (handle == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: handle');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/customers/resolve';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'handle', handle));
+    if (platform != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'platform', platform));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// The buyer panel for one buyer handle: lifetime orders and spend across platforms, returns, disputes, last order, loyalty tier and points, open offers, notes and VIP / Problem flags.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] handle (required):
+  ///
+  /// * [String] platform:
+  ///   The platform the buyer is on in this thread / order.
+  Future<GetCustomerResolveResponse> getCustomerResolve(String handle, { String platform, }) async {
+    final response = await getCustomerResolveWithHttpInfo(handle,  platform: platform, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetCustomerResolveResponse',) as GetCustomerResolveResponse;
+    
+    }
+    return Future<GetCustomerResolveResponse>.value();
   }
 
   /// One loyalty NFT airdrop: member, collection, recipient wallet, transaction hash and status.
@@ -952,12 +1375,22 @@ class CustomersApi {
     return Future<GetLoyaltyProgramMemberResponse>.value();
   }
 
-  /// List aggregated customers (group-by lower(buyer_username)), each with its best avatar, display name and star rating.
+  /// One buyer’s store credit account with its entry history: issued, spent at checkout, returned on refunds, expired and adjusted.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listCustomersWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> getStoreCreditAccountWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
     // ignore: prefer_const_declarations
-    final path = r'/v1/customers';
+    final path = r'/v1/store-credit/accounts/{id}'
+      .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
     Object postBody;
@@ -982,9 +1415,257 @@ class CustomersApi {
     );
   }
 
+  /// One buyer’s store credit account with its entry history: issued, spent at checkout, returned on refunds, expired and adjusted.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<GetStoreCreditAccountResponse> getStoreCreditAccount(String id,) async {
+    final response = await getStoreCreditAccountWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetStoreCreditAccountResponse',) as GetStoreCreditAccountResponse;
+    
+    }
+    return Future<GetStoreCreditAccountResponse>.value();
+  }
+
+  /// A customer’s store credit account at your store, or null when they hold none.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] buyerId (required):
+  Future<Response> getStoreCreditCustomerWithHttpInfo(String buyerId,) async {
+    // Verify required params are set.
+    if (buyerId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: buyerId');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/store-credit/customers/{buyerId}'
+      .replaceAll('{buyerId}', buyerId);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// A customer’s store credit account at your store, or null when they hold none.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] buyerId (required):
+  Future<GetStoreCreditCustomerResponse> getStoreCreditCustomer(String buyerId,) async {
+    final response = await getStoreCreditCustomerWithHttpInfo(buyerId,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetStoreCreditCustomerResponse',) as GetStoreCreditCustomerResponse;
+    
+    }
+    return Future<GetStoreCreditCustomerResponse>.value();
+  }
+
+  /// The Crossly buyer behind a customer handle (from your Crossly orders under it) and their store credit account; nulls when the handle has no single Crossly buyer.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] handle (required):
+  Future<Response> getStoreCreditCustomerByHandleWithHttpInfo(String handle,) async {
+    // Verify required params are set.
+    if (handle == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: handle');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/store-credit/customers/by-handle/{handle}'
+      .replaceAll('{handle}', handle);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// The Crossly buyer behind a customer handle (from your Crossly orders under it) and their store credit account; nulls when the handle has no single Crossly buyer.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] handle (required):
+  Future<GetStoreCreditCustomerByHandleResponse> getStoreCreditCustomerByHandle(String handle,) async {
+    final response = await getStoreCreditCustomerByHandleWithHttpInfo(handle,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetStoreCreditCustomerByHandleResponse',) as GetStoreCreditCustomerByHandleResponse;
+    
+    }
+    return Future<GetStoreCreditCustomerByHandleResponse>.value();
+  }
+
+  /// Your store credit policy: how many days newly issued credit lasts (null = never expires) and the bonus on returns refunded as credit (basis points).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> getStoreCreditPolicyWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/store-credit/policy';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Your store credit policy: how many days newly issued credit lasts (null = never expires) and the bonus on returns refunded as credit (basis points).
+  Future<GetStoreCreditPolicyResponse> getStoreCreditPolicy() async {
+    final response = await getStoreCreditPolicyWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetStoreCreditPolicyResponse',) as GetStoreCreditPolicyResponse;
+    
+    }
+    return Future<GetStoreCreditPolicyResponse>.value();
+  }
+
   /// List aggregated customers (group-by lower(buyer_username)), each with its best avatar, display name and star rating.
-  Future<ListCustomersResponse> listCustomers() async {
-    final response = await listCustomersWithHttpInfo();
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] search:
+  ///   Match on the buyer handle.
+  ///
+  /// * [int] page:
+  ///
+  /// * [int] limit:
+  ///   Page size; values above 100 are clamped to 100.
+  Future<Response> listCustomersWithHttpInfo({ String search, int page, int limit, }) async {
+    // Verify required params are set.
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/customers';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (search != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'search', search));
+    }
+    if (page != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// List aggregated customers (group-by lower(buyer_username)), each with its best avatar, display name and star rating.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] search:
+  ///   Match on the buyer handle.
+  ///
+  /// * [int] page:
+  ///
+  /// * [int] limit:
+  ///   Page size; values above 100 are clamped to 100.
+  Future<ListCustomersResponse> listCustomers({ String search, int page, int limit, }) async {
+    final response = await listCustomersWithHttpInfo( search: search, page: page, limit: limit, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1001,7 +1682,21 @@ class CustomersApi {
   /// NFT airdrops your loyalty tiers earned members: queued to send, submitted (waiting on the receipt), sent, failed (with why) or cancelled.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listLoyaltyAirdropsWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] status:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [String] q:
+  ///
+  /// * [num] page:
+  ///
+  /// * [num] pageSize:
+  Future<Response> listLoyaltyAirdropsWithHttpInfo({ String status, num limit, String q, num page, num pageSize, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/loyalty/airdrops';
 
@@ -1011,6 +1706,22 @@ class CustomersApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (status != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
+    if (q != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+    }
+    if (page != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+    }
+    if (pageSize != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'pageSize', pageSize));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -1029,8 +1740,20 @@ class CustomersApi {
   }
 
   /// NFT airdrops your loyalty tiers earned members: queued to send, submitted (waiting on the receipt), sent, failed (with why) or cancelled.
-  Future<ListLoyaltyAirdropsResponse> listLoyaltyAirdrops() async {
-    final response = await listLoyaltyAirdropsWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] status:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [String] q:
+  ///
+  /// * [num] page:
+  ///
+  /// * [num] pageSize:
+  Future<ListLoyaltyAirdropsResponse> listLoyaltyAirdrops({ String status, num limit, String q, num page, num pageSize, }) async {
+    final response = await listLoyaltyAirdropsWithHttpInfo( status: status, limit: limit, q: q, page: page, pageSize: pageSize, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1136,6 +1859,66 @@ class CustomersApi {
     return Future<ListLoyaltyProgramInviteCandidatesResponse>.value();
   }
 
+  /// A member’s points history: purchases, hunts, event check-ins, photo reviews, group buys, manual grants and redeemed rewards.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> listLoyaltyProgramMemberPointsWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/loyalty/program/members/{id}/points'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// A member’s points history: purchases, hunts, event check-ins, photo reviews, group buys, manual grants and redeemed rewards.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<ListLoyaltyProgramMemberPointsResponse> listLoyaltyProgramMemberPoints(String id,) async {
+    final response = await listLoyaltyProgramMemberPointsWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListLoyaltyProgramMemberPointsResponse',) as ListLoyaltyProgramMemberPointsResponse;
+    
+    }
+    return Future<ListLoyaltyProgramMemberPointsResponse>.value();
+  }
+
   /// Your loyalty members with tier, standing, grace and overrides; search, tier, status and sort filters.
   ///
   /// Note: This method returns the HTTP [Response].
@@ -1180,6 +1963,193 @@ class CustomersApi {
     
     }
     return Future<ListLoyaltyProgramMembersResponse>.value();
+  }
+
+  /// Your loyalty rewards shelf: typed perks members buy with points, each with its cost, stock left, per-member limit and how many were redeemed.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> listLoyaltyRewardsWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/loyalty/rewards';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Your loyalty rewards shelf: typed perks members buy with points, each with its cost, stock left, per-member limit and how many were redeemed.
+  Future<ListLoyaltyRewardsResponse> listLoyaltyRewards() async {
+    final response = await listLoyaltyRewardsWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListLoyaltyRewardsResponse',) as ListLoyaltyRewardsResponse;
+    
+    }
+    return Future<ListLoyaltyRewardsResponse>.value();
+  }
+
+  /// Your store’s buyers with store credit: balance, the soonest expiry, newest movement; biggest balance first. `meta.totalCents` is the credit outstanding.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] q:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [num] offset:
+  Future<Response> listStoreCreditWithHttpInfo({ String q, num limit, num offset, }) async {
+    // Verify required params are set.
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/store-credit';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (q != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
+    if (offset != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'offset', offset));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Your store’s buyers with store credit: balance, the soonest expiry, newest movement; biggest balance first. `meta.totalCents` is the credit outstanding.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] q:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [num] offset:
+  Future<ListStoreCreditResponse> listStoreCredit({ String q, num limit, num offset, }) async {
+    final response = await listStoreCreditWithHttpInfo( q: q, limit: limit, offset: offset, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListStoreCreditResponse',) as ListStoreCreditResponse;
+    
+    }
+    return Future<ListStoreCreditResponse>.value();
+  }
+
+  /// Flag a customer VIP and/or Problem buyer (one flag covers them on every marketplace).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] handle (required):
+  ///
+  /// * [UpdateCustomerFlagRequest] updateCustomerFlagRequest (required):
+  Future<Response> updateCustomerFlagWithHttpInfo(String handle, UpdateCustomerFlagRequest updateCustomerFlagRequest,) async {
+    // Verify required params are set.
+    if (handle == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: handle');
+    }
+    if (updateCustomerFlagRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateCustomerFlagRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/customers/{handle}/flags'
+      .replaceAll('{handle}', handle);
+
+    // ignore: prefer_final_locals
+    Object postBody = updateCustomerFlagRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PUT',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Flag a customer VIP and/or Problem buyer (one flag covers them on every marketplace).
+  ///
+  /// Parameters:
+  ///
+  /// * [String] handle (required):
+  ///
+  /// * [UpdateCustomerFlagRequest] updateCustomerFlagRequest (required):
+  Future<UpdateCustomerFlagRequest> updateCustomerFlag(String handle, UpdateCustomerFlagRequest updateCustomerFlagRequest,) async {
+    final response = await updateCustomerFlagWithHttpInfo(handle, updateCustomerFlagRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateCustomerFlagRequest',) as UpdateCustomerFlagRequest;
+    
+    }
+    return Future<UpdateCustomerFlagRequest>.value();
   }
 
   /// Save your private notes on a customer (an empty string clears them).
@@ -1252,19 +2222,28 @@ class CustomersApi {
   /// Create or update your loyalty club: name, on/off, and up to 6 spend tiers each with a discount (≤ 30%) and perks.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateLoyaltyClubWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateLoyaltyClubRequest] updateLoyaltyClubRequest (required):
+  Future<Response> updateLoyaltyClubWithHttpInfo(UpdateLoyaltyClubRequest updateLoyaltyClubRequest,) async {
+    // Verify required params are set.
+    if (updateLoyaltyClubRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateLoyaltyClubRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/loyalty/club';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateLoyaltyClubRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1280,8 +2259,12 @@ class CustomersApi {
   }
 
   /// Create or update your loyalty club: name, on/off, and up to 6 spend tiers each with a discount (≤ 30%) and perks.
-  Future<GetLoyaltyClubResponse> updateLoyaltyClub() async {
-    final response = await updateLoyaltyClubWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateLoyaltyClubRequest] updateLoyaltyClubRequest (required):
+  Future<GetLoyaltyClubResponse> updateLoyaltyClub(UpdateLoyaltyClubRequest updateLoyaltyClubRequest,) async {
+    final response = await updateLoyaltyClubWithHttpInfo(updateLoyaltyClubRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1339,6 +2322,125 @@ class CustomersApi {
     
     }
     return Future<UpdateLoyaltyProgramResponse>.value();
+  }
+
+  /// Replace the rewards shelf (up to 50 rewards). A price perk (% off, $ off, free shipping) is redeemed as a single-use code.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateLoyaltyRewardRequest] updateLoyaltyRewardRequest (required):
+  Future<Response> updateLoyaltyRewardWithHttpInfo(UpdateLoyaltyRewardRequest updateLoyaltyRewardRequest,) async {
+    // Verify required params are set.
+    if (updateLoyaltyRewardRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateLoyaltyRewardRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/loyalty/rewards';
+
+    // ignore: prefer_final_locals
+    Object postBody = updateLoyaltyRewardRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PUT',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Replace the rewards shelf (up to 50 rewards). A price perk (% off, $ off, free shipping) is redeemed as a single-use code.
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateLoyaltyRewardRequest] updateLoyaltyRewardRequest (required):
+  Future<ListLoyaltyRewardsResponse> updateLoyaltyReward(UpdateLoyaltyRewardRequest updateLoyaltyRewardRequest,) async {
+    final response = await updateLoyaltyRewardWithHttpInfo(updateLoyaltyRewardRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListLoyaltyRewardsResponse',) as ListLoyaltyRewardsResponse;
+    
+    }
+    return Future<ListLoyaltyRewardsResponse>.value();
+  }
+
+  /// Add a reward to the shelf, or replace the one with this id.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] rewardId (required):
+  Future<Response> updateLoyaltyRewardByRewardIdWithHttpInfo(String rewardId,) async {
+    // Verify required params are set.
+    if (rewardId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: rewardId');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/loyalty/rewards/{rewardId}'
+      .replaceAll('{rewardId}', rewardId);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PUT',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Add a reward to the shelf, or replace the one with this id.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] rewardId (required):
+  Future<UpdateLoyaltyRewardByRewardIdResponse> updateLoyaltyRewardByRewardId(String rewardId,) async {
+    final response = await updateLoyaltyRewardByRewardIdWithHttpInfo(rewardId,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateLoyaltyRewardByRewardIdResponse',) as UpdateLoyaltyRewardByRewardIdResponse;
+    
+    }
+    return Future<UpdateLoyaltyRewardByRewardIdResponse>.value();
   }
 
   /// Replace a tier. Members holding it get the edited perks.
@@ -1399,5 +2501,51 @@ class CustomersApi {
     
     }
     return Future<CreateLoyaltyTierResponse>.value();
+  }
+
+  /// Replace the store credit policy: expiryDays (1-3650 or null) and returnBonusBps (0-5000). Applies to credit issued from now on.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> updateStoreCreditPolicyWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/store-credit/policy';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PUT',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Replace the store credit policy: expiryDays (1-3650 or null) and returnBonusBps (0-5000). Applies to credit issued from now on.
+  Future<GetStoreCreditPolicyResponse> updateStoreCreditPolicy() async {
+    final response = await updateStoreCreditPolicyWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetStoreCreditPolicyResponse',) as GetStoreCreditPolicyResponse;
+    
+    }
+    return Future<GetStoreCreditPolicyResponse>.value();
   }
 }

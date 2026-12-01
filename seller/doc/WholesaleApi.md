@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**createWholesaleBuyerInvite**](WholesaleApi.md#createwholesalebuyerinvite) | **POST** /v1/wholesale/buyers/invite | Invite a buyer by email to one or more of your catalogs. Binds to their account now if they have one, or when they sign up.
 [**createWholesaleBuyerRemove**](WholesaleApi.md#createwholesalebuyerremove) | **POST** /v1/wholesale/buyers/remove | Revoke every catalog grant a buyer (or invited email) has with you. Their terms and invoices are kept.
 [**createWholesaleCatalog**](WholesaleApi.md#createwholesalecatalog) | **POST** /v1/wholesale/catalogs | Create a catalog. visibility public | public_prices_private (prices for approved buyers) | private_discoverable (listed, opened on approval) | link (anyone with the URL) | invite (named buyers only; \"private\" is accepted as invite); autoApprove never | verified | all; the cascade terms (minOrderQuantity, casePack, leadTimeDays, verifiedOnly, priceVisibility, maxPerOrder, backorder, restockEta, preset ids) default every item; listed advertises a public catalog in the wholesale directory (never its prices).
+[**createWholesaleCatalogAccessResend**](WholesaleApi.md#createwholesalecatalogaccessresend) | **POST** /v1/wholesale/catalogs/{id}/access/{grantId}/resend | Email a pending catalog invite again (an invited address with no Crossly account yet). One send per invite every 15 minutes: 429 with Retry-After inside that window. grantId is the catalogs[].grantId of GET /wholesale/buyers. Uses the X-Storefront-Id store.
 [**createWholesaleCatalogItem**](WholesaleApi.md#createwholesalecatalogitem) | **POST** /v1/wholesale/catalogs/{id}/items | Add your Crossly listings to a catalog (up to 500), each with an optional wholesalePriceCents, minOrderQuantity and casePack. Items already in the catalog have their terms updated.
 [**createWholesaleDrop**](WholesaleApi.md#createwholesaledrop) | **POST** /v1/wholesale/drops | Create a draft trade drop: name, dropAt (ISO; when it opens), audience trade|catalog (+ audienceCatalogId), kind release|prebook. A pre-book needs depositBps (100-9900) and shipBy (YYYY-MM-DD), and takes balanceNetDays (0-90) for the balance invoice. listingIds are your listing ids, each on Crossly. A pre-book makes its listings pre-orders, so buyers pay the deposit at checkout. Schedule it with PATCH status \"scheduled\".
 [**createWholesaleDropRelease**](WholesaleApi.md#createwholesaledroprelease) | **POST** /v1/wholesale/drops/{id}/release | Release a live pre-book: every reserved balance becomes an invoice on account to its buyer (due in the drop balanceNetDays), emailed, and the drop ends. Safe to retry: only balances not yet invoiced are invoiced. Returns { invoiced, balanceCents, invoiceIds }.
@@ -31,6 +32,7 @@ Method | HTTP request | Description
 [**createWholesaleTierBulk**](WholesaleApi.md#createwholesaletierbulk) | **POST** /v1/wholesale/tiers/bulk | One ladder for many listings: breaks as [{ minQuantity, discountBps }] off each listing's own price. Returns how many were updated and which were skipped and why.
 [**deleteWholesaleBuyerTerm**](WholesaleApi.md#deletewholesalebuyerterm) | **DELETE** /v1/wholesale/buyers/{buyerUserId}/terms | Switch a buyer's account terms off. Invoices already issued are unaffected.
 [**deleteWholesaleCatalog**](WholesaleApi.md#deletewholesalecatalog) | **DELETE** /v1/wholesale/catalogs/{id} | Delete a catalog with its items, grants and access requests. Orders and invoices are untouched.
+[**deleteWholesaleCatalogAccess**](WholesaleApi.md#deletewholesalecatalogaccess) | **DELETE** /v1/wholesale/catalogs/{id}/access/{grantId} | Revoke one buyer's (or invited address's) access to this ONE catalog; their other catalogs, terms, groups and invoices are kept. /wholesale/buyers/remove revokes every catalog. Uses the X-Storefront-Id store.
 [**deleteWholesaleCatalogItem**](WholesaleApi.md#deletewholesalecatalogitem) | **DELETE** /v1/wholesale/catalogs/{id}/items/{platformListingId} | Take an item out of a catalog. The listing itself is untouched.
 [**deleteWholesaleGroup**](WholesaleApi.md#deletewholesalegroup) | **DELETE** /v1/wholesale/groups/{id} | Delete a customer group. Its members keep any other group or account rate.
 [**deleteWholesaleGroupMember**](WholesaleApi.md#deletewholesalegroupmember) | **DELETE** /v1/wholesale/groups/{id}/members/{buyerUserId} | Take a buyer out of a group.
@@ -68,7 +70,7 @@ Method | HTTP request | Description
 
 
 # **createWholesaleBuyerInvite**
-> CreateWholesaleBuyerInviteResponse createWholesaleBuyerInvite()
+> CreateWholesaleBuyerInviteResponse createWholesaleBuyerInvite(createWholesaleBuyerInviteRequest)
 
 Invite a buyer by email to one or more of your catalogs. Binds to their account now if they have one, or when they sign up.
 
@@ -83,9 +85,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WholesaleApi();
+final createWholesaleBuyerInviteRequest = CreateWholesaleBuyerInviteRequest(); // CreateWholesaleBuyerInviteRequest | 
 
 try {
-    final result = api_instance.createWholesaleBuyerInvite();
+    final result = api_instance.createWholesaleBuyerInvite(createWholesaleBuyerInviteRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->createWholesaleBuyerInvite: $e\n');
@@ -93,7 +96,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWholesaleBuyerInviteRequest** | **CreateWholesaleBuyerInviteRequest**|  | [optional] 
 
 ### Return type
 
@@ -105,13 +111,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWholesaleBuyerRemove**
-> CreateWholesaleBuyerRemoveResponse createWholesaleBuyerRemove()
+> CreateWholesaleBuyerRemoveResponse createWholesaleBuyerRemove(createWholesaleBuyerRemoveRequest)
 
 Revoke every catalog grant a buyer (or invited email) has with you. Their terms and invoices are kept.
 
@@ -126,9 +132,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WholesaleApi();
+final createWholesaleBuyerRemoveRequest = CreateWholesaleBuyerRemoveRequest(); // CreateWholesaleBuyerRemoveRequest | 
 
 try {
-    final result = api_instance.createWholesaleBuyerRemove();
+    final result = api_instance.createWholesaleBuyerRemove(createWholesaleBuyerRemoveRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->createWholesaleBuyerRemove: $e\n');
@@ -136,7 +143,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWholesaleBuyerRemoveRequest** | **CreateWholesaleBuyerRemoveRequest**|  | [optional] 
 
 ### Return type
 
@@ -148,13 +158,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWholesaleCatalog**
-> CreateWholesaleCatalogResponse createWholesaleCatalog()
+> CreateWholesaleCatalogResponse createWholesaleCatalog(createWholesaleCatalogRequest)
 
 Create a catalog. visibility public | public_prices_private (prices for approved buyers) | private_discoverable (listed, opened on approval) | link (anyone with the URL) | invite (named buyers only; \"private\" is accepted as invite); autoApprove never | verified | all; the cascade terms (minOrderQuantity, casePack, leadTimeDays, verifiedOnly, priceVisibility, maxPerOrder, backorder, restockEta, preset ids) default every item; listed advertises a public catalog in the wholesale directory (never its prices).
 
@@ -169,9 +179,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WholesaleApi();
+final createWholesaleCatalogRequest = CreateWholesaleCatalogRequest(); // CreateWholesaleCatalogRequest | 
 
 try {
-    final result = api_instance.createWholesaleCatalog();
+    final result = api_instance.createWholesaleCatalog(createWholesaleCatalogRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->createWholesaleCatalog: $e\n');
@@ -179,11 +190,63 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWholesaleCatalogRequest** | **CreateWholesaleCatalogRequest**|  | [optional] 
 
 ### Return type
 
 **CreateWholesaleCatalogResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createWholesaleCatalogAccessResend**
+> CreateWholesaleCatalogAccessResendResponse createWholesaleCatalogAccessResend(id, grantId)
+
+Email a pending catalog invite again (an invited address with no Crossly account yet). One send per invite every 15 minutes: 429 with Retry-After inside that window. grantId is the catalogs[].grantId of GET /wholesale/buyers. Uses the X-Storefront-Id store.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = WholesaleApi();
+final id = id_example; // String | 
+final grantId = grantId_example; // String | 
+
+try {
+    final result = api_instance.createWholesaleCatalogAccessResend(id, grantId);
+    print(result);
+} catch (e) {
+    print('Exception when calling WholesaleApi->createWholesaleCatalogAccessResend: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **grantId** | **String**|  | 
+
+### Return type
+
+**CreateWholesaleCatalogAccessResendResponse**
 
 ### Authorization
 
@@ -197,7 +260,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWholesaleCatalogItem**
-> CreateWholesaleCatalogItemResponse createWholesaleCatalogItem(id)
+> CreateWholesaleCatalogItemResponse createWholesaleCatalogItem(id, createWholesaleCatalogItemRequest)
 
 Add your Crossly listings to a catalog (up to 500), each with an optional wholesalePriceCents, minOrderQuantity and casePack. Items already in the catalog have their terms updated.
 
@@ -213,9 +276,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WholesaleApi();
 final id = id_example; // String | 
+final createWholesaleCatalogItemRequest = CreateWholesaleCatalogItemRequest(); // CreateWholesaleCatalogItemRequest | 
 
 try {
-    final result = api_instance.createWholesaleCatalogItem(id);
+    final result = api_instance.createWholesaleCatalogItem(id, createWholesaleCatalogItemRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->createWholesaleCatalogItem: $e\n');
@@ -227,6 +291,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWholesaleCatalogItemRequest** | **CreateWholesaleCatalogItemRequest**|  | [optional] 
 
 ### Return type
 
@@ -238,13 +303,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWholesaleDrop**
-> CreateWholesaleDropResponse createWholesaleDrop()
+> CreateWholesaleDropResponse createWholesaleDrop(createWholesaleDropRequest)
 
 Create a draft trade drop: name, dropAt (ISO; when it opens), audience trade|catalog (+ audienceCatalogId), kind release|prebook. A pre-book needs depositBps (100-9900) and shipBy (YYYY-MM-DD), and takes balanceNetDays (0-90) for the balance invoice. listingIds are your listing ids, each on Crossly. A pre-book makes its listings pre-orders, so buyers pay the deposit at checkout. Schedule it with PATCH status \"scheduled\".
 
@@ -259,9 +324,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WholesaleApi();
+final createWholesaleDropRequest = CreateWholesaleDropRequest(); // CreateWholesaleDropRequest | 
 
 try {
-    final result = api_instance.createWholesaleDrop();
+    final result = api_instance.createWholesaleDrop(createWholesaleDropRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->createWholesaleDrop: $e\n');
@@ -269,7 +335,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWholesaleDropRequest** | **CreateWholesaleDropRequest**|  | [optional] 
 
 ### Return type
 
@@ -281,7 +350,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -334,7 +403,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWholesaleFreightRequestAnswer**
-> CreateWholesaleFreightRequestAnswerResponse createWholesaleFreightRequestAnswer(id)
+> CreateWholesaleFreightRequestAnswerResponse createWholesaleFreightRequestAnswer(id, createWholesaleFreightRequestAnswerRequest)
 
 Answer an open freight request with a figure in CENTS (and an optional note).
 
@@ -350,9 +419,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WholesaleApi();
 final id = id_example; // String | 
+final createWholesaleFreightRequestAnswerRequest = CreateWholesaleFreightRequestAnswerRequest(); // CreateWholesaleFreightRequestAnswerRequest | 
 
 try {
-    final result = api_instance.createWholesaleFreightRequestAnswer(id);
+    final result = api_instance.createWholesaleFreightRequestAnswer(id, createWholesaleFreightRequestAnswerRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->createWholesaleFreightRequestAnswer: $e\n');
@@ -364,6 +434,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWholesaleFreightRequestAnswerRequest** | **CreateWholesaleFreightRequestAnswerRequest**|  | [optional] 
 
 ### Return type
 
@@ -375,13 +446,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWholesaleGroup**
-> CreateWholesaleGroupResponse createWholesaleGroup()
+> CreateWholesaleGroupResponse createWholesaleGroup(createWholesaleGroupRequest)
 
 Create a customer group with a discount in basis points (up to 9000). A buyer in several groups gets the best rate, never a stacked one.
 
@@ -396,9 +467,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WholesaleApi();
+final createWholesaleGroupRequest = CreateWholesaleGroupRequest(); // CreateWholesaleGroupRequest | 
 
 try {
-    final result = api_instance.createWholesaleGroup();
+    final result = api_instance.createWholesaleGroup(createWholesaleGroupRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->createWholesaleGroup: $e\n');
@@ -406,7 +478,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWholesaleGroupRequest** | **CreateWholesaleGroupRequest**|  | [optional] 
 
 ### Return type
 
@@ -418,13 +493,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWholesaleGroupMember**
-> CreateWholesaleGroupMemberResponse createWholesaleGroupMember(id)
+> CreateWholesaleGroupMemberResponse createWholesaleGroupMember(id, createWholesaleBuyerRemoveRequest)
 
 Add a buyer to a group by account id or by the email of an existing Crossly account.
 
@@ -440,9 +515,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WholesaleApi();
 final id = id_example; // String | 
+final createWholesaleBuyerRemoveRequest = CreateWholesaleBuyerRemoveRequest(); // CreateWholesaleBuyerRemoveRequest | 
 
 try {
-    final result = api_instance.createWholesaleGroupMember(id);
+    final result = api_instance.createWholesaleGroupMember(id, createWholesaleBuyerRemoveRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->createWholesaleGroupMember: $e\n');
@@ -454,6 +530,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWholesaleBuyerRemoveRequest** | **CreateWholesaleBuyerRemoveRequest**|  | [optional] 
 
 ### Return type
 
@@ -465,13 +542,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWholesaleInvoiceCreditNote**
-> CreateWholesaleInvoiceCreditNoteResponse createWholesaleInvoiceCreditNote(id)
+> CreateWholesaleInvoiceCreditNoteResponse createWholesaleInvoiceCreditNote(id, createWholesaleInvoiceCreditNoteRequest)
 
 Issue a credit note on an on-account invoice (short shipment, damaged, pricing error, returned, goodwill, other): at most the balance due. Numbered <invoice>-CN<n>; settling the rest closes the invoice paid. Not a refund.
 
@@ -487,9 +564,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WholesaleApi();
 final id = id_example; // String | 
+final createWholesaleInvoiceCreditNoteRequest = CreateWholesaleInvoiceCreditNoteRequest(); // CreateWholesaleInvoiceCreditNoteRequest | 
 
 try {
-    final result = api_instance.createWholesaleInvoiceCreditNote(id);
+    final result = api_instance.createWholesaleInvoiceCreditNote(id, createWholesaleInvoiceCreditNoteRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->createWholesaleInvoiceCreditNote: $e\n');
@@ -501,6 +579,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWholesaleInvoiceCreditNoteRequest** | **CreateWholesaleInvoiceCreditNoteRequest**|  | [optional] 
 
 ### Return type
 
@@ -512,7 +591,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -565,7 +644,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWholesaleInvoiceMarkPaid**
-> WholesaleInvoiceResponse createWholesaleInvoiceMarkPaid(id)
+> WholesaleInvoiceResponse createWholesaleInvoiceMarkPaid(id, createWholesaleInvoiceMarkPaidRequest)
 
 Record a payment the buyer made to you directly: method ach | check | wire | card | other, a reference, and amountCents (omit for the whole balance). When the invoice is settled, Crossly's fee and the tax it remits are charged to your billing card.
 
@@ -581,9 +660,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WholesaleApi();
 final id = id_example; // String | 
+final createWholesaleInvoiceMarkPaidRequest = CreateWholesaleInvoiceMarkPaidRequest(); // CreateWholesaleInvoiceMarkPaidRequest | 
 
 try {
-    final result = api_instance.createWholesaleInvoiceMarkPaid(id);
+    final result = api_instance.createWholesaleInvoiceMarkPaid(id, createWholesaleInvoiceMarkPaidRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->createWholesaleInvoiceMarkPaid: $e\n');
@@ -595,6 +675,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWholesaleInvoiceMarkPaidRequest** | **CreateWholesaleInvoiceMarkPaidRequest**|  | [optional] 
 
 ### Return type
 
@@ -606,7 +687,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -706,7 +787,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWholesaleInvoiceWriteOff**
-> WholesaleInvoiceResponse createWholesaleInvoiceWriteOff(id)
+> WholesaleInvoiceResponse createWholesaleInvoiceWriteOff(id, noteRequest)
 
 Write off what is left on an invoice (bad debt): it closes as written_off and stops counting against the buyer's credit.
 
@@ -722,9 +803,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WholesaleApi();
 final id = id_example; // String | 
+final noteRequest = NoteRequest(); // NoteRequest | 
 
 try {
-    final result = api_instance.createWholesaleInvoiceWriteOff(id);
+    final result = api_instance.createWholesaleInvoiceWriteOff(id, noteRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->createWholesaleInvoiceWriteOff: $e\n');
@@ -736,6 +818,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **noteRequest** | **NoteRequest**|  | [optional] 
 
 ### Return type
 
@@ -747,13 +830,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWholesaleProfileShipsFromValidate**
-> CreateWholesaleProfileShipsFromValidateResponse createWholesaleProfileShipsFromValidate()
+> CreateWholesaleProfileShipsFromValidateResponse createWholesaleProfileShipsFromValidate(createWholesaleProfileShipsFromValidateRequest)
 
 Check a ships-from origin ({ postalCode, country, city?, region? }) with the shipping validator without saving it. 400 invalid_ships_from with the issues; 422 for an embargoed origin.
 
@@ -768,9 +851,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WholesaleApi();
+final createWholesaleProfileShipsFromValidateRequest = CreateWholesaleProfileShipsFromValidateRequest(); // CreateWholesaleProfileShipsFromValidateRequest | 
 
 try {
-    final result = api_instance.createWholesaleProfileShipsFromValidate();
+    final result = api_instance.createWholesaleProfileShipsFromValidate(createWholesaleProfileShipsFromValidateRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->createWholesaleProfileShipsFromValidate: $e\n');
@@ -778,7 +862,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWholesaleProfileShipsFromValidateRequest** | **CreateWholesaleProfileShipsFromValidateRequest**|  | [optional] 
 
 ### Return type
 
@@ -790,13 +877,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWholesaleQuoteAnswer**
-> WholesaleQuoteResponse createWholesaleQuoteAnswer(id)
+> WholesaleQuoteResponse createWholesaleQuoteAnswer(id, createWholesaleQuoteAnswerRequest)
 
 Answer (or revise) a quote: a unit price in CENTS per item you quote, an expiresAt (ISO, at most 90 days out) and an optional note. Items left out are not quoted. The buyer is notified and can accept until expiry.
 
@@ -812,9 +899,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WholesaleApi();
 final id = id_example; // String | 
+final createWholesaleQuoteAnswerRequest = CreateWholesaleQuoteAnswerRequest(); // CreateWholesaleQuoteAnswerRequest | 
 
 try {
-    final result = api_instance.createWholesaleQuoteAnswer(id);
+    final result = api_instance.createWholesaleQuoteAnswer(id, createWholesaleQuoteAnswerRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->createWholesaleQuoteAnswer: $e\n');
@@ -826,6 +914,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWholesaleQuoteAnswerRequest** | **CreateWholesaleQuoteAnswerRequest**|  | [optional] 
 
 ### Return type
 
@@ -837,13 +926,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWholesaleQuoteDecline**
-> WholesaleQuoteResponse createWholesaleQuoteDecline(id)
+> WholesaleQuoteResponse createWholesaleQuoteDecline(id, reasonRequest2)
 
 Decline a quote request, with an optional reason the buyer sees.
 
@@ -859,9 +948,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WholesaleApi();
 final id = id_example; // String | 
+final reasonRequest2 = ReasonRequest2(); // ReasonRequest2 | 
 
 try {
-    final result = api_instance.createWholesaleQuoteDecline(id);
+    final result = api_instance.createWholesaleQuoteDecline(id, reasonRequest2);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->createWholesaleQuoteDecline: $e\n');
@@ -873,6 +963,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **reasonRequest2** | **ReasonRequest2**|  | [optional] 
 
 ### Return type
 
@@ -884,13 +975,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWholesaleRequestDecide**
-> CreateWholesaleRequestDecideResponse createWholesaleRequestDecide(id)
+> CreateWholesaleRequestDecideResponse createWholesaleRequestDecide(id, createWholesaleRequestDecideRequest)
 
 Approve (grants access to that catalog; optional groupId adds the buyer to a customer group) or decline (optional reason) an access request.
 
@@ -906,9 +997,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WholesaleApi();
 final id = id_example; // String | 
+final createWholesaleRequestDecideRequest = CreateWholesaleRequestDecideRequest(); // CreateWholesaleRequestDecideRequest | 
 
 try {
-    final result = api_instance.createWholesaleRequestDecide(id);
+    final result = api_instance.createWholesaleRequestDecide(id, createWholesaleRequestDecideRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->createWholesaleRequestDecide: $e\n');
@@ -920,6 +1012,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWholesaleRequestDecideRequest** | **CreateWholesaleRequestDecideRequest**|  | [optional] 
 
 ### Return type
 
@@ -931,13 +1024,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWholesaleTierBulk**
-> CreateWholesaleTierBulkResponse createWholesaleTierBulk()
+> CreateWholesaleTierBulkResponse createWholesaleTierBulk(createWholesaleTierBulkRequest)
 
 One ladder for many listings: breaks as [{ minQuantity, discountBps }] off each listing's own price. Returns how many were updated and which were skipped and why.
 
@@ -952,9 +1045,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WholesaleApi();
+final createWholesaleTierBulkRequest = CreateWholesaleTierBulkRequest(); // CreateWholesaleTierBulkRequest | 
 
 try {
-    final result = api_instance.createWholesaleTierBulk();
+    final result = api_instance.createWholesaleTierBulk(createWholesaleTierBulkRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->createWholesaleTierBulk: $e\n');
@@ -962,7 +1056,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWholesaleTierBulkRequest** | **CreateWholesaleTierBulkRequest**|  | [optional] 
 
 ### Return type
 
@@ -974,13 +1071,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **deleteWholesaleBuyerTerm**
-> UpdateGroupBuyResponse deleteWholesaleBuyerTerm(buyerUserId)
+> DeleteLiveClipResponse deleteWholesaleBuyerTerm(buyerUserId)
 
 Switch a buyer's account terms off. Invoices already issued are unaffected.
 
@@ -1013,7 +1110,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1027,7 +1124,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **deleteWholesaleCatalog**
-> UpdateGroupBuyResponse deleteWholesaleCatalog(id)
+> DeleteLiveClipResponse deleteWholesaleCatalog(id)
 
 Delete a catalog with its items, grants and access requests. Orders and invoices are untouched.
 
@@ -1060,7 +1157,56 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **deleteWholesaleCatalogAccess**
+> DeleteWholesaleCatalogAccessResponse deleteWholesaleCatalogAccess(id, grantId)
+
+Revoke one buyer's (or invited address's) access to this ONE catalog; their other catalogs, terms, groups and invoices are kept. /wholesale/buyers/remove revokes every catalog. Uses the X-Storefront-Id store.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = WholesaleApi();
+final id = id_example; // String | 
+final grantId = grantId_example; // String | 
+
+try {
+    final result = api_instance.deleteWholesaleCatalogAccess(id, grantId);
+    print(result);
+} catch (e) {
+    print('Exception when calling WholesaleApi->deleteWholesaleCatalogAccess: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **grantId** | **String**|  | 
+
+### Return type
+
+**DeleteWholesaleCatalogAccessResponse**
 
 ### Authorization
 
@@ -1074,7 +1220,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **deleteWholesaleCatalogItem**
-> UpdateGroupBuyResponse deleteWholesaleCatalogItem(id, platformListingId)
+> DeleteLiveClipResponse deleteWholesaleCatalogItem(id, platformListingId)
 
 Take an item out of a catalog. The listing itself is untouched.
 
@@ -1109,7 +1255,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1123,7 +1269,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **deleteWholesaleGroup**
-> UpdateGroupBuyResponse deleteWholesaleGroup(id)
+> DeleteLiveClipResponse deleteWholesaleGroup(id)
 
 Delete a customer group. Its members keep any other group or account rate.
 
@@ -1156,7 +1302,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1170,7 +1316,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **deleteWholesaleGroupMember**
-> UpdateGroupBuyResponse deleteWholesaleGroupMember(id, buyerUserId)
+> DeleteLiveClipResponse deleteWholesaleGroupMember(id, buyerUserId)
 
 Take a buyer out of a group.
 
@@ -1205,7 +1351,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1630,7 +1776,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getWholesaleTermPreview**
-> GetWholesaleTermPreviewResponse getWholesaleTermPreview()
+> GetWholesaleTermPreviewResponse getWholesaleTermPreview(catalogId, platformListingId, storefrontId)
 
 The trade terms that apply to a catalog item (?catalogId&platformListingId), a catalog (?catalogId) or the trade profile alone, each with its source (item, catalog, profile, default), plus the return, payment and shipping policies they resolve to.
 
@@ -1645,9 +1791,12 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WholesaleApi();
+final catalogId = catalogId_example; // String | 
+final platformListingId = platformListingId_example; // String | 
+final storefrontId = storefrontId_example; // String | 
 
 try {
-    final result = api_instance.getWholesaleTermPreview();
+    final result = api_instance.getWholesaleTermPreview(catalogId, platformListingId, storefrontId);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->getWholesaleTermPreview: $e\n');
@@ -1655,7 +1804,12 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **catalogId** | **String**|  | [optional] 
+ **platformListingId** | **String**|  | [optional] 
+ **storefrontId** | **String**|  | [optional] 
 
 ### Return type
 
@@ -1806,7 +1960,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWholesaleDrops**
-> ListWholesaleDropsResponse listWholesaleDrops()
+> ListWholesaleDropsResponse listWholesaleDrops(status)
 
 Your trade drops and pre-books: audience (trade = your approved trade buyers, catalog = whoever can open audienceCatalogId), kind (release | prebook), deposit, ship date, status, and for a pre-book its reservation totals (buyers, units, deposits taken, balances still to invoice).
 
@@ -1821,9 +1975,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WholesaleApi();
+final status = status_example; // String | 
 
 try {
-    final result = api_instance.listWholesaleDrops();
+    final result = api_instance.listWholesaleDrops(status);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->listWholesaleDrops: $e\n');
@@ -1831,7 +1986,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **String**|  | [optional] 
 
 ### Return type
 
@@ -1935,7 +2093,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWholesaleInvoices**
-> ListWholesaleInvoicesResponse listWholesaleInvoices()
+> ListWholesaleInvoicesResponse listWholesaleInvoices(status, buyerUserId, limit)
 
 On-account invoices, newest first, with balance due. ?status=unpaid for open, partial and overdue together.
 
@@ -1950,9 +2108,12 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WholesaleApi();
+final status = status_example; // String | 
+final buyerUserId = buyerUserId_example; // String | 
+final limit = 8.14; // num | 
 
 try {
-    final result = api_instance.listWholesaleInvoices();
+    final result = api_instance.listWholesaleInvoices(status, buyerUserId, limit);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->listWholesaleInvoices: $e\n');
@@ -1960,7 +2121,12 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **String**|  | [optional] 
+ **buyerUserId** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 
@@ -2021,7 +2187,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWholesaleQuotes**
-> ListWholesaleQuotesResponse listWholesaleQuotes()
+> ListWholesaleQuotesResponse listWholesaleQuotes(status)
 
 Quote requests (RFQ) from trade buyers: items with quantity and target price, your quoted prices and expiry. ?status=open lists the ones waiting on you or the buyer.
 
@@ -2036,9 +2202,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WholesaleApi();
+final status = status_example; // String | 
 
 try {
-    final result = api_instance.listWholesaleQuotes();
+    final result = api_instance.listWholesaleQuotes(status);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->listWholesaleQuotes: $e\n');
@@ -2046,7 +2213,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **String**|  | [optional] 
 
 ### Return type
 
@@ -2150,7 +2320,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWholesaleBuyerTerm**
-> UpdateWholesaleBuyerTermResponse updateWholesaleBuyerTerm(buyerUserId)
+> UpdateWholesaleBuyerTermResponse updateWholesaleBuyerTerm(buyerUserId, updateWholesaleBuyerTermRequest)
 
 Set a buyer's account terms: netDays (0-120) for paying on account, creditLimitCents (the most they may owe you at once; null = no limit) and discountPercentBps (their negotiated rate).
 
@@ -2166,9 +2336,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WholesaleApi();
 final buyerUserId = buyerUserId_example; // String | 
+final updateWholesaleBuyerTermRequest = UpdateWholesaleBuyerTermRequest(); // UpdateWholesaleBuyerTermRequest | 
 
 try {
-    final result = api_instance.updateWholesaleBuyerTerm(buyerUserId);
+    final result = api_instance.updateWholesaleBuyerTerm(buyerUserId, updateWholesaleBuyerTermRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->updateWholesaleBuyerTerm: $e\n');
@@ -2180,6 +2351,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **buyerUserId** | **String**|  | 
+ **updateWholesaleBuyerTermRequest** | **UpdateWholesaleBuyerTermRequest**|  | [optional] 
 
 ### Return type
 
@@ -2191,13 +2363,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWholesaleCatalog**
-> CreateWholesaleCatalogResponse updateWholesaleCatalog(id)
+> CreateWholesaleCatalogResponse updateWholesaleCatalog(id, updateWholesaleCatalogRequest)
 
 Edit a catalog: name, slug, description, cover image, visibility, opening-order minimum, trade gate, directory listing, active.
 
@@ -2213,9 +2385,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WholesaleApi();
 final id = id_example; // String | 
+final updateWholesaleCatalogRequest = UpdateWholesaleCatalogRequest(); // UpdateWholesaleCatalogRequest | 
 
 try {
-    final result = api_instance.updateWholesaleCatalog(id);
+    final result = api_instance.updateWholesaleCatalog(id, updateWholesaleCatalogRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->updateWholesaleCatalog: $e\n');
@@ -2227,6 +2400,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateWholesaleCatalogRequest** | **UpdateWholesaleCatalogRequest**|  | [optional] 
 
 ### Return type
 
@@ -2238,13 +2412,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWholesaleCatalogItem**
-> UpdateWholesaleCatalogItemResponse updateWholesaleCatalogItem(id)
+> UpdateWholesaleCatalogItemResponse updateWholesaleCatalogItem(id, updateWholesaleCatalogItemRequest)
 
 Change many catalog items at once: items[] sets each row (trade price, MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids); or platformListingIds + set applies the same values to each, set.pctOffRetailBps pricing each from its retail price.
 
@@ -2260,9 +2434,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WholesaleApi();
 final id = id_example; // String | 
+final updateWholesaleCatalogItemRequest = UpdateWholesaleCatalogItemRequest(); // UpdateWholesaleCatalogItemRequest | 
 
 try {
-    final result = api_instance.updateWholesaleCatalogItem(id);
+    final result = api_instance.updateWholesaleCatalogItem(id, updateWholesaleCatalogItemRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->updateWholesaleCatalogItem: $e\n');
@@ -2274,6 +2449,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateWholesaleCatalogItemRequest** | **UpdateWholesaleCatalogItemRequest**|  | [optional] 
 
 ### Return type
 
@@ -2285,13 +2461,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWholesaleCatalogItemByPlatformListingId**
-> UpdateGroupBuyResponse updateWholesaleCatalogItemByPlatformListingId(id, platformListingId)
+> DeleteLiveClipResponse updateWholesaleCatalogItemByPlatformListingId(id, platformListingId, updateWholesaleCatalogItemByPlatformListingIdRequest)
 
 Change one item's trade price and its own trade terms in this catalog (MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids). null clears = inherit from the catalog.
 
@@ -2308,9 +2484,10 @@ import 'package:crossly/api.dart';
 final api_instance = WholesaleApi();
 final id = id_example; // String | 
 final platformListingId = platformListingId_example; // String | 
+final updateWholesaleCatalogItemByPlatformListingIdRequest = UpdateWholesaleCatalogItemByPlatformListingIdRequest(); // UpdateWholesaleCatalogItemByPlatformListingIdRequest | 
 
 try {
-    final result = api_instance.updateWholesaleCatalogItemByPlatformListingId(id, platformListingId);
+    final result = api_instance.updateWholesaleCatalogItemByPlatformListingId(id, platformListingId, updateWholesaleCatalogItemByPlatformListingIdRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->updateWholesaleCatalogItemByPlatformListingId: $e\n');
@@ -2323,10 +2500,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
  **platformListingId** | **String**|  | 
+ **updateWholesaleCatalogItemByPlatformListingIdRequest** | **UpdateWholesaleCatalogItemByPlatformListingIdRequest**|  | [optional] 
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -2334,13 +2512,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWholesaleCatalogItemOrder**
-> ListWholesaleCatalogItemsResponse updateWholesaleCatalogItemOrder(id)
+> ListWholesaleCatalogItemsResponse updateWholesaleCatalogItemOrder(id, createSponsoredAdBoostRemoveRequest)
 
 Set the merchandising order: platform listing ids, first to last. Items left out keep their relative order after these.
 
@@ -2356,9 +2534,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WholesaleApi();
 final id = id_example; // String | 
+final createSponsoredAdBoostRemoveRequest = CreateSponsoredAdBoostRemoveRequest(); // CreateSponsoredAdBoostRemoveRequest | 
 
 try {
-    final result = api_instance.updateWholesaleCatalogItemOrder(id);
+    final result = api_instance.updateWholesaleCatalogItemOrder(id, createSponsoredAdBoostRemoveRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->updateWholesaleCatalogItemOrder: $e\n');
@@ -2370,6 +2549,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createSponsoredAdBoostRemoveRequest** | **CreateSponsoredAdBoostRemoveRequest**|  | [optional] 
 
 ### Return type
 
@@ -2381,13 +2561,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWholesaleDrop**
-> CreateWholesaleDropResponse updateWholesaleDrop(id)
+> CreateWholesaleDropResponse updateWholesaleDrop(id, updateWholesaleDropRequest)
 
 Edit a trade drop (any create field but kind), schedule it (status \"scheduled\", with dropAt in the future) or cancel it. A live drop can only be cancelled or have endsAt / perCustomerLimit changed.
 
@@ -2403,9 +2583,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WholesaleApi();
 final id = id_example; // String | 
+final updateWholesaleDropRequest = UpdateWholesaleDropRequest(); // UpdateWholesaleDropRequest | 
 
 try {
-    final result = api_instance.updateWholesaleDrop(id);
+    final result = api_instance.updateWholesaleDrop(id, updateWholesaleDropRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->updateWholesaleDrop: $e\n');
@@ -2417,6 +2598,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateWholesaleDropRequest** | **UpdateWholesaleDropRequest**|  | [optional] 
 
 ### Return type
 
@@ -2428,13 +2610,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWholesaleGroup**
-> CreateWholesaleGroupResponse updateWholesaleGroup(id)
+> CreateWholesaleGroupResponse updateWholesaleGroup(id, updateWholesaleGroupRequest)
 
 Rename a group, change its discount, or pause it (active=false).
 
@@ -2450,9 +2632,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WholesaleApi();
 final id = id_example; // String | 
+final updateWholesaleGroupRequest = UpdateWholesaleGroupRequest(); // UpdateWholesaleGroupRequest | 
 
 try {
-    final result = api_instance.updateWholesaleGroup(id);
+    final result = api_instance.updateWholesaleGroup(id, updateWholesaleGroupRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->updateWholesaleGroup: $e\n');
@@ -2464,6 +2647,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateWholesaleGroupRequest** | **UpdateWholesaleGroupRequest**|  | [optional] 
 
 ### Return type
 
@@ -2475,13 +2659,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWholesaleListingTier**
-> UpdateWholesaleListingTierResponse updateWholesaleListingTier(platformListingId)
+> UpdateWholesaleListingTierResponse updateWholesaleListingTier(platformListingId, updateWholesaleListingTierRequest)
 
 Replace one listing's quantity breaks: [{ minQuantity ≥ 2, unitPriceCents }], each cheaper than the last and than the list price. An empty list removes them. Applies to every buyer at checkout.
 
@@ -2497,9 +2681,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WholesaleApi();
 final platformListingId = platformListingId_example; // String | 
+final updateWholesaleListingTierRequest = UpdateWholesaleListingTierRequest(); // UpdateWholesaleListingTierRequest | 
 
 try {
-    final result = api_instance.updateWholesaleListingTier(platformListingId);
+    final result = api_instance.updateWholesaleListingTier(platformListingId, updateWholesaleListingTierRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->updateWholesaleListingTier: $e\n');
@@ -2511,6 +2696,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platformListingId** | **String**|  | 
+ **updateWholesaleListingTierRequest** | **UpdateWholesaleListingTierRequest**|  | [optional] 
 
 ### Return type
 
@@ -2522,13 +2708,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWholesaleProfile**
-> UpdateWholesaleProfileResponse updateWholesaleProfile()
+> UpdateWholesaleProfileResponse updateWholesaleProfile(updateWholesaleProfileRequest)
 
 Save a store's trade profile. Omitted fields are unchanged; null clears. shipsFrom is checked by the shipping validator (400 invalid_ships_from). The profile is the bottom of the trade-terms cascade: catalogs and items that leave a term empty inherit it — saving never rewrites catalogs. Preset ids must be your own presets of that kind.
 
@@ -2543,9 +2729,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WholesaleApi();
+final updateWholesaleProfileRequest = UpdateWholesaleProfileRequest(); // UpdateWholesaleProfileRequest | 
 
 try {
-    final result = api_instance.updateWholesaleProfile();
+    final result = api_instance.updateWholesaleProfile(updateWholesaleProfileRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->updateWholesaleProfile: $e\n');
@@ -2553,7 +2740,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWholesaleProfileRequest** | **UpdateWholesaleProfileRequest**|  | [optional] 
 
 ### Return type
 
@@ -2565,13 +2755,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWholesaleReserve**
-> GetWholesaleReserveResponse updateWholesaleReserve(inventoryItemId)
+> GetWholesaleReserveResponse updateWholesaleReserve(inventoryItemId, updateWholesaleReserveRequest)
 
 Reserve N units of an inventory item for wholesale: retail channels advertise the rest and come down when only the reserve is left. 0 clears it.
 
@@ -2587,9 +2777,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WholesaleApi();
 final inventoryItemId = inventoryItemId_example; // String | 
+final updateWholesaleReserveRequest = UpdateWholesaleReserveRequest(); // UpdateWholesaleReserveRequest | 
 
 try {
-    final result = api_instance.updateWholesaleReserve(inventoryItemId);
+    final result = api_instance.updateWholesaleReserve(inventoryItemId, updateWholesaleReserveRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->updateWholesaleReserve: $e\n');
@@ -2601,6 +2792,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **inventoryItemId** | **String**|  | 
+ **updateWholesaleReserveRequest** | **UpdateWholesaleReserveRequest**|  | [optional] 
 
 ### Return type
 
@@ -2612,7 +2804,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -19,9 +19,9 @@ class CreateWorldSpaceResponseData {
     @required this.updatedAt,
     @required this.status,
     @required this.slug,
+    this.about,
     @required this.venue,
     @required this.hostUserId,
-    this.about,
     this.gateChain,
     this.gateContract,
     this.gateName,
@@ -40,11 +40,11 @@ class CreateWorldSpaceResponseData {
 
   String slug;
 
+  String about;
+
   String venue;
 
   String hostUserId;
-
-  String about;
 
   String gateChain;
 
@@ -62,9 +62,9 @@ class CreateWorldSpaceResponseData {
      other.updatedAt == updatedAt &&
      other.status == status &&
      other.slug == slug &&
+     other.about == about &&
      other.venue == venue &&
      other.hostUserId == hostUserId &&
-     other.about == about &&
      other.gateChain == gateChain &&
      other.gateContract == gateContract &&
      other.gateName == gateName &&
@@ -79,16 +79,16 @@ class CreateWorldSpaceResponseData {
     (updatedAt == null ? 0 : updatedAt.hashCode) +
     (status == null ? 0 : status.hashCode) +
     (slug == null ? 0 : slug.hashCode) +
+    (about == null ? 0 : about.hashCode) +
     (venue == null ? 0 : venue.hashCode) +
     (hostUserId == null ? 0 : hostUserId.hashCode) +
-    (about == null ? 0 : about.hashCode) +
     (gateChain == null ? 0 : gateChain.hashCode) +
     (gateContract == null ? 0 : gateContract.hashCode) +
     (gateName == null ? 0 : gateName.hashCode) +
     (membership == null ? 0 : membership.hashCode);
 
   @override
-  String toString() => 'CreateWorldSpaceResponseData[id=$id, name=$name, createdAt=$createdAt, updatedAt=$updatedAt, status=$status, slug=$slug, venue=$venue, hostUserId=$hostUserId, about=$about, gateChain=$gateChain, gateContract=$gateContract, gateName=$gateName, membership=$membership]';
+  String toString() => 'CreateWorldSpaceResponseData[id=$id, name=$name, createdAt=$createdAt, updatedAt=$updatedAt, status=$status, slug=$slug, about=$about, venue=$venue, hostUserId=$hostUserId, gateChain=$gateChain, gateContract=$gateContract, gateName=$gateName, membership=$membership]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -98,11 +98,11 @@ class CreateWorldSpaceResponseData {
       json[r'updatedAt'] = updatedAt.toUtc().toIso8601String();
       json[r'status'] = status;
       json[r'slug'] = slug;
-      json[r'venue'] = venue;
-      json[r'hostUserId'] = hostUserId;
     if (about != null) {
       json[r'about'] = about;
     }
+      json[r'venue'] = venue;
+      json[r'hostUserId'] = hostUserId;
     if (gateChain != null) {
       json[r'gateChain'] = gateChain;
     }
@@ -129,9 +129,9 @@ class CreateWorldSpaceResponseData {
         updatedAt: mapDateTime(json, r'updatedAt', ''),
         status: mapValueOfType<String>(json, r'status'),
         slug: mapValueOfType<String>(json, r'slug'),
+        about: mapValueOfType<String>(json, r'about'),
         venue: mapValueOfType<String>(json, r'venue'),
         hostUserId: mapValueOfType<String>(json, r'hostUserId'),
-        about: mapValueOfType<String>(json, r'about'),
         gateChain: mapValueOfType<String>(json, r'gateChain'),
         gateContract: mapValueOfType<String>(json, r'gateContract'),
         gateName: mapValueOfType<String>(json, r'gateName'),

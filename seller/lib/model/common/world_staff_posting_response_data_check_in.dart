@@ -18,13 +18,10 @@ class WorldStaffPostingResponseDataCheckIn {
     @required this.requireCheckIn,
   });
 
-  /// How early a worker may check in, and how late before it counts as missed.
   num graceMinutes;
 
-  /// Share of the shift (less unpaid breaks) the server must see the worker in the place.
   num presenceRatio;
 
-  /// In-world: the worker must check in at the place (true), or presence alone counts (false).
   bool requireCheckIn;
 
   @override

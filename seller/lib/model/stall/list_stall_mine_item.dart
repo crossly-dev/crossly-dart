@@ -498,14 +498,14 @@ class ListStallMineItemBoothKindEnum {
 
   String toJson() => value;
 
-  static const booth = ListStallMineItemBoothKindEnum._(r'booth');
   static const cart = ListStallMineItemBoothKindEnum._(r'cart');
+  static const booth = ListStallMineItemBoothKindEnum._(r'booth');
   static const pavilion = ListStallMineItemBoothKindEnum._(r'pavilion');
 
   /// List of all possible values in this [enum][ListStallMineItemBoothKindEnum].
   static const values = <ListStallMineItemBoothKindEnum>[
-    booth,
     cart,
+    booth,
     pavilion,
   ];
 
@@ -538,8 +538,8 @@ class ListStallMineItemBoothKindEnumTypeTransformer {
   ListStallMineItemBoothKindEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'booth': return ListStallMineItemBoothKindEnum.booth;
         case r'cart': return ListStallMineItemBoothKindEnum.cart;
+        case r'booth': return ListStallMineItemBoothKindEnum.booth;
         case r'pavilion': return ListStallMineItemBoothKindEnum.pavilion;
         default:
           if (allowNull == false) {

@@ -52,6 +52,7 @@ Method | HTTP request | Description
 [**createBuyerListingSplit**](BuyerApi.md#createbuyerlistingsplit) | **POST** /v1/buyer/listings/{slug}/split | Split a purchase: one pay link per person; nobody is charged until all have paid.
 [**createBuyerListingSubscribe**](BuyerApi.md#createbuyerlistingsubscribe) | **POST** /v1/buyer/listings/{slug}/subscribe | Subscribe & save: a standing order charged to your saved card every interval. Checked against this key’s spending controls; send an Idempotency-Key.
 [**createBuyerListingTryOn**](BuyerApi.md#createbuyerlistingtryon) | **POST** /v1/buyer/listings/{slug}/try-on | Render an AI try-on of this listing on the buyer’s own photo (base64 `photo`, or `reuseLastPhoto`). `confirmSelfAdult` must be true: the photo is of the buyer and they are 18+. Wearables only; capped per day; 503 naming TRYON_API_KEY when no image model is configured.
+[**createBuyerLoyaltyRewardRedeem**](BuyerApi.md#createbuyerloyaltyrewardredeem) | **POST** /v1/buyer/loyalty/{clubId}/rewards/{rewardId}/redeem | Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.
 [**createBuyerMarketBid**](BuyerApi.md#createbuyermarketbid) | **POST** /v1/buyer/market/bids | Place a fixed-price market bid. SPENDS MONEY: it fills against the lowest ask at or under your price and charges your saved card (plus the fast-ship premium when fastShip is set and it fills from vault stock). deliverTo vault keeps it in your Crossly vault; gradeWith sends a raw card to a Grading run first. Checked against this key’s spending controls; send an Idempotency-Key.
 [**createBuyerMarketWatch**](BuyerApi.md#createbuyermarketwatch) | **POST** /v1/buyer/market/watches | Watch a market variant: alert at or below a price, or on any drop.
 [**createBuyerOffer**](BuyerApi.md#createbuyeroffer) | **POST** /v1/buyer/offers | Offer a price on a listing.
@@ -142,7 +143,7 @@ Method | HTTP request | Description
 [**getBuyerCase**](BuyerApi.md#getbuyercase) | **GET** /v1/buyer/cases/{id} | One case — its state, the message thread, and the return parcel if there is one.
 [**getBuyerCatalogListingMySize**](BuyerApi.md#getbuyercataloglistingmysize) | **GET** /v1/buyer/catalog/listings/{slug}/my-size | This item against your size: the size you keep in this kind of item (and in this brand), whether this one is your size, smaller or larger, a warning if this brand and size ran small or large on you before, and how other buyers say the brand runs. null for an unsized item.
 [**getBuyerCatalogListingPrice**](BuyerApi.md#getbuyercataloglistingprice) | **GET** /v1/buyer/catalog/listings/{slug}/price | The price today. When the seller has the same item live on another marketplace for less, this IS that price (`priceMatch` says where from), and `lowestAnywhere` lists the marketplaces it is guaranteed not to be cheaper on. `priceCheck` rates it against real sales of the same catalog item in the same condition over the last 180 days (great / good / fair / high, with the median and middle-half range in cents); null until there are 3+ sales from 2+ sellers.
-[**getBuyerCatalogListingRental**](BuyerApi.md#getbuyercataloglistingrental) | **GET** /v1/buyer/catalog/listings/{slug}/rental | Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.
+[**getBuyerCatalogListingRental**](BuyerApi.md#getbuyercataloglistingrental) | **GET** /v1/buyer/catalog/listings/{slug}/rental | Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and `policy`: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.
 [**getBuyerCheckoutUsdc**](BuyerApi.md#getbuyercheckoutusdc) | **GET** /v1/buyer/checkout/usdc | Whether Crossly takes USDC (Stripe stablecoin payments: Solana, Ethereum, Base, Polygon), and its per-order limit. Paying needs the buyer’s wallet, so it happens in the browser checkout, never unattended.
 [**getBuyerCollectionOffer**](BuyerApi.md#getbuyercollectionoffer) | **GET** /v1/buyer/collection/{id}/offer | What an item in your collection would fetch now: the top open bid on the market for the same variant, condition and grade, and Crossly’s instant offer in store credit when that is switched on (a quote valid for a limited time).
 [**getBuyerCollectionSet**](BuyerApi.md#getbuyercollectionset) | **GET** /v1/buyer/collection/sets/{category}/{brand}/{model} | One set: every piece (owned or missing, with its lowest ask on the market), what completing it would cost now, and the leaderboard of collectors who opted in, with your rank.
@@ -152,7 +153,9 @@ Method | HTTP request | Description
 [**getBuyerEvent**](BuyerApi.md#getbuyerevent) | **GET** /v1/buyer/events/{slug} | A seller event: schedule, location, host, linked listings, live show, promo code, RSVP counts and your own RSVP.
 [**getBuyerFitVocabulary**](BuyerApi.md#getbuyerfitvocabulary) | **GET** /v1/buyer/fit/vocabulary | Garment kinds and the measurements each takes.
 [**getBuyerGiftFinderOption**](BuyerApi.md#getbuyergiftfinderoption) | **GET** /v1/buyer/gift-finder/options | The gift finder’s questions: recipients, interests, budgets.
+[**getBuyerGroupBuyShareLink**](BuyerApi.md#getbuyergroupbuysharelink) | **GET** /v1/buyer/group-buys/{id}/share-link | Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.
 [**getBuyerHome**](BuyerApi.md#getbuyerhome) | **GET** /v1/buyer/home | Your home in Crossly World (made on first read).
+[**getBuyerHomePet**](BuyerApi.md#getbuyerhomepet) | **GET** /v1/buyer/home/pets | Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.
 [**getBuyerHomePlaceable**](BuyerApi.md#getbuyerhomeplaceable) | **GET** /v1/buyer/home/placeable | What you could place in your home: your items and delivered furniture.
 [**getBuyerImpact**](BuyerApi.md#getbuyerimpact) | **GET** /v1/buyer/impact | The sourced footprint your secondhand purchases avoided.
 [**getBuyerLayaway**](BuyerApi.md#getbuyerlayaway) | **GET** /v1/buyer/layaways/{id} | One layaway and its schedule.
@@ -167,6 +170,7 @@ Method | HTTP request | Description
 [**getBuyerListingSubscribeOffer**](BuyerApi.md#getbuyerlistingsubscribeoffer) | **GET** /v1/buyer/listings/{slug}/subscribe-offer | The subscribe & save discount and intervals on a listing; null when the seller has none.
 [**getBuyerListingTryOn**](BuyerApi.md#getbuyerlistingtryon) | **GET** /v1/buyer/listings/{slug}/try-on | Whether an AI try-on is offered for this listing (a wearable with a photo) and whether the image model is configured.
 [**getBuyerLiveStreamAuction**](BuyerApi.md#getbuyerlivestreamauction) | **GET** /v1/buyer/live-streams/{id}/auction | The auction running on a live stream right now, if any. Bid on it by its `slug` at POST /v1/buyer/auctions/:slug/bids.
+[**getBuyerLoyaltyReward**](BuyerApi.md#getbuyerloyaltyreward) | **GET** /v1/buyer/loyalty/{clubId}/rewards | A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.
 [**getBuyerMarketPurchaseOption**](BuyerApi.md#getbuyermarketpurchaseoption) | **GET** /v1/buyer/market/purchase-options | Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
 [**getBuyerOrderEligibility**](BuyerApi.md#getbuyerordereligibility) | **GET** /v1/buyer/orders/{id}/eligibility | What you can do with one order right now — cancel, confirm receipt, report not received, leave feedback.
 [**getBuyerOrderExport**](BuyerApi.md#getbuyerorderexport) | **GET** /v1/buyer/orders/export | Your order history as CSV text (up to 5,000 orders).
@@ -253,6 +257,7 @@ Method | HTTP request | Description
 [**listBuyerLiveShipments**](BuyerApi.md#listbuyerliveshipments) | **GET** /v1/buyer/live-shipments | Your one-box-per-show shipments: every order won in a show ships together, and postage is charged once (the rest refunded when it ships).
 [**listBuyerLiveStreamLineup**](BuyerApi.md#listbuyerlivestreamlineup) | **GET** /v1/buyer/live-streams/{id}/lineup | What a live show will sell, in order: each item, its price, and whether it is still available.
 [**listBuyerLoyalty**](BuyerApi.md#listbuyerloyalty) | **GET** /v1/buyer/loyalty | Your loyalty clubs: the tier you hold, progress and how to reach the next tier, the typed perks you hold now, and your history.
+[**listBuyerLoyaltyPoints**](BuyerApi.md#listbuyerloyaltypoints) | **GET** /v1/buyer/loyalty/{clubId}/points | Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.
 [**listBuyerMarketBids**](BuyerApi.md#listbuyermarketbids) | **GET** /v1/buyer/market/bids | Your resting market bids.
 [**listBuyerMarketWatches**](BuyerApi.md#listbuyermarketwatches) | **GET** /v1/buyer/market/watches | Market variants you watch, with the price you are waiting for.
 [**listBuyerOffers**](BuyerApi.md#listbuyeroffers) | **GET** /v1/buyer/offers | Offers you have made, newest first (last 100).
@@ -271,6 +276,7 @@ Method | HTTP request | Description
 [**listBuyerSizeMemoryPrompts**](BuyerApi.md#listbuyersizememoryprompts) | **GET** /v1/buyer/size-memory/prompts | Delivered orders with a size that you haven’t said how they fit (the last 60 days).
 [**listBuyerSizeMemorySizes**](BuyerApi.md#listbuyersizememorysizes) | **GET** /v1/buyer/size-memory/sizes | The sizes learned from what you bought and kept, by kind of item (shoes, tops, bottoms, dresses, outerwear) and department.
 [**listBuyerSplits**](BuyerApi.md#listbuyersplits) | **GET** /v1/buyer/splits | Purchases you split, with each share’s status.
+[**listBuyerStoreCredit**](BuyerApi.md#listbuyerstorecredit) | **GET** /v1/buyer/store-credit | Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
 [**listBuyerStoreListings**](BuyerApi.md#listbuyerstorelistings) | **GET** /v1/buyer/stores/{slug}/listings | A store's live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
 [**listBuyerSubscriptions**](BuyerApi.md#listbuyersubscriptions) | **GET** /v1/buyer/subscriptions | Your subscribe & save standing orders.
 [**listBuyerTogether**](BuyerApi.md#listbuyertogether) | **GET** /v1/buyer/together | Shop-together rooms you are in.
@@ -317,6 +323,7 @@ Method | HTTP request | Description
 [**updateBuyerHome**](BuyerApi.md#updatebuyerhome) | **PATCH** /v1/buyer/home | Who may walk in (privacy), the lighting (theme), wallpaper/floor/mood decor and whether visitors see your vault wall values.
 [**updateBuyerHomeBuilder**](BuyerApi.md#updatebuyerhomebuilder) | **PUT** /v1/buyer/home/builders | Set your co-builders (friends only, at most 4).
 [**updateBuyerHomeLayout**](BuyerApi.md#updatebuyerhomelayout) | **PUT** /v1/buyer/home/layout | Arrange your home: the whole layout, checked against what you own.
+[**updateBuyerHomePetActive**](BuyerApi.md#updatebuyerhomepetactive) | **PUT** /v1/buyer/home/pets/active | Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.
 [**updateBuyerHunt**](BuyerApi.md#updatebuyerhunt) | **PATCH** /v1/buyer/hunts/{id} | Pause, resume or stop a hunt.
 [**updateBuyerPaymentMethodDefault**](BuyerApi.md#updatebuyerpaymentmethoddefault) | **PUT** /v1/buyer/payment-methods/{id}/default | Make one of your saved cards the default.
 [**updateBuyerPurchaseStory**](BuyerApi.md#updatebuyerpurchasestory) | **PUT** /v1/buyer/purchases/{id}/story | Write your owner story (280 characters); it travels with the item if you resell it.
@@ -529,7 +536,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerBoard**
-> CreateBuyerBoardResponse createBuyerBoard()
+> CreateBuyerBoardResponse createBuyerBoard(createBuyerBoardRequest)
 
 Create an outfit board.
 
@@ -544,9 +551,10 @@ import 'package:crossly_buyer/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = BuyerApi();
+final createBuyerBoardRequest = CreateBuyerBoardRequest(); // CreateBuyerBoardRequest | 
 
 try {
-    final result = api_instance.createBuyerBoard();
+    final result = api_instance.createBuyerBoard(createBuyerBoardRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->createBuyerBoard: $e\n');
@@ -554,7 +562,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerBoardRequest** | **CreateBuyerBoardRequest**|  | 
 
 ### Return type
 
@@ -566,13 +577,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerBoardItem**
-> BuyerResponse createBuyerBoardItem(id)
+> BuyerResponse createBuyerBoardItem(id, createBuyerBoardItemRequest)
 
 Add a listing (by slug) to a board, at the next free spot.
 
@@ -588,9 +599,10 @@ import 'package:crossly_buyer/api.dart';
 
 final api_instance = BuyerApi();
 final id = id_example; // String | 
+final createBuyerBoardItemRequest = CreateBuyerBoardItemRequest(); // CreateBuyerBoardItemRequest | 
 
 try {
-    final result = api_instance.createBuyerBoardItem(id);
+    final result = api_instance.createBuyerBoardItem(id, createBuyerBoardItemRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->createBuyerBoardItem: $e\n');
@@ -602,6 +614,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createBuyerBoardItemRequest** | **CreateBuyerBoardItemRequest**|  | 
 
 ### Return type
 
@@ -613,7 +626,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -811,7 +824,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerCartOptimizer**
-> CreateBuyerCartOptimizerResponse createBuyerCartOptimizer()
+> CreateBuyerCartOptimizerResponse createBuyerCartOptimizer(createBuyerCartOptimizerRequest)
 
 Cart optimizer: send a shopping list (one item per line, \"2 Charizard Base Set\") and get the cheapest delivered basket across sellers — one pick per line, items + each seller’s shipping with free-shipping thresholds applied. fewestPackages prefers fewer sellers. Nothing is added to the cart.
 
@@ -826,9 +839,10 @@ import 'package:crossly_buyer/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = BuyerApi();
+final createBuyerCartOptimizerRequest = CreateBuyerCartOptimizerRequest(); // CreateBuyerCartOptimizerRequest | 
 
 try {
-    final result = api_instance.createBuyerCartOptimizer();
+    final result = api_instance.createBuyerCartOptimizer(createBuyerCartOptimizerRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->createBuyerCartOptimizer: $e\n');
@@ -836,7 +850,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerCartOptimizerRequest** | **CreateBuyerCartOptimizerRequest**|  | 
 
 ### Return type
 
@@ -848,13 +865,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerCartQuote**
-> CreateBuyerCartQuoteResponse createBuyerCartQuote()
+> CreateBuyerCartQuoteResponse createBuyerCartQuote(createBuyerCartQuoteRequest)
 
 Price the cart, delivered — item, shipping, tax, total.
 
@@ -871,9 +888,10 @@ import 'package:crossly_buyer/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = BuyerApi();
+final createBuyerCartQuoteRequest = CreateBuyerCartQuoteRequest(); // CreateBuyerCartQuoteRequest | 
 
 try {
-    final result = api_instance.createBuyerCartQuote();
+    final result = api_instance.createBuyerCartQuote(createBuyerCartQuoteRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->createBuyerCartQuote: $e\n');
@@ -881,7 +899,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerCartQuoteRequest** | **CreateBuyerCartQuoteRequest**|  | [optional] 
 
 ### Return type
 
@@ -893,7 +914,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1197,7 +1218,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerCatalogListingRental**
-> CreateBuyerCatalogListingRentalResponse createBuyerCatalogListingRental(slug)
+> CreateBuyerCatalogListingRentalResponse createBuyerCatalogListingRental(slug, createBuyerCatalogListingRentalRequest)
 
 Book a rental. Returns a Stripe PaymentIntent client secret for rent + shipping both ways + deposit; the dates are held 30 minutes for payment. Crossly buys both labels; the deposit comes back after the item does.
 
@@ -1213,9 +1234,10 @@ import 'package:crossly_buyer/api.dart';
 
 final api_instance = BuyerApi();
 final slug = slug_example; // String | 
+final createBuyerCatalogListingRentalRequest = CreateBuyerCatalogListingRentalRequest(); // CreateBuyerCatalogListingRentalRequest | 
 
 try {
-    final result = api_instance.createBuyerCatalogListingRental(slug);
+    final result = api_instance.createBuyerCatalogListingRental(slug, createBuyerCatalogListingRentalRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->createBuyerCatalogListingRental: $e\n');
@@ -1227,6 +1249,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  | 
+ **createBuyerCatalogListingRentalRequest** | **CreateBuyerCatalogListingRentalRequest**|  | 
 
 ### Return type
 
@@ -1238,13 +1261,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerCatalogListingRentalQuote**
-> CreateBuyerCatalogListingRentalQuoteResponse createBuyerCatalogListingRentalQuote(slug)
+> CreateBuyerCatalogListingRentalQuoteResponse createBuyerCatalogListingRentalQuote(slug, createBuyerCatalogListingRentalRequest)
 
 Price a rental: rent (the cheaper of by-the-day and by-the-week), both shipping legs once a ship-to is given, and the deposit. `problem` says why the dates can’t be booked.
 
@@ -1260,9 +1283,10 @@ import 'package:crossly_buyer/api.dart';
 
 final api_instance = BuyerApi();
 final slug = slug_example; // String | 
+final createBuyerCatalogListingRentalRequest = CreateBuyerCatalogListingRentalRequest(); // CreateBuyerCatalogListingRentalRequest | 
 
 try {
-    final result = api_instance.createBuyerCatalogListingRentalQuote(slug);
+    final result = api_instance.createBuyerCatalogListingRentalQuote(slug, createBuyerCatalogListingRentalRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->createBuyerCatalogListingRentalQuote: $e\n');
@@ -1274,6 +1298,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  | 
+ **createBuyerCatalogListingRentalRequest** | **CreateBuyerCatalogListingRentalRequest**|  | 
 
 ### Return type
 
@@ -1285,13 +1310,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerCatalogListingVideoRequest**
-> CreateBuyerCatalogListingVideoRequestResponse createBuyerCatalogListingVideoRequest(slug)
+> CreateBuyerCatalogListingVideoRequestResponse createBuyerCatalogListingVideoRequest(slug, createBuyerCatalogListingVideoRequestRequest)
 
 Ask the seller for a video of an item (one open request per item). The seller is notified; their answer appears on the listing for every buyer.
 
@@ -1307,9 +1332,10 @@ import 'package:crossly_buyer/api.dart';
 
 final api_instance = BuyerApi();
 final slug = slug_example; // String | 
+final createBuyerCatalogListingVideoRequestRequest = CreateBuyerCatalogListingVideoRequestRequest(); // CreateBuyerCatalogListingVideoRequestRequest | 
 
 try {
-    final result = api_instance.createBuyerCatalogListingVideoRequest(slug);
+    final result = api_instance.createBuyerCatalogListingVideoRequest(slug, createBuyerCatalogListingVideoRequestRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->createBuyerCatalogListingVideoRequest: $e\n');
@@ -1321,6 +1347,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  | 
+ **createBuyerCatalogListingVideoRequestRequest** | **CreateBuyerCatalogListingVideoRequestRequest**|  | [optional] 
 
 ### Return type
 
@@ -1332,7 +1359,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1608,7 +1635,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerEventRsvp**
-> CreateBuyerEventRsvpResponse createBuyerEventRsvp(slug)
+> CreateBuyerEventRsvpResponse createBuyerEventRsvp(slug, createBuyerEventRsvpRequest)
 
 RSVP to an event: going (counts against its capacity) or interested.
 
@@ -1624,9 +1651,10 @@ import 'package:crossly_buyer/api.dart';
 
 final api_instance = BuyerApi();
 final slug = slug_example; // String | 
+final createBuyerEventRsvpRequest = CreateBuyerEventRsvpRequest(); // CreateBuyerEventRsvpRequest | 
 
 try {
-    final result = api_instance.createBuyerEventRsvp(slug);
+    final result = api_instance.createBuyerEventRsvp(slug, createBuyerEventRsvpRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->createBuyerEventRsvp: $e\n');
@@ -1638,6 +1666,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  | 
+ **createBuyerEventRsvpRequest** | **CreateBuyerEventRsvpRequest**|  | [optional] 
 
 ### Return type
 
@@ -1649,7 +1678,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2123,7 +2152,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerLayawayPay**
-> BuyerLayawayResponse createBuyerLayawayPay(id)
+> BuyerLayawayResponse createBuyerLayawayPay(id, createBuyerLayawayPayRequest)
 
 Pay some (at least $1) or all of what is left now, on the saved card. Paid in full, it ships.
 
@@ -2139,9 +2168,10 @@ import 'package:crossly_buyer/api.dart';
 
 final api_instance = BuyerApi();
 final id = id_example; // String | 
+final createBuyerLayawayPayRequest = CreateBuyerLayawayPayRequest(); // CreateBuyerLayawayPayRequest | 
 
 try {
-    final result = api_instance.createBuyerLayawayPay(id);
+    final result = api_instance.createBuyerLayawayPay(id, createBuyerLayawayPayRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->createBuyerLayawayPay: $e\n');
@@ -2153,6 +2183,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createBuyerLayawayPayRequest** | **CreateBuyerLayawayPayRequest**|  | [optional] 
 
 ### Return type
 
@@ -2164,7 +2195,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2311,7 +2342,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerListingTryOn**
-> CreateBuyerListingTryOnResponse createBuyerListingTryOn(slug)
+> CreateBuyerListingTryOnResponse createBuyerListingTryOn(slug, createBuyerListingTryOnRequest)
 
 Render an AI try-on of this listing on the buyer’s own photo (base64 `photo`, or `reuseLastPhoto`). `confirmSelfAdult` must be true: the photo is of the buyer and they are 18+. Wearables only; capped per day; 503 naming TRYON_API_KEY when no image model is configured.
 
@@ -2327,9 +2358,10 @@ import 'package:crossly_buyer/api.dart';
 
 final api_instance = BuyerApi();
 final slug = slug_example; // String | 
+final createBuyerListingTryOnRequest = CreateBuyerListingTryOnRequest(); // CreateBuyerListingTryOnRequest | 
 
 try {
-    final result = api_instance.createBuyerListingTryOn(slug);
+    final result = api_instance.createBuyerListingTryOn(slug, createBuyerListingTryOnRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->createBuyerListingTryOn: $e\n');
@@ -2341,10 +2373,60 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  | 
+ **createBuyerListingTryOnRequest** | **CreateBuyerListingTryOnRequest**|  | 
 
 ### Return type
 
 **CreateBuyerListingTryOnResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createBuyerLoyaltyRewardRedeem**
+> CreateBuyerLoyaltyRewardRedeemResponse createBuyerLoyaltyRewardRedeem(clubId, rewardId)
+
+Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.
+
+### Example
+```dart
+import 'package:crossly_buyer/api.dart';
+// TODO Configure HTTP Bearer authorization: BuyerOAuth
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = BuyerApi();
+final clubId = clubId_example; // String | 
+final rewardId = rewardId_example; // String | 
+
+try {
+    final result = api_instance.createBuyerLoyaltyRewardRedeem(clubId, rewardId);
+    print(result);
+} catch (e) {
+    print('Exception when calling BuyerApi->createBuyerLoyaltyRewardRedeem: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **clubId** | **String**|  | 
+ **rewardId** | **String**|  | 
+
+### Return type
+
+**CreateBuyerLoyaltyRewardRedeemResponse**
 
 ### Authorization
 
@@ -2740,7 +2822,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerPackFairnessRotate**
-> GetBuyerPackFairnessResponse createBuyerPackFairnessRotate()
+> GetBuyerPackFairnessResponse createBuyerPackFairnessRotate(createBuyerPackFairnessRotateRequest)
 
 Reveal your current server seed and start a new one (optionally with your own client seed). Refused while an opening is awaiting payment.
 
@@ -2755,9 +2837,10 @@ import 'package:crossly_buyer/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = BuyerApi();
+final createBuyerPackFairnessRotateRequest = CreateBuyerPackFairnessRotateRequest(); // CreateBuyerPackFairnessRotateRequest | 
 
 try {
-    final result = api_instance.createBuyerPackFairnessRotate();
+    final result = api_instance.createBuyerPackFairnessRotate(createBuyerPackFairnessRotateRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->createBuyerPackFairnessRotate: $e\n');
@@ -2765,7 +2848,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerPackFairnessRotateRequest** | **CreateBuyerPackFairnessRotateRequest**|  | [optional] 
 
 ### Return type
 
@@ -2777,13 +2863,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerPackOpen**
-> CreateBuyerPackOpenResponse createBuyerPackOpen(slug)
+> CreateBuyerPackOpenResponse createBuyerPackOpen(slug, createBuyerPackOpenRequest)
 
 Open a pack. SPENDS MONEY: charges the pack price to your saved card, then pulls one real item by the published odds (provably fair: see /buyer/packs/fairness) into your Crossly vault. confirmAdult must be true. Checked against this key’s spending controls; send an Idempotency-Key.
 
@@ -2799,9 +2885,10 @@ import 'package:crossly_buyer/api.dart';
 
 final api_instance = BuyerApi();
 final slug = slug_example; // String | 
+final createBuyerPackOpenRequest = CreateBuyerPackOpenRequest(); // CreateBuyerPackOpenRequest | 
 
 try {
-    final result = api_instance.createBuyerPackOpen(slug);
+    final result = api_instance.createBuyerPackOpen(slug, createBuyerPackOpenRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->createBuyerPackOpen: $e\n');
@@ -2813,6 +2900,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  | 
+ **createBuyerPackOpenRequest** | **CreateBuyerPackOpenRequest**|  | 
 
 ### Return type
 
@@ -2824,7 +2912,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2877,7 +2965,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerPassportClaim**
-> GetBuyerPassportResponse createBuyerPassportClaim(code)
+> GetBuyerPassportResponse createBuyerPassportClaim(code, createBuyerPassportClaimRequest)
 
 Claim a passport as the item’s current owner — the buyer of its latest Crossly sale, or (after a sale on another marketplace) with the transfer code from the card in the box — shown as “in its owner’s hands” until it sells again.
 
@@ -2893,9 +2981,10 @@ import 'package:crossly_buyer/api.dart';
 
 final api_instance = BuyerApi();
 final code = code_example; // String | 
+final createBuyerPassportClaimRequest = CreateBuyerPassportClaimRequest(); // CreateBuyerPassportClaimRequest | 
 
 try {
-    final result = api_instance.createBuyerPassportClaim(code);
+    final result = api_instance.createBuyerPassportClaim(code, createBuyerPassportClaimRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->createBuyerPassportClaim: $e\n');
@@ -2907,6 +2996,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **code** | **String**|  | 
+ **createBuyerPassportClaimRequest** | **CreateBuyerPassportClaimRequest**|  | [optional] 
 
 ### Return type
 
@@ -2918,7 +3008,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2971,7 +3061,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerPurchaseFit**
-> BuyerResponse createBuyerPurchaseFit(id)
+> BuyerResponse createBuyerPurchaseFit(id, createBuyerPurchaseFitRequest)
 
 Say how a delivered purchase fit: true_to_size, small or large. It teaches your size memory and, pooled with other buyers, how the brand runs.
 
@@ -2987,9 +3077,10 @@ import 'package:crossly_buyer/api.dart';
 
 final api_instance = BuyerApi();
 final id = id_example; // String | 
+final createBuyerPurchaseFitRequest = CreateBuyerPurchaseFitRequest(); // CreateBuyerPurchaseFitRequest | 
 
 try {
-    final result = api_instance.createBuyerPurchaseFit(id);
+    final result = api_instance.createBuyerPurchaseFit(id, createBuyerPurchaseFitRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->createBuyerPurchaseFit: $e\n');
@@ -3001,6 +3092,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createBuyerPurchaseFitRequest** | **CreateBuyerPurchaseFitRequest**|  | 
 
 ### Return type
 
@@ -3012,7 +3104,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3065,7 +3157,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerRegistry**
-> CreateBuyerRegistryResponse createBuyerRegistry()
+> CreateBuyerRegistryResponse createBuyerRegistry(createBuyerRegistryRequest)
 
 Start a gift registry (wedding, baby, birthday, housewarming, graduation, other). Items are added like any wishlist item; set shipAddressId to one of your saved addresses so guests can buy — they never see it.
 
@@ -3080,9 +3172,10 @@ import 'package:crossly_buyer/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = BuyerApi();
+final createBuyerRegistryRequest = CreateBuyerRegistryRequest(); // CreateBuyerRegistryRequest | 
 
 try {
-    final result = api_instance.createBuyerRegistry();
+    final result = api_instance.createBuyerRegistry(createBuyerRegistryRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->createBuyerRegistry: $e\n');
@@ -3090,7 +3183,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerRegistryRequest** | **CreateBuyerRegistryRequest**|  | [optional] 
 
 ### Return type
 
@@ -3102,13 +3198,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerRegistryGiftThanked**
-> CreateBuyerRegistryGiftThankedResponse createBuyerRegistryGiftThanked(id, giftId)
+> CreateBuyerRegistryGiftThankedResponse createBuyerRegistryGiftThanked(id, giftId, createBuyerRegistryGiftThankedRequest)
 
 Tick a gift as thanked (or untick it).
 
@@ -3125,9 +3221,10 @@ import 'package:crossly_buyer/api.dart';
 final api_instance = BuyerApi();
 final id = id_example; // String | 
 final giftId = giftId_example; // String | 
+final createBuyerRegistryGiftThankedRequest = CreateBuyerRegistryGiftThankedRequest(); // CreateBuyerRegistryGiftThankedRequest | 
 
 try {
-    final result = api_instance.createBuyerRegistryGiftThanked(id, giftId);
+    final result = api_instance.createBuyerRegistryGiftThanked(id, giftId, createBuyerRegistryGiftThankedRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->createBuyerRegistryGiftThanked: $e\n');
@@ -3140,6 +3237,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
  **giftId** | **String**|  | 
+ **createBuyerRegistryGiftThankedRequest** | **CreateBuyerRegistryGiftThankedRequest**|  | 
 
 ### Return type
 
@@ -3151,13 +3249,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerRentalArrivalPhoto**
-> BuyerRentalResponse createBuyerRentalArrivalPhoto(id)
+> BuyerRentalResponse createBuyerRentalArrivalPhoto(id, createBuyerRentalArrivalPhotoRequest)
 
 Photograph a rental on arrival (URLs you uploaded): your side of the condition record.
 
@@ -3173,9 +3271,10 @@ import 'package:crossly_buyer/api.dart';
 
 final api_instance = BuyerApi();
 final id = id_example; // String | 
+final createBuyerRentalArrivalPhotoRequest = CreateBuyerRentalArrivalPhotoRequest(); // CreateBuyerRentalArrivalPhotoRequest | 
 
 try {
-    final result = api_instance.createBuyerRentalArrivalPhoto(id);
+    final result = api_instance.createBuyerRentalArrivalPhoto(id, createBuyerRentalArrivalPhotoRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->createBuyerRentalArrivalPhoto: $e\n');
@@ -3187,6 +3286,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createBuyerRentalArrivalPhotoRequest** | **CreateBuyerRentalArrivalPhotoRequest**|  | 
 
 ### Return type
 
@@ -3198,7 +3298,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3298,7 +3398,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerRentalClaimResponse**
-> BuyerResponse createBuyerRentalClaimResponse(id)
+> BuyerResponse createBuyerRentalClaimResponse(id, createBuyerRentalClaimResponseRequest)
 
 Answer a deposit claim: accept (the claim is paid, the rest refunded) or dispute (Crossly decides).
 
@@ -3314,9 +3414,10 @@ import 'package:crossly_buyer/api.dart';
 
 final api_instance = BuyerApi();
 final id = id_example; // String | 
+final createBuyerRentalClaimResponseRequest = CreateBuyerRentalClaimResponseRequest(); // CreateBuyerRentalClaimResponseRequest | 
 
 try {
-    final result = api_instance.createBuyerRentalClaimResponse(id);
+    final result = api_instance.createBuyerRentalClaimResponse(id, createBuyerRentalClaimResponseRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->createBuyerRentalClaimResponse: $e\n');
@@ -3328,6 +3429,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createBuyerRentalClaimResponseRequest** | **CreateBuyerRentalClaimResponseRequest**|  | 
 
 ### Return type
 
@@ -3339,7 +3441,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3392,7 +3494,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerRentalExtension**
-> CreateBuyerRentalExtensionResponse createBuyerRentalExtension(id)
+> CreateBuyerRentalExtensionResponse createBuyerRentalExtension(id, createBuyerRentalExtensionRequest)
 
 Ask for more days. Auto-approved extensions return a clientSecret to pay with Stripe.
 
@@ -3408,9 +3510,10 @@ import 'package:crossly_buyer/api.dart';
 
 final api_instance = BuyerApi();
 final id = id_example; // String | 
+final createBuyerRentalExtensionRequest = CreateBuyerRentalExtensionRequest(); // CreateBuyerRentalExtensionRequest | 
 
 try {
-    final result = api_instance.createBuyerRentalExtension(id);
+    final result = api_instance.createBuyerRentalExtension(id, createBuyerRentalExtensionRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->createBuyerRentalExtension: $e\n');
@@ -3422,6 +3525,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createBuyerRentalExtensionRequest** | **CreateBuyerRentalExtensionRequest**|  | 
 
 ### Return type
 
@@ -3433,7 +3537,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -3531,7 +3635,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerRentalReturnShipped**
-> BuyerRentalResponse createBuyerRentalReturnShipped(id)
+> BuyerRentalResponse createBuyerRentalReturnShipped(id, createBuyerRentalReturnShippedRequest)
 
 Say you sent your rental back (optionally with photos).
 
@@ -3547,9 +3651,10 @@ import 'package:crossly_buyer/api.dart';
 
 final api_instance = BuyerApi();
 final id = id_example; // String | 
+final createBuyerRentalReturnShippedRequest = CreateBuyerRentalReturnShippedRequest(); // CreateBuyerRentalReturnShippedRequest | 
 
 try {
-    final result = api_instance.createBuyerRentalReturnShipped(id);
+    final result = api_instance.createBuyerRentalReturnShipped(id, createBuyerRentalReturnShippedRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->createBuyerRentalReturnShipped: $e\n');
@@ -3561,6 +3666,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createBuyerRentalReturnShippedRequest** | **CreateBuyerRentalReturnShippedRequest**|  | [optional] 
 
 ### Return type
 
@@ -3572,7 +3678,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -4244,7 +4350,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerVaultList**
-> CreateBuyerVaultListResponse createBuyerVaultList(id)
+> CreateBuyerVaultListResponse createBuyerVaultList(id, createBuyerVaultListRequest)
 
 Sell a vault item on the market at your price. It is already authenticated, so when it sells nothing ships in: the buyer keeps it vaulted or it ships straight to them.
 
@@ -4260,9 +4366,10 @@ import 'package:crossly_buyer/api.dart';
 
 final api_instance = BuyerApi();
 final id = id_example; // String | 
+final createBuyerVaultListRequest = CreateBuyerVaultListRequest(); // CreateBuyerVaultListRequest | 
 
 try {
-    final result = api_instance.createBuyerVaultList(id);
+    final result = api_instance.createBuyerVaultList(id, createBuyerVaultListRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->createBuyerVaultList: $e\n');
@@ -4274,6 +4381,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createBuyerVaultListRequest** | **CreateBuyerVaultListRequest**|  | 
 
 ### Return type
 
@@ -4285,7 +4393,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -4338,7 +4446,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBuyerVaultWithdraw**
-> CreateBuyerVaultWithdrawResponse createBuyerVaultWithdraw(id)
+> CreateBuyerVaultWithdrawResponse createBuyerVaultWithdraw(id, createBuyerVaultWithdrawRequest)
 
 Ship a vault item home, standard or expedited. The shipping, any storage it owes and the early-withdrawal fee (within 90 days of arriving) are charged to your saved card now, all checked against this key’s spending controls; send an Idempotency-Key.
 
@@ -4354,9 +4462,10 @@ import 'package:crossly_buyer/api.dart';
 
 final api_instance = BuyerApi();
 final id = id_example; // String | 
+final createBuyerVaultWithdrawRequest = CreateBuyerVaultWithdrawRequest(); // CreateBuyerVaultWithdrawRequest | 
 
 try {
-    final result = api_instance.createBuyerVaultWithdraw(id);
+    final result = api_instance.createBuyerVaultWithdraw(id, createBuyerVaultWithdrawRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->createBuyerVaultWithdraw: $e\n');
@@ -4368,6 +4477,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createBuyerVaultWithdrawRequest** | **CreateBuyerVaultWithdrawRequest**|  | [optional] 
 
 ### Return type
 
@@ -4379,7 +4489,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -6596,7 +6706,7 @@ Name | Type | Description  | Notes
 # **getBuyerCatalogListingRental**
 > GetBuyerCatalogListingRentalResponse getBuyerCatalogListingRental(slug)
 
-Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.
+Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and `policy`: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.
 
 ### Example
 ```dart
@@ -7053,6 +7163,53 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **getBuyerGroupBuyShareLink**
+> GetBuyerGroupBuyShareLinkResponse getBuyerGroupBuyShareLink(id)
+
+Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.
+
+### Example
+```dart
+import 'package:crossly_buyer/api.dart';
+// TODO Configure HTTP Bearer authorization: BuyerOAuth
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = BuyerApi();
+final id = id_example; // String | 
+
+try {
+    final result = api_instance.getBuyerGroupBuyShareLink(id);
+    print(result);
+} catch (e) {
+    print('Exception when calling BuyerApi->getBuyerGroupBuyShareLink: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**GetBuyerGroupBuyShareLinkResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **getBuyerHome**
 > BuyerHomeResponse getBuyerHome()
 
@@ -7084,6 +7241,49 @@ This endpoint does not need any parameter.
 ### Return type
 
 **BuyerHomeResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getBuyerHomePet**
+> GetBuyerHomePetResponse getBuyerHomePet()
+
+Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.
+
+### Example
+```dart
+import 'package:crossly_buyer/api.dart';
+// TODO Configure HTTP Bearer authorization: BuyerOAuth
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = BuyerApi();
+
+try {
+    final result = api_instance.getBuyerHomePet();
+    print(result);
+} catch (e) {
+    print('Exception when calling BuyerApi->getBuyerHomePet: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetBuyerHomePetResponse**
 
 ### Authorization
 
@@ -7746,8 +7946,55 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **getBuyerLoyaltyReward**
+> GetBuyerLoyaltyRewardResponse getBuyerLoyaltyReward(clubId)
+
+A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.
+
+### Example
+```dart
+import 'package:crossly_buyer/api.dart';
+// TODO Configure HTTP Bearer authorization: BuyerOAuth
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = BuyerApi();
+final clubId = clubId_example; // String | 
+
+try {
+    final result = api_instance.getBuyerLoyaltyReward(clubId);
+    print(result);
+} catch (e) {
+    print('Exception when calling BuyerApi->getBuyerLoyaltyReward: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **clubId** | **String**|  | 
+
+### Return type
+
+**GetBuyerLoyaltyRewardResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **getBuyerMarketPurchaseOption**
-> GetBuyerMarketPurchaseOptionResponse getBuyerMarketPurchaseOption()
+> GetBuyerMarketPurchaseOptionResponse getBuyerMarketPurchaseOption(variantId, condition)
 
 Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
 
@@ -7762,9 +8009,11 @@ import 'package:crossly_buyer/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = BuyerApi();
+final variantId = variantId_example; // String | 
+final condition = condition_example; // String | 
 
 try {
-    final result = api_instance.getBuyerMarketPurchaseOption();
+    final result = api_instance.getBuyerMarketPurchaseOption(variantId, condition);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->getBuyerMarketPurchaseOption: $e\n');
@@ -7772,7 +8021,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **variantId** | **String**|  | 
+ **condition** | **String**|  | [optional] 
 
 ### Return type
 
@@ -8074,7 +8327,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getBuyerPassport**
-> GetBuyerPassportResponse getBuyerPassport(code)
+> GetBuyerPassportResponse getBuyerPassport(code, uid)
 
 What a product passport tag opens: the item, the verify verdict (registered, tag bound, tag matches with ?uid=, authenticated, graded, in its owner’s hands), how many owners and since when — never who or for how much.
 
@@ -8090,9 +8343,10 @@ import 'package:crossly_buyer/api.dart';
 
 final api_instance = BuyerApi();
 final code = code_example; // String | 
+final uid = uid_example; // String | 
 
 try {
-    final result = api_instance.getBuyerPassport(code);
+    final result = api_instance.getBuyerPassport(code, uid);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->getBuyerPassport: $e\n');
@@ -8104,6 +8358,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **code** | **String**|  | 
+ **uid** | **String**|  | [optional] 
 
 ### Return type
 
@@ -11252,7 +11507,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listBuyerHotspots**
-> ListBuyerHotspotsResponse listBuyerHotspots()
+> ListBuyerHotspotsResponse listBuyerHotspots(targetType, targetId)
 
 Shop-the-look tags on a story or lookbook photo: each tagged listing and where it sits on the image (x, y as fractions).
 
@@ -11267,9 +11522,11 @@ import 'package:crossly_buyer/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = BuyerApi();
+final targetType = targetType_example; // String | 
+final targetId = targetId_example; // String | 
 
 try {
-    final result = api_instance.listBuyerHotspots();
+    final result = api_instance.listBuyerHotspots(targetType, targetId);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->listBuyerHotspots: $e\n');
@@ -11277,7 +11534,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **targetType** | **String**|  | 
+ **targetId** | **String**|  | 
 
 ### Return type
 
@@ -11638,6 +11899,53 @@ This endpoint does not need any parameter.
 ### Return type
 
 **ListBuyerLoyaltyResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listBuyerLoyaltyPoints**
+> ListBuyerLoyaltyPointsResponse listBuyerLoyaltyPoints(clubId)
+
+Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.
+
+### Example
+```dart
+import 'package:crossly_buyer/api.dart';
+// TODO Configure HTTP Bearer authorization: BuyerOAuth
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = BuyerApi();
+final clubId = clubId_example; // String | 
+
+try {
+    final result = api_instance.listBuyerLoyaltyPoints(clubId);
+    print(result);
+} catch (e) {
+    print('Exception when calling BuyerApi->listBuyerLoyaltyPoints: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **clubId** | **String**|  | 
+
+### Return type
+
+**ListBuyerLoyaltyPointsResponse**
 
 ### Authorization
 
@@ -12232,7 +12540,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listBuyerRegistrySearch**
-> ListBuyerRegistrySearchResponse listBuyerRegistrySearch()
+> ListBuyerRegistrySearchResponse listBuyerRegistrySearch(q)
 
 Find a registry by its name or the registrant’s name. Current and recent registries only.
 
@@ -12247,9 +12555,10 @@ import 'package:crossly_buyer/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = BuyerApi();
+final q = q_example; // String | 
 
 try {
-    final result = api_instance.listBuyerRegistrySearch();
+    final result = api_instance.listBuyerRegistrySearch(q);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->listBuyerRegistrySearch: $e\n');
@@ -12257,7 +12566,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **String**|  | [optional] 
 
 ### Return type
 
@@ -12446,8 +12758,51 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **listBuyerStoreCredit**
+> ListBuyerStoreCreditResponse listBuyerStoreCredit()
+
+Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
+
+### Example
+```dart
+import 'package:crossly_buyer/api.dart';
+// TODO Configure HTTP Bearer authorization: BuyerOAuth
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = BuyerApi();
+
+try {
+    final result = api_instance.listBuyerStoreCredit();
+    print(result);
+} catch (e) {
+    print('Exception when calling BuyerApi->listBuyerStoreCredit: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListBuyerStoreCreditResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **listBuyerStoreListings**
-> ListBuyerStoreListingsResponse listBuyerStoreListings(slug)
+> ListBuyerStoreListingsResponse listBuyerStoreListings(slug, tag, category, sub, q, sort, f, limit, offset)
 
 A store's live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
 
@@ -12463,9 +12818,17 @@ import 'package:crossly_buyer/api.dart';
 
 final api_instance = BuyerApi();
 final slug = slug_example; // String | 
+final tag = tag_example; // String | 
+final category = category_example; // String | 
+final sub = sub_example; // String | 
+final q = q_example; // String | 
+final sort = sort_example; // String | 
+final f = f_example; // String | 
+final limit = 8.14; // num | 
+final offset = 8.14; // num | 
 
 try {
-    final result = api_instance.listBuyerStoreListings(slug);
+    final result = api_instance.listBuyerStoreListings(slug, tag, category, sub, q, sort, f, limit, offset);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->listBuyerStoreListings: $e\n');
@@ -12477,6 +12840,14 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  | 
+ **tag** | **String**|  | [optional] 
+ **category** | **String**|  | [optional] 
+ **sub** | **String**|  | [optional] 
+ **q** | **String**|  | [optional] 
+ **sort** | **String**|  | [optional] 
+ **f** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
+ **offset** | **num**|  | [optional] 
 
 ### Return type
 
@@ -13966,7 +14337,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateBuyerBoard**
-> BuyerResponse updateBuyerBoard(id)
+> BuyerResponse updateBuyerBoard(id, updateBuyerBoardRequest)
 
 Rename a board, change its description, or make it public / private.
 
@@ -13982,9 +14353,10 @@ import 'package:crossly_buyer/api.dart';
 
 final api_instance = BuyerApi();
 final id = id_example; // String | 
+final updateBuyerBoardRequest = UpdateBuyerBoardRequest(); // UpdateBuyerBoardRequest | 
 
 try {
-    final result = api_instance.updateBuyerBoard(id);
+    final result = api_instance.updateBuyerBoard(id, updateBuyerBoardRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->updateBuyerBoard: $e\n');
@@ -13996,6 +14368,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateBuyerBoardRequest** | **UpdateBuyerBoardRequest**|  | 
 
 ### Return type
 
@@ -14007,13 +14380,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateBuyerBoardLayout**
-> BuyerBoardResponse updateBuyerBoardLayout(id)
+> BuyerBoardResponse updateBuyerBoardLayout(id, updateBuyerBoardLayoutRequest)
 
 Replace a board’s layout: items by platform listing id or slug, with x, y, w (0–1) and z. At most 40.
 
@@ -14029,9 +14402,10 @@ import 'package:crossly_buyer/api.dart';
 
 final api_instance = BuyerApi();
 final id = id_example; // String | 
+final updateBuyerBoardLayoutRequest = UpdateBuyerBoardLayoutRequest(); // UpdateBuyerBoardLayoutRequest | 
 
 try {
-    final result = api_instance.updateBuyerBoardLayout(id);
+    final result = api_instance.updateBuyerBoardLayout(id, updateBuyerBoardLayoutRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->updateBuyerBoardLayout: $e\n');
@@ -14043,6 +14417,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateBuyerBoardLayoutRequest** | **UpdateBuyerBoardLayoutRequest**|  | 
 
 ### Return type
 
@@ -14054,13 +14429,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateBuyerCollectionSetLeaderboard**
-> UpdateBuyerCollectionSetLeaderboardResponse updateBuyerCollectionSetLeaderboard()
+> UpdateBuyerCollectionSetLeaderboardResponse updateBuyerCollectionSetLeaderboard(updateBuyerCollectionSetLeaderboardRequest)
 
 Show or hide yourself (by your public handle) on set leaderboards.
 
@@ -14075,9 +14450,10 @@ import 'package:crossly_buyer/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = BuyerApi();
+final updateBuyerCollectionSetLeaderboardRequest = UpdateBuyerCollectionSetLeaderboardRequest(); // UpdateBuyerCollectionSetLeaderboardRequest | 
 
 try {
-    final result = api_instance.updateBuyerCollectionSetLeaderboard();
+    final result = api_instance.updateBuyerCollectionSetLeaderboard(updateBuyerCollectionSetLeaderboardRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->updateBuyerCollectionSetLeaderboard: $e\n');
@@ -14085,7 +14461,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBuyerCollectionSetLeaderboardRequest** | **UpdateBuyerCollectionSetLeaderboardRequest**|  | 
 
 ### Return type
 
@@ -14097,7 +14476,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -14340,7 +14719,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateBuyerHome**
-> BuyerHomeResponse updateBuyerHome()
+> BuyerHomeResponse updateBuyerHome(updateBuyerHomeRequest)
 
 Who may walk in (privacy), the lighting (theme), wallpaper/floor/mood decor and whether visitors see your vault wall values.
 
@@ -14355,9 +14734,10 @@ import 'package:crossly_buyer/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = BuyerApi();
+final updateBuyerHomeRequest = UpdateBuyerHomeRequest(); // UpdateBuyerHomeRequest | 
 
 try {
-    final result = api_instance.updateBuyerHome();
+    final result = api_instance.updateBuyerHome(updateBuyerHomeRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->updateBuyerHome: $e\n');
@@ -14365,7 +14745,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBuyerHomeRequest** | **UpdateBuyerHomeRequest**|  | [optional] 
 
 ### Return type
 
@@ -14377,13 +14760,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateBuyerHomeBuilder**
-> ListBuyerHomeBuildersResponse updateBuyerHomeBuilder()
+> ListBuyerHomeBuildersResponse updateBuyerHomeBuilder(updateBuyerHomeBuilderRequest)
 
 Set your co-builders (friends only, at most 4).
 
@@ -14398,9 +14781,10 @@ import 'package:crossly_buyer/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = BuyerApi();
+final updateBuyerHomeBuilderRequest = UpdateBuyerHomeBuilderRequest(); // UpdateBuyerHomeBuilderRequest | 
 
 try {
-    final result = api_instance.updateBuyerHomeBuilder();
+    final result = api_instance.updateBuyerHomeBuilder(updateBuyerHomeBuilderRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->updateBuyerHomeBuilder: $e\n');
@@ -14408,7 +14792,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBuyerHomeBuilderRequest** | **UpdateBuyerHomeBuilderRequest**|  | [optional] 
 
 ### Return type
 
@@ -14420,13 +14807,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateBuyerHomeLayout**
-> BuyerHomeResponse updateBuyerHomeLayout()
+> BuyerHomeResponse updateBuyerHomeLayout(updateBuyerHomeLayoutRequest)
 
 Arrange your home: the whole layout, checked against what you own.
 
@@ -14441,9 +14828,10 @@ import 'package:crossly_buyer/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = BuyerApi();
+final updateBuyerHomeLayoutRequest = UpdateBuyerHomeLayoutRequest(); // UpdateBuyerHomeLayoutRequest | 
 
 try {
-    final result = api_instance.updateBuyerHomeLayout();
+    final result = api_instance.updateBuyerHomeLayout(updateBuyerHomeLayoutRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->updateBuyerHomeLayout: $e\n');
@@ -14451,7 +14839,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBuyerHomeLayoutRequest** | **UpdateBuyerHomeLayoutRequest**|  | [optional] 
 
 ### Return type
 
@@ -14463,7 +14854,54 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateBuyerHomePetActive**
+> UpdateBuyerHomePetActiveResponse updateBuyerHomePetActive(updateBuyerHomePetActiveRequest)
+
+Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.
+
+### Example
+```dart
+import 'package:crossly_buyer/api.dart';
+// TODO Configure HTTP Bearer authorization: BuyerOAuth
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = BuyerApi();
+final updateBuyerHomePetActiveRequest = UpdateBuyerHomePetActiveRequest(); // UpdateBuyerHomePetActiveRequest | 
+
+try {
+    final result = api_instance.updateBuyerHomePetActive(updateBuyerHomePetActiveRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling BuyerApi->updateBuyerHomePetActive: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBuyerHomePetActiveRequest** | **UpdateBuyerHomePetActiveRequest**|  | [optional] 
+
+### Return type
+
+**UpdateBuyerHomePetActiveResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -14612,7 +15050,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateBuyerRegistry**
-> BuyerRegistryResponse updateBuyerRegistry(id)
+> BuyerRegistryResponse updateBuyerRegistry(id, createBuyerRegistryRequest)
 
 Edit a registry: title, kind, date, message, ship-to address.
 
@@ -14628,9 +15066,10 @@ import 'package:crossly_buyer/api.dart';
 
 final api_instance = BuyerApi();
 final id = id_example; // String | 
+final createBuyerRegistryRequest = CreateBuyerRegistryRequest(); // CreateBuyerRegistryRequest | 
 
 try {
-    final result = api_instance.updateBuyerRegistry(id);
+    final result = api_instance.updateBuyerRegistry(id, createBuyerRegistryRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->updateBuyerRegistry: $e\n');
@@ -14642,6 +15081,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createBuyerRegistryRequest** | **CreateBuyerRegistryRequest**|  | [optional] 
 
 ### Return type
 
@@ -14653,13 +15093,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateBuyerRegistryItem**
-> UpdateBuyerRegistryItemResponse updateBuyerRegistryItem(id, platformListingId)
+> UpdateBuyerRegistryItemResponse updateBuyerRegistryItem(id, platformListingId, updateBuyerRegistryItemRequest)
 
 How many of an item you want (1–50).
 
@@ -14676,9 +15116,10 @@ import 'package:crossly_buyer/api.dart';
 final api_instance = BuyerApi();
 final id = id_example; // String | 
 final platformListingId = platformListingId_example; // String | 
+final updateBuyerRegistryItemRequest = UpdateBuyerRegistryItemRequest(); // UpdateBuyerRegistryItemRequest | 
 
 try {
-    final result = api_instance.updateBuyerRegistryItem(id, platformListingId);
+    final result = api_instance.updateBuyerRegistryItem(id, platformListingId, updateBuyerRegistryItemRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->updateBuyerRegistryItem: $e\n');
@@ -14691,6 +15132,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
  **platformListingId** | **String**|  | 
+ **updateBuyerRegistryItemRequest** | **UpdateBuyerRegistryItemRequest**|  | 
 
 ### Return type
 
@@ -14702,7 +15144,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -10,13 +10,14 @@ All URIs are relative to *https://crossly.net/api*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createImport**](ImportsApi.md#createimport) | **POST** /v1/imports | Start a bulk-import job for an existing platform connection.
+[**createImportCompetitor**](ImportsApi.md#createimportcompetitor) | **POST** /v1/imports/competitor | Import a CSV exported from Vendoo, List Perfectly, Crosslist, Nifty or PrimeLister. Each row is will_create / will_merge (SKU on file) / already_in (its marketplace link is already one of your listings) / over_limit / problem; marketplace links become already-listed records, never relists. Pass dryRun to preview.
 [**getImport**](ImportsApi.md#getimport) | **GET** /v1/imports/{id} | Get one import job.
 [**getImportSite**](ImportsApi.md#getimportsite) | **GET** /v1/imports/sites | Which sites (eBay marketplaces) an account's listings are on, with counts — to choose what an import brings in.
 [**listImports**](ImportsApi.md#listimports) | **GET** /v1/imports | List bulk-import jobs.
 
 
 # **createImport**
-> CreateImportResponse createImport()
+> CreateImportResponse createImport(createImportRequest)
 
 Start a bulk-import job for an existing platform connection.
 
@@ -31,9 +32,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = ImportsApi();
+final createImportRequest = CreateImportRequest(); // CreateImportRequest | 
 
 try {
-    final result = api_instance.createImport();
+    final result = api_instance.createImport(createImportRequest);
     print(result);
 } catch (e) {
     print('Exception when calling ImportsApi->createImport: $e\n');
@@ -41,7 +43,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createImportRequest** | **CreateImportRequest**|  | 
 
 ### Return type
 
@@ -53,7 +58,54 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createImportCompetitor**
+> CreateImportCompetitorResponse createImportCompetitor(createImportCompetitorRequest)
+
+Import a CSV exported from Vendoo, List Perfectly, Crosslist, Nifty or PrimeLister. Each row is will_create / will_merge (SKU on file) / already_in (its marketplace link is already one of your listings) / over_limit / problem; marketplace links become already-listed records, never relists. Pass dryRun to preview.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = ImportsApi();
+final createImportCompetitorRequest = CreateImportCompetitorRequest(); // CreateImportCompetitorRequest | 
+
+try {
+    final result = api_instance.createImportCompetitor(createImportCompetitorRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling ImportsApi->createImportCompetitor: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createImportCompetitorRequest** | **CreateImportCompetitorRequest**|  | 
+
+### Return type
+
+**CreateImportCompetitorResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -316,18 +316,18 @@ class ListDiscountCodesItemStatusEnum {
   String toJson() => value;
 
   static const active = ListDiscountCodesItemStatusEnum._(r'active');
+  static const expired = ListDiscountCodesItemStatusEnum._(r'expired');
   static const paused = ListDiscountCodesItemStatusEnum._(r'paused');
   static const archived = ListDiscountCodesItemStatusEnum._(r'archived');
-  static const expired = ListDiscountCodesItemStatusEnum._(r'expired');
   static const scheduled = ListDiscountCodesItemStatusEnum._(r'scheduled');
   static const exhausted = ListDiscountCodesItemStatusEnum._(r'exhausted');
 
   /// List of all possible values in this [enum][ListDiscountCodesItemStatusEnum].
   static const values = <ListDiscountCodesItemStatusEnum>[
     active,
+    expired,
     paused,
     archived,
-    expired,
     scheduled,
     exhausted,
   ];
@@ -362,9 +362,9 @@ class ListDiscountCodesItemStatusEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'active': return ListDiscountCodesItemStatusEnum.active;
+        case r'expired': return ListDiscountCodesItemStatusEnum.expired;
         case r'paused': return ListDiscountCodesItemStatusEnum.paused;
         case r'archived': return ListDiscountCodesItemStatusEnum.archived;
-        case r'expired': return ListDiscountCodesItemStatusEnum.expired;
         case r'scheduled': return ListDiscountCodesItemStatusEnum.scheduled;
         case r'exhausted': return ListDiscountCodesItemStatusEnum.exhausted;
         default:

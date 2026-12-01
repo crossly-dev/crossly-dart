@@ -13,45 +13,45 @@ part of openapi.api;
 class GetCreatorImportResponseDataResult {
   /// Returns a new [GetCreatorImportResponseDataResult] instance.
   GetCreatorImportResponseDataResult({
+    @required this.ok,
     this.format,
     this.issues = const [],
-    @required this.ok,
     this.preview = const [],
   });
+
+  bool ok;
 
   GetCreatorImportResponseDataResultFormatEnum format;
 
   List<GetCreatorImportResponseDataResultIssues> issues;
 
-  bool ok;
-
   List<GetCreatorImportResponseDataResultPreview> preview;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetCreatorImportResponseDataResult &&
+     other.ok == ok &&
      other.format == format &&
      other.issues == issues &&
-     other.ok == ok &&
      other.preview == preview;
 
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
+    (ok == null ? 0 : ok.hashCode) +
     (format == null ? 0 : format.hashCode) +
     (issues == null ? 0 : issues.hashCode) +
-    (ok == null ? 0 : ok.hashCode) +
     (preview == null ? 0 : preview.hashCode);
 
   @override
-  String toString() => 'GetCreatorImportResponseDataResult[format=$format, issues=$issues, ok=$ok, preview=$preview]';
+  String toString() => 'GetCreatorImportResponseDataResult[ok=$ok, format=$format, issues=$issues, preview=$preview]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
+      json[r'ok'] = ok;
     if (format != null) {
       json[r'format'] = format;
     }
       json[r'issues'] = issues;
-      json[r'ok'] = ok;
       json[r'preview'] = preview;
     return json;
   }
@@ -63,9 +63,9 @@ class GetCreatorImportResponseDataResult {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return GetCreatorImportResponseDataResult(
+        ok: mapValueOfType<bool>(json, r'ok'),
         format: GetCreatorImportResponseDataResultFormatEnum.fromJson(json[r'format']),
         issues: GetCreatorImportResponseDataResultIssues.listFromJson(json[r'issues']),
-        ok: mapValueOfType<bool>(json, r'ok'),
         preview: GetCreatorImportResponseDataResultPreview.listFromJson(json[r'preview']),
       );
     }
@@ -123,6 +123,7 @@ class GetCreatorImportResponseDataResultFormatEnum {
   static const model = GetCreatorImportResponseDataResultFormatEnum._(r'model');
   static const decor = GetCreatorImportResponseDataResultFormatEnum._(r'decor');
   static const interactive = GetCreatorImportResponseDataResultFormatEnum._(r'interactive');
+  static const cardGame = GetCreatorImportResponseDataResultFormatEnum._(r'card_game');
 
   /// List of all possible values in this [enum][GetCreatorImportResponseDataResultFormatEnum].
   static const values = <GetCreatorImportResponseDataResultFormatEnum>[
@@ -131,6 +132,7 @@ class GetCreatorImportResponseDataResultFormatEnum {
     model,
     decor,
     interactive,
+    cardGame,
   ];
 
   static GetCreatorImportResponseDataResultFormatEnum fromJson(dynamic value) =>
@@ -167,6 +169,7 @@ class GetCreatorImportResponseDataResultFormatEnumTypeTransformer {
         case r'model': return GetCreatorImportResponseDataResultFormatEnum.model;
         case r'decor': return GetCreatorImportResponseDataResultFormatEnum.decor;
         case r'interactive': return GetCreatorImportResponseDataResultFormatEnum.interactive;
+        case r'card_game': return GetCreatorImportResponseDataResultFormatEnum.cardGame;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

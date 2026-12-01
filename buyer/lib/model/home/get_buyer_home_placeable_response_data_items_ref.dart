@@ -102,20 +102,20 @@ class GetBuyerHomePlaceableResponseDataItemsRefKindEnum {
 
   String toJson() => value;
 
-  static const inventory = GetBuyerHomePlaceableResponseDataItemsRefKindEnum._(r'inventory');
   static const vault = GetBuyerHomePlaceableResponseDataItemsRefKindEnum._(r'vault');
-  static const portal = GetBuyerHomePlaceableResponseDataItemsRefKindEnum._(r'portal');
   static const token = GetBuyerHomePlaceableResponseDataItemsRefKindEnum._(r'token');
+  static const inventory = GetBuyerHomePlaceableResponseDataItemsRefKindEnum._(r'inventory');
+  static const portal = GetBuyerHomePlaceableResponseDataItemsRefKindEnum._(r'portal');
   static const purchase = GetBuyerHomePlaceableResponseDataItemsRefKindEnum._(r'purchase');
   static const nft = GetBuyerHomePlaceableResponseDataItemsRefKindEnum._(r'nft');
   static const portfolio = GetBuyerHomePlaceableResponseDataItemsRefKindEnum._(r'portfolio');
 
   /// List of all possible values in this [enum][GetBuyerHomePlaceableResponseDataItemsRefKindEnum].
   static const values = <GetBuyerHomePlaceableResponseDataItemsRefKindEnum>[
-    inventory,
     vault,
-    portal,
     token,
+    inventory,
+    portal,
     purchase,
     nft,
     portfolio,
@@ -150,10 +150,10 @@ class GetBuyerHomePlaceableResponseDataItemsRefKindEnumTypeTransformer {
   GetBuyerHomePlaceableResponseDataItemsRefKindEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'inventory': return GetBuyerHomePlaceableResponseDataItemsRefKindEnum.inventory;
         case r'vault': return GetBuyerHomePlaceableResponseDataItemsRefKindEnum.vault;
-        case r'portal': return GetBuyerHomePlaceableResponseDataItemsRefKindEnum.portal;
         case r'token': return GetBuyerHomePlaceableResponseDataItemsRefKindEnum.token;
+        case r'inventory': return GetBuyerHomePlaceableResponseDataItemsRefKindEnum.inventory;
+        case r'portal': return GetBuyerHomePlaceableResponseDataItemsRefKindEnum.portal;
         case r'purchase': return GetBuyerHomePlaceableResponseDataItemsRefKindEnum.purchase;
         case r'nft': return GetBuyerHomePlaceableResponseDataItemsRefKindEnum.nft;
         case r'portfolio': return GetBuyerHomePlaceableResponseDataItemsRefKindEnum.portfolio;

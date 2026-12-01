@@ -149,15 +149,15 @@ class CreateCbxAccrualPurchaseResponseDataSource_Enum {
 
   String toJson() => value;
 
+  static const boost = CreateCbxAccrualPurchaseResponseDataSource_Enum._(r'boost');
   static const tier = CreateCbxAccrualPurchaseResponseDataSource_Enum._(r'tier');
   static const base = CreateCbxAccrualPurchaseResponseDataSource_Enum._(r'base');
-  static const boost = CreateCbxAccrualPurchaseResponseDataSource_Enum._(r'boost');
 
   /// List of all possible values in this [enum][CreateCbxAccrualPurchaseResponseDataSource_Enum].
   static const values = <CreateCbxAccrualPurchaseResponseDataSource_Enum>[
+    boost,
     tier,
     base,
-    boost,
   ];
 
   static CreateCbxAccrualPurchaseResponseDataSource_Enum fromJson(dynamic value) =>
@@ -189,9 +189,9 @@ class CreateCbxAccrualPurchaseResponseDataSource_EnumTypeTransformer {
   CreateCbxAccrualPurchaseResponseDataSource_Enum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'boost': return CreateCbxAccrualPurchaseResponseDataSource_Enum.boost;
         case r'tier': return CreateCbxAccrualPurchaseResponseDataSource_Enum.tier;
         case r'base': return CreateCbxAccrualPurchaseResponseDataSource_Enum.base;
-        case r'boost': return CreateCbxAccrualPurchaseResponseDataSource_Enum.boost;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

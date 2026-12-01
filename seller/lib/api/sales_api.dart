@@ -19,19 +19,28 @@ class SalesApi {
   /// Bulk soft-delete sales rows.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createSaleBulkDeleteWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateSaleBulkDeleteRequest] createSaleBulkDeleteRequest (required):
+  Future<Response> createSaleBulkDeleteWithHttpInfo(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest,) async {
+    // Verify required params are set.
+    if (createSaleBulkDeleteRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSaleBulkDeleteRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/sales/bulk-delete';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createSaleBulkDeleteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -47,8 +56,12 @@ class SalesApi {
   }
 
   /// Bulk soft-delete sales rows.
-  Future<CreateSaleBulkDeleteResponse> createSaleBulkDelete() async {
-    final response = await createSaleBulkDeleteWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateSaleBulkDeleteRequest] createSaleBulkDeleteRequest (required):
+  Future<CreateSaleBulkDeleteResponse> createSaleBulkDelete(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest,) async {
+    final response = await createSaleBulkDeleteWithHttpInfo(createSaleBulkDeleteRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -65,7 +78,15 @@ class SalesApi {
   /// List sales (each unique sale event).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listSalesWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [int] page:
+  ///
+  /// * [int] limit:
+  Future<Response> listSalesWithHttpInfo({ int page, int limit, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/sales';
 
@@ -75,6 +96,13 @@ class SalesApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (page != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -93,8 +121,14 @@ class SalesApi {
   }
 
   /// List sales (each unique sale event).
-  Future<ListSalesResponse> listSales() async {
-    final response = await listSalesWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [int] page:
+  ///
+  /// * [int] limit:
+  Future<ListSalesResponse> listSales({ int page, int limit, }) async {
+    final response = await listSalesWithHttpInfo( page: page, limit: limit, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

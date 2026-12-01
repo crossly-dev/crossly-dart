@@ -30,7 +30,7 @@ class GetInventorySellThroughResponseDataComparison {
 
   String reason;
 
-  GetAnalyticOverviewResponseDataKpisNetSalesDelta delta;
+  GetAnalyticOfferResponseDataKpisOffersDelta delta;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetInventorySellThroughResponseDataComparison &&
@@ -79,7 +79,7 @@ class GetInventorySellThroughResponseDataComparison {
           : num.parse(json[r'pp'].toString()),
         comparable: mapValueOfType<bool>(json, r'comparable'),
         reason: mapValueOfType<String>(json, r'reason'),
-        delta: GetAnalyticOverviewResponseDataKpisNetSalesDelta.fromJson(json[r'delta']),
+        delta: GetAnalyticOfferResponseDataKpisOffersDelta.fromJson(json[r'delta']),
       );
     }
     return null;

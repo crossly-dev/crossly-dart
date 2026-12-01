@@ -118,8 +118,8 @@ class GetVaultMarketGradingOrderResponseOrderTimelineKeyEnum {
 
   String toJson() => value;
 
-  static const grading = GetVaultMarketGradingOrderResponseOrderTimelineKeyEnum._(r'grading');
   static const draft = GetVaultMarketGradingOrderResponseOrderTimelineKeyEnum._(r'draft');
+  static const grading = GetVaultMarketGradingOrderResponseOrderTimelineKeyEnum._(r'grading');
   static const cancelled = GetVaultMarketGradingOrderResponseOrderTimelineKeyEnum._(r'cancelled');
   static const paid = GetVaultMarketGradingOrderResponseOrderTimelineKeyEnum._(r'paid');
   static const received = GetVaultMarketGradingOrderResponseOrderTimelineKeyEnum._(r'received');
@@ -130,8 +130,8 @@ class GetVaultMarketGradingOrderResponseOrderTimelineKeyEnum {
 
   /// List of all possible values in this [enum][GetVaultMarketGradingOrderResponseOrderTimelineKeyEnum].
   static const values = <GetVaultMarketGradingOrderResponseOrderTimelineKeyEnum>[
-    grading,
     draft,
+    grading,
     cancelled,
     paid,
     received,
@@ -170,8 +170,8 @@ class GetVaultMarketGradingOrderResponseOrderTimelineKeyEnumTypeTransformer {
   GetVaultMarketGradingOrderResponseOrderTimelineKeyEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'grading': return GetVaultMarketGradingOrderResponseOrderTimelineKeyEnum.grading;
         case r'draft': return GetVaultMarketGradingOrderResponseOrderTimelineKeyEnum.draft;
+        case r'grading': return GetVaultMarketGradingOrderResponseOrderTimelineKeyEnum.grading;
         case r'cancelled': return GetVaultMarketGradingOrderResponseOrderTimelineKeyEnum.cancelled;
         case r'paid': return GetVaultMarketGradingOrderResponseOrderTimelineKeyEnum.paid;
         case r'received': return GetVaultMarketGradingOrderResponseOrderTimelineKeyEnum.received;

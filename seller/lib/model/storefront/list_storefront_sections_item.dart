@@ -17,11 +17,11 @@ class ListStorefrontSectionsItem {
     @required this.createdAt,
     @required this.updatedAt,
     @required this.userId,
-    @required this.title,
     this.storefrontId,
+    @required this.kind,
+    @required this.title,
     @required this.visible,
     @required this.position,
-    @required this.kind,
     this.listingIds = const [],
   });
 
@@ -33,15 +33,15 @@ class ListStorefrontSectionsItem {
 
   String userId;
 
-  String title;
-
   String storefrontId;
+
+  String kind;
+
+  String title;
 
   bool visible;
 
   num position;
-
-  String kind;
 
   List<String> listingIds;
 
@@ -51,11 +51,11 @@ class ListStorefrontSectionsItem {
      other.createdAt == createdAt &&
      other.updatedAt == updatedAt &&
      other.userId == userId &&
-     other.title == title &&
      other.storefrontId == storefrontId &&
+     other.kind == kind &&
+     other.title == title &&
      other.visible == visible &&
      other.position == position &&
-     other.kind == kind &&
      other.listingIds == listingIds;
 
   @override
@@ -65,15 +65,15 @@ class ListStorefrontSectionsItem {
     (createdAt == null ? 0 : createdAt.hashCode) +
     (updatedAt == null ? 0 : updatedAt.hashCode) +
     (userId == null ? 0 : userId.hashCode) +
-    (title == null ? 0 : title.hashCode) +
     (storefrontId == null ? 0 : storefrontId.hashCode) +
+    (kind == null ? 0 : kind.hashCode) +
+    (title == null ? 0 : title.hashCode) +
     (visible == null ? 0 : visible.hashCode) +
     (position == null ? 0 : position.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
     (listingIds == null ? 0 : listingIds.hashCode);
 
   @override
-  String toString() => 'ListStorefrontSectionsItem[id=$id, createdAt=$createdAt, updatedAt=$updatedAt, userId=$userId, title=$title, storefrontId=$storefrontId, visible=$visible, position=$position, kind=$kind, listingIds=$listingIds]';
+  String toString() => 'ListStorefrontSectionsItem[id=$id, createdAt=$createdAt, updatedAt=$updatedAt, userId=$userId, storefrontId=$storefrontId, kind=$kind, title=$title, visible=$visible, position=$position, listingIds=$listingIds]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -81,13 +81,13 @@ class ListStorefrontSectionsItem {
       json[r'createdAt'] = createdAt.toUtc().toIso8601String();
       json[r'updatedAt'] = updatedAt.toUtc().toIso8601String();
       json[r'userId'] = userId;
-      json[r'title'] = title;
     if (storefrontId != null) {
       json[r'storefrontId'] = storefrontId;
     }
+      json[r'kind'] = kind;
+      json[r'title'] = title;
       json[r'visible'] = visible;
       json[r'position'] = position;
-      json[r'kind'] = kind;
       json[r'listingIds'] = listingIds;
     return json;
   }
@@ -103,13 +103,13 @@ class ListStorefrontSectionsItem {
         createdAt: mapDateTime(json, r'createdAt', ''),
         updatedAt: mapDateTime(json, r'updatedAt', ''),
         userId: mapValueOfType<String>(json, r'userId'),
-        title: mapValueOfType<String>(json, r'title'),
         storefrontId: mapValueOfType<String>(json, r'storefrontId'),
+        kind: mapValueOfType<String>(json, r'kind'),
+        title: mapValueOfType<String>(json, r'title'),
         visible: mapValueOfType<bool>(json, r'visible'),
         position: json[r'position'] == null
           ? null
           : num.parse(json[r'position'].toString()),
-        kind: mapValueOfType<String>(json, r'kind'),
         listingIds: json[r'listingIds'] is List
           ? (json[r'listingIds'] as List).cast<String>()
           : null,

@@ -134,16 +134,16 @@ class ListVaultMarketShareCardsItemChangeSinceEnum {
 
   String toJson() => value;
 
+  static const fill = ListVaultMarketShareCardsItemChangeSinceEnum._(r'fill');
   static const entry = ListVaultMarketShareCardsItemChangeSinceEnum._(r'entry');
   static const cost = ListVaultMarketShareCardsItemChangeSinceEnum._(r'cost');
-  static const fill = ListVaultMarketShareCardsItemChangeSinceEnum._(r'fill');
   static const inception = ListVaultMarketShareCardsItemChangeSinceEnum._(r'inception');
 
   /// List of all possible values in this [enum][ListVaultMarketShareCardsItemChangeSinceEnum].
   static const values = <ListVaultMarketShareCardsItemChangeSinceEnum>[
+    fill,
     entry,
     cost,
-    fill,
     inception,
   ];
 
@@ -176,9 +176,9 @@ class ListVaultMarketShareCardsItemChangeSinceEnumTypeTransformer {
   ListVaultMarketShareCardsItemChangeSinceEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'fill': return ListVaultMarketShareCardsItemChangeSinceEnum.fill;
         case r'entry': return ListVaultMarketShareCardsItemChangeSinceEnum.entry;
         case r'cost': return ListVaultMarketShareCardsItemChangeSinceEnum.cost;
-        case r'fill': return ListVaultMarketShareCardsItemChangeSinceEnum.fill;
         case r'inception': return ListVaultMarketShareCardsItemChangeSinceEnum.inception;
         default:
           if (allowNull == false) {

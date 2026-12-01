@@ -53,7 +53,7 @@ class ListGroupBuysItem {
     @required this.minimumMet,
   });
 
-  List<GetGroupBuyResponseDataTiers> qtyTiers;
+  List<MinQtyPriceCents> qtyTiers;
 
   List<ListGroupBuysItemTiers> tiers;
 
@@ -289,7 +289,7 @@ class ListGroupBuysItem {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return ListGroupBuysItem(
-        qtyTiers: GetGroupBuyResponseDataTiers.listFromJson(json[r'qtyTiers']),
+        qtyTiers: MinQtyPriceCents.listFromJson(json[r'qtyTiers']),
         tiers: ListGroupBuysItemTiers.listFromJson(json[r'tiers']),
         minBuyers: json[r'minBuyers'] == null
           ? null

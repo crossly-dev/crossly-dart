@@ -23,8 +23,8 @@ class ListBrandingDropsItemConfigWherePlacementsItem {
 
   String toJson() => value;
 
-  static const live = ListBrandingDropsItemConfigWherePlacementsItem._(r'live');
   static const storefront = ListBrandingDropsItemConfigWherePlacementsItem._(r'storefront');
+  static const live = ListBrandingDropsItemConfigWherePlacementsItem._(r'live');
   static const wholesale = ListBrandingDropsItemConfigWherePlacementsItem._(r'wholesale');
   static const world = ListBrandingDropsItemConfigWherePlacementsItem._(r'world');
   static const shop = ListBrandingDropsItemConfigWherePlacementsItem._(r'shop');
@@ -33,8 +33,8 @@ class ListBrandingDropsItemConfigWherePlacementsItem {
 
   /// List of all possible values in this [enum][ListBrandingDropsItemConfigWherePlacementsItem].
   static const values = <ListBrandingDropsItemConfigWherePlacementsItem>[
-    live,
     storefront,
+    live,
     wholesale,
     world,
     shop,
@@ -71,8 +71,8 @@ class ListBrandingDropsItemConfigWherePlacementsItemTypeTransformer {
   ListBrandingDropsItemConfigWherePlacementsItem decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'live': return ListBrandingDropsItemConfigWherePlacementsItem.live;
         case r'storefront': return ListBrandingDropsItemConfigWherePlacementsItem.storefront;
+        case r'live': return ListBrandingDropsItemConfigWherePlacementsItem.live;
         case r'wholesale': return ListBrandingDropsItemConfigWherePlacementsItem.wholesale;
         case r'world': return ListBrandingDropsItemConfigWherePlacementsItem.world;
         case r'shop': return ListBrandingDropsItemConfigWherePlacementsItem.shop;

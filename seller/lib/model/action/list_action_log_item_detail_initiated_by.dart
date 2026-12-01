@@ -115,22 +115,22 @@ class ListActionLogItemDetailInitiatedByKindEnum {
 
   String toJson() => value;
 
+  static const app = ListActionLogItemDetailInitiatedByKindEnum._(r'app');
   static const person = ListActionLogItemDetailInitiatedByKindEnum._(r'person');
   static const rule = ListActionLogItemDetailInitiatedByKindEnum._(r'rule');
   static const sale = ListActionLogItemDetailInitiatedByKindEnum._(r'sale');
   static const bulk = ListActionLogItemDetailInitiatedByKindEnum._(r'bulk');
   static const schedule = ListActionLogItemDetailInitiatedByKindEnum._(r'schedule');
-  static const app = ListActionLogItemDetailInitiatedByKindEnum._(r'app');
   static const system = ListActionLogItemDetailInitiatedByKindEnum._(r'system');
 
   /// List of all possible values in this [enum][ListActionLogItemDetailInitiatedByKindEnum].
   static const values = <ListActionLogItemDetailInitiatedByKindEnum>[
+    app,
     person,
     rule,
     sale,
     bulk,
     schedule,
-    app,
     system,
   ];
 
@@ -163,12 +163,12 @@ class ListActionLogItemDetailInitiatedByKindEnumTypeTransformer {
   ListActionLogItemDetailInitiatedByKindEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'app': return ListActionLogItemDetailInitiatedByKindEnum.app;
         case r'person': return ListActionLogItemDetailInitiatedByKindEnum.person;
         case r'rule': return ListActionLogItemDetailInitiatedByKindEnum.rule;
         case r'sale': return ListActionLogItemDetailInitiatedByKindEnum.sale;
         case r'bulk': return ListActionLogItemDetailInitiatedByKindEnum.bulk;
         case r'schedule': return ListActionLogItemDetailInitiatedByKindEnum.schedule;
-        case r'app': return ListActionLogItemDetailInitiatedByKindEnum.app;
         case r'system': return ListActionLogItemDetailInitiatedByKindEnum.system;
         default:
           if (allowNull == false) {

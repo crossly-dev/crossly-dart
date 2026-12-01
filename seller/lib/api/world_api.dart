@@ -69,7 +69,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createGamePackBreakPickWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateGamePackBreakPickRequest] createGamePackBreakPickRequest:
+  Future<Response> createGamePackBreakPickWithHttpInfo(String id, { CreateGamePackBreakPickRequest createGamePackBreakPickRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -80,14 +82,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createGamePackBreakPickRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -107,8 +109,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateGamePackBreakPickResponse> createGamePackBreakPick(String id,) async {
-    final response = await createGamePackBreakPickWithHttpInfo(id,);
+  ///
+  /// * [CreateGamePackBreakPickRequest] createGamePackBreakPickRequest:
+  Future<CreateGamePackBreakPickResponse> createGamePackBreakPick(String id, { CreateGamePackBreakPickRequest createGamePackBreakPickRequest, }) async {
+    final response = await createGamePackBreakPickWithHttpInfo(id,  createGamePackBreakPickRequest: createGamePackBreakPickRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -128,16 +132,21 @@ class WorldApi {
   ///
   /// Parameters:
   ///
+  /// * [CreateShowroomRequest] createShowroomRequest (required):
+  ///
   /// * [String] storefrontId:
   ///   Which store (else X-Storefront-Id, else your default store).
-  Future<Response> createShowroomWithHttpInfo({ String storefrontId, }) async {
+  Future<Response> createShowroomWithHttpInfo(CreateShowroomRequest createShowroomRequest, { String storefrontId, }) async {
     // Verify required params are set.
+    if (createShowroomRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createShowroomRequest');
+    }
 
     // ignore: prefer_const_declarations
     final path = r'/v1/showrooms';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createShowroomRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
@@ -148,7 +157,7 @@ class WorldApi {
     }
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -167,10 +176,12 @@ class WorldApi {
   ///
   /// Parameters:
   ///
+  /// * [CreateShowroomRequest] createShowroomRequest (required):
+  ///
   /// * [String] storefrontId:
   ///   Which store (else X-Storefront-Id, else your default store).
-  Future<CreateShowroomResponse> createShowroom({ String storefrontId, }) async {
-    final response = await createShowroomWithHttpInfo( storefrontId: storefrontId, );
+  Future<CreateShowroomResponse> createShowroom(CreateShowroomRequest createShowroomRequest, { String storefrontId, }) async {
+    final response = await createShowroomWithHttpInfo(createShowroomRequest,  storefrontId: storefrontId, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -192,12 +203,17 @@ class WorldApi {
   ///
   /// * [String] id (required):
   ///
+  /// * [CreateShowroomPlacementRequest] createShowroomPlacementRequest (required):
+  ///
   /// * [String] storefrontId:
   ///   Which store (else X-Storefront-Id, else your default store).
-  Future<Response> createShowroomPlacementWithHttpInfo(String id, { String storefrontId, }) async {
+  Future<Response> createShowroomPlacementWithHttpInfo(String id, CreateShowroomPlacementRequest createShowroomPlacementRequest, { String storefrontId, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createShowroomPlacementRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createShowroomPlacementRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -205,7 +221,7 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createShowroomPlacementRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
@@ -216,7 +232,7 @@ class WorldApi {
     }
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -237,10 +253,12 @@ class WorldApi {
   ///
   /// * [String] id (required):
   ///
+  /// * [CreateShowroomPlacementRequest] createShowroomPlacementRequest (required):
+  ///
   /// * [String] storefrontId:
   ///   Which store (else X-Storefront-Id, else your default store).
-  Future<CreateShowroomPlacementResponse> createShowroomPlacement(String id, { String storefrontId, }) async {
-    final response = await createShowroomPlacementWithHttpInfo(id,  storefrontId: storefrontId, );
+  Future<CreateShowroomPlacementResponse> createShowroomPlacement(String id, CreateShowroomPlacementRequest createShowroomPlacementRequest, { String storefrontId, }) async {
+    final response = await createShowroomPlacementWithHttpInfo(id, createShowroomPlacementRequest,  storefrontId: storefrontId, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -257,19 +275,28 @@ class WorldApi {
   /// Redeem an invite code (dashes optional); returns the room it opens.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createSpatialInviteAcceptWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderPackScanRequest] createOrderPackScanRequest (required):
+  Future<Response> createSpatialInviteAcceptWithHttpInfo(CreateOrderPackScanRequest createOrderPackScanRequest,) async {
+    // Verify required params are set.
+    if (createOrderPackScanRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createOrderPackScanRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/invites/accept';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createOrderPackScanRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -285,8 +312,12 @@ class WorldApi {
   }
 
   /// Redeem an invite code (dashes optional); returns the room it opens.
-  Future<CreateSpatialInviteAcceptResponse> createSpatialInviteAccept() async {
-    final response = await createSpatialInviteAcceptWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOrderPackScanRequest] createOrderPackScanRequest (required):
+  Future<CreateSpatialInviteAcceptResponse> createSpatialInviteAccept(CreateOrderPackScanRequest createOrderPackScanRequest,) async {
+    final response = await createSpatialInviteAcceptWithHttpInfo(createOrderPackScanRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -426,10 +457,15 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createSpatialSceneGrantWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateSpatialSceneGrantRequest] createSpatialSceneGrantRequest (required):
+  Future<Response> createSpatialSceneGrantWithHttpInfo(String id, CreateSpatialSceneGrantRequest createSpatialSceneGrantRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createSpatialSceneGrantRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSpatialSceneGrantRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -437,14 +473,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createSpatialSceneGrantRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -464,8 +500,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateSpatialSceneGrantResponse> createSpatialSceneGrant(String id,) async {
-    final response = await createSpatialSceneGrantWithHttpInfo(id,);
+  ///
+  /// * [CreateSpatialSceneGrantRequest] createSpatialSceneGrantRequest (required):
+  Future<CreateSpatialSceneGrantResponse> createSpatialSceneGrant(String id, CreateSpatialSceneGrantRequest createSpatialSceneGrantRequest,) async {
+    final response = await createSpatialSceneGrantWithHttpInfo(id, createSpatialSceneGrantRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -486,7 +524,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createSpatialSceneInviteWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateSpatialSceneInviteRequest] createSpatialSceneInviteRequest:
+  Future<Response> createSpatialSceneInviteWithHttpInfo(String id, { CreateSpatialSceneInviteRequest createSpatialSceneInviteRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -497,14 +537,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createSpatialSceneInviteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -524,8 +564,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateSpatialSceneInviteResponse> createSpatialSceneInvite(String id,) async {
-    final response = await createSpatialSceneInviteWithHttpInfo(id,);
+  ///
+  /// * [CreateSpatialSceneInviteRequest] createSpatialSceneInviteRequest:
+  Future<CreateSpatialSceneInviteResponse> createSpatialSceneInvite(String id, { CreateSpatialSceneInviteRequest createSpatialSceneInviteRequest, }) async {
+    final response = await createSpatialSceneInviteWithHttpInfo(id,  createSpatialSceneInviteRequest: createSpatialSceneInviteRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -546,10 +588,15 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createSpatialSceneNodeWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateSpatialSceneNodeRequest] createSpatialSceneNodeRequest (required):
+  Future<Response> createSpatialSceneNodeWithHttpInfo(String id, CreateSpatialSceneNodeRequest createSpatialSceneNodeRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createSpatialSceneNodeRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSpatialSceneNodeRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -557,14 +604,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createSpatialSceneNodeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -584,8 +631,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateSpatialSceneNodeResponse> createSpatialSceneNode(String id,) async {
-    final response = await createSpatialSceneNodeWithHttpInfo(id,);
+  ///
+  /// * [CreateSpatialSceneNodeRequest] createSpatialSceneNodeRequest (required):
+  Future<CreateSpatialSceneNodeResponse> createSpatialSceneNode(String id, CreateSpatialSceneNodeRequest createSpatialSceneNodeRequest,) async {
+    final response = await createSpatialSceneNodeWithHttpInfo(id, createSpatialSceneNodeRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -733,10 +782,15 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createSpatialSceneShopPlaceWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateSpatialSceneShopPlaceRequest] createSpatialSceneShopPlaceRequest (required):
+  Future<Response> createSpatialSceneShopPlaceWithHttpInfo(String id, CreateSpatialSceneShopPlaceRequest createSpatialSceneShopPlaceRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createSpatialSceneShopPlaceRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSpatialSceneShopPlaceRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -744,14 +798,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createSpatialSceneShopPlaceRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -771,8 +825,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateSpatialSceneShopPlaceResponse> createSpatialSceneShopPlace(String id,) async {
-    final response = await createSpatialSceneShopPlaceWithHttpInfo(id,);
+  ///
+  /// * [CreateSpatialSceneShopPlaceRequest] createSpatialSceneShopPlaceRequest (required):
+  Future<CreateSpatialSceneShopPlaceResponse> createSpatialSceneShopPlace(String id, CreateSpatialSceneShopPlaceRequest createSpatialSceneShopPlaceRequest,) async {
+    final response = await createSpatialSceneShopPlaceWithHttpInfo(id, createSpatialSceneShopPlaceRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -920,14 +976,81 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createSpatialSceneWarehouseStockWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateSpatialSceneWarehouseStockRequest] createSpatialSceneWarehouseStockRequest (required):
+  Future<Response> createSpatialSceneWarehouseStockWithHttpInfo(String id, CreateSpatialSceneWarehouseStockRequest createSpatialSceneWarehouseStockRequest,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createSpatialSceneWarehouseStockRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSpatialSceneWarehouseStockRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/spatial/scenes/{id}/warehouse/stock'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody = createSpatialSceneWarehouseStockRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Put an inventory item (or unit) on a rack in one of your warehouse rooms.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [CreateSpatialSceneWarehouseStockRequest] createSpatialSceneWarehouseStockRequest (required):
+  Future<CreateSpatialScenePlaceResponse> createSpatialSceneWarehouseStock(String id, CreateSpatialSceneWarehouseStockRequest createSpatialSceneWarehouseStockRequest,) async {
+    final response = await createSpatialSceneWarehouseStockWithHttpInfo(id, createSpatialSceneWarehouseStockRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateSpatialScenePlaceResponse',) as CreateSpatialScenePlaceResponse;
+    
+    }
+    return Future<CreateSpatialScenePlaceResponse>.value();
+  }
+
+  /// Accept a street admission: an application to a street your store owns, or an invitation to your store shop. Seats the shop.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> createSpatialStreetAdmissionAcceptWithHttpInfo(String id,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
     }
 
     // ignore: prefer_const_declarations
-    final path = r'/v1/spatial/scenes/{id}/warehouse/stock'
+    final path = r'/v1/spatial/streets/admissions/{id}/accept'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
@@ -953,13 +1076,13 @@ class WorldApi {
     );
   }
 
-  /// Put an inventory item (or unit) on a rack in one of your warehouse rooms.
+  /// Accept a street admission: an application to a street your store owns, or an invitation to your store shop. Seats the shop.
   ///
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateSpatialScenePlaceResponse> createSpatialSceneWarehouseStock(String id,) async {
-    final response = await createSpatialSceneWarehouseStockWithHttpInfo(id,);
+  Future<SpatialStreetAdmissionResponse> createSpatialStreetAdmissionAccept(String id,) async {
+    final response = await createSpatialStreetAdmissionAcceptWithHttpInfo(id,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -967,10 +1090,130 @@ class WorldApi {
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
     if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateSpatialScenePlaceResponse',) as CreateSpatialScenePlaceResponse;
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'SpatialStreetAdmissionResponse',) as SpatialStreetAdmissionResponse;
     
     }
-    return Future<CreateSpatialScenePlaceResponse>.value();
+    return Future<SpatialStreetAdmissionResponse>.value();
+  }
+
+  /// Decline a street admission: an application to a street your store owns, or an invitation to your store shop.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> createSpatialStreetAdmissionDeclineWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/spatial/streets/admissions/{id}/decline'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Decline a street admission: an application to a street your store owns, or an invitation to your store shop.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<SpatialStreetAdmissionResponse> createSpatialStreetAdmissionDecline(String id,) async {
+    final response = await createSpatialStreetAdmissionDeclineWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'SpatialStreetAdmissionResponse',) as SpatialStreetAdmissionResponse;
+    
+    }
+    return Future<SpatialStreetAdmissionResponse>.value();
+  }
+
+  /// Take back a street admission your store sent: its shop application, or an invitation from its street.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> createSpatialStreetAdmissionWithdrawWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/spatial/streets/admissions/{id}/withdraw'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Take back a street admission your store sent: its shop application, or an invitation from its street.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<SpatialStreetAdmissionResponse> createSpatialStreetAdmissionWithdraw(String id,) async {
+    final response = await createSpatialStreetAdmissionWithdrawWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'SpatialStreetAdmissionResponse',) as SpatialStreetAdmissionResponse;
+    
+    }
+    return Future<SpatialStreetAdmissionResponse>.value();
   }
 
   /// Ask to open your shop on a street whose owner reviews applications.
@@ -1040,10 +1283,15 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<Response> createSpatialStreetInviteWithHttpInfo(String slug,) async {
+  ///
+  /// * [CreateSpatialStreetInviteRequest] createSpatialStreetInviteRequest (required):
+  Future<Response> createSpatialStreetInviteWithHttpInfo(String slug, CreateSpatialStreetInviteRequest createSpatialStreetInviteRequest,) async {
     // Verify required params are set.
     if (slug == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
+    }
+    if (createSpatialStreetInviteRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSpatialStreetInviteRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -1051,14 +1299,14 @@ class WorldApi {
       .replaceAll('{slug}', slug);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createSpatialStreetInviteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1078,8 +1326,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<CreateSpatialStreetApplyResponse> createSpatialStreetInvite(String slug,) async {
-    final response = await createSpatialStreetInviteWithHttpInfo(slug,);
+  ///
+  /// * [CreateSpatialStreetInviteRequest] createSpatialStreetInviteRequest (required):
+  Future<CreateSpatialStreetApplyResponse> createSpatialStreetInvite(String slug, CreateSpatialStreetInviteRequest createSpatialStreetInviteRequest,) async {
+    final response = await createSpatialStreetInviteWithHttpInfo(slug, createSpatialStreetInviteRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1096,19 +1346,28 @@ class WorldApi {
   /// One test answer from your AI attendant, on your own AI key (409 ai_key_required without one).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWorldAttendantTestChatWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldAttendantTestChatRequest] createWorldAttendantTestChatRequest (required):
+  Future<Response> createWorldAttendantTestChatWithHttpInfo(CreateWorldAttendantTestChatRequest createWorldAttendantTestChatRequest,) async {
+    // Verify required params are set.
+    if (createWorldAttendantTestChatRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorldAttendantTestChatRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/attendant/test-chat';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldAttendantTestChatRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1124,8 +1383,12 @@ class WorldApi {
   }
 
   /// One test answer from your AI attendant, on your own AI key (409 ai_key_required without one).
-  Future<CreateWorldAttendantTestChatResponse> createWorldAttendantTestChat() async {
-    final response = await createWorldAttendantTestChatWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldAttendantTestChatRequest] createWorldAttendantTestChatRequest (required):
+  Future<CreateWorldAttendantTestChatResponse> createWorldAttendantTestChat(CreateWorldAttendantTestChatRequest createWorldAttendantTestChatRequest,) async {
+    final response = await createWorldAttendantTestChatWithHttpInfo(createWorldAttendantTestChatRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1260,19 +1523,25 @@ class WorldApi {
   /// Author a wearable for a body slot (a mesh profile and params, an asking price in COSM base units as a string). A submission: inactive until an operator approves it.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWorldAvatarWearableWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldAvatarWearableRequest] createWorldAvatarWearableRequest:
+  Future<Response> createWorldAvatarWearableWithHttpInfo({ CreateWorldAvatarWearableRequest createWorldAvatarWearableRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/avatar/wearables';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldAvatarWearableRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1288,8 +1557,12 @@ class WorldApi {
   }
 
   /// Author a wearable for a body slot (a mesh profile and params, an asking price in COSM base units as a string). A submission: inactive until an operator approves it.
-  Future<CreateWorldAvatarWearableResponse> createWorldAvatarWearable() async {
-    final response = await createWorldAvatarWearableWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldAvatarWearableRequest] createWorldAvatarWearableRequest:
+  Future<CreateWorldAvatarWearableResponse> createWorldAvatarWearable({ CreateWorldAvatarWearableRequest createWorldAvatarWearableRequest, }) async {
+    final response = await createWorldAvatarWearableWithHttpInfo( createWorldAvatarWearableRequest: createWorldAvatarWearableRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1472,19 +1745,25 @@ class WorldApi {
   /// Host a convention in one of your rooms: title, dates, tables and how sellers get one (invite, free, a fee in cents, or a revenue share in basis points).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWorldConventionWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldConventionRequest] createWorldConventionRequest:
+  Future<Response> createWorldConventionWithHttpInfo({ CreateWorldConventionRequest createWorldConventionRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/conventions';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldConventionRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1500,8 +1779,12 @@ class WorldApi {
   }
 
   /// Host a convention in one of your rooms: title, dates, tables and how sellers get one (invite, free, a fee in cents, or a revenue share in basis points).
-  Future<CreateWorldConventionResponse> createWorldConvention() async {
-    final response = await createWorldConventionWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldConventionRequest] createWorldConventionRequest:
+  Future<CreateWorldConventionResponse> createWorldConvention({ CreateWorldConventionRequest createWorldConventionRequest, }) async {
+    final response = await createWorldConventionWithHttpInfo( createWorldConventionRequest: createWorldConventionRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1522,7 +1805,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWorldConventionAcceptWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWorldConventionAcceptRequest] createWorldConventionAcceptRequest:
+  Future<Response> createWorldConventionAcceptWithHttpInfo(String id, { CreateWorldConventionAcceptRequest createWorldConventionAcceptRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -1533,14 +1818,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldConventionAcceptRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1560,8 +1845,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWorldConventionAcceptResponse> createWorldConventionAccept(String id,) async {
-    final response = await createWorldConventionAcceptWithHttpInfo(id,);
+  ///
+  /// * [CreateWorldConventionAcceptRequest] createWorldConventionAcceptRequest:
+  Future<CreateWorldConventionAcceptResponse> createWorldConventionAccept(String id, { CreateWorldConventionAcceptRequest createWorldConventionAcceptRequest, }) async {
+    final response = await createWorldConventionAcceptWithHttpInfo(id,  createWorldConventionAcceptRequest: createWorldConventionAcceptRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1642,7 +1929,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWorldConventionBoothApplyWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWorldConventionBoothApplyRequest] createWorldConventionBoothApplyRequest:
+  Future<Response> createWorldConventionBoothApplyWithHttpInfo(String id, { CreateWorldConventionBoothApplyRequest createWorldConventionBoothApplyRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -1653,14 +1942,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldConventionBoothApplyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1680,8 +1969,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWorldConventionBoothApplyResponse> createWorldConventionBoothApply(String id,) async {
-    final response = await createWorldConventionBoothApplyWithHttpInfo(id,);
+  ///
+  /// * [CreateWorldConventionBoothApplyRequest] createWorldConventionBoothApplyRequest:
+  Future<CreateWorldConventionBoothApplyResponse> createWorldConventionBoothApply(String id, { CreateWorldConventionBoothApplyRequest createWorldConventionBoothApplyRequest, }) async {
+    final response = await createWorldConventionBoothApplyWithHttpInfo(id,  createWorldConventionBoothApplyRequest: createWorldConventionBoothApplyRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1702,7 +1993,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWorldConventionBoothFeeWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWorldConventionBoothFeeRequest] createWorldConventionBoothFeeRequest:
+  Future<Response> createWorldConventionBoothFeeWithHttpInfo(String id, { CreateWorldConventionBoothFeeRequest createWorldConventionBoothFeeRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -1713,14 +2006,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldConventionBoothFeeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1740,8 +2033,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWorldConventionBoothFeeResponse> createWorldConventionBoothFee(String id,) async {
-    final response = await createWorldConventionBoothFeeWithHttpInfo(id,);
+  ///
+  /// * [CreateWorldConventionBoothFeeRequest] createWorldConventionBoothFeeRequest:
+  Future<CreateWorldConventionBoothFeeResponse> createWorldConventionBoothFee(String id, { CreateWorldConventionBoothFeeRequest createWorldConventionBoothFeeRequest, }) async {
+    final response = await createWorldConventionBoothFeeWithHttpInfo(id,  createWorldConventionBoothFeeRequest: createWorldConventionBoothFeeRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1762,7 +2057,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWorldConventionCheckInWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWorldConventionCheckInRequest] createWorldConventionCheckInRequest:
+  Future<Response> createWorldConventionCheckInWithHttpInfo(String id, { CreateWorldConventionCheckInRequest createWorldConventionCheckInRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -1773,14 +2070,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldConventionCheckInRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1800,8 +2097,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWorldConventionCheckInResponse> createWorldConventionCheckIn(String id,) async {
-    final response = await createWorldConventionCheckInWithHttpInfo(id,);
+  ///
+  /// * [CreateWorldConventionCheckInRequest] createWorldConventionCheckInRequest:
+  Future<CreateWorldConventionCheckInResponse> createWorldConventionCheckIn(String id, { CreateWorldConventionCheckInRequest createWorldConventionCheckInRequest, }) async {
+    final response = await createWorldConventionCheckInWithHttpInfo(id,  createWorldConventionCheckInRequest: createWorldConventionCheckInRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1818,19 +2117,25 @@ class WorldApi {
   /// Create a convention in full: venue + days (rented and paid now on the rail), hours, theme, booth tiers and prices, application or open booking, seller limits, promotion. Full-access token and Idempotency-Key required.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWorldConventionFullWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldConventionFullRequest] createWorldConventionFullRequest:
+  Future<Response> createWorldConventionFullWithHttpInfo({ CreateWorldConventionFullRequest createWorldConventionFullRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/conventions/full';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldConventionFullRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1846,8 +2151,12 @@ class WorldApi {
   }
 
   /// Create a convention in full: venue + days (rented and paid now on the rail), hours, theme, booth tiers and prices, application or open booking, seller limits, promotion. Full-access token and Idempotency-Key required.
-  Future<GetWorldConventionManageResponse> createWorldConventionFull() async {
-    final response = await createWorldConventionFullWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldConventionFullRequest] createWorldConventionFullRequest:
+  Future<GetWorldConventionManageResponse> createWorldConventionFull({ CreateWorldConventionFullRequest createWorldConventionFullRequest, }) async {
+    final response = await createWorldConventionFullWithHttpInfo( createWorldConventionFullRequest: createWorldConventionFullRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1868,7 +2177,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWorldConventionInviteWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWorldConventionPaidRequest] createWorldConventionPaidRequest:
+  Future<Response> createWorldConventionInviteWithHttpInfo(String id, { CreateWorldConventionPaidRequest createWorldConventionPaidRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -1879,14 +2190,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldConventionPaidRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1906,8 +2217,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWorldSpaceInviteResponse> createWorldConventionInvite(String id,) async {
-    final response = await createWorldConventionInviteWithHttpInfo(id,);
+  ///
+  /// * [CreateWorldConventionPaidRequest] createWorldConventionPaidRequest:
+  Future<CreateWorldSpaceInviteResponse> createWorldConventionInvite(String id, { CreateWorldConventionPaidRequest createWorldConventionPaidRequest, }) async {
+    final response = await createWorldConventionInviteWithHttpInfo(id,  createWorldConventionPaidRequest: createWorldConventionPaidRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1928,7 +2241,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWorldConventionMessageWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWorldConventionMessageRequest] createWorldConventionMessageRequest:
+  Future<Response> createWorldConventionMessageWithHttpInfo(String id, { CreateWorldConventionMessageRequest createWorldConventionMessageRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -1939,14 +2254,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldConventionMessageRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1966,8 +2281,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWorldConventionMessageResponse> createWorldConventionMessage(String id,) async {
-    final response = await createWorldConventionMessageWithHttpInfo(id,);
+  ///
+  /// * [CreateWorldConventionMessageRequest] createWorldConventionMessageRequest:
+  Future<CreateWorldConventionMessageResponse> createWorldConventionMessage(String id, { CreateWorldConventionMessageRequest createWorldConventionMessageRequest, }) async {
+    final response = await createWorldConventionMessageWithHttpInfo(id,  createWorldConventionMessageRequest: createWorldConventionMessageRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1988,7 +2305,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWorldConventionPaidWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWorldConventionPaidRequest] createWorldConventionPaidRequest:
+  Future<Response> createWorldConventionPaidWithHttpInfo(String id, { CreateWorldConventionPaidRequest createWorldConventionPaidRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -1999,14 +2318,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldConventionPaidRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2026,8 +2345,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<UpdateGroupBuyResponse> createWorldConventionPaid(String id,) async {
-    final response = await createWorldConventionPaidWithHttpInfo(id,);
+  ///
+  /// * [CreateWorldConventionPaidRequest] createWorldConventionPaidRequest:
+  Future<DeleteLiveClipResponse> createWorldConventionPaid(String id, { CreateWorldConventionPaidRequest createWorldConventionPaidRequest, }) async {
+    final response = await createWorldConventionPaidWithHttpInfo(id,  createWorldConventionPaidRequest: createWorldConventionPaidRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2035,10 +2356,10 @@ class WorldApi {
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
     if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateGroupBuyResponse',) as UpdateGroupBuyResponse;
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteLiveClipResponse',) as DeleteLiveClipResponse;
     
     }
-    return Future<UpdateGroupBuyResponse>.value();
+    return Future<DeleteLiveClipResponse>.value();
   }
 
   /// Move an accepted seller to another booth of their tier (swaps with whoever is there): { exhibitorId, boothKey }.
@@ -2048,7 +2369,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWorldConventionSellerAssignWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWorldConventionSellerAssignRequest] createWorldConventionSellerAssignRequest:
+  Future<Response> createWorldConventionSellerAssignWithHttpInfo(String id, { CreateWorldConventionSellerAssignRequest createWorldConventionSellerAssignRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -2059,14 +2382,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldConventionSellerAssignRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2086,8 +2409,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWorldConventionSellerAssignResponse> createWorldConventionSellerAssign(String id,) async {
-    final response = await createWorldConventionSellerAssignWithHttpInfo(id,);
+  ///
+  /// * [CreateWorldConventionSellerAssignRequest] createWorldConventionSellerAssignRequest:
+  Future<CreateWorldConventionSellerAssignResponse> createWorldConventionSellerAssign(String id, { CreateWorldConventionSellerAssignRequest createWorldConventionSellerAssignRequest, }) async {
+    final response = await createWorldConventionSellerAssignWithHttpInfo(id,  createWorldConventionSellerAssignRequest: createWorldConventionSellerAssignRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2108,7 +2433,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWorldConventionSellerDecideWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWorldConventionSellerDecideRequest] createWorldConventionSellerDecideRequest:
+  Future<Response> createWorldConventionSellerDecideWithHttpInfo(String id, { CreateWorldConventionSellerDecideRequest createWorldConventionSellerDecideRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -2119,14 +2446,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldConventionSellerDecideRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2146,8 +2473,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWorldConventionBoothApplyResponse> createWorldConventionSellerDecide(String id,) async {
-    final response = await createWorldConventionSellerDecideWithHttpInfo(id,);
+  ///
+  /// * [CreateWorldConventionSellerDecideRequest] createWorldConventionSellerDecideRequest:
+  Future<CreateWorldConventionBoothApplyResponse> createWorldConventionSellerDecide(String id, { CreateWorldConventionSellerDecideRequest createWorldConventionSellerDecideRequest, }) async {
+    final response = await createWorldConventionSellerDecideWithHttpInfo(id,  createWorldConventionSellerDecideRequest: createWorldConventionSellerDecideRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2168,7 +2497,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWorldConventionWithdrawWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWorldConventionWithdrawRequest] createWorldConventionWithdrawRequest:
+  Future<Response> createWorldConventionWithdrawWithHttpInfo(String id, { CreateWorldConventionWithdrawRequest createWorldConventionWithdrawRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -2179,14 +2510,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldConventionWithdrawRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2206,8 +2537,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<UpdateGroupBuyResponse> createWorldConventionWithdraw(String id,) async {
-    final response = await createWorldConventionWithdrawWithHttpInfo(id,);
+  ///
+  /// * [CreateWorldConventionWithdrawRequest] createWorldConventionWithdrawRequest:
+  Future<DeleteLiveClipResponse> createWorldConventionWithdraw(String id, { CreateWorldConventionWithdrawRequest createWorldConventionWithdrawRequest, }) async {
+    final response = await createWorldConventionWithdrawWithHttpInfo(id,  createWorldConventionWithdrawRequest: createWorldConventionWithdrawRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2215,10 +2548,10 @@ class WorldApi {
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
     if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateGroupBuyResponse',) as UpdateGroupBuyResponse;
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteLiveClipResponse',) as DeleteLiveClipResponse;
     
     }
-    return Future<UpdateGroupBuyResponse>.value();
+    return Future<DeleteLiveClipResponse>.value();
   }
 
   /// Start a crew you own: { name (2-32 chars), tag (2-5 letters or digits, shown on members' nameplates) }. Answers its id and join code. 409 when you are already in a crew.
@@ -2447,19 +2780,25 @@ class WorldApi {
   /// Author a decor design (what it unlocks, a mesh profile and params, an asking price in COSM base units as a string). Inactive until an operator approves it.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWorldDecorDesignWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldDecorDesignRequest] createWorldDecorDesignRequest:
+  Future<Response> createWorldDecorDesignWithHttpInfo({ CreateWorldDecorDesignRequest createWorldDecorDesignRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/decor/designs';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldDecorDesignRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2475,8 +2814,12 @@ class WorldApi {
   }
 
   /// Author a decor design (what it unlocks, a mesh profile and params, an asking price in COSM base units as a string). Inactive until an operator approves it.
-  Future<CreateWorldDecorDesignResponse> createWorldDecorDesign() async {
-    final response = await createWorldDecorDesignWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldDecorDesignRequest] createWorldDecorDesignRequest:
+  Future<CreateWorldDecorDesignResponse> createWorldDecorDesign({ CreateWorldDecorDesignRequest createWorldDecorDesignRequest, }) async {
+    final response = await createWorldDecorDesignWithHttpInfo( createWorldDecorDesignRequest: createWorldDecorDesignRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2553,19 +2896,25 @@ class WorldApi {
   /// Take a placed decor piece back into your inventory; answers the inventory after.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWorldDecorRetractWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldDecorRetractRequest] createWorldDecorRetractRequest:
+  Future<Response> createWorldDecorRetractWithHttpInfo({ CreateWorldDecorRetractRequest createWorldDecorRetractRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/decor/retract';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldDecorRetractRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2581,8 +2930,12 @@ class WorldApi {
   }
 
   /// Take a placed decor piece back into your inventory; answers the inventory after.
-  Future<CreateWorldDecorRetractResponse> createWorldDecorRetract() async {
-    final response = await createWorldDecorRetractWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldDecorRetractRequest] createWorldDecorRetractRequest:
+  Future<CreateWorldDecorRetractResponse> createWorldDecorRetract({ CreateWorldDecorRetractRequest createWorldDecorRetractRequest, }) async {
+    final response = await createWorldDecorRetractWithHttpInfo( createWorldDecorRetractRequest: createWorldDecorRetractRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2793,19 +3146,25 @@ class WorldApi {
   /// Submit a game package version for review: files as { path, base64 } (game.json, thumb.png, logic/, scene/, audio/, images/). Checked like the CLI, assets quarantined, the entry document dry-run, then reviewed by a person.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWorldGamePackageWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldGamePackageRequest] createWorldGamePackageRequest:
+  Future<Response> createWorldGamePackageWithHttpInfo({ CreateWorldGamePackageRequest createWorldGamePackageRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/games/packages';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldGamePackageRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2821,8 +3180,12 @@ class WorldApi {
   }
 
   /// Submit a game package version for review: files as { path, base64 } (game.json, thumb.png, logic/, scene/, audio/, images/). Checked like the CLI, assets quarantined, the entry document dry-run, then reviewed by a person.
-  Future<CreateWorldGamePackageResponse> createWorldGamePackage() async {
-    final response = await createWorldGamePackageWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldGamePackageRequest] createWorldGamePackageRequest:
+  Future<CreateWorldGamePackageResponse> createWorldGamePackage({ CreateWorldGamePackageRequest createWorldGamePackageRequest, }) async {
+    final response = await createWorldGamePackageWithHttpInfo( createWorldGamePackageRequest: createWorldGamePackageRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2839,19 +3202,25 @@ class WorldApi {
   /// Validate a game package exactly as a submission is checked (the shared intake report, your version still free) without storing, uploading or queuing anything: world-kit validate for an agent. Same files body as submit.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWorldGamePackageCheckWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateTcgCreatorGameRequest] createTcgCreatorGameRequest:
+  Future<Response> createWorldGamePackageCheckWithHttpInfo({ CreateTcgCreatorGameRequest createTcgCreatorGameRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/games/packages/check';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createTcgCreatorGameRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2867,8 +3236,12 @@ class WorldApi {
   }
 
   /// Validate a game package exactly as a submission is checked (the shared intake report, your version still free) without storing, uploading or queuing anything: world-kit validate for an agent. Same files body as submit.
-  Future<CreateWorldGamePackageCheckResponse> createWorldGamePackageCheck() async {
-    final response = await createWorldGamePackageCheckWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateTcgCreatorGameRequest] createTcgCreatorGameRequest:
+  Future<CreateWorldGamePackageCheckResponse> createWorldGamePackageCheck({ CreateTcgCreatorGameRequest createTcgCreatorGameRequest, }) async {
+    final response = await createWorldGamePackageCheckWithHttpInfo( createTcgCreatorGameRequest: createTcgCreatorGameRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2889,7 +3262,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWorldGamePackagePublishWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWorldGamePackagePublishRequest] createWorldGamePackagePublishRequest:
+  Future<Response> createWorldGamePackagePublishWithHttpInfo(String id, { CreateWorldGamePackagePublishRequest createWorldGamePackagePublishRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -2900,14 +3275,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldGamePackagePublishRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2927,8 +3302,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWorldGamePackagePublishResponse> createWorldGamePackagePublish(String id,) async {
-    final response = await createWorldGamePackagePublishWithHttpInfo(id,);
+  ///
+  /// * [CreateWorldGamePackagePublishRequest] createWorldGamePackagePublishRequest:
+  Future<CreateWorldGamePackagePublishResponse> createWorldGamePackagePublish(String id, { CreateWorldGamePackagePublishRequest createWorldGamePackagePublishRequest, }) async {
+    final response = await createWorldGamePackagePublishWithHttpInfo(id,  createWorldGamePackagePublishRequest: createWorldGamePackagePublishRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -3137,7 +3514,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWorldGameRatingWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWorldGameRatingRequest] createWorldGameRatingRequest:
+  Future<Response> createWorldGameRatingWithHttpInfo(String id, { CreateWorldGameRatingRequest createWorldGameRatingRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -3148,14 +3527,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldGameRatingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -3175,8 +3554,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWorldGameRatingResponse> createWorldGameRating(String id,) async {
-    final response = await createWorldGameRatingWithHttpInfo(id,);
+  ///
+  /// * [CreateWorldGameRatingRequest] createWorldGameRatingRequest:
+  Future<CreateWorldGameRatingResponse> createWorldGameRating(String id, { CreateWorldGameRatingRequest createWorldGameRatingRequest, }) async {
+    final response = await createWorldGameRatingWithHttpInfo(id,  createWorldGameRatingRequest: createWorldGameRatingRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -3197,7 +3578,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWorldGameReportWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWorldGameReportRequest] createWorldGameReportRequest:
+  Future<Response> createWorldGameReportWithHttpInfo(String id, { CreateWorldGameReportRequest createWorldGameReportRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -3208,14 +3591,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldGameReportRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -3235,8 +3618,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWorldGameReportResponse> createWorldGameReport(String id,) async {
-    final response = await createWorldGameReportWithHttpInfo(id,);
+  ///
+  /// * [CreateWorldGameReportRequest] createWorldGameReportRequest:
+  Future<CreateWorldGameReportResponse> createWorldGameReport(String id, { CreateWorldGameReportRequest createWorldGameReportRequest, }) async {
+    final response = await createWorldGameReportWithHttpInfo(id,  createWorldGameReportRequest: createWorldGameReportRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -3321,19 +3706,25 @@ class WorldApi {
   /// Grail glints: send the ids on show somewhere (listingIds -- listings.id, inventoryIds, skuIds -- catalogue market SKUs; up to 400 each) and get back data.listingIds / data.inventoryIds / data.skuIds: the ones that are things you already want -- an open bid, a watched or wishlisted listing (or one selling the same SKU), a market watch, or a card your deck is missing. Read-only.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWorldGrailMatchWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldGrailMatchRequest] createWorldGrailMatchRequest:
+  Future<Response> createWorldGrailMatchWithHttpInfo({ CreateWorldGrailMatchRequest createWorldGrailMatchRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/grails/match';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldGrailMatchRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -3349,8 +3740,12 @@ class WorldApi {
   }
 
   /// Grail glints: send the ids on show somewhere (listingIds -- listings.id, inventoryIds, skuIds -- catalogue market SKUs; up to 400 each) and get back data.listingIds / data.inventoryIds / data.skuIds: the ones that are things you already want -- an open bid, a watched or wishlisted listing (or one selling the same SKU), a market watch, or a card your deck is missing. Read-only.
-  Future<CreateWorldGrailMatchResponse> createWorldGrailMatch() async {
-    final response = await createWorldGrailMatchWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldGrailMatchRequest] createWorldGrailMatchRequest:
+  Future<CreateWorldGrailMatchResponse> createWorldGrailMatch({ CreateWorldGrailMatchRequest createWorldGrailMatchRequest, }) async {
+    final response = await createWorldGrailMatchWithHttpInfo( createWorldGrailMatchRequest: createWorldGrailMatchRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -3367,19 +3762,25 @@ class WorldApi {
   /// Lend a piece from your vault to this week's Hall of Grails exhibition: { vaultItemId, credit: 'name' | 'anonymous' }. It shows under your plaque until the exhibition ends; it stays in your vault (still listable and withdrawable), and stops showing if it leaves.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWorldHallLoanWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldHallLoanRequest] createWorldHallLoanRequest:
+  Future<Response> createWorldHallLoanWithHttpInfo({ CreateWorldHallLoanRequest createWorldHallLoanRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/hall/loans';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldHallLoanRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -3395,8 +3796,12 @@ class WorldApi {
   }
 
   /// Lend a piece from your vault to this week's Hall of Grails exhibition: { vaultItemId, credit: 'name' | 'anonymous' }. It shows under your plaque until the exhibition ends; it stays in your vault (still listable and withdrawable), and stops showing if it leaves.
-  Future<CreateWorldHallLoanResponse> createWorldHallLoan() async {
-    final response = await createWorldHallLoanWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldHallLoanRequest] createWorldHallLoanRequest:
+  Future<CreateWorldHallLoanResponse> createWorldHallLoan({ CreateWorldHallLoanRequest createWorldHallLoanRequest, }) async {
+    final response = await createWorldHallLoanWithHttpInfo( createWorldHallLoanRequest: createWorldHallLoanRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -3417,7 +3822,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<Response> createWorldHomeAskWithHttpInfo(String slug,) async {
+  ///
+  /// * [CreateWorldHomeAskRequest] createWorldHomeAskRequest:
+  Future<Response> createWorldHomeAskWithHttpInfo(String slug, { CreateWorldHomeAskRequest createWorldHomeAskRequest, }) async {
     // Verify required params are set.
     if (slug == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
@@ -3428,14 +3835,14 @@ class WorldApi {
       .replaceAll('{slug}', slug);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldHomeAskRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -3455,8 +3862,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<CreateWorldHomeAskResponse> createWorldHomeAsk(String slug,) async {
-    final response = await createWorldHomeAskWithHttpInfo(slug,);
+  ///
+  /// * [CreateWorldHomeAskRequest] createWorldHomeAskRequest:
+  Future<CreateWorldHomeAskResponse> createWorldHomeAsk(String slug, { CreateWorldHomeAskRequest createWorldHomeAskRequest, }) async {
+    final response = await createWorldHomeAskWithHttpInfo(slug,  createWorldHomeAskRequest: createWorldHomeAskRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -3477,7 +3886,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<Response> createWorldHomeGuestbookWithHttpInfo(String slug,) async {
+  ///
+  /// * [BodyRequest] bodyRequest:
+  Future<Response> createWorldHomeGuestbookWithHttpInfo(String slug, { BodyRequest bodyRequest, }) async {
     // Verify required params are set.
     if (slug == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
@@ -3488,14 +3899,14 @@ class WorldApi {
       .replaceAll('{slug}', slug);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = bodyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -3515,8 +3926,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<CreateWorldHomeGuestbookResponse> createWorldHomeGuestbook(String slug,) async {
-    final response = await createWorldHomeGuestbookWithHttpInfo(slug,);
+  ///
+  /// * [BodyRequest] bodyRequest:
+  Future<CreateWorldHomeGuestbookResponse> createWorldHomeGuestbook(String slug, { BodyRequest bodyRequest, }) async {
+    final response = await createWorldHomeGuestbookWithHttpInfo(slug,  bodyRequest: bodyRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -3539,7 +3952,9 @@ class WorldApi {
   /// * [String] slug (required):
   ///
   /// * [String] id (required):
-  Future<Response> createWorldHomeGuestbookReportWithHttpInfo(String slug, String id,) async {
+  ///
+  /// * [CreateWorldHomeGuestbookReportRequest] createWorldHomeGuestbookReportRequest:
+  Future<Response> createWorldHomeGuestbookReportWithHttpInfo(String slug, String id, { CreateWorldHomeGuestbookReportRequest createWorldHomeGuestbookReportRequest, }) async {
     // Verify required params are set.
     if (slug == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
@@ -3554,14 +3969,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldHomeGuestbookReportRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -3583,8 +3998,10 @@ class WorldApi {
   /// * [String] slug (required):
   ///
   /// * [String] id (required):
-  Future<CreateWorldGameReportResponse> createWorldHomeGuestbookReport(String slug, String id,) async {
-    final response = await createWorldHomeGuestbookReportWithHttpInfo(slug, id,);
+  ///
+  /// * [CreateWorldHomeGuestbookReportRequest] createWorldHomeGuestbookReportRequest:
+  Future<CreateWorldGameReportResponse> createWorldHomeGuestbookReport(String slug, String id, { CreateWorldHomeGuestbookReportRequest createWorldHomeGuestbookReportRequest, }) async {
+    final response = await createWorldHomeGuestbookReportWithHttpInfo(slug, id,  createWorldHomeGuestbookReportRequest: createWorldHomeGuestbookReportRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -3647,19 +4064,25 @@ class WorldApi {
   /// Upload one asset: kind glb (4 MB), wav (4 MB) or png (1 MB), the file as base64; purpose product (your designs, the default) or game (Carnival Studio files such as badge icons). Answers its sha256 and the path to reference from MML.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWorldInteractiveAssetWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldInteractiveAssetRequest] createWorldInteractiveAssetRequest:
+  Future<Response> createWorldInteractiveAssetWithHttpInfo({ CreateWorldInteractiveAssetRequest createWorldInteractiveAssetRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/interactive/assets';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldInteractiveAssetRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -3675,8 +4098,12 @@ class WorldApi {
   }
 
   /// Upload one asset: kind glb (4 MB), wav (4 MB) or png (1 MB), the file as base64; purpose product (your designs, the default) or game (Carnival Studio files such as badge icons). Answers its sha256 and the path to reference from MML.
-  Future<CreateWorldInteractiveAssetResponse> createWorldInteractiveAsset() async {
-    final response = await createWorldInteractiveAssetWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldInteractiveAssetRequest] createWorldInteractiveAssetRequest:
+  Future<CreateWorldInteractiveAssetResponse> createWorldInteractiveAsset({ CreateWorldInteractiveAssetRequest createWorldInteractiveAssetRequest, }) async {
+    final response = await createWorldInteractiveAssetWithHttpInfo( createWorldInteractiveAssetRequest: createWorldInteractiveAssetRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -3693,19 +4120,25 @@ class WorldApi {
   /// Create an interactive design: name, footprint (s, m, l or f), optional tint and description, an asking price in COSM base units (a string, six decimals) and optional max supply. Inactive until ops approve a submitted version.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWorldInteractiveDesignWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldInteractiveDesignRequest] createWorldInteractiveDesignRequest:
+  Future<Response> createWorldInteractiveDesignWithHttpInfo({ CreateWorldInteractiveDesignRequest createWorldInteractiveDesignRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/interactive/designs';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldInteractiveDesignRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -3721,8 +4154,12 @@ class WorldApi {
   }
 
   /// Create an interactive design: name, footprint (s, m, l or f), optional tint and description, an asking price in COSM base units (a string, six decimals) and optional max supply. Inactive until ops approve a submitted version.
-  Future<GetWorldInteractiveDesignResponse> createWorldInteractiveDesign() async {
-    final response = await createWorldInteractiveDesignWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldInteractiveDesignRequest] createWorldInteractiveDesignRequest:
+  Future<GetWorldInteractiveDesignResponse> createWorldInteractiveDesign({ CreateWorldInteractiveDesignRequest createWorldInteractiveDesignRequest, }) async {
+    final response = await createWorldInteractiveDesignWithHttpInfo( createWorldInteractiveDesignRequest: createWorldInteractiveDesignRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -3919,19 +4356,25 @@ class WorldApi {
   /// Wipe the stored state of an interactive piece standing in a place you own (a home or your boutique).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWorldInteractiveResetWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldInteractiveResetRequest] createWorldInteractiveResetRequest:
+  Future<Response> createWorldInteractiveResetWithHttpInfo({ CreateWorldInteractiveResetRequest createWorldInteractiveResetRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/interactive/reset';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldInteractiveResetRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -3947,8 +4390,12 @@ class WorldApi {
   }
 
   /// Wipe the stored state of an interactive piece standing in a place you own (a home or your boutique).
-  Future<CreateWorldInteractiveResetResponse> createWorldInteractiveReset() async {
-    final response = await createWorldInteractiveResetWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldInteractiveResetRequest] createWorldInteractiveResetRequest:
+  Future<CreateWorldInteractiveResetResponse> createWorldInteractiveReset({ CreateWorldInteractiveResetRequest createWorldInteractiveResetRequest, }) async {
+    final response = await createWorldInteractiveResetWithHttpInfo( createWorldInteractiveResetRequest: createWorldInteractiveResetRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -3969,10 +4416,15 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWorldJobAppraisalAnswerWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWorldJobAppraisalAnswerRequest] createWorldJobAppraisalAnswerRequest (required):
+  Future<Response> createWorldJobAppraisalAnswerWithHttpInfo(String id, CreateWorldJobAppraisalAnswerRequest createWorldJobAppraisalAnswerRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createWorldJobAppraisalAnswerRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorldJobAppraisalAnswerRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -3980,14 +4432,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldJobAppraisalAnswerRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -4007,8 +4459,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWorldJobAppraisalAnswerResponse> createWorldJobAppraisalAnswer(String id,) async {
-    final response = await createWorldJobAppraisalAnswerWithHttpInfo(id,);
+  ///
+  /// * [CreateWorldJobAppraisalAnswerRequest] createWorldJobAppraisalAnswerRequest (required):
+  Future<CreateWorldJobAppraisalAnswerResponse> createWorldJobAppraisalAnswer(String id, CreateWorldJobAppraisalAnswerRequest createWorldJobAppraisalAnswerRequest,) async {
+    final response = await createWorldJobAppraisalAnswerWithHttpInfo(id, createWorldJobAppraisalAnswerRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -4151,7 +4605,9 @@ class WorldApi {
   /// * [String] kind (required):
   ///
   /// * [String] id (required):
-  Future<Response> createWorldMarketBuyWithHttpInfo(String kind, String id,) async {
+  ///
+  /// * [CreateWorldMarketBuyRequest] createWorldMarketBuyRequest:
+  Future<Response> createWorldMarketBuyWithHttpInfo(String kind, String id, { CreateWorldMarketBuyRequest createWorldMarketBuyRequest, }) async {
     // Verify required params are set.
     if (kind == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: kind');
@@ -4166,14 +4622,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldMarketBuyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -4195,8 +4651,10 @@ class WorldApi {
   /// * [String] kind (required):
   ///
   /// * [String] id (required):
-  Future<CreateWorldMarketBuyResponse> createWorldMarketBuy(String kind, String id,) async {
-    final response = await createWorldMarketBuyWithHttpInfo(kind, id,);
+  ///
+  /// * [CreateWorldMarketBuyRequest] createWorldMarketBuyRequest:
+  Future<CreateWorldMarketBuyResponse> createWorldMarketBuy(String kind, String id, { CreateWorldMarketBuyRequest createWorldMarketBuyRequest, }) async {
+    final response = await createWorldMarketBuyWithHttpInfo(kind, id,  createWorldMarketBuyRequest: createWorldMarketBuyRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -4213,19 +4671,28 @@ class WorldApi {
   /// List a plot for sale or rent, or a street for sale.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWorldMarketListingWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldMarketListingRequest] createWorldMarketListingRequest (required):
+  Future<Response> createWorldMarketListingWithHttpInfo(CreateWorldMarketListingRequest createWorldMarketListingRequest,) async {
+    // Verify required params are set.
+    if (createWorldMarketListingRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorldMarketListingRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/market/listings';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldMarketListingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -4241,8 +4708,12 @@ class WorldApi {
   }
 
   /// List a plot for sale or rent, or a street for sale.
-  Future<CreateWorldMarketListingResponse> createWorldMarketListing() async {
-    final response = await createWorldMarketListingWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldMarketListingRequest] createWorldMarketListingRequest (required):
+  Future<CreateWorldMarketListingResponse> createWorldMarketListing(CreateWorldMarketListingRequest createWorldMarketListingRequest,) async {
+    final response = await createWorldMarketListingWithHttpInfo(createWorldMarketListingRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -4263,7 +4734,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWorldMarketPlotRentWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWorldMarketBuyRequest] createWorldMarketBuyRequest:
+  Future<Response> createWorldMarketPlotRentWithHttpInfo(String id, { CreateWorldMarketBuyRequest createWorldMarketBuyRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -4274,14 +4747,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldMarketBuyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -4301,8 +4774,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWorldMarketPlotRentResponse> createWorldMarketPlotRent(String id,) async {
-    final response = await createWorldMarketPlotRentWithHttpInfo(id,);
+  ///
+  /// * [CreateWorldMarketBuyRequest] createWorldMarketBuyRequest:
+  Future<CreateWorldMarketPlotRentResponse> createWorldMarketPlotRent(String id, { CreateWorldMarketBuyRequest createWorldMarketBuyRequest, }) async {
+    final response = await createWorldMarketPlotRentWithHttpInfo(id,  createWorldMarketBuyRequest: createWorldMarketBuyRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -4488,7 +4963,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWorldPartyChatWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWorldPartyChatRequest] createWorldPartyChatRequest:
+  Future<Response> createWorldPartyChatWithHttpInfo(String id, { CreateWorldPartyChatRequest createWorldPartyChatRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -4499,14 +4976,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldPartyChatRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -4526,8 +5003,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<WorldResponse> createWorldPartyChat(String id,) async {
-    final response = await createWorldPartyChatWithHttpInfo(id,);
+  ///
+  /// * [CreateWorldPartyChatRequest] createWorldPartyChatRequest:
+  Future<WorldResponse> createWorldPartyChat(String id, { CreateWorldPartyChatRequest createWorldPartyChatRequest, }) async {
+    final response = await createWorldPartyChatWithHttpInfo(id,  createWorldPartyChatRequest: createWorldPartyChatRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -4548,7 +5027,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWorldPartyInviteWithHttpInfo(String id,) async {
+  ///
+  /// * [UserIdRequest] userIdRequest:
+  Future<Response> createWorldPartyInviteWithHttpInfo(String id, { UserIdRequest userIdRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -4559,14 +5040,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = userIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -4586,8 +5067,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWorldPartyInviteResponse> createWorldPartyInvite(String id,) async {
-    final response = await createWorldPartyInviteWithHttpInfo(id,);
+  ///
+  /// * [UserIdRequest] userIdRequest:
+  Future<CreateWorldPartyInviteResponse> createWorldPartyInvite(String id, { UserIdRequest userIdRequest, }) async {
+    final response = await createWorldPartyInviteWithHttpInfo(id,  userIdRequest: userIdRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -4728,7 +5211,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWorldPartyKickWithHttpInfo(String id,) async {
+  ///
+  /// * [UserIdRequest] userIdRequest:
+  Future<Response> createWorldPartyKickWithHttpInfo(String id, { UserIdRequest userIdRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -4739,14 +5224,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = userIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -4766,8 +5251,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWorldPartyKickResponse> createWorldPartyKick(String id,) async {
-    final response = await createWorldPartyKickWithHttpInfo(id,);
+  ///
+  /// * [UserIdRequest] userIdRequest:
+  Future<CreateWorldPartyKickResponse> createWorldPartyKick(String id, { UserIdRequest userIdRequest, }) async {
+    final response = await createWorldPartyKickWithHttpInfo(id,  userIdRequest: userIdRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -4788,7 +5275,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWorldPartyLeaderWithHttpInfo(String id,) async {
+  ///
+  /// * [UserIdRequest] userIdRequest:
+  Future<Response> createWorldPartyLeaderWithHttpInfo(String id, { UserIdRequest userIdRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -4799,14 +5288,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = userIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -4826,8 +5315,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWorldPartyLeaderResponse> createWorldPartyLeader(String id,) async {
-    final response = await createWorldPartyLeaderWithHttpInfo(id,);
+  ///
+  /// * [UserIdRequest] userIdRequest:
+  Future<CreateWorldPartyLeaderResponse> createWorldPartyLeader(String id, { UserIdRequest userIdRequest, }) async {
+    final response = await createWorldPartyLeaderWithHttpInfo(id,  userIdRequest: userIdRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -4908,7 +5399,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWorldPartyWishlistWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWorldPartyWishlistRequest] createWorldPartyWishlistRequest:
+  Future<Response> createWorldPartyWishlistWithHttpInfo(String id, { CreateWorldPartyWishlistRequest createWorldPartyWishlistRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -4919,14 +5412,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldPartyWishlistRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -4946,8 +5439,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWorldPartyWishlistResponse> createWorldPartyWishlist(String id,) async {
-    final response = await createWorldPartyWishlistWithHttpInfo(id,);
+  ///
+  /// * [CreateWorldPartyWishlistRequest] createWorldPartyWishlistRequest:
+  Future<CreateWorldPartyWishlistResponse> createWorldPartyWishlist(String id, { CreateWorldPartyWishlistRequest createWorldPartyWishlistRequest, }) async {
+    final response = await createWorldPartyWishlistWithHttpInfo(id,  createWorldPartyWishlistRequest: createWorldPartyWishlistRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5104,10 +5599,15 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] plotId (required):
-  Future<Response> createWorldPropertyPlotPhotoUploadUrlWithHttpInfo(String plotId,) async {
+  ///
+  /// * [CreateWorldPropertyPlotPhotoUploadUrlRequest] createWorldPropertyPlotPhotoUploadUrlRequest (required):
+  Future<Response> createWorldPropertyPlotPhotoUploadUrlWithHttpInfo(String plotId, CreateWorldPropertyPlotPhotoUploadUrlRequest createWorldPropertyPlotPhotoUploadUrlRequest,) async {
     // Verify required params are set.
     if (plotId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: plotId');
+    }
+    if (createWorldPropertyPlotPhotoUploadUrlRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorldPropertyPlotPhotoUploadUrlRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -5115,14 +5615,14 @@ class WorldApi {
       .replaceAll('{plotId}', plotId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldPropertyPlotPhotoUploadUrlRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -5142,8 +5642,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] plotId (required):
-  Future<CreateWorldPropertyPlotPhotoUploadUrlResponse> createWorldPropertyPlotPhotoUploadUrl(String plotId,) async {
-    final response = await createWorldPropertyPlotPhotoUploadUrlWithHttpInfo(plotId,);
+  ///
+  /// * [CreateWorldPropertyPlotPhotoUploadUrlRequest] createWorldPropertyPlotPhotoUploadUrlRequest (required):
+  Future<CreateWorldPropertyPlotPhotoUploadUrlResponse> createWorldPropertyPlotPhotoUploadUrl(String plotId, CreateWorldPropertyPlotPhotoUploadUrlRequest createWorldPropertyPlotPhotoUploadUrlRequest,) async {
+    final response = await createWorldPropertyPlotPhotoUploadUrlWithHttpInfo(plotId, createWorldPropertyPlotPhotoUploadUrlRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5164,10 +5666,15 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] plotId (required):
-  Future<Response> createWorldPropertyPlotShowroomWithHttpInfo(String plotId,) async {
+  ///
+  /// * [CreateWorldPropertyPlotShowroomRequest] createWorldPropertyPlotShowroomRequest (required):
+  Future<Response> createWorldPropertyPlotShowroomWithHttpInfo(String plotId, CreateWorldPropertyPlotShowroomRequest createWorldPropertyPlotShowroomRequest,) async {
     // Verify required params are set.
     if (plotId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: plotId');
+    }
+    if (createWorldPropertyPlotShowroomRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorldPropertyPlotShowroomRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -5175,14 +5682,14 @@ class WorldApi {
       .replaceAll('{plotId}', plotId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldPropertyPlotShowroomRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -5202,8 +5709,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] plotId (required):
-  Future<CreateWorldPropertyPlotShowroomResponse> createWorldPropertyPlotShowroom(String plotId,) async {
-    final response = await createWorldPropertyPlotShowroomWithHttpInfo(plotId,);
+  ///
+  /// * [CreateWorldPropertyPlotShowroomRequest] createWorldPropertyPlotShowroomRequest (required):
+  Future<CreateWorldPropertyPlotShowroomResponse> createWorldPropertyPlotShowroom(String plotId, CreateWorldPropertyPlotShowroomRequest createWorldPropertyPlotShowroomRequest,) async {
+    final response = await createWorldPropertyPlotShowroomWithHttpInfo(plotId, createWorldPropertyPlotShowroomRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5220,19 +5729,28 @@ class WorldApi {
   /// Ban someone owner-wide or from one showroom.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWorldPropertyTrespassedWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldPropertyTrespassedRequest] createWorldPropertyTrespassedRequest (required):
+  Future<Response> createWorldPropertyTrespassedWithHttpInfo(CreateWorldPropertyTrespassedRequest createWorldPropertyTrespassedRequest,) async {
+    // Verify required params are set.
+    if (createWorldPropertyTrespassedRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorldPropertyTrespassedRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/property/trespassed';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldPropertyTrespassedRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -5248,8 +5766,12 @@ class WorldApi {
   }
 
   /// Ban someone owner-wide or from one showroom.
-  Future<ListWorldPropertyTrespassedResponse> createWorldPropertyTrespassed() async {
-    final response = await createWorldPropertyTrespassedWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldPropertyTrespassedRequest] createWorldPropertyTrespassedRequest (required):
+  Future<ListWorldPropertyTrespassedResponse> createWorldPropertyTrespassed(CreateWorldPropertyTrespassedRequest createWorldPropertyTrespassedRequest,) async {
+    final response = await createWorldPropertyTrespassedWithHttpInfo(createWorldPropertyTrespassedRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5266,19 +5788,28 @@ class WorldApi {
   /// Open a Space (sellers only, at most two): slug, name, venue, optional membership and about.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWorldSpaceWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldSpaceRequest] createWorldSpaceRequest (required):
+  Future<Response> createWorldSpaceWithHttpInfo(CreateWorldSpaceRequest createWorldSpaceRequest,) async {
+    // Verify required params are set.
+    if (createWorldSpaceRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorldSpaceRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/spaces';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldSpaceRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -5294,8 +5825,12 @@ class WorldApi {
   }
 
   /// Open a Space (sellers only, at most two): slug, name, venue, optional membership and about.
-  Future<CreateWorldSpaceResponse> createWorldSpace() async {
-    final response = await createWorldSpaceWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldSpaceRequest] createWorldSpaceRequest (required):
+  Future<CreateWorldSpaceResponse> createWorldSpace(CreateWorldSpaceRequest createWorldSpaceRequest,) async {
+    final response = await createWorldSpaceWithHttpInfo(createWorldSpaceRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5316,10 +5851,15 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<Response> createWorldSpaceEventWithHttpInfo(String slug,) async {
+  ///
+  /// * [CreateWorldSpaceEventRequest] createWorldSpaceEventRequest (required):
+  Future<Response> createWorldSpaceEventWithHttpInfo(String slug, CreateWorldSpaceEventRequest createWorldSpaceEventRequest,) async {
     // Verify required params are set.
     if (slug == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
+    }
+    if (createWorldSpaceEventRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorldSpaceEventRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -5327,14 +5867,14 @@ class WorldApi {
       .replaceAll('{slug}', slug);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldSpaceEventRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -5354,8 +5894,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<CreateWorldSpaceEventResponse> createWorldSpaceEvent(String slug,) async {
-    final response = await createWorldSpaceEventWithHttpInfo(slug,);
+  ///
+  /// * [CreateWorldSpaceEventRequest] createWorldSpaceEventRequest (required):
+  Future<CreateWorldSpaceEventResponse> createWorldSpaceEvent(String slug, CreateWorldSpaceEventRequest createWorldSpaceEventRequest,) async {
+    final response = await createWorldSpaceEventWithHttpInfo(slug, createWorldSpaceEventRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5378,13 +5920,18 @@ class WorldApi {
   /// * [String] slug (required):
   ///
   /// * [String] id (required):
-  Future<Response> createWorldSpaceEventRsvpWithHttpInfo(String slug, String id,) async {
+  ///
+  /// * [CreateWorldSpaceEventRsvpRequest] createWorldSpaceEventRsvpRequest (required):
+  Future<Response> createWorldSpaceEventRsvpWithHttpInfo(String slug, String id, CreateWorldSpaceEventRsvpRequest createWorldSpaceEventRsvpRequest,) async {
     // Verify required params are set.
     if (slug == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
     }
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createWorldSpaceEventRsvpRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorldSpaceEventRsvpRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -5393,14 +5940,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldSpaceEventRsvpRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -5422,8 +5969,10 @@ class WorldApi {
   /// * [String] slug (required):
   ///
   /// * [String] id (required):
-  Future<CreateWorldSpaceEventRsvpResponse> createWorldSpaceEventRsvp(String slug, String id,) async {
-    final response = await createWorldSpaceEventRsvpWithHttpInfo(slug, id,);
+  ///
+  /// * [CreateWorldSpaceEventRsvpRequest] createWorldSpaceEventRsvpRequest (required):
+  Future<CreateWorldSpaceEventRsvpResponse> createWorldSpaceEventRsvp(String slug, String id, CreateWorldSpaceEventRsvpRequest createWorldSpaceEventRsvpRequest,) async {
+    final response = await createWorldSpaceEventRsvpWithHttpInfo(slug, id, createWorldSpaceEventRsvpRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5444,10 +5993,15 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<Response> createWorldSpaceInviteWithHttpInfo(String slug,) async {
+  ///
+  /// * [UserIdRequest] userIdRequest (required):
+  Future<Response> createWorldSpaceInviteWithHttpInfo(String slug, UserIdRequest userIdRequest,) async {
     // Verify required params are set.
     if (slug == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
+    }
+    if (userIdRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: userIdRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -5455,14 +6009,14 @@ class WorldApi {
       .replaceAll('{slug}', slug);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = userIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -5482,8 +6036,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<CreateWorldSpaceInviteResponse> createWorldSpaceInvite(String slug,) async {
-    final response = await createWorldSpaceInviteWithHttpInfo(slug,);
+  ///
+  /// * [UserIdRequest] userIdRequest (required):
+  Future<CreateWorldSpaceInviteResponse> createWorldSpaceInvite(String slug, UserIdRequest userIdRequest,) async {
+    final response = await createWorldSpaceInviteWithHttpInfo(slug, userIdRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5626,13 +6182,18 @@ class WorldApi {
   /// * [String] slug (required):
   ///
   /// * [String] userId (required):
-  Future<Response> createWorldSpaceRequestByUserIdWithHttpInfo(String slug, String userId,) async {
+  ///
+  /// * [CreateWorldSpaceRequestByUserIdRequest] createWorldSpaceRequestByUserIdRequest (required):
+  Future<Response> createWorldSpaceRequestByUserIdWithHttpInfo(String slug, String userId, CreateWorldSpaceRequestByUserIdRequest createWorldSpaceRequestByUserIdRequest,) async {
     // Verify required params are set.
     if (slug == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
     }
     if (userId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: userId');
+    }
+    if (createWorldSpaceRequestByUserIdRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorldSpaceRequestByUserIdRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -5641,14 +6202,14 @@ class WorldApi {
       .replaceAll('{userId}', userId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldSpaceRequestByUserIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -5670,8 +6231,10 @@ class WorldApi {
   /// * [String] slug (required):
   ///
   /// * [String] userId (required):
-  Future<CreateWorldSpaceRequestByUserIdResponse> createWorldSpaceRequestByUserId(String slug, String userId,) async {
-    final response = await createWorldSpaceRequestByUserIdWithHttpInfo(slug, userId,);
+  ///
+  /// * [CreateWorldSpaceRequestByUserIdRequest] createWorldSpaceRequestByUserIdRequest (required):
+  Future<CreateWorldSpaceRequestByUserIdResponse> createWorldSpaceRequestByUserId(String slug, String userId, CreateWorldSpaceRequestByUserIdRequest createWorldSpaceRequestByUserIdRequest,) async {
+    final response = await createWorldSpaceRequestByUserIdWithHttpInfo(slug, userId, createWorldSpaceRequestByUserIdRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5692,10 +6255,15 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<Response> createWorldSpaceRoleWithHttpInfo(String slug,) async {
+  ///
+  /// * [CreateWorldSpaceRoleRequest] createWorldSpaceRoleRequest (required):
+  Future<Response> createWorldSpaceRoleWithHttpInfo(String slug, CreateWorldSpaceRoleRequest createWorldSpaceRoleRequest,) async {
     // Verify required params are set.
     if (slug == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
+    }
+    if (createWorldSpaceRoleRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorldSpaceRoleRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -5703,14 +6271,14 @@ class WorldApi {
       .replaceAll('{slug}', slug);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldSpaceRoleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -5730,8 +6298,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<CreateWorldSpaceRoleResponse> createWorldSpaceRole(String slug,) async {
-    final response = await createWorldSpaceRoleWithHttpInfo(slug,);
+  ///
+  /// * [CreateWorldSpaceRoleRequest] createWorldSpaceRoleRequest (required):
+  Future<CreateWorldSpaceRoleResponse> createWorldSpaceRole(String slug, CreateWorldSpaceRoleRequest createWorldSpaceRoleRequest,) async {
+    final response = await createWorldSpaceRoleWithHttpInfo(slug, createWorldSpaceRoleRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5752,10 +6322,15 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWorldStaffApplicationDecideWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWorldStaffApplicationDecideRequest] createWorldStaffApplicationDecideRequest (required):
+  Future<Response> createWorldStaffApplicationDecideWithHttpInfo(String id, CreateWorldStaffApplicationDecideRequest createWorldStaffApplicationDecideRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createWorldStaffApplicationDecideRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorldStaffApplicationDecideRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -5763,14 +6338,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldStaffApplicationDecideRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -5790,8 +6365,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWorldStaffApplicationDecideResponse> createWorldStaffApplicationDecide(String id,) async {
-    final response = await createWorldStaffApplicationDecideWithHttpInfo(id,);
+  ///
+  /// * [CreateWorldStaffApplicationDecideRequest] createWorldStaffApplicationDecideRequest (required):
+  Future<CreateWorldStaffApplicationDecideResponse> createWorldStaffApplicationDecide(String id, CreateWorldStaffApplicationDecideRequest createWorldStaffApplicationDecideRequest,) async {
+    final response = await createWorldStaffApplicationDecideWithHttpInfo(id, createWorldStaffApplicationDecideRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5812,10 +6389,15 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWorldStaffAssignmentRateWorkerWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWorldStaffAssignmentRateWorkerRequest] createWorldStaffAssignmentRateWorkerRequest (required):
+  Future<Response> createWorldStaffAssignmentRateWorkerWithHttpInfo(String id, CreateWorldStaffAssignmentRateWorkerRequest createWorldStaffAssignmentRateWorkerRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createWorldStaffAssignmentRateWorkerRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorldStaffAssignmentRateWorkerRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -5823,14 +6405,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldStaffAssignmentRateWorkerRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -5850,8 +6432,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWorldStaffAssignmentRateWorkerResponse> createWorldStaffAssignmentRateWorker(String id,) async {
-    final response = await createWorldStaffAssignmentRateWorkerWithHttpInfo(id,);
+  ///
+  /// * [CreateWorldStaffAssignmentRateWorkerRequest] createWorldStaffAssignmentRateWorkerRequest (required):
+  Future<CreateWorldStaffAssignmentRateWorkerResponse> createWorldStaffAssignmentRateWorker(String id, CreateWorldStaffAssignmentRateWorkerRequest createWorldStaffAssignmentRateWorkerRequest,) async {
+    final response = await createWorldStaffAssignmentRateWorkerWithHttpInfo(id, createWorldStaffAssignmentRateWorkerRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5868,19 +6452,28 @@ class WorldApi {
   /// Post a job: a showroom, stall or convention, pay, recurrence and rules.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWorldStaffPostingWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldStaffPostingRequest] createWorldStaffPostingRequest (required):
+  Future<Response> createWorldStaffPostingWithHttpInfo(CreateWorldStaffPostingRequest createWorldStaffPostingRequest,) async {
+    // Verify required params are set.
+    if (createWorldStaffPostingRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorldStaffPostingRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/staff/postings';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldStaffPostingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -5896,8 +6489,12 @@ class WorldApi {
   }
 
   /// Post a job: a showroom, stall or convention, pay, recurrence and rules.
-  Future<WorldStaffPostingResponse> createWorldStaffPosting() async {
-    final response = await createWorldStaffPostingWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorldStaffPostingRequest] createWorldStaffPostingRequest (required):
+  Future<WorldStaffPostingResponse> createWorldStaffPosting(CreateWorldStaffPostingRequest createWorldStaffPostingRequest,) async {
+    final response = await createWorldStaffPostingWithHttpInfo(createWorldStaffPostingRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5918,10 +6515,15 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWorldStaffPostingStatusWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWorldStaffPostingStatusRequest] createWorldStaffPostingStatusRequest (required):
+  Future<Response> createWorldStaffPostingStatusWithHttpInfo(String id, CreateWorldStaffPostingStatusRequest createWorldStaffPostingStatusRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createWorldStaffPostingStatusRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorldStaffPostingStatusRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -5929,14 +6531,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldStaffPostingStatusRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -5956,8 +6558,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<WorldStaffPostingResponse> createWorldStaffPostingStatus(String id,) async {
-    final response = await createWorldStaffPostingStatusWithHttpInfo(id,);
+  ///
+  /// * [CreateWorldStaffPostingStatusRequest] createWorldStaffPostingStatusRequest (required):
+  Future<WorldStaffPostingResponse> createWorldStaffPostingStatus(String id, CreateWorldStaffPostingStatusRequest createWorldStaffPostingStatusRequest,) async {
+    final response = await createWorldStaffPostingStatusWithHttpInfo(id, createWorldStaffPostingStatusRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -5971,17 +6575,22 @@ class WorldApi {
     return Future<WorldStaffPostingResponse>.value();
   }
 
-  /// Pay your street's upkeep forward.
+  /// Pay your store's street upkeep forward.
   ///
   /// Note: This method returns the HTTP [Response].
   ///
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWorldStreetOwnedUpkeepPayWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWorldStreetOwnedUpkeepPayRequest] createWorldStreetOwnedUpkeepPayRequest (required):
+  Future<Response> createWorldStreetOwnedUpkeepPayWithHttpInfo(String id, CreateWorldStreetOwnedUpkeepPayRequest createWorldStreetOwnedUpkeepPayRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createWorldStreetOwnedUpkeepPayRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorldStreetOwnedUpkeepPayRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -5989,14 +6598,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldStreetOwnedUpkeepPayRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -6011,13 +6620,15 @@ class WorldApi {
     );
   }
 
-  /// Pay your street's upkeep forward.
+  /// Pay your store's street upkeep forward.
   ///
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWorldStreetOwnedUpkeepPayResponse> createWorldStreetOwnedUpkeepPay(String id,) async {
-    final response = await createWorldStreetOwnedUpkeepPayWithHttpInfo(id,);
+  ///
+  /// * [CreateWorldStreetOwnedUpkeepPayRequest] createWorldStreetOwnedUpkeepPayRequest (required):
+  Future<CreateWorldStreetOwnedUpkeepPayResponse> createWorldStreetOwnedUpkeepPay(String id, CreateWorldStreetOwnedUpkeepPayRequest createWorldStreetOwnedUpkeepPayRequest,) async {
+    final response = await createWorldStreetOwnedUpkeepPayWithHttpInfo(id, createWorldStreetOwnedUpkeepPayRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -6098,10 +6709,15 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWorldWorkAssignmentRateEmployerWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWorldWorkAssignmentRateEmployerRequest] createWorldWorkAssignmentRateEmployerRequest (required):
+  Future<Response> createWorldWorkAssignmentRateEmployerWithHttpInfo(String id, CreateWorldWorkAssignmentRateEmployerRequest createWorldWorkAssignmentRateEmployerRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createWorldWorkAssignmentRateEmployerRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorldWorkAssignmentRateEmployerRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -6109,14 +6725,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldWorkAssignmentRateEmployerRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -6136,8 +6752,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWorldStaffAssignmentRateWorkerResponse> createWorldWorkAssignmentRateEmployer(String id,) async {
-    final response = await createWorldWorkAssignmentRateEmployerWithHttpInfo(id,);
+  ///
+  /// * [CreateWorldWorkAssignmentRateEmployerRequest] createWorldWorkAssignmentRateEmployerRequest (required):
+  Future<CreateWorldStaffAssignmentRateWorkerResponse> createWorldWorkAssignmentRateEmployer(String id, CreateWorldWorkAssignmentRateEmployerRequest createWorldWorkAssignmentRateEmployerRequest,) async {
+    final response = await createWorldWorkAssignmentRateEmployerWithHttpInfo(id, createWorldWorkAssignmentRateEmployerRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -6158,7 +6776,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWorldWorkPostingApplyWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateVideoRequestDeclineRequest] createVideoRequestDeclineRequest:
+  Future<Response> createWorldWorkPostingApplyWithHttpInfo(String id, { CreateVideoRequestDeclineRequest createVideoRequestDeclineRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -6169,14 +6789,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createVideoRequestDeclineRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -6196,8 +6816,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWorldWorkPostingApplyResponse> createWorldWorkPostingApply(String id,) async {
-    final response = await createWorldWorkPostingApplyWithHttpInfo(id,);
+  ///
+  /// * [CreateVideoRequestDeclineRequest] createVideoRequestDeclineRequest:
+  Future<CreateWorldWorkPostingApplyResponse> createWorldWorkPostingApply(String id, { CreateVideoRequestDeclineRequest createVideoRequestDeclineRequest, }) async {
+    final response = await createWorldWorkPostingApplyWithHttpInfo(id,  createVideoRequestDeclineRequest: createVideoRequestDeclineRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -6434,10 +7056,15 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteSpatialSceneNodeWithHttpInfo(String id,) async {
+  ///
+  /// * [DeleteSpatialSceneNodeRequest] deleteSpatialSceneNodeRequest (required):
+  Future<Response> deleteSpatialSceneNodeWithHttpInfo(String id, DeleteSpatialSceneNodeRequest deleteSpatialSceneNodeRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (deleteSpatialSceneNodeRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: deleteSpatialSceneNodeRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -6445,14 +7072,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = deleteSpatialSceneNodeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -6472,8 +7099,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<DeleteSpatialSceneNodeResponse> deleteSpatialSceneNode(String id,) async {
-    final response = await deleteSpatialSceneNodeWithHttpInfo(id,);
+  ///
+  /// * [DeleteSpatialSceneNodeRequest] deleteSpatialSceneNodeRequest (required):
+  Future<DeleteSpatialSceneNodeResponse> deleteSpatialSceneNode(String id, DeleteSpatialSceneNodeRequest deleteSpatialSceneNodeRequest,) async {
+    final response = await deleteSpatialSceneNodeWithHttpInfo(id, deleteSpatialSceneNodeRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -6494,10 +7123,15 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteSpatialSceneWarehouseStockWithHttpInfo(String id,) async {
+  ///
+  /// * [DeleteSpatialSceneWarehouseStockRequest] deleteSpatialSceneWarehouseStockRequest (required):
+  Future<Response> deleteSpatialSceneWarehouseStockWithHttpInfo(String id, DeleteSpatialSceneWarehouseStockRequest deleteSpatialSceneWarehouseStockRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (deleteSpatialSceneWarehouseStockRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: deleteSpatialSceneWarehouseStockRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -6505,14 +7139,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = deleteSpatialSceneWarehouseStockRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -6532,8 +7166,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<DeleteSpatialSceneGrantResponse> deleteSpatialSceneWarehouseStock(String id,) async {
-    final response = await deleteSpatialSceneWarehouseStockWithHttpInfo(id,);
+  ///
+  /// * [DeleteSpatialSceneWarehouseStockRequest] deleteSpatialSceneWarehouseStockRequest (required):
+  Future<DeleteSpatialSceneGrantResponse> deleteSpatialSceneWarehouseStock(String id, DeleteSpatialSceneWarehouseStockRequest deleteSpatialSceneWarehouseStockRequest,) async {
+    final response = await deleteSpatialSceneWarehouseStockWithHttpInfo(id, deleteSpatialSceneWarehouseStockRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -6794,7 +7430,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteWorldGamePackageWithHttpInfo(String id,) async {
+  ///
+  /// * [DeleteWorldExperienceRequest] deleteWorldExperienceRequest:
+  Future<Response> deleteWorldGamePackageWithHttpInfo(String id, { DeleteWorldExperienceRequest deleteWorldExperienceRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -6805,14 +7443,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = deleteWorldExperienceRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -6832,8 +7470,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<DeleteWorldGamePackageResponse> deleteWorldGamePackage(String id,) async {
-    final response = await deleteWorldGamePackageWithHttpInfo(id,);
+  ///
+  /// * [DeleteWorldExperienceRequest] deleteWorldExperienceRequest:
+  Future<DeleteWorldGamePackageResponse> deleteWorldGamePackage(String id, { DeleteWorldExperienceRequest deleteWorldExperienceRequest, }) async {
+    final response = await deleteWorldGamePackageWithHttpInfo(id,  deleteWorldExperienceRequest: deleteWorldExperienceRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -7434,10 +8074,15 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] userId (required):
-  Future<Response> deleteWorldPropertyTrespassedWithHttpInfo(String userId,) async {
+  ///
+  /// * [String] place (required):
+  Future<Response> deleteWorldPropertyTrespassedWithHttpInfo(String userId, String place,) async {
     // Verify required params are set.
     if (userId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: userId');
+    }
+    if (place == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: place');
     }
 
     // ignore: prefer_const_declarations
@@ -7450,6 +8095,8 @@ class WorldApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'place', place));
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -7472,8 +8119,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] userId (required):
-  Future<DeleteSpatialSceneGrantResponse> deleteWorldPropertyTrespassed(String userId,) async {
-    final response = await deleteWorldPropertyTrespassedWithHttpInfo(userId,);
+  ///
+  /// * [String] place (required):
+  Future<DeleteSpatialSceneGrantResponse> deleteWorldPropertyTrespassed(String userId, String place,) async {
+    final response = await deleteWorldPropertyTrespassedWithHttpInfo(userId, place,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -10044,7 +10693,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getWorldGamePackageStatWithHttpInfo(String id,) async {
+  ///
+  /// * [num] days:
+  Future<Response> getWorldGamePackageStatWithHttpInfo(String id, { num days, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -10060,6 +10711,10 @@ class WorldApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (days != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'days', days));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -10082,8 +10737,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetWorldGamePackageStatResponse> getWorldGamePackageStat(String id,) async {
-    final response = await getWorldGamePackageStatWithHttpInfo(id,);
+  ///
+  /// * [num] days:
+  Future<GetWorldGamePackageStatResponse> getWorldGamePackageStat(String id, { num days, }) async {
+    final response = await getWorldGamePackageStatWithHttpInfo(id,  days: days, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -10164,7 +10821,11 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] kind (required):
-  Future<Response> getWorldGameTemplateWithHttpInfo(String kind,) async {
+  ///
+  /// * [String] id:
+  ///
+  /// * [String] name:
+  Future<Response> getWorldGameTemplateWithHttpInfo(String kind, { String id, String name, }) async {
     // Verify required params are set.
     if (kind == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: kind');
@@ -10180,6 +10841,13 @@ class WorldApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (id != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'id', id));
+    }
+    if (name != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'name', name));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -10202,8 +10870,12 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] kind (required):
-  Future<GetWorldGameTemplateResponse> getWorldGameTemplate(String kind,) async {
-    final response = await getWorldGameTemplateWithHttpInfo(kind,);
+  ///
+  /// * [String] id:
+  ///
+  /// * [String] name:
+  Future<GetWorldGameTemplateResponse> getWorldGameTemplate(String kind, { String id, String name, }) async {
+    final response = await getWorldGameTemplateWithHttpInfo(kind,  id: id, name: name, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -11907,6 +12579,146 @@ class WorldApi {
     return Future<GetWorldStaffReputationResponse>.value();
   }
 
+  /// The stands of one of your places: kind plot (the showroom standing on it; none = no stands) or showroom. Same fields as /api/v1/world/stands/shop.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] kind (required):
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [String] storefrontId:
+  ///   Which store (else X-Storefront-Id, else your default store).
+  Future<Response> getWorldStandWithHttpInfo(String kind, String id, { String storefrontId, }) async {
+    // Verify required params are set.
+    if (kind == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: kind');
+    }
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/world/stands/{kind}/{id}'
+      .replaceAll('{kind}', kind)
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (storefrontId != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'storefrontId', storefrontId));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// The stands of one of your places: kind plot (the showroom standing on it; none = no stands) or showroom. Same fields as /api/v1/world/stands/shop.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] kind (required):
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [String] storefrontId:
+  ///   Which store (else X-Storefront-Id, else your default store).
+  Future<GetWorldStandResponse> getWorldStand(String kind, String id, { String storefrontId, }) async {
+    final response = await getWorldStandWithHttpInfo(kind, id,  storefrontId: storefrontId, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWorldStandResponse',) as GetWorldStandResponse;
+    
+    }
+    return Future<GetWorldStandResponse>.value();
+  }
+
+  /// The stands of your shop (its primary showroom's visible fixtures, in order): index (what a drop's world.boothSpotIndex stores), name, display, units and capacity, whether another of your drops already stands there (takenBy) and priceCents (null: your own place costs nothing extra).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] storefrontId:
+  ///   Which store (else X-Storefront-Id, else your default store).
+  Future<Response> getWorldStandShopWithHttpInfo({ String storefrontId, }) async {
+    // Verify required params are set.
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/world/stands/shop';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (storefrontId != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'storefrontId', storefrontId));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// The stands of your shop (its primary showroom's visible fixtures, in order): index (what a drop's world.boothSpotIndex stores), name, display, units and capacity, whether another of your drops already stands there (takenBy) and priceCents (null: your own place costs nothing extra).
+  ///
+  /// Parameters:
+  ///
+  /// * [String] storefrontId:
+  ///   Which store (else X-Storefront-Id, else your default store).
+  Future<GetWorldStandResponse> getWorldStandShop({ String storefrontId, }) async {
+    final response = await getWorldStandShopWithHttpInfo( storefrontId: storefrontId, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWorldStandResponse',) as GetWorldStandResponse;
+    
+    }
+    return Future<GetWorldStandResponse>.value();
+  }
+
   /// A street's fund: the CBX property payments on its plots over the last four weeks, and the street events it unlocked.
   ///
   /// Note: This method returns the HTTP [Response].
@@ -11967,7 +12779,7 @@ class WorldApi {
     return Future<GetWorldStreetFundResponse>.value();
   }
 
-  /// A street you own: tenants, applications, upkeep, look, fund.
+  /// A street your store owns: tenants, applications, upkeep, look, fund, and the owning `store`.
   ///
   /// Note: This method returns the HTTP [Response].
   ///
@@ -12007,7 +12819,7 @@ class WorldApi {
     );
   }
 
-  /// A street you own: tenants, applications, upkeep, look, fund.
+  /// A street your store owns: tenants, applications, upkeep, look, fund, and the owning `store`.
   ///
   /// Parameters:
   ///
@@ -12200,10 +13012,20 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getWorldVenueQuoteWithHttpInfo(String id,) async {
+  ///
+  /// * [String] startsOn (required):
+  ///
+  /// * [String] endsOn (required):
+  Future<Response> getWorldVenueQuoteWithHttpInfo(String id, String startsOn, String endsOn,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (startsOn == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: startsOn');
+    }
+    if (endsOn == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: endsOn');
     }
 
     // ignore: prefer_const_declarations
@@ -12216,6 +13038,9 @@ class WorldApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'startsOn', startsOn));
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'endsOn', endsOn));
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -12238,8 +13063,12 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetWorldVenueQuoteResponse> getWorldVenueQuote(String id,) async {
-    final response = await getWorldVenueQuoteWithHttpInfo(id,);
+  ///
+  /// * [String] startsOn (required):
+  ///
+  /// * [String] endsOn (required):
+  Future<GetWorldVenueQuoteResponse> getWorldVenueQuote(String id, String startsOn, String endsOn,) async {
+    final response = await getWorldVenueQuoteWithHttpInfo(id, startsOn, endsOn,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -12493,7 +13322,17 @@ class WorldApi {
   ///
   /// * [String] storefrontId:
   ///   Which store (else X-Storefront-Id, else your default store).
-  Future<Response> listShowroomItemSearchWithHttpInfo(String id, { String storefrontId, }) async {
+  ///
+  /// * [String] q:
+  ///
+  /// * [String] brand:
+  ///
+  /// * [String] category:
+  ///
+  /// * [String] condition:
+  ///
+  /// * [String] listed:
+  Future<Response> listShowroomItemSearchWithHttpInfo(String id, { String storefrontId, String q, String brand, String category, String condition, String listed, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -12512,6 +13351,21 @@ class WorldApi {
 
     if (storefrontId != null) {
       queryParams.addAll(_convertParametersForCollectionFormat('', 'storefrontId', storefrontId));
+    }
+    if (q != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+    }
+    if (brand != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'brand', brand));
+    }
+    if (category != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
+    }
+    if (condition != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'condition', condition));
+    }
+    if (listed != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'listed', listed));
     }
 
     const authNames = <String>['PersonalAccessToken'];
@@ -12538,8 +13392,18 @@ class WorldApi {
   ///
   /// * [String] storefrontId:
   ///   Which store (else X-Storefront-Id, else your default store).
-  Future<ListShowroomItemSearchResponse> listShowroomItemSearch(String id, { String storefrontId, }) async {
-    final response = await listShowroomItemSearchWithHttpInfo(id,  storefrontId: storefrontId, );
+  ///
+  /// * [String] q:
+  ///
+  /// * [String] brand:
+  ///
+  /// * [String] category:
+  ///
+  /// * [String] condition:
+  ///
+  /// * [String] listed:
+  Future<ListShowroomItemSearchResponse> listShowroomItemSearch(String id, { String storefrontId, String q, String brand, String category, String condition, String listed, }) async {
+    final response = await listShowroomItemSearchWithHttpInfo(id,  storefrontId: storefrontId, q: q, brand: brand, category: category, condition: condition, listed: listed, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -12728,7 +13592,11 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> listSpatialSceneWarehouseUnplacedWithHttpInfo(String id,) async {
+  ///
+  /// * [String] q:
+  ///
+  /// * [num] limit:
+  Future<Response> listSpatialSceneWarehouseUnplacedWithHttpInfo(String id, { String q, num limit, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -12744,6 +13612,13 @@ class WorldApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (q != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -12766,8 +13641,12 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListSpatialSceneWarehouseUnplacedResponse> listSpatialSceneWarehouseUnplaced(String id,) async {
-    final response = await listSpatialSceneWarehouseUnplacedWithHttpInfo(id,);
+  ///
+  /// * [String] q:
+  ///
+  /// * [num] limit:
+  Future<ListSpatialSceneWarehouseUnplacedResponse> listSpatialSceneWarehouseUnplaced(String id, { String q, num limit, }) async {
+    final response = await listSpatialSceneWarehouseUnplacedWithHttpInfo(id,  q: q, limit: limit, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -13357,7 +14236,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> listWorldConventionMessagesWithHttpInfo(String id,) async {
+  ///
+  /// * [String] with_:
+  Future<Response> listWorldConventionMessagesWithHttpInfo(String id, { String with_, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -13373,6 +14254,10 @@ class WorldApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (with_ != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'with', with_));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -13395,8 +14280,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListWorldConventionMessagesResponse> listWorldConventionMessages(String id,) async {
-    final response = await listWorldConventionMessagesWithHttpInfo(id,);
+  ///
+  /// * [String] with_:
+  Future<ListWorldConventionMessagesResponse> listWorldConventionMessages(String id, { String with_, }) async {
+    final response = await listWorldConventionMessagesWithHttpInfo(id,  with_: with_, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -13816,7 +14703,13 @@ class WorldApi {
   /// Decor copies other people are reselling (asks in COSM); optional pair filter. Read only: listing and buying stay on crossly.net.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listWorldDecorMarketWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] pair:
+  Future<Response> listWorldDecorMarketWithHttpInfo({ String pair, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/decor/market';
 
@@ -13826,6 +14719,10 @@ class WorldApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (pair != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'pair', pair));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -13844,8 +14741,12 @@ class WorldApi {
   }
 
   /// Decor copies other people are reselling (asks in COSM); optional pair filter. Read only: listing and buying stay on crossly.net.
-  Future<ListWorldDecorMarketResponse> listWorldDecorMarket() async {
-    final response = await listWorldDecorMarketWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] pair:
+  Future<ListWorldDecorMarketResponse> listWorldDecorMarket({ String pair, }) async {
+    final response = await listWorldDecorMarketWithHttpInfo( pair: pair, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -14580,7 +15481,33 @@ class WorldApi {
   /// The public Job Board, filterable.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listWorldJobBoardWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] role:
+  ///
+  /// * [String] rail:
+  ///
+  /// * [String] basis:
+  ///
+  /// * [String] place:
+  ///
+  /// * [num] minPayCents:
+  ///
+  /// * [num] minEmployerRep:
+  ///
+  /// * [String] after:
+  ///
+  /// * [String] before:
+  ///
+  /// * [String] q:
+  ///
+  /// * [String] sort:
+  ///
+  /// * [num] limit:
+  Future<Response> listWorldJobBoardWithHttpInfo({ String role, String rail, String basis, String place, num minPayCents, num minEmployerRep, String after, String before, String q, String sort, num limit, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/jobs/board';
 
@@ -14590,6 +15517,40 @@ class WorldApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (role != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'role', role));
+    }
+    if (rail != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'rail', rail));
+    }
+    if (basis != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'basis', basis));
+    }
+    if (place != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'place', place));
+    }
+    if (minPayCents != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'minPayCents', minPayCents));
+    }
+    if (minEmployerRep != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'minEmployerRep', minEmployerRep));
+    }
+    if (after != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'after', after));
+    }
+    if (before != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'before', before));
+    }
+    if (q != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+    }
+    if (sort != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'sort', sort));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -14608,8 +15569,32 @@ class WorldApi {
   }
 
   /// The public Job Board, filterable.
-  Future<ListWorldJobBoardResponse> listWorldJobBoard() async {
-    final response = await listWorldJobBoardWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] role:
+  ///
+  /// * [String] rail:
+  ///
+  /// * [String] basis:
+  ///
+  /// * [String] place:
+  ///
+  /// * [num] minPayCents:
+  ///
+  /// * [num] minEmployerRep:
+  ///
+  /// * [String] after:
+  ///
+  /// * [String] before:
+  ///
+  /// * [String] q:
+  ///
+  /// * [String] sort:
+  ///
+  /// * [num] limit:
+  Future<ListWorldJobBoardResponse> listWorldJobBoard({ String role, String rail, String basis, String place, num minPayCents, num minEmployerRep, String after, String before, String q, String sort, num limit, }) async {
+    final response = await listWorldJobBoardWithHttpInfo( role: role, rail: rail, basis: basis, place: place, minPayCents: minPayCents, minEmployerRep: minEmployerRep, after: after, before: before, q: q, sort: sort, limit: limit, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -14672,7 +15657,33 @@ class WorldApi {
   /// Plots and streets for sale or rent in the Worlds Market.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listWorldMarketWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] kind:
+  ///
+  /// * [String] mode:
+  ///
+  /// * [String] street:
+  ///
+  /// * [String] theme:
+  ///
+  /// * [num] minPrice:
+  ///
+  /// * [num] maxPrice:
+  ///
+  /// * [String] size:
+  ///
+  /// * [String] traffic:
+  ///
+  /// * [String] sort:
+  ///
+  /// * [num] offset:
+  ///
+  /// * [num] limit:
+  Future<Response> listWorldMarketWithHttpInfo({ String kind, String mode, String street, String theme, num minPrice, num maxPrice, String size, String traffic, String sort, num offset, num limit, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/market';
 
@@ -14682,6 +15693,40 @@ class WorldApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (kind != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'kind', kind));
+    }
+    if (mode != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'mode', mode));
+    }
+    if (street != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'street', street));
+    }
+    if (theme != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'theme', theme));
+    }
+    if (minPrice != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'minPrice', minPrice));
+    }
+    if (maxPrice != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'maxPrice', maxPrice));
+    }
+    if (size != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'size', size));
+    }
+    if (traffic != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'traffic', traffic));
+    }
+    if (sort != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'sort', sort));
+    }
+    if (offset != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'offset', offset));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -14700,8 +15745,32 @@ class WorldApi {
   }
 
   /// Plots and streets for sale or rent in the Worlds Market.
-  Future<ListWorldMarketResponse> listWorldMarket() async {
-    final response = await listWorldMarketWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] kind:
+  ///
+  /// * [String] mode:
+  ///
+  /// * [String] street:
+  ///
+  /// * [String] theme:
+  ///
+  /// * [num] minPrice:
+  ///
+  /// * [num] maxPrice:
+  ///
+  /// * [String] size:
+  ///
+  /// * [String] traffic:
+  ///
+  /// * [String] sort:
+  ///
+  /// * [num] offset:
+  ///
+  /// * [num] limit:
+  Future<ListWorldMarketResponse> listWorldMarket({ String kind, String mode, String street, String theme, num minPrice, num maxPrice, String size, String traffic, String sort, num offset, num limit, }) async {
+    final response = await listWorldMarketWithHttpInfo( kind: kind, mode: mode, street: street, theme: theme, minPrice: minPrice, maxPrice: maxPrice, size: size, traffic: traffic, sort: sort, offset: offset, limit: limit, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -15244,7 +16313,15 @@ class WorldApi {
   /// Promoted places in Crossly World: boosted showrooms and conventions (Sponsored, labelled \"Promoted\"), with the token to send when one is opened.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listWorldPromotedWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] kind:
+  ///
+  /// * [num] limit:
+  Future<Response> listWorldPromotedWithHttpInfo({ String kind, num limit, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/promoted';
 
@@ -15254,6 +16331,13 @@ class WorldApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (kind != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'kind', kind));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -15272,8 +16356,14 @@ class WorldApi {
   }
 
   /// Promoted places in Crossly World: boosted showrooms and conventions (Sponsored, labelled \"Promoted\"), with the token to send when one is opened.
-  Future<ListWorldPromotedResponse> listWorldPromoted() async {
-    final response = await listWorldPromotedWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] kind:
+  ///
+  /// * [num] limit:
+  Future<ListWorldPromotedResponse> listWorldPromoted({ String kind, num limit, }) async {
+    final response = await listWorldPromotedWithHttpInfo( kind: kind, limit: limit, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -15474,7 +16564,13 @@ class WorldApi {
   /// Provenance trails: where in Crossly World your purchases were found, newest first (optionally ?listingIds=a,b -- platform listing ids). data: [{ platformListingId, slug (the listing public slug), kind (room | window | stall | space | drop | auction | worn | agent), place (its name, or null when gone), at, line -- e.g. \"Found at The Sneaker Vault, Oct 2026\" }]. Yours only.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listWorldProvenanceWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] listingIds:
+  Future<Response> listWorldProvenanceWithHttpInfo({ String listingIds, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/provenance';
 
@@ -15484,6 +16580,10 @@ class WorldApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (listingIds != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'listingIds', listingIds));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -15502,8 +16602,12 @@ class WorldApi {
   }
 
   /// Provenance trails: where in Crossly World your purchases were found, newest first (optionally ?listingIds=a,b -- platform listing ids). data: [{ platformListingId, slug (the listing public slug), kind (room | window | stall | space | drop | auction | worn | agent), place (its name, or null when gone), at, line -- e.g. \"Found at The Sneaker Vault, Oct 2026\" }]. Yours only.
-  Future<ListWorldProvenanceResponse> listWorldProvenance() async {
-    final response = await listWorldProvenanceWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] listingIds:
+  Future<ListWorldProvenanceResponse> listWorldProvenance({ String listingIds, }) async {
+    final response = await listWorldProvenanceWithHttpInfo( listingIds: listingIds, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -15718,7 +16822,13 @@ class WorldApi {
   /// The Spaces directory: seller-hosted clubs with a venue, members and events (optional venue filter).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listWorldSpacesWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] venue:
+  Future<Response> listWorldSpacesWithHttpInfo({ String venue, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/spaces';
 
@@ -15728,6 +16838,10 @@ class WorldApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (venue != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'venue', venue));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -15746,8 +16860,12 @@ class WorldApi {
   }
 
   /// The Spaces directory: seller-hosted clubs with a venue, members and events (optional venue filter).
-  Future<ListWorldSpacesResponse> listWorldSpaces() async {
-    final response = await listWorldSpacesWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] venue:
+  Future<ListWorldSpacesResponse> listWorldSpaces({ String venue, }) async {
+    final response = await listWorldSpacesWithHttpInfo( venue: venue, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -15764,7 +16882,13 @@ class WorldApi {
   /// Who applied to your postings, with their worker reputation.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listWorldStaffApplicantsWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] postingId:
+  Future<Response> listWorldStaffApplicantsWithHttpInfo({ String postingId, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/staff/applicants';
 
@@ -15774,6 +16898,10 @@ class WorldApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (postingId != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'postingId', postingId));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -15792,8 +16920,12 @@ class WorldApi {
   }
 
   /// Who applied to your postings, with their worker reputation.
-  Future<ListWorldStaffApplicantsResponse> listWorldStaffApplicants() async {
-    final response = await listWorldStaffApplicantsWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] postingId:
+  Future<ListWorldStaffApplicantsResponse> listWorldStaffApplicants({ String postingId, }) async {
+    final response = await listWorldStaffApplicantsWithHttpInfo( postingId: postingId, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -16178,7 +17310,15 @@ class WorldApi {
   /// The Convention Center halls for rent: size, floor, booths, price per day, and the days already taken (from, to).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listWorldVenuesWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] from:
+  ///
+  /// * [String] to:
+  Future<Response> listWorldVenuesWithHttpInfo({ String from, String to, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/venues';
 
@@ -16188,6 +17328,13 @@ class WorldApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (from != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'from', from));
+    }
+    if (to != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'to', to));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -16206,8 +17353,14 @@ class WorldApi {
   }
 
   /// The Convention Center halls for rent: size, floor, booths, price per day, and the days already taken (from, to).
-  Future<ListWorldVenuesResponse> listWorldVenues() async {
-    final response = await listWorldVenuesWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] from:
+  ///
+  /// * [String] to:
+  Future<ListWorldVenuesResponse> listWorldVenues({ String from, String to, }) async {
+    final response = await listWorldVenuesWithHttpInfo( from: from, to: to, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -16227,16 +17380,21 @@ class WorldApi {
   ///
   /// Parameters:
   ///
+  /// * [UpdateShowroomRequest] updateShowroomRequest (required):
+  ///
   /// * [String] storefrontId:
   ///   Which store (else X-Storefront-Id, else your default store).
-  Future<Response> updateShowroomWithHttpInfo({ String storefrontId, }) async {
+  Future<Response> updateShowroomWithHttpInfo(UpdateShowroomRequest updateShowroomRequest, { String storefrontId, }) async {
     // Verify required params are set.
+    if (updateShowroomRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateShowroomRequest');
+    }
 
     // ignore: prefer_const_declarations
     final path = r'/v1/showroom';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateShowroomRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
@@ -16247,7 +17405,7 @@ class WorldApi {
     }
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -16266,10 +17424,12 @@ class WorldApi {
   ///
   /// Parameters:
   ///
+  /// * [UpdateShowroomRequest] updateShowroomRequest (required):
+  ///
   /// * [String] storefrontId:
   ///   Which store (else X-Storefront-Id, else your default store).
-  Future<UpdateShowroomResponse> updateShowroom({ String storefrontId, }) async {
-    final response = await updateShowroomWithHttpInfo( storefrontId: storefrontId, );
+  Future<UpdateShowroomResponse> updateShowroom(UpdateShowroomRequest updateShowroomRequest, { String storefrontId, }) async {
+    final response = await updateShowroomWithHttpInfo(updateShowroomRequest,  storefrontId: storefrontId, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -16289,16 +17449,21 @@ class WorldApi {
   ///
   /// Parameters:
   ///
+  /// * [UpdateShowroom2Request] updateShowroom2Request (required):
+  ///
   /// * [String] storefrontId:
   ///   Which store (else X-Storefront-Id, else your default store).
-  Future<Response> updateShowroom2WithHttpInfo({ String storefrontId, }) async {
+  Future<Response> updateShowroom2WithHttpInfo(UpdateShowroom2Request updateShowroom2Request, { String storefrontId, }) async {
     // Verify required params are set.
+    if (updateShowroom2Request == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateShowroom2Request');
+    }
 
     // ignore: prefer_const_declarations
     final path = r'/v1/showroom';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateShowroom2Request;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
@@ -16309,7 +17474,7 @@ class WorldApi {
     }
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -16328,10 +17493,12 @@ class WorldApi {
   ///
   /// Parameters:
   ///
+  /// * [UpdateShowroom2Request] updateShowroom2Request (required):
+  ///
   /// * [String] storefrontId:
   ///   Which store (else X-Storefront-Id, else your default store).
-  Future<UpdateShowroom2Response> updateShowroom2({ String storefrontId, }) async {
-    final response = await updateShowroom2WithHttpInfo( storefrontId: storefrontId, );
+  Future<UpdateShowroom2Response> updateShowroom2(UpdateShowroom2Request updateShowroom2Request, { String storefrontId, }) async {
+    final response = await updateShowroom2WithHttpInfo(updateShowroom2Request,  storefrontId: storefrontId, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -16353,12 +17520,17 @@ class WorldApi {
   ///
   /// * [String] id (required):
   ///
+  /// * [UpdateShowroom2Request] updateShowroom2Request (required):
+  ///
   /// * [String] storefrontId:
   ///   Which store (else X-Storefront-Id, else your default store).
-  Future<Response> updateShowroom3WithHttpInfo(String id, { String storefrontId, }) async {
+  Future<Response> updateShowroom3WithHttpInfo(String id, UpdateShowroom2Request updateShowroom2Request, { String storefrontId, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updateShowroom2Request == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateShowroom2Request');
     }
 
     // ignore: prefer_const_declarations
@@ -16366,7 +17538,7 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateShowroom2Request;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
@@ -16377,7 +17549,7 @@ class WorldApi {
     }
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -16398,10 +17570,12 @@ class WorldApi {
   ///
   /// * [String] id (required):
   ///
+  /// * [UpdateShowroom2Request] updateShowroom2Request (required):
+  ///
   /// * [String] storefrontId:
   ///   Which store (else X-Storefront-Id, else your default store).
-  Future<UpdateShowroom2Response> updateShowroom3(String id, { String storefrontId, }) async {
-    final response = await updateShowroom3WithHttpInfo(id,  storefrontId: storefrontId, );
+  Future<UpdateShowroom2Response> updateShowroom3(String id, UpdateShowroom2Request updateShowroom2Request, { String storefrontId, }) async {
+    final response = await updateShowroom3WithHttpInfo(id, updateShowroom2Request,  storefrontId: storefrontId, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -16423,12 +17597,17 @@ class WorldApi {
   ///
   /// * [String] id (required):
   ///
+  /// * [UpdateShowroomRequest] updateShowroomRequest (required):
+  ///
   /// * [String] storefrontId:
   ///   Which store (else X-Storefront-Id, else your default store).
-  Future<Response> updateShowroomByIdWithHttpInfo(String id, { String storefrontId, }) async {
+  Future<Response> updateShowroomByIdWithHttpInfo(String id, UpdateShowroomRequest updateShowroomRequest, { String storefrontId, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updateShowroomRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateShowroomRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -16436,7 +17615,7 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateShowroomRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
@@ -16447,7 +17626,7 @@ class WorldApi {
     }
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -16468,10 +17647,12 @@ class WorldApi {
   ///
   /// * [String] id (required):
   ///
+  /// * [UpdateShowroomRequest] updateShowroomRequest (required):
+  ///
   /// * [String] storefrontId:
   ///   Which store (else X-Storefront-Id, else your default store).
-  Future<UpdateShowroomResponse> updateShowroomById(String id, { String storefrontId, }) async {
-    final response = await updateShowroomByIdWithHttpInfo(id,  storefrontId: storefrontId, );
+  Future<UpdateShowroomResponse> updateShowroomById(String id, UpdateShowroomRequest updateShowroomRequest, { String storefrontId, }) async {
+    final response = await updateShowroomByIdWithHttpInfo(id, updateShowroomRequest,  storefrontId: storefrontId, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -16554,13 +17735,18 @@ class WorldApi {
   /// * [String] id (required):
   ///
   /// * [String] nodeId (required):
-  Future<Response> updateSpatialSceneNodeWithHttpInfo(String id, String nodeId,) async {
+  ///
+  /// * [UpdateSpatialSceneNodeRequest] updateSpatialSceneNodeRequest (required):
+  Future<Response> updateSpatialSceneNodeWithHttpInfo(String id, String nodeId, UpdateSpatialSceneNodeRequest updateSpatialSceneNodeRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
     }
     if (nodeId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: nodeId');
+    }
+    if (updateSpatialSceneNodeRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateSpatialSceneNodeRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -16569,14 +17755,14 @@ class WorldApi {
       .replaceAll('{nodeId}', nodeId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateSpatialSceneNodeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -16598,8 +17784,10 @@ class WorldApi {
   /// * [String] id (required):
   ///
   /// * [String] nodeId (required):
-  Future<UpdateSpatialSceneNodeResponse> updateSpatialSceneNode(String id, String nodeId,) async {
-    final response = await updateSpatialSceneNodeWithHttpInfo(id, nodeId,);
+  ///
+  /// * [UpdateSpatialSceneNodeRequest] updateSpatialSceneNodeRequest (required):
+  Future<UpdateSpatialSceneNodeResponse> updateSpatialSceneNode(String id, String nodeId, UpdateSpatialSceneNodeRequest updateSpatialSceneNodeRequest,) async {
+    final response = await updateSpatialSceneNodeWithHttpInfo(id, nodeId, updateSpatialSceneNodeRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -16620,7 +17808,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateSpatialSceneSettingWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateSpatialSceneSettingRequest] updateSpatialSceneSettingRequest:
+  Future<Response> updateSpatialSceneSettingWithHttpInfo(String id, { UpdateSpatialSceneSettingRequest updateSpatialSceneSettingRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -16631,14 +17821,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateSpatialSceneSettingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -16658,8 +17848,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<SpatialSceneResponse> updateSpatialSceneSetting(String id,) async {
-    final response = await updateSpatialSceneSettingWithHttpInfo(id,);
+  ///
+  /// * [UpdateSpatialSceneSettingRequest] updateSpatialSceneSettingRequest:
+  Future<SpatialSceneResponse> updateSpatialSceneSetting(String id, { UpdateSpatialSceneSettingRequest updateSpatialSceneSettingRequest, }) async {
+    final response = await updateSpatialSceneSettingWithHttpInfo(id,  updateSpatialSceneSettingRequest: updateSpatialSceneSettingRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -16680,10 +17872,15 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateSpatialSceneShopLayoutWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateSpatialSceneShopLayoutRequest] updateSpatialSceneShopLayoutRequest (required):
+  Future<Response> updateSpatialSceneShopLayoutWithHttpInfo(String id, UpdateSpatialSceneShopLayoutRequest updateSpatialSceneShopLayoutRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updateSpatialSceneShopLayoutRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateSpatialSceneShopLayoutRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -16691,14 +17888,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateSpatialSceneShopLayoutRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -16718,8 +17915,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<UpdateSpatialSceneShopLayoutResponse> updateSpatialSceneShopLayout(String id,) async {
-    final response = await updateSpatialSceneShopLayoutWithHttpInfo(id,);
+  ///
+  /// * [UpdateSpatialSceneShopLayoutRequest] updateSpatialSceneShopLayoutRequest (required):
+  Future<UpdateSpatialSceneShopLayoutResponse> updateSpatialSceneShopLayout(String id, UpdateSpatialSceneShopLayoutRequest updateSpatialSceneShopLayoutRequest,) async {
+    final response = await updateSpatialSceneShopLayoutWithHttpInfo(id, updateSpatialSceneShopLayoutRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -16740,10 +17939,15 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateSpatialSceneWindowWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateBrandDropListingRequest] updateBrandDropListingRequest (required):
+  Future<Response> updateSpatialSceneWindowWithHttpInfo(String id, UpdateBrandDropListingRequest updateBrandDropListingRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updateBrandDropListingRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateBrandDropListingRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -16751,14 +17955,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateBrandDropListingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -16778,8 +17982,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<UpdateSpatialSceneWindowResponse> updateSpatialSceneWindow(String id,) async {
-    final response = await updateSpatialSceneWindowWithHttpInfo(id,);
+  ///
+  /// * [UpdateBrandDropListingRequest] updateBrandDropListingRequest (required):
+  Future<UpdateSpatialSceneWindowResponse> updateSpatialSceneWindow(String id, UpdateBrandDropListingRequest updateBrandDropListingRequest,) async {
+    final response = await updateSpatialSceneWindowWithHttpInfo(id, updateBrandDropListingRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -16860,10 +18066,15 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateSpatialStreetOwnedWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateSpatialStreetOwnedRequest] updateSpatialStreetOwnedRequest (required):
+  Future<Response> updateSpatialStreetOwnedWithHttpInfo(String id, UpdateSpatialStreetOwnedRequest updateSpatialStreetOwnedRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updateSpatialStreetOwnedRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateSpatialStreetOwnedRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -16871,14 +18082,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateSpatialStreetOwnedRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -16898,8 +18109,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<SpatialStreetResponse> updateSpatialStreetOwned(String id,) async {
-    final response = await updateSpatialStreetOwnedWithHttpInfo(id,);
+  ///
+  /// * [UpdateSpatialStreetOwnedRequest] updateSpatialStreetOwnedRequest (required):
+  Future<SpatialStreetResponse> updateSpatialStreetOwned(String id, UpdateSpatialStreetOwnedRequest updateSpatialStreetOwnedRequest,) async {
+    final response = await updateSpatialStreetOwnedWithHttpInfo(id, updateSpatialStreetOwnedRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -16916,19 +18129,28 @@ class WorldApi {
   /// Create or replace your AI attendant (BYOK: switching it on needs your AI key).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateWorldAttendantWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateWorldAttendantRequest] updateWorldAttendantRequest (required):
+  Future<Response> updateWorldAttendantWithHttpInfo(UpdateWorldAttendantRequest updateWorldAttendantRequest,) async {
+    // Verify required params are set.
+    if (updateWorldAttendantRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateWorldAttendantRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/attendant';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWorldAttendantRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -16944,8 +18166,12 @@ class WorldApi {
   }
 
   /// Create or replace your AI attendant (BYOK: switching it on needs your AI key).
-  Future<UpdateWorldAttendantResponse> updateWorldAttendant() async {
-    final response = await updateWorldAttendantWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateWorldAttendantRequest] updateWorldAttendantRequest (required):
+  Future<UpdateWorldAttendantResponse> updateWorldAttendant(UpdateWorldAttendantRequest updateWorldAttendantRequest,) async {
+    final response = await updateWorldAttendantWithHttpInfo(updateWorldAttendantRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -16962,19 +18188,25 @@ class WorldApi {
   /// Choose named or anonymous. Rooms you are already in keep the old answer until you rejoin.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateWorldAvatarIdentityWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateWorldAvatarIdentityRequest] updateWorldAvatarIdentityRequest:
+  Future<Response> updateWorldAvatarIdentityWithHttpInfo({ UpdateWorldAvatarIdentityRequest updateWorldAvatarIdentityRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/avatar/identity';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWorldAvatarIdentityRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -16990,8 +18222,12 @@ class WorldApi {
   }
 
   /// Choose named or anonymous. Rooms you are already in keep the old answer until you rejoin.
-  Future<UpdateWorldAvatarIdentityResponse> updateWorldAvatarIdentity() async {
-    final response = await updateWorldAvatarIdentityWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateWorldAvatarIdentityRequest] updateWorldAvatarIdentityRequest:
+  Future<UpdateWorldAvatarIdentityResponse> updateWorldAvatarIdentity({ UpdateWorldAvatarIdentityRequest updateWorldAvatarIdentityRequest, }) async {
+    final response = await updateWorldAvatarIdentityWithHttpInfo( updateWorldAvatarIdentityRequest: updateWorldAvatarIdentityRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -17008,19 +18244,25 @@ class WorldApi {
   /// Save your world look to the account, so every device starts from it. look: null stays anonymous. appearance.outfit = { top, outer, bottom, shoes, hat } picks the basic outfit (GET /v1/world/avatar/basics).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateWorldAvatarLookWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateWorldAvatarLookRequest] updateWorldAvatarLookRequest:
+  Future<Response> updateWorldAvatarLookWithHttpInfo({ UpdateWorldAvatarLookRequest updateWorldAvatarLookRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/avatar/look';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWorldAvatarLookRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -17036,8 +18278,12 @@ class WorldApi {
   }
 
   /// Save your world look to the account, so every device starts from it. look: null stays anonymous. appearance.outfit = { top, outer, bottom, shoes, hat } picks the basic outfit (GET /v1/world/avatar/basics).
-  Future<UpdateWorldAvatarLookResponse> updateWorldAvatarLook() async {
-    final response = await updateWorldAvatarLookWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateWorldAvatarLookRequest] updateWorldAvatarLookRequest:
+  Future<UpdateWorldAvatarLookResponse> updateWorldAvatarLook({ UpdateWorldAvatarLookRequest updateWorldAvatarLookRequest, }) async {
+    final response = await updateWorldAvatarLookWithHttpInfo( updateWorldAvatarLookRequest: updateWorldAvatarLookRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -17100,19 +18346,25 @@ class WorldApi {
   /// Wear a held token on an avatar slot (refId from GET /v1/world/capabilities), or pass refId null to take it off. Its collection must declare a wear capability for that slot.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateWorldCapabilityWearWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateWorldCapabilityWearRequest] updateWorldCapabilityWearRequest:
+  Future<Response> updateWorldCapabilityWearWithHttpInfo({ UpdateWorldCapabilityWearRequest updateWorldCapabilityWearRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/capabilities/wear';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWorldCapabilityWearRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -17128,8 +18380,12 @@ class WorldApi {
   }
 
   /// Wear a held token on an avatar slot (refId from GET /v1/world/capabilities), or pass refId null to take it off. Its collection must declare a wear capability for that slot.
-  Future<GetWorldCapabilityWearResponse> updateWorldCapabilityWear() async {
-    final response = await updateWorldCapabilityWearWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateWorldCapabilityWearRequest] updateWorldCapabilityWearRequest:
+  Future<GetWorldCapabilityWearResponse> updateWorldCapabilityWear({ UpdateWorldCapabilityWearRequest updateWorldCapabilityWearRequest, }) async {
+    final response = await updateWorldCapabilityWearWithHttpInfo( updateWorldCapabilityWearRequest: updateWorldCapabilityWearRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -17214,19 +18470,25 @@ class WorldApi {
   /// Save your world controls settings to the account (any subset of prefs; out-of-range values take the default) and/or mark the controls tutorial seen.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateWorldControlWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateWorldControlRequest] updateWorldControlRequest:
+  Future<Response> updateWorldControlWithHttpInfo({ UpdateWorldControlRequest updateWorldControlRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/controls';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWorldControlRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -17242,8 +18504,12 @@ class WorldApi {
   }
 
   /// Save your world controls settings to the account (any subset of prefs; out-of-range values take the default) and/or mark the controls tutorial seen.
-  Future<GetWorldControlResponse> updateWorldControl() async {
-    final response = await updateWorldControlWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateWorldControlRequest] updateWorldControlRequest:
+  Future<GetWorldControlResponse> updateWorldControl({ UpdateWorldControlRequest updateWorldControlRequest, }) async {
+    final response = await updateWorldControlWithHttpInfo( updateWorldControlRequest: updateWorldControlRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -17264,7 +18530,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateWorldConventionHallWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateWorldConventionHallRequest] updateWorldConventionHallRequest:
+  Future<Response> updateWorldConventionHallWithHttpInfo(String id, { UpdateWorldConventionHallRequest updateWorldConventionHallRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -17275,14 +18543,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWorldConventionHallRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -17302,8 +18570,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<UpdateWorldConventionHallResponse> updateWorldConventionHall(String id,) async {
-    final response = await updateWorldConventionHallWithHttpInfo(id,);
+  ///
+  /// * [UpdateWorldConventionHallRequest] updateWorldConventionHallRequest:
+  Future<UpdateWorldConventionHallResponse> updateWorldConventionHall(String id, { UpdateWorldConventionHallRequest updateWorldConventionHallRequest, }) async {
+    final response = await updateWorldConventionHallWithHttpInfo(id,  updateWorldConventionHallRequest: updateWorldConventionHallRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -17324,7 +18594,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateWorldConventionMyBoothWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateBrandDropListingRequest] updateBrandDropListingRequest:
+  Future<Response> updateWorldConventionMyBoothWithHttpInfo(String id, { UpdateBrandDropListingRequest updateBrandDropListingRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -17335,14 +18607,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateBrandDropListingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -17362,8 +18634,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<UpdateWorldConventionMyBoothResponse> updateWorldConventionMyBooth(String id,) async {
-    final response = await updateWorldConventionMyBoothWithHttpInfo(id,);
+  ///
+  /// * [UpdateBrandDropListingRequest] updateBrandDropListingRequest:
+  Future<UpdateWorldConventionMyBoothResponse> updateWorldConventionMyBooth(String id, { UpdateBrandDropListingRequest updateBrandDropListingRequest, }) async {
+    final response = await updateWorldConventionMyBoothWithHttpInfo(id,  updateBrandDropListingRequest: updateBrandDropListingRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -17384,7 +18658,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateWorldConventionStatusWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateWorldConventionStatusRequest] updateWorldConventionStatusRequest:
+  Future<Response> updateWorldConventionStatusWithHttpInfo(String id, { UpdateWorldConventionStatusRequest updateWorldConventionStatusRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -17395,14 +18671,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWorldConventionStatusRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -17422,8 +18698,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<UpdateWorldConventionStatusResponse> updateWorldConventionStatus(String id,) async {
-    final response = await updateWorldConventionStatusWithHttpInfo(id,);
+  ///
+  /// * [UpdateWorldConventionStatusRequest] updateWorldConventionStatusRequest:
+  Future<UpdateWorldConventionStatusResponse> updateWorldConventionStatus(String id, { UpdateWorldConventionStatusRequest updateWorldConventionStatusRequest, }) async {
+    final response = await updateWorldConventionStatusWithHttpInfo(id,  updateWorldConventionStatusRequest: updateWorldConventionStatusRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -17444,7 +18722,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateWorldCosmDesignChainAutoUnlockWithHttpInfo(String id,) async {
+  ///
+  /// * [EnabledRequest] enabledRequest:
+  Future<Response> updateWorldCosmDesignChainAutoUnlockWithHttpInfo(String id, { EnabledRequest enabledRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -17455,14 +18735,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = enabledRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -17482,8 +18762,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateCosmDesignerChainAutoUnlockResponse> updateWorldCosmDesignChainAutoUnlock(String id,) async {
-    final response = await updateWorldCosmDesignChainAutoUnlockWithHttpInfo(id,);
+  ///
+  /// * [EnabledRequest] enabledRequest:
+  Future<CreateCosmDesignerChainAutoUnlockResponse> updateWorldCosmDesignChainAutoUnlock(String id, { EnabledRequest enabledRequest, }) async {
+    final response = await updateWorldCosmDesignChainAutoUnlockWithHttpInfo(id,  enabledRequest: enabledRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -17559,19 +18841,25 @@ class WorldApi {
   /// Whether people in a room can see what your outfit is worth.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateWorldFitValueShareWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateWorldFitValueShareRequest] updateWorldFitValueShareRequest:
+  Future<Response> updateWorldFitValueShareWithHttpInfo({ UpdateWorldFitValueShareRequest updateWorldFitValueShareRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/fit-value/share';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWorldFitValueShareRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -17587,8 +18875,12 @@ class WorldApi {
   }
 
   /// Whether people in a room can see what your outfit is worth.
-  Future<UpdateWorldFitValueShareResponse> updateWorldFitValueShare() async {
-    final response = await updateWorldFitValueShareWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateWorldFitValueShareRequest] updateWorldFitValueShareRequest:
+  Future<UpdateWorldFitValueShareResponse> updateWorldFitValueShare({ UpdateWorldFitValueShareRequest updateWorldFitValueShareRequest, }) async {
+    final response = await updateWorldFitValueShareWithHttpInfo( updateWorldFitValueShareRequest: updateWorldFitValueShareRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -17605,19 +18897,25 @@ class WorldApi {
   /// Your home: privacy (open, friends, private), theme, and wall, floor and mood decor you hold.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateWorldHomeWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateWorldHomeRequest] updateWorldHomeRequest:
+  Future<Response> updateWorldHomeWithHttpInfo({ UpdateWorldHomeRequest updateWorldHomeRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/home';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWorldHomeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -17633,8 +18931,12 @@ class WorldApi {
   }
 
   /// Your home: privacy (open, friends, private), theme, and wall, floor and mood decor you hold.
-  Future<WorldHomeResponse> updateWorldHome() async {
-    final response = await updateWorldHomeWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateWorldHomeRequest] updateWorldHomeRequest:
+  Future<WorldHomeResponse> updateWorldHome({ UpdateWorldHomeRequest updateWorldHomeRequest, }) async {
+    final response = await updateWorldHomeWithHttpInfo( updateWorldHomeRequest: updateWorldHomeRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -17710,19 +19012,25 @@ class WorldApi {
   /// Arrange your home: the full layout (up to 200 pieces you own), validated server-side.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateWorldHomeLayoutWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateWorldHomeLayoutRequest] updateWorldHomeLayoutRequest:
+  Future<Response> updateWorldHomeLayoutWithHttpInfo({ UpdateWorldHomeLayoutRequest updateWorldHomeLayoutRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/world/home/layout';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWorldHomeLayoutRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -17738,8 +19046,12 @@ class WorldApi {
   }
 
   /// Arrange your home: the full layout (up to 200 pieces you own), validated server-side.
-  Future<WorldHomeResponse> updateWorldHomeLayout() async {
-    final response = await updateWorldHomeLayoutWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateWorldHomeLayoutRequest] updateWorldHomeLayoutRequest:
+  Future<WorldHomeResponse> updateWorldHomeLayout({ UpdateWorldHomeLayoutRequest updateWorldHomeLayoutRequest, }) async {
+    final response = await updateWorldHomeLayoutWithHttpInfo( updateWorldHomeLayoutRequest: updateWorldHomeLayoutRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -17760,7 +19072,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<Response> updateWorldHomeLayoutBySlugWithHttpInfo(String slug,) async {
+  ///
+  /// * [UpdateWorldHomeLayoutRequest] updateWorldHomeLayoutRequest:
+  Future<Response> updateWorldHomeLayoutBySlugWithHttpInfo(String slug, { UpdateWorldHomeLayoutRequest updateWorldHomeLayoutRequest, }) async {
     // Verify required params are set.
     if (slug == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
@@ -17771,14 +19085,14 @@ class WorldApi {
       .replaceAll('{slug}', slug);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWorldHomeLayoutRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -17798,8 +19112,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<WorldHomeResponse> updateWorldHomeLayoutBySlug(String slug,) async {
-    final response = await updateWorldHomeLayoutBySlugWithHttpInfo(slug,);
+  ///
+  /// * [UpdateWorldHomeLayoutRequest] updateWorldHomeLayoutRequest:
+  Future<WorldHomeResponse> updateWorldHomeLayoutBySlug(String slug, { UpdateWorldHomeLayoutRequest updateWorldHomeLayoutRequest, }) async {
+    final response = await updateWorldHomeLayoutBySlugWithHttpInfo(slug,  updateWorldHomeLayoutRequest: updateWorldHomeLayoutRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -17820,7 +19136,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateWorldInteractiveDesignDraftWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateWorldInteractiveDesignDraftRequest] updateWorldInteractiveDesignDraftRequest:
+  Future<Response> updateWorldInteractiveDesignDraftWithHttpInfo(String id, { UpdateWorldInteractiveDesignDraftRequest updateWorldInteractiveDesignDraftRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -17831,14 +19149,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWorldInteractiveDesignDraftRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -17858,8 +19176,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<UpdateWorldInteractiveDesignDraftResponse> updateWorldInteractiveDesignDraft(String id,) async {
-    final response = await updateWorldInteractiveDesignDraftWithHttpInfo(id,);
+  ///
+  /// * [UpdateWorldInteractiveDesignDraftRequest] updateWorldInteractiveDesignDraftRequest:
+  Future<UpdateWorldInteractiveDesignDraftResponse> updateWorldInteractiveDesignDraft(String id, { UpdateWorldInteractiveDesignDraftRequest updateWorldInteractiveDesignDraftRequest, }) async {
+    final response = await updateWorldInteractiveDesignDraftWithHttpInfo(id,  updateWorldInteractiveDesignDraftRequest: updateWorldInteractiveDesignDraftRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -17880,7 +19200,9 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateWorldListingHoldersOnlyWithHttpInfo(String id,) async {
+  ///
+  /// * [EnabledRequest] enabledRequest:
+  Future<Response> updateWorldListingHoldersOnlyWithHttpInfo(String id, { EnabledRequest enabledRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -17891,14 +19213,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = enabledRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -17918,8 +19240,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<UpdateWorldListingHoldersOnlyResponse> updateWorldListingHoldersOnly(String id,) async {
-    final response = await updateWorldListingHoldersOnlyWithHttpInfo(id,);
+  ///
+  /// * [EnabledRequest] enabledRequest:
+  Future<UpdateWorldListingHoldersOnlyResponse> updateWorldListingHoldersOnly(String id, { EnabledRequest enabledRequest, }) async {
+    final response = await updateWorldListingHoldersOnlyWithHttpInfo(id,  enabledRequest: enabledRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -18066,10 +19390,15 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] plotId (required):
-  Future<Response> updateWorldPropertyPlotPhotoWithHttpInfo(String plotId,) async {
+  ///
+  /// * [UpdateWorldPropertyPlotPhotoRequest] updateWorldPropertyPlotPhotoRequest (required):
+  Future<Response> updateWorldPropertyPlotPhotoWithHttpInfo(String plotId, UpdateWorldPropertyPlotPhotoRequest updateWorldPropertyPlotPhotoRequest,) async {
     // Verify required params are set.
     if (plotId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: plotId');
+    }
+    if (updateWorldPropertyPlotPhotoRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateWorldPropertyPlotPhotoRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -18077,14 +19406,14 @@ class WorldApi {
       .replaceAll('{plotId}', plotId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWorldPropertyPlotPhotoRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -18104,8 +19433,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] plotId (required):
-  Future<UpdateWorldPropertyPlotPhotoResponse> updateWorldPropertyPlotPhoto(String plotId,) async {
-    final response = await updateWorldPropertyPlotPhotoWithHttpInfo(plotId,);
+  ///
+  /// * [UpdateWorldPropertyPlotPhotoRequest] updateWorldPropertyPlotPhotoRequest (required):
+  Future<UpdateWorldPropertyPlotPhotoResponse> updateWorldPropertyPlotPhoto(String plotId, UpdateWorldPropertyPlotPhotoRequest updateWorldPropertyPlotPhotoRequest,) async {
+    final response = await updateWorldPropertyPlotPhotoWithHttpInfo(plotId, updateWorldPropertyPlotPhotoRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -18126,10 +19457,15 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] leaseId (required):
-  Future<Response> updateWorldPropertyRentingWithHttpInfo(String leaseId,) async {
+  ///
+  /// * [UpdateWorldPropertyRentingRequest] updateWorldPropertyRentingRequest (required):
+  Future<Response> updateWorldPropertyRentingWithHttpInfo(String leaseId, UpdateWorldPropertyRentingRequest updateWorldPropertyRentingRequest,) async {
     // Verify required params are set.
     if (leaseId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: leaseId');
+    }
+    if (updateWorldPropertyRentingRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateWorldPropertyRentingRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -18137,14 +19473,14 @@ class WorldApi {
       .replaceAll('{leaseId}', leaseId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWorldPropertyRentingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -18164,8 +19500,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] leaseId (required):
-  Future<UpdateWorldPropertyRentingResponse> updateWorldPropertyRenting(String leaseId,) async {
-    final response = await updateWorldPropertyRentingWithHttpInfo(leaseId,);
+  ///
+  /// * [UpdateWorldPropertyRentingRequest] updateWorldPropertyRentingRequest (required):
+  Future<UpdateWorldPropertyRentingResponse> updateWorldPropertyRenting(String leaseId, UpdateWorldPropertyRentingRequest updateWorldPropertyRentingRequest,) async {
+    final response = await updateWorldPropertyRentingWithHttpInfo(leaseId, updateWorldPropertyRentingRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -18305,10 +19643,15 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<Response> updateWorldSpaceWithHttpInfo(String slug,) async {
+  ///
+  /// * [UpdateWorldSpaceRequest] updateWorldSpaceRequest (required):
+  Future<Response> updateWorldSpaceWithHttpInfo(String slug, UpdateWorldSpaceRequest updateWorldSpaceRequest,) async {
     // Verify required params are set.
     if (slug == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
+    }
+    if (updateWorldSpaceRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateWorldSpaceRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -18316,14 +19659,14 @@ class WorldApi {
       .replaceAll('{slug}', slug);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWorldSpaceRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -18343,8 +19686,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<UpdateWorldSpaceResponse> updateWorldSpace(String slug,) async {
-    final response = await updateWorldSpaceWithHttpInfo(slug,);
+  ///
+  /// * [UpdateWorldSpaceRequest] updateWorldSpaceRequest (required):
+  Future<UpdateWorldSpaceResponse> updateWorldSpace(String slug, UpdateWorldSpaceRequest updateWorldSpaceRequest,) async {
+    final response = await updateWorldSpaceWithHttpInfo(slug, updateWorldSpaceRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -18425,10 +19770,15 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateWorldStaffPostingWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWorldStaffPostingRequest] createWorldStaffPostingRequest (required):
+  Future<Response> updateWorldStaffPostingWithHttpInfo(String id, CreateWorldStaffPostingRequest createWorldStaffPostingRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createWorldStaffPostingRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorldStaffPostingRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -18436,14 +19786,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldStaffPostingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -18463,8 +19813,10 @@ class WorldApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<WorldStaffPostingResponse> updateWorldStaffPosting(String id,) async {
-    final response = await updateWorldStaffPostingWithHttpInfo(id,);
+  ///
+  /// * [CreateWorldStaffPostingRequest] createWorldStaffPostingRequest (required):
+  Future<WorldStaffPostingResponse> updateWorldStaffPosting(String id, CreateWorldStaffPostingRequest createWorldStaffPostingRequest,) async {
+    final response = await updateWorldStaffPostingWithHttpInfo(id, createWorldStaffPostingRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -18538,17 +19890,22 @@ class WorldApi {
     return Future<UpdateWorldStallBookingBoothResponse>.value();
   }
 
-  /// Set your street's theme.
+  /// Set your store's street theme.
   ///
   /// Note: This method returns the HTTP [Response].
   ///
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateWorldStreetOwnedThemeWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateWorldStreetOwnedThemeRequest] updateWorldStreetOwnedThemeRequest (required):
+  Future<Response> updateWorldStreetOwnedThemeWithHttpInfo(String id, UpdateWorldStreetOwnedThemeRequest updateWorldStreetOwnedThemeRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updateWorldStreetOwnedThemeRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateWorldStreetOwnedThemeRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -18556,14 +19913,14 @@ class WorldApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWorldStreetOwnedThemeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -18578,13 +19935,15 @@ class WorldApi {
     );
   }
 
-  /// Set your street's theme.
+  /// Set your store's street theme.
   ///
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<UpdateWorldStreetOwnedThemeResponse> updateWorldStreetOwnedTheme(String id,) async {
-    final response = await updateWorldStreetOwnedThemeWithHttpInfo(id,);
+  ///
+  /// * [UpdateWorldStreetOwnedThemeRequest] updateWorldStreetOwnedThemeRequest (required):
+  Future<UpdateWorldStreetOwnedThemeResponse> updateWorldStreetOwnedTheme(String id, UpdateWorldStreetOwnedThemeRequest updateWorldStreetOwnedThemeRequest,) async {
+    final response = await updateWorldStreetOwnedThemeWithHttpInfo(id, updateWorldStreetOwnedThemeRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

@@ -156,15 +156,15 @@ class CreateCbxRateQuoteResponseDataSource_Enum {
 
   String toJson() => value;
 
+  static const boost = CreateCbxRateQuoteResponseDataSource_Enum._(r'boost');
   static const tier = CreateCbxRateQuoteResponseDataSource_Enum._(r'tier');
   static const base = CreateCbxRateQuoteResponseDataSource_Enum._(r'base');
-  static const boost = CreateCbxRateQuoteResponseDataSource_Enum._(r'boost');
 
   /// List of all possible values in this [enum][CreateCbxRateQuoteResponseDataSource_Enum].
   static const values = <CreateCbxRateQuoteResponseDataSource_Enum>[
+    boost,
     tier,
     base,
-    boost,
   ];
 
   static CreateCbxRateQuoteResponseDataSource_Enum fromJson(dynamic value) =>
@@ -196,9 +196,9 @@ class CreateCbxRateQuoteResponseDataSource_EnumTypeTransformer {
   CreateCbxRateQuoteResponseDataSource_Enum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'boost': return CreateCbxRateQuoteResponseDataSource_Enum.boost;
         case r'tier': return CreateCbxRateQuoteResponseDataSource_Enum.tier;
         case r'base': return CreateCbxRateQuoteResponseDataSource_Enum.base;
-        case r'boost': return CreateCbxRateQuoteResponseDataSource_Enum.boost;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

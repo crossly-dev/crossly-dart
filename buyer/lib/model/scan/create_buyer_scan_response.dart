@@ -50,7 +50,7 @@ class CreateBuyerScanResponse {
 
   num confidence;
 
-  CreateBuyerScanResponseIdentifier identifier;
+  NsValue identifier;
 
   List<Object> visualMatches;
 
@@ -140,7 +140,7 @@ class CreateBuyerScanResponse {
         confidence: json[r'confidence'] == null
           ? null
           : num.parse(json[r'confidence'].toString()),
-        identifier: CreateBuyerScanResponseIdentifier.fromJson(json[r'identifier']),
+        identifier: NsValue.fromJson(json[r'identifier']),
         visualMatches: json[r'visualMatches'] is List ? (json[r'visualMatches'] as List).cast<Object>() : const [],
       );
     }

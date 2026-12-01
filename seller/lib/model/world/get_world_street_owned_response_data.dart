@@ -17,6 +17,7 @@ class GetWorldStreetOwnedResponseData {
     @required this.id,
     @required this.slug,
     @required this.name,
+    this.store,
     @required this.admission,
     this.theme,
     this.themes = const [],
@@ -35,6 +36,8 @@ class GetWorldStreetOwnedResponseData {
   String slug;
 
   String name;
+
+  IdName store;
 
   String admission;
 
@@ -60,6 +63,7 @@ class GetWorldStreetOwnedResponseData {
      other.id == id &&
      other.slug == slug &&
      other.name == name &&
+     other.store == store &&
      other.admission == admission &&
      other.theme == theme &&
      other.themes == themes &&
@@ -77,6 +81,7 @@ class GetWorldStreetOwnedResponseData {
     (id == null ? 0 : id.hashCode) +
     (slug == null ? 0 : slug.hashCode) +
     (name == null ? 0 : name.hashCode) +
+    (store == null ? 0 : store.hashCode) +
     (admission == null ? 0 : admission.hashCode) +
     (theme == null ? 0 : theme.hashCode) +
     (themes == null ? 0 : themes.hashCode) +
@@ -88,7 +93,7 @@ class GetWorldStreetOwnedResponseData {
     (listing == null ? 0 : listing.hashCode);
 
   @override
-  String toString() => 'GetWorldStreetOwnedResponseData[street=$street, id=$id, slug=$slug, name=$name, admission=$admission, theme=$theme, themes=$themes, tenants=$tenants, applications=$applications, upkeep=$upkeep, look=$look, fund=$fund, listing=$listing]';
+  String toString() => 'GetWorldStreetOwnedResponseData[street=$street, id=$id, slug=$slug, name=$name, store=$store, admission=$admission, theme=$theme, themes=$themes, tenants=$tenants, applications=$applications, upkeep=$upkeep, look=$look, fund=$fund, listing=$listing]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -96,6 +101,9 @@ class GetWorldStreetOwnedResponseData {
       json[r'id'] = id;
       json[r'slug'] = slug;
       json[r'name'] = name;
+    if (store != null) {
+      json[r'store'] = store;
+    }
       json[r'admission'] = admission;
     if (theme != null) {
       json[r'theme'] = theme;
@@ -123,6 +131,7 @@ class GetWorldStreetOwnedResponseData {
         id: mapValueOfType<String>(json, r'id'),
         slug: mapValueOfType<String>(json, r'slug'),
         name: mapValueOfType<String>(json, r'name'),
+        store: IdName.fromJson(json[r'store']),
         admission: mapValueOfType<String>(json, r'admission'),
         theme: GetWorldStreetOwnedResponseDataThemeEnum.fromJson(json[r'theme']),
         themes: GetWorldStreetOwnedResponseDataThemes.listFromJson(json[r'themes']),

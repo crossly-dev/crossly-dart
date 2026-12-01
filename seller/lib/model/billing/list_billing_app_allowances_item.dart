@@ -23,6 +23,7 @@ class ListBillingAppAllowancesItem {
     @required this.limitMode,
     @required this.limitPeriod,
     this.resetsAt,
+    this.storeUsed,
   });
 
   /// \"12 of 1,000 managed by Infinity (Crossly Shop)\", \"... this month via Infinity (resets Dec 1)\", or \"Counts toward your plan\".
@@ -47,6 +48,9 @@ class ListBillingAppAllowancesItem {
   /// Monthly period: ISO instant the count resets (the plan's month boundary); null otherwise.
   String resetsAt;
 
+  /// Of `used`, the units in the asked store's plan pool (STORE-SCOPE-PLAN §4.1); null when no store was asked.
+  num storeUsed;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListBillingAppAllowancesItem &&
      other.label == label &&
@@ -58,7 +62,8 @@ class ListBillingAppAllowancesItem {
      other.platforms == platforms &&
      other.limitMode == limitMode &&
      other.limitPeriod == limitPeriod &&
-     other.resetsAt == resetsAt;
+     other.resetsAt == resetsAt &&
+     other.storeUsed == storeUsed;
 
   @override
   int get hashCode =>
@@ -72,10 +77,11 @@ class ListBillingAppAllowancesItem {
     (platforms == null ? 0 : platforms.hashCode) +
     (limitMode == null ? 0 : limitMode.hashCode) +
     (limitPeriod == null ? 0 : limitPeriod.hashCode) +
-    (resetsAt == null ? 0 : resetsAt.hashCode);
+    (resetsAt == null ? 0 : resetsAt.hashCode) +
+    (storeUsed == null ? 0 : storeUsed.hashCode);
 
   @override
-  String toString() => 'ListBillingAppAllowancesItem[label=$label, appId=$appId, appName=$appName, limit=$limit, used=$used, remaining=$remaining, platforms=$platforms, limitMode=$limitMode, limitPeriod=$limitPeriod, resetsAt=$resetsAt]';
+  String toString() => 'ListBillingAppAllowancesItem[label=$label, appId=$appId, appName=$appName, limit=$limit, used=$used, remaining=$remaining, platforms=$platforms, limitMode=$limitMode, limitPeriod=$limitPeriod, resetsAt=$resetsAt, storeUsed=$storeUsed]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -90,6 +96,9 @@ class ListBillingAppAllowancesItem {
       json[r'limitPeriod'] = limitPeriod;
     if (resetsAt != null) {
       json[r'resetsAt'] = resetsAt;
+    }
+    if (storeUsed != null) {
+      json[r'storeUsed'] = storeUsed;
     }
     return json;
   }
@@ -119,6 +128,9 @@ class ListBillingAppAllowancesItem {
         limitMode: ListBillingAppAllowancesItemLimitModeEnum.fromJson(json[r'limitMode']),
         limitPeriod: ListBillingAppAllowancesItemLimitPeriodEnum.fromJson(json[r'limitPeriod']),
         resetsAt: mapValueOfType<String>(json, r'resetsAt'),
+        storeUsed: json[r'storeUsed'] == null
+          ? null
+          : num.parse(json[r'storeUsed'].toString()),
       );
     }
     return null;

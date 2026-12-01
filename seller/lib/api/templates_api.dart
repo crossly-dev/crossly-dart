@@ -19,19 +19,28 @@ class TemplatesApi {
   /// Create a template.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createMeTemplateWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateMeTemplateRequest] createMeTemplateRequest (required):
+  Future<Response> createMeTemplateWithHttpInfo(CreateMeTemplateRequest createMeTemplateRequest,) async {
+    // Verify required params are set.
+    if (createMeTemplateRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createMeTemplateRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/me/templates';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createMeTemplateRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -47,8 +56,12 @@ class TemplatesApi {
   }
 
   /// Create a template.
-  Future<ListMeTemplatesItem> createMeTemplate() async {
-    final response = await createMeTemplateWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateMeTemplateRequest] createMeTemplateRequest (required):
+  Future<ListMeTemplatesItem> createMeTemplate(CreateMeTemplateRequest createMeTemplateRequest,) async {
+    final response = await createMeTemplateWithHttpInfo(createMeTemplateRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -60,6 +73,74 @@ class TemplatesApi {
     
     }
     return Future<ListMeTemplatesItem>.value();
+  }
+
+  /// Apply a template to many listings.
+  ///
+  /// Writes the template into each listing in `ids` (up to 500, the caller's own). `mode` fill_empty (the default) fills only the fields a listing has no value for; overwrite replaces every field the template fills. Title and description render against each listing ({brand}, {size}, …) and are pushed to the marketplaces the listing is live on through a bulk job (`bulkJobId`); the other fields land on the listing and go out with its next publish or sync. Returns { matched, updated, unchanged, bulkJobId }.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [CreateMeTemplateApplyBulkRequest] createMeTemplateApplyBulkRequest:
+  Future<Response> createMeTemplateApplyBulkWithHttpInfo(String id, { CreateMeTemplateApplyBulkRequest createMeTemplateApplyBulkRequest, }) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/me/templates/{id}/apply-bulk'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody = createMeTemplateApplyBulkRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Apply a template to many listings.
+  ///
+  /// Writes the template into each listing in `ids` (up to 500, the caller's own). `mode` fill_empty (the default) fills only the fields a listing has no value for; overwrite replaces every field the template fills. Title and description render against each listing ({brand}, {size}, …) and are pushed to the marketplaces the listing is live on through a bulk job (`bulkJobId`); the other fields land on the listing and go out with its next publish or sync. Returns { matched, updated, unchanged, bulkJobId }.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [CreateMeTemplateApplyBulkRequest] createMeTemplateApplyBulkRequest:
+  Future<CreateMeTemplateApplyBulkResponse> createMeTemplateApplyBulk(String id, { CreateMeTemplateApplyBulkRequest createMeTemplateApplyBulkRequest, }) async {
+    final response = await createMeTemplateApplyBulkWithHttpInfo(id,  createMeTemplateApplyBulkRequest: createMeTemplateApplyBulkRequest, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateMeTemplateApplyBulkResponse',) as CreateMeTemplateApplyBulkResponse;
+    
+    }
+    return Future<CreateMeTemplateApplyBulkResponse>.value();
   }
 
   /// Bulk-create templates from an exported payload.
@@ -119,7 +200,9 @@ class TemplatesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createMeTemplateRenderWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateMeTemplateRenderRequest] createMeTemplateRenderRequest:
+  Future<Response> createMeTemplateRenderWithHttpInfo(String id, { CreateMeTemplateRenderRequest createMeTemplateRenderRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -130,14 +213,14 @@ class TemplatesApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createMeTemplateRenderRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -157,8 +240,10 @@ class TemplatesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateMeTemplateRenderResponse> createMeTemplateRender(String id,) async {
-    final response = await createMeTemplateRenderWithHttpInfo(id,);
+  ///
+  /// * [CreateMeTemplateRenderRequest] createMeTemplateRenderRequest:
+  Future<CreateMeTemplateRenderResponse> createMeTemplateRender(String id, { CreateMeTemplateRenderRequest createMeTemplateRenderRequest, }) async {
+    final response = await createMeTemplateRenderWithHttpInfo(id,  createMeTemplateRenderRequest: createMeTemplateRenderRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -217,7 +302,7 @@ class TemplatesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateMeTemplateShareResponse> createMeTemplateShare(String id,) async {
+  Future<TokenObject> createMeTemplateShare(String id,) async {
     final response = await createMeTemplateShareWithHttpInfo(id,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
@@ -226,10 +311,10 @@ class TemplatesApi {
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
     if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateMeTemplateShareResponse',) as CreateMeTemplateShareResponse;
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'TokenObject',) as TokenObject;
     
     }
-    return Future<CreateMeTemplateShareResponse>.value();
+    return Future<TokenObject>.value();
   }
 
   /// Delete a template.
@@ -416,7 +501,7 @@ class TemplatesApi {
     return Future<ListMeTemplatesItem>.value();
   }
 
-  /// The seller's default template for a category.
+  /// The seller's default template for a category (no category: the default for all new listings).
   ///
   /// Returns { template: null } rather than 404 when the seller has no default for that category — \"no default\" is a normal answer, not an error, and callers hydrate a form from it.
   ///
@@ -448,7 +533,7 @@ class TemplatesApi {
     );
   }
 
-  /// The seller's default template for a category.
+  /// The seller's default template for a category (no category: the default for all new listings).
   ///
   /// Returns { template: null } rather than 404 when the seller has no default for that category — \"no default\" is a normal answer, not an error, and callers hydrate a form from it.
   Future<GetMeTemplateSuggestResponse> getMeTemplateSuggest() async {
@@ -529,7 +614,15 @@ class TemplatesApi {
   /// List the seller's templates.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listMeTemplatesWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] scope:
+  ///
+  /// * [String] category:
+  Future<Response> listMeTemplatesWithHttpInfo({ String scope, String category, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/me/templates';
 
@@ -539,6 +632,13 @@ class TemplatesApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (scope != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'scope', scope));
+    }
+    if (category != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -557,8 +657,14 @@ class TemplatesApi {
   }
 
   /// List the seller's templates.
-  Future<ListMeTemplatesResponse> listMeTemplates() async {
-    final response = await listMeTemplatesWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] scope:
+  ///
+  /// * [String] category:
+  Future<ListMeTemplatesResponse> listMeTemplates({ String scope, String category, }) async {
+    final response = await listMeTemplatesWithHttpInfo( scope: scope, category: category, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -579,10 +685,15 @@ class TemplatesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateMeTemplateWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateMeTemplateRequest] createMeTemplateRequest (required):
+  Future<Response> updateMeTemplateWithHttpInfo(String id, CreateMeTemplateRequest createMeTemplateRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createMeTemplateRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createMeTemplateRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -590,14 +701,14 @@ class TemplatesApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createMeTemplateRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -617,8 +728,10 @@ class TemplatesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListMeTemplatesItem> updateMeTemplate(String id,) async {
-    final response = await updateMeTemplateWithHttpInfo(id,);
+  ///
+  /// * [CreateMeTemplateRequest] createMeTemplateRequest (required):
+  Future<ListMeTemplatesItem> updateMeTemplate(String id, CreateMeTemplateRequest createMeTemplateRequest,) async {
+    final response = await updateMeTemplateWithHttpInfo(id, createMeTemplateRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

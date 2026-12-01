@@ -19,19 +19,28 @@ class ImportsApi {
   /// Start a bulk-import job for an existing platform connection.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createImportWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateImportRequest] createImportRequest (required):
+  Future<Response> createImportWithHttpInfo(CreateImportRequest createImportRequest,) async {
+    // Verify required params are set.
+    if (createImportRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createImportRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/imports';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createImportRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -47,8 +56,12 @@ class ImportsApi {
   }
 
   /// Start a bulk-import job for an existing platform connection.
-  Future<CreateImportResponse> createImport() async {
-    final response = await createImportWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateImportRequest] createImportRequest (required):
+  Future<CreateImportResponse> createImport(CreateImportRequest createImportRequest,) async {
+    final response = await createImportWithHttpInfo(createImportRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -60,6 +73,65 @@ class ImportsApi {
     
     }
     return Future<CreateImportResponse>.value();
+  }
+
+  /// Import a CSV exported from Vendoo, List Perfectly, Crosslist, Nifty or PrimeLister. Each row is will_create / will_merge (SKU on file) / already_in (its marketplace link is already one of your listings) / over_limit / problem; marketplace links become already-listed records, never relists. Pass dryRun to preview.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateImportCompetitorRequest] createImportCompetitorRequest (required):
+  Future<Response> createImportCompetitorWithHttpInfo(CreateImportCompetitorRequest createImportCompetitorRequest,) async {
+    // Verify required params are set.
+    if (createImportCompetitorRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createImportCompetitorRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/imports/competitor';
+
+    // ignore: prefer_final_locals
+    Object postBody = createImportCompetitorRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Import a CSV exported from Vendoo, List Perfectly, Crosslist, Nifty or PrimeLister. Each row is will_create / will_merge (SKU on file) / already_in (its marketplace link is already one of your listings) / over_limit / problem; marketplace links become already-listed records, never relists. Pass dryRun to preview.
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateImportCompetitorRequest] createImportCompetitorRequest (required):
+  Future<CreateImportCompetitorResponse> createImportCompetitor(CreateImportCompetitorRequest createImportCompetitorRequest,) async {
+    final response = await createImportCompetitorWithHttpInfo(createImportCompetitorRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateImportCompetitorResponse',) as CreateImportCompetitorResponse;
+    
+    }
+    return Future<CreateImportCompetitorResponse>.value();
   }
 
   /// Get one import job.

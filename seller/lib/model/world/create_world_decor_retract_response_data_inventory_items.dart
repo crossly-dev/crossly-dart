@@ -203,16 +203,16 @@ class CreateWorldDecorRetractResponseDataInventoryItemsSurfaceEnum {
   String toJson() => value;
 
   static const home = CreateWorldDecorRetractResponseDataInventoryItemsSurfaceEnum._(r'home');
-  static const street = CreateWorldDecorRetractResponseDataInventoryItemsSurfaceEnum._(r'street');
   static const shop = CreateWorldDecorRetractResponseDataInventoryItemsSurfaceEnum._(r'shop');
+  static const street = CreateWorldDecorRetractResponseDataInventoryItemsSurfaceEnum._(r'street');
   static const avatar = CreateWorldDecorRetractResponseDataInventoryItemsSurfaceEnum._(r'avatar');
   static const stall = CreateWorldDecorRetractResponseDataInventoryItemsSurfaceEnum._(r'stall');
 
   /// List of all possible values in this [enum][CreateWorldDecorRetractResponseDataInventoryItemsSurfaceEnum].
   static const values = <CreateWorldDecorRetractResponseDataInventoryItemsSurfaceEnum>[
     home,
-    street,
     shop,
+    street,
     avatar,
     stall,
   ];
@@ -247,8 +247,8 @@ class CreateWorldDecorRetractResponseDataInventoryItemsSurfaceEnumTypeTransforme
     if (data != null) {
       switch (data.toString()) {
         case r'home': return CreateWorldDecorRetractResponseDataInventoryItemsSurfaceEnum.home;
-        case r'street': return CreateWorldDecorRetractResponseDataInventoryItemsSurfaceEnum.street;
         case r'shop': return CreateWorldDecorRetractResponseDataInventoryItemsSurfaceEnum.shop;
+        case r'street': return CreateWorldDecorRetractResponseDataInventoryItemsSurfaceEnum.street;
         case r'avatar': return CreateWorldDecorRetractResponseDataInventoryItemsSurfaceEnum.avatar;
         case r'stall': return CreateWorldDecorRetractResponseDataInventoryItemsSurfaceEnum.stall;
         default:

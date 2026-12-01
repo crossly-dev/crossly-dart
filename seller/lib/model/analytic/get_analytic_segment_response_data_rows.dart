@@ -26,6 +26,7 @@ class GetAnalyticSegmentResponseDataRows {
     this.roi,
     this.aspCents,
     this.avgDiscountFromAskRate,
+    this.avgShippingCostCents,
     @required this.share,
     @required this.lowSample,
   });
@@ -56,8 +57,12 @@ class GetAnalyticSegmentResponseDataRows {
 
   num avgDiscountFromAskRate;
 
+  /// Average seller shipping cost per completed sale (the label), null with no sales.
+  num avgShippingCostCents;
+
   num share;
 
+  /// n < minN: shown greyed, excluded from \"best\" insights. n = the cohort, or units sold on a sale-only dim (buyer_region: it has no listings, so no cohort).
   bool lowSample;
 
   @override
@@ -75,6 +80,7 @@ class GetAnalyticSegmentResponseDataRows {
      other.roi == roi &&
      other.aspCents == aspCents &&
      other.avgDiscountFromAskRate == avgDiscountFromAskRate &&
+     other.avgShippingCostCents == avgShippingCostCents &&
      other.share == share &&
      other.lowSample == lowSample;
 
@@ -94,11 +100,12 @@ class GetAnalyticSegmentResponseDataRows {
     (roi == null ? 0 : roi.hashCode) +
     (aspCents == null ? 0 : aspCents.hashCode) +
     (avgDiscountFromAskRate == null ? 0 : avgDiscountFromAskRate.hashCode) +
+    (avgShippingCostCents == null ? 0 : avgShippingCostCents.hashCode) +
     (share == null ? 0 : share.hashCode) +
     (lowSample == null ? 0 : lowSample.hashCode);
 
   @override
-  String toString() => 'GetAnalyticSegmentResponseDataRows[key=$key, label=$label, listedCount=$listedCount, activeCount=$activeCount, unitsSold=$unitsSold, sellThrough=$sellThrough, medianDaysToSell=$medianDaysToSell, netSalesCents=$netSalesCents, netProfitCents=$netProfitCents, marginRate=$marginRate, roi=$roi, aspCents=$aspCents, avgDiscountFromAskRate=$avgDiscountFromAskRate, share=$share, lowSample=$lowSample]';
+  String toString() => 'GetAnalyticSegmentResponseDataRows[key=$key, label=$label, listedCount=$listedCount, activeCount=$activeCount, unitsSold=$unitsSold, sellThrough=$sellThrough, medianDaysToSell=$medianDaysToSell, netSalesCents=$netSalesCents, netProfitCents=$netProfitCents, marginRate=$marginRate, roi=$roi, aspCents=$aspCents, avgDiscountFromAskRate=$avgDiscountFromAskRate, avgShippingCostCents=$avgShippingCostCents, share=$share, lowSample=$lowSample]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -126,6 +133,9 @@ class GetAnalyticSegmentResponseDataRows {
     }
     if (avgDiscountFromAskRate != null) {
       json[r'avgDiscountFromAskRate'] = avgDiscountFromAskRate;
+    }
+    if (avgShippingCostCents != null) {
+      json[r'avgShippingCostCents'] = avgShippingCostCents;
     }
       json[r'share'] = share;
       json[r'lowSample'] = lowSample;
@@ -172,6 +182,9 @@ class GetAnalyticSegmentResponseDataRows {
         avgDiscountFromAskRate: json[r'avgDiscountFromAskRate'] == null
           ? null
           : num.parse(json[r'avgDiscountFromAskRate'].toString()),
+        avgShippingCostCents: json[r'avgShippingCostCents'] == null
+          ? null
+          : num.parse(json[r'avgShippingCostCents'].toString()),
         share: json[r'share'] == null
           ? null
           : num.parse(json[r'share'].toString()),

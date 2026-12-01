@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 
 # **createSourcingReceipt**
-> CreateSourcingReceiptResponse createSourcingReceipt()
+> CreateSourcingReceiptResponse createSourcingReceipt(createSourcingReceiptRequest)
 
 Append a parsed receipt to the sourcing ledger.
 
@@ -31,9 +31,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = SourcingApi();
+final createSourcingReceiptRequest = CreateSourcingReceiptRequest(); // CreateSourcingReceiptRequest | 
 
 try {
-    final result = api_instance.createSourcingReceipt();
+    final result = api_instance.createSourcingReceipt(createSourcingReceiptRequest);
     print(result);
 } catch (e) {
     print('Exception when calling SourcingApi->createSourcingReceipt: $e\n');
@@ -41,7 +42,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSourcingReceiptRequest** | **CreateSourcingReceiptRequest**|  | 
 
 ### Return type
 
@@ -53,7 +57,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

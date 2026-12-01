@@ -24,21 +24,21 @@ class CreateBrandingDropPublishResponseDataConfigAccessModesItem {
   String toJson() => value;
 
   static const public = CreateBrandingDropPublishResponseDataConfigAccessModesItem._(r'public');
-  static const loyaltyTier = CreateBrandingDropPublishResponseDataConfigAccessModesItem._(r'loyalty_tier');
   static const followers = CreateBrandingDropPublishResponseDataConfigAccessModesItem._(r'followers');
+  static const loyaltyTier = CreateBrandingDropPublishResponseDataConfigAccessModesItem._(r'loyalty_tier');
+  static const wholesaleBuyers = CreateBrandingDropPublishResponseDataConfigAccessModesItem._(r'wholesale_buyers');
   static const tokenHolders = CreateBrandingDropPublishResponseDataConfigAccessModesItem._(r'token_holders');
   static const invite = CreateBrandingDropPublishResponseDataConfigAccessModesItem._(r'invite');
-  static const wholesaleBuyers = CreateBrandingDropPublishResponseDataConfigAccessModesItem._(r'wholesale_buyers');
   static const verifiedBuyers = CreateBrandingDropPublishResponseDataConfigAccessModesItem._(r'verified_buyers');
 
   /// List of all possible values in this [enum][CreateBrandingDropPublishResponseDataConfigAccessModesItem].
   static const values = <CreateBrandingDropPublishResponseDataConfigAccessModesItem>[
     public,
-    loyaltyTier,
     followers,
+    loyaltyTier,
+    wholesaleBuyers,
     tokenHolders,
     invite,
-    wholesaleBuyers,
     verifiedBuyers,
   ];
 
@@ -72,11 +72,11 @@ class CreateBrandingDropPublishResponseDataConfigAccessModesItemTypeTransformer 
     if (data != null) {
       switch (data.toString()) {
         case r'public': return CreateBrandingDropPublishResponseDataConfigAccessModesItem.public;
-        case r'loyalty_tier': return CreateBrandingDropPublishResponseDataConfigAccessModesItem.loyaltyTier;
         case r'followers': return CreateBrandingDropPublishResponseDataConfigAccessModesItem.followers;
+        case r'loyalty_tier': return CreateBrandingDropPublishResponseDataConfigAccessModesItem.loyaltyTier;
+        case r'wholesale_buyers': return CreateBrandingDropPublishResponseDataConfigAccessModesItem.wholesaleBuyers;
         case r'token_holders': return CreateBrandingDropPublishResponseDataConfigAccessModesItem.tokenHolders;
         case r'invite': return CreateBrandingDropPublishResponseDataConfigAccessModesItem.invite;
-        case r'wholesale_buyers': return CreateBrandingDropPublishResponseDataConfigAccessModesItem.wholesaleBuyers;
         case r'verified_buyers': return CreateBrandingDropPublishResponseDataConfigAccessModesItem.verifiedBuyers;
         default:
           if (allowNull == false) {

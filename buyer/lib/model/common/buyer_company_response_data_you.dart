@@ -114,15 +114,15 @@ class BuyerCompanyResponseDataYouRoleEnum {
   String toJson() => value;
 
   static const buyer = BuyerCompanyResponseDataYouRoleEnum._(r'buyer');
-  static const viewer = BuyerCompanyResponseDataYouRoleEnum._(r'viewer');
   static const owner = BuyerCompanyResponseDataYouRoleEnum._(r'owner');
+  static const viewer = BuyerCompanyResponseDataYouRoleEnum._(r'viewer');
   static const accountsPayable = BuyerCompanyResponseDataYouRoleEnum._(r'accounts_payable');
 
   /// List of all possible values in this [enum][BuyerCompanyResponseDataYouRoleEnum].
   static const values = <BuyerCompanyResponseDataYouRoleEnum>[
     buyer,
-    viewer,
     owner,
+    viewer,
     accountsPayable,
   ];
 
@@ -156,8 +156,8 @@ class BuyerCompanyResponseDataYouRoleEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'buyer': return BuyerCompanyResponseDataYouRoleEnum.buyer;
-        case r'viewer': return BuyerCompanyResponseDataYouRoleEnum.viewer;
         case r'owner': return BuyerCompanyResponseDataYouRoleEnum.owner;
+        case r'viewer': return BuyerCompanyResponseDataYouRoleEnum.viewer;
         case r'accounts_payable': return BuyerCompanyResponseDataYouRoleEnum.accountsPayable;
         default:
           if (allowNull == false) {

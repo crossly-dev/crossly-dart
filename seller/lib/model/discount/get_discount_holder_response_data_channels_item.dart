@@ -23,23 +23,23 @@ class GetDiscountHolderResponseDataChannelsItem {
 
   String toJson() => value;
 
+  static const rentals = GetDiscountHolderResponseDataChannelsItem._(r'rentals');
+  static const storefront = GetDiscountHolderResponseDataChannelsItem._(r'storefront');
   static const live = GetDiscountHolderResponseDataChannelsItem._(r'live');
   static const marketplace = GetDiscountHolderResponseDataChannelsItem._(r'marketplace');
-  static const storefront = GetDiscountHolderResponseDataChannelsItem._(r'storefront');
-  static const rentals = GetDiscountHolderResponseDataChannelsItem._(r'rentals');
   static const world = GetDiscountHolderResponseDataChannelsItem._(r'world');
-  static const website = GetDiscountHolderResponseDataChannelsItem._(r'website');
   static const pos = GetDiscountHolderResponseDataChannelsItem._(r'pos');
+  static const website = GetDiscountHolderResponseDataChannelsItem._(r'website');
 
   /// List of all possible values in this [enum][GetDiscountHolderResponseDataChannelsItem].
   static const values = <GetDiscountHolderResponseDataChannelsItem>[
+    rentals,
+    storefront,
     live,
     marketplace,
-    storefront,
-    rentals,
     world,
-    website,
     pos,
+    website,
   ];
 
   static GetDiscountHolderResponseDataChannelsItem fromJson(dynamic value) =>
@@ -71,13 +71,13 @@ class GetDiscountHolderResponseDataChannelsItemTypeTransformer {
   GetDiscountHolderResponseDataChannelsItem decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'rentals': return GetDiscountHolderResponseDataChannelsItem.rentals;
+        case r'storefront': return GetDiscountHolderResponseDataChannelsItem.storefront;
         case r'live': return GetDiscountHolderResponseDataChannelsItem.live;
         case r'marketplace': return GetDiscountHolderResponseDataChannelsItem.marketplace;
-        case r'storefront': return GetDiscountHolderResponseDataChannelsItem.storefront;
-        case r'rentals': return GetDiscountHolderResponseDataChannelsItem.rentals;
         case r'world': return GetDiscountHolderResponseDataChannelsItem.world;
-        case r'website': return GetDiscountHolderResponseDataChannelsItem.website;
         case r'pos': return GetDiscountHolderResponseDataChannelsItem.pos;
+        case r'website': return GetDiscountHolderResponseDataChannelsItem.website;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

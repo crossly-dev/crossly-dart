@@ -40,6 +40,10 @@ class CreateBrandingDropResponseDataDrop {
     this.unitsAvailable,
     this.currentPriceCents,
     @required this.href,
+    this.linkedGroupBuy,
+    this.restockListings,
+    this.releasePlatforms = const [],
+    this.releases,
     @required this.createdAt,
     @required this.updatedAt,
   });
@@ -100,6 +104,17 @@ class CreateBrandingDropResponseDataDrop {
 
   String href;
 
+  ListBrandingDropsItemLinkedGroupBuy linkedGroupBuy;
+
+  /// E5: the drop's Crossly listings with their stock now; only set by getSellerDrop.
+  List<Map<String, Object>> restockListings;
+
+  /// Drop everywhere: the other marketplaces the drop releases on (config.release.platforms).
+  List<String> releasePlatforms;
+
+  /// Drop everywhere: each marketplace's release state from the publish results; only set by getSellerDrop.
+  List<Map<String, Object>> releases;
+
   String createdAt;
 
   String updatedAt;
@@ -133,6 +148,10 @@ class CreateBrandingDropResponseDataDrop {
      other.unitsAvailable == unitsAvailable &&
      other.currentPriceCents == currentPriceCents &&
      other.href == href &&
+     other.linkedGroupBuy == linkedGroupBuy &&
+     other.restockListings == restockListings &&
+     other.releasePlatforms == releasePlatforms &&
+     other.releases == releases &&
      other.createdAt == createdAt &&
      other.updatedAt == updatedAt;
 
@@ -166,11 +185,15 @@ class CreateBrandingDropResponseDataDrop {
     (unitsAvailable == null ? 0 : unitsAvailable.hashCode) +
     (currentPriceCents == null ? 0 : currentPriceCents.hashCode) +
     (href == null ? 0 : href.hashCode) +
+    (linkedGroupBuy == null ? 0 : linkedGroupBuy.hashCode) +
+    (restockListings == null ? 0 : restockListings.hashCode) +
+    (releasePlatforms == null ? 0 : releasePlatforms.hashCode) +
+    (releases == null ? 0 : releases.hashCode) +
     (createdAt == null ? 0 : createdAt.hashCode) +
     (updatedAt == null ? 0 : updatedAt.hashCode);
 
   @override
-  String toString() => 'CreateBrandingDropResponseDataDrop[id=$id, name=$name, description=$description, coverImageUrl=$coverImageUrl, storefrontId=$storefrontId, status=$status, phase=$phase, format=$format, placements=$placements, announceAt=$announceAt, countdownAt=$countdownAt, dropAt=$dropAt, endsAt=$endsAt, pausedAt=$pausedAt, timezone=$timezone, liveStreamId=$liveStreamId, eventId=$eventId, spatialDropId=$spatialDropId, featuredStatus=$featuredStatus, partnerId=$partnerId, reviewNote=$reviewNote, config=$config, waves=$waves, counts=$counts, unitsAvailable=$unitsAvailable, currentPriceCents=$currentPriceCents, href=$href, createdAt=$createdAt, updatedAt=$updatedAt]';
+  String toString() => 'CreateBrandingDropResponseDataDrop[id=$id, name=$name, description=$description, coverImageUrl=$coverImageUrl, storefrontId=$storefrontId, status=$status, phase=$phase, format=$format, placements=$placements, announceAt=$announceAt, countdownAt=$countdownAt, dropAt=$dropAt, endsAt=$endsAt, pausedAt=$pausedAt, timezone=$timezone, liveStreamId=$liveStreamId, eventId=$eventId, spatialDropId=$spatialDropId, featuredStatus=$featuredStatus, partnerId=$partnerId, reviewNote=$reviewNote, config=$config, waves=$waves, counts=$counts, unitsAvailable=$unitsAvailable, currentPriceCents=$currentPriceCents, href=$href, linkedGroupBuy=$linkedGroupBuy, restockListings=$restockListings, releasePlatforms=$releasePlatforms, releases=$releases, createdAt=$createdAt, updatedAt=$updatedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -233,6 +256,16 @@ class CreateBrandingDropResponseDataDrop {
       json[r'currentPriceCents'] = currentPriceCents;
     }
       json[r'href'] = href;
+    if (linkedGroupBuy != null) {
+      json[r'linkedGroupBuy'] = linkedGroupBuy;
+    }
+    if (restockListings != null) {
+      json[r'restockListings'] = restockListings;
+    }
+      json[r'releasePlatforms'] = releasePlatforms;
+    if (releases != null) {
+      json[r'releases'] = releases;
+    }
       json[r'createdAt'] = createdAt;
       json[r'updatedAt'] = updatedAt;
     return json;
@@ -278,6 +311,12 @@ class CreateBrandingDropResponseDataDrop {
           ? null
           : num.parse(json[r'currentPriceCents'].toString()),
         href: mapValueOfType<String>(json, r'href'),
+        linkedGroupBuy: ListBrandingDropsItemLinkedGroupBuy.fromJson(json[r'linkedGroupBuy']),
+        restockListings: json[r'restockListings'] is List ? (json[r'restockListings'] as List).cast<Map<String, Object>>() : const [],
+        releasePlatforms: json[r'releasePlatforms'] is List
+          ? (json[r'releasePlatforms'] as List).cast<String>()
+          : null,
+        releases: json[r'releases'] is List ? (json[r'releases'] as List).cast<Map<String, Object>>() : const [],
         createdAt: mapValueOfType<String>(json, r'createdAt'),
         updatedAt: mapValueOfType<String>(json, r'updatedAt'),
       );
@@ -333,19 +372,19 @@ class CreateBrandingDropResponseDataDropPhaseEnum {
 
   static const live = CreateBrandingDropResponseDataDropPhaseEnum._(r'live');
   static const paused = CreateBrandingDropResponseDataDropPhaseEnum._(r'paused');
+  static const over = CreateBrandingDropResponseDataDropPhaseEnum._(r'over');
   static const hidden = CreateBrandingDropResponseDataDropPhaseEnum._(r'hidden');
   static const announced = CreateBrandingDropResponseDataDropPhaseEnum._(r'announced');
   static const countdown = CreateBrandingDropResponseDataDropPhaseEnum._(r'countdown');
-  static const over = CreateBrandingDropResponseDataDropPhaseEnum._(r'over');
 
   /// List of all possible values in this [enum][CreateBrandingDropResponseDataDropPhaseEnum].
   static const values = <CreateBrandingDropResponseDataDropPhaseEnum>[
     live,
     paused,
+    over,
     hidden,
     announced,
     countdown,
-    over,
   ];
 
   static CreateBrandingDropResponseDataDropPhaseEnum fromJson(dynamic value) =>
@@ -379,10 +418,10 @@ class CreateBrandingDropResponseDataDropPhaseEnumTypeTransformer {
       switch (data.toString()) {
         case r'live': return CreateBrandingDropResponseDataDropPhaseEnum.live;
         case r'paused': return CreateBrandingDropResponseDataDropPhaseEnum.paused;
+        case r'over': return CreateBrandingDropResponseDataDropPhaseEnum.over;
         case r'hidden': return CreateBrandingDropResponseDataDropPhaseEnum.hidden;
         case r'announced': return CreateBrandingDropResponseDataDropPhaseEnum.announced;
         case r'countdown': return CreateBrandingDropResponseDataDropPhaseEnum.countdown;
-        case r'over': return CreateBrandingDropResponseDataDropPhaseEnum.over;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

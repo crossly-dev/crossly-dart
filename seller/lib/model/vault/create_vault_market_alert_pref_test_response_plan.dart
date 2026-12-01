@@ -15,8 +15,8 @@ class CreateVaultMarketAlertPrefTestResponsePlan {
   CreateVaultMarketAlertPrefTestResponsePlan({
     @required this.email,
     @required this.push,
-    @required this.webhook,
     @required this.telegram,
+    @required this.webhook,
     @required this.terminal,
   });
 
@@ -24,9 +24,9 @@ class CreateVaultMarketAlertPrefTestResponsePlan {
 
   CreateVaultMarketAlertPrefTestResponsePlanPushEnum push;
 
-  CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum webhook;
-
   CreateVaultMarketAlertPrefTestResponsePlanTelegramEnum telegram;
+
+  CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum webhook;
 
   CreateVaultMarketAlertPrefTestResponsePlanTerminalEnum terminal;
 
@@ -34,8 +34,8 @@ class CreateVaultMarketAlertPrefTestResponsePlan {
   bool operator ==(Object other) => identical(this, other) || other is CreateVaultMarketAlertPrefTestResponsePlan &&
      other.email == email &&
      other.push == push &&
-     other.webhook == webhook &&
      other.telegram == telegram &&
+     other.webhook == webhook &&
      other.terminal == terminal;
 
   @override
@@ -43,19 +43,19 @@ class CreateVaultMarketAlertPrefTestResponsePlan {
   // ignore: unnecessary_parenthesis
     (email == null ? 0 : email.hashCode) +
     (push == null ? 0 : push.hashCode) +
-    (webhook == null ? 0 : webhook.hashCode) +
     (telegram == null ? 0 : telegram.hashCode) +
+    (webhook == null ? 0 : webhook.hashCode) +
     (terminal == null ? 0 : terminal.hashCode);
 
   @override
-  String toString() => 'CreateVaultMarketAlertPrefTestResponsePlan[email=$email, push=$push, webhook=$webhook, telegram=$telegram, terminal=$terminal]';
+  String toString() => 'CreateVaultMarketAlertPrefTestResponsePlan[email=$email, push=$push, telegram=$telegram, webhook=$webhook, terminal=$terminal]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'email'] = email;
       json[r'push'] = push;
-      json[r'webhook'] = webhook;
       json[r'telegram'] = telegram;
+      json[r'webhook'] = webhook;
       json[r'terminal'] = terminal;
     return json;
   }
@@ -69,8 +69,8 @@ class CreateVaultMarketAlertPrefTestResponsePlan {
       return CreateVaultMarketAlertPrefTestResponsePlan(
         email: CreateVaultMarketAlertPrefTestResponsePlanEmailEnum.fromJson(json[r'email']),
         push: CreateVaultMarketAlertPrefTestResponsePlanPushEnum.fromJson(json[r'push']),
-        webhook: CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum.fromJson(json[r'webhook']),
         telegram: CreateVaultMarketAlertPrefTestResponsePlanTelegramEnum.fromJson(json[r'telegram']),
+        webhook: CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum.fromJson(json[r'webhook']),
         terminal: CreateVaultMarketAlertPrefTestResponsePlanTerminalEnum.fromJson(json[r'terminal']),
       );
     }
@@ -123,15 +123,15 @@ class CreateVaultMarketAlertPrefTestResponsePlanEmailEnum {
 
   String toJson() => value;
 
-  static const unavailable = CreateVaultMarketAlertPrefTestResponsePlanEmailEnum._(r'unavailable');
   static const off = CreateVaultMarketAlertPrefTestResponsePlanEmailEnum._(r'off');
+  static const unavailable = CreateVaultMarketAlertPrefTestResponsePlanEmailEnum._(r'unavailable');
   static const send = CreateVaultMarketAlertPrefTestResponsePlanEmailEnum._(r'send');
   static const quiet = CreateVaultMarketAlertPrefTestResponsePlanEmailEnum._(r'quiet');
 
   /// List of all possible values in this [enum][CreateVaultMarketAlertPrefTestResponsePlanEmailEnum].
   static const values = <CreateVaultMarketAlertPrefTestResponsePlanEmailEnum>[
-    unavailable,
     off,
+    unavailable,
     send,
     quiet,
   ];
@@ -165,8 +165,8 @@ class CreateVaultMarketAlertPrefTestResponsePlanEmailEnumTypeTransformer {
   CreateVaultMarketAlertPrefTestResponsePlanEmailEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'unavailable': return CreateVaultMarketAlertPrefTestResponsePlanEmailEnum.unavailable;
         case r'off': return CreateVaultMarketAlertPrefTestResponsePlanEmailEnum.off;
+        case r'unavailable': return CreateVaultMarketAlertPrefTestResponsePlanEmailEnum.unavailable;
         case r'send': return CreateVaultMarketAlertPrefTestResponsePlanEmailEnum.send;
         case r'quiet': return CreateVaultMarketAlertPrefTestResponsePlanEmailEnum.quiet;
         default:
@@ -196,15 +196,15 @@ class CreateVaultMarketAlertPrefTestResponsePlanPushEnum {
 
   String toJson() => value;
 
-  static const unavailable = CreateVaultMarketAlertPrefTestResponsePlanPushEnum._(r'unavailable');
   static const off = CreateVaultMarketAlertPrefTestResponsePlanPushEnum._(r'off');
+  static const unavailable = CreateVaultMarketAlertPrefTestResponsePlanPushEnum._(r'unavailable');
   static const send = CreateVaultMarketAlertPrefTestResponsePlanPushEnum._(r'send');
   static const quiet = CreateVaultMarketAlertPrefTestResponsePlanPushEnum._(r'quiet');
 
   /// List of all possible values in this [enum][CreateVaultMarketAlertPrefTestResponsePlanPushEnum].
   static const values = <CreateVaultMarketAlertPrefTestResponsePlanPushEnum>[
-    unavailable,
     off,
+    unavailable,
     send,
     quiet,
   ];
@@ -238,8 +238,8 @@ class CreateVaultMarketAlertPrefTestResponsePlanPushEnumTypeTransformer {
   CreateVaultMarketAlertPrefTestResponsePlanPushEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'unavailable': return CreateVaultMarketAlertPrefTestResponsePlanPushEnum.unavailable;
         case r'off': return CreateVaultMarketAlertPrefTestResponsePlanPushEnum.off;
+        case r'unavailable': return CreateVaultMarketAlertPrefTestResponsePlanPushEnum.unavailable;
         case r'send': return CreateVaultMarketAlertPrefTestResponsePlanPushEnum.send;
         case r'quiet': return CreateVaultMarketAlertPrefTestResponsePlanPushEnum.quiet;
         default:
@@ -257,79 +257,6 @@ class CreateVaultMarketAlertPrefTestResponsePlanPushEnumTypeTransformer {
 
 
 
-class CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum._(this.value);
-
-  /// The underlying value of this enum member.
-  final String value;
-
-  @override
-  String toString() => value ?? '';
-
-  String toJson() => value;
-
-  static const unavailable = CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum._(r'unavailable');
-  static const off = CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum._(r'off');
-  static const send = CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum._(r'send');
-  static const quiet = CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum._(r'quiet');
-
-  /// List of all possible values in this [enum][CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum].
-  static const values = <CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum>[
-    unavailable,
-    off,
-    send,
-    quiet,
-  ];
-
-  static CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum fromJson(dynamic value) =>
-    CreateVaultMarketAlertPrefTestResponsePlanWebhookEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum>[];
-}
-
-/// Transformation class that can [encode] an instance of [CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum] to String,
-/// and [decode] dynamic data back to [CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum].
-class CreateVaultMarketAlertPrefTestResponsePlanWebhookEnumTypeTransformer {
-  factory CreateVaultMarketAlertPrefTestResponsePlanWebhookEnumTypeTransformer() => _instance ??= const CreateVaultMarketAlertPrefTestResponsePlanWebhookEnumTypeTransformer._();
-
-  const CreateVaultMarketAlertPrefTestResponsePlanWebhookEnumTypeTransformer._();
-
-  String encode(CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum data) => data.value;
-
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum.
-  ///
-  /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
-  /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
-  /// cannot be decoded successfully, then an [UnimplementedError] is thrown.
-  ///
-  /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
-  /// and users are still using an old app with the old code.
-  CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum decode(dynamic data, {bool allowNull}) {
-    if (data != null) {
-      switch (data.toString()) {
-        case r'unavailable': return CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum.unavailable;
-        case r'off': return CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum.off;
-        case r'send': return CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum.send;
-        case r'quiet': return CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum.quiet;
-        default:
-          if (allowNull == false) {
-            throw ArgumentError('Unknown enum value to decode: $data');
-          }
-      }
-    }
-    return null;
-  }
-
-  /// Singleton [CreateVaultMarketAlertPrefTestResponsePlanWebhookEnumTypeTransformer] instance.
-  static CreateVaultMarketAlertPrefTestResponsePlanWebhookEnumTypeTransformer _instance;
-}
-
-
-
 class CreateVaultMarketAlertPrefTestResponsePlanTelegramEnum {
   /// Instantiate a new enum with the provided [value].
   const CreateVaultMarketAlertPrefTestResponsePlanTelegramEnum._(this.value);
@@ -342,15 +269,15 @@ class CreateVaultMarketAlertPrefTestResponsePlanTelegramEnum {
 
   String toJson() => value;
 
-  static const unavailable = CreateVaultMarketAlertPrefTestResponsePlanTelegramEnum._(r'unavailable');
   static const off = CreateVaultMarketAlertPrefTestResponsePlanTelegramEnum._(r'off');
+  static const unavailable = CreateVaultMarketAlertPrefTestResponsePlanTelegramEnum._(r'unavailable');
   static const send = CreateVaultMarketAlertPrefTestResponsePlanTelegramEnum._(r'send');
   static const quiet = CreateVaultMarketAlertPrefTestResponsePlanTelegramEnum._(r'quiet');
 
   /// List of all possible values in this [enum][CreateVaultMarketAlertPrefTestResponsePlanTelegramEnum].
   static const values = <CreateVaultMarketAlertPrefTestResponsePlanTelegramEnum>[
-    unavailable,
     off,
+    unavailable,
     send,
     quiet,
   ];
@@ -384,8 +311,8 @@ class CreateVaultMarketAlertPrefTestResponsePlanTelegramEnumTypeTransformer {
   CreateVaultMarketAlertPrefTestResponsePlanTelegramEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'unavailable': return CreateVaultMarketAlertPrefTestResponsePlanTelegramEnum.unavailable;
         case r'off': return CreateVaultMarketAlertPrefTestResponsePlanTelegramEnum.off;
+        case r'unavailable': return CreateVaultMarketAlertPrefTestResponsePlanTelegramEnum.unavailable;
         case r'send': return CreateVaultMarketAlertPrefTestResponsePlanTelegramEnum.send;
         case r'quiet': return CreateVaultMarketAlertPrefTestResponsePlanTelegramEnum.quiet;
         default:
@@ -403,6 +330,79 @@ class CreateVaultMarketAlertPrefTestResponsePlanTelegramEnumTypeTransformer {
 
 
 
+class CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum {
+  /// Instantiate a new enum with the provided [value].
+  const CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum._(this.value);
+
+  /// The underlying value of this enum member.
+  final String value;
+
+  @override
+  String toString() => value ?? '';
+
+  String toJson() => value;
+
+  static const off = CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum._(r'off');
+  static const unavailable = CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum._(r'unavailable');
+  static const send = CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum._(r'send');
+  static const quiet = CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum._(r'quiet');
+
+  /// List of all possible values in this [enum][CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum].
+  static const values = <CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum>[
+    off,
+    unavailable,
+    send,
+    quiet,
+  ];
+
+  static CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum fromJson(dynamic value) =>
+    CreateVaultMarketAlertPrefTestResponsePlanWebhookEnumTypeTransformer().decode(value);
+
+  static List<CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
+    json is List && json.isNotEmpty
+      ? json.map(CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum.fromJson).toList(growable: true == growable)
+      : true == emptyIsNull ? null : <CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum>[];
+}
+
+/// Transformation class that can [encode] an instance of [CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum] to String,
+/// and [decode] dynamic data back to [CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum].
+class CreateVaultMarketAlertPrefTestResponsePlanWebhookEnumTypeTransformer {
+  factory CreateVaultMarketAlertPrefTestResponsePlanWebhookEnumTypeTransformer() => _instance ??= const CreateVaultMarketAlertPrefTestResponsePlanWebhookEnumTypeTransformer._();
+
+  const CreateVaultMarketAlertPrefTestResponsePlanWebhookEnumTypeTransformer._();
+
+  String encode(CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum data) => data.value;
+
+  /// Decodes a [dynamic value][data] to a CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum.
+  ///
+  /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
+  /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
+  /// cannot be decoded successfully, then an [UnimplementedError] is thrown.
+  ///
+  /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
+  /// and users are still using an old app with the old code.
+  CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum decode(dynamic data, {bool allowNull}) {
+    if (data != null) {
+      switch (data.toString()) {
+        case r'off': return CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum.off;
+        case r'unavailable': return CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum.unavailable;
+        case r'send': return CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum.send;
+        case r'quiet': return CreateVaultMarketAlertPrefTestResponsePlanWebhookEnum.quiet;
+        default:
+          if (allowNull == false) {
+            throw ArgumentError('Unknown enum value to decode: $data');
+          }
+      }
+    }
+    return null;
+  }
+
+  /// Singleton [CreateVaultMarketAlertPrefTestResponsePlanWebhookEnumTypeTransformer] instance.
+  static CreateVaultMarketAlertPrefTestResponsePlanWebhookEnumTypeTransformer _instance;
+}
+
+
+
 class CreateVaultMarketAlertPrefTestResponsePlanTerminalEnum {
   /// Instantiate a new enum with the provided [value].
   const CreateVaultMarketAlertPrefTestResponsePlanTerminalEnum._(this.value);
@@ -415,15 +415,15 @@ class CreateVaultMarketAlertPrefTestResponsePlanTerminalEnum {
 
   String toJson() => value;
 
-  static const unavailable = CreateVaultMarketAlertPrefTestResponsePlanTerminalEnum._(r'unavailable');
   static const off = CreateVaultMarketAlertPrefTestResponsePlanTerminalEnum._(r'off');
+  static const unavailable = CreateVaultMarketAlertPrefTestResponsePlanTerminalEnum._(r'unavailable');
   static const send = CreateVaultMarketAlertPrefTestResponsePlanTerminalEnum._(r'send');
   static const quiet = CreateVaultMarketAlertPrefTestResponsePlanTerminalEnum._(r'quiet');
 
   /// List of all possible values in this [enum][CreateVaultMarketAlertPrefTestResponsePlanTerminalEnum].
   static const values = <CreateVaultMarketAlertPrefTestResponsePlanTerminalEnum>[
-    unavailable,
     off,
+    unavailable,
     send,
     quiet,
   ];
@@ -457,8 +457,8 @@ class CreateVaultMarketAlertPrefTestResponsePlanTerminalEnumTypeTransformer {
   CreateVaultMarketAlertPrefTestResponsePlanTerminalEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'unavailable': return CreateVaultMarketAlertPrefTestResponsePlanTerminalEnum.unavailable;
         case r'off': return CreateVaultMarketAlertPrefTestResponsePlanTerminalEnum.off;
+        case r'unavailable': return CreateVaultMarketAlertPrefTestResponsePlanTerminalEnum.unavailable;
         case r'send': return CreateVaultMarketAlertPrefTestResponsePlanTerminalEnum.send;
         case r'quiet': return CreateVaultMarketAlertPrefTestResponsePlanTerminalEnum.quiet;
         default:

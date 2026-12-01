@@ -138,9 +138,11 @@ class ListDetectedEventEventsItemPlanActionEnum {
 
   String toJson() => value;
 
-  static const ignore = ListDetectedEventEventsItemPlanActionEnum._(r'ignore');
+  static const share = ListDetectedEventEventsItemPlanActionEnum._(r'share');
   static const relist = ListDetectedEventEventsItemPlanActionEnum._(r'relist');
+  static const ignore = ListDetectedEventEventsItemPlanActionEnum._(r'ignore');
   static const cancelOrder = ListDetectedEventEventsItemPlanActionEnum._(r'cancel_order');
+  static const notify = ListDetectedEventEventsItemPlanActionEnum._(r'notify');
   static const ask = ListDetectedEventEventsItemPlanActionEnum._(r'ask');
   static const recordSale = ListDetectedEventEventsItemPlanActionEnum._(r'record_sale');
   static const voidSale = ListDetectedEventEventsItemPlanActionEnum._(r'void_sale');
@@ -164,7 +166,6 @@ class ListDetectedEventEventsItemPlanActionEnum {
   static const revertRemoteChange = ListDetectedEventEventsItemPlanActionEnum._(r'revert_remote_change');
   static const markEnded = ListDetectedEventEventsItemPlanActionEnum._(r'mark_ended');
   static const recordPlatformChange = ListDetectedEventEventsItemPlanActionEnum._(r'record_platform_change');
-  static const share = ListDetectedEventEventsItemPlanActionEnum._(r'share');
   static const applyOrderEvent = ListDetectedEventEventsItemPlanActionEnum._(r'apply_order_event');
   static const acceptCancelRequest = ListDetectedEventEventsItemPlanActionEnum._(r'accept_cancel_request');
   static const declineCancelRequest = ListDetectedEventEventsItemPlanActionEnum._(r'decline_cancel_request');
@@ -183,15 +184,16 @@ class ListDetectedEventEventsItemPlanActionEnum {
   static const awaitConfirmation = ListDetectedEventEventsItemPlanActionEnum._(r'await_confirmation');
   static const fireAutomation = ListDetectedEventEventsItemPlanActionEnum._(r'fire_automation');
   static const outboundWebhook = ListDetectedEventEventsItemPlanActionEnum._(r'outbound_webhook');
-  static const notify = ListDetectedEventEventsItemPlanActionEnum._(r'notify');
   static const confirmJob = ListDetectedEventEventsItemPlanActionEnum._(r'confirm_job');
   static const logOnly = ListDetectedEventEventsItemPlanActionEnum._(r'log_only');
 
   /// List of all possible values in this [enum][ListDetectedEventEventsItemPlanActionEnum].
   static const values = <ListDetectedEventEventsItemPlanActionEnum>[
-    ignore,
+    share,
     relist,
+    ignore,
     cancelOrder,
+    notify,
     ask,
     recordSale,
     voidSale,
@@ -215,7 +217,6 @@ class ListDetectedEventEventsItemPlanActionEnum {
     revertRemoteChange,
     markEnded,
     recordPlatformChange,
-    share,
     applyOrderEvent,
     acceptCancelRequest,
     declineCancelRequest,
@@ -234,7 +235,6 @@ class ListDetectedEventEventsItemPlanActionEnum {
     awaitConfirmation,
     fireAutomation,
     outboundWebhook,
-    notify,
     confirmJob,
     logOnly,
   ];
@@ -268,9 +268,11 @@ class ListDetectedEventEventsItemPlanActionEnumTypeTransformer {
   ListDetectedEventEventsItemPlanActionEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'ignore': return ListDetectedEventEventsItemPlanActionEnum.ignore;
+        case r'share': return ListDetectedEventEventsItemPlanActionEnum.share;
         case r'relist': return ListDetectedEventEventsItemPlanActionEnum.relist;
+        case r'ignore': return ListDetectedEventEventsItemPlanActionEnum.ignore;
         case r'cancel_order': return ListDetectedEventEventsItemPlanActionEnum.cancelOrder;
+        case r'notify': return ListDetectedEventEventsItemPlanActionEnum.notify;
         case r'ask': return ListDetectedEventEventsItemPlanActionEnum.ask;
         case r'record_sale': return ListDetectedEventEventsItemPlanActionEnum.recordSale;
         case r'void_sale': return ListDetectedEventEventsItemPlanActionEnum.voidSale;
@@ -294,7 +296,6 @@ class ListDetectedEventEventsItemPlanActionEnumTypeTransformer {
         case r'revert_remote_change': return ListDetectedEventEventsItemPlanActionEnum.revertRemoteChange;
         case r'mark_ended': return ListDetectedEventEventsItemPlanActionEnum.markEnded;
         case r'record_platform_change': return ListDetectedEventEventsItemPlanActionEnum.recordPlatformChange;
-        case r'share': return ListDetectedEventEventsItemPlanActionEnum.share;
         case r'apply_order_event': return ListDetectedEventEventsItemPlanActionEnum.applyOrderEvent;
         case r'accept_cancel_request': return ListDetectedEventEventsItemPlanActionEnum.acceptCancelRequest;
         case r'decline_cancel_request': return ListDetectedEventEventsItemPlanActionEnum.declineCancelRequest;
@@ -313,7 +314,6 @@ class ListDetectedEventEventsItemPlanActionEnumTypeTransformer {
         case r'await_confirmation': return ListDetectedEventEventsItemPlanActionEnum.awaitConfirmation;
         case r'fire_automation': return ListDetectedEventEventsItemPlanActionEnum.fireAutomation;
         case r'outbound_webhook': return ListDetectedEventEventsItemPlanActionEnum.outboundWebhook;
-        case r'notify': return ListDetectedEventEventsItemPlanActionEnum.notify;
         case r'confirm_job': return ListDetectedEventEventsItemPlanActionEnum.confirmJob;
         case r'log_only': return ListDetectedEventEventsItemPlanActionEnum.logOnly;
         default:
@@ -343,9 +343,9 @@ class ListDetectedEventEventsItemPlanVerbEnum {
 
   String toJson() => value;
 
+  static const relist = ListDetectedEventEventsItemPlanVerbEnum._(r'relist');
   static const delist = ListDetectedEventEventsItemPlanVerbEnum._(r'delist');
   static const update = ListDetectedEventEventsItemPlanVerbEnum._(r'update');
-  static const relist = ListDetectedEventEventsItemPlanVerbEnum._(r'relist');
   static const ask = ListDetectedEventEventsItemPlanVerbEnum._(r'ask');
   static const endOption = ListDetectedEventEventsItemPlanVerbEnum._(r'end');
   static const sync_qty = ListDetectedEventEventsItemPlanVerbEnum._(r'sync_qty');
@@ -353,9 +353,9 @@ class ListDetectedEventEventsItemPlanVerbEnum {
 
   /// List of all possible values in this [enum][ListDetectedEventEventsItemPlanVerbEnum].
   static const values = <ListDetectedEventEventsItemPlanVerbEnum>[
+    relist,
     delist,
     update,
-    relist,
     ask,
     endOption,
     sync_qty,
@@ -391,9 +391,9 @@ class ListDetectedEventEventsItemPlanVerbEnumTypeTransformer {
   ListDetectedEventEventsItemPlanVerbEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'relist': return ListDetectedEventEventsItemPlanVerbEnum.relist;
         case r'delist': return ListDetectedEventEventsItemPlanVerbEnum.delist;
         case r'update': return ListDetectedEventEventsItemPlanVerbEnum.update;
-        case r'relist': return ListDetectedEventEventsItemPlanVerbEnum.relist;
         case r'ask': return ListDetectedEventEventsItemPlanVerbEnum.ask;
         case r'end': return ListDetectedEventEventsItemPlanVerbEnum.endOption;
         case r'sync_qty': return ListDetectedEventEventsItemPlanVerbEnum.sync_qty;

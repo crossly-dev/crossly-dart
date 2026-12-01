@@ -26,7 +26,7 @@ class GetSourceSyncLocationResponse {
 
   String selectedId;
 
-  List<IdName> locations;
+  List<ListIntegrationQuickbookTaxCodesItem> locations;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetSourceSyncLocationResponse &&
@@ -67,7 +67,7 @@ class GetSourceSyncLocationResponse {
         platform: mapValueOfType<String>(json, r'platform'),
         label: GetSourceSyncLocationResponseLabelEnum.fromJson(json[r'label']),
         selectedId: mapValueOfType<String>(json, r'selectedId'),
-        locations: IdName.listFromJson(json[r'locations']),
+        locations: ListIntegrationQuickbookTaxCodesItem.listFromJson(json[r'locations']),
       );
     }
     return null;

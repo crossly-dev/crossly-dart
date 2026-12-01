@@ -134,7 +134,7 @@ class ActivityApi {
     return Future<CreateActionLogSearchTranslateResponse>.value();
   }
 
-  /// Answer an open ask (canConfirm true): optionally which item it is (itemId, one of the match candidates) and which actions to run instead of the ask's preselected ones. Returns the event. 409 ask_not_open when the event is not waiting.
+  /// Answer an open ask (canConfirm true): optionally which item it is (itemId, one of the match candidates) and which actions to run instead of the ask's preselected ones. Returns the event. 409 ask_not_open when the event is not waiting. A legacy review decision from before the rules update (History, legacy: true) confirms here too: it runs what its setting would have done, once (item and actions are ignored).
   ///
   /// Note: This method returns the HTTP [Response].
   ///
@@ -179,14 +179,14 @@ class ActivityApi {
     );
   }
 
-  /// Answer an open ask (canConfirm true): optionally which item it is (itemId, one of the match candidates) and which actions to run instead of the ask's preselected ones. Returns the event. 409 ask_not_open when the event is not waiting.
+  /// Answer an open ask (canConfirm true): optionally which item it is (itemId, one of the match candidates) and which actions to run instead of the ask's preselected ones. Returns the event. 409 ask_not_open when the event is not waiting. A legacy review decision from before the rules update (History, legacy: true) confirms here too: it runs what its setting would have done, once (item and actions are ignored).
   ///
   /// Parameters:
   ///
   /// * [String] id (required):
   ///
   /// * [CreateDetectedEventEventConfirmRequest] createDetectedEventEventConfirmRequest (required):
-  Future<CreateDetectedEventEventUndoResponse> createDetectedEventEventConfirm(String id, CreateDetectedEventEventConfirmRequest createDetectedEventEventConfirmRequest,) async {
+  Future<DetectedEventEventResponse> createDetectedEventEventConfirm(String id, CreateDetectedEventEventConfirmRequest createDetectedEventEventConfirmRequest,) async {
     final response = await createDetectedEventEventConfirmWithHttpInfo(id, createDetectedEventEventConfirmRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
@@ -195,10 +195,144 @@ class ActivityApi {
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
     if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateDetectedEventEventUndoResponse',) as CreateDetectedEventEventUndoResponse;
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DetectedEventEventResponse',) as DetectedEventEventResponse;
     
     }
-    return Future<CreateDetectedEventEventUndoResponse>.value();
+    return Future<DetectedEventEventResponse>.value();
+  }
+
+  /// Close an open ask without acting (status dismissed): nothing runs and nothing is recorded for the event. reason is kept with it. Returns the event. 409 ask_not_open when the event is not waiting.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [CreateDetectedEventEventDismissRequest] createDetectedEventEventDismissRequest (required):
+  Future<Response> createDetectedEventEventDismissWithHttpInfo(String id, CreateDetectedEventEventDismissRequest createDetectedEventEventDismissRequest,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createDetectedEventEventDismissRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createDetectedEventEventDismissRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/detected-events/events/{id}/dismiss'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody = createDetectedEventEventDismissRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Close an open ask without acting (status dismissed): nothing runs and nothing is recorded for the event. reason is kept with it. Returns the event. 409 ask_not_open when the event is not waiting.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [CreateDetectedEventEventDismissRequest] createDetectedEventEventDismissRequest (required):
+  Future<DetectedEventEventResponse> createDetectedEventEventDismiss(String id, CreateDetectedEventEventDismissRequest createDetectedEventEventDismissRequest,) async {
+    final response = await createDetectedEventEventDismissWithHttpInfo(id, createDetectedEventEventDismissRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DetectedEventEventResponse',) as DetectedEventEventResponse;
+    
+    }
+    return Future<DetectedEventEventResponse>.value();
+  }
+
+  /// \"Not this item\": drop the suggested match of an open ask (itemId: just that candidate; omitted: every candidate). The ask stays open with the remaining candidates, or asks which item it is. Returns the event.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [CreateDetectedEventEventRejectRequest] createDetectedEventEventRejectRequest (required):
+  Future<Response> createDetectedEventEventRejectWithHttpInfo(String id, CreateDetectedEventEventRejectRequest createDetectedEventEventRejectRequest,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createDetectedEventEventRejectRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createDetectedEventEventRejectRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/detected-events/events/{id}/reject'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody = createDetectedEventEventRejectRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// \"Not this item\": drop the suggested match of an open ask (itemId: just that candidate; omitted: every candidate). The ask stays open with the remaining candidates, or asks which item it is. Returns the event.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [CreateDetectedEventEventRejectRequest] createDetectedEventEventRejectRequest (required):
+  Future<DetectedEventEventResponse> createDetectedEventEventReject(String id, CreateDetectedEventEventRejectRequest createDetectedEventEventRejectRequest,) async {
+    final response = await createDetectedEventEventRejectWithHttpInfo(id, createDetectedEventEventRejectRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DetectedEventEventResponse',) as DetectedEventEventResponse;
+    
+    }
+    return Future<DetectedEventEventResponse>.value();
   }
 
   /// Undo what Crossly did for an event (canUndo true): every executed action's stored inverse runs, newest first (restore stock, relist, unlink…). Returns the event. 409 nothing_to_undo when nothing is reversible.
@@ -246,7 +380,7 @@ class ActivityApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateDetectedEventEventUndoResponse> createDetectedEventEventUndo(String id,) async {
+  Future<DetectedEventEventResponse> createDetectedEventEventUndo(String id,) async {
     final response = await createDetectedEventEventUndoWithHttpInfo(id,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
@@ -255,10 +389,10 @@ class ActivityApi {
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
     if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateDetectedEventEventUndoResponse',) as CreateDetectedEventEventUndoResponse;
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DetectedEventEventResponse',) as DetectedEventEventResponse;
     
     }
-    return Future<CreateDetectedEventEventUndoResponse>.value();
+    return Future<DetectedEventEventResponse>.value();
   }
 
   /// Create a detection rule: which detected events it applies to (filter + optional condition over any event axis) and what Crossly does then (and else). Without order it is placed most-specific-first, above the default set. Returns the stored rule with its id.
@@ -318,6 +452,75 @@ class ActivityApi {
     
     }
     return Future<CreateDetectedEventRuleResponse>.value();
+  }
+
+  /// Copy one rule (a stored id, or default.<key> for the store's effective rule of a situation) into other stores of yours, at the same relative position. A target store that already has its own rule for that situation keeps it unless overwrite is true. Returns what was copied (and whether it replaced a rule) and what was skipped, and why.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] ref (required):
+  ///   A rule id, or default.<key> (default:<key> works).
+  ///
+  /// * [CreateDetectedEventRuleCopyRequest] createDetectedEventRuleCopyRequest (required):
+  Future<Response> createDetectedEventRuleCopyWithHttpInfo(String ref, CreateDetectedEventRuleCopyRequest createDetectedEventRuleCopyRequest,) async {
+    // Verify required params are set.
+    if (ref == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: ref');
+    }
+    if (createDetectedEventRuleCopyRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createDetectedEventRuleCopyRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/detected-events/rules/{ref}/copy'
+      .replaceAll('{ref}', ref);
+
+    // ignore: prefer_final_locals
+    Object postBody = createDetectedEventRuleCopyRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Copy one rule (a stored id, or default.<key> for the store's effective rule of a situation) into other stores of yours, at the same relative position. A target store that already has its own rule for that situation keeps it unless overwrite is true. Returns what was copied (and whether it replaced a rule) and what was skipped, and why.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] ref (required):
+  ///   A rule id, or default.<key> (default:<key> works).
+  ///
+  /// * [CreateDetectedEventRuleCopyRequest] createDetectedEventRuleCopyRequest (required):
+  Future<CreateDetectedEventRuleCopyResponse> createDetectedEventRuleCopy(String ref, CreateDetectedEventRuleCopyRequest createDetectedEventRuleCopyRequest,) async {
+    final response = await createDetectedEventRuleCopyWithHttpInfo(ref, createDetectedEventRuleCopyRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateDetectedEventRuleCopyResponse',) as CreateDetectedEventRuleCopyResponse;
+    
+    }
+    return Future<CreateDetectedEventRuleCopyResponse>.value();
   }
 
   /// Save one rule and the whole evaluation order in one transaction: rule.id is an existing id (replace) or any new client id (create); ids is every rule id top-down, naming the rule by that id. Returns the stored rule and the list.
@@ -615,6 +818,65 @@ class ActivityApi {
     return Future<CreateDetectedEventSimulateImpactResponse>.value();
   }
 
+  /// What applying a starting point would change, nothing saved: per situation its title, the outcome now and after, and whether it would overwrite a default you edited by hand (those are kept: a starting point only rewrites untouched defaults, never your own rules).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateDetectedEventStartingPointRequest] updateDetectedEventStartingPointRequest (required):
+  Future<Response> createDetectedEventStartingPointPreviewWithHttpInfo(UpdateDetectedEventStartingPointRequest updateDetectedEventStartingPointRequest,) async {
+    // Verify required params are set.
+    if (updateDetectedEventStartingPointRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateDetectedEventStartingPointRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/detected-events/starting-point/preview';
+
+    // ignore: prefer_final_locals
+    Object postBody = updateDetectedEventStartingPointRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// What applying a starting point would change, nothing saved: per situation its title, the outcome now and after, and whether it would overwrite a default you edited by hand (those are kept: a starting point only rewrites untouched defaults, never your own rules).
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateDetectedEventStartingPointRequest] updateDetectedEventStartingPointRequest (required):
+  Future<CreateDetectedEventStartingPointPreviewResponse> createDetectedEventStartingPointPreview(UpdateDetectedEventStartingPointRequest updateDetectedEventStartingPointRequest,) async {
+    final response = await createDetectedEventStartingPointPreviewWithHttpInfo(updateDetectedEventStartingPointRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateDetectedEventStartingPointPreviewResponse',) as CreateDetectedEventStartingPointPreviewResponse;
+    
+    }
+    return Future<CreateDetectedEventStartingPointPreviewResponse>.value();
+  }
+
   /// Confirm an email-detected event: re-run it as certain (a possible sale records the sale and delists the item elsewhere). When several listings could be meant, pass platformListingDbId to choose one.
   ///
   /// Note: This method returns the HTTP [Response].
@@ -742,7 +1004,67 @@ class ActivityApi {
     return Future<IdStatusResponse>.value();
   }
 
-  /// Confirm a review decision from a webhook, order poller or app relay (canConfirm true): the event runs again with the seller confirmed, so a review rule runs the strongest allowed non-review action for that cell. Returns the new decision. 409 when the decision was already confirmed or is not confirmable (email review decisions are confirmed on their review card).
+  /// Re-process a marketplace email with the current templates (one Crossly did not recognise, could not finish, or ignored). Refused (409) for an email that already changed something, or once its 30-day copy is gone.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> createEmailEventReprocessWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/email-events/{id}/reprocess'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Re-process a marketplace email with the current templates (one Crossly did not recognise, could not finish, or ignored). Refused (409) for an email that already changed something, or once its 30-day copy is gone.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<GetEmailEventResponse> createEmailEventReprocess(String id,) async {
+    final response = await createEmailEventReprocessWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetEmailEventResponse',) as GetEmailEventResponse;
+    
+    }
+    return Future<GetEmailEventResponse>.value();
+  }
+
+  /// Confirm a review decision from a webhook, order poller or app relay (canConfirm true): the event runs again with the seller confirmed, so a review rule runs the strongest allowed non-review action for that cell, once. Returns the decision itself (detail.confirmedAction says what ran; no new decision is written). Prefer POST /api/v1/detected-events/events/{id}/confirm, which takes the same id. 409 when the decision was already confirmed or is not confirmable (email review decisions are confirmed on their review card).
   ///
   /// Note: This method returns the HTTP [Response].
   ///
@@ -782,7 +1104,7 @@ class ActivityApi {
     );
   }
 
-  /// Confirm a review decision from a webhook, order poller or app relay (canConfirm true): the event runs again with the seller confirmed, so a review rule runs the strongest allowed non-review action for that cell. Returns the new decision. 409 when the decision was already confirmed or is not confirmable (email review decisions are confirmed on their review card).
+  /// Confirm a review decision from a webhook, order poller or app relay (canConfirm true): the event runs again with the seller confirmed, so a review rule runs the strongest allowed non-review action for that cell, once. Returns the decision itself (detail.confirmedAction says what ran; no new decision is written). Prefer POST /api/v1/detected-events/events/{id}/confirm, which takes the same id. 409 when the decision was already confirmed or is not confirmable (email review decisions are confirmed on their review card).
   ///
   /// Parameters:
   ///
@@ -1206,6 +1528,280 @@ class ActivityApi {
     
     }
     return Future<GetDetectedEventEventResponse>.value();
+  }
+
+  /// What Crossly does today in each situation for the store, computed from the store's real rules the way the engine decides: per situation its topic, title, the outcome in words, the rule ref that decides it, whether it differs from the recommended default, and narrower rules (one marketplace, account or app) that decide it differently there. Also the headline situations per topic, the starting point (hands_on / balanced / hands_off / custom), how many rules are your own and how many events wait for you. The store is X-Storefront-Id (omitted: the default store).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> getDetectedEventOverviewWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/detected-events/overview';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// What Crossly does today in each situation for the store, computed from the store's real rules the way the engine decides: per situation its topic, title, the outcome in words, the rule ref that decides it, whether it differs from the recommended default, and narrower rules (one marketplace, account or app) that decide it differently there. Also the headline situations per topic, the starting point (hands_on / balanced / hands_off / custom), how many rules are your own and how many events wait for you. The store is X-Storefront-Id (omitted: the default store).
+  Future<GetDetectedEventOverviewResponse> getDetectedEventOverview() async {
+    final response = await getDetectedEventOverviewWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDetectedEventOverviewResponse',) as GetDetectedEventOverviewResponse;
+    
+    }
+    return Future<GetDetectedEventOverviewResponse>.value();
+  }
+
+  /// One detection rule by its ref: a stored rule's id, or default.<key> for a situation (the store's effective rule for it: your edit when there is one, else the shipped default). Returns the rule, the situation it decides (topic, title, why it is the default), the choice cards offered for that situation (each a complete rule body, the recommended one first) and which card the rule is (custom when none). A retired key (order.notify, account) opens the key it was split into. 404 when the ref names nothing.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] ref (required):
+  ///   A stored rule id (uuid), or default.<key> for a situation default (default:<key> also works).
+  Future<Response> getDetectedEventRuleWithHttpInfo(String ref,) async {
+    // Verify required params are set.
+    if (ref == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: ref');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/detected-events/rules/{ref}'
+      .replaceAll('{ref}', ref);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// One detection rule by its ref: a stored rule's id, or default.<key> for a situation (the store's effective rule for it: your edit when there is one, else the shipped default). Returns the rule, the situation it decides (topic, title, why it is the default), the choice cards offered for that situation (each a complete rule body, the recommended one first) and which card the rule is (custom when none). A retired key (order.notify, account) opens the key it was split into. 404 when the ref names nothing.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] ref (required):
+  ///   A stored rule id (uuid), or default.<key> for a situation default (default:<key> also works).
+  Future<GetDetectedEventRuleResponse> getDetectedEventRule(String ref,) async {
+    final response = await getDetectedEventRuleWithHttpInfo(ref,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDetectedEventRuleResponse',) as GetDetectedEventRuleResponse;
+    
+    }
+    return Future<GetDetectedEventRuleResponse>.value();
+  }
+
+  /// The store's starting point: hands_on, balanced (recommended), hands_off, or custom once a default was edited by hand. Preview a change with POST starting-point/preview, apply it with PUT starting-point.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> getDetectedEventStartingPointWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/detected-events/starting-point';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// The store's starting point: hands_on, balanced (recommended), hands_off, or custom once a default was edited by hand. Preview a change with POST starting-point/preview, apply it with PUT starting-point.
+  Future<GetDetectedEventStartingPointResponse> getDetectedEventStartingPoint() async {
+    final response = await getDetectedEventStartingPointWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDetectedEventStartingPointResponse',) as GetDetectedEventStartingPointResponse;
+    
+    }
+    return Future<GetDetectedEventStartingPointResponse>.value();
+  }
+
+  /// One marketplace email Crossly read: what it did with it (outcome), the fields the template extracted, and the mailbox it came from.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> getEmailEventWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/email-events/{id}'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// One marketplace email Crossly read: what it did with it (outcome), the fields the template extracted, and the mailbox it came from.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<GetEmailEventResponse> getEmailEvent(String id,) async {
+    final response = await getEmailEventWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetEmailEventResponse',) as GetEmailEventResponse;
+    
+    }
+    return Future<GetEmailEventResponse>.value();
+  }
+
+  /// A marketplace email's sanitized preview: text only, buyer address lines hidden, links without their query. Crossly keeps each email 30 days; after that this is a 409.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> getEmailEventPreviewWithHttpInfo(String id,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/email-events/{id}/preview'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// A marketplace email's sanitized preview: text only, buyer address lines hidden, links without their query. Crossly keeps each email 30 days; after that this is a 409.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<GetEmailEventPreviewResponse> getEmailEventPreview(String id,) async {
+    final response = await getEmailEventPreviewWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetEmailEventPreviewResponse',) as GetEmailEventPreviewResponse;
+    
+    }
+    return Future<GetEmailEventPreviewResponse>.value();
   }
 
   /// What Crossly does with each detected marketplace event (sale, listing ended, offer, cancellation, label, shipped, delivered, refund, return, payout, message), per who owns the item (crossly, imported, app_managed, other_tool, untracked). Each matrix cell lists the allowed actions and the effective one, with the scope it comes from (app > platform > global > default). Pass platform (or appId) to see the matrix as that platform's (or app's) items see it. Also returns the rules, platforms and connected apps.
@@ -1675,7 +2271,7 @@ class ActivityApi {
     return Future<ListActionLogHistogramResponse>.value();
   }
 
-  /// Every event Crossly detected (sales, order changes, listing changes, offers, messages, account notices), newest first: all its axes, the rule that decided it, its corroborating reports, the plan per target and how each action went, with canConfirm (an open ask) and canUndo. Cursor-paged; filter by kinds, platforms statuses and accounts (comma-separated) and since (ISO time).
+  /// Every event Crossly detected (sales, order changes, listing changes, offers, messages, account notices), newest first: all its axes, the rule that decided it, its corroborating reports, the plan per target and how each action went, with canConfirm (an open ask) and canUndo. Cursor-paged; filter by kinds, platforms, statuses, accounts and channels (comma-separated), one item, listing, order or deciding rule, and since (ISO time). statuses=asked is what waits for you; dismissed is an ask closed without acting. Rows from before the rules update carry legacy: true and have no actions. Per store: X-Storefront-Id (omitted: the default store, which also keeps events recorded before stores existed).
   ///
   /// Note: This method returns the HTTP [Response].
   ///
@@ -1689,14 +2285,32 @@ class ActivityApi {
   ///   Comma-separated platform account ids (scope.account).
   ///
   /// * [String] statuses:
-  ///   Comma-separated: acted, held, asked, confirmed, ignored, undone, failed, received, corrected
+  ///   Comma-separated: acted, held, asked, confirmed, ignored, undone, failed, received, corrected, dismissed
+  ///
+  /// * [String] channels:
+  ///   Comma-separated, how it was reported: platform_webhook, platform_poll, cookie_poll, health_probe, listing_discovery, app_push, email, extension, manual
+  ///
+  /// * [String] itemId:
+  ///   Only events about this inventory item.
+  ///
+  /// * [String] listingId:
+  ///   Only events about this platform listing.
+  ///
+  /// * [String] orderId:
+  ///   Only events about this order.
+  ///
+  /// * [String] ruleId:
+  ///   Only events this rule decided (a rule id, or default:<key>).
+  ///
+  /// * [String] ownership:
+  ///   Comma-separated, who manages the item (crossly, imported, app_managed, other_tool, untracked).
   ///
   /// * [DateTime] since:
   ///
   /// * [String] cursor:
   ///
   /// * [int] limit:
-  Future<Response> listDetectedEventEventsWithHttpInfo({ String kinds, String platforms, String accounts, String statuses, DateTime since, String cursor, int limit, }) async {
+  Future<Response> listDetectedEventEventsWithHttpInfo({ String kinds, String platforms, String accounts, String statuses, String channels, String itemId, String listingId, String orderId, String ruleId, String ownership, DateTime since, String cursor, int limit, }) async {
     // Verify required params are set.
 
     // ignore: prefer_const_declarations
@@ -1720,6 +2334,24 @@ class ActivityApi {
     }
     if (statuses != null) {
       queryParams.addAll(_convertParametersForCollectionFormat('', 'statuses', statuses));
+    }
+    if (channels != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'channels', channels));
+    }
+    if (itemId != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'itemId', itemId));
+    }
+    if (listingId != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'listingId', listingId));
+    }
+    if (orderId != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'orderId', orderId));
+    }
+    if (ruleId != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'ruleId', ruleId));
+    }
+    if (ownership != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'ownership', ownership));
     }
     if (since != null) {
       queryParams.addAll(_convertParametersForCollectionFormat('', 'since', since));
@@ -1747,7 +2379,7 @@ class ActivityApi {
     );
   }
 
-  /// Every event Crossly detected (sales, order changes, listing changes, offers, messages, account notices), newest first: all its axes, the rule that decided it, its corroborating reports, the plan per target and how each action went, with canConfirm (an open ask) and canUndo. Cursor-paged; filter by kinds, platforms statuses and accounts (comma-separated) and since (ISO time).
+  /// Every event Crossly detected (sales, order changes, listing changes, offers, messages, account notices), newest first: all its axes, the rule that decided it, its corroborating reports, the plan per target and how each action went, with canConfirm (an open ask) and canUndo. Cursor-paged; filter by kinds, platforms, statuses, accounts and channels (comma-separated), one item, listing, order or deciding rule, and since (ISO time). statuses=asked is what waits for you; dismissed is an ask closed without acting. Rows from before the rules update carry legacy: true and have no actions. Per store: X-Storefront-Id (omitted: the default store, which also keeps events recorded before stores existed).
   ///
   /// Parameters:
   ///
@@ -1759,15 +2391,33 @@ class ActivityApi {
   ///   Comma-separated platform account ids (scope.account).
   ///
   /// * [String] statuses:
-  ///   Comma-separated: acted, held, asked, confirmed, ignored, undone, failed, received, corrected
+  ///   Comma-separated: acted, held, asked, confirmed, ignored, undone, failed, received, corrected, dismissed
+  ///
+  /// * [String] channels:
+  ///   Comma-separated, how it was reported: platform_webhook, platform_poll, cookie_poll, health_probe, listing_discovery, app_push, email, extension, manual
+  ///
+  /// * [String] itemId:
+  ///   Only events about this inventory item.
+  ///
+  /// * [String] listingId:
+  ///   Only events about this platform listing.
+  ///
+  /// * [String] orderId:
+  ///   Only events about this order.
+  ///
+  /// * [String] ruleId:
+  ///   Only events this rule decided (a rule id, or default:<key>).
+  ///
+  /// * [String] ownership:
+  ///   Comma-separated, who manages the item (crossly, imported, app_managed, other_tool, untracked).
   ///
   /// * [DateTime] since:
   ///
   /// * [String] cursor:
   ///
   /// * [int] limit:
-  Future<ListDetectedEventEventsResponse> listDetectedEventEvents({ String kinds, String platforms, String accounts, String statuses, DateTime since, String cursor, int limit, }) async {
-    final response = await listDetectedEventEventsWithHttpInfo( kinds: kinds, platforms: platforms, accounts: accounts, statuses: statuses, since: since, cursor: cursor, limit: limit, );
+  Future<ListDetectedEventEventsResponse> listDetectedEventEvents({ String kinds, String platforms, String accounts, String statuses, String channels, String itemId, String listingId, String orderId, String ruleId, String ownership, DateTime since, String cursor, int limit, }) async {
+    final response = await listDetectedEventEventsWithHttpInfo( kinds: kinds, platforms: platforms, accounts: accounts, statuses: statuses, channels: channels, itemId: itemId, listingId: listingId, orderId: orderId, ruleId: ruleId, ownership: ownership, since: since, cursor: cursor, limit: limit, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1825,6 +2475,52 @@ class ActivityApi {
     
     }
     return Future<ListDetectedEventRulesResponse>.value();
+  }
+
+  /// Every situation Crossly decides (a sale of an item in Crossly, a sale not in Crossly with no match, a return opened, a connection lost…), grouped by topic (sales, orders, listings, buyers, account): its title, whether it is a headline row of the Overview, why the default is what it is, its rule ref (default.<key>) and the choice cards offered for it. To pick a card, PUT its body to the rule default:<key>. The same catalog for every seller; GET overview says what each does today.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> listDetectedEventSituationsWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/detected-events/situations';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Every situation Crossly decides (a sale of an item in Crossly, a sale not in Crossly with no match, a return opened, a connection lost…), grouped by topic (sales, orders, listings, buyers, account): its title, whether it is a headline row of the Overview, why the default is what it is, its rule ref (default.<key>) and the choice cards offered for it. To pick a card, PUT its body to the rule default:<key>. The same catalog for every seller; GET overview says what each does today.
+  Future<ListDetectedEventSituationsResponse> listDetectedEventSituations() async {
+    final response = await listDetectedEventSituationsWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListDetectedEventSituationsResponse',) as ListDetectedEventSituationsResponse;
+    
+    }
+    return Future<ListDetectedEventSituationsResponse>.value();
   }
 
   /// List email-detected events waiting for the seller (status=needs_review): a possible sale, ended listing, cancellation or other event an email reported that was not certain enough to act on automatically.
@@ -2047,6 +2743,65 @@ class ActivityApi {
     
     }
     return Future<CreateDetectedEventRuleResponse>.value();
+  }
+
+  /// Apply a starting point to the store: rewrites the store's untouched default rules as ordinary rules (balanced removes them, so the shipped defaults apply). Defaults you edited and your own rules stay as they are; starting points do not stack. Logged to Activity. Returns the starting point now in effect.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateDetectedEventStartingPointRequest] updateDetectedEventStartingPointRequest (required):
+  Future<Response> updateDetectedEventStartingPointWithHttpInfo(UpdateDetectedEventStartingPointRequest updateDetectedEventStartingPointRequest,) async {
+    // Verify required params are set.
+    if (updateDetectedEventStartingPointRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateDetectedEventStartingPointRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/detected-events/starting-point';
+
+    // ignore: prefer_final_locals
+    Object postBody = updateDetectedEventStartingPointRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PUT',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Apply a starting point to the store: rewrites the store's untouched default rules as ordinary rules (balanced removes them, so the shipped defaults apply). Defaults you edited and your own rules stay as they are; starting points do not stack. Logged to Activity. Returns the starting point now in effect.
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateDetectedEventStartingPointRequest] updateDetectedEventStartingPointRequest (required):
+  Future<GetDetectedEventStartingPointResponse> updateDetectedEventStartingPoint(UpdateDetectedEventStartingPointRequest updateDetectedEventStartingPointRequest,) async {
+    final response = await updateDetectedEventStartingPointWithHttpInfo(updateDetectedEventStartingPointRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDetectedEventStartingPointResponse',) as GetDetectedEventStartingPointResponse;
+    
+    }
+    return Future<GetDetectedEventStartingPointResponse>.value();
   }
 
   /// Set what Crossly does with one kind of detected event for one kind of item: scope global (scopeValue null), platform (scopeValue = platform id) or app (scopeValue = OAuth app id, app_managed items only). Replaces the rule for the same cell and scope. The action must be one the matrix allows for that cell; import actions exist only for untracked items.

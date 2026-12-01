@@ -175,8 +175,8 @@ class GetVaultMarketMarketModelResponseCallKindEnum {
 
   String toJson() => value;
 
-  static const open = GetVaultMarketMarketModelResponseCallKindEnum._(r'open');
   static const daily = GetVaultMarketMarketModelResponseCallKindEnum._(r'daily');
+  static const open = GetVaultMarketMarketModelResponseCallKindEnum._(r'open');
   static const buyIn = GetVaultMarketMarketModelResponseCallKindEnum._(r'buy_in');
   static const sellOff = GetVaultMarketMarketModelResponseCallKindEnum._(r'sell_off');
   static const reopen = GetVaultMarketMarketModelResponseCallKindEnum._(r'reopen');
@@ -184,8 +184,8 @@ class GetVaultMarketMarketModelResponseCallKindEnum {
 
   /// List of all possible values in this [enum][GetVaultMarketMarketModelResponseCallKindEnum].
   static const values = <GetVaultMarketMarketModelResponseCallKindEnum>[
-    open,
     daily,
+    open,
     buyIn,
     sellOff,
     reopen,
@@ -221,8 +221,8 @@ class GetVaultMarketMarketModelResponseCallKindEnumTypeTransformer {
   GetVaultMarketMarketModelResponseCallKindEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'open': return GetVaultMarketMarketModelResponseCallKindEnum.open;
         case r'daily': return GetVaultMarketMarketModelResponseCallKindEnum.daily;
+        case r'open': return GetVaultMarketMarketModelResponseCallKindEnum.open;
         case r'buy_in': return GetVaultMarketMarketModelResponseCallKindEnum.buyIn;
         case r'sell_off': return GetVaultMarketMarketModelResponseCallKindEnum.sellOff;
         case r'reopen': return GetVaultMarketMarketModelResponseCallKindEnum.reopen;

@@ -24,23 +24,23 @@ class GetAnalyticOverviewResponseDataKpis {
     @required this.takeRate,
   });
 
-  GetAnalyticOverviewResponseDataKpisNetSales netSales;
+  GetAnalyticOfferResponseDataKpisOffers netSales;
 
-  GetAnalyticOverviewResponseDataKpisNetSales netProfit;
+  GetAnalyticOfferResponseDataKpisOffers netProfit;
 
-  GetAnalyticOverviewResponseDataKpisNetSales unitsSold;
+  GetAnalyticOfferResponseDataKpisOffers unitsSold;
 
-  GetAnalyticOverviewResponseDataKpisNetSales asp;
+  GetAnalyticOfferResponseDataKpisOffers asp;
 
-  GetAnalyticOverviewResponseDataKpisNetSales marginRate;
+  GetAnalyticOfferResponseDataKpisOffers marginRate;
 
-  GetAnalyticOverviewResponseDataKpisNetSales sellThroughRate;
+  GetAnalyticOfferResponseDataKpisOffers sellThroughRate;
 
-  GetAnalyticOverviewResponseDataKpisNetSales medianDaysToSell;
+  GetAnalyticOfferResponseDataKpisOffers medianDaysToSell;
 
-  GetAnalyticOverviewResponseDataKpisNetSales activeListings;
+  GetAnalyticOfferResponseDataKpisOffers activeListings;
 
-  GetAnalyticOverviewResponseDataKpisNetSales takeRate;
+  GetAnalyticOfferResponseDataKpisOffers takeRate;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetAnalyticOverviewResponseDataKpis &&
@@ -91,15 +91,15 @@ class GetAnalyticOverviewResponseDataKpis {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return GetAnalyticOverviewResponseDataKpis(
-        netSales: GetAnalyticOverviewResponseDataKpisNetSales.fromJson(json[r'netSales']),
-        netProfit: GetAnalyticOverviewResponseDataKpisNetSales.fromJson(json[r'netProfit']),
-        unitsSold: GetAnalyticOverviewResponseDataKpisNetSales.fromJson(json[r'unitsSold']),
-        asp: GetAnalyticOverviewResponseDataKpisNetSales.fromJson(json[r'asp']),
-        marginRate: GetAnalyticOverviewResponseDataKpisNetSales.fromJson(json[r'marginRate']),
-        sellThroughRate: GetAnalyticOverviewResponseDataKpisNetSales.fromJson(json[r'sellThroughRate']),
-        medianDaysToSell: GetAnalyticOverviewResponseDataKpisNetSales.fromJson(json[r'medianDaysToSell']),
-        activeListings: GetAnalyticOverviewResponseDataKpisNetSales.fromJson(json[r'activeListings']),
-        takeRate: GetAnalyticOverviewResponseDataKpisNetSales.fromJson(json[r'takeRate']),
+        netSales: GetAnalyticOfferResponseDataKpisOffers.fromJson(json[r'netSales']),
+        netProfit: GetAnalyticOfferResponseDataKpisOffers.fromJson(json[r'netProfit']),
+        unitsSold: GetAnalyticOfferResponseDataKpisOffers.fromJson(json[r'unitsSold']),
+        asp: GetAnalyticOfferResponseDataKpisOffers.fromJson(json[r'asp']),
+        marginRate: GetAnalyticOfferResponseDataKpisOffers.fromJson(json[r'marginRate']),
+        sellThroughRate: GetAnalyticOfferResponseDataKpisOffers.fromJson(json[r'sellThroughRate']),
+        medianDaysToSell: GetAnalyticOfferResponseDataKpisOffers.fromJson(json[r'medianDaysToSell']),
+        activeListings: GetAnalyticOfferResponseDataKpisOffers.fromJson(json[r'activeListings']),
+        takeRate: GetAnalyticOfferResponseDataKpisOffers.fromJson(json[r'takeRate']),
       );
     }
     return null;

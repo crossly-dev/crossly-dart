@@ -266,14 +266,14 @@ class ListWorldPlaceTradeTablesItemStatusEnum {
   String toJson() => value;
 
   static const open = ListWorldPlaceTradeTablesItemStatusEnum._(r'open');
-  static const closed = ListWorldPlaceTradeTablesItemStatusEnum._(r'closed');
   static const done = ListWorldPlaceTradeTablesItemStatusEnum._(r'done');
+  static const closed = ListWorldPlaceTradeTablesItemStatusEnum._(r'closed');
 
   /// List of all possible values in this [enum][ListWorldPlaceTradeTablesItemStatusEnum].
   static const values = <ListWorldPlaceTradeTablesItemStatusEnum>[
     open,
-    closed,
     done,
+    closed,
   ];
 
   static ListWorldPlaceTradeTablesItemStatusEnum fromJson(dynamic value) =>
@@ -306,8 +306,8 @@ class ListWorldPlaceTradeTablesItemStatusEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'open': return ListWorldPlaceTradeTablesItemStatusEnum.open;
-        case r'closed': return ListWorldPlaceTradeTablesItemStatusEnum.closed;
         case r'done': return ListWorldPlaceTradeTablesItemStatusEnum.done;
+        case r'closed': return ListWorldPlaceTradeTablesItemStatusEnum.closed;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

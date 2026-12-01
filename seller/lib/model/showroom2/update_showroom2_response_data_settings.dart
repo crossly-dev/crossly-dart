@@ -144,15 +144,15 @@ class UpdateShowroom2ResponseDataSettingsVisibilityEnum {
 
   String toJson() => value;
 
+  static const private = UpdateShowroom2ResponseDataSettingsVisibilityEnum._(r'private');
   static const unlisted = UpdateShowroom2ResponseDataSettingsVisibilityEnum._(r'unlisted');
   static const public = UpdateShowroom2ResponseDataSettingsVisibilityEnum._(r'public');
-  static const private = UpdateShowroom2ResponseDataSettingsVisibilityEnum._(r'private');
 
   /// List of all possible values in this [enum][UpdateShowroom2ResponseDataSettingsVisibilityEnum].
   static const values = <UpdateShowroom2ResponseDataSettingsVisibilityEnum>[
+    private,
     unlisted,
     public,
-    private,
   ];
 
   static UpdateShowroom2ResponseDataSettingsVisibilityEnum fromJson(dynamic value) =>
@@ -184,9 +184,9 @@ class UpdateShowroom2ResponseDataSettingsVisibilityEnumTypeTransformer {
   UpdateShowroom2ResponseDataSettingsVisibilityEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'private': return UpdateShowroom2ResponseDataSettingsVisibilityEnum.private;
         case r'unlisted': return UpdateShowroom2ResponseDataSettingsVisibilityEnum.unlisted;
         case r'public': return UpdateShowroom2ResponseDataSettingsVisibilityEnum.public;
-        case r'private': return UpdateShowroom2ResponseDataSettingsVisibilityEnum.private;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

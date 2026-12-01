@@ -204,8 +204,8 @@ class ListDeveloperAppConformanceRunsItemPhaseEnum {
 
   String toJson() => value;
 
-  static const failed = ListDeveloperAppConformanceRunsItemPhaseEnum._(r'failed');
   static const expired = ListDeveloperAppConformanceRunsItemPhaseEnum._(r'expired');
+  static const failed = ListDeveloperAppConformanceRunsItemPhaseEnum._(r'failed');
   static const report = ListDeveloperAppConformanceRunsItemPhaseEnum._(r'report');
   static const waiting = ListDeveloperAppConformanceRunsItemPhaseEnum._(r'waiting');
   static const policy = ListDeveloperAppConformanceRunsItemPhaseEnum._(r'policy');
@@ -217,8 +217,8 @@ class ListDeveloperAppConformanceRunsItemPhaseEnum {
 
   /// List of all possible values in this [enum][ListDeveloperAppConformanceRunsItemPhaseEnum].
   static const values = <ListDeveloperAppConformanceRunsItemPhaseEnum>[
-    failed,
     expired,
+    failed,
     report,
     waiting,
     policy,
@@ -258,8 +258,8 @@ class ListDeveloperAppConformanceRunsItemPhaseEnumTypeTransformer {
   ListDeveloperAppConformanceRunsItemPhaseEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'failed': return ListDeveloperAppConformanceRunsItemPhaseEnum.failed;
         case r'expired': return ListDeveloperAppConformanceRunsItemPhaseEnum.expired;
+        case r'failed': return ListDeveloperAppConformanceRunsItemPhaseEnum.failed;
         case r'report': return ListDeveloperAppConformanceRunsItemPhaseEnum.report;
         case r'waiting': return ListDeveloperAppConformanceRunsItemPhaseEnum.waiting;
         case r'policy': return ListDeveloperAppConformanceRunsItemPhaseEnum.policy;

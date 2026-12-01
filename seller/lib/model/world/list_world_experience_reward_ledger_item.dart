@@ -143,14 +143,14 @@ class ListWorldExperienceRewardLedgerItemKindEnum {
 
   String toJson() => value;
 
-  static const deposit = ListWorldExperienceRewardLedgerItemKindEnum._(r'deposit');
   static const refund = ListWorldExperienceRewardLedgerItemKindEnum._(r'refund');
+  static const deposit = ListWorldExperienceRewardLedgerItemKindEnum._(r'deposit');
   static const grant = ListWorldExperienceRewardLedgerItemKindEnum._(r'grant');
 
   /// List of all possible values in this [enum][ListWorldExperienceRewardLedgerItemKindEnum].
   static const values = <ListWorldExperienceRewardLedgerItemKindEnum>[
-    deposit,
     refund,
+    deposit,
     grant,
   ];
 
@@ -183,8 +183,8 @@ class ListWorldExperienceRewardLedgerItemKindEnumTypeTransformer {
   ListWorldExperienceRewardLedgerItemKindEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'deposit': return ListWorldExperienceRewardLedgerItemKindEnum.deposit;
         case r'refund': return ListWorldExperienceRewardLedgerItemKindEnum.refund;
+        case r'deposit': return ListWorldExperienceRewardLedgerItemKindEnum.deposit;
         case r'grant': return ListWorldExperienceRewardLedgerItemKindEnum.grant;
         default:
           if (allowNull == false) {

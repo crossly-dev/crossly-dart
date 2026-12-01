@@ -113,13 +113,13 @@ class GetTaxonomyRequiredFieldResponsePlatformEnum {
   static const etsy = GetTaxonomyRequiredFieldResponsePlatformEnum._(r'etsy');
   static const poshmark = GetTaxonomyRequiredFieldResponsePlatformEnum._(r'poshmark');
   static const mercari = GetTaxonomyRequiredFieldResponsePlatformEnum._(r'mercari');
+  static const facebook = GetTaxonomyRequiredFieldResponsePlatformEnum._(r'facebook');
   static const depop = GetTaxonomyRequiredFieldResponsePlatformEnum._(r'depop');
   static const grailed = GetTaxonomyRequiredFieldResponsePlatformEnum._(r'grailed');
   static const vinted = GetTaxonomyRequiredFieldResponsePlatformEnum._(r'vinted');
   static const whatnot = GetTaxonomyRequiredFieldResponsePlatformEnum._(r'whatnot');
   static const vestiaire = GetTaxonomyRequiredFieldResponsePlatformEnum._(r'vestiaire');
   static const offerup = GetTaxonomyRequiredFieldResponsePlatformEnum._(r'offerup');
-  static const facebook = GetTaxonomyRequiredFieldResponsePlatformEnum._(r'facebook');
   static const curtsy = GetTaxonomyRequiredFieldResponsePlatformEnum._(r'curtsy');
 
   /// List of all possible values in this [enum][GetTaxonomyRequiredFieldResponsePlatformEnum].
@@ -128,13 +128,13 @@ class GetTaxonomyRequiredFieldResponsePlatformEnum {
     etsy,
     poshmark,
     mercari,
+    facebook,
     depop,
     grailed,
     vinted,
     whatnot,
     vestiaire,
     offerup,
-    facebook,
     curtsy,
   ];
 
@@ -171,13 +171,13 @@ class GetTaxonomyRequiredFieldResponsePlatformEnumTypeTransformer {
         case r'etsy': return GetTaxonomyRequiredFieldResponsePlatformEnum.etsy;
         case r'poshmark': return GetTaxonomyRequiredFieldResponsePlatformEnum.poshmark;
         case r'mercari': return GetTaxonomyRequiredFieldResponsePlatformEnum.mercari;
+        case r'facebook': return GetTaxonomyRequiredFieldResponsePlatformEnum.facebook;
         case r'depop': return GetTaxonomyRequiredFieldResponsePlatformEnum.depop;
         case r'grailed': return GetTaxonomyRequiredFieldResponsePlatformEnum.grailed;
         case r'vinted': return GetTaxonomyRequiredFieldResponsePlatformEnum.vinted;
         case r'whatnot': return GetTaxonomyRequiredFieldResponsePlatformEnum.whatnot;
         case r'vestiaire': return GetTaxonomyRequiredFieldResponsePlatformEnum.vestiaire;
         case r'offerup': return GetTaxonomyRequiredFieldResponsePlatformEnum.offerup;
-        case r'facebook': return GetTaxonomyRequiredFieldResponsePlatformEnum.facebook;
         case r'curtsy': return GetTaxonomyRequiredFieldResponsePlatformEnum.curtsy;
         default:
           if (allowNull == false) {

@@ -16,11 +16,12 @@ class GetWeb3CollectionResponseCollection {
     this.symbol,
     this.name,
     this.description,
-    this.category,
     this.slug,
+    this.category,
     this.imageUrl,
     @required this.verified,
     this.hiddenAt,
+    this.discord,
     @required this.refreshedAt,
     this.externalUrl,
     @required this.chain,
@@ -31,7 +32,6 @@ class GetWeb3CollectionResponseCollection {
     @required this.firstSeenAt,
     this.bannerUrl,
     this.twitter,
-    this.discord,
     this.deployedBlock,
     @required this.collectors,
     this.indexedAt,
@@ -51,15 +51,17 @@ class GetWeb3CollectionResponseCollection {
 
   String description;
 
-  String category;
-
   String slug;
+
+  String category;
 
   String imageUrl;
 
   bool verified;
 
   DateTime hiddenAt;
+
+  String discord;
 
   DateTime refreshedAt;
 
@@ -80,8 +82,6 @@ class GetWeb3CollectionResponseCollection {
   String bannerUrl;
 
   String twitter;
-
-  String discord;
 
   num deployedBlock;
 
@@ -110,11 +110,12 @@ class GetWeb3CollectionResponseCollection {
      other.symbol == symbol &&
      other.name == name &&
      other.description == description &&
-     other.category == category &&
      other.slug == slug &&
+     other.category == category &&
      other.imageUrl == imageUrl &&
      other.verified == verified &&
      other.hiddenAt == hiddenAt &&
+     other.discord == discord &&
      other.refreshedAt == refreshedAt &&
      other.externalUrl == externalUrl &&
      other.chain == chain &&
@@ -125,7 +126,6 @@ class GetWeb3CollectionResponseCollection {
      other.firstSeenAt == firstSeenAt &&
      other.bannerUrl == bannerUrl &&
      other.twitter == twitter &&
-     other.discord == discord &&
      other.deployedBlock == deployedBlock &&
      other.collectors == collectors &&
      other.indexedAt == indexedAt &&
@@ -144,11 +144,12 @@ class GetWeb3CollectionResponseCollection {
     (symbol == null ? 0 : symbol.hashCode) +
     (name == null ? 0 : name.hashCode) +
     (description == null ? 0 : description.hashCode) +
-    (category == null ? 0 : category.hashCode) +
     (slug == null ? 0 : slug.hashCode) +
+    (category == null ? 0 : category.hashCode) +
     (imageUrl == null ? 0 : imageUrl.hashCode) +
     (verified == null ? 0 : verified.hashCode) +
     (hiddenAt == null ? 0 : hiddenAt.hashCode) +
+    (discord == null ? 0 : discord.hashCode) +
     (refreshedAt == null ? 0 : refreshedAt.hashCode) +
     (externalUrl == null ? 0 : externalUrl.hashCode) +
     (chain == null ? 0 : chain.hashCode) +
@@ -159,7 +160,6 @@ class GetWeb3CollectionResponseCollection {
     (firstSeenAt == null ? 0 : firstSeenAt.hashCode) +
     (bannerUrl == null ? 0 : bannerUrl.hashCode) +
     (twitter == null ? 0 : twitter.hashCode) +
-    (discord == null ? 0 : discord.hashCode) +
     (deployedBlock == null ? 0 : deployedBlock.hashCode) +
     (collectors == null ? 0 : collectors.hashCode) +
     (indexedAt == null ? 0 : indexedAt.hashCode) +
@@ -173,7 +173,7 @@ class GetWeb3CollectionResponseCollection {
     (hiddenCategory == null ? 0 : hiddenCategory.hashCode);
 
   @override
-  String toString() => 'GetWeb3CollectionResponseCollection[symbol=$symbol, name=$name, description=$description, category=$category, slug=$slug, imageUrl=$imageUrl, verified=$verified, hiddenAt=$hiddenAt, refreshedAt=$refreshedAt, externalUrl=$externalUrl, chain=$chain, contract=$contract, tokenType=$tokenType, totalSupply=$totalSupply, featuredRank=$featuredRank, firstSeenAt=$firstSeenAt, bannerUrl=$bannerUrl, twitter=$twitter, discord=$discord, deployedBlock=$deployedBlock, collectors=$collectors, indexedAt=$indexedAt, indexedCount=$indexedCount, imageSource=$imageSource, bannerSource=$bannerSource, imageThumbUrl=$imageThumbUrl, bannerThumbUrl=$bannerThumbUrl, rehostCheckedAt=$rehostCheckedAt, hiddenReason=$hiddenReason, hiddenCategory=$hiddenCategory]';
+  String toString() => 'GetWeb3CollectionResponseCollection[symbol=$symbol, name=$name, description=$description, slug=$slug, category=$category, imageUrl=$imageUrl, verified=$verified, hiddenAt=$hiddenAt, discord=$discord, refreshedAt=$refreshedAt, externalUrl=$externalUrl, chain=$chain, contract=$contract, tokenType=$tokenType, totalSupply=$totalSupply, featuredRank=$featuredRank, firstSeenAt=$firstSeenAt, bannerUrl=$bannerUrl, twitter=$twitter, deployedBlock=$deployedBlock, collectors=$collectors, indexedAt=$indexedAt, indexedCount=$indexedCount, imageSource=$imageSource, bannerSource=$bannerSource, imageThumbUrl=$imageThumbUrl, bannerThumbUrl=$bannerThumbUrl, rehostCheckedAt=$rehostCheckedAt, hiddenReason=$hiddenReason, hiddenCategory=$hiddenCategory]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -186,11 +186,11 @@ class GetWeb3CollectionResponseCollection {
     if (description != null) {
       json[r'description'] = description;
     }
-    if (category != null) {
-      json[r'category'] = category;
-    }
     if (slug != null) {
       json[r'slug'] = slug;
+    }
+    if (category != null) {
+      json[r'category'] = category;
     }
     if (imageUrl != null) {
       json[r'imageUrl'] = imageUrl;
@@ -198,6 +198,9 @@ class GetWeb3CollectionResponseCollection {
       json[r'verified'] = verified;
     if (hiddenAt != null) {
       json[r'hiddenAt'] = hiddenAt.toUtc().toIso8601String();
+    }
+    if (discord != null) {
+      json[r'discord'] = discord;
     }
       json[r'refreshedAt'] = refreshedAt.toUtc().toIso8601String();
     if (externalUrl != null) {
@@ -220,9 +223,6 @@ class GetWeb3CollectionResponseCollection {
     }
     if (twitter != null) {
       json[r'twitter'] = twitter;
-    }
-    if (discord != null) {
-      json[r'discord'] = discord;
     }
     if (deployedBlock != null) {
       json[r'deployedBlock'] = deployedBlock;
@@ -268,11 +268,12 @@ class GetWeb3CollectionResponseCollection {
         symbol: mapValueOfType<String>(json, r'symbol'),
         name: mapValueOfType<String>(json, r'name'),
         description: mapValueOfType<String>(json, r'description'),
-        category: mapValueOfType<String>(json, r'category'),
         slug: mapValueOfType<String>(json, r'slug'),
+        category: mapValueOfType<String>(json, r'category'),
         imageUrl: mapValueOfType<String>(json, r'imageUrl'),
         verified: mapValueOfType<bool>(json, r'verified'),
         hiddenAt: mapDateTime(json, r'hiddenAt', ''),
+        discord: mapValueOfType<String>(json, r'discord'),
         refreshedAt: mapDateTime(json, r'refreshedAt', ''),
         externalUrl: mapValueOfType<String>(json, r'externalUrl'),
         chain: mapValueOfType<String>(json, r'chain'),
@@ -285,7 +286,6 @@ class GetWeb3CollectionResponseCollection {
         firstSeenAt: mapDateTime(json, r'firstSeenAt', ''),
         bannerUrl: mapValueOfType<String>(json, r'bannerUrl'),
         twitter: mapValueOfType<String>(json, r'twitter'),
-        discord: mapValueOfType<String>(json, r'discord'),
         deployedBlock: json[r'deployedBlock'] == null
           ? null
           : num.parse(json[r'deployedBlock'].toString()),

@@ -16,22 +16,31 @@ class WebhooksApi {
 
   final ApiClient apiClient;
 
-  /// Register a webhook endpoint (returns the signing secret once).
+  /// Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|basecamp|zapier; default json). eventDelivery false = automation only (notify.* steps). Returns the signing secret once (json).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWebhookWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWebhookRequest] createWebhookRequest (required):
+  Future<Response> createWebhookWithHttpInfo(CreateWebhookRequest createWebhookRequest,) async {
+    // Verify required params are set.
+    if (createWebhookRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWebhookRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/webhooks';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWebhookRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -46,9 +55,13 @@ class WebhooksApi {
     );
   }
 
-  /// Register a webhook endpoint (returns the signing secret once).
-  Future<CreateWebhookResponse> createWebhook() async {
-    final response = await createWebhookWithHttpInfo();
+  /// Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|basecamp|zapier; default json). eventDelivery false = automation only (notify.* steps). Returns the signing secret once (json).
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWebhookRequest] createWebhookRequest (required):
+  Future<CreateWebhookResponse> createWebhook(CreateWebhookRequest createWebhookRequest,) async {
+    final response = await createWebhookWithHttpInfo(createWebhookRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -130,21 +143,21 @@ class WebhooksApi {
     return Future<CreateWebhookDeliveryRedeliverResponse>.value();
   }
 
-  /// Fire a test delivery to one webhook: test.ping, or a sample of any event (body {\"event\":\"order.created\"}, payload marked test: true).
+  /// Rotate a signed (json) webhook’s signing secret. Returns the new secret once; for 24 h every delivery is signed with the old and the new secret (two v1 values in Crossly-Signature), so you can swap it without missing a delivery.
   ///
   /// Note: This method returns the HTTP [Response].
   ///
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWebhookTestWithHttpInfo(String id,) async {
+  Future<Response> createWebhookRotateSecretWithHttpInfo(String id,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
     }
 
     // ignore: prefer_const_declarations
-    final path = r'/v1/webhooks/{id}/test'
+    final path = r'/v1/webhooks/{id}/rotate-secret'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
@@ -170,13 +183,77 @@ class WebhooksApi {
     );
   }
 
-  /// Fire a test delivery to one webhook: test.ping, or a sample of any event (body {\"event\":\"order.created\"}, payload marked test: true).
+  /// Rotate a signed (json) webhook’s signing secret. Returns the new secret once; for 24 h every delivery is signed with the old and the new secret (two v1 values in Crossly-Signature), so you can swap it without missing a delivery.
   ///
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWebhookTestResponse> createWebhookTest(String id,) async {
-    final response = await createWebhookTestWithHttpInfo(id,);
+  Future<CreateWebhookRotateSecretResponse> createWebhookRotateSecret(String id,) async {
+    final response = await createWebhookRotateSecretWithHttpInfo(id,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWebhookRotateSecretResponse',) as CreateWebhookRotateSecretResponse;
+    
+    }
+    return Future<CreateWebhookRotateSecretResponse>.value();
+  }
+
+  /// Fire a test to one webhook: test.ping (json/zapier) or a test message (chat types), or a sample of any event (body {\"event\":\"order.created\"}, payload marked test: true).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [CreateWebhookTestRequest] createWebhookTestRequest:
+  Future<Response> createWebhookTestWithHttpInfo(String id, { CreateWebhookTestRequest createWebhookTestRequest, }) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/webhooks/{id}/test'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody = createWebhookTestRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Fire a test to one webhook: test.ping (json/zapier) or a test message (chat types), or a sample of any event (body {\"event\":\"order.created\"}, payload marked test: true).
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [CreateWebhookTestRequest] createWebhookTestRequest:
+  Future<CreateWebhookTestResponse> createWebhookTest(String id, { CreateWebhookTestRequest createWebhookTestRequest, }) async {
+    final response = await createWebhookTestWithHttpInfo(id,  createWebhookTestRequest: createWebhookTestRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -248,6 +325,74 @@ class WebhooksApi {
     
     }
     return Future<OkResponse>.value();
+  }
+
+  /// Get one delivery to a webhook: event, status, attempts, the request sent (body and non-secret headers) and the response (HTTP status, body truncated to 2,000 characters, latency).
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [String] deliveryId (required):
+  Future<Response> getWebhookDeliveryWithHttpInfo(String id, String deliveryId,) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (deliveryId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: deliveryId');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/webhooks/{id}/deliveries/{deliveryId}'
+      .replaceAll('{id}', id)
+      .replaceAll('{deliveryId}', deliveryId);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Get one delivery to a webhook: event, status, attempts, the request sent (body and non-secret headers) and the response (HTTP status, body truncated to 2,000 characters, latency).
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [String] deliveryId (required):
+  Future<GetWebhookDeliveryResponse> getWebhookDelivery(String id, String deliveryId,) async {
+    final response = await getWebhookDeliveryWithHttpInfo(id, deliveryId,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWebhookDeliveryResponse',) as GetWebhookDeliveryResponse;
+    
+    }
+    return Future<GetWebhookDeliveryResponse>.value();
   }
 
   /// Stream this account's webhook events as they happen (SSE).
@@ -375,7 +520,99 @@ class WebhooksApi {
     return Future<ListWebhookDeliveriesResponse>.value();
   }
 
-  /// List your registered webhook endpoints.
+  /// List every webhook event you can subscribe to: id, group (family), label, description, and whether a workflow can start on it.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> listWebhookEventsWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/webhooks/events';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// List every webhook event you can subscribe to: id, group (family), label, description, and whether a workflow can start on it.
+  Future<ListWebhookEventsResponse> listWebhookEvents() async {
+    final response = await listWebhookEventsWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListWebhookEventsResponse',) as ListWebhookEventsResponse;
+    
+    }
+    return Future<ListWebhookEventsResponse>.value();
+  }
+
+  /// List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, basecamp, zapier) with their fields and hosts.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> listWebhookTypesWithHttpInfo() async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/webhooks/types';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, basecamp, zapier) with their fields and hosts.
+  Future<ListWebhookTypesResponse> listWebhookTypes() async {
+    final response = await listWebhookTypesWithHttpInfo();
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListWebhookTypesResponse',) as ListWebhookTypesResponse;
+    
+    }
+    return Future<ListWebhookTypesResponse>.value();
+  }
+
+  /// List your webhooks of every type. Optional: q (url, name, label or app), status (healthy|failing|disabled), event, kind, failing=true, page, pageSize.
   ///
   /// Note: This method returns the HTTP [Response].
   Future<Response> listWebhooksWithHttpInfo() async {
@@ -405,7 +642,7 @@ class WebhooksApi {
     );
   }
 
-  /// List your registered webhook endpoints.
+  /// List your webhooks of every type. Optional: q (url, name, label or app), status (healthy|failing|disabled), event, kind, failing=true, page, pageSize.
   Future<ListWebhooksResponse> listWebhooks() async {
     final response = await listWebhooksWithHttpInfo();
     if (response.statusCode >= HttpStatus.badRequest) {
@@ -419,5 +656,69 @@ class WebhooksApi {
     
     }
     return Future<ListWebhooksResponse>.value();
+  }
+
+  /// Edit a webhook: name, description, events, enabled, eventDelivery, and its destination fields (url, botToken, chatId, channel, headers). The type never changes.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [UpdateWebhookRequest] updateWebhookRequest:
+  Future<Response> updateWebhookWithHttpInfo(String id, { UpdateWebhookRequest updateWebhookRequest, }) async {
+    // Verify required params are set.
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/webhooks/{id}'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody = updateWebhookRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PATCH',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Edit a webhook: name, description, events, enabled, eventDelivery, and its destination fields (url, botToken, chatId, channel, headers). The type never changes.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  ///
+  /// * [UpdateWebhookRequest] updateWebhookRequest:
+  Future<UpdateWebhookResponse> updateWebhook(String id, { UpdateWebhookRequest updateWebhookRequest, }) async {
+    final response = await updateWebhookWithHttpInfo(id,  updateWebhookRequest: updateWebhookRequest, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateWebhookResponse',) as UpdateWebhookResponse;
+    
+    }
+    return Future<UpdateWebhookResponse>.value();
   }
 }

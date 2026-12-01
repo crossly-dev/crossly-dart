@@ -9,6 +9,7 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**createSetupStoreDismiss**](StorefrontsApi.md#createsetupstoredismiss) | **POST** /v1/setup/store/{stepId}/dismiss | Dismiss one step of the store's setup checklist (staying on Free, keeping the default detection rules). A dismissed step counts as handled. Idempotent. Answers the checklist again.
 [**createStorefront**](StorefrontsApi.md#createstorefront) | **POST** /v1/storefronts | Create a store: name (1-60) and optional slug (3-40 lowercase letters, numbers, hyphens; derived from the name when omitted). Your first store becomes the default.
 [**createStorefrontListingMove**](StorefrontsApi.md#createstorefrontlistingmove) | **POST** /v1/storefronts/{id}/listings/{platformListingId}/move | Move a Crossly listing (by its platform_listing id) into this store.
 [**createStorefrontOnboardingSkip**](StorefrontsApi.md#createstorefrontonboardingskip) | **POST** /v1/storefronts/onboarding/skip | Skip (or dismiss) the setup wizard: ensures your default store exists, with a generated name you can rename any time. Idempotent.
@@ -20,8 +21,11 @@ Method | HTTP request | Description
 [**deleteStorefront**](StorefrontsApi.md#deletestorefront) | **DELETE** /v1/storefronts/{id} | Archive a store. If it was the default, your oldest remaining store becomes the default.
 [**deleteStorefrontSectionBySectionId**](StorefrontsApi.md#deletestorefrontsectionbysectionid) | **DELETE** /v1/storefronts/{id}/sections/{sectionId} | Remove a section from a store. Listings on a removed shelf stay live.
 [**deleteStorefrontTeamAccess**](StorefrontsApi.md#deletestorefrontteamaccess) | **DELETE** /v1/storefronts/team-access | Revoke a team member's access to one store (or their all-stores grant).
+[**getHubCapability**](StorefrontsApi.md#gethubcapability) | **GET** /v1/hub/capabilities | What is usable in the Hub right now, from real state: funding (the pool can lend, you have a line, your notify-me entry), staking (pool deposits open, you hold a position), invoiceAdvance (an advance can be drawn against a wholesale invoice) and decor (showroom decor is provisioned). A surface that is off is hidden in the apps, never shown as unavailable.
 [**getHubSetup**](StorefrontsApi.md#gethubsetup) | **GET** /v1/hub/setup/{section} | A Hub section's setup checklist: each step, whether it is done and the page that completes it. Derived from what exists, never stored.
-[**getStorefrontById**](StorefrontsApi.md#getstorefrontbyid) | **GET** /v1/storefronts/{id} | One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt.
+[**getSetupStore**](StorefrontsApi.md#getsetupstore) | **GET** /v1/setup/store | The store's setup checklist: each step (marketplace connected, ship-from, default policies, plan, extension, detected-events rules, and the optional desktop app, email inbox and teammate) with whether it is done, dismissed, optional, and the page that completes it. Derived from live state; `complete` once every required step is done or dismissed.
+[**getStorefrontBrandKit**](StorefrontsApi.md#getstorefrontbrandkit) | **GET** /v1/storefronts/{id}/brand-kit | A store's brand kit: kit (what you saved: logoUrl, markUrl, colors { primary, accent, ink, paper }, fonts { heading, body }, voice { tone, use, avoid, signOff }, packagingNote; null = not set) and effective (the kit with unset logo/colours filled from the store's theme and Shop profile: what its site, profile, lookbooks, stories and Write with AI start from).
+[**getStorefrontById**](StorefrontsApi.md#getstorefrontbyid) | **GET** /v1/storefronts/{id} | One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt, currency (null = never chosen).
 [**getStorefrontOnboarding**](StorefrontsApi.md#getstorefrontonboarding) | **GET** /v1/storefronts/onboarding | Crossly Shop setup state: whether you have a store, the generated name/slug a skip would use, each optional step and whether it is done, the listing-gate requirements, payouts readiness and the public URL once live.
 [**getStorefrontPolicy**](StorefrontsApi.md#getstorefrontpolicy) | **GET** /v1/storefronts/{id}/policies | A store's policies: per kind (shipping, return, payment) the preset the store picked (presetId, null = your default) and what the store resolves to (resolvedPresetId, resolvedPresetName, level: store | seller_default | legacy | default, body).
 [**getStorefrontRequirement**](StorefrontsApi.md#getstorefrontrequirement) | **GET** /v1/storefronts/{id}/requirements | What this store still needs before a NEW Crossly listing can publish into it: ship_from, shipping_policy, return_policy, payouts — with where to fix each.
@@ -30,7 +34,9 @@ Method | HTTP request | Description
 [**listStorefrontSectionsById**](StorefrontsApi.md#liststorefrontsectionsbyid) | **GET** /v1/storefronts/{id}/sections | A store's sections in display order.
 [**listStorefrontTeamAccess**](StorefrontsApi.md#liststorefrontteamaccess) | **GET** /v1/storefronts/team-access | Every active per-store grant you have made to team members (storefrontId null = all stores).
 [**listStorefronts**](StorefrontsApi.md#liststorefronts) | **GET** /v1/storefronts | Your stores (default first). includeArchived=true adds archived ones.
+[**updateStorefrontBrandKit**](StorefrontsApi.md#updatestorefrontbrandkit) | **PUT** /v1/storefronts/{id}/brand-kit | Change a store's brand kit (any subset; null clears a field; colors, fonts and voice merge). Colours are hex (#1a2b3c); fonts one of the curated list (inter, dm-sans, manrope, poppins, montserrat, space-grotesk, syne, playfair, cormorant, fraunces, dm-serif, libre-baskerville, bebas-neue, archivo-black, caveat, jetbrains-mono); voice.tone friendly | professional | playful | minimal; voice.use / voice.avoid up to 20 phrases each.
 [**updateStorefrontById**](StorefrontsApi.md#updatestorefrontbyid) | **PATCH** /v1/storefronts/{id} | Rename a store. Never changes the slug or your @handle.
+[**updateStorefrontCurrency**](StorefrontsApi.md#updatestorefrontcurrency) | **PUT** /v1/storefronts/{id}/currency | Set a store's currency (ISO 4217, e.g. GBP): what its inventory values, totals and analytics show in, and what a price sent without a currency is stored in.
 [**updateStorefrontDefault**](StorefrontsApi.md#updatestorefrontdefault) | **PUT** /v1/storefronts/{id}/default | Make this store your default (where a Crossly publish with no storefrontId lands).
 [**updateStorefrontPolicy**](StorefrontsApi.md#updatestorefrontpolicy) | **PUT** /v1/storefronts/{id}/policies | Set a store's policies: shippingPresetId, returnPresetId, paymentPresetId (a policy preset of that kind you own, or null for your default). Omitted = unchanged. Listings in the store with no preset of their own follow these.
 [**updateStorefrontSectionBySectionId**](StorefrontsApi.md#updatestorefrontsectionbysectionid) | **PATCH** /v1/storefronts/{id}/sections/{sectionId} | Rename, show/hide, refill (listings shelves) or reconfigure one section of a store.
@@ -41,8 +47,55 @@ Method | HTTP request | Description
 [**updateStorefrontTeamAccess**](StorefrontsApi.md#updatestorefrontteamaccess) | **PUT** /v1/storefronts/team-access | Grant (or replace) a team member's access to one store, or to every store (storefrontId null), with scopes.
 
 
+# **createSetupStoreDismiss**
+> GetSetupStoreResponse createSetupStoreDismiss(stepId)
+
+Dismiss one step of the store's setup checklist (staying on Free, keeping the default detection rules). A dismissed step counts as handled. Idempotent. Answers the checklist again.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = StorefrontsApi();
+final stepId = stepId_example; // String | 
+
+try {
+    final result = api_instance.createSetupStoreDismiss(stepId);
+    print(result);
+} catch (e) {
+    print('Exception when calling StorefrontsApi->createSetupStoreDismiss: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **stepId** | **String**|  | 
+
+### Return type
+
+**GetSetupStoreResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **createStorefront**
-> StorefrontResponse createStorefront()
+> StorefrontResponse createStorefront(createStorefrontRequest)
 
 Create a store: name (1-60) and optional slug (3-40 lowercase letters, numbers, hyphens; derived from the name when omitted). Your first store becomes the default.
 
@@ -57,9 +110,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = StorefrontsApi();
+final createStorefrontRequest = CreateStorefrontRequest(); // CreateStorefrontRequest | 
 
 try {
-    final result = api_instance.createStorefront();
+    final result = api_instance.createStorefront(createStorefrontRequest);
     print(result);
 } catch (e) {
     print('Exception when calling StorefrontsApi->createStorefront: $e\n');
@@ -67,7 +121,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createStorefrontRequest** | **CreateStorefrontRequest**|  | 
 
 ### Return type
 
@@ -79,7 +136,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -546,6 +603,49 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **getHubCapability**
+> GetHubCapabilityResponse getHubCapability()
+
+What is usable in the Hub right now, from real state: funding (the pool can lend, you have a line, your notify-me entry), staking (pool deposits open, you hold a position), invoiceAdvance (an advance can be drawn against a wholesale invoice) and decor (showroom decor is provisioned). A surface that is off is hidden in the apps, never shown as unavailable.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = StorefrontsApi();
+
+try {
+    final result = api_instance.getHubCapability();
+    print(result);
+} catch (e) {
+    print('Exception when calling StorefrontsApi->getHubCapability: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetHubCapabilityResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **getHubSetup**
 > GetHubSetupResponse getHubSetup(section)
 
@@ -593,10 +693,100 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **getSetupStore**
+> GetSetupStoreResponse getSetupStore()
+
+The store's setup checklist: each step (marketplace connected, ship-from, default policies, plan, extension, detected-events rules, and the optional desktop app, email inbox and teammate) with whether it is done, dismissed, optional, and the page that completes it. Derived from live state; `complete` once every required step is done or dismissed.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = StorefrontsApi();
+
+try {
+    final result = api_instance.getSetupStore();
+    print(result);
+} catch (e) {
+    print('Exception when calling StorefrontsApi->getSetupStore: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetSetupStoreResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getStorefrontBrandKit**
+> GetStorefrontBrandKitResponse getStorefrontBrandKit(id)
+
+A store's brand kit: kit (what you saved: logoUrl, markUrl, colors { primary, accent, ink, paper }, fonts { heading, body }, voice { tone, use, avoid, signOff }, packagingNote; null = not set) and effective (the kit with unset logo/colours filled from the store's theme and Shop profile: what its site, profile, lookbooks, stories and Write with AI start from).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = StorefrontsApi();
+final id = id_example; // String | 
+
+try {
+    final result = api_instance.getStorefrontBrandKit(id);
+    print(result);
+} catch (e) {
+    print('Exception when calling StorefrontsApi->getStorefrontBrandKit: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**GetStorefrontBrandKitResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **getStorefrontById**
 > StorefrontResponse getStorefrontById(id)
 
-One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt.
+One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt, currency (null = never chosen).
 
 ### Example
 ```dart
@@ -825,7 +1015,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getStorefrontSlugAvailable**
-> GetStorefrontSlugAvailableResponse getStorefrontSlugAvailable()
+> GetStorefrontSlugAvailableResponse getStorefrontSlugAvailable(slug)
 
 Is this store slug free? Checks shape, reserved words, current slugs and retired ones.
 
@@ -840,9 +1030,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = StorefrontsApi();
+final slug = slug_example; // String | 
 
 try {
-    final result = api_instance.getStorefrontSlugAvailable();
+    final result = api_instance.getStorefrontSlugAvailable(slug);
     print(result);
 } catch (e) {
     print('Exception when calling StorefrontsApi->getStorefrontSlugAvailable: $e\n');
@@ -850,7 +1041,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **slug** | **String**|  | 
 
 ### Return type
 
@@ -958,7 +1152,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listStorefronts**
-> ListStorefrontsResponse listStorefronts()
+> ListStorefrontsResponse listStorefronts(includeArchived)
 
 Your stores (default first). includeArchived=true adds archived ones.
 
@@ -973,9 +1167,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = StorefrontsApi();
+final includeArchived = true; // bool | 
 
 try {
-    final result = api_instance.listStorefronts();
+    final result = api_instance.listStorefronts(includeArchived);
     print(result);
 } catch (e) {
     print('Exception when calling StorefrontsApi->listStorefronts: $e\n');
@@ -983,7 +1178,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **includeArchived** | **bool**|  | [optional] 
 
 ### Return type
 
@@ -1000,10 +1198,10 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
-# **updateStorefrontById**
-> StorefrontResponse updateStorefrontById(id)
+# **updateStorefrontBrandKit**
+> GetStorefrontBrandKitResponse updateStorefrontBrandKit(id)
 
-Rename a store. Never changes the slug or your @handle.
+Change a store's brand kit (any subset; null clears a field; colors, fonts and voice merge). Colours are hex (#1a2b3c); fonts one of the curated list (inter, dm-sans, manrope, poppins, montserrat, space-grotesk, syne, playfair, cormorant, fraunces, dm-serif, libre-baskerville, bebas-neue, archivo-black, caveat, jetbrains-mono); voice.tone friendly | professional | playful | minimal; voice.use / voice.avoid up to 20 phrases each.
 
 ### Example
 ```dart
@@ -1019,10 +1217,106 @@ final api_instance = StorefrontsApi();
 final id = id_example; // String | 
 
 try {
-    final result = api_instance.updateStorefrontById(id);
+    final result = api_instance.updateStorefrontBrandKit(id);
+    print(result);
+} catch (e) {
+    print('Exception when calling StorefrontsApi->updateStorefrontBrandKit: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**GetStorefrontBrandKitResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateStorefrontById**
+> StorefrontResponse updateStorefrontById(id, updateStorefrontByIdRequest)
+
+Rename a store. Never changes the slug or your @handle.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = StorefrontsApi();
+final id = id_example; // String | 
+final updateStorefrontByIdRequest = UpdateStorefrontByIdRequest(); // UpdateStorefrontByIdRequest | 
+
+try {
+    final result = api_instance.updateStorefrontById(id, updateStorefrontByIdRequest);
     print(result);
 } catch (e) {
     print('Exception when calling StorefrontsApi->updateStorefrontById: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **updateStorefrontByIdRequest** | **UpdateStorefrontByIdRequest**|  | 
+
+### Return type
+
+**StorefrontResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateStorefrontCurrency**
+> StorefrontResponse updateStorefrontCurrency(id)
+
+Set a store's currency (ISO 4217, e.g. GBP): what its inventory values, totals and analytics show in, and what a price sent without a currency is stored in.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = StorefrontsApi();
+final id = id_example; // String | 
+
+try {
+    final result = api_instance.updateStorefrontCurrency(id);
+    print(result);
+} catch (e) {
+    print('Exception when calling StorefrontsApi->updateStorefrontCurrency: $e\n');
 }
 ```
 

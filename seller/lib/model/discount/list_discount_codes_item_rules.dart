@@ -32,13 +32,13 @@ class ListDiscountCodesItemRules {
 
   ListDiscountCodesItemRulesBxgy bxgy;
 
-  List<ListDiscountCodesItemRulesSpendTiers> spendTiers;
+  List<CreateDiscountCodeRequestRulesSpendTiers> spendTiers;
 
-  ListDiscountCodesItemRulesFixedPriceSet fixedPriceSet;
+  CreateDiscountCodeRequestRulesFixedPriceSet fixedPriceSet;
 
   ListDiscountCodesItemRulesRequirements requirements;
 
-  ListAutomaticDiscountsItemAppliesTo appliesTo;
+  ListPromoRulesItemConditionsEligible appliesTo;
 
   ListAutomaticDiscountsItemExclusions exclusions;
 
@@ -121,10 +121,10 @@ class ListDiscountCodesItemRules {
       return ListDiscountCodesItemRules(
         value: ListDiscountCodesItemRulesValue.fromJson(json[r'value']),
         bxgy: ListDiscountCodesItemRulesBxgy.fromJson(json[r'bxgy']),
-        spendTiers: ListDiscountCodesItemRulesSpendTiers.listFromJson(json[r'spendTiers']),
-        fixedPriceSet: ListDiscountCodesItemRulesFixedPriceSet.fromJson(json[r'fixedPriceSet']),
+        spendTiers: CreateDiscountCodeRequestRulesSpendTiers.listFromJson(json[r'spendTiers']),
+        fixedPriceSet: CreateDiscountCodeRequestRulesFixedPriceSet.fromJson(json[r'fixedPriceSet']),
         requirements: ListDiscountCodesItemRulesRequirements.fromJson(json[r'requirements']),
-        appliesTo: ListAutomaticDiscountsItemAppliesTo.fromJson(json[r'appliesTo']),
+        appliesTo: ListPromoRulesItemConditionsEligible.fromJson(json[r'appliesTo']),
         exclusions: ListAutomaticDiscountsItemExclusions.fromJson(json[r'exclusions']),
         limits: ListDiscountCodesItemRulesLimits.fromJson(json[r'limits']),
         schedule: ListDiscountCodesItemRulesSchedule.fromJson(json[r'schedule']),

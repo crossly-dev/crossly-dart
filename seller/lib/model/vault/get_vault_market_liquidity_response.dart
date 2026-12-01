@@ -273,13 +273,13 @@ class GetVaultMarketLiquidityResponsePeerGroupEnum {
 
   String toJson() => value;
 
-  static const category = GetVaultMarketLiquidityResponsePeerGroupEnum._(r'category');
   static const all = GetVaultMarketLiquidityResponsePeerGroupEnum._(r'all');
+  static const category = GetVaultMarketLiquidityResponsePeerGroupEnum._(r'category');
 
   /// List of all possible values in this [enum][GetVaultMarketLiquidityResponsePeerGroupEnum].
   static const values = <GetVaultMarketLiquidityResponsePeerGroupEnum>[
-    category,
     all,
+    category,
   ];
 
   static GetVaultMarketLiquidityResponsePeerGroupEnum fromJson(dynamic value) =>
@@ -311,8 +311,8 @@ class GetVaultMarketLiquidityResponsePeerGroupEnumTypeTransformer {
   GetVaultMarketLiquidityResponsePeerGroupEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'category': return GetVaultMarketLiquidityResponsePeerGroupEnum.category;
         case r'all': return GetVaultMarketLiquidityResponsePeerGroupEnum.all;
+        case r'category': return GetVaultMarketLiquidityResponsePeerGroupEnum.category;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

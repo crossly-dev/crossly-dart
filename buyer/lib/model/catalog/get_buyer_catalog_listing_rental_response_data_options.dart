@@ -49,6 +49,7 @@ class GetBuyerCatalogListingRentalResponseDataOptions {
     @required this.photosOut,
     @required this.photosArrival,
     @required this.photosReturn,
+    @required this.photosBack,
     this.checklist = const [],
     @required this.extensions,
     @required this.buyout,
@@ -141,6 +142,8 @@ class GetBuyerCatalogListingRentalResponseDataOptions {
 
   bool photosReturn;
 
+  GetBuyerCatalogListingRentalResponseDataOptionsPhotosBack photosBack;
+
   /// A checklist the seller ticks at inspection (e.g. \"lens cap\", \"strap\").
   List<String> checklist;
 
@@ -192,6 +195,7 @@ class GetBuyerCatalogListingRentalResponseDataOptions {
      other.photosOut == photosOut &&
      other.photosArrival == photosArrival &&
      other.photosReturn == photosReturn &&
+     other.photosBack == photosBack &&
      other.checklist == checklist &&
      other.extensions == extensions &&
      other.buyout == buyout &&
@@ -238,6 +242,7 @@ class GetBuyerCatalogListingRentalResponseDataOptions {
     (photosOut == null ? 0 : photosOut.hashCode) +
     (photosArrival == null ? 0 : photosArrival.hashCode) +
     (photosReturn == null ? 0 : photosReturn.hashCode) +
+    (photosBack == null ? 0 : photosBack.hashCode) +
     (checklist == null ? 0 : checklist.hashCode) +
     (extensions == null ? 0 : extensions.hashCode) +
     (buyout == null ? 0 : buyout.hashCode) +
@@ -246,7 +251,7 @@ class GetBuyerCatalogListingRentalResponseDataOptions {
     (returnPolicy == null ? 0 : returnPolicy.hashCode);
 
   @override
-  String toString() => 'GetBuyerCatalogListingRentalResponseDataOptions[tierOnly=$tierOnly, ratingRequired=$ratingRequired, mode=$mode, dailyCents=$dailyCents, weeklyCents=$weeklyCents, monthlyCents=$monthlyCents, weekendCents=$weekendCents, minDays=$minDays, maxDays=$maxDays, lengthDiscounts=$lengthDiscounts, seasonal=$seasonal, lastMinute=$lastMinute, earlyReturn=$earlyReturn, deposit=$deposit, depositWaiveRepeatRenters=$depositWaiveRepeatRenters, damageWaiver=$damageWaiver, cleaningFeeCents=$cleaningFeeCents, lateFeePerDayCents=$lateFeePerDayCents, lateGraceHours=$lateGraceHours, lostItemCents=$lostItemCents, quantity=$quantity, bufferBeforeDays=$bufferBeforeDays, bufferAfterDays=$bufferAfterDays, blackouts=$blackouts, leadDays=$leadDays, advanceDays=$advanceDays, startDays=$startDays, shipping=$shipping, pickup=$pickup, shippingPaidBy=$shippingPaidBy, insurance=$insurance, newRenterMaxConcurrent=$newRenterMaxConcurrent, approval=$approval, photosOut=$photosOut, photosArrival=$photosArrival, photosReturn=$photosReturn, checklist=$checklist, extensions=$extensions, buyout=$buyout, cancellation=$cancellation, lateEscalation=$lateEscalation, returnPolicy=$returnPolicy]';
+  String toString() => 'GetBuyerCatalogListingRentalResponseDataOptions[tierOnly=$tierOnly, ratingRequired=$ratingRequired, mode=$mode, dailyCents=$dailyCents, weeklyCents=$weeklyCents, monthlyCents=$monthlyCents, weekendCents=$weekendCents, minDays=$minDays, maxDays=$maxDays, lengthDiscounts=$lengthDiscounts, seasonal=$seasonal, lastMinute=$lastMinute, earlyReturn=$earlyReturn, deposit=$deposit, depositWaiveRepeatRenters=$depositWaiveRepeatRenters, damageWaiver=$damageWaiver, cleaningFeeCents=$cleaningFeeCents, lateFeePerDayCents=$lateFeePerDayCents, lateGraceHours=$lateGraceHours, lostItemCents=$lostItemCents, quantity=$quantity, bufferBeforeDays=$bufferBeforeDays, bufferAfterDays=$bufferAfterDays, blackouts=$blackouts, leadDays=$leadDays, advanceDays=$advanceDays, startDays=$startDays, shipping=$shipping, pickup=$pickup, shippingPaidBy=$shippingPaidBy, insurance=$insurance, newRenterMaxConcurrent=$newRenterMaxConcurrent, approval=$approval, photosOut=$photosOut, photosArrival=$photosArrival, photosReturn=$photosReturn, photosBack=$photosBack, checklist=$checklist, extensions=$extensions, buyout=$buyout, cancellation=$cancellation, lateEscalation=$lateEscalation, returnPolicy=$returnPolicy]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -298,6 +303,7 @@ class GetBuyerCatalogListingRentalResponseDataOptions {
       json[r'photosOut'] = photosOut;
       json[r'photosArrival'] = photosArrival;
       json[r'photosReturn'] = photosReturn;
+      json[r'photosBack'] = photosBack;
       json[r'checklist'] = checklist;
       json[r'extensions'] = extensions;
       json[r'buyout'] = buyout;
@@ -388,6 +394,7 @@ class GetBuyerCatalogListingRentalResponseDataOptions {
         photosOut: GetBuyerCatalogListingRentalResponseDataOptionsPhotosOut.fromJson(json[r'photosOut']),
         photosArrival: mapValueOfType<bool>(json, r'photosArrival'),
         photosReturn: mapValueOfType<bool>(json, r'photosReturn'),
+        photosBack: GetBuyerCatalogListingRentalResponseDataOptionsPhotosBack.fromJson(json[r'photosBack']),
         checklist: json[r'checklist'] is List
           ? (json[r'checklist'] as List).cast<String>()
           : null,
@@ -651,13 +658,13 @@ class GetBuyerCatalogListingRentalResponseDataOptionsApprovalEnum {
 
   String toJson() => value;
 
-  static const approval = GetBuyerCatalogListingRentalResponseDataOptionsApprovalEnum._(r'approval');
   static const instant = GetBuyerCatalogListingRentalResponseDataOptionsApprovalEnum._(r'instant');
+  static const approval = GetBuyerCatalogListingRentalResponseDataOptionsApprovalEnum._(r'approval');
 
   /// List of all possible values in this [enum][GetBuyerCatalogListingRentalResponseDataOptionsApprovalEnum].
   static const values = <GetBuyerCatalogListingRentalResponseDataOptionsApprovalEnum>[
-    approval,
     instant,
+    approval,
   ];
 
   static GetBuyerCatalogListingRentalResponseDataOptionsApprovalEnum fromJson(dynamic value) =>
@@ -689,8 +696,8 @@ class GetBuyerCatalogListingRentalResponseDataOptionsApprovalEnumTypeTransformer
   GetBuyerCatalogListingRentalResponseDataOptionsApprovalEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'approval': return GetBuyerCatalogListingRentalResponseDataOptionsApprovalEnum.approval;
         case r'instant': return GetBuyerCatalogListingRentalResponseDataOptionsApprovalEnum.instant;
+        case r'approval': return GetBuyerCatalogListingRentalResponseDataOptionsApprovalEnum.approval;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

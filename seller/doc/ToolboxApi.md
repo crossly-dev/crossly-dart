@@ -28,7 +28,7 @@ Method | HTTP request | Description
 
 
 # **createToolboxAsset**
-> ToolboxAssetResponse createToolboxAsset()
+> ToolboxAssetResponse createToolboxAsset(createToolboxAssetRequest)
 
 Publish an asset (place nodes). Scanned (lint, text, credits, uploads) then reviewed. Free by default; paid needs Pro and a verified identity.
 
@@ -43,9 +43,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = ToolboxApi();
+final createToolboxAssetRequest = CreateToolboxAssetRequest(); // CreateToolboxAssetRequest | 
 
 try {
-    final result = api_instance.createToolboxAsset();
+    final result = api_instance.createToolboxAsset(createToolboxAssetRequest);
     print(result);
 } catch (e) {
     print('Exception when calling ToolboxApi->createToolboxAsset: $e\n');
@@ -53,7 +54,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createToolboxAssetRequest** | **CreateToolboxAssetRequest**|  | [optional] 
 
 ### Return type
 
@@ -65,7 +69,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -165,7 +169,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createToolboxAssetUse**
-> CreateToolboxAssetUseResponse createToolboxAssetUse(assetId)
+> CreateToolboxAssetUseResponse createToolboxAssetUse(assetId, createToolboxAssetUseRequest)
 
 Get the asset's nodes stamped with its id for a place you can edit; insert:true also inserts them into the place's live session. Paid assets need the experience owner's licence.
 
@@ -181,9 +185,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = ToolboxApi();
 final assetId = assetId_example; // String | 
+final createToolboxAssetUseRequest = CreateToolboxAssetUseRequest(); // CreateToolboxAssetUseRequest | 
 
 try {
-    final result = api_instance.createToolboxAssetUse(assetId);
+    final result = api_instance.createToolboxAssetUse(assetId, createToolboxAssetUseRequest);
     print(result);
 } catch (e) {
     print('Exception when calling ToolboxApi->createToolboxAssetUse: $e\n');
@@ -195,6 +200,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **assetId** | **String**|  | 
+ **createToolboxAssetUseRequest** | **CreateToolboxAssetUseRequest**|  | [optional] 
 
 ### Return type
 
@@ -206,13 +212,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createToolboxAssetVersion**
-> ToolboxAssetResponse createToolboxAssetVersion(assetId)
+> ToolboxAssetResponse createToolboxAssetVersion(assetId, createToolboxAssetVersionRequest)
 
 A new version (reviewed); the live one keeps serving until it is approved.
 
@@ -228,9 +234,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = ToolboxApi();
 final assetId = assetId_example; // String | 
+final createToolboxAssetVersionRequest = CreateToolboxAssetVersionRequest(); // CreateToolboxAssetVersionRequest | 
 
 try {
-    final result = api_instance.createToolboxAssetVersion(assetId);
+    final result = api_instance.createToolboxAssetVersion(assetId, createToolboxAssetVersionRequest);
     print(result);
 } catch (e) {
     print('Exception when calling ToolboxApi->createToolboxAssetVersion: $e\n');
@@ -242,6 +249,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **assetId** | **String**|  | 
+ **createToolboxAssetVersionRequest** | **CreateToolboxAssetVersionRequest**|  | [optional] 
 
 ### Return type
 
@@ -253,13 +261,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createToolboxPurchaseRefund**
-> CreateWorldMeReceiptRefundResponse createToolboxPurchaseRefund(purchaseId)
+> CreateWorldMeReceiptRefundResponse createToolboxPurchaseRefund(purchaseId, reasonRequest2)
 
 Refund a licence within 14 days while no published version of yours uses the asset. Ends the licence; the author's share is reversed.
 
@@ -275,9 +283,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = ToolboxApi();
 final purchaseId = purchaseId_example; // String | 
+final reasonRequest2 = ReasonRequest2(); // ReasonRequest2 | 
 
 try {
-    final result = api_instance.createToolboxPurchaseRefund(purchaseId);
+    final result = api_instance.createToolboxPurchaseRefund(purchaseId, reasonRequest2);
     print(result);
 } catch (e) {
     print('Exception when calling ToolboxApi->createToolboxPurchaseRefund: $e\n');
@@ -289,6 +298,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **purchaseId** | **String**|  | 
+ **reasonRequest2** | **ReasonRequest2**|  | [optional] 
 
 ### Return type
 
@@ -300,7 +310,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -494,7 +504,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listToolboxAssets**
-> ListToolboxAssetsResponse listToolboxAssets()
+> ListToolboxAssetsResponse listToolboxAssets(q, kind, price, sort, minRating, cursor, limit)
 
 Search the Toolbox: models, scripts, sounds, images, packages. Free and paid; `owned` says whether you may insert it now.
 
@@ -509,9 +519,16 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = ToolboxApi();
+final q = q_example; // String | 
+final kind = kind_example; // String | 
+final price = price_example; // String | 
+final sort = sort_example; // String | 
+final minRating = 8.14; // num | 
+final cursor = cursor_example; // String | 
+final limit = 8.14; // num | 
 
 try {
-    final result = api_instance.listToolboxAssets();
+    final result = api_instance.listToolboxAssets(q, kind, price, sort, minRating, cursor, limit);
     print(result);
 } catch (e) {
     print('Exception when calling ToolboxApi->listToolboxAssets: $e\n');
@@ -519,7 +536,16 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **String**|  | [optional] 
+ **kind** | **String**|  | [optional] 
+ **price** | **String**|  | [optional] 
+ **sort** | **String**|  | [optional] 
+ **minRating** | **num**|  | [optional] 
+ **cursor** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 
@@ -623,7 +649,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listToolboxSales**
-> ListToolboxSalesResponse listToolboxSales()
+> ListToolboxSalesResponse listToolboxSales(cursor, limit)
 
 Your Toolbox sales: gross, net, your 80% share after refunds. Never who bought.
 
@@ -638,9 +664,11 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = ToolboxApi();
+final cursor = cursor_example; // String | 
+final limit = 8.14; // num | 
 
 try {
-    final result = api_instance.listToolboxSales();
+    final result = api_instance.listToolboxSales(cursor, limit);
     print(result);
 } catch (e) {
     print('Exception when calling ToolboxApi->listToolboxSales: $e\n');
@@ -648,7 +676,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cursor** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 
@@ -666,7 +698,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateToolboxAsset**
-> ToolboxAssetResponse updateToolboxAsset(assetId)
+> ToolboxAssetResponse updateToolboxAsset(assetId, updateToolboxAssetRequest)
 
 Edit name, description, tags, thumbnail or price.
 
@@ -682,9 +714,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = ToolboxApi();
 final assetId = assetId_example; // String | 
+final updateToolboxAssetRequest = UpdateToolboxAssetRequest(); // UpdateToolboxAssetRequest | 
 
 try {
-    final result = api_instance.updateToolboxAsset(assetId);
+    final result = api_instance.updateToolboxAsset(assetId, updateToolboxAssetRequest);
     print(result);
 } catch (e) {
     print('Exception when calling ToolboxApi->updateToolboxAsset: $e\n');
@@ -696,6 +729,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **assetId** | **String**|  | 
+ **updateToolboxAssetRequest** | **UpdateToolboxAssetRequest**|  | [optional] 
 
 ### Return type
 
@@ -707,13 +741,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateToolboxAssetRatingMine**
-> UpdateToolboxAssetRatingMineResponse updateToolboxAssetRatingMine(assetId)
+> UpdateToolboxAssetRatingMineResponse updateToolboxAssetRatingMine(assetId, updateToolboxAssetRatingMineRequest)
 
 Rate an asset you bought or installed: 1–5 stars and an optional review (1000 characters). Not your own.
 
@@ -729,9 +763,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = ToolboxApi();
 final assetId = assetId_example; // String | 
+final updateToolboxAssetRatingMineRequest = UpdateToolboxAssetRatingMineRequest(); // UpdateToolboxAssetRatingMineRequest | 
 
 try {
-    final result = api_instance.updateToolboxAssetRatingMine(assetId);
+    final result = api_instance.updateToolboxAssetRatingMine(assetId, updateToolboxAssetRatingMineRequest);
     print(result);
 } catch (e) {
     print('Exception when calling ToolboxApi->updateToolboxAssetRatingMine: $e\n');
@@ -743,6 +778,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **assetId** | **String**|  | 
+ **updateToolboxAssetRatingMineRequest** | **UpdateToolboxAssetRatingMineRequest**|  | [optional] 
 
 ### Return type
 
@@ -754,7 +790,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -13,6 +13,7 @@ part of openapi.api;
 class ListRentalOffersItem {
   /// Returns a new [ListRentalOffersItem] instance.
   ListRentalOffersItem({
+    this.policy,
     @required this.slug,
     @required this.listingId,
     @required this.title,
@@ -20,9 +21,9 @@ class ListRentalOffersItem {
     @required this.createdAt,
     @required this.updatedAt,
     @required this.active,
+    this.storefrontId,
     @required this.quantity,
     @required this.platformListingId,
-    this.storefrontId,
     this.options = const {},
     @required this.sellerUserId,
     @required this.depositCents,
@@ -36,6 +37,8 @@ class ListRentalOffersItem {
     this.blackoutRanges = const [],
     this.returnPolicy,
   });
+
+  GetRentalPolicyResponseData policy;
 
   String slug;
 
@@ -51,11 +54,11 @@ class ListRentalOffersItem {
 
   bool active;
 
+  String storefrontId;
+
   num quantity;
 
   String platformListingId;
-
-  String storefrontId;
 
   Map<String, Object> options;
 
@@ -83,6 +86,7 @@ class ListRentalOffersItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListRentalOffersItem &&
+     other.policy == policy &&
      other.slug == slug &&
      other.listingId == listingId &&
      other.title == title &&
@@ -90,9 +94,9 @@ class ListRentalOffersItem {
      other.createdAt == createdAt &&
      other.updatedAt == updatedAt &&
      other.active == active &&
+     other.storefrontId == storefrontId &&
      other.quantity == quantity &&
      other.platformListingId == platformListingId &&
-     other.storefrontId == storefrontId &&
      other.options == options &&
      other.sellerUserId == sellerUserId &&
      other.depositCents == depositCents &&
@@ -109,6 +113,7 @@ class ListRentalOffersItem {
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
+    (policy == null ? 0 : policy.hashCode) +
     (slug == null ? 0 : slug.hashCode) +
     (listingId == null ? 0 : listingId.hashCode) +
     (title == null ? 0 : title.hashCode) +
@@ -116,9 +121,9 @@ class ListRentalOffersItem {
     (createdAt == null ? 0 : createdAt.hashCode) +
     (updatedAt == null ? 0 : updatedAt.hashCode) +
     (active == null ? 0 : active.hashCode) +
+    (storefrontId == null ? 0 : storefrontId.hashCode) +
     (quantity == null ? 0 : quantity.hashCode) +
     (platformListingId == null ? 0 : platformListingId.hashCode) +
-    (storefrontId == null ? 0 : storefrontId.hashCode) +
     (options == null ? 0 : options.hashCode) +
     (sellerUserId == null ? 0 : sellerUserId.hashCode) +
     (depositCents == null ? 0 : depositCents.hashCode) +
@@ -133,10 +138,13 @@ class ListRentalOffersItem {
     (returnPolicy == null ? 0 : returnPolicy.hashCode);
 
   @override
-  String toString() => 'ListRentalOffersItem[slug=$slug, listingId=$listingId, title=$title, imageUrl=$imageUrl, createdAt=$createdAt, updatedAt=$updatedAt, active=$active, quantity=$quantity, platformListingId=$platformListingId, storefrontId=$storefrontId, options=$options, sellerUserId=$sellerUserId, depositCents=$depositCents, minDays=$minDays, maxDays=$maxDays, dailyCents=$dailyCents, weeklyCents=$weeklyCents, bufferDays=$bufferDays, rentOnly=$rentOnly, requireApproval=$requireApproval, blackoutRanges=$blackoutRanges, returnPolicy=$returnPolicy]';
+  String toString() => 'ListRentalOffersItem[policy=$policy, slug=$slug, listingId=$listingId, title=$title, imageUrl=$imageUrl, createdAt=$createdAt, updatedAt=$updatedAt, active=$active, storefrontId=$storefrontId, quantity=$quantity, platformListingId=$platformListingId, options=$options, sellerUserId=$sellerUserId, depositCents=$depositCents, minDays=$minDays, maxDays=$maxDays, dailyCents=$dailyCents, weeklyCents=$weeklyCents, bufferDays=$bufferDays, rentOnly=$rentOnly, requireApproval=$requireApproval, blackoutRanges=$blackoutRanges, returnPolicy=$returnPolicy]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
+    if (policy != null) {
+      json[r'policy'] = policy;
+    }
       json[r'slug'] = slug;
       json[r'listingId'] = listingId;
       json[r'title'] = title;
@@ -144,11 +152,11 @@ class ListRentalOffersItem {
       json[r'createdAt'] = createdAt;
       json[r'updatedAt'] = updatedAt;
       json[r'active'] = active;
-      json[r'quantity'] = quantity;
-      json[r'platformListingId'] = platformListingId;
     if (storefrontId != null) {
       json[r'storefrontId'] = storefrontId;
     }
+      json[r'quantity'] = quantity;
+      json[r'platformListingId'] = platformListingId;
       json[r'options'] = options;
       json[r'sellerUserId'] = sellerUserId;
       json[r'depositCents'] = depositCents;
@@ -175,6 +183,7 @@ class ListRentalOffersItem {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return ListRentalOffersItem(
+        policy: GetRentalPolicyResponseData.fromJson(json[r'policy']),
         slug: mapValueOfType<String>(json, r'slug'),
         listingId: mapValueOfType<String>(json, r'listingId'),
         title: mapValueOfType<String>(json, r'title'),
@@ -182,11 +191,11 @@ class ListRentalOffersItem {
         createdAt: mapValueOfType<String>(json, r'createdAt'),
         updatedAt: mapValueOfType<String>(json, r'updatedAt'),
         active: mapValueOfType<bool>(json, r'active'),
+        storefrontId: mapValueOfType<String>(json, r'storefrontId'),
         quantity: json[r'quantity'] == null
           ? null
           : num.parse(json[r'quantity'].toString()),
         platformListingId: mapValueOfType<String>(json, r'platformListingId'),
-        storefrontId: mapValueOfType<String>(json, r'storefrontId'),
         options: mapValueOfType<Map<String, Object>>(json, r'options'),
         sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
         depositCents: json[r'depositCents'] == null

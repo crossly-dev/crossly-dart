@@ -204,11 +204,11 @@ class GetSearchResponseTopTypeEnum {
 
   String toJson() => value;
 
+  static const sales = GetSearchResponseTopTypeEnum._(r'sales');
   static const listings = GetSearchResponseTopTypeEnum._(r'listings');
   static const inventory = GetSearchResponseTopTypeEnum._(r'inventory');
   static const orders = GetSearchResponseTopTypeEnum._(r'orders');
   static const offers = GetSearchResponseTopTypeEnum._(r'offers');
-  static const sales = GetSearchResponseTopTypeEnum._(r'sales');
   static const conversations = GetSearchResponseTopTypeEnum._(r'conversations');
   static const returns = GetSearchResponseTopTypeEnum._(r'returns');
   static const customers = GetSearchResponseTopTypeEnum._(r'customers');
@@ -216,11 +216,11 @@ class GetSearchResponseTopTypeEnum {
 
   /// List of all possible values in this [enum][GetSearchResponseTopTypeEnum].
   static const values = <GetSearchResponseTopTypeEnum>[
+    sales,
     listings,
     inventory,
     orders,
     offers,
-    sales,
     conversations,
     returns,
     customers,
@@ -256,11 +256,11 @@ class GetSearchResponseTopTypeEnumTypeTransformer {
   GetSearchResponseTopTypeEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'sales': return GetSearchResponseTopTypeEnum.sales;
         case r'listings': return GetSearchResponseTopTypeEnum.listings;
         case r'inventory': return GetSearchResponseTopTypeEnum.inventory;
         case r'orders': return GetSearchResponseTopTypeEnum.orders;
         case r'offers': return GetSearchResponseTopTypeEnum.offers;
-        case r'sales': return GetSearchResponseTopTypeEnum.sales;
         case r'conversations': return GetSearchResponseTopTypeEnum.conversations;
         case r'returns': return GetSearchResponseTopTypeEnum.returns;
         case r'customers': return GetSearchResponseTopTypeEnum.customers;
@@ -295,11 +295,11 @@ class GetSearchResponseTopMatchedEnum {
   static const id = GetSearchResponseTopMatchedEnum._(r'id');
   static const brand = GetSearchResponseTopMatchedEnum._(r'brand');
   static const email = GetSearchResponseTopMatchedEnum._(r'email');
+  static const text = GetSearchResponseTopMatchedEnum._(r'text');
   static const sku = GetSearchResponseTopMatchedEnum._(r'sku');
   static const listingId = GetSearchResponseTopMatchedEnum._(r'listing_id');
   static const title = GetSearchResponseTopMatchedEnum._(r'title');
   static const orderId = GetSearchResponseTopMatchedEnum._(r'order_id');
-  static const text = GetSearchResponseTopMatchedEnum._(r'text');
   static const url = GetSearchResponseTopMatchedEnum._(r'url');
   static const buyer = GetSearchResponseTopMatchedEnum._(r'buyer');
   static const barcode = GetSearchResponseTopMatchedEnum._(r'barcode');
@@ -310,11 +310,11 @@ class GetSearchResponseTopMatchedEnum {
     id,
     brand,
     email,
+    text,
     sku,
     listingId,
     title,
     orderId,
-    text,
     url,
     buyer,
     barcode,
@@ -353,11 +353,11 @@ class GetSearchResponseTopMatchedEnumTypeTransformer {
         case r'id': return GetSearchResponseTopMatchedEnum.id;
         case r'brand': return GetSearchResponseTopMatchedEnum.brand;
         case r'email': return GetSearchResponseTopMatchedEnum.email;
+        case r'text': return GetSearchResponseTopMatchedEnum.text;
         case r'sku': return GetSearchResponseTopMatchedEnum.sku;
         case r'listing_id': return GetSearchResponseTopMatchedEnum.listingId;
         case r'title': return GetSearchResponseTopMatchedEnum.title;
         case r'order_id': return GetSearchResponseTopMatchedEnum.orderId;
-        case r'text': return GetSearchResponseTopMatchedEnum.text;
         case r'url': return GetSearchResponseTopMatchedEnum.url;
         case r'buyer': return GetSearchResponseTopMatchedEnum.buyer;
         case r'barcode': return GetSearchResponseTopMatchedEnum.barcode;

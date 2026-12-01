@@ -102,20 +102,20 @@ class CreateBuyerLockonConfirmResponseIdentifierNsEnum {
 
   String toJson() => value;
 
+  static const discogs = CreateBuyerLockonConfirmResponseIdentifierNsEnum._(r'discogs');
+  static const tcgplayer = CreateBuyerLockonConfirmResponseIdentifierNsEnum._(r'tcgplayer');
   static const gtin = CreateBuyerLockonConfirmResponseIdentifierNsEnum._(r'gtin');
   static const styleCode = CreateBuyerLockonConfirmResponseIdentifierNsEnum._(r'style_code');
   static const legoSet = CreateBuyerLockonConfirmResponseIdentifierNsEnum._(r'lego_set');
-  static const tcgplayer = CreateBuyerLockonConfirmResponseIdentifierNsEnum._(r'tcgplayer');
-  static const discogs = CreateBuyerLockonConfirmResponseIdentifierNsEnum._(r'discogs');
   static const asin = CreateBuyerLockonConfirmResponseIdentifierNsEnum._(r'asin');
 
   /// List of all possible values in this [enum][CreateBuyerLockonConfirmResponseIdentifierNsEnum].
   static const values = <CreateBuyerLockonConfirmResponseIdentifierNsEnum>[
+    discogs,
+    tcgplayer,
     gtin,
     styleCode,
     legoSet,
-    tcgplayer,
-    discogs,
     asin,
   ];
 
@@ -148,11 +148,11 @@ class CreateBuyerLockonConfirmResponseIdentifierNsEnumTypeTransformer {
   CreateBuyerLockonConfirmResponseIdentifierNsEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'discogs': return CreateBuyerLockonConfirmResponseIdentifierNsEnum.discogs;
+        case r'tcgplayer': return CreateBuyerLockonConfirmResponseIdentifierNsEnum.tcgplayer;
         case r'gtin': return CreateBuyerLockonConfirmResponseIdentifierNsEnum.gtin;
         case r'style_code': return CreateBuyerLockonConfirmResponseIdentifierNsEnum.styleCode;
         case r'lego_set': return CreateBuyerLockonConfirmResponseIdentifierNsEnum.legoSet;
-        case r'tcgplayer': return CreateBuyerLockonConfirmResponseIdentifierNsEnum.tcgplayer;
-        case r'discogs': return CreateBuyerLockonConfirmResponseIdentifierNsEnum.discogs;
         case r'asin': return CreateBuyerLockonConfirmResponseIdentifierNsEnum.asin;
         default:
           if (allowNull == false) {

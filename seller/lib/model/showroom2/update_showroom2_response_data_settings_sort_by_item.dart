@@ -32,8 +32,8 @@ class UpdateShowroom2ResponseDataSettingsSortByItem {
   static const title = UpdateShowroom2ResponseDataSettingsSortByItem._(r'title');
   static const valueOption = UpdateShowroom2ResponseDataSettingsSortByItem._(r'value');
   static const set = UpdateShowroom2ResponseDataSettingsSortByItem._(r'set');
-  static const team = UpdateShowroom2ResponseDataSettingsSortByItem._(r'team');
   static const year = UpdateShowroom2ResponseDataSettingsSortByItem._(r'year');
+  static const team = UpdateShowroom2ResponseDataSettingsSortByItem._(r'team');
   static const grade = UpdateShowroom2ResponseDataSettingsSortByItem._(r'grade');
   static const game = UpdateShowroom2ResponseDataSettingsSortByItem._(r'game');
   static const franchise = UpdateShowroom2ResponseDataSettingsSortByItem._(r'franchise');
@@ -52,8 +52,8 @@ class UpdateShowroom2ResponseDataSettingsSortByItem {
     title,
     valueOption,
     set,
-    team,
     year,
+    team,
     grade,
     game,
     franchise,
@@ -100,8 +100,8 @@ class UpdateShowroom2ResponseDataSettingsSortByItemTypeTransformer {
         case r'title': return UpdateShowroom2ResponseDataSettingsSortByItem.title;
         case r'value': return UpdateShowroom2ResponseDataSettingsSortByItem.valueOption;
         case r'set': return UpdateShowroom2ResponseDataSettingsSortByItem.set;
-        case r'team': return UpdateShowroom2ResponseDataSettingsSortByItem.team;
         case r'year': return UpdateShowroom2ResponseDataSettingsSortByItem.year;
+        case r'team': return UpdateShowroom2ResponseDataSettingsSortByItem.team;
         case r'grade': return UpdateShowroom2ResponseDataSettingsSortByItem.grade;
         case r'game': return UpdateShowroom2ResponseDataSettingsSortByItem.game;
         case r'franchise': return UpdateShowroom2ResponseDataSettingsSortByItem.franchise;

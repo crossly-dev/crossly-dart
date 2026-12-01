@@ -121,6 +121,7 @@ Method | HTTP request | Description
 [**listWeb3Search**](Web3Api.md#listweb3search) | **GET** /v1/web3/search | Find collections by contract address (every chain) or by name.
 [**listWeb3SearchTokens**](Web3Api.md#listweb3searchtokens) | **GET** /v1/web3/search/tokens | Find tokens by collection name and number: 'pudgy 42', 'Bored Ape #1234'.
 [**listWeb3StoreWalletBalances**](Web3Api.md#listweb3storewalletbalances) | **GET** /v1/web3/store-wallets/balances | The native-coin balance (SOL, ETH, POL, …) of each of the store's selling wallets, read on chain.
+[**listWeb3StoreWalletMarketplaces**](Web3Api.md#listweb3storewalletmarketplaces) | **GET** /v1/web3/store-wallets/marketplaces | Each NFT marketplace's status for this store: Live only with a usable API key AND a verified store wallet of its network switched on for it. `keyMode` is `crossly` (Crossly's key, nothing to set up) or `own_key` (connect your own key).
 [**listWeb3StoreWallets**](Web3Api.md#listweb3storewallets) | **GET** /v1/web3/store-wallets | List the store's selling wallets (X-Storefront-Id; default store when omitted).
 [**listWeb3Wallets**](Web3Api.md#listweb3wallets) | **GET** /v1/web3/wallets | List your verified, linked wallets (EVM and Solana).
 [**listWeb3Watchlist**](Web3Api.md#listweb3watchlist) | **GET** /v1/web3/watchlist | Your favourited NFTs, with the cheapest open Crossly listing and the last sale of each.
@@ -131,11 +132,12 @@ Method | HTTP request | Description
 [**updateWeb3MarketplaceKey**](Web3Api.md#updateweb3marketplacekey) | **PUT** /v1/web3/marketplace-keys/{marketplace} | Save your own API key for a marketplace (checked against the marketplace first where it can be); stored encrypted.
 [**updateWeb3StoreWallet**](Web3Api.md#updateweb3storewallet) | **PATCH** /v1/web3/store-wallets/{walletId} | Turn on or off whether syncing this store wallet adds new NFTs to the store’s inventory (X-Storefront-Id).
 [**updateWeb3StoreWalletDefault**](Web3Api.md#updateweb3storewalletdefault) | **PUT** /v1/web3/store-wallets/{walletId}/default | Make a linked wallet the store's default selling wallet on its network (EVM or Solana).
+[**updateWeb3StoreWalletMarketplace**](Web3Api.md#updateweb3storewalletmarketplace) | **PUT** /v1/web3/store-wallets/{walletId}/marketplaces/{marketplace} | Switch one NFT marketplace (opensea, rarible on EVM; magic_eden, tensor on Solana) on or off for a store wallet: `{ enabled }`.
 [**updateWeb3Wallet**](Web3Api.md#updateweb3wallet) | **PATCH** /v1/web3/wallets/{id} | Change a linked wallet: `autoImport` (a sync adds new NFTs to inventory; off, it only refreshes the ones there) and `label`.
 
 
 # **createWeb3Alert**
-> IdResponse createWeb3Alert()
+> IdResponse createWeb3Alert(createWeb3AlertRequest)
 
 Set a price alert on a token, or on a whole collection without tokenId: you are notified when one is listed at or below `price` (the chain's native coin). Setting it again moves the price.
 
@@ -150,9 +152,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final createWeb3AlertRequest = CreateWeb3AlertRequest(); // CreateWeb3AlertRequest | 
 
 try {
-    final result = api_instance.createWeb3Alert();
+    final result = api_instance.createWeb3Alert(createWeb3AlertRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3Alert: $e\n');
@@ -160,7 +163,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3AlertRequest** | **CreateWeb3AlertRequest**|  | 
 
 ### Return type
 
@@ -172,13 +178,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3Auction**
-> CreateWeb3AuctionResponse createWeb3Auction()
+> CreateWeb3AuctionResponse createWeb3Auction(createWeb3AuctionRequest)
 
 Start an English auction on a token in your linked wallet: `reserve` is the opening bid in the chain's native coin, `hours` its length (1–720). Bids must rise 5%; a late bid extends the end by 10 minutes.
 
@@ -193,9 +199,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final createWeb3AuctionRequest = CreateWeb3AuctionRequest(); // CreateWeb3AuctionRequest | 
 
 try {
-    final result = api_instance.createWeb3Auction();
+    final result = api_instance.createWeb3Auction(createWeb3AuctionRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3Auction: $e\n');
@@ -203,7 +210,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3AuctionRequest** | **CreateWeb3AuctionRequest**|  | 
 
 ### Return type
 
@@ -215,7 +225,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -268,7 +278,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3CreatorClaim**
-> CreateWeb3CreatorClaimResponse createWeb3CreatorClaim()
+> CreateWeb3CreatorClaimResponse createWeb3CreatorClaim(createWeb3CreatorClaimRequest)
 
 Claim an EVM collection as its creator: its owner() must be one of your verified wallets. Returns `{ chain, contract }`.
 
@@ -283,9 +293,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final createWeb3CreatorClaimRequest = CreateWeb3CreatorClaimRequest(); // CreateWeb3CreatorClaimRequest | 
 
 try {
-    final result = api_instance.createWeb3CreatorClaim();
+    final result = api_instance.createWeb3CreatorClaim(createWeb3CreatorClaimRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3CreatorClaim: $e\n');
@@ -293,7 +304,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3CreatorClaimRequest** | **CreateWeb3CreatorClaimRequest**|  | 
 
 ### Return type
 
@@ -305,13 +319,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3Crosslist**
-> CreateWeb3CrosslistResponse createWeb3Crosslist()
+> CreateWeb3CrosslistResponse createWeb3Crosslist(createWeb3CrosslistRequest)
 
 Submit signed Seaport listings for several marketplaces at once (crossly, opensea); results per marketplace.
 
@@ -326,9 +340,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final createWeb3CrosslistRequest = CreateWeb3CrosslistRequest(); // CreateWeb3CrosslistRequest | 
 
 try {
-    final result = api_instance.createWeb3Crosslist();
+    final result = api_instance.createWeb3Crosslist(createWeb3CrosslistRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3Crosslist: $e\n');
@@ -336,7 +351,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3CrosslistRequest** | **CreateWeb3CrosslistRequest**|  | 
 
 ### Return type
 
@@ -348,7 +366,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -401,7 +419,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3Favorite**
-> CreateWeb3FavoriteResponse createWeb3Favorite()
+> CreateWeb3FavoriteResponse createWeb3Favorite(createWeb3FavoriteRequest)
 
 Favourite an NFT, or unfavourite it if it already is. Returns `{ favorited }`.
 
@@ -416,9 +434,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final createWeb3FavoriteRequest = CreateWeb3FavoriteRequest(); // CreateWeb3FavoriteRequest | 
 
 try {
-    final result = api_instance.createWeb3Favorite();
+    final result = api_instance.createWeb3Favorite(createWeb3FavoriteRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3Favorite: $e\n');
@@ -426,7 +445,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3FavoriteRequest** | **CreateWeb3FavoriteRequest**|  | 
 
 ### Return type
 
@@ -438,13 +460,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3Launch**
-> ListWeb3LaunchesItem createWeb3Launch()
+> ListWeb3LaunchesItem createWeb3Launch(createWeb3LaunchRequest)
 
 Draft a launchpad collection: name, symbol, supply, mint price (wei of the chain’s native currency), schedule, optional holder phase and royalty. Crossly takes 5% of each mint inside the contract.
 
@@ -459,9 +481,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final createWeb3LaunchRequest = CreateWeb3LaunchRequest(); // CreateWeb3LaunchRequest | 
 
 try {
-    final result = api_instance.createWeb3Launch();
+    final result = api_instance.createWeb3Launch(createWeb3LaunchRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3Launch: $e\n');
@@ -469,7 +492,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3LaunchRequest** | **CreateWeb3LaunchRequest**|  | 
 
 ### Return type
 
@@ -481,7 +507,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -722,7 +748,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3Order**
-> CreateWeb3OrderResponse createWeb3Order()
+> CreateWeb3OrderResponse createWeb3Order(createWeb3OrderRequest)
 
 Place a signed Seaport 1.6 order (listing, offer or collection offer) in the Crossly book.
 
@@ -737,9 +763,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final createWeb3OrderRequest = CreateWeb3OrderRequest(); // CreateWeb3OrderRequest | 
 
 try {
-    final result = api_instance.createWeb3Order();
+    final result = api_instance.createWeb3Order(createWeb3OrderRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3Order: $e\n');
@@ -747,7 +774,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3OrderRequest** | **CreateWeb3OrderRequest**|  | 
 
 ### Return type
 
@@ -759,7 +789,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -814,7 +844,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3OrderFulfillmentBatch**
-> CreateWeb3OrderFulfillmentBatchResponse createWeb3OrderFulfillmentBatch()
+> CreateWeb3OrderFulfillmentBatchResponse createWeb3OrderFulfillmentBatch(createWeb3OrderFulfillmentBatchRequest)
 
 Fulfilments for sweeping several listings in one Seaport transaction; unfillable ones are skipped with a reason.
 
@@ -829,9 +859,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final createWeb3OrderFulfillmentBatchRequest = CreateWeb3OrderFulfillmentBatchRequest(); // CreateWeb3OrderFulfillmentBatchRequest | 
 
 try {
-    final result = api_instance.createWeb3OrderFulfillmentBatch();
+    final result = api_instance.createWeb3OrderFulfillmentBatch(createWeb3OrderFulfillmentBatchRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3OrderFulfillmentBatch: $e\n');
@@ -839,7 +870,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3OrderFulfillmentBatchRequest** | **CreateWeb3OrderFulfillmentBatchRequest**|  | 
 
 ### Return type
 
@@ -851,13 +885,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3Phygital**
-> CreateWeb3PhygitalResponse createWeb3Phygital()
+> CreateWeb3PhygitalResponse createWeb3Phygital(createWeb3PhygitalRequest)
 
 Make an NFT you hold redeemable for one of your physical inventory items.
 
@@ -872,9 +906,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final createWeb3PhygitalRequest = CreateWeb3PhygitalRequest(); // CreateWeb3PhygitalRequest | 
 
 try {
-    final result = api_instance.createWeb3Phygital();
+    final result = api_instance.createWeb3Phygital(createWeb3PhygitalRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3Phygital: $e\n');
@@ -882,7 +917,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3PhygitalRequest** | **CreateWeb3PhygitalRequest**|  | 
 
 ### Return type
 
@@ -894,13 +932,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3PhygitalRedeem**
-> CreateWeb3PhygitalRedeemResponse createWeb3PhygitalRedeem(id)
+> CreateWeb3PhygitalRedeemResponse createWeb3PhygitalRedeem(id, createWeb3PhygitalRedeemRequest)
 
 Redeem a phygital you hold (checked on-chain) for its physical item, with a shipping address. Once per phygital.
 
@@ -916,9 +954,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = Web3Api();
 final id = id_example; // String | 
+final createWeb3PhygitalRedeemRequest = CreateWeb3PhygitalRedeemRequest(); // CreateWeb3PhygitalRedeemRequest | 
 
 try {
-    final result = api_instance.createWeb3PhygitalRedeem(id);
+    final result = api_instance.createWeb3PhygitalRedeem(id, createWeb3PhygitalRedeemRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3PhygitalRedeem: $e\n');
@@ -930,6 +969,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWeb3PhygitalRedeemRequest** | **CreateWeb3PhygitalRedeemRequest**|  | 
 
 ### Return type
 
@@ -941,13 +981,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3PhygitalRedemptionShip**
-> OkResponse createWeb3PhygitalRedemptionShip(id)
+> OkResponse createWeb3PhygitalRedemptionShip(id, createWeb3PhygitalRedemptionShipRequest)
 
 Mark a redemption shipped with its carrier and tracking number; the redeemer is notified.
 
@@ -963,9 +1003,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = Web3Api();
 final id = id_example; // String | 
+final createWeb3PhygitalRedemptionShipRequest = CreateWeb3PhygitalRedemptionShipRequest(); // CreateWeb3PhygitalRedemptionShipRequest | 
 
 try {
-    final result = api_instance.createWeb3PhygitalRedemptionShip(id);
+    final result = api_instance.createWeb3PhygitalRedemptionShip(id, createWeb3PhygitalRedemptionShipRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3PhygitalRedemptionShip: $e\n');
@@ -977,6 +1018,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createWeb3PhygitalRedemptionShipRequest** | **CreateWeb3PhygitalRedemptionShipRequest**|  | 
 
 ### Return type
 
@@ -988,13 +1030,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3RaribleDraft**
-> CreateWeb3RaribleDraftResponse createWeb3RaribleDraft()
+> CreateWeb3RaribleDraftResponse createWeb3RaribleDraft(createWeb3RaribleDraftRequest)
 
 Draft a Rarible V2 listing for an NFT in your linked wallet: the EIP-712 order to sign and whether Rarible's transfer proxy is approved.
 
@@ -1009,9 +1051,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final createWeb3RaribleDraftRequest = CreateWeb3RaribleDraftRequest(); // CreateWeb3RaribleDraftRequest | 
 
 try {
-    final result = api_instance.createWeb3RaribleDraft();
+    final result = api_instance.createWeb3RaribleDraft(createWeb3RaribleDraftRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3RaribleDraft: $e\n');
@@ -1019,7 +1062,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3RaribleDraftRequest** | **CreateWeb3RaribleDraftRequest**|  | 
 
 ### Return type
 
@@ -1031,13 +1077,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3RaribleListing**
-> OrderHashResponse createWeb3RaribleListing()
+> OrderHashResponse createWeb3RaribleListing(createWeb3RaribleListingRequest)
 
 Submit a signed Rarible V2 listing: the signature is verified, then the order is posted to Rarible and recorded.
 
@@ -1052,9 +1098,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final createWeb3RaribleListingRequest = CreateWeb3RaribleListingRequest(); // CreateWeb3RaribleListingRequest | 
 
 try {
-    final result = api_instance.createWeb3RaribleListing();
+    final result = api_instance.createWeb3RaribleListing(createWeb3RaribleListingRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3RaribleListing: $e\n');
@@ -1062,7 +1109,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3RaribleListingRequest** | **CreateWeb3RaribleListingRequest**|  | 
 
 ### Return type
 
@@ -1074,13 +1124,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3SolanaListTx**
-> CreateWeb3SolanaListTxResponse createWeb3SolanaListTx(marketplace)
+> CreateWeb3SolanaListTxResponse createWeb3SolanaListTx(marketplace, createWeb3SolanaListTxRequest)
 
 Build an unsigned listing transaction on the Crossly book, Tensor or Magic Eden for a Solana NFT in your linked wallet.
 
@@ -1096,9 +1146,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = Web3Api();
 final marketplace = marketplace_example; // String | 
+final createWeb3SolanaListTxRequest = CreateWeb3SolanaListTxRequest(); // CreateWeb3SolanaListTxRequest | 
 
 try {
-    final result = api_instance.createWeb3SolanaListTx(marketplace);
+    final result = api_instance.createWeb3SolanaListTx(marketplace, createWeb3SolanaListTxRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3SolanaListTx: $e\n');
@@ -1110,6 +1161,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **marketplace** | **String**|  | 
+ **createWeb3SolanaListTxRequest** | **CreateWeb3SolanaListTxRequest**|  | 
 
 ### Return type
 
@@ -1121,13 +1173,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3SolanaListing**
-> OrderHashResponse createWeb3SolanaListing(marketplace)
+> OrderHashResponse createWeb3SolanaListing(marketplace, createWeb3SolanaListingRequest)
 
 Record a Crossly-book, Tensor or Magic Eden listing your wallet sent (read back from the chain first).
 
@@ -1143,9 +1195,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = Web3Api();
 final marketplace = marketplace_example; // String | 
+final createWeb3SolanaListingRequest = CreateWeb3SolanaListingRequest(); // CreateWeb3SolanaListingRequest | 
 
 try {
-    final result = api_instance.createWeb3SolanaListing(marketplace);
+    final result = api_instance.createWeb3SolanaListing(marketplace, createWeb3SolanaListingRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3SolanaListing: $e\n');
@@ -1157,6 +1210,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **marketplace** | **String**|  | 
+ **createWeb3SolanaListingRequest** | **CreateWeb3SolanaListingRequest**|  | 
 
 ### Return type
 
@@ -1168,13 +1222,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3SolanaOffer**
-> OrderHashResponse createWeb3SolanaOffer()
+> OrderHashResponse createWeb3SolanaOffer(createWeb3SolanaOfferRequest)
 
 Record a sent bid; it is recorded only once its trade state exists on chain.
 
@@ -1189,9 +1243,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final createWeb3SolanaOfferRequest = CreateWeb3SolanaOfferRequest(); // CreateWeb3SolanaOfferRequest | 
 
 try {
-    final result = api_instance.createWeb3SolanaOffer();
+    final result = api_instance.createWeb3SolanaOffer(createWeb3SolanaOfferRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3SolanaOffer: $e\n');
@@ -1199,7 +1254,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3SolanaOfferRequest** | **CreateWeb3SolanaOfferRequest**|  | 
 
 ### Return type
 
@@ -1211,13 +1269,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3SolanaOfferAcceptTx**
-> CreateWeb3SolanaListTxResponse createWeb3SolanaOfferAcceptTx(hash)
+> CreateWeb3SolanaListTxResponse createWeb3SolanaOfferAcceptTx(hash, createWeb3SolanaOfferAcceptTxRequest)
 
 Build the sale into a bid from your linked wallet that holds the NFT (sell + execute_sale, one transaction).
 
@@ -1233,9 +1291,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = Web3Api();
 final hash = hash_example; // String | 
+final createWeb3SolanaOfferAcceptTxRequest = CreateWeb3SolanaOfferAcceptTxRequest(); // CreateWeb3SolanaOfferAcceptTxRequest | 
 
 try {
-    final result = api_instance.createWeb3SolanaOfferAcceptTx(hash);
+    final result = api_instance.createWeb3SolanaOfferAcceptTx(hash, createWeb3SolanaOfferAcceptTxRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3SolanaOfferAcceptTx: $e\n');
@@ -1247,6 +1306,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **hash** | **String**|  | 
+ **createWeb3SolanaOfferAcceptTxRequest** | **CreateWeb3SolanaOfferAcceptTxRequest**|  | 
 
 ### Return type
 
@@ -1258,13 +1318,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3SolanaOfferCancelTx**
-> CreateWeb3SolanaListTxResponse createWeb3SolanaOfferCancelTx(hash)
+> CreateWeb3SolanaListTxResponse createWeb3SolanaOfferCancelTx(hash, createWeb3SolanaOfferCancelTxRequest)
 
 Build the cancel of your bid: the SOL your other bids do not need comes back.
 
@@ -1280,9 +1340,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = Web3Api();
 final hash = hash_example; // String | 
+final createWeb3SolanaOfferCancelTxRequest = CreateWeb3SolanaOfferCancelTxRequest(); // CreateWeb3SolanaOfferCancelTxRequest | 
 
 try {
-    final result = api_instance.createWeb3SolanaOfferCancelTx(hash);
+    final result = api_instance.createWeb3SolanaOfferCancelTx(hash, createWeb3SolanaOfferCancelTxRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3SolanaOfferCancelTx: $e\n');
@@ -1294,6 +1355,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **hash** | **String**|  | 
+ **createWeb3SolanaOfferCancelTxRequest** | **CreateWeb3SolanaOfferCancelTxRequest**|  | 
 
 ### Return type
 
@@ -1305,13 +1367,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3SolanaOfferConfirm**
-> CreateWeb3SolanaOfferConfirmResponse createWeb3SolanaOfferConfirm(hash)
+> CreateWeb3SolanaOfferConfirmResponse createWeb3SolanaOfferConfirm(hash, createWeb3SolanaOfferConfirmRequest)
 
 Apply a sent accept or cancel once the chain shows the bid closed.
 
@@ -1327,9 +1389,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = Web3Api();
 final hash = hash_example; // String | 
+final createWeb3SolanaOfferConfirmRequest = CreateWeb3SolanaOfferConfirmRequest(); // CreateWeb3SolanaOfferConfirmRequest | 
 
 try {
-    final result = api_instance.createWeb3SolanaOfferConfirm(hash);
+    final result = api_instance.createWeb3SolanaOfferConfirm(hash, createWeb3SolanaOfferConfirmRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3SolanaOfferConfirm: $e\n');
@@ -1341,6 +1404,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **hash** | **String**|  | 
+ **createWeb3SolanaOfferConfirmRequest** | **CreateWeb3SolanaOfferConfirmRequest**|  | 
 
 ### Return type
 
@@ -1352,13 +1416,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3SolanaOfferTx**
-> CreateWeb3SolanaOfferTxResponse createWeb3SolanaOfferTx()
+> CreateWeb3SolanaOfferTxResponse createWeb3SolanaOfferTx(createWeb3SolanaOfferTxRequest)
 
 Build a bid on a Solana NFT on Crossly's book for your linked wallet to sign; the SOL goes into your Auction House escrow.
 
@@ -1373,9 +1437,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final createWeb3SolanaOfferTxRequest = CreateWeb3SolanaOfferTxRequest(); // CreateWeb3SolanaOfferTxRequest | 
 
 try {
-    final result = api_instance.createWeb3SolanaOfferTx();
+    final result = api_instance.createWeb3SolanaOfferTx(createWeb3SolanaOfferTxRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3SolanaOfferTx: $e\n');
@@ -1383,7 +1448,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3SolanaOfferTxRequest** | **CreateWeb3SolanaOfferTxRequest**|  | 
 
 ### Return type
 
@@ -1395,13 +1463,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3SolanaOrderBuyTx**
-> CreateWeb3SolanaOrderBuyTxResponse createWeb3SolanaOrderBuyTx(hash)
+> CreateWeb3SolanaOrderBuyTxResponse createWeb3SolanaOrderBuyTx(hash, createWeb3SolanaOrderBuyTxRequest)
 
 Build the unsigned transaction that buys a Solana listing (price capped at the listed price).
 
@@ -1417,9 +1485,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = Web3Api();
 final hash = hash_example; // String | 
+final createWeb3SolanaOrderBuyTxRequest = CreateWeb3SolanaOrderBuyTxRequest(); // CreateWeb3SolanaOrderBuyTxRequest | 
 
 try {
-    final result = api_instance.createWeb3SolanaOrderBuyTx(hash);
+    final result = api_instance.createWeb3SolanaOrderBuyTx(hash, createWeb3SolanaOrderBuyTxRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3SolanaOrderBuyTx: $e\n');
@@ -1431,6 +1500,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **hash** | **String**|  | 
+ **createWeb3SolanaOrderBuyTxRequest** | **CreateWeb3SolanaOrderBuyTxRequest**|  | 
 
 ### Return type
 
@@ -1442,13 +1512,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3SolanaOrderConfirm**
-> CreateWeb3SolanaOfferConfirmResponse createWeb3SolanaOrderConfirm(hash)
+> CreateWeb3SolanaOfferConfirmResponse createWeb3SolanaOrderConfirm(hash, createWeb3SolanaOrderConfirmRequest)
 
 Apply a sent Solana buy or delist to the book (the transaction is read back from the chain).
 
@@ -1464,9 +1534,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = Web3Api();
 final hash = hash_example; // String | 
+final createWeb3SolanaOrderConfirmRequest = CreateWeb3SolanaOrderConfirmRequest(); // CreateWeb3SolanaOrderConfirmRequest | 
 
 try {
-    final result = api_instance.createWeb3SolanaOrderConfirm(hash);
+    final result = api_instance.createWeb3SolanaOrderConfirm(hash, createWeb3SolanaOrderConfirmRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3SolanaOrderConfirm: $e\n');
@@ -1478,6 +1549,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **hash** | **String**|  | 
+ **createWeb3SolanaOrderConfirmRequest** | **CreateWeb3SolanaOrderConfirmRequest**|  | 
 
 ### Return type
 
@@ -1489,13 +1561,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3SolanaOrderDelistTx**
-> CreateWeb3SolanaListTxResponse createWeb3SolanaOrderDelistTx(hash)
+> CreateWeb3SolanaListTxResponse createWeb3SolanaOrderDelistTx(hash, createWeb3SolanaOfferCancelTxRequest)
 
 Build the unsigned transaction that takes your Solana listing down.
 
@@ -1511,9 +1583,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = Web3Api();
 final hash = hash_example; // String | 
+final createWeb3SolanaOfferCancelTxRequest = CreateWeb3SolanaOfferCancelTxRequest(); // CreateWeb3SolanaOfferCancelTxRequest | 
 
 try {
-    final result = api_instance.createWeb3SolanaOrderDelistTx(hash);
+    final result = api_instance.createWeb3SolanaOrderDelistTx(hash, createWeb3SolanaOfferCancelTxRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3SolanaOrderDelistTx: $e\n');
@@ -1525,6 +1598,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **hash** | **String**|  | 
+ **createWeb3SolanaOfferCancelTxRequest** | **CreateWeb3SolanaOfferCancelTxRequest**|  | 
 
 ### Return type
 
@@ -1536,7 +1610,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1800,7 +1874,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3StoreWallet**
-> CreateWeb3StoreWalletResponse createWeb3StoreWallet()
+> CreateWeb3StoreWalletResponse createWeb3StoreWallet(createWeb3StoreWalletRequest)
 
 Link one of your verified wallets to the store so it sells NFTs from it and is paid into it.
 
@@ -1815,9 +1889,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final createWeb3StoreWalletRequest = CreateWeb3StoreWalletRequest(); // CreateWeb3StoreWalletRequest | 
 
 try {
-    final result = api_instance.createWeb3StoreWallet();
+    final result = api_instance.createWeb3StoreWallet(createWeb3StoreWalletRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3StoreWallet: $e\n');
@@ -1825,7 +1900,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3StoreWalletRequest** | **CreateWeb3StoreWalletRequest**|  | 
 
 ### Return type
 
@@ -1837,13 +1915,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3StoreWalletChallenge**
-> CreateWeb3WalletChallengeResponse createWeb3StoreWalletChallenge()
+> CreateWeb3WalletChallengeResponse createWeb3StoreWalletChallenge(createWeb3WalletChallengeRequest)
 
 Start adding a selling wallet to the store: the message the wallet signs.
 
@@ -1858,9 +1936,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final createWeb3WalletChallengeRequest = CreateWeb3WalletChallengeRequest(); // CreateWeb3WalletChallengeRequest | 
 
 try {
-    final result = api_instance.createWeb3StoreWalletChallenge();
+    final result = api_instance.createWeb3StoreWalletChallenge(createWeb3WalletChallengeRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3StoreWalletChallenge: $e\n');
@@ -1868,7 +1947,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3WalletChallengeRequest** | **CreateWeb3WalletChallengeRequest**|  | 
 
 ### Return type
 
@@ -1880,13 +1962,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3StoreWalletImport**
-> CreateWeb3WalletImportResponse createWeb3StoreWalletImport(walletId)
+> CreateWeb3WalletImportResponse createWeb3StoreWalletImport(walletId, createWeb3StoreWalletImportRequest)
 
 Add picked NFTs (`tokens: [{ chain, contract, tokenId }]`) from a store wallet to inventory.
 
@@ -1902,9 +1984,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = Web3Api();
 final walletId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createWeb3StoreWalletImportRequest = CreateWeb3StoreWalletImportRequest(); // CreateWeb3StoreWalletImportRequest | 
 
 try {
-    final result = api_instance.createWeb3StoreWalletImport(walletId);
+    final result = api_instance.createWeb3StoreWalletImport(walletId, createWeb3StoreWalletImportRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3StoreWalletImport: $e\n');
@@ -1916,6 +1999,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **walletId** | **String**|  | 
+ **createWeb3StoreWalletImportRequest** | **CreateWeb3StoreWalletImportRequest**|  | 
 
 ### Return type
 
@@ -1927,7 +2011,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1980,7 +2064,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3StoreWalletVerify**
-> CreateWeb3StoreWalletResponse createWeb3StoreWalletVerify()
+> CreateWeb3StoreWalletResponse createWeb3StoreWalletVerify(createWeb3StoreWalletVerifyRequest)
 
 Finish adding a selling wallet: verify its signature and link it to the store.
 
@@ -1995,9 +2079,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final createWeb3StoreWalletVerifyRequest = CreateWeb3StoreWalletVerifyRequest(); // CreateWeb3StoreWalletVerifyRequest | 
 
 try {
-    final result = api_instance.createWeb3StoreWalletVerify();
+    final result = api_instance.createWeb3StoreWalletVerify(createWeb3StoreWalletVerifyRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3StoreWalletVerify: $e\n');
@@ -2005,7 +2090,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3StoreWalletVerifyRequest** | **CreateWeb3StoreWalletVerifyRequest**|  | 
 
 ### Return type
 
@@ -2017,7 +2105,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2074,7 +2162,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3Transaction**
-> CreateWeb3TransactionResponse createWeb3Transaction()
+> CreateWeb3TransactionResponse createWeb3Transaction(createWeb3TransactionRequest)
 
 Apply a Seaport transaction's fills and cancels to the Crossly book (read from the receipt).
 
@@ -2089,9 +2177,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final createWeb3TransactionRequest = CreateWeb3TransactionRequest(); // CreateWeb3TransactionRequest | 
 
 try {
-    final result = api_instance.createWeb3Transaction();
+    final result = api_instance.createWeb3Transaction(createWeb3TransactionRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3Transaction: $e\n');
@@ -2099,7 +2188,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3TransactionRequest** | **CreateWeb3TransactionRequest**|  | 
 
 ### Return type
 
@@ -2111,13 +2203,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3WalletChallenge**
-> CreateWeb3WalletChallengeResponse createWeb3WalletChallenge()
+> CreateWeb3WalletChallengeResponse createWeb3WalletChallenge(createWeb3WalletChallengeRequest)
 
 Start linking a wallet: returns the message the wallet must sign.
 
@@ -2132,9 +2224,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final createWeb3WalletChallengeRequest = CreateWeb3WalletChallengeRequest(); // CreateWeb3WalletChallengeRequest | 
 
 try {
-    final result = api_instance.createWeb3WalletChallenge();
+    final result = api_instance.createWeb3WalletChallenge(createWeb3WalletChallengeRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3WalletChallenge: $e\n');
@@ -2142,7 +2235,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3WalletChallengeRequest** | **CreateWeb3WalletChallengeRequest**|  | 
 
 ### Return type
 
@@ -2154,7 +2250,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2254,7 +2350,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWeb3WalletVerify**
-> CreateWeb3WalletVerifyResponse createWeb3WalletVerify()
+> CreateWeb3WalletVerifyResponse createWeb3WalletVerify(createWeb3WalletVerifyRequest)
 
 Finish linking a wallet with its signature over the challenge message.
 
@@ -2269,9 +2365,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final createWeb3WalletVerifyRequest = CreateWeb3WalletVerifyRequest(); // CreateWeb3WalletVerifyRequest | 
 
 try {
-    final result = api_instance.createWeb3WalletVerify();
+    final result = api_instance.createWeb3WalletVerify(createWeb3WalletVerifyRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->createWeb3WalletVerify: $e\n');
@@ -2279,7 +2376,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3WalletVerifyRequest** | **CreateWeb3WalletVerifyRequest**|  | 
 
 ### Return type
 
@@ -2291,7 +2391,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -2767,7 +2867,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getWeb3Browse**
-> GetWeb3BrowseResponse getWeb3Browse()
+> GetWeb3BrowseResponse getWeb3Browse(chain, category)
 
 The Web3 directory's categories and chains, with how many collections each holds.
 
@@ -2782,9 +2882,11 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final chain = chain_example; // String | 
+final category = category_example; // String | 
 
 try {
-    final result = api_instance.getWeb3Browse();
+    final result = api_instance.getWeb3Browse(chain, category);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->getWeb3Browse: $e\n');
@@ -2792,7 +2894,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **String**|  | [optional] 
+ **category** | **String**|  | [optional] 
 
 ### Return type
 
@@ -2957,7 +3063,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getWeb3CollectionItem**
-> GetWeb3CollectionItemResponse getWeb3CollectionItem(chain, contract)
+> GetWeb3CollectionItemResponse getWeb3CollectionItem(chain, contract, offset, limit, q, sort, trait, listed, pageKey)
 
 A collection's NFTs: filter by traits (repeat trait=Type:Value; OR within a type, AND across), search by name or token id, sort by id, rarity or Crossly price. Whole-collection once indexed.
 
@@ -2974,9 +3080,16 @@ import 'package:crossly/api.dart';
 final api_instance = Web3Api();
 final chain = chain_example; // String | 
 final contract = contract_example; // String | 
+final offset = 8.14; // num | 
+final limit = 8.14; // num | 
+final q = q_example; // String | 
+final sort = sort_example; // String | 
+final trait = trait_example; // String | 
+final listed = true; // bool | 
+final pageKey = pageKey_example; // String | 
 
 try {
-    final result = api_instance.getWeb3CollectionItem(chain, contract);
+    final result = api_instance.getWeb3CollectionItem(chain, contract, offset, limit, q, sort, trait, listed, pageKey);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->getWeb3CollectionItem: $e\n');
@@ -2989,6 +3102,13 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **chain** | **String**|  | 
  **contract** | **String**|  | 
+ **offset** | **num**|  | [optional] 
+ **limit** | **num**|  | [optional] 
+ **q** | **String**|  | [optional] 
+ **sort** | **String**|  | [optional] 
+ **trait** | **String**|  | [optional] 
+ **listed** | **bool**|  | [optional] 
+ **pageKey** | **String**|  | [optional] 
 
 ### Return type
 
@@ -3055,7 +3175,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getWeb3CollectionTraitToken**
-> GetWeb3CollectionTraitTokenResponse getWeb3CollectionTraitToken(chain, contract)
+> GetWeb3CollectionTraitTokenResponse getWeb3CollectionTraitToken(chain, contract, type, value)
 
 Token ids in a collection with one trait — what a trait offer commits to.
 
@@ -3072,9 +3192,11 @@ import 'package:crossly/api.dart';
 final api_instance = Web3Api();
 final chain = chain_example; // String | 
 final contract = contract_example; // String | 
+final type = type_example; // String | 
+final value = value_example; // String | 
 
 try {
-    final result = api_instance.getWeb3CollectionTraitToken(chain, contract);
+    final result = api_instance.getWeb3CollectionTraitToken(chain, contract, type, value);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->getWeb3CollectionTraitToken: $e\n');
@@ -3087,6 +3209,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **chain** | **String**|  | 
  **contract** | **String**|  | 
+ **type** | **String**|  | 
+ **value** | **String**|  | 
 
 ### Return type
 
@@ -3196,7 +3320,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getWeb3CrosslistQuote**
-> GetWeb3CrosslistQuoteResponse getWeb3CrosslistQuote()
+> GetWeb3CrosslistQuoteResponse getWeb3CrosslistQuote(chain, contract, tokenId)
 
 Each marketplace's terms for listing a token: Crossly fee, OpenSea required fees and zone, Tensor availability.
 
@@ -3211,9 +3335,12 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final chain = chain_example; // String | 
+final contract = contract_example; // String | 
+final tokenId = tokenId_example; // String | 
 
 try {
-    final result = api_instance.getWeb3CrosslistQuote();
+    final result = api_instance.getWeb3CrosslistQuote(chain, contract, tokenId);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->getWeb3CrosslistQuote: $e\n');
@@ -3221,7 +3348,12 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **String**|  | 
+ **contract** | **String**|  | 
+ **tokenId** | **String**|  | 
 
 ### Return type
 
@@ -3517,7 +3649,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getWeb3OrderFulfillment**
-> GetWeb3OrderFulfillmentResponse getWeb3OrderFulfillment(chain, hash)
+> GetWeb3OrderFulfillmentResponse getWeb3OrderFulfillment(chain, hash, tokenId)
 
 The signed order a taker passes to Seaport, after re-checking it can still fill.
 
@@ -3534,9 +3666,10 @@ import 'package:crossly/api.dart';
 final api_instance = Web3Api();
 final chain = chain_example; // String | 
 final hash = hash_example; // String | 
+final tokenId = tokenId_example; // String | 
 
 try {
-    final result = api_instance.getWeb3OrderFulfillment(chain, hash);
+    final result = api_instance.getWeb3OrderFulfillment(chain, hash, tokenId);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->getWeb3OrderFulfillment: $e\n');
@@ -3549,6 +3682,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **chain** | **String**|  | 
  **hash** | **String**|  | 
+ **tokenId** | **String**|  | [optional] 
 
 ### Return type
 
@@ -3703,7 +3837,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getWeb3PortfolioTax**
-> GetWeb3PortfolioTaxResponse getWeb3PortfolioTax()
+> GetWeb3PortfolioTaxResponse getWeb3PortfolioTax(year)
 
 One calendar year of NFT disposals from your linked wallets as CSV text: acquired, sold, proceeds, cost basis, gain (coin and USD).
 
@@ -3718,9 +3852,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final year = 8.14; // num | 
 
 try {
-    final result = api_instance.getWeb3PortfolioTax();
+    final result = api_instance.getWeb3PortfolioTax(year);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->getWeb3PortfolioTax: $e\n');
@@ -3728,7 +3863,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **year** | **num**|  | 
 
 ### Return type
 
@@ -4122,7 +4260,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWeb3Activity**
-> ListWeb3ActivityResponse listWeb3Activity()
+> ListWeb3ActivityResponse listWeb3Activity(chain, contract, tokenId, limit)
 
 Listings, offers, sales and cancels in the Crossly book, newest first.
 
@@ -4137,9 +4275,13 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final chain = chain_example; // String | 
+final contract = contract_example; // String | 
+final tokenId = tokenId_example; // String | 
+final limit = 8.14; // num | 
 
 try {
-    final result = api_instance.listWeb3Activity();
+    final result = api_instance.listWeb3Activity(chain, contract, tokenId, limit);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->listWeb3Activity: $e\n');
@@ -4147,7 +4289,13 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **String**|  | [optional] 
+ **contract** | **String**|  | [optional] 
+ **tokenId** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 
@@ -4251,7 +4399,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWeb3Auctions**
-> ListWeb3AuctionsResponse listWeb3Auctions()
+> ListWeb3AuctionsResponse listWeb3Auctions(chain, limit)
 
 Live English auctions on the Crossly book, ending soonest first, each with its top bid and the least the next bid can be.
 
@@ -4266,9 +4414,11 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final chain = chain_example; // String | 
+final limit = 8.14; // num | 
 
 try {
-    final result = api_instance.listWeb3Auctions();
+    final result = api_instance.listWeb3Auctions(chain, limit);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->listWeb3Auctions: $e\n');
@@ -4276,7 +4426,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 
@@ -4294,7 +4448,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWeb3BrowseCollections**
-> ListWeb3BrowseCollectionsResponse listWeb3BrowseCollections()
+> ListWeb3BrowseCollectionsResponse listWeb3BrowseCollections(chain, category, q, sort, listed, verified, floorMin, floorMax, limit, offset)
 
 Browse NFT collections by chain, category and name; sort hot (Crossly sales, listings, favourites), new, volume, floor or name.
 
@@ -4309,9 +4463,19 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final chain = chain_example; // String | 
+final category = category_example; // String | 
+final q = q_example; // String | 
+final sort = sort_example; // String | 
+final listed = true; // bool | 
+final verified = true; // bool | 
+final floorMin = floorMin_example; // String | Floor range in the chosen chain's native coin, e.g. 0.5 (ETH); ignored without a chain.
+final floorMax = floorMax_example; // String | 
+final limit = 8.14; // num | 
+final offset = 8.14; // num | 
 
 try {
-    final result = api_instance.listWeb3BrowseCollections();
+    final result = api_instance.listWeb3BrowseCollections(chain, category, q, sort, listed, verified, floorMin, floorMax, limit, offset);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->listWeb3BrowseCollections: $e\n');
@@ -4319,7 +4483,19 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **String**|  | [optional] 
+ **category** | **String**|  | [optional] 
+ **q** | **String**|  | [optional] 
+ **sort** | **String**|  | [optional] 
+ **listed** | **bool**|  | [optional] 
+ **verified** | **bool**|  | [optional] 
+ **floorMin** | **String**| Floor range in the chosen chain's native coin, e.g. 0.5 (ETH); ignored without a chain. | [optional] 
+ **floorMax** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
+ **offset** | **num**|  | [optional] 
 
 ### Return type
 
@@ -4337,7 +4513,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWeb3BrowseTokens**
-> ListWeb3BrowseTokensResponse listWeb3BrowseTokens()
+> ListWeb3BrowseTokensResponse listWeb3BrowseTokens(chain, category, limit)
 
 Hot NFTs: what is for sale on Crossly first, then tokens from the hottest collections.
 
@@ -4352,9 +4528,12 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final chain = chain_example; // String | 
+final category = category_example; // String | 
+final limit = 8.14; // num | 
 
 try {
-    final result = api_instance.listWeb3BrowseTokens();
+    final result = api_instance.listWeb3BrowseTokens(chain, category, limit);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->listWeb3BrowseTokens: $e\n');
@@ -4362,7 +4541,12 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **String**|  | [optional] 
+ **category** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 
@@ -4380,7 +4564,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWeb3Bundles**
-> ListWeb3BundlesResponse listWeb3Bundles()
+> ListWeb3BundlesResponse listWeb3Bundles(chain, contract, limit)
 
 Open bundle listings (2–30 NFTs for one price), newest first, by chain or by a contract any item is from.
 
@@ -4395,9 +4579,12 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final chain = chain_example; // String | 
+final contract = contract_example; // String | 
+final limit = 8.14; // num | 
 
 try {
-    final result = api_instance.listWeb3Bundles();
+    final result = api_instance.listWeb3Bundles(chain, contract, limit);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->listWeb3Bundles: $e\n');
@@ -4405,7 +4592,12 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **String**|  | [optional] 
+ **contract** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 
@@ -4423,7 +4615,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWeb3CollectionHistory**
-> ListWeb3CollectionHistoryResponse listWeb3CollectionHistory(chain, contract)
+> ListWeb3CollectionHistoryResponse listWeb3CollectionHistory(chain, contract, days)
 
 Daily floor, sales, volume, holders and listed count for a collection, oldest first (up to 365 days).
 
@@ -4440,9 +4632,10 @@ import 'package:crossly/api.dart';
 final api_instance = Web3Api();
 final chain = chain_example; // String | 
 final contract = contract_example; // String | 
+final days = 8.14; // num | 
 
 try {
-    final result = api_instance.listWeb3CollectionHistory(chain, contract);
+    final result = api_instance.listWeb3CollectionHistory(chain, contract, days);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->listWeb3CollectionHistory: $e\n');
@@ -4455,6 +4648,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **chain** | **String**|  | 
  **contract** | **String**|  | 
+ **days** | **num**|  | [optional] 
 
 ### Return type
 
@@ -4472,7 +4666,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWeb3Collections**
-> ListWeb3CollectionsResponse listWeb3Collections()
+> ListWeb3CollectionsResponse listWeb3Collections(chain, limit)
 
 Collections ranked by 30-day Crossly volume, with floor and listed count.
 
@@ -4487,9 +4681,11 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final chain = chain_example; // String | 
+final limit = 8.14; // num | 
 
 try {
-    final result = api_instance.listWeb3Collections();
+    final result = api_instance.listWeb3Collections(chain, limit);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->listWeb3Collections: $e\n');
@@ -4497,7 +4693,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 
@@ -4734,7 +4934,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWeb3Listings**
-> ListWeb3ListingsResponse listWeb3Listings()
+> ListWeb3ListingsResponse listWeb3Listings(page, limit, chain, contract, sort)
 
 Open NFT listings in the Crossly book — the cheapest per token.
 
@@ -4749,9 +4949,14 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final page = 8.14; // num | 
+final limit = 8.14; // num | 
+final chain = chain_example; // String | 
+final contract = contract_example; // String | 
+final sort = sort_example; // String | 
 
 try {
-    final result = api_instance.listWeb3Listings();
+    final result = api_instance.listWeb3Listings(page, limit, chain, contract, sort);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->listWeb3Listings: $e\n');
@@ -4759,7 +4964,14 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **page** | **num**|  | [optional] 
+ **limit** | **num**|  | [optional] 
+ **chain** | **String**|  | [optional] 
+ **contract** | **String**|  | [optional] 
+ **sort** | **String**|  | [optional] 
 
 ### Return type
 
@@ -4959,7 +5171,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWeb3Rankings**
-> ListWeb3RankingsResponse listWeb3Rankings()
+> ListWeb3RankingsResponse listWeb3Rankings(window, chain, category, limit)
 
 Collections by sales volume over 24h, 7d or 30d, in one coin: the ETH chains together, or Polygon / Solana on their own.
 
@@ -4974,9 +5186,13 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final window = window_example; // String | 
+final chain = chain_example; // String | 
+final category = category_example; // String | 
+final limit = 8.14; // num | 
 
 try {
-    final result = api_instance.listWeb3Rankings();
+    final result = api_instance.listWeb3Rankings(window, chain, category, limit);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->listWeb3Rankings: $e\n');
@@ -4984,7 +5200,13 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **window** | **String**|  | [optional] 
+ **chain** | **String**|  | [optional] 
+ **category** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 
@@ -5045,7 +5267,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWeb3Sales**
-> ListWeb3SalesResponse listWeb3Sales()
+> ListWeb3SalesResponse listWeb3Sales(chain, category, limit, before)
 
 The latest NFT sales across the directory, from the chain (Seaport and Blur) and the Crossly book, newest first; page with `before`.
 
@@ -5060,9 +5282,13 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final chain = chain_example; // String | 
+final category = category_example; // String | 
+final limit = 8.14; // num | 
+final before = before_example; // String | 
 
 try {
-    final result = api_instance.listWeb3Sales();
+    final result = api_instance.listWeb3Sales(chain, category, limit, before);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->listWeb3Sales: $e\n');
@@ -5070,7 +5296,13 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **String**|  | [optional] 
+ **category** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
+ **before** | **String**|  | [optional] 
 
 ### Return type
 
@@ -5088,7 +5320,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWeb3Search**
-> ListWeb3SearchResponse listWeb3Search()
+> ListWeb3SearchResponse listWeb3Search(q)
 
 Find collections by contract address (every chain) or by name.
 
@@ -5103,9 +5335,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final q = q_example; // String | 
 
 try {
-    final result = api_instance.listWeb3Search();
+    final result = api_instance.listWeb3Search(q);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->listWeb3Search: $e\n');
@@ -5113,7 +5346,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **String**|  | 
 
 ### Return type
 
@@ -5131,7 +5367,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWeb3SearchTokens**
-> ListWeb3SearchTokensResponse listWeb3SearchTokens()
+> ListWeb3SearchTokensResponse listWeb3SearchTokens(q)
 
 Find tokens by collection name and number: 'pudgy 42', 'Bored Ape #1234'.
 
@@ -5146,9 +5382,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final q = q_example; // String | 
 
 try {
-    final result = api_instance.listWeb3SearchTokens();
+    final result = api_instance.listWeb3SearchTokens(q);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->listWeb3SearchTokens: $e\n');
@@ -5156,7 +5393,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **String**|  | 
 
 ### Return type
 
@@ -5204,6 +5444,49 @@ This endpoint does not need any parameter.
 ### Return type
 
 **ListWeb3StoreWalletBalancesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listWeb3StoreWalletMarketplaces**
+> ListWeb3StoreWalletMarketplacesResponse listWeb3StoreWalletMarketplaces()
+
+Each NFT marketplace's status for this store: Live only with a usable API key AND a verified store wallet of its network switched on for it. `keyMode` is `crossly` (Crossly's key, nothing to set up) or `own_key` (connect your own key).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = Web3Api();
+
+try {
+    final result = api_instance.listWeb3StoreWalletMarketplaces();
+    print(result);
+} catch (e) {
+    print('Exception when calling Web3Api->listWeb3StoreWalletMarketplaces: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListWeb3StoreWalletMarketplacesResponse**
 
 ### Authorization
 
@@ -5346,7 +5629,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWeb3HolderPerk**
-> UpdateWeb3HolderPerkResponse updateWeb3HolderPerk()
+> UpdateWeb3HolderPerkResponse updateWeb3HolderPerk(updateWeb3HolderPerkRequest)
 
 DEPRECATED: use /api/v1/discounts/holders. Set the percent off (100–5000 bps) holders of a collection get in your store (the key’s store, else the default); one per collection.
 
@@ -5361,9 +5644,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = Web3Api();
+final updateWeb3HolderPerkRequest = UpdateWeb3HolderPerkRequest(); // UpdateWeb3HolderPerkRequest | 
 
 try {
-    final result = api_instance.updateWeb3HolderPerk();
+    final result = api_instance.updateWeb3HolderPerk(updateWeb3HolderPerkRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->updateWeb3HolderPerk: $e\n');
@@ -5371,7 +5655,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWeb3HolderPerkRequest** | **UpdateWeb3HolderPerkRequest**|  | 
 
 ### Return type
 
@@ -5383,7 +5670,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -5530,7 +5817,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWeb3MarketplaceKey**
-> ListWeb3MarketplaceKeysItem updateWeb3MarketplaceKey(marketplace)
+> ListWeb3MarketplaceKeysItem updateWeb3MarketplaceKey(marketplace, updateWeb3MarketplaceKeyRequest)
 
 Save your own API key for a marketplace (checked against the marketplace first where it can be); stored encrypted.
 
@@ -5546,9 +5833,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = Web3Api();
 final marketplace = marketplace_example; // String | 
+final updateWeb3MarketplaceKeyRequest = UpdateWeb3MarketplaceKeyRequest(); // UpdateWeb3MarketplaceKeyRequest | 
 
 try {
-    final result = api_instance.updateWeb3MarketplaceKey(marketplace);
+    final result = api_instance.updateWeb3MarketplaceKey(marketplace, updateWeb3MarketplaceKeyRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->updateWeb3MarketplaceKey: $e\n');
@@ -5560,6 +5848,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **marketplace** | **String**|  | 
+ **updateWeb3MarketplaceKeyRequest** | **UpdateWeb3MarketplaceKeyRequest**|  | 
 
 ### Return type
 
@@ -5571,13 +5860,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWeb3StoreWallet**
-> UpdateWeb3StoreWalletResponse updateWeb3StoreWallet(walletId)
+> UpdateWeb3StoreWalletResponse updateWeb3StoreWallet(walletId, updateWeb3StoreWalletRequest)
 
 Turn on or off whether syncing this store wallet adds new NFTs to the store’s inventory (X-Storefront-Id).
 
@@ -5593,9 +5882,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = Web3Api();
 final walletId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final updateWeb3StoreWalletRequest = UpdateWeb3StoreWalletRequest(); // UpdateWeb3StoreWalletRequest | 
 
 try {
-    final result = api_instance.updateWeb3StoreWallet(walletId);
+    final result = api_instance.updateWeb3StoreWallet(walletId, updateWeb3StoreWalletRequest);
     print(result);
 } catch (e) {
     print('Exception when calling Web3Api->updateWeb3StoreWallet: $e\n');
@@ -5607,6 +5897,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **walletId** | **String**|  | 
+ **updateWeb3StoreWalletRequest** | **UpdateWeb3StoreWalletRequest**|  | 
 
 ### Return type
 
@@ -5618,7 +5909,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -5666,6 +5957,57 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateWeb3StoreWalletMarketplace**
+> UpdateWeb3StoreWalletResponse updateWeb3StoreWalletMarketplace(walletId, marketplace, enabledRequest)
+
+Switch one NFT marketplace (opensea, rarible on EVM; magic_eden, tensor on Solana) on or off for a store wallet: `{ enabled }`.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = Web3Api();
+final walletId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final marketplace = marketplace_example; // String | 
+final enabledRequest = EnabledRequest(); // EnabledRequest | 
+
+try {
+    final result = api_instance.updateWeb3StoreWalletMarketplace(walletId, marketplace, enabledRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling Web3Api->updateWeb3StoreWalletMarketplace: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **walletId** | **String**|  | 
+ **marketplace** | **String**|  | 
+ **enabledRequest** | **EnabledRequest**|  | 
+
+### Return type
+
+**UpdateWeb3StoreWalletResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

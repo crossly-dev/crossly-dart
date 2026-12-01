@@ -191,18 +191,18 @@ class ListWorldExperienceRewardTopupsItemStatusEnum {
 
   String toJson() => value;
 
+  static const expired = ListWorldExperienceRewardTopupsItemStatusEnum._(r'expired');
   static const cancelled = ListWorldExperienceRewardTopupsItemStatusEnum._(r'cancelled');
   static const open = ListWorldExperienceRewardTopupsItemStatusEnum._(r'open');
-  static const expired = ListWorldExperienceRewardTopupsItemStatusEnum._(r'expired');
   static const paid = ListWorldExperienceRewardTopupsItemStatusEnum._(r'paid');
   static const refused = ListWorldExperienceRewardTopupsItemStatusEnum._(r'refused');
   static const paying = ListWorldExperienceRewardTopupsItemStatusEnum._(r'paying');
 
   /// List of all possible values in this [enum][ListWorldExperienceRewardTopupsItemStatusEnum].
   static const values = <ListWorldExperienceRewardTopupsItemStatusEnum>[
+    expired,
     cancelled,
     open,
-    expired,
     paid,
     refused,
     paying,
@@ -237,9 +237,9 @@ class ListWorldExperienceRewardTopupsItemStatusEnumTypeTransformer {
   ListWorldExperienceRewardTopupsItemStatusEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'expired': return ListWorldExperienceRewardTopupsItemStatusEnum.expired;
         case r'cancelled': return ListWorldExperienceRewardTopupsItemStatusEnum.cancelled;
         case r'open': return ListWorldExperienceRewardTopupsItemStatusEnum.open;
-        case r'expired': return ListWorldExperienceRewardTopupsItemStatusEnum.expired;
         case r'paid': return ListWorldExperienceRewardTopupsItemStatusEnum.paid;
         case r'refused': return ListWorldExperienceRewardTopupsItemStatusEnum.refused;
         case r'paying': return ListWorldExperienceRewardTopupsItemStatusEnum.paying;

@@ -279,13 +279,13 @@ class GetVaultMarketShareMeResponseAutoInvestEveryEnum {
 
   String toJson() => value;
 
-  static const monthly = GetVaultMarketShareMeResponseAutoInvestEveryEnum._(r'monthly');
   static const weekly = GetVaultMarketShareMeResponseAutoInvestEveryEnum._(r'weekly');
+  static const monthly = GetVaultMarketShareMeResponseAutoInvestEveryEnum._(r'monthly');
 
   /// List of all possible values in this [enum][GetVaultMarketShareMeResponseAutoInvestEveryEnum].
   static const values = <GetVaultMarketShareMeResponseAutoInvestEveryEnum>[
-    monthly,
     weekly,
+    monthly,
   ];
 
   static GetVaultMarketShareMeResponseAutoInvestEveryEnum fromJson(dynamic value) =>
@@ -317,8 +317,8 @@ class GetVaultMarketShareMeResponseAutoInvestEveryEnumTypeTransformer {
   GetVaultMarketShareMeResponseAutoInvestEveryEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'monthly': return GetVaultMarketShareMeResponseAutoInvestEveryEnum.monthly;
         case r'weekly': return GetVaultMarketShareMeResponseAutoInvestEveryEnum.weekly;
+        case r'monthly': return GetVaultMarketShareMeResponseAutoInvestEveryEnum.monthly;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

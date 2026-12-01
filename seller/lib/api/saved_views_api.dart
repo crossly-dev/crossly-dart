@@ -16,22 +16,31 @@ class SavedViewsApi {
 
   final ApiClient apiClient;
 
-  /// Create a saved view preset.
+  /// Create a saved view in the store (private or shared, optionally pinned).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createSavedViewWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateSavedViewRequest] createSavedViewRequest (required):
+  Future<Response> createSavedViewWithHttpInfo(CreateSavedViewRequest createSavedViewRequest,) async {
+    // Verify required params are set.
+    if (createSavedViewRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSavedViewRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/saved-views';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createSavedViewRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -46,9 +55,13 @@ class SavedViewsApi {
     );
   }
 
-  /// Create a saved view preset.
-  Future<ListSavedViewsItem> createSavedView() async {
-    final response = await createSavedViewWithHttpInfo();
+  /// Create a saved view in the store (private or shared, optionally pinned).
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateSavedViewRequest] createSavedViewRequest (required):
+  Future<ListSavedViewsItem> createSavedView(CreateSavedViewRequest createSavedViewRequest,) async {
+    final response = await createSavedViewWithHttpInfo(createSavedViewRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -62,7 +75,7 @@ class SavedViewsApi {
     return Future<ListSavedViewsItem>.value();
   }
 
-  /// Delete a saved view preset.
+  /// Delete a saved view.
   ///
   /// Note: This method returns the HTTP [Response].
   ///
@@ -102,7 +115,7 @@ class SavedViewsApi {
     );
   }
 
-  /// Delete a saved view preset.
+  /// Delete a saved view.
   ///
   /// Parameters:
   ///
@@ -122,7 +135,7 @@ class SavedViewsApi {
     return Future<OkResponse>.value();
   }
 
-  /// List the seller's saved view presets.
+  /// List the seller's saved views in the store (private ones of the caller + the store's shared ones).
   ///
   /// Note: This method returns the HTTP [Response].
   ///
@@ -162,7 +175,7 @@ class SavedViewsApi {
     );
   }
 
-  /// List the seller's saved view presets.
+  /// List the seller's saved views in the store (private ones of the caller + the store's shared ones).
   ///
   /// Parameters:
   ///
@@ -182,17 +195,22 @@ class SavedViewsApi {
     return Future<ListSavedViewsResponse>.value();
   }
 
-  /// Update a saved view preset.
+  /// Update a saved view, or set it as your default.
   ///
   /// Note: This method returns the HTTP [Response].
   ///
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateSavedViewWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateSavedViewRequest] updateSavedViewRequest (required):
+  Future<Response> updateSavedViewWithHttpInfo(String id, UpdateSavedViewRequest updateSavedViewRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (updateSavedViewRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateSavedViewRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -200,14 +218,14 @@ class SavedViewsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateSavedViewRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -222,13 +240,15 @@ class SavedViewsApi {
     );
   }
 
-  /// Update a saved view preset.
+  /// Update a saved view, or set it as your default.
   ///
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListSavedViewsItem> updateSavedView(String id,) async {
-    final response = await updateSavedViewWithHttpInfo(id,);
+  ///
+  /// * [UpdateSavedViewRequest] updateSavedViewRequest (required):
+  Future<ListSavedViewsItem> updateSavedView(String id, UpdateSavedViewRequest updateSavedViewRequest,) async {
+    final response = await updateSavedViewWithHttpInfo(id, updateSavedViewRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

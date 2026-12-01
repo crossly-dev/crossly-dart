@@ -25,7 +25,7 @@ class GetEventPolicyResponseData {
 
   List<GetEventPolicyResponseDataPlatforms> platforms;
 
-  List<IdName> apps;
+  List<ListIntegrationQuickbookTaxCodesItem> apps;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetEventPolicyResponseData &&
@@ -64,7 +64,7 @@ class GetEventPolicyResponseData {
         matrix: GetEventPolicyResponseDataMatrix.listFromJson(json[r'matrix']),
         rules: GetEventPolicyResponseDataRules.listFromJson(json[r'rules']),
         platforms: GetEventPolicyResponseDataPlatforms.listFromJson(json[r'platforms']),
-        apps: IdName.listFromJson(json[r'apps']),
+        apps: ListIntegrationQuickbookTaxCodesItem.listFromJson(json[r'apps']),
       );
     }
     return null;

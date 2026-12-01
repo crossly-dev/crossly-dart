@@ -13,20 +13,18 @@ part of openapi.api;
 class GetVaultMarketFeeQuoteResponse {
   /// Returns a new [GetVaultMarketFeeQuoteResponse] instance.
   GetVaultMarketFeeQuoteResponse({
-    @required this.paidOnTop,
-    @required this.programs,
+    @required this.bookKey,
     @required this.side,
     @required this.priceCents,
     @required this.quantity,
     @required this.maker,
     @required this.taker,
     @required this.floorBps,
-    @required this.bookKey,
+    @required this.paidOnTop,
+    @required this.programs,
   });
 
-  bool paidOnTop;
-
-  GetVaultMarketFeeQuoteResponsePrograms programs;
+  String bookKey;
 
   GetVaultMarketFeeQuoteResponseSideEnum side;
 
@@ -40,47 +38,50 @@ class GetVaultMarketFeeQuoteResponse {
 
   num floorBps;
 
-  String bookKey;
+  /// True for a buyer: the fee is added to the price. A seller's comes out of the proceeds.
+  bool paidOnTop;
+
+  GetVaultMarketFeeQuoteResponsePrograms programs;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketFeeQuoteResponse &&
-     other.paidOnTop == paidOnTop &&
-     other.programs == programs &&
+     other.bookKey == bookKey &&
      other.side == side &&
      other.priceCents == priceCents &&
      other.quantity == quantity &&
      other.maker == maker &&
      other.taker == taker &&
      other.floorBps == floorBps &&
-     other.bookKey == bookKey;
+     other.paidOnTop == paidOnTop &&
+     other.programs == programs;
 
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
-    (paidOnTop == null ? 0 : paidOnTop.hashCode) +
-    (programs == null ? 0 : programs.hashCode) +
+    (bookKey == null ? 0 : bookKey.hashCode) +
     (side == null ? 0 : side.hashCode) +
     (priceCents == null ? 0 : priceCents.hashCode) +
     (quantity == null ? 0 : quantity.hashCode) +
     (maker == null ? 0 : maker.hashCode) +
     (taker == null ? 0 : taker.hashCode) +
     (floorBps == null ? 0 : floorBps.hashCode) +
-    (bookKey == null ? 0 : bookKey.hashCode);
+    (paidOnTop == null ? 0 : paidOnTop.hashCode) +
+    (programs == null ? 0 : programs.hashCode);
 
   @override
-  String toString() => 'GetVaultMarketFeeQuoteResponse[paidOnTop=$paidOnTop, programs=$programs, side=$side, priceCents=$priceCents, quantity=$quantity, maker=$maker, taker=$taker, floorBps=$floorBps, bookKey=$bookKey]';
+  String toString() => 'GetVaultMarketFeeQuoteResponse[bookKey=$bookKey, side=$side, priceCents=$priceCents, quantity=$quantity, maker=$maker, taker=$taker, floorBps=$floorBps, paidOnTop=$paidOnTop, programs=$programs]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'paidOnTop'] = paidOnTop;
-      json[r'programs'] = programs;
+      json[r'bookKey'] = bookKey;
       json[r'side'] = side;
       json[r'priceCents'] = priceCents;
       json[r'quantity'] = quantity;
       json[r'maker'] = maker;
       json[r'taker'] = taker;
       json[r'floorBps'] = floorBps;
-      json[r'bookKey'] = bookKey;
+      json[r'paidOnTop'] = paidOnTop;
+      json[r'programs'] = programs;
     return json;
   }
 
@@ -91,8 +92,7 @@ class GetVaultMarketFeeQuoteResponse {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return GetVaultMarketFeeQuoteResponse(
-        paidOnTop: mapValueOfType<bool>(json, r'paidOnTop'),
-        programs: GetVaultMarketFeeQuoteResponsePrograms.fromJson(json[r'programs']),
+        bookKey: mapValueOfType<String>(json, r'bookKey'),
         side: GetVaultMarketFeeQuoteResponseSideEnum.fromJson(json[r'side']),
         priceCents: json[r'priceCents'] == null
           ? null
@@ -105,7 +105,8 @@ class GetVaultMarketFeeQuoteResponse {
         floorBps: json[r'floorBps'] == null
           ? null
           : num.parse(json[r'floorBps'].toString()),
-        bookKey: mapValueOfType<String>(json, r'bookKey'),
+        paidOnTop: mapValueOfType<bool>(json, r'paidOnTop'),
+        programs: GetVaultMarketFeeQuoteResponsePrograms.fromJson(json[r'programs']),
       );
     }
     return null;

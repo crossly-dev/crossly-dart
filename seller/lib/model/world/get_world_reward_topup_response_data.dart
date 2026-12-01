@@ -207,18 +207,18 @@ class GetWorldRewardTopupResponseDataStatusEnum {
 
   String toJson() => value;
 
+  static const expired = GetWorldRewardTopupResponseDataStatusEnum._(r'expired');
   static const cancelled = GetWorldRewardTopupResponseDataStatusEnum._(r'cancelled');
   static const open = GetWorldRewardTopupResponseDataStatusEnum._(r'open');
-  static const expired = GetWorldRewardTopupResponseDataStatusEnum._(r'expired');
   static const paid = GetWorldRewardTopupResponseDataStatusEnum._(r'paid');
   static const refused = GetWorldRewardTopupResponseDataStatusEnum._(r'refused');
   static const paying = GetWorldRewardTopupResponseDataStatusEnum._(r'paying');
 
   /// List of all possible values in this [enum][GetWorldRewardTopupResponseDataStatusEnum].
   static const values = <GetWorldRewardTopupResponseDataStatusEnum>[
+    expired,
     cancelled,
     open,
-    expired,
     paid,
     refused,
     paying,
@@ -253,9 +253,9 @@ class GetWorldRewardTopupResponseDataStatusEnumTypeTransformer {
   GetWorldRewardTopupResponseDataStatusEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'expired': return GetWorldRewardTopupResponseDataStatusEnum.expired;
         case r'cancelled': return GetWorldRewardTopupResponseDataStatusEnum.cancelled;
         case r'open': return GetWorldRewardTopupResponseDataStatusEnum.open;
-        case r'expired': return GetWorldRewardTopupResponseDataStatusEnum.expired;
         case r'paid': return GetWorldRewardTopupResponseDataStatusEnum.paid;
         case r'refused': return GetWorldRewardTopupResponseDataStatusEnum.refused;
         case r'paying': return GetWorldRewardTopupResponseDataStatusEnum.paying;

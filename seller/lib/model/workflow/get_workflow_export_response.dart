@@ -13,6 +13,7 @@ part of openapi.api;
 class GetWorkflowExportResponse {
   /// Returns a new [GetWorkflowExportResponse] instance.
   GetWorkflowExportResponse({
+    @required this.dollarSchema,
     @required this.format,
     @required this.exportVersion,
     @required this.exportedAt,
@@ -23,6 +24,9 @@ class GetWorkflowExportResponse {
     @required this.graph,
     this.stripped = const [],
   });
+
+  /// The published JSON Schema (workflow-v1.json), so an editor validates a downloaded file. Ignored on import.
+  String dollarSchema;
 
   String format;
 
@@ -45,6 +49,7 @@ class GetWorkflowExportResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorkflowExportResponse &&
+     other.dollarSchema == dollarSchema &&
      other.format == format &&
      other.exportVersion == exportVersion &&
      other.exportedAt == exportedAt &&
@@ -58,6 +63,7 @@ class GetWorkflowExportResponse {
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
+    (dollarSchema == null ? 0 : dollarSchema.hashCode) +
     (format == null ? 0 : format.hashCode) +
     (exportVersion == null ? 0 : exportVersion.hashCode) +
     (exportedAt == null ? 0 : exportedAt.hashCode) +
@@ -69,10 +75,11 @@ class GetWorkflowExportResponse {
     (stripped == null ? 0 : stripped.hashCode);
 
   @override
-  String toString() => 'GetWorkflowExportResponse[format=$format, exportVersion=$exportVersion, exportedAt=$exportedAt, name=$name, description=$description, tags=$tags, templateId=$templateId, graph=$graph, stripped=$stripped]';
+  String toString() => 'GetWorkflowExportResponse[dollarSchema=$dollarSchema, format=$format, exportVersion=$exportVersion, exportedAt=$exportedAt, name=$name, description=$description, tags=$tags, templateId=$templateId, graph=$graph, stripped=$stripped]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
+      json[r'$schema'] = dollarSchema;
       json[r'format'] = format;
       json[r'exportVersion'] = exportVersion;
       json[r'exportedAt'] = exportedAt;
@@ -96,6 +103,7 @@ class GetWorkflowExportResponse {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return GetWorkflowExportResponse(
+        dollarSchema: mapValueOfType<String>(json, r'$schema'),
         format: mapValueOfType<String>(json, r'format'),
         exportVersion: json[r'exportVersion'] == null
           ? null

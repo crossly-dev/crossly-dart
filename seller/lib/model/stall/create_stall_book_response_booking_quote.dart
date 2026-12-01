@@ -231,14 +231,14 @@ class CreateStallBookResponseBookingQuoteModeEnum {
 
   String toJson() => value;
 
-  static const both = CreateStallBookResponseBookingQuoteModeEnum._(r'both');
   static const share = CreateStallBookResponseBookingQuoteModeEnum._(r'share');
+  static const both = CreateStallBookResponseBookingQuoteModeEnum._(r'both');
   static const rent = CreateStallBookResponseBookingQuoteModeEnum._(r'rent');
 
   /// List of all possible values in this [enum][CreateStallBookResponseBookingQuoteModeEnum].
   static const values = <CreateStallBookResponseBookingQuoteModeEnum>[
-    both,
     share,
+    both,
     rent,
   ];
 
@@ -271,8 +271,8 @@ class CreateStallBookResponseBookingQuoteModeEnumTypeTransformer {
   CreateStallBookResponseBookingQuoteModeEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'both': return CreateStallBookResponseBookingQuoteModeEnum.both;
         case r'share': return CreateStallBookResponseBookingQuoteModeEnum.share;
+        case r'both': return CreateStallBookResponseBookingQuoteModeEnum.both;
         case r'rent': return CreateStallBookResponseBookingQuoteModeEnum.rent;
         default:
           if (allowNull == false) {

@@ -14,9 +14,9 @@ class GetWorkflowRunResponseDataNodeRuns {
   /// Returns a new [GetWorkflowRunResponseDataNodeRuns] instance.
   GetWorkflowRunResponseDataNodeRuns({
     @required this.status,
+    this.error,
     @required this.startedAt,
     this.finishedAt,
-    this.error,
     @required this.nodeId,
     @required this.attempt,
     this.truncated,
@@ -30,11 +30,11 @@ class GetWorkflowRunResponseDataNodeRuns {
 
   GetWorkflowRunResponseDataNodeRunsStatusEnum status;
 
+  GetWorkflowRunNodeItemError error;
+
   String startedAt;
 
   String finishedAt;
-
-  GetWorkflowRunNodeItemError error;
 
   String nodeId;
 
@@ -57,9 +57,9 @@ class GetWorkflowRunResponseDataNodeRuns {
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorkflowRunResponseDataNodeRuns &&
      other.status == status &&
+     other.error == error &&
      other.startedAt == startedAt &&
      other.finishedAt == finishedAt &&
-     other.error == error &&
      other.nodeId == nodeId &&
      other.attempt == attempt &&
      other.truncated == truncated &&
@@ -74,9 +74,9 @@ class GetWorkflowRunResponseDataNodeRuns {
   int get hashCode =>
   // ignore: unnecessary_parenthesis
     (status == null ? 0 : status.hashCode) +
+    (error == null ? 0 : error.hashCode) +
     (startedAt == null ? 0 : startedAt.hashCode) +
     (finishedAt == null ? 0 : finishedAt.hashCode) +
-    (error == null ? 0 : error.hashCode) +
     (nodeId == null ? 0 : nodeId.hashCode) +
     (attempt == null ? 0 : attempt.hashCode) +
     (truncated == null ? 0 : truncated.hashCode) +
@@ -88,17 +88,17 @@ class GetWorkflowRunResponseDataNodeRuns {
     (durationMs == null ? 0 : durationMs.hashCode);
 
   @override
-  String toString() => 'GetWorkflowRunResponseDataNodeRuns[status=$status, startedAt=$startedAt, finishedAt=$finishedAt, error=$error, nodeId=$nodeId, attempt=$attempt, truncated=$truncated, id=$id, seq=$seq, nodeType=$nodeType, inputCount=$inputCount, outputCounts=$outputCounts, durationMs=$durationMs]';
+  String toString() => 'GetWorkflowRunResponseDataNodeRuns[status=$status, error=$error, startedAt=$startedAt, finishedAt=$finishedAt, nodeId=$nodeId, attempt=$attempt, truncated=$truncated, id=$id, seq=$seq, nodeType=$nodeType, inputCount=$inputCount, outputCounts=$outputCounts, durationMs=$durationMs]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'status'] = status;
+    if (error != null) {
+      json[r'error'] = error;
+    }
       json[r'startedAt'] = startedAt;
     if (finishedAt != null) {
       json[r'finishedAt'] = finishedAt;
-    }
-    if (error != null) {
-      json[r'error'] = error;
     }
       json[r'nodeId'] = nodeId;
       json[r'attempt'] = attempt;
@@ -124,9 +124,9 @@ class GetWorkflowRunResponseDataNodeRuns {
       final json = value.cast<String, dynamic>();
       return GetWorkflowRunResponseDataNodeRuns(
         status: GetWorkflowRunResponseDataNodeRunsStatusEnum.fromJson(json[r'status']),
+        error: GetWorkflowRunNodeItemError.fromJson(json[r'error']),
         startedAt: mapValueOfType<String>(json, r'startedAt'),
         finishedAt: mapValueOfType<String>(json, r'finishedAt'),
-        error: GetWorkflowRunNodeItemError.fromJson(json[r'error']),
         nodeId: mapValueOfType<String>(json, r'nodeId'),
         attempt: json[r'attempt'] == null
           ? null
@@ -197,21 +197,21 @@ class GetWorkflowRunResponseDataNodeRunsStatusEnum {
 
   static const skipped = GetWorkflowRunResponseDataNodeRunsStatusEnum._(r'skipped');
   static const failed = GetWorkflowRunResponseDataNodeRunsStatusEnum._(r'failed');
+  static const pinned = GetWorkflowRunResponseDataNodeRunsStatusEnum._(r'pinned');
   static const running = GetWorkflowRunResponseDataNodeRunsStatusEnum._(r'running');
   static const waiting = GetWorkflowRunResponseDataNodeRunsStatusEnum._(r'waiting');
   static const succeeded = GetWorkflowRunResponseDataNodeRunsStatusEnum._(r'succeeded');
   static const dry = GetWorkflowRunResponseDataNodeRunsStatusEnum._(r'dry');
-  static const pinned = GetWorkflowRunResponseDataNodeRunsStatusEnum._(r'pinned');
 
   /// List of all possible values in this [enum][GetWorkflowRunResponseDataNodeRunsStatusEnum].
   static const values = <GetWorkflowRunResponseDataNodeRunsStatusEnum>[
     skipped,
     failed,
+    pinned,
     running,
     waiting,
     succeeded,
     dry,
-    pinned,
   ];
 
   static GetWorkflowRunResponseDataNodeRunsStatusEnum fromJson(dynamic value) =>
@@ -245,11 +245,11 @@ class GetWorkflowRunResponseDataNodeRunsStatusEnumTypeTransformer {
       switch (data.toString()) {
         case r'skipped': return GetWorkflowRunResponseDataNodeRunsStatusEnum.skipped;
         case r'failed': return GetWorkflowRunResponseDataNodeRunsStatusEnum.failed;
+        case r'pinned': return GetWorkflowRunResponseDataNodeRunsStatusEnum.pinned;
         case r'running': return GetWorkflowRunResponseDataNodeRunsStatusEnum.running;
         case r'waiting': return GetWorkflowRunResponseDataNodeRunsStatusEnum.waiting;
         case r'succeeded': return GetWorkflowRunResponseDataNodeRunsStatusEnum.succeeded;
         case r'dry': return GetWorkflowRunResponseDataNodeRunsStatusEnum.dry;
-        case r'pinned': return GetWorkflowRunResponseDataNodeRunsStatusEnum.pinned;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

@@ -18,12 +18,15 @@ class GetBookResponseDataCogsDetail {
     this.endingInventoryCents,
     this.derivedCogsCents,
     @required this.soldCogsCents,
+    this.writeOffCents,
+    this.writeOffs,
     @required this.soldWithoutCost,
     @required this.snapshotCoverage,
   });
 
   num beginningInventoryCents;
 
+  /// Line 36: items that entered inventory in the window at their cost, plus Inventory purchases expenses.
   num purchasesCents;
 
   num endingInventoryCents;
@@ -31,6 +34,12 @@ class GetBookResponseDataCogsDetail {
   num derivedCogsCents;
 
   num soldCogsCents;
+
+  /// Lost / written-off stock at its cost (the \"Inventory written off\" line 4 cost); 0 with none.
+  num writeOffCents;
+
+  /// How many write-off adjustments make it up.
+  num writeOffs;
 
   num soldWithoutCost;
 
@@ -43,6 +52,8 @@ class GetBookResponseDataCogsDetail {
      other.endingInventoryCents == endingInventoryCents &&
      other.derivedCogsCents == derivedCogsCents &&
      other.soldCogsCents == soldCogsCents &&
+     other.writeOffCents == writeOffCents &&
+     other.writeOffs == writeOffs &&
      other.soldWithoutCost == soldWithoutCost &&
      other.snapshotCoverage == snapshotCoverage;
 
@@ -54,11 +65,13 @@ class GetBookResponseDataCogsDetail {
     (endingInventoryCents == null ? 0 : endingInventoryCents.hashCode) +
     (derivedCogsCents == null ? 0 : derivedCogsCents.hashCode) +
     (soldCogsCents == null ? 0 : soldCogsCents.hashCode) +
+    (writeOffCents == null ? 0 : writeOffCents.hashCode) +
+    (writeOffs == null ? 0 : writeOffs.hashCode) +
     (soldWithoutCost == null ? 0 : soldWithoutCost.hashCode) +
     (snapshotCoverage == null ? 0 : snapshotCoverage.hashCode);
 
   @override
-  String toString() => 'GetBookResponseDataCogsDetail[beginningInventoryCents=$beginningInventoryCents, purchasesCents=$purchasesCents, endingInventoryCents=$endingInventoryCents, derivedCogsCents=$derivedCogsCents, soldCogsCents=$soldCogsCents, soldWithoutCost=$soldWithoutCost, snapshotCoverage=$snapshotCoverage]';
+  String toString() => 'GetBookResponseDataCogsDetail[beginningInventoryCents=$beginningInventoryCents, purchasesCents=$purchasesCents, endingInventoryCents=$endingInventoryCents, derivedCogsCents=$derivedCogsCents, soldCogsCents=$soldCogsCents, writeOffCents=$writeOffCents, writeOffs=$writeOffs, soldWithoutCost=$soldWithoutCost, snapshotCoverage=$snapshotCoverage]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -73,6 +86,12 @@ class GetBookResponseDataCogsDetail {
       json[r'derivedCogsCents'] = derivedCogsCents;
     }
       json[r'soldCogsCents'] = soldCogsCents;
+    if (writeOffCents != null) {
+      json[r'writeOffCents'] = writeOffCents;
+    }
+    if (writeOffs != null) {
+      json[r'writeOffs'] = writeOffs;
+    }
       json[r'soldWithoutCost'] = soldWithoutCost;
       json[r'snapshotCoverage'] = snapshotCoverage;
     return json;
@@ -100,6 +119,12 @@ class GetBookResponseDataCogsDetail {
         soldCogsCents: json[r'soldCogsCents'] == null
           ? null
           : num.parse(json[r'soldCogsCents'].toString()),
+        writeOffCents: json[r'writeOffCents'] == null
+          ? null
+          : num.parse(json[r'writeOffCents'].toString()),
+        writeOffs: json[r'writeOffs'] == null
+          ? null
+          : num.parse(json[r'writeOffs'].toString()),
         soldWithoutCost: json[r'soldWithoutCost'] == null
           ? null
           : num.parse(json[r'soldWithoutCost'].toString()),

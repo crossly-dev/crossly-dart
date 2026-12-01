@@ -33,13 +33,14 @@ class ListMeTemplatesItem {
     this.sizeSystem,
     this.color,
     this.tags,
+    @required this.sortOrder,
     this.weightOz,
     this.title,
-    @required this.sortOrder,
     @required this.scope,
     this.descriptionVariants,
     this.titleVariants,
     this.defaultForCategory,
+    @required this.defaultForAll,
     this.shareToken,
   });
 
@@ -83,11 +84,11 @@ class ListMeTemplatesItem {
 
   List<String> tags;
 
+  num sortOrder;
+
   num weightOz;
 
   String title;
-
-  num sortOrder;
 
   String scope;
 
@@ -96,6 +97,8 @@ class ListMeTemplatesItem {
   List<String> titleVariants;
 
   String defaultForCategory;
+
+  bool defaultForAll;
 
   String shareToken;
 
@@ -121,13 +124,14 @@ class ListMeTemplatesItem {
      other.sizeSystem == sizeSystem &&
      other.color == color &&
      other.tags == tags &&
+     other.sortOrder == sortOrder &&
      other.weightOz == weightOz &&
      other.title == title &&
-     other.sortOrder == sortOrder &&
      other.scope == scope &&
      other.descriptionVariants == descriptionVariants &&
      other.titleVariants == titleVariants &&
      other.defaultForCategory == defaultForCategory &&
+     other.defaultForAll == defaultForAll &&
      other.shareToken == shareToken;
 
   @override
@@ -153,17 +157,18 @@ class ListMeTemplatesItem {
     (sizeSystem == null ? 0 : sizeSystem.hashCode) +
     (color == null ? 0 : color.hashCode) +
     (tags == null ? 0 : tags.hashCode) +
+    (sortOrder == null ? 0 : sortOrder.hashCode) +
     (weightOz == null ? 0 : weightOz.hashCode) +
     (title == null ? 0 : title.hashCode) +
-    (sortOrder == null ? 0 : sortOrder.hashCode) +
     (scope == null ? 0 : scope.hashCode) +
     (descriptionVariants == null ? 0 : descriptionVariants.hashCode) +
     (titleVariants == null ? 0 : titleVariants.hashCode) +
     (defaultForCategory == null ? 0 : defaultForCategory.hashCode) +
+    (defaultForAll == null ? 0 : defaultForAll.hashCode) +
     (shareToken == null ? 0 : shareToken.hashCode);
 
   @override
-  String toString() => 'ListMeTemplatesItem[id=$id, brand=$brand, name=$name, createdAt=$createdAt, updatedAt=$updatedAt, userId=$userId, description=$description, notes=$notes, isDefault=$isDefault, condition=$condition, size=$size, material=$material, style=$style, pattern=$pattern, department=$department, gender=$gender, itemType=$itemType, sizeSystem=$sizeSystem, color=$color, tags=$tags, weightOz=$weightOz, title=$title, sortOrder=$sortOrder, scope=$scope, descriptionVariants=$descriptionVariants, titleVariants=$titleVariants, defaultForCategory=$defaultForCategory, shareToken=$shareToken]';
+  String toString() => 'ListMeTemplatesItem[id=$id, brand=$brand, name=$name, createdAt=$createdAt, updatedAt=$updatedAt, userId=$userId, description=$description, notes=$notes, isDefault=$isDefault, condition=$condition, size=$size, material=$material, style=$style, pattern=$pattern, department=$department, gender=$gender, itemType=$itemType, sizeSystem=$sizeSystem, color=$color, tags=$tags, sortOrder=$sortOrder, weightOz=$weightOz, title=$title, scope=$scope, descriptionVariants=$descriptionVariants, titleVariants=$titleVariants, defaultForCategory=$defaultForCategory, defaultForAll=$defaultForAll, shareToken=$shareToken]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -215,13 +220,13 @@ class ListMeTemplatesItem {
     if (tags != null) {
       json[r'tags'] = tags;
     }
+      json[r'sortOrder'] = sortOrder;
     if (weightOz != null) {
       json[r'weightOz'] = weightOz;
     }
     if (title != null) {
       json[r'title'] = title;
     }
-      json[r'sortOrder'] = sortOrder;
       json[r'scope'] = scope;
     if (descriptionVariants != null) {
       json[r'descriptionVariants'] = descriptionVariants;
@@ -232,6 +237,7 @@ class ListMeTemplatesItem {
     if (defaultForCategory != null) {
       json[r'defaultForCategory'] = defaultForCategory;
     }
+      json[r'defaultForAll'] = defaultForAll;
     if (shareToken != null) {
       json[r'shareToken'] = shareToken;
     }
@@ -267,13 +273,13 @@ class ListMeTemplatesItem {
         tags: json[r'tags'] is List
           ? (json[r'tags'] as List).cast<String>()
           : null,
+        sortOrder: json[r'sortOrder'] == null
+          ? null
+          : num.parse(json[r'sortOrder'].toString()),
         weightOz: json[r'weightOz'] == null
           ? null
           : num.parse(json[r'weightOz'].toString()),
         title: mapValueOfType<String>(json, r'title'),
-        sortOrder: json[r'sortOrder'] == null
-          ? null
-          : num.parse(json[r'sortOrder'].toString()),
         scope: mapValueOfType<String>(json, r'scope'),
         descriptionVariants: json[r'descriptionVariants'] is List
           ? (json[r'descriptionVariants'] as List).cast<String>()
@@ -282,6 +288,7 @@ class ListMeTemplatesItem {
           ? (json[r'titleVariants'] as List).cast<String>()
           : null,
         defaultForCategory: mapValueOfType<String>(json, r'defaultForCategory'),
+        defaultForAll: mapValueOfType<bool>(json, r'defaultForAll'),
         shareToken: mapValueOfType<String>(json, r'shareToken'),
       );
     }

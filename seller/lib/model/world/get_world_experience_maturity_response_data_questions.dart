@@ -119,12 +119,12 @@ class GetWorldExperienceMaturityResponseDataQuestionsKeyEnum {
 
   String toJson() => value;
 
+  static const language = GetWorldExperienceMaturityResponseDataQuestionsKeyEnum._(r'language');
   static const purchases = GetWorldExperienceMaturityResponseDataQuestionsKeyEnum._(r'purchases');
   static const violence = GetWorldExperienceMaturityResponseDataQuestionsKeyEnum._(r'violence');
   static const blood = GetWorldExperienceMaturityResponseDataQuestionsKeyEnum._(r'blood');
   static const fear = GetWorldExperienceMaturityResponseDataQuestionsKeyEnum._(r'fear');
   static const crudeHumour = GetWorldExperienceMaturityResponseDataQuestionsKeyEnum._(r'crudeHumour');
-  static const language = GetWorldExperienceMaturityResponseDataQuestionsKeyEnum._(r'language');
   static const romance = GetWorldExperienceMaturityResponseDataQuestionsKeyEnum._(r'romance');
   static const nudity = GetWorldExperienceMaturityResponseDataQuestionsKeyEnum._(r'nudity');
   static const substances = GetWorldExperienceMaturityResponseDataQuestionsKeyEnum._(r'substances');
@@ -135,12 +135,12 @@ class GetWorldExperienceMaturityResponseDataQuestionsKeyEnum {
 
   /// List of all possible values in this [enum][GetWorldExperienceMaturityResponseDataQuestionsKeyEnum].
   static const values = <GetWorldExperienceMaturityResponseDataQuestionsKeyEnum>[
+    language,
     purchases,
     violence,
     blood,
     fear,
     crudeHumour,
-    language,
     romance,
     nudity,
     substances,
@@ -179,12 +179,12 @@ class GetWorldExperienceMaturityResponseDataQuestionsKeyEnumTypeTransformer {
   GetWorldExperienceMaturityResponseDataQuestionsKeyEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'language': return GetWorldExperienceMaturityResponseDataQuestionsKeyEnum.language;
         case r'purchases': return GetWorldExperienceMaturityResponseDataQuestionsKeyEnum.purchases;
         case r'violence': return GetWorldExperienceMaturityResponseDataQuestionsKeyEnum.violence;
         case r'blood': return GetWorldExperienceMaturityResponseDataQuestionsKeyEnum.blood;
         case r'fear': return GetWorldExperienceMaturityResponseDataQuestionsKeyEnum.fear;
         case r'crudeHumour': return GetWorldExperienceMaturityResponseDataQuestionsKeyEnum.crudeHumour;
-        case r'language': return GetWorldExperienceMaturityResponseDataQuestionsKeyEnum.language;
         case r'romance': return GetWorldExperienceMaturityResponseDataQuestionsKeyEnum.romance;
         case r'nudity': return GetWorldExperienceMaturityResponseDataQuestionsKeyEnum.nudity;
         case r'substances': return GetWorldExperienceMaturityResponseDataQuestionsKeyEnum.substances;

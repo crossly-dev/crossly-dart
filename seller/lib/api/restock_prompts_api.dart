@@ -83,10 +83,15 @@ class RestockPromptsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createRestockPromptRepublishWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateRestockPromptRepublishRequest] createRestockPromptRepublishRequest (required):
+  Future<Response> createRestockPromptRepublishWithHttpInfo(String id, CreateRestockPromptRepublishRequest createRestockPromptRepublishRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createRestockPromptRepublishRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createRestockPromptRepublishRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -94,14 +99,14 @@ class RestockPromptsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createRestockPromptRepublishRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -121,8 +126,10 @@ class RestockPromptsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateRestockPromptRepublishResponse> createRestockPromptRepublish(String id,) async {
-    final response = await createRestockPromptRepublishWithHttpInfo(id,);
+  ///
+  /// * [CreateRestockPromptRepublishRequest] createRestockPromptRepublishRequest (required):
+  Future<CreateRestockPromptRepublishResponse> createRestockPromptRepublish(String id, CreateRestockPromptRepublishRequest createRestockPromptRepublishRequest,) async {
+    final response = await createRestockPromptRepublishWithHttpInfo(id, createRestockPromptRepublishRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -136,9 +143,9 @@ class RestockPromptsApi {
     return Future<CreateRestockPromptRepublishResponse>.value();
   }
 
-  /// Whether restocked items are republished automatically.
+  /// Deprecated: whether every platform account of the store republishes restocked items automatically.
   ///
-  /// autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically.
+  /// autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically. The setting is per platform account now (GET /api/v1/channel-accounts/:accountId/settings → restock.autoRepublish); this reads true only while every account of the store has it on. Removed next release.
   ///
   /// Note: This method returns the HTTP [Response].
   Future<Response> getRestockPromptSettingWithHttpInfo() async {
@@ -168,9 +175,9 @@ class RestockPromptsApi {
     );
   }
 
-  /// Whether restocked items are republished automatically.
+  /// Deprecated: whether every platform account of the store republishes restocked items automatically.
   ///
-  /// autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically.
+  /// autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically. The setting is per platform account now (GET /api/v1/channel-accounts/:accountId/settings → restock.autoRepublish); this reads true only while every account of the store has it on. Removed next release.
   Future<GetRestockPromptSettingResponse> getRestockPromptSetting() async {
     final response = await getRestockPromptSettingWithHttpInfo();
     if (response.statusCode >= HttpStatus.badRequest) {
@@ -232,7 +239,7 @@ class RestockPromptsApi {
     return Future<ListRestockPromptsResponse>.value();
   }
 
-  /// Turn automatic republish of restocked items on or off.
+  /// Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).
   ///
   /// Note: This method returns the HTTP [Response].
   ///
@@ -271,7 +278,7 @@ class RestockPromptsApi {
     );
   }
 
-  /// Turn automatic republish of restocked items on or off.
+  /// Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).
   ///
   /// Parameters:
   ///

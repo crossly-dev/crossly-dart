@@ -14,31 +14,41 @@ class CreateWebhookTestResponse {
   /// Returns a new [CreateWebhookTestResponse] instance.
   CreateWebhookTestResponse({
     @required this.ok,
-    @required this.deliveryId,
+    this.deliveryId,
+    this.message,
   });
 
   bool ok;
 
   String deliveryId;
 
+  String message;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWebhookTestResponse &&
      other.ok == ok &&
-     other.deliveryId == deliveryId;
+     other.deliveryId == deliveryId &&
+     other.message == message;
 
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
     (ok == null ? 0 : ok.hashCode) +
-    (deliveryId == null ? 0 : deliveryId.hashCode);
+    (deliveryId == null ? 0 : deliveryId.hashCode) +
+    (message == null ? 0 : message.hashCode);
 
   @override
-  String toString() => 'CreateWebhookTestResponse[ok=$ok, deliveryId=$deliveryId]';
+  String toString() => 'CreateWebhookTestResponse[ok=$ok, deliveryId=$deliveryId, message=$message]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'ok'] = ok;
+    if (deliveryId != null) {
       json[r'deliveryId'] = deliveryId;
+    }
+    if (message != null) {
+      json[r'message'] = message;
+    }
     return json;
   }
 
@@ -51,6 +61,7 @@ class CreateWebhookTestResponse {
       return CreateWebhookTestResponse(
         ok: mapValueOfType<bool>(json, r'ok'),
         deliveryId: mapValueOfType<String>(json, r'deliveryId'),
+        message: mapValueOfType<String>(json, r'message'),
       );
     }
     return null;

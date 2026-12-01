@@ -256,7 +256,9 @@ class SourceSyncApi {
   /// Parameters:
   ///
   /// * [String] platform (required):
-  Future<Response> updateSourceSyncWithHttpInfo(String platform,) async {
+  ///
+  /// * [UpdateSourceSyncRequest] updateSourceSyncRequest:
+  Future<Response> updateSourceSyncWithHttpInfo(String platform, { UpdateSourceSyncRequest updateSourceSyncRequest, }) async {
     // Verify required params are set.
     if (platform == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
@@ -267,14 +269,14 @@ class SourceSyncApi {
       .replaceAll('{platform}', platform);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateSourceSyncRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -294,8 +296,10 @@ class SourceSyncApi {
   /// Parameters:
   ///
   /// * [String] platform (required):
-  Future<ListSourceSyncItem> updateSourceSync(String platform,) async {
-    final response = await updateSourceSyncWithHttpInfo(platform,);
+  ///
+  /// * [UpdateSourceSyncRequest] updateSourceSyncRequest:
+  Future<ListSourceSyncItem> updateSourceSync(String platform, { UpdateSourceSyncRequest updateSourceSyncRequest, }) async {
+    final response = await updateSourceSyncWithHttpInfo(platform,  updateSourceSyncRequest: updateSourceSyncRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

@@ -19,7 +19,7 @@ class UpdateAiImageConfigResponse {
 
   bool success;
 
-  GetAiStatusResponseImage image;
+  GetAiRoutingResponseImage image;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateAiImageConfigResponse &&
@@ -50,7 +50,7 @@ class UpdateAiImageConfigResponse {
       final json = value.cast<String, dynamic>();
       return UpdateAiImageConfigResponse(
         success: mapValueOfType<bool>(json, r'success'),
-        image: GetAiStatusResponseImage.fromJson(json[r'image']),
+        image: GetAiRoutingResponseImage.fromJson(json[r'image']),
       );
     }
     return null;

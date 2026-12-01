@@ -20,6 +20,8 @@ class ListBillingPlansItemLimits {
     this.aiEnhancements,
     @required this.bulkActions,
     @required this.teamMode,
+    this.visionCallsPerMonth,
+    @required this.includedAccounts,
   });
 
   num itemsPerMonth;
@@ -36,6 +38,12 @@ class ListBillingPlansItemLimits {
 
   bool teamMode;
 
+  /// Magic List photo identifications a month.
+  num visionCallsPerMonth;
+
+  /// Connection addresses (region slots) included before the extra-account add-on.
+  num includedAccounts;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListBillingPlansItemLimits &&
      other.itemsPerMonth == itemsPerMonth &&
@@ -44,7 +52,9 @@ class ListBillingPlansItemLimits {
      other.emailSaleDetection == emailSaleDetection &&
      other.aiEnhancements == aiEnhancements &&
      other.bulkActions == bulkActions &&
-     other.teamMode == teamMode;
+     other.teamMode == teamMode &&
+     other.visionCallsPerMonth == visionCallsPerMonth &&
+     other.includedAccounts == includedAccounts;
 
   @override
   int get hashCode =>
@@ -55,10 +65,12 @@ class ListBillingPlansItemLimits {
     (emailSaleDetection == null ? 0 : emailSaleDetection.hashCode) +
     (aiEnhancements == null ? 0 : aiEnhancements.hashCode) +
     (bulkActions == null ? 0 : bulkActions.hashCode) +
-    (teamMode == null ? 0 : teamMode.hashCode);
+    (teamMode == null ? 0 : teamMode.hashCode) +
+    (visionCallsPerMonth == null ? 0 : visionCallsPerMonth.hashCode) +
+    (includedAccounts == null ? 0 : includedAccounts.hashCode);
 
   @override
-  String toString() => 'ListBillingPlansItemLimits[itemsPerMonth=$itemsPerMonth, crosspostsPerMonth=$crosspostsPerMonth, automationRules=$automationRules, emailSaleDetection=$emailSaleDetection, aiEnhancements=$aiEnhancements, bulkActions=$bulkActions, teamMode=$teamMode]';
+  String toString() => 'ListBillingPlansItemLimits[itemsPerMonth=$itemsPerMonth, crosspostsPerMonth=$crosspostsPerMonth, automationRules=$automationRules, emailSaleDetection=$emailSaleDetection, aiEnhancements=$aiEnhancements, bulkActions=$bulkActions, teamMode=$teamMode, visionCallsPerMonth=$visionCallsPerMonth, includedAccounts=$includedAccounts]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -77,6 +89,10 @@ class ListBillingPlansItemLimits {
     }
       json[r'bulkActions'] = bulkActions;
       json[r'teamMode'] = teamMode;
+    if (visionCallsPerMonth != null) {
+      json[r'visionCallsPerMonth'] = visionCallsPerMonth;
+    }
+      json[r'includedAccounts'] = includedAccounts;
     return json;
   }
 
@@ -102,6 +118,12 @@ class ListBillingPlansItemLimits {
           : num.parse(json[r'aiEnhancements'].toString()),
         bulkActions: mapValueOfType<bool>(json, r'bulkActions'),
         teamMode: mapValueOfType<bool>(json, r'teamMode'),
+        visionCallsPerMonth: json[r'visionCallsPerMonth'] == null
+          ? null
+          : num.parse(json[r'visionCallsPerMonth'].toString()),
+        includedAccounts: json[r'includedAccounts'] == null
+          ? null
+          : num.parse(json[r'includedAccounts'].toString()),
       );
     }
     return null;

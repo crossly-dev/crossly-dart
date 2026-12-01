@@ -23,10 +23,15 @@ class ProductionApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createProductionCandidateAcceptWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateProductionCandidateAcceptRequest] createProductionCandidateAcceptRequest (required):
+  Future<Response> createProductionCandidateAcceptWithHttpInfo(String id, CreateProductionCandidateAcceptRequest createProductionCandidateAcceptRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createProductionCandidateAcceptRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createProductionCandidateAcceptRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -34,14 +39,14 @@ class ProductionApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createProductionCandidateAcceptRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -61,8 +66,10 @@ class ProductionApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateProductionCandidateAcceptResponse> createProductionCandidateAccept(String id,) async {
-    final response = await createProductionCandidateAcceptWithHttpInfo(id,);
+  ///
+  /// * [CreateProductionCandidateAcceptRequest] createProductionCandidateAcceptRequest (required):
+  Future<CreateProductionCandidateAcceptResponse> createProductionCandidateAccept(String id, CreateProductionCandidateAcceptRequest createProductionCandidateAcceptRequest,) async {
+    final response = await createProductionCandidateAcceptWithHttpInfo(id, createProductionCandidateAcceptRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -143,7 +150,9 @@ class ProductionApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createProductionCandidateVoteWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateProductionCandidateVoteRequest] createProductionCandidateVoteRequest:
+  Future<Response> createProductionCandidateVoteWithHttpInfo(String id, { CreateProductionCandidateVoteRequest createProductionCandidateVoteRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -154,14 +163,14 @@ class ProductionApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createProductionCandidateVoteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -181,8 +190,10 @@ class ProductionApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateProductionCandidateVoteResponse> createProductionCandidateVote(String id,) async {
-    final response = await createProductionCandidateVoteWithHttpInfo(id,);
+  ///
+  /// * [CreateProductionCandidateVoteRequest] createProductionCandidateVoteRequest:
+  Future<CreateProductionCandidateVoteResponse> createProductionCandidateVote(String id, { CreateProductionCandidateVoteRequest createProductionCandidateVoteRequest, }) async {
+    final response = await createProductionCandidateVoteWithHttpInfo(id,  createProductionCandidateVoteRequest: createProductionCandidateVoteRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -203,10 +214,15 @@ class ProductionApi {
   /// Parameters:
   ///
   /// * [String] cosmeticId (required):
-  Future<Response> createProductionDesignBriefWithHttpInfo(String cosmeticId,) async {
+  ///
+  /// * [CreateProductionDesignBriefRequest] createProductionDesignBriefRequest (required):
+  Future<Response> createProductionDesignBriefWithHttpInfo(String cosmeticId, CreateProductionDesignBriefRequest createProductionDesignBriefRequest,) async {
     // Verify required params are set.
     if (cosmeticId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: cosmeticId');
+    }
+    if (createProductionDesignBriefRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createProductionDesignBriefRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -214,14 +230,14 @@ class ProductionApi {
       .replaceAll('{cosmeticId}', cosmeticId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createProductionDesignBriefRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -241,8 +257,10 @@ class ProductionApi {
   /// Parameters:
   ///
   /// * [String] cosmeticId (required):
-  Future<CreateProductionDesignSpecResponse> createProductionDesignBrief(String cosmeticId,) async {
-    final response = await createProductionDesignBriefWithHttpInfo(cosmeticId,);
+  ///
+  /// * [CreateProductionDesignBriefRequest] createProductionDesignBriefRequest (required):
+  Future<CreateProductionDesignSpecResponse> createProductionDesignBrief(String cosmeticId, CreateProductionDesignBriefRequest createProductionDesignBriefRequest,) async {
+    final response = await createProductionDesignBriefWithHttpInfo(cosmeticId, createProductionDesignBriefRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -263,10 +281,15 @@ class ProductionApi {
   /// Parameters:
   ///
   /// * [String] cosmeticId (required):
-  Future<Response> createProductionDesignConsentWithHttpInfo(String cosmeticId,) async {
+  ///
+  /// * [CreateProductionDesignConsentRequest] createProductionDesignConsentRequest (required):
+  Future<Response> createProductionDesignConsentWithHttpInfo(String cosmeticId, CreateProductionDesignConsentRequest createProductionDesignConsentRequest,) async {
     // Verify required params are set.
     if (cosmeticId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: cosmeticId');
+    }
+    if (createProductionDesignConsentRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createProductionDesignConsentRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -274,14 +297,14 @@ class ProductionApi {
       .replaceAll('{cosmeticId}', cosmeticId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createProductionDesignConsentRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -301,8 +324,10 @@ class ProductionApi {
   /// Parameters:
   ///
   /// * [String] cosmeticId (required):
-  Future<CreateProductionDesignSpecResponse> createProductionDesignConsent(String cosmeticId,) async {
-    final response = await createProductionDesignConsentWithHttpInfo(cosmeticId,);
+  ///
+  /// * [CreateProductionDesignConsentRequest] createProductionDesignConsentRequest (required):
+  Future<CreateProductionDesignSpecResponse> createProductionDesignConsent(String cosmeticId, CreateProductionDesignConsentRequest createProductionDesignConsentRequest,) async {
+    final response = await createProductionDesignConsentWithHttpInfo(cosmeticId, createProductionDesignConsentRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -323,10 +348,15 @@ class ProductionApi {
   /// Parameters:
   ///
   /// * [String] cosmeticId (required):
-  Future<Response> createProductionDesignSpecWithHttpInfo(String cosmeticId,) async {
+  ///
+  /// * [CreateProductionDesignSpecRequest] createProductionDesignSpecRequest (required):
+  Future<Response> createProductionDesignSpecWithHttpInfo(String cosmeticId, CreateProductionDesignSpecRequest createProductionDesignSpecRequest,) async {
     // Verify required params are set.
     if (cosmeticId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: cosmeticId');
+    }
+    if (createProductionDesignSpecRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createProductionDesignSpecRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -334,14 +364,14 @@ class ProductionApi {
       .replaceAll('{cosmeticId}', cosmeticId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createProductionDesignSpecRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -361,8 +391,10 @@ class ProductionApi {
   /// Parameters:
   ///
   /// * [String] cosmeticId (required):
-  Future<CreateProductionDesignSpecResponse> createProductionDesignSpec(String cosmeticId,) async {
-    final response = await createProductionDesignSpecWithHttpInfo(cosmeticId,);
+  ///
+  /// * [CreateProductionDesignSpecRequest] createProductionDesignSpecRequest (required):
+  Future<CreateProductionDesignSpecResponse> createProductionDesignSpec(String cosmeticId, CreateProductionDesignSpecRequest createProductionDesignSpecRequest,) async {
+    final response = await createProductionDesignSpecWithHttpInfo(cosmeticId, createProductionDesignSpecRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -379,19 +411,28 @@ class ProductionApi {
   /// Estimate a run's landed cost from a spec + edition size (overshoots for safety).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createProductionEstimateWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateProductionEstimateRequest] createProductionEstimateRequest (required):
+  Future<Response> createProductionEstimateWithHttpInfo(CreateProductionEstimateRequest createProductionEstimateRequest,) async {
+    // Verify required params are set.
+    if (createProductionEstimateRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createProductionEstimateRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/production/estimate';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createProductionEstimateRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -407,8 +448,12 @@ class ProductionApi {
   }
 
   /// Estimate a run's landed cost from a spec + edition size (overshoots for safety).
-  Future<CreateProductionEstimateResponse> createProductionEstimate() async {
-    final response = await createProductionEstimateWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateProductionEstimateRequest] createProductionEstimateRequest (required):
+  Future<CreateProductionEstimateResponse> createProductionEstimate(CreateProductionEstimateRequest createProductionEstimateRequest,) async {
+    final response = await createProductionEstimateWithHttpInfo(createProductionEstimateRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -429,7 +474,9 @@ class ProductionApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createProductionRunPurchaseWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateProductionRunPurchaseRequest] createProductionRunPurchaseRequest:
+  Future<Response> createProductionRunPurchaseWithHttpInfo(String id, { CreateProductionRunPurchaseRequest createProductionRunPurchaseRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -440,14 +487,14 @@ class ProductionApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createProductionRunPurchaseRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -467,8 +514,10 @@ class ProductionApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateProductionRunPurchaseResponse> createProductionRunPurchase(String id,) async {
-    final response = await createProductionRunPurchaseWithHttpInfo(id,);
+  ///
+  /// * [CreateProductionRunPurchaseRequest] createProductionRunPurchaseRequest:
+  Future<CreateProductionRunPurchaseResponse> createProductionRunPurchase(String id, { CreateProductionRunPurchaseRequest createProductionRunPurchaseRequest, }) async {
+    final response = await createProductionRunPurchaseWithHttpInfo(id,  createProductionRunPurchaseRequest: createProductionRunPurchaseRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1065,10 +1114,15 @@ class ProductionApi {
   /// Parameters:
   ///
   /// * [String] poId (required):
-  Future<Response> updateProductionPoWithHttpInfo(String poId,) async {
+  ///
+  /// * [UpdateProductionPoRequest] updateProductionPoRequest (required):
+  Future<Response> updateProductionPoWithHttpInfo(String poId, UpdateProductionPoRequest updateProductionPoRequest,) async {
     // Verify required params are set.
     if (poId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: poId');
+    }
+    if (updateProductionPoRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateProductionPoRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -1076,14 +1130,14 @@ class ProductionApi {
       .replaceAll('{poId}', poId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateProductionPoRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1103,8 +1157,10 @@ class ProductionApi {
   /// Parameters:
   ///
   /// * [String] poId (required):
-  Future<UpdateProductionPoResponse> updateProductionPo(String poId,) async {
-    final response = await updateProductionPoWithHttpInfo(poId,);
+  ///
+  /// * [UpdateProductionPoRequest] updateProductionPoRequest (required):
+  Future<UpdateProductionPoResponse> updateProductionPo(String poId, UpdateProductionPoRequest updateProductionPoRequest,) async {
+    final response = await updateProductionPoWithHttpInfo(poId, updateProductionPoRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

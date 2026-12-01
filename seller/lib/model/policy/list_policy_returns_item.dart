@@ -20,19 +20,20 @@ class ListPolicyReturnsItem {
     this.carrier,
     this.shippedAt,
     this.refundedAt,
+    this.note,
+    @required this.sellerUserId,
+    this.receivedAt,
     @required this.buyerUserId,
     @required this.reason,
-    this.receivedAt,
     this.labelUrl,
-    @required this.sellerUserId,
     this.refundStripeId,
     @required this.purchaseId,
-    this.note,
     @required this.feeCents,
     this.trackingCode,
     this.fit,
     @required this.refundCents,
     @required this.prepaidLabel,
+    this.refundStoreCreditCents,
   });
 
   String orderId;
@@ -49,21 +50,21 @@ class ListPolicyReturnsItem {
 
   DateTime refundedAt;
 
+  String note;
+
+  String sellerUserId;
+
+  DateTime receivedAt;
+
   String buyerUserId;
 
   String reason;
 
-  DateTime receivedAt;
-
   String labelUrl;
-
-  String sellerUserId;
 
   String refundStripeId;
 
   String purchaseId;
-
-  String note;
 
   num feeCents;
 
@@ -75,6 +76,8 @@ class ListPolicyReturnsItem {
 
   bool prepaidLabel;
 
+  num refundStoreCreditCents;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListPolicyReturnsItem &&
      other.orderId == orderId &&
@@ -84,19 +87,20 @@ class ListPolicyReturnsItem {
      other.carrier == carrier &&
      other.shippedAt == shippedAt &&
      other.refundedAt == refundedAt &&
+     other.note == note &&
+     other.sellerUserId == sellerUserId &&
+     other.receivedAt == receivedAt &&
      other.buyerUserId == buyerUserId &&
      other.reason == reason &&
-     other.receivedAt == receivedAt &&
      other.labelUrl == labelUrl &&
-     other.sellerUserId == sellerUserId &&
      other.refundStripeId == refundStripeId &&
      other.purchaseId == purchaseId &&
-     other.note == note &&
      other.feeCents == feeCents &&
      other.trackingCode == trackingCode &&
      other.fit == fit &&
      other.refundCents == refundCents &&
-     other.prepaidLabel == prepaidLabel;
+     other.prepaidLabel == prepaidLabel &&
+     other.refundStoreCreditCents == refundStoreCreditCents;
 
   @override
   int get hashCode =>
@@ -108,22 +112,23 @@ class ListPolicyReturnsItem {
     (carrier == null ? 0 : carrier.hashCode) +
     (shippedAt == null ? 0 : shippedAt.hashCode) +
     (refundedAt == null ? 0 : refundedAt.hashCode) +
+    (note == null ? 0 : note.hashCode) +
+    (sellerUserId == null ? 0 : sellerUserId.hashCode) +
+    (receivedAt == null ? 0 : receivedAt.hashCode) +
     (buyerUserId == null ? 0 : buyerUserId.hashCode) +
     (reason == null ? 0 : reason.hashCode) +
-    (receivedAt == null ? 0 : receivedAt.hashCode) +
     (labelUrl == null ? 0 : labelUrl.hashCode) +
-    (sellerUserId == null ? 0 : sellerUserId.hashCode) +
     (refundStripeId == null ? 0 : refundStripeId.hashCode) +
     (purchaseId == null ? 0 : purchaseId.hashCode) +
-    (note == null ? 0 : note.hashCode) +
     (feeCents == null ? 0 : feeCents.hashCode) +
     (trackingCode == null ? 0 : trackingCode.hashCode) +
     (fit == null ? 0 : fit.hashCode) +
     (refundCents == null ? 0 : refundCents.hashCode) +
-    (prepaidLabel == null ? 0 : prepaidLabel.hashCode);
+    (prepaidLabel == null ? 0 : prepaidLabel.hashCode) +
+    (refundStoreCreditCents == null ? 0 : refundStoreCreditCents.hashCode);
 
   @override
-  String toString() => 'ListPolicyReturnsItem[orderId=$orderId, id=$id, createdAt=$createdAt, status=$status, carrier=$carrier, shippedAt=$shippedAt, refundedAt=$refundedAt, buyerUserId=$buyerUserId, reason=$reason, receivedAt=$receivedAt, labelUrl=$labelUrl, sellerUserId=$sellerUserId, refundStripeId=$refundStripeId, purchaseId=$purchaseId, note=$note, feeCents=$feeCents, trackingCode=$trackingCode, fit=$fit, refundCents=$refundCents, prepaidLabel=$prepaidLabel]';
+  String toString() => 'ListPolicyReturnsItem[orderId=$orderId, id=$id, createdAt=$createdAt, status=$status, carrier=$carrier, shippedAt=$shippedAt, refundedAt=$refundedAt, note=$note, sellerUserId=$sellerUserId, receivedAt=$receivedAt, buyerUserId=$buyerUserId, reason=$reason, labelUrl=$labelUrl, refundStripeId=$refundStripeId, purchaseId=$purchaseId, feeCents=$feeCents, trackingCode=$trackingCode, fit=$fit, refundCents=$refundCents, prepaidLabel=$prepaidLabel, refundStoreCreditCents=$refundStoreCreditCents]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -142,22 +147,22 @@ class ListPolicyReturnsItem {
     if (refundedAt != null) {
       json[r'refundedAt'] = refundedAt.toUtc().toIso8601String();
     }
-      json[r'buyerUserId'] = buyerUserId;
-      json[r'reason'] = reason;
+    if (note != null) {
+      json[r'note'] = note;
+    }
+      json[r'sellerUserId'] = sellerUserId;
     if (receivedAt != null) {
       json[r'receivedAt'] = receivedAt.toUtc().toIso8601String();
     }
+      json[r'buyerUserId'] = buyerUserId;
+      json[r'reason'] = reason;
     if (labelUrl != null) {
       json[r'labelUrl'] = labelUrl;
     }
-      json[r'sellerUserId'] = sellerUserId;
     if (refundStripeId != null) {
       json[r'refundStripeId'] = refundStripeId;
     }
       json[r'purchaseId'] = purchaseId;
-    if (note != null) {
-      json[r'note'] = note;
-    }
       json[r'feeCents'] = feeCents;
     if (trackingCode != null) {
       json[r'trackingCode'] = trackingCode;
@@ -167,6 +172,9 @@ class ListPolicyReturnsItem {
     }
       json[r'refundCents'] = refundCents;
       json[r'prepaidLabel'] = prepaidLabel;
+    if (refundStoreCreditCents != null) {
+      json[r'refundStoreCreditCents'] = refundStoreCreditCents;
+    }
     return json;
   }
 
@@ -184,14 +192,14 @@ class ListPolicyReturnsItem {
         carrier: mapValueOfType<String>(json, r'carrier'),
         shippedAt: mapDateTime(json, r'shippedAt', ''),
         refundedAt: mapDateTime(json, r'refundedAt', ''),
+        note: mapValueOfType<String>(json, r'note'),
+        sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
+        receivedAt: mapDateTime(json, r'receivedAt', ''),
         buyerUserId: mapValueOfType<String>(json, r'buyerUserId'),
         reason: mapValueOfType<String>(json, r'reason'),
-        receivedAt: mapDateTime(json, r'receivedAt', ''),
         labelUrl: mapValueOfType<String>(json, r'labelUrl'),
-        sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
         refundStripeId: mapValueOfType<String>(json, r'refundStripeId'),
         purchaseId: mapValueOfType<String>(json, r'purchaseId'),
-        note: mapValueOfType<String>(json, r'note'),
         feeCents: json[r'feeCents'] == null
           ? null
           : num.parse(json[r'feeCents'].toString()),
@@ -201,6 +209,9 @@ class ListPolicyReturnsItem {
           ? null
           : num.parse(json[r'refundCents'].toString()),
         prepaidLabel: mapValueOfType<bool>(json, r'prepaidLabel'),
+        refundStoreCreditCents: json[r'refundStoreCreditCents'] == null
+          ? null
+          : num.parse(json[r'refundStoreCreditCents'].toString()),
       );
     }
     return null;

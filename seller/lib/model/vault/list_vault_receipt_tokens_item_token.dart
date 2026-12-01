@@ -256,18 +256,18 @@ class ListVaultReceiptTokensItemTokenStatusEnum {
 
   String toJson() => value;
 
-  static const pending = ListVaultReceiptTokensItemTokenStatusEnum._(r'pending');
-  static const live = ListVaultReceiptTokensItemTokenStatusEnum._(r'live');
   static const expired = ListVaultReceiptTokensItemTokenStatusEnum._(r'expired');
+  static const live = ListVaultReceiptTokensItemTokenStatusEnum._(r'live');
+  static const pending = ListVaultReceiptTokensItemTokenStatusEnum._(r'pending');
   static const conflict = ListVaultReceiptTokensItemTokenStatusEnum._(r'conflict');
   static const frozen = ListVaultReceiptTokensItemTokenStatusEnum._(r'frozen');
   static const burned = ListVaultReceiptTokensItemTokenStatusEnum._(r'burned');
 
   /// List of all possible values in this [enum][ListVaultReceiptTokensItemTokenStatusEnum].
   static const values = <ListVaultReceiptTokensItemTokenStatusEnum>[
-    pending,
-    live,
     expired,
+    live,
+    pending,
     conflict,
     frozen,
     burned,
@@ -302,9 +302,9 @@ class ListVaultReceiptTokensItemTokenStatusEnumTypeTransformer {
   ListVaultReceiptTokensItemTokenStatusEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'pending': return ListVaultReceiptTokensItemTokenStatusEnum.pending;
-        case r'live': return ListVaultReceiptTokensItemTokenStatusEnum.live;
         case r'expired': return ListVaultReceiptTokensItemTokenStatusEnum.expired;
+        case r'live': return ListVaultReceiptTokensItemTokenStatusEnum.live;
+        case r'pending': return ListVaultReceiptTokensItemTokenStatusEnum.pending;
         case r'conflict': return ListVaultReceiptTokensItemTokenStatusEnum.conflict;
         case r'frozen': return ListVaultReceiptTokensItemTokenStatusEnum.frozen;
         case r'burned': return ListVaultReceiptTokensItemTokenStatusEnum.burned;

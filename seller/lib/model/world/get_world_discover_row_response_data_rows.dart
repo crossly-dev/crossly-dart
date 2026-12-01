@@ -129,8 +129,8 @@ class GetWorldDiscoverRowResponseDataRowsIdEnum {
   String toJson() => value;
 
   static const worlds = GetWorldDiscoverRowResponseDataRowsIdEnum._(r'worlds');
-  static const continue_ = GetWorldDiscoverRowResponseDataRowsIdEnum._(r'continue');
   static const featured = GetWorldDiscoverRowResponseDataRowsIdEnum._(r'featured');
+  static const continue_ = GetWorldDiscoverRowResponseDataRowsIdEnum._(r'continue');
   static const friends = GetWorldDiscoverRowResponseDataRowsIdEnum._(r'friends');
   static const classic = GetWorldDiscoverRowResponseDataRowsIdEnum._(r'classic');
   static const sponsored = GetWorldDiscoverRowResponseDataRowsIdEnum._(r'sponsored');
@@ -143,8 +143,8 @@ class GetWorldDiscoverRowResponseDataRowsIdEnum {
   static const cardGames = GetWorldDiscoverRowResponseDataRowsIdEnum._(r'card-games');
   static const genreColonShopping = GetWorldDiscoverRowResponseDataRowsIdEnum._(r'genre:shopping');
   static const genreColonOther = GetWorldDiscoverRowResponseDataRowsIdEnum._(r'genre:other');
-  static const genreColonStrategy = GetWorldDiscoverRowResponseDataRowsIdEnum._(r'genre:strategy');
   static const genreColonSocial = GetWorldDiscoverRowResponseDataRowsIdEnum._(r'genre:social');
+  static const genreColonStrategy = GetWorldDiscoverRowResponseDataRowsIdEnum._(r'genre:strategy');
   static const genreColonHangout = GetWorldDiscoverRowResponseDataRowsIdEnum._(r'genre:hangout');
   static const genreColonSimulation = GetWorldDiscoverRowResponseDataRowsIdEnum._(r'genre:simulation');
   static const genreColonObby = GetWorldDiscoverRowResponseDataRowsIdEnum._(r'genre:obby');
@@ -157,8 +157,8 @@ class GetWorldDiscoverRowResponseDataRowsIdEnum {
   /// List of all possible values in this [enum][GetWorldDiscoverRowResponseDataRowsIdEnum].
   static const values = <GetWorldDiscoverRowResponseDataRowsIdEnum>[
     worlds,
-    continue_,
     featured,
+    continue_,
     friends,
     classic,
     sponsored,
@@ -171,8 +171,8 @@ class GetWorldDiscoverRowResponseDataRowsIdEnum {
     cardGames,
     genreColonShopping,
     genreColonOther,
-    genreColonStrategy,
     genreColonSocial,
+    genreColonStrategy,
     genreColonHangout,
     genreColonSimulation,
     genreColonObby,
@@ -213,8 +213,8 @@ class GetWorldDiscoverRowResponseDataRowsIdEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'worlds': return GetWorldDiscoverRowResponseDataRowsIdEnum.worlds;
-        case r'continue': return GetWorldDiscoverRowResponseDataRowsIdEnum.continue_;
         case r'featured': return GetWorldDiscoverRowResponseDataRowsIdEnum.featured;
+        case r'continue': return GetWorldDiscoverRowResponseDataRowsIdEnum.continue_;
         case r'friends': return GetWorldDiscoverRowResponseDataRowsIdEnum.friends;
         case r'classic': return GetWorldDiscoverRowResponseDataRowsIdEnum.classic;
         case r'sponsored': return GetWorldDiscoverRowResponseDataRowsIdEnum.sponsored;
@@ -227,8 +227,8 @@ class GetWorldDiscoverRowResponseDataRowsIdEnumTypeTransformer {
         case r'card-games': return GetWorldDiscoverRowResponseDataRowsIdEnum.cardGames;
         case r'genre:shopping': return GetWorldDiscoverRowResponseDataRowsIdEnum.genreColonShopping;
         case r'genre:other': return GetWorldDiscoverRowResponseDataRowsIdEnum.genreColonOther;
-        case r'genre:strategy': return GetWorldDiscoverRowResponseDataRowsIdEnum.genreColonStrategy;
         case r'genre:social': return GetWorldDiscoverRowResponseDataRowsIdEnum.genreColonSocial;
+        case r'genre:strategy': return GetWorldDiscoverRowResponseDataRowsIdEnum.genreColonStrategy;
         case r'genre:hangout': return GetWorldDiscoverRowResponseDataRowsIdEnum.genreColonHangout;
         case r'genre:simulation': return GetWorldDiscoverRowResponseDataRowsIdEnum.genreColonSimulation;
         case r'genre:obby': return GetWorldDiscoverRowResponseDataRowsIdEnum.genreColonObby;
@@ -345,8 +345,8 @@ class GetWorldDiscoverRowResponseDataRowsGenreEnum {
 
   static const shopping = GetWorldDiscoverRowResponseDataRowsGenreEnum._(r'shopping');
   static const other = GetWorldDiscoverRowResponseDataRowsGenreEnum._(r'other');
-  static const strategy = GetWorldDiscoverRowResponseDataRowsGenreEnum._(r'strategy');
   static const social = GetWorldDiscoverRowResponseDataRowsGenreEnum._(r'social');
+  static const strategy = GetWorldDiscoverRowResponseDataRowsGenreEnum._(r'strategy');
   static const hangout = GetWorldDiscoverRowResponseDataRowsGenreEnum._(r'hangout');
   static const simulation = GetWorldDiscoverRowResponseDataRowsGenreEnum._(r'simulation');
   static const obby = GetWorldDiscoverRowResponseDataRowsGenreEnum._(r'obby');
@@ -360,8 +360,8 @@ class GetWorldDiscoverRowResponseDataRowsGenreEnum {
   static const values = <GetWorldDiscoverRowResponseDataRowsGenreEnum>[
     shopping,
     other,
-    strategy,
     social,
+    strategy,
     hangout,
     simulation,
     obby,
@@ -403,8 +403,8 @@ class GetWorldDiscoverRowResponseDataRowsGenreEnumTypeTransformer {
       switch (data.toString()) {
         case r'shopping': return GetWorldDiscoverRowResponseDataRowsGenreEnum.shopping;
         case r'other': return GetWorldDiscoverRowResponseDataRowsGenreEnum.other;
-        case r'strategy': return GetWorldDiscoverRowResponseDataRowsGenreEnum.strategy;
         case r'social': return GetWorldDiscoverRowResponseDataRowsGenreEnum.social;
+        case r'strategy': return GetWorldDiscoverRowResponseDataRowsGenreEnum.strategy;
         case r'hangout': return GetWorldDiscoverRowResponseDataRowsGenreEnum.hangout;
         case r'simulation': return GetWorldDiscoverRowResponseDataRowsGenreEnum.simulation;
         case r'obby': return GetWorldDiscoverRowResponseDataRowsGenreEnum.obby;

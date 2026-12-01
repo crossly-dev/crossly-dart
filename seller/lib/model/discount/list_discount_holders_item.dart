@@ -42,7 +42,7 @@ class ListDiscountHoldersItem {
 
   num percentBps;
 
-  ListAutomaticDiscountsItemAppliesTo appliesTo;
+  ListPromoRulesItemConditionsEligible appliesTo;
 
   ListAutomaticDiscountsItemExclusions exclusions;
 
@@ -137,7 +137,7 @@ class ListDiscountHoldersItem {
         percentBps: json[r'percentBps'] == null
           ? null
           : num.parse(json[r'percentBps'].toString()),
-        appliesTo: ListAutomaticDiscountsItemAppliesTo.fromJson(json[r'appliesTo']),
+        appliesTo: ListPromoRulesItemConditionsEligible.fromJson(json[r'appliesTo']),
         exclusions: ListAutomaticDiscountsItemExclusions.fromJson(json[r'exclusions']),
         channels: ListDiscountHoldersItemChannelsItem.listFromJson(json[r'channels']),
         schedule: ListAutomaticDiscountsItemSchedule.fromJson(json[r'schedule']),

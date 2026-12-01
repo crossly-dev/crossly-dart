@@ -23,6 +23,7 @@ class CreateBrandingDropPublishResponseDataConfig {
     @required this.promotion,
     @required this.fulfilment,
     @required this.after,
+    @required this.release,
     this.world,
   });
 
@@ -46,6 +47,8 @@ class CreateBrandingDropPublishResponseDataConfig {
 
   ListBrandingDropsItemConfigAfter after;
 
+  ListBrandingDropsItemConfigRelease release;
+
   CreateBrandingDropPublishResponseDataConfigWorld world;
 
   @override
@@ -60,6 +63,7 @@ class CreateBrandingDropPublishResponseDataConfig {
      other.promotion == promotion &&
      other.fulfilment == fulfilment &&
      other.after == after &&
+     other.release == release &&
      other.world == world;
 
   @override
@@ -75,10 +79,11 @@ class CreateBrandingDropPublishResponseDataConfig {
     (promotion == null ? 0 : promotion.hashCode) +
     (fulfilment == null ? 0 : fulfilment.hashCode) +
     (after == null ? 0 : after.hashCode) +
+    (release == null ? 0 : release.hashCode) +
     (world == null ? 0 : world.hashCode);
 
   @override
-  String toString() => 'CreateBrandingDropPublishResponseDataConfig[what=$what, where=$where, format=$format, access=$access, limits=$limits, pricing=$pricing, schedule=$schedule, promotion=$promotion, fulfilment=$fulfilment, after=$after, world=$world]';
+  String toString() => 'CreateBrandingDropPublishResponseDataConfig[what=$what, where=$where, format=$format, access=$access, limits=$limits, pricing=$pricing, schedule=$schedule, promotion=$promotion, fulfilment=$fulfilment, after=$after, release=$release, world=$world]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -92,6 +97,7 @@ class CreateBrandingDropPublishResponseDataConfig {
       json[r'promotion'] = promotion;
       json[r'fulfilment'] = fulfilment;
       json[r'after'] = after;
+      json[r'release'] = release;
     if (world != null) {
       json[r'world'] = world;
     }
@@ -115,6 +121,7 @@ class CreateBrandingDropPublishResponseDataConfig {
         promotion: CreateBrandingDropPublishResponseDataConfigPromotion.fromJson(json[r'promotion']),
         fulfilment: CreateBrandingDropPublishResponseDataConfigFulfilment.fromJson(json[r'fulfilment']),
         after: ListBrandingDropsItemConfigAfter.fromJson(json[r'after']),
+        release: ListBrandingDropsItemConfigRelease.fromJson(json[r'release']),
         world: CreateBrandingDropPublishResponseDataConfigWorld.fromJson(json[r'world']),
       );
     }

@@ -16,7 +16,8 @@ class GetOauthInitResponse {
     this.url,
     this.oneShot,
     this.status,
-    this.requestUrl,
+    this.connectWith,
+    this.docsUrl,
     this.message,
   });
 
@@ -26,7 +27,10 @@ class GetOauthInitResponse {
 
   String status;
 
-  String requestUrl;
+  /// Where the keys go: a v1 route (cardnexus) or the dashboard's connect dialog.
+  String connectWith;
+
+  String docsUrl;
 
   String message;
 
@@ -35,7 +39,8 @@ class GetOauthInitResponse {
      other.url == url &&
      other.oneShot == oneShot &&
      other.status == status &&
-     other.requestUrl == requestUrl &&
+     other.connectWith == connectWith &&
+     other.docsUrl == docsUrl &&
      other.message == message;
 
   @override
@@ -44,11 +49,12 @@ class GetOauthInitResponse {
     (url == null ? 0 : url.hashCode) +
     (oneShot == null ? 0 : oneShot.hashCode) +
     (status == null ? 0 : status.hashCode) +
-    (requestUrl == null ? 0 : requestUrl.hashCode) +
+    (connectWith == null ? 0 : connectWith.hashCode) +
+    (docsUrl == null ? 0 : docsUrl.hashCode) +
     (message == null ? 0 : message.hashCode);
 
   @override
-  String toString() => 'GetOauthInitResponse[url=$url, oneShot=$oneShot, status=$status, requestUrl=$requestUrl, message=$message]';
+  String toString() => 'GetOauthInitResponse[url=$url, oneShot=$oneShot, status=$status, connectWith=$connectWith, docsUrl=$docsUrl, message=$message]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -61,8 +67,11 @@ class GetOauthInitResponse {
     if (status != null) {
       json[r'status'] = status;
     }
-    if (requestUrl != null) {
-      json[r'requestUrl'] = requestUrl;
+    if (connectWith != null) {
+      json[r'connectWith'] = connectWith;
+    }
+    if (docsUrl != null) {
+      json[r'docsUrl'] = docsUrl;
     }
     if (message != null) {
       json[r'message'] = message;
@@ -80,7 +89,8 @@ class GetOauthInitResponse {
         url: mapValueOfType<String>(json, r'url'),
         oneShot: mapValueOfType<bool>(json, r'oneShot'),
         status: mapValueOfType<String>(json, r'status'),
-        requestUrl: mapValueOfType<String>(json, r'requestUrl'),
+        connectWith: mapValueOfType<String>(json, r'connectWith'),
+        docsUrl: mapValueOfType<String>(json, r'docsUrl'),
         message: mapValueOfType<String>(json, r'message'),
       );
     }

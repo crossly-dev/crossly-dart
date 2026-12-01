@@ -316,45 +316,45 @@ class GetWorkflowCatalogResponseDataNodesGroupEnum {
   String toJson() => value;
 
   static const data = GetWorkflowCatalogResponseDataNodesGroupEnum._(r'data');
+  static const sales = GetWorkflowCatalogResponseDataNodesGroupEnum._(r'sales');
   static const listings = GetWorkflowCatalogResponseDataNodesGroupEnum._(r'listings');
+  static const storefront = GetWorkflowCatalogResponseDataNodesGroupEnum._(r'storefront');
   static const inventory = GetWorkflowCatalogResponseDataNodesGroupEnum._(r'inventory');
   static const orders = GetWorkflowCatalogResponseDataNodesGroupEnum._(r'orders');
   static const shipping = GetWorkflowCatalogResponseDataNodesGroupEnum._(r'shipping');
   static const account = GetWorkflowCatalogResponseDataNodesGroupEnum._(r'account');
   static const offers = GetWorkflowCatalogResponseDataNodesGroupEnum._(r'offers');
-  static const sales = GetWorkflowCatalogResponseDataNodesGroupEnum._(r'sales');
   static const inbox = GetWorkflowCatalogResponseDataNodesGroupEnum._(r'inbox');
-  static const storefront = GetWorkflowCatalogResponseDataNodesGroupEnum._(r'storefront');
   static const notify = GetWorkflowCatalogResponseDataNodesGroupEnum._(r'notify');
+  static const integrations = GetWorkflowCatalogResponseDataNodesGroupEnum._(r'integrations');
   static const flow = GetWorkflowCatalogResponseDataNodesGroupEnum._(r'flow');
   static const triggers = GetWorkflowCatalogResponseDataNodesGroupEnum._(r'triggers');
   static const pricing = GetWorkflowCatalogResponseDataNodesGroupEnum._(r'pricing');
   static const social = GetWorkflowCatalogResponseDataNodesGroupEnum._(r'social');
   static const ai = GetWorkflowCatalogResponseDataNodesGroupEnum._(r'ai');
   static const money = GetWorkflowCatalogResponseDataNodesGroupEnum._(r'money');
-  static const integrations = GetWorkflowCatalogResponseDataNodesGroupEnum._(r'integrations');
   static const lookup = GetWorkflowCatalogResponseDataNodesGroupEnum._(r'lookup');
 
   /// List of all possible values in this [enum][GetWorkflowCatalogResponseDataNodesGroupEnum].
   static const values = <GetWorkflowCatalogResponseDataNodesGroupEnum>[
     data,
+    sales,
     listings,
+    storefront,
     inventory,
     orders,
     shipping,
     account,
     offers,
-    sales,
     inbox,
-    storefront,
     notify,
+    integrations,
     flow,
     triggers,
     pricing,
     social,
     ai,
     money,
-    integrations,
     lookup,
   ];
 
@@ -388,23 +388,23 @@ class GetWorkflowCatalogResponseDataNodesGroupEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'data': return GetWorkflowCatalogResponseDataNodesGroupEnum.data;
+        case r'sales': return GetWorkflowCatalogResponseDataNodesGroupEnum.sales;
         case r'listings': return GetWorkflowCatalogResponseDataNodesGroupEnum.listings;
+        case r'storefront': return GetWorkflowCatalogResponseDataNodesGroupEnum.storefront;
         case r'inventory': return GetWorkflowCatalogResponseDataNodesGroupEnum.inventory;
         case r'orders': return GetWorkflowCatalogResponseDataNodesGroupEnum.orders;
         case r'shipping': return GetWorkflowCatalogResponseDataNodesGroupEnum.shipping;
         case r'account': return GetWorkflowCatalogResponseDataNodesGroupEnum.account;
         case r'offers': return GetWorkflowCatalogResponseDataNodesGroupEnum.offers;
-        case r'sales': return GetWorkflowCatalogResponseDataNodesGroupEnum.sales;
         case r'inbox': return GetWorkflowCatalogResponseDataNodesGroupEnum.inbox;
-        case r'storefront': return GetWorkflowCatalogResponseDataNodesGroupEnum.storefront;
         case r'notify': return GetWorkflowCatalogResponseDataNodesGroupEnum.notify;
+        case r'integrations': return GetWorkflowCatalogResponseDataNodesGroupEnum.integrations;
         case r'flow': return GetWorkflowCatalogResponseDataNodesGroupEnum.flow;
         case r'triggers': return GetWorkflowCatalogResponseDataNodesGroupEnum.triggers;
         case r'pricing': return GetWorkflowCatalogResponseDataNodesGroupEnum.pricing;
         case r'social': return GetWorkflowCatalogResponseDataNodesGroupEnum.social;
         case r'ai': return GetWorkflowCatalogResponseDataNodesGroupEnum.ai;
         case r'money': return GetWorkflowCatalogResponseDataNodesGroupEnum.money;
-        case r'integrations': return GetWorkflowCatalogResponseDataNodesGroupEnum.integrations;
         case r'lookup': return GetWorkflowCatalogResponseDataNodesGroupEnum.lookup;
         default:
           if (allowNull == false) {
@@ -643,13 +643,13 @@ class GetWorkflowCatalogResponseDataNodesStatusEnum {
 
   String toJson() => value;
 
-  static const ready = GetWorkflowCatalogResponseDataNodesStatusEnum._(r'ready');
   static const beta = GetWorkflowCatalogResponseDataNodesStatusEnum._(r'beta');
+  static const ready = GetWorkflowCatalogResponseDataNodesStatusEnum._(r'ready');
 
   /// List of all possible values in this [enum][GetWorkflowCatalogResponseDataNodesStatusEnum].
   static const values = <GetWorkflowCatalogResponseDataNodesStatusEnum>[
-    ready,
     beta,
+    ready,
   ];
 
   static GetWorkflowCatalogResponseDataNodesStatusEnum fromJson(dynamic value) =>
@@ -681,8 +681,8 @@ class GetWorkflowCatalogResponseDataNodesStatusEnumTypeTransformer {
   GetWorkflowCatalogResponseDataNodesStatusEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'ready': return GetWorkflowCatalogResponseDataNodesStatusEnum.ready;
         case r'beta': return GetWorkflowCatalogResponseDataNodesStatusEnum.beta;
+        case r'ready': return GetWorkflowCatalogResponseDataNodesStatusEnum.ready;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

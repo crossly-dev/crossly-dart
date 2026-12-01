@@ -79,7 +79,7 @@ class GetWeb3LaunchStatResponseDataLaunch {
 
   GetWeb3LaunchStatResponseDataLaunchPhaseEnum phase;
 
-  NameObject creator;
+  NameObject2 creator;
 
   /// Card checkout (Crossmint) is set up and the collection is verified there.
   bool card;
@@ -245,7 +245,7 @@ class GetWeb3LaunchStatResponseDataLaunch {
           ? null
           : num.parse(json[r'platformBps'].toString()),
         phase: GetWeb3LaunchStatResponseDataLaunchPhaseEnum.fromJson(json[r'phase']),
-        creator: NameObject.fromJson(json[r'creator']),
+        creator: NameObject2.fromJson(json[r'creator']),
         card: mapValueOfType<bool>(json, r'card'),
         allowlist: mapValueOfType<bool>(json, r'allowlist'),
         revealed: mapValueOfType<bool>(json, r'revealed'),
@@ -457,17 +457,17 @@ class GetWeb3LaunchStatResponseDataLaunchPhaseEnum {
 
   String toJson() => value;
 
+  static const upcoming = GetWeb3LaunchStatResponseDataLaunchPhaseEnum._(r'upcoming');
   static const public = GetWeb3LaunchStatResponseDataLaunchPhaseEnum._(r'public');
   static const ended = GetWeb3LaunchStatResponseDataLaunchPhaseEnum._(r'ended');
-  static const upcoming = GetWeb3LaunchStatResponseDataLaunchPhaseEnum._(r'upcoming');
   static const holder = GetWeb3LaunchStatResponseDataLaunchPhaseEnum._(r'holder');
   static const soldOut = GetWeb3LaunchStatResponseDataLaunchPhaseEnum._(r'sold_out');
 
   /// List of all possible values in this [enum][GetWeb3LaunchStatResponseDataLaunchPhaseEnum].
   static const values = <GetWeb3LaunchStatResponseDataLaunchPhaseEnum>[
+    upcoming,
     public,
     ended,
-    upcoming,
     holder,
     soldOut,
   ];
@@ -501,9 +501,9 @@ class GetWeb3LaunchStatResponseDataLaunchPhaseEnumTypeTransformer {
   GetWeb3LaunchStatResponseDataLaunchPhaseEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'upcoming': return GetWeb3LaunchStatResponseDataLaunchPhaseEnum.upcoming;
         case r'public': return GetWeb3LaunchStatResponseDataLaunchPhaseEnum.public;
         case r'ended': return GetWeb3LaunchStatResponseDataLaunchPhaseEnum.ended;
-        case r'upcoming': return GetWeb3LaunchStatResponseDataLaunchPhaseEnum.upcoming;
         case r'holder': return GetWeb3LaunchStatResponseDataLaunchPhaseEnum.holder;
         case r'sold_out': return GetWeb3LaunchStatResponseDataLaunchPhaseEnum.soldOut;
         default:

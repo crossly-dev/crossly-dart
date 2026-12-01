@@ -21,19 +21,28 @@ class CBXApi {
   /// The accrual is PENDING until its maturation window closes, then converts to CBX at that moment's market price. It is denominated in cents the whole time it is pending, deliberately: quoting a token quantity up front and buying later would leave the reserve short for the length of the window. Send sourceExternalId and a retry is a no-op rather than a double credit.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCbxAccrualWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxAccrualRequest] createCbxAccrualRequest (required):
+  Future<Response> createCbxAccrualWithHttpInfo(CreateCbxAccrualRequest createCbxAccrualRequest,) async {
+    // Verify required params are set.
+    if (createCbxAccrualRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxAccrualRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/accruals';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxAccrualRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -51,8 +60,12 @@ class CBXApi {
   /// Record cashback a user earned, in cents.
   ///
   /// The accrual is PENDING until its maturation window closes, then converts to CBX at that moment's market price. It is denominated in cents the whole time it is pending, deliberately: quoting a token quantity up front and buying later would leave the reserve short for the length of the window. Send sourceExternalId and a retry is a no-op rather than a double credit.
-  Future<CreateCbxAccrualResponse> createCbxAccrual() async {
-    final response = await createCbxAccrualWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxAccrualRequest] createCbxAccrualRequest (required):
+  Future<CreateCbxAccrualResponse> createCbxAccrual(CreateCbxAccrualRequest createCbxAccrualRequest,) async {
+    final response = await createCbxAccrualWithHttpInfo(createCbxAccrualRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -71,19 +84,28 @@ class CBXApi {
   /// Prefer this over POST /accruals when you want us to do the rate maths — it resolves the tier, the boost and the stake boost, charges your boost budget in the same transaction, and records what rate was actually granted. If a matching boost cannot fund the order, the accrual falls back to your un-boosted rate and `boostBudgetExhausted` is true. Idempotent on externalId: a retried webhook neither accrues twice nor charges your budget twice.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCbxAccrualPurchaseWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxAccrualPurchaseRequest] createCbxAccrualPurchaseRequest (required):
+  Future<Response> createCbxAccrualPurchaseWithHttpInfo(CreateCbxAccrualPurchaseRequest createCbxAccrualPurchaseRequest,) async {
+    // Verify required params are set.
+    if (createCbxAccrualPurchaseRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxAccrualPurchaseRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/accruals/purchase';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxAccrualPurchaseRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -101,8 +123,12 @@ class CBXApi {
   /// Accrue cashback for an order at the resolved rate.
   ///
   /// Prefer this over POST /accruals when you want us to do the rate maths — it resolves the tier, the boost and the stake boost, charges your boost budget in the same transaction, and records what rate was actually granted. If a matching boost cannot fund the order, the accrual falls back to your un-boosted rate and `boostBudgetExhausted` is true. Idempotent on externalId: a retried webhook neither accrues twice nor charges your budget twice.
-  Future<CreateCbxAccrualPurchaseResponse> createCbxAccrualPurchase() async {
-    final response = await createCbxAccrualPurchaseWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxAccrualPurchaseRequest] createCbxAccrualPurchaseRequest (required):
+  Future<CreateCbxAccrualPurchaseResponse> createCbxAccrualPurchase(CreateCbxAccrualPurchaseRequest createCbxAccrualPurchaseRequest,) async {
+    final response = await createCbxAccrualPurchaseWithHttpInfo(createCbxAccrualPurchaseRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -125,10 +151,15 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] accrualId (required):
-  Future<Response> createCbxAccrualReverseWithHttpInfo(String accrualId,) async {
+  ///
+  /// * [ReasonRequest] reasonRequest (required):
+  Future<Response> createCbxAccrualReverseWithHttpInfo(String accrualId, ReasonRequest reasonRequest,) async {
     // Verify required params are set.
     if (accrualId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: accrualId');
+    }
+    if (reasonRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: reasonRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -136,14 +167,14 @@ class CBXApi {
       .replaceAll('{accrualId}', accrualId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = reasonRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -165,8 +196,10 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] accrualId (required):
-  Future<CreateCbxSpendReverseResponse> createCbxAccrualReverse(String accrualId,) async {
-    final response = await createCbxAccrualReverseWithHttpInfo(accrualId,);
+  ///
+  /// * [ReasonRequest] reasonRequest (required):
+  Future<CreateCbxSpendReverseResponse> createCbxAccrualReverse(String accrualId, ReasonRequest reasonRequest,) async {
+    final response = await createCbxAccrualReverseWithHttpInfo(accrualId, reasonRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -185,19 +218,28 @@ class CBXApi {
   /// Send CBX to our revenue wallet yourself, then present the signature. We read the actual balance delta at FINALIZED commitment — a confirmed transaction can still be dropped by a fork, and this grants real credit. One signature can be claimed exactly once. Priced at the spot when the claim is processed, not when you signed: pricing at send time would let somebody hold signed transfers and claim only the ones that moved in their favour. A 409 means the transaction has not finalized yet and you should retry; a 400 means it will never be claimable (failed, wrong mint, wrong destination).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCbxAdCreditPurchaseWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxAdCreditPurchaseRequest] createCbxAdCreditPurchaseRequest (required):
+  Future<Response> createCbxAdCreditPurchaseWithHttpInfo(CreateCbxAdCreditPurchaseRequest createCbxAdCreditPurchaseRequest,) async {
+    // Verify required params are set.
+    if (createCbxAdCreditPurchaseRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxAdCreditPurchaseRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/ad-credit/purchase';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxAdCreditPurchaseRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -215,8 +257,12 @@ class CBXApi {
   /// Claim ad credit against a CBX transfer you sent.
   ///
   /// Send CBX to our revenue wallet yourself, then present the signature. We read the actual balance delta at FINALIZED commitment — a confirmed transaction can still be dropped by a fork, and this grants real credit. One signature can be claimed exactly once. Priced at the spot when the claim is processed, not when you signed: pricing at send time would let somebody hold signed transfers and claim only the ones that moved in their favour. A 409 means the transaction has not finalized yet and you should retry; a 400 means it will never be claimable (failed, wrong mint, wrong destination).
-  Future<CreateCbxAdCreditPurchaseResponse> createCbxAdCreditPurchase() async {
-    final response = await createCbxAdCreditPurchaseWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxAdCreditPurchaseRequest] createCbxAdCreditPurchaseRequest (required):
+  Future<CreateCbxAdCreditPurchaseResponse> createCbxAdCreditPurchase(CreateCbxAdCreditPurchaseRequest createCbxAdCreditPurchaseRequest,) async {
+    final response = await createCbxAdCreditPurchaseWithHttpInfo(createCbxAdCreditPurchaseRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -235,19 +281,28 @@ class CBXApi {
   /// Credit is 1:1 with the market value of the tokens at confirmation. Refuses with 409 when there is no fresh price — pricing an entire prepaid budget off a guess is not something to do quietly.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCbxAdCreditQuoteWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxSubjectStakeRequest] createCbxSubjectStakeRequest (required):
+  Future<Response> createCbxAdCreditQuoteWithHttpInfo(CreateCbxSubjectStakeRequest createCbxSubjectStakeRequest,) async {
+    // Verify required params are set.
+    if (createCbxSubjectStakeRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxSubjectStakeRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/ad-credit/quote';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxSubjectStakeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -265,8 +320,12 @@ class CBXApi {
   /// What a given number of tokens buys in ad credit.
   ///
   /// Credit is 1:1 with the market value of the tokens at confirmation. Refuses with 409 when there is no fresh price — pricing an entire prepaid budget off a guess is not something to do quietly.
-  Future<CreateCbxAdCreditQuoteResponse> createCbxAdCreditQuote() async {
-    final response = await createCbxAdCreditQuoteWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxSubjectStakeRequest] createCbxSubjectStakeRequest (required):
+  Future<CreateCbxAdCreditQuoteResponse> createCbxAdCreditQuote(CreateCbxSubjectStakeRequest createCbxSubjectStakeRequest,) async {
+    final response = await createCbxAdCreditQuoteWithHttpInfo(createCbxSubjectStakeRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -285,19 +344,28 @@ class CBXApi {
   /// Spends what the balance covers and reports the rest as `shortfallCents` — the campaign should stop there rather than running on credit that does not exist. 20% of what is spent moves to the community events pool and 80% is operator revenue; the split happens on SPEND rather than at purchase, because the pool's share is earned when the advertising is actually delivered. Idempotent on externalId: pass your billing-period id so a retried run does not consume the same credit twice.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCbxAdCreditSpendWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxAdCreditSpendRequest] createCbxAdCreditSpendRequest (required):
+  Future<Response> createCbxAdCreditSpendWithHttpInfo(CreateCbxAdCreditSpendRequest createCbxAdCreditSpendRequest,) async {
+    // Verify required params are set.
+    if (createCbxAdCreditSpendRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxAdCreditSpendRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/ad-credit/spend';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxAdCreditSpendRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -315,8 +383,12 @@ class CBXApi {
   /// Consume credit for a billing period.
   ///
   /// Spends what the balance covers and reports the rest as `shortfallCents` — the campaign should stop there rather than running on credit that does not exist. 20% of what is spent moves to the community events pool and 80% is operator revenue; the split happens on SPEND rather than at purchase, because the pool's share is earned when the advertising is actually delivered. Idempotent on externalId: pass your billing-period id so a retried run does not consume the same credit twice.
-  Future<CreateCbxAdCreditSpendResponse> createCbxAdCreditSpend() async {
-    final response = await createCbxAdCreditSpendWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxAdCreditSpendRequest] createCbxAdCreditSpendRequest (required):
+  Future<CreateCbxAdCreditSpendResponse> createCbxAdCreditSpend(CreateCbxAdCreditSpendRequest createCbxAdCreditSpendRequest,) async {
+    final response = await createCbxAdCreditSpendWithHttpInfo(createCbxAdCreditSpendRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -335,19 +407,28 @@ class CBXApi {
   /// Performance marketing priced in CBX: the spend lands as a durable balance the buyer returns to use, rather than a one-time price cut they pocket. A boost REPLACES the base or tier rate rather than adding to it — you are stating the total you will pay, and it is priced against your margin. Targeting is matched by equality on one facet; most specific wins (sku > collection > category > all). Kinds: all, category, sku, collection.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCbxBoostWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxBoostRequest] createCbxBoostRequest (required):
+  Future<Response> createCbxBoostWithHttpInfo(CreateCbxBoostRequest createCbxBoostRequest,) async {
+    // Verify required params are set.
+    if (createCbxBoostRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxBoostRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/boosts';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxBoostRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -365,8 +446,12 @@ class CBXApi {
   /// Fund elevated cashback on matching items.
   ///
   /// Performance marketing priced in CBX: the spend lands as a durable balance the buyer returns to use, rather than a one-time price cut they pocket. A boost REPLACES the base or tier rate rather than adding to it — you are stating the total you will pay, and it is priced against your margin. Targeting is matched by equality on one facet; most specific wins (sku > collection > category > all). Kinds: all, category, sku, collection.
-  Future<CreateCbxBoostResponse> createCbxBoost() async {
-    final response = await createCbxBoostWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxBoostRequest] createCbxBoostRequest (required):
+  Future<CreateCbxBoostResponse> createCbxBoost(CreateCbxBoostRequest createCbxBoostRequest,) async {
+    final response = await createCbxBoostWithHttpInfo(createCbxBoostRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -449,19 +534,28 @@ class CBXApi {
   /// Nothing is paid until it is previewed, approved and executed. Available metrics: accruals_count, accrued_cents, spend_count, spend_base_units — all of them measure activity inside the window. `capPerSubject` is worth setting on a proportional campaign: without it one large participant can take almost the whole pool, which makes the event pointless for everybody else.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCbxCampaignWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxCampaignRequest] createCbxCampaignRequest (required):
+  Future<Response> createCbxCampaignWithHttpInfo(CreateCbxCampaignRequest createCbxCampaignRequest,) async {
+    // Verify required params are set.
+    if (createCbxCampaignRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxCampaignRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/campaigns';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxCampaignRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -479,8 +573,12 @@ class CBXApi {
   /// Create a campaign in draft.
   ///
   /// Nothing is paid until it is previewed, approved and executed. Available metrics: accruals_count, accrued_cents, spend_count, spend_base_units — all of them measure activity inside the window. `capPerSubject` is worth setting on a proportional campaign: without it one large participant can take almost the whole pool, which makes the event pointless for everybody else.
-  Future<CreateCbxCampaignResponse> createCbxCampaign() async {
-    final response = await createCbxCampaignWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxCampaignRequest] createCbxCampaignRequest (required):
+  Future<CreateCbxCampaignResponse> createCbxCampaign(CreateCbxCampaignRequest createCbxCampaignRequest,) async {
+    final response = await createCbxCampaignWithHttpInfo(createCbxCampaignRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -563,10 +661,15 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] campaignId (required):
-  Future<Response> createCbxCampaignExecuteByCampaignIdWithHttpInfo(String campaignId,) async {
+  ///
+  /// * [CreateCbxCampaignExecuteByCampaignIdRequest] createCbxCampaignExecuteByCampaignIdRequest (required):
+  Future<Response> createCbxCampaignExecuteByCampaignIdWithHttpInfo(String campaignId, CreateCbxCampaignExecuteByCampaignIdRequest createCbxCampaignExecuteByCampaignIdRequest,) async {
     // Verify required params are set.
     if (campaignId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: campaignId');
+    }
+    if (createCbxCampaignExecuteByCampaignIdRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxCampaignExecuteByCampaignIdRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -574,14 +677,14 @@ class CBXApi {
       .replaceAll('{campaignId}', campaignId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxCampaignExecuteByCampaignIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -603,8 +706,10 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] campaignId (required):
-  Future<CreateCbxCampaignExecuteByCampaignIdResponse> createCbxCampaignExecuteByCampaignId(String campaignId,) async {
-    final response = await createCbxCampaignExecuteByCampaignIdWithHttpInfo(campaignId,);
+  ///
+  /// * [CreateCbxCampaignExecuteByCampaignIdRequest] createCbxCampaignExecuteByCampaignIdRequest (required):
+  Future<CreateCbxCampaignExecuteByCampaignIdResponse> createCbxCampaignExecuteByCampaignId(String campaignId, CreateCbxCampaignExecuteByCampaignIdRequest createCbxCampaignExecuteByCampaignIdRequest,) async {
+    final response = await createCbxCampaignExecuteByCampaignIdWithHttpInfo(campaignId, createCbxCampaignExecuteByCampaignIdRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -687,19 +792,28 @@ class CBXApi {
   /// The balance is debited here, before anything is sent, which is the only safe order: sending first and debiting after means a crash between the two pays somebody and never charges them, and that is unrecoverable. A crash after this leaves a reserved balance and a pending claim, which is recoverable by looking at the chain. Send the same idempotencyKey to retry safely.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCbxClaimWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxClaimRequest] createCbxClaimRequest (required):
+  Future<Response> createCbxClaimWithHttpInfo(CreateCbxClaimRequest createCbxClaimRequest,) async {
+    // Verify required params are set.
+    if (createCbxClaimRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxClaimRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/claims';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxClaimRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -717,8 +831,12 @@ class CBXApi {
   /// Reserve a claim. Debits the balance and queues the transfer.
   ///
   /// The balance is debited here, before anything is sent, which is the only safe order: sending first and debiting after means a crash between the two pays somebody and never charges them, and that is unrecoverable. A crash after this leaves a reserved balance and a pending claim, which is recoverable by looking at the chain. Send the same idempotencyKey to retry safely.
-  Future<CreateCbxClaimResponse> createCbxClaim() async {
-    final response = await createCbxClaimWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxClaimRequest] createCbxClaimRequest (required):
+  Future<CreateCbxClaimResponse> createCbxClaim(CreateCbxClaimRequest createCbxClaimRequest,) async {
+    final response = await createCbxClaimWithHttpInfo(createCbxClaimRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -737,19 +855,28 @@ class CBXApi {
   /// Every fee at cost, so a confirm screen can show the breakdown before the user agrees. The network fee is passed through at actual cost and includes the one-time account rent when the recipient has no token account yet — that rent is a recoverable deposit on an account the USER owns, not a fee we keep.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCbxClaimQuoteWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxClaimQuoteRequest] createCbxClaimQuoteRequest (required):
+  Future<Response> createCbxClaimQuoteWithHttpInfo(CreateCbxClaimQuoteRequest createCbxClaimQuoteRequest,) async {
+    // Verify required params are set.
+    if (createCbxClaimQuoteRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxClaimQuoteRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/claims/quote';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxClaimQuoteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -767,8 +894,12 @@ class CBXApi {
   /// What a claim would cost, without committing to it.
   ///
   /// Every fee at cost, so a confirm screen can show the breakdown before the user agrees. The network fee is passed through at actual cost and includes the one-time account rent when the recipient has no token account yet — that rent is a recoverable deposit on an account the USER owns, not a fee we keep.
-  Future<CreateCbxClaimQuoteResponse> createCbxClaimQuote() async {
-    final response = await createCbxClaimQuoteWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxClaimQuoteRequest] createCbxClaimQuoteRequest (required):
+  Future<CreateCbxClaimQuoteResponse> createCbxClaimQuote(CreateCbxClaimQuoteRequest createCbxClaimQuoteRequest,) async {
+    final response = await createCbxClaimQuoteWithHttpInfo(createCbxClaimQuoteRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -851,19 +982,28 @@ class CBXApi {
   /// The advance lands as GRANT balance: in-platform only, so it cannot be withdrawn, cannot be turned into cash and absconded with, and adds nothing to the float that could hit an order book. Restricted to wholesale channels — the limit was sized on the theory that the advance buys goods that get sold and generate the payout stream repaying it, and credit spent on a subscription does not create that stream. Refuses if the reserve has no unallocated tokens: credit is real value and cannot be advanced against tokens that do not exist. Idempotent on externalId.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCbxCreditDrawWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxCreditDrawRequest] createCbxCreditDrawRequest (required):
+  Future<Response> createCbxCreditDrawWithHttpInfo(CreateCbxCreditDrawRequest createCbxCreditDrawRequest,) async {
+    // Verify required params are set.
+    if (createCbxCreditDrawRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxCreditDrawRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/credit/draw';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxCreditDrawRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -881,8 +1021,12 @@ class CBXApi {
   /// Draw against a line, receiving grant credit.
   ///
   /// The advance lands as GRANT balance: in-platform only, so it cannot be withdrawn, cannot be turned into cash and absconded with, and adds nothing to the float that could hit an order book. Restricted to wholesale channels — the limit was sized on the theory that the advance buys goods that get sold and generate the payout stream repaying it, and credit spent on a subscription does not create that stream. Refuses if the reserve has no unallocated tokens: credit is real value and cannot be advanced against tokens that do not exist. Idempotent on externalId.
-  Future<CreateCbxCreditDrawResponse> createCbxCreditDraw() async {
-    final response = await createCbxCreditDrawWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxCreditDrawRequest] createCbxCreditDrawRequest (required):
+  Future<CreateCbxCreditDrawResponse> createCbxCreditDraw(CreateCbxCreditDrawRequest createCbxCreditDrawRequest,) async {
+    final response = await createCbxCreditDrawWithHttpInfo(createCbxCreditDrawRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -901,19 +1045,28 @@ class CBXApi {
   /// The only lever over a line, and deliberately the only one. A seller who took inventory on Tuesday keeps Tuesday's terms whatever the token does on Wednesday — the only way a credit product sits next to a volatile asset without transmitting its volatility.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCbxCreditFreezeWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxCreditFreezeRequest] createCbxCreditFreezeRequest (required):
+  Future<Response> createCbxCreditFreezeWithHttpInfo(CreateCbxCreditFreezeRequest createCbxCreditFreezeRequest,) async {
+    // Verify required params are set.
+    if (createCbxCreditFreezeRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxCreditFreezeRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/credit/freeze';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxCreditFreezeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -931,8 +1084,12 @@ class CBXApi {
   /// Stop new draws. Leaves the drawn balance on its terms.
   ///
   /// The only lever over a line, and deliberately the only one. A seller who took inventory on Tuesday keeps Tuesday's terms whatever the token does on Wednesday — the only way a credit product sits next to a volatile asset without transmitting its volatility.
-  Future<CreateCbxCreditFreezeResponse> createCbxCreditFreeze() async {
-    final response = await createCbxCreditFreezeWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxCreditFreezeRequest] createCbxCreditFreezeRequest (required):
+  Future<CreateCbxCreditFreezeResponse> createCbxCreditFreeze(CreateCbxCreditFreezeRequest createCbxCreditFreezeRequest,) async {
+    final response = await createCbxCreditFreezeWithHttpInfo(createCbxCreditFreezeRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1001,19 +1158,28 @@ class CBXApi {
   /// `treasury` scope, which looks backwards next to a draw needing only `spend` and is deliberate: a forged repayment writes off real money owed to us, while a forged draw hands out credit spendable only in our own marketplace. The scope follows the loss. Clamped to what is outstanding — a payout larger than the debt would otherwise push the balance negative and read as credit nobody underwrote.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCbxCreditRepayWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxCreditRepayRequest] createCbxCreditRepayRequest (required):
+  Future<Response> createCbxCreditRepayWithHttpInfo(CreateCbxCreditRepayRequest createCbxCreditRepayRequest,) async {
+    // Verify required params are set.
+    if (createCbxCreditRepayRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxCreditRepayRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/credit/repay';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxCreditRepayRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1031,8 +1197,12 @@ class CBXApi {
   /// Apply a repayment to a line.
   ///
   /// `treasury` scope, which looks backwards next to a draw needing only `spend` and is deliberate: a forged repayment writes off real money owed to us, while a forged draw hands out credit spendable only in our own marketplace. The scope follows the loss. Clamped to what is outstanding — a payout larger than the debt would otherwise push the balance negative and read as credit nobody underwrote.
-  Future<CreateCbxCreditRepayResponse> createCbxCreditRepay() async {
-    final response = await createCbxCreditRepayWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxCreditRepayRequest] createCbxCreditRepayRequest (required):
+  Future<CreateCbxCreditRepayResponse> createCbxCreditRepay(CreateCbxCreditRepayRequest createCbxCreditRepayRequest,) async {
+    final response = await createCbxCreditRepayWithHttpInfo(createCbxCreditRepayRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1051,19 +1221,28 @@ class CBXApi {
   /// Applies to the EVENTS POOL only — never free reserve surplus. Reserve surplus is the recirculation buffer that funds the next accrual without touching the market, so distributing it would force us to buy the same tokens back at spread plus MEV. `checkCadenceHours` bounds how often the rule may fire even when the pool is over the line: a pure threshold fires at an unpredictable moment, and the pool jumps most after a lapse sweep — precisely when engagement was worst. `distributeBps` is capped under 100% because draining the pool removes the standing balance that makes the next event credible. The rule decides WHEN only: firing opens a campaign that still needs preview, approval and execution. Metrics: accruals_count, accrued_cents, spend_count, spend_base_units.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCbxDisbursementRuleWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxDisbursementRuleRequest] createCbxDisbursementRuleRequest (required):
+  Future<Response> createCbxDisbursementRuleWithHttpInfo(CreateCbxDisbursementRuleRequest createCbxDisbursementRuleRequest,) async {
+    // Verify required params are set.
+    if (createCbxDisbursementRuleRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxDisbursementRuleRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/disbursement-rules';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxDisbursementRuleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1081,8 +1260,12 @@ class CBXApi {
   /// Fire a distribution when the events pool crosses a threshold.
   ///
   /// Applies to the EVENTS POOL only — never free reserve surplus. Reserve surplus is the recirculation buffer that funds the next accrual without touching the market, so distributing it would force us to buy the same tokens back at spread plus MEV. `checkCadenceHours` bounds how often the rule may fire even when the pool is over the line: a pure threshold fires at an unpredictable moment, and the pool jumps most after a lapse sweep — precisely when engagement was worst. `distributeBps` is capped under 100% because draining the pool removes the standing balance that makes the next event credible. The rule decides WHEN only: firing opens a campaign that still needs preview, approval and execution. Metrics: accruals_count, accrued_cents, spend_count, spend_base_units.
-  Future<CreateCbxDisbursementRuleResponse> createCbxDisbursementRule() async {
-    final response = await createCbxDisbursementRuleWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxDisbursementRuleRequest] createCbxDisbursementRuleRequest (required):
+  Future<CreateCbxDisbursementRuleResponse> createCbxDisbursementRule(CreateCbxDisbursementRuleRequest createCbxDisbursementRuleRequest,) async {
+    final response = await createCbxDisbursementRuleWithHttpInfo(createCbxDisbursementRuleRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1225,19 +1408,28 @@ class CBXApi {
   /// Setting `isDefault` moves the default off whatever held it — exactly one active default per merchant is enforced by a unique index, because two would make \"what rate did this user get\" depend on row order.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCbxEarnTierWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxEarnTierRequest] createCbxEarnTierRequest (required):
+  Future<Response> createCbxEarnTierWithHttpInfo(CreateCbxEarnTierRequest createCbxEarnTierRequest,) async {
+    // Verify required params are set.
+    if (createCbxEarnTierRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxEarnTierRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/earn-tiers';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxEarnTierRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1255,8 +1447,12 @@ class CBXApi {
   /// Define an earn term.
   ///
   /// Setting `isDefault` moves the default off whatever held it — exactly one active default per merchant is enforced by a unique index, because two would make \"what rate did this user get\" depend on row order.
-  Future<CreateCbxEarnTierResponse> createCbxEarnTier() async {
-    final response = await createCbxEarnTierWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxEarnTierRequest] createCbxEarnTierRequest (required):
+  Future<CreateCbxEarnTierResponse> createCbxEarnTier(CreateCbxEarnTierRequest createCbxEarnTierRequest,) async {
+    final response = await createCbxEarnTierWithHttpInfo(createCbxEarnTierRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1275,19 +1471,28 @@ class CBXApi {
   /// Resolve the rate without accruing anything, so a checkout can show the real number and its reason. `source` tells you whether it came from your base rate, a tier, or a boost; `stakeBoostBps` is the part the user's own stake contributed. Quoting does NOT reserve boost budget — a quote and the subsequent accrual can differ if the budget runs out in between, which is why the accrual response repeats the rate it actually granted.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCbxRateQuoteWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxRateQuoteRequest] createCbxRateQuoteRequest (required):
+  Future<Response> createCbxRateQuoteWithHttpInfo(CreateCbxRateQuoteRequest createCbxRateQuoteRequest,) async {
+    // Verify required params are set.
+    if (createCbxRateQuoteRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxRateQuoteRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/rates/quote';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxRateQuoteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1305,8 +1510,12 @@ class CBXApi {
   /// What would this order earn, and why.
   ///
   /// Resolve the rate without accruing anything, so a checkout can show the real number and its reason. `source` tells you whether it came from your base rate, a tier, or a boost; `stakeBoostBps` is the part the user's own stake contributed. Quoting does NOT reserve boost budget — a quote and the subsequent accrual can differ if the budget runs out in between, which is why the accrual response repeats the rate it actually granted.
-  Future<CreateCbxRateQuoteResponse> createCbxRateQuote() async {
-    final response = await createCbxRateQuoteWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxRateQuoteRequest] createCbxRateQuoteRequest (required):
+  Future<CreateCbxRateQuoteResponse> createCbxRateQuote(CreateCbxRateQuoteRequest createCbxRateQuoteRequest,) async {
+    final response = await createCbxRateQuoteWithHttpInfo(createCbxRateQuoteRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1325,19 +1534,28 @@ class CBXApi {
   /// Idempotent on (serviceKind, externalId) rather than externalId alone: a grading submission and a listing boost can legitimately share an id because they refer to the same item, and without the service in the key, boosting a listing you had already graded would return the grading receipt and never charge for the boost. Staked tokens cannot pay — the debit checks spendable balance, not total.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCbxRedemptionWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxRedemptionRequest] createCbxRedemptionRequest (required):
+  Future<Response> createCbxRedemptionWithHttpInfo(CreateCbxRedemptionRequest createCbxRedemptionRequest,) async {
+    // Verify required params are set.
+    if (createCbxRedemptionRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxRedemptionRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/redemptions';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxRedemptionRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1355,8 +1573,12 @@ class CBXApi {
   /// Pay for a service in CBX.
   ///
   /// Idempotent on (serviceKind, externalId) rather than externalId alone: a grading submission and a listing boost can legitimately share an id because they refer to the same item, and without the service in the key, boosting a listing you had already graded would return the grading receipt and never charge for the boost. Staked tokens cannot pay — the debit checks spendable balance, not total.
-  Future<CreateCbxRedemptionResponse> createCbxRedemption() async {
-    final response = await createCbxRedemptionWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxRedemptionRequest] createCbxRedemptionRequest (required):
+  Future<CreateCbxRedemptionResponse> createCbxRedemption(CreateCbxRedemptionRequest createCbxRedemptionRequest,) async {
+    final response = await createCbxRedemptionWithHttpInfo(createCbxRedemptionRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1375,19 +1597,28 @@ class CBXApi {
   /// Refuses with 409 when there is no fresh price. A dollar-priced service has no honest token quantity without a spot, and there is no safe direction to guess in — a guess either overcharges the user or undercharges us.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCbxRedemptionQuoteWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxRedemptionQuoteRequest] createCbxRedemptionQuoteRequest (required):
+  Future<Response> createCbxRedemptionQuoteWithHttpInfo(CreateCbxRedemptionQuoteRequest createCbxRedemptionQuoteRequest,) async {
+    // Verify required params are set.
+    if (createCbxRedemptionQuoteRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxRedemptionQuoteRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/redemptions/quote';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxRedemptionQuoteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1405,8 +1636,12 @@ class CBXApi {
   /// What a service costs in tokens right now.
   ///
   /// Refuses with 409 when there is no fresh price. A dollar-priced service has no honest token quantity without a spot, and there is no safe direction to guess in — a guess either overcharges the user or undercharges us.
-  Future<CreateCbxRedemptionQuoteResponse> createCbxRedemptionQuote() async {
-    final response = await createCbxRedemptionQuoteWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxRedemptionQuoteRequest] createCbxRedemptionQuoteRequest (required):
+  Future<CreateCbxRedemptionQuoteResponse> createCbxRedemptionQuote(CreateCbxRedemptionQuoteRequest createCbxRedemptionQuoteRequest,) async {
+    final response = await createCbxRedemptionQuoteWithHttpInfo(createCbxRedemptionQuoteRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1423,19 +1658,28 @@ class CBXApi {
   /// Register your reserve after granting the payout allowance. Verified on chain: mint, delegate and allowance are read from the token account.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCbxReserveWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxReserveRequest] createCbxReserveRequest (required):
+  Future<Response> createCbxReserveWithHttpInfo(CreateCbxReserveRequest createCbxReserveRequest,) async {
+    // Verify required params are set.
+    if (createCbxReserveRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxReserveRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/reserve';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxReserveRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1451,8 +1695,12 @@ class CBXApi {
   }
 
   /// Register your reserve after granting the payout allowance. Verified on chain: mint, delegate and allowance are read from the token account.
-  Future<CreateCbxReserveResponse> createCbxReserve() async {
-    final response = await createCbxReserveWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxReserveRequest] createCbxReserveRequest (required):
+  Future<CreateCbxReserveResponse> createCbxReserve(CreateCbxReserveRequest createCbxReserveRequest,) async {
+    final response = await createCbxReserveWithHttpInfo(createCbxReserveRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1471,19 +1719,25 @@ class CBXApi {
   /// Computes what is genuinely free — reserve minus outstanding balances, minus claims in flight, minus the pool, minus unswept revenue — and moves at most that. If the reserve is short it moves NOTHING, whatever the ledger says: an under-covered reserve is not a reason to stop paying users, it is a reason to stop paying yourself. Send dryRun to see the arithmetic without moving tokens.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCbxRevenueSweepWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxRevenueSweepRequest] createCbxRevenueSweepRequest:
+  Future<Response> createCbxRevenueSweepWithHttpInfo({ CreateCbxRevenueSweepRequest createCbxRevenueSweepRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/revenue/sweep';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxRevenueSweepRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1501,8 +1755,12 @@ class CBXApi {
   /// Move accrued revenue from the reserve to your revenue wallet.
   ///
   /// Computes what is genuinely free — reserve minus outstanding balances, minus claims in flight, minus the pool, minus unswept revenue — and moves at most that. If the reserve is short it moves NOTHING, whatever the ledger says: an under-covered reserve is not a reason to stop paying users, it is a reason to stop paying yourself. Send dryRun to see the arithmetic without moving tokens.
-  Future<CreateCbxRevenueSweepResponse> createCbxRevenueSweep() async {
-    final response = await createCbxRevenueSweepWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxRevenueSweepRequest] createCbxRevenueSweepRequest:
+  Future<CreateCbxRevenueSweepResponse> createCbxRevenueSweep({ CreateCbxRevenueSweepRequest createCbxRevenueSweepRequest, }) async {
+    final response = await createCbxRevenueSweepWithHttpInfo( createCbxRevenueSweepRequest: createCbxRevenueSweepRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1521,19 +1779,28 @@ class CBXApi {
   /// Debits the user exactly what they spent — the skim is never added on top, because making CBX worth less when used than when sold would invert the whole reason to spend rather than liquidate. The skim comes out of YOUR fee on the order and is capped against it, so an order paid entirely in saved-up CBX does not have its whole margin eaten. Idempotent on externalId: a retried checkout returns the original spend rather than debiting twice. Spending is always free and has no minimum — that asymmetry against the withdrawal fee is what steers toward spending without ever telling anyone they cannot have their money.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCbxSpendWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxSpendRequest] createCbxSpendRequest (required):
+  Future<Response> createCbxSpendWithHttpInfo(CreateCbxSpendRequest createCbxSpendRequest,) async {
+    // Verify required params are set.
+    if (createCbxSpendRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxSpendRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/spends';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxSpendRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1551,8 +1818,12 @@ class CBXApi {
   /// Redeem a user's CBX against an order.
   ///
   /// Debits the user exactly what they spent — the skim is never added on top, because making CBX worth less when used than when sold would invert the whole reason to spend rather than liquidate. The skim comes out of YOUR fee on the order and is capped against it, so an order paid entirely in saved-up CBX does not have its whole margin eaten. Idempotent on externalId: a retried checkout returns the original spend rather than debiting twice. Spending is always free and has no minimum — that asymmetry against the withdrawal fee is what steers toward spending without ever telling anyone they cannot have their money.
-  Future<CreateCbxSpendResponse> createCbxSpend() async {
-    final response = await createCbxSpendWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxSpendRequest] createCbxSpendRequest (required):
+  Future<CreateCbxSpendResponse> createCbxSpend(CreateCbxSpendRequest createCbxSpendRequest,) async {
+    final response = await createCbxSpendWithHttpInfo(createCbxSpendRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1575,10 +1846,15 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] externalId (required):
-  Future<Response> createCbxSpendReverseWithHttpInfo(String externalId,) async {
+  ///
+  /// * [ReasonRequest] reasonRequest (required):
+  Future<Response> createCbxSpendReverseWithHttpInfo(String externalId, ReasonRequest reasonRequest,) async {
     // Verify required params are set.
     if (externalId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: externalId');
+    }
+    if (reasonRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: reasonRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -1586,14 +1862,14 @@ class CBXApi {
       .replaceAll('{externalId}', externalId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = reasonRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1615,8 +1891,10 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] externalId (required):
-  Future<CreateCbxSpendReverseResponse> createCbxSpendReverse(String externalId,) async {
-    final response = await createCbxSpendReverseWithHttpInfo(externalId,);
+  ///
+  /// * [ReasonRequest] reasonRequest (required):
+  Future<CreateCbxSpendReverseResponse> createCbxSpendReverse(String externalId, ReasonRequest reasonRequest,) async {
+    final response = await createCbxSpendReverseWithHttpInfo(externalId, reasonRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1635,19 +1913,28 @@ class CBXApi {
   /// A user gets the highest tier their amount clears. `cooldownDays` is what makes the discount real: without a wait, a user stakes for the discount and unstakes the moment they want to withdraw, so the commitment it was priced against never existed.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCbxStakeTierWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxStakeTierRequest] createCbxStakeTierRequest (required):
+  Future<Response> createCbxStakeTierWithHttpInfo(CreateCbxStakeTierRequest createCbxStakeTierRequest,) async {
+    // Verify required params are set.
+    if (createCbxStakeTierRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxStakeTierRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/stake-tiers';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxStakeTierRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1665,8 +1952,12 @@ class CBXApi {
   /// Define a staking tier.
   ///
   /// A user gets the highest tier their amount clears. `cooldownDays` is what makes the discount real: without a wait, a user stakes for the discount and unstakes the moment they want to withdraw, so the commitment it was priced against never existed.
-  Future<CreateCbxStakeTierResponse> createCbxStakeTier() async {
-    final response = await createCbxStakeTierWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxStakeTierRequest] createCbxStakeTierRequest (required):
+  Future<CreateCbxStakeTierResponse> createCbxStakeTier(CreateCbxStakeTierRequest createCbxStakeTierRequest,) async {
+    final response = await createCbxStakeTierWithHttpInfo(createCbxStakeTierRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1685,19 +1976,28 @@ class CBXApi {
   /// Idempotent. Call it whenever you need a subject id; repeated calls with the same externalUserId return the same subject. Your user ids are opaque to us and unique only within your merchant, so two marketplaces can both have a user \"1\" without collision.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCbxSubjectWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxSubjectRequest] createCbxSubjectRequest (required):
+  Future<Response> createCbxSubjectWithHttpInfo(CreateCbxSubjectRequest createCbxSubjectRequest,) async {
+    // Verify required params are set.
+    if (createCbxSubjectRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxSubjectRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/subjects';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxSubjectRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1715,8 +2015,12 @@ class CBXApi {
   /// Map one of your user ids to a CBX subject.
   ///
   /// Idempotent. Call it whenever you need a subject id; repeated calls with the same externalUserId return the same subject. Your user ids are opaque to us and unique only within your merchant, so two marketplaces can both have a user \"1\" without collision.
-  Future<CreateCbxSubjectResponse> createCbxSubject() async {
-    final response = await createCbxSubjectWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxSubjectRequest] createCbxSubjectRequest (required):
+  Future<CreateCbxSubjectResponse> createCbxSubject(CreateCbxSubjectRequest createCbxSubjectRequest,) async {
+    final response = await createCbxSubjectWithHttpInfo(createCbxSubjectRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1739,10 +2043,15 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<Response> createCbxSubjectGrantWithHttpInfo(String subjectId,) async {
+  ///
+  /// * [CreateCbxSubjectGrantRequest] createCbxSubjectGrantRequest (required):
+  Future<Response> createCbxSubjectGrantWithHttpInfo(String subjectId, CreateCbxSubjectGrantRequest createCbxSubjectGrantRequest,) async {
     // Verify required params are set.
     if (subjectId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectId');
+    }
+    if (createCbxSubjectGrantRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxSubjectGrantRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -1750,14 +2059,14 @@ class CBXApi {
       .replaceAll('{subjectId}', subjectId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxSubjectGrantRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1779,8 +2088,10 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<CreateCbxSubjectGrantResponse> createCbxSubjectGrant(String subjectId,) async {
-    final response = await createCbxSubjectGrantWithHttpInfo(subjectId,);
+  ///
+  /// * [CreateCbxSubjectGrantRequest] createCbxSubjectGrantRequest (required):
+  Future<CreateCbxSubjectGrantResponse> createCbxSubjectGrant(String subjectId, CreateCbxSubjectGrantRequest createCbxSubjectGrantRequest,) async {
+    final response = await createCbxSubjectGrantWithHttpInfo(subjectId, createCbxSubjectGrantRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1803,10 +2114,15 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<Response> createCbxSubjectSpendPlanWithHttpInfo(String subjectId,) async {
+  ///
+  /// * [CreateCbxSubjectSpendPlanRequest] createCbxSubjectSpendPlanRequest (required):
+  Future<Response> createCbxSubjectSpendPlanWithHttpInfo(String subjectId, CreateCbxSubjectSpendPlanRequest createCbxSubjectSpendPlanRequest,) async {
     // Verify required params are set.
     if (subjectId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectId');
+    }
+    if (createCbxSubjectSpendPlanRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxSubjectSpendPlanRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -1814,14 +2130,14 @@ class CBXApi {
       .replaceAll('{subjectId}', subjectId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxSubjectSpendPlanRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1843,8 +2159,10 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<CreateCbxSubjectSpendPlanResponse> createCbxSubjectSpendPlan(String subjectId,) async {
-    final response = await createCbxSubjectSpendPlanWithHttpInfo(subjectId,);
+  ///
+  /// * [CreateCbxSubjectSpendPlanRequest] createCbxSubjectSpendPlanRequest (required):
+  Future<CreateCbxSubjectSpendPlanResponse> createCbxSubjectSpendPlan(String subjectId, CreateCbxSubjectSpendPlanRequest createCbxSubjectSpendPlanRequest,) async {
+    final response = await createCbxSubjectSpendPlanWithHttpInfo(subjectId, createCbxSubjectSpendPlanRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1867,10 +2185,15 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<Response> createCbxSubjectStakeWithHttpInfo(String subjectId,) async {
+  ///
+  /// * [CreateCbxSubjectStakeRequest] createCbxSubjectStakeRequest (required):
+  Future<Response> createCbxSubjectStakeWithHttpInfo(String subjectId, CreateCbxSubjectStakeRequest createCbxSubjectStakeRequest,) async {
     // Verify required params are set.
     if (subjectId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectId');
+    }
+    if (createCbxSubjectStakeRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxSubjectStakeRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -1878,14 +2201,14 @@ class CBXApi {
       .replaceAll('{subjectId}', subjectId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxSubjectStakeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1907,8 +2230,10 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<CreateCbxSubjectStakeResponse> createCbxSubjectStake(String subjectId,) async {
-    final response = await createCbxSubjectStakeWithHttpInfo(subjectId,);
+  ///
+  /// * [CreateCbxSubjectStakeRequest] createCbxSubjectStakeRequest (required):
+  Future<CreateCbxSubjectStakeResponse> createCbxSubjectStake(String subjectId, CreateCbxSubjectStakeRequest createCbxSubjectStakeRequest,) async {
+    final response = await createCbxSubjectStakeWithHttpInfo(subjectId, createCbxSubjectStakeRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1991,19 +2316,28 @@ class CBXApi {
   /// Present the returned `message` verbatim to the user's wallet for signing. It binds your merchant, their subject, the address and a single-use nonce, so the resulting signature is not transferable to another address or account. A signature is required because there is no custody here: a send cannot be undone, so a typo or a swapped address is permanent.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCbxWalletChallengeWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxWalletChallengeRequest] createCbxWalletChallengeRequest (required):
+  Future<Response> createCbxWalletChallengeWithHttpInfo(CreateCbxWalletChallengeRequest createCbxWalletChallengeRequest,) async {
+    // Verify required params are set.
+    if (createCbxWalletChallengeRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxWalletChallengeRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/wallets/challenge';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxWalletChallengeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2021,8 +2355,12 @@ class CBXApi {
   /// Start wallet verification. Returns a message for the user to sign.
   ///
   /// Present the returned `message` verbatim to the user's wallet for signing. It binds your merchant, their subject, the address and a single-use nonce, so the resulting signature is not transferable to another address or account. A signature is required because there is no custody here: a send cannot be undone, so a typo or a swapped address is permanent.
-  Future<CreateCbxWalletChallengeResponse> createCbxWalletChallenge() async {
-    final response = await createCbxWalletChallengeWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxWalletChallengeRequest] createCbxWalletChallengeRequest (required):
+  Future<CreateCbxWalletChallengeResponse> createCbxWalletChallenge(CreateCbxWalletChallengeRequest createCbxWalletChallengeRequest,) async {
+    final response = await createCbxWalletChallengeWithHttpInfo(createCbxWalletChallengeRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2041,19 +2379,28 @@ class CBXApi {
   /// Everything is read from the CHAIN at finalized commitment — the amount, the payer, the destination. Nothing you assert about the payment is trusted, because a client that can state its own payment amount can state a larger one. The response `releaseDecision` is about the ORDER, not the payment: by the time we see a signature the tokens have moved and cannot be un-moved, so the only decision left is whether to hand over goods. `release` means ship. `review` means hold — a person needs to look, and that includes the case where no screening provider is configured. `refuse` means do not ship; the payment is still recorded, because we received the tokens and that fact does not go away. Idempotent twice over: on txSig globally, so one payment cannot pay two orders, and on (merchant, externalId), so one order is not paid twice. A 409 means the transaction has not finalized yet and you should retry; a 400 means it never will be claimable.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCbxWalletPaymentConfirmWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxWalletPaymentConfirmRequest] createCbxWalletPaymentConfirmRequest (required):
+  Future<Response> createCbxWalletPaymentConfirmWithHttpInfo(CreateCbxWalletPaymentConfirmRequest createCbxWalletPaymentConfirmRequest,) async {
+    // Verify required params are set.
+    if (createCbxWalletPaymentConfirmRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxWalletPaymentConfirmRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/wallet-payments/confirm';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxWalletPaymentConfirmRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2071,8 +2418,12 @@ class CBXApi {
   /// Present the signature. Returns a ship / do-not-ship decision.
   ///
   /// Everything is read from the CHAIN at finalized commitment — the amount, the payer, the destination. Nothing you assert about the payment is trusted, because a client that can state its own payment amount can state a larger one. The response `releaseDecision` is about the ORDER, not the payment: by the time we see a signature the tokens have moved and cannot be un-moved, so the only decision left is whether to hand over goods. `release` means ship. `review` means hold — a person needs to look, and that includes the case where no screening provider is configured. `refuse` means do not ship; the payment is still recorded, because we received the tokens and that fact does not go away. Idempotent twice over: on txSig globally, so one payment cannot pay two orders, and on (merchant, externalId), so one order is not paid twice. A 409 means the transaction has not finalized yet and you should retry; a 400 means it never will be claimable.
-  Future<CreateCbxWalletPaymentConfirmResponse> createCbxWalletPaymentConfirm() async {
-    final response = await createCbxWalletPaymentConfirmWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxWalletPaymentConfirmRequest] createCbxWalletPaymentConfirmRequest (required):
+  Future<CreateCbxWalletPaymentConfirmResponse> createCbxWalletPaymentConfirm(CreateCbxWalletPaymentConfirmRequest createCbxWalletPaymentConfirmRequest,) async {
+    final response = await createCbxWalletPaymentConfirmWithHttpInfo(createCbxWalletPaymentConfirmRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2091,19 +2442,28 @@ class CBXApi {
   /// Returns an unsigned, base64 transaction. The buyer's wallet signs and submits it; we never hold a key or a delegation and never submit anything, so the platform has no authority over their tokens at any point. RESERVES NOTHING — no row, no hold, no balance change. The buyer may never sign it. The SIGNATURE is the event, so treat this as a convenience and not a commitment. `lastValidBlockHeight` is when it expires: a wallet prompt left open for a couple of minutes produces a transaction the chain will reject, and you should re-quote rather than retry. `payerCanCover` is a courtesy read of their balance so you can warn before a prompt rather than after a failure; null means we could not read it, which is not the same as \"no\". The buyer needs no prior wallet registration: a payment proves control of the tokens, which is what a connect-and-verify step would have been proving.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCbxWalletPaymentQuoteWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxWalletPaymentQuoteRequest] createCbxWalletPaymentQuoteRequest (required):
+  Future<Response> createCbxWalletPaymentQuoteWithHttpInfo(CreateCbxWalletPaymentQuoteRequest createCbxWalletPaymentQuoteRequest,) async {
+    // Verify required params are set.
+    if (createCbxWalletPaymentQuoteRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxWalletPaymentQuoteRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/wallet-payments/quote';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxWalletPaymentQuoteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2121,8 +2481,12 @@ class CBXApi {
   /// Build a transfer for the buyer to sign themselves.
   ///
   /// Returns an unsigned, base64 transaction. The buyer's wallet signs and submits it; we never hold a key or a delegation and never submit anything, so the platform has no authority over their tokens at any point. RESERVES NOTHING — no row, no hold, no balance change. The buyer may never sign it. The SIGNATURE is the event, so treat this as a convenience and not a commitment. `lastValidBlockHeight` is when it expires: a wallet prompt left open for a couple of minutes produces a transaction the chain will reject, and you should re-quote rather than retry. `payerCanCover` is a courtesy read of their balance so you can warn before a prompt rather than after a failure; null means we could not read it, which is not the same as \"no\". The buyer needs no prior wallet registration: a payment proves control of the tokens, which is what a connect-and-verify step would have been proving.
-  Future<CreateCbxWalletPaymentQuoteResponse> createCbxWalletPaymentQuote() async {
-    final response = await createCbxWalletPaymentQuoteWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxWalletPaymentQuoteRequest] createCbxWalletPaymentQuoteRequest (required):
+  Future<CreateCbxWalletPaymentQuoteResponse> createCbxWalletPaymentQuote(CreateCbxWalletPaymentQuoteRequest createCbxWalletPaymentQuoteRequest,) async {
+    final response = await createCbxWalletPaymentQuoteWithHttpInfo(createCbxWalletPaymentQuoteRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2145,10 +2509,15 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] paymentId (required):
-  Future<Response> createCbxWalletPaymentResolveWithHttpInfo(String paymentId,) async {
+  ///
+  /// * [CreateCbxWalletPaymentResolveRequest] createCbxWalletPaymentResolveRequest (required):
+  Future<Response> createCbxWalletPaymentResolveWithHttpInfo(String paymentId, CreateCbxWalletPaymentResolveRequest createCbxWalletPaymentResolveRequest,) async {
     // Verify required params are set.
     if (paymentId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: paymentId');
+    }
+    if (createCbxWalletPaymentResolveRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxWalletPaymentResolveRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -2156,14 +2525,14 @@ class CBXApi {
       .replaceAll('{paymentId}', paymentId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxWalletPaymentResolveRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2185,8 +2554,10 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] paymentId (required):
-  Future<CreateCbxWalletPaymentResolveResponse> createCbxWalletPaymentResolve(String paymentId,) async {
-    final response = await createCbxWalletPaymentResolveWithHttpInfo(paymentId,);
+  ///
+  /// * [CreateCbxWalletPaymentResolveRequest] createCbxWalletPaymentResolveRequest (required):
+  Future<CreateCbxWalletPaymentResolveResponse> createCbxWalletPaymentResolve(String paymentId, CreateCbxWalletPaymentResolveRequest createCbxWalletPaymentResolveRequest,) async {
+    final response = await createCbxWalletPaymentResolveWithHttpInfo(paymentId, createCbxWalletPaymentResolveRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2205,19 +2576,28 @@ class CBXApi {
   /// The signature is checked against the message WE issued and stored, never one supplied here. The nonce is single-use, so the same signature cannot re-verify an address later.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCbxWalletVerifyWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxWalletVerifyRequest] createCbxWalletVerifyRequest (required):
+  Future<Response> createCbxWalletVerifyWithHttpInfo(CreateCbxWalletVerifyRequest createCbxWalletVerifyRequest,) async {
+    // Verify required params are set.
+    if (createCbxWalletVerifyRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxWalletVerifyRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/wallets/verify';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createCbxWalletVerifyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2235,8 +2615,12 @@ class CBXApi {
   /// Complete wallet verification with the user's signature.
   ///
   /// The signature is checked against the message WE issued and stored, never one supplied here. The nonce is single-use, so the same signature cannot re-verify an address later.
-  Future<CreateCbxWalletVerifyResponse> createCbxWalletVerify() async {
-    final response = await createCbxWalletVerifyWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateCbxWalletVerifyRequest] createCbxWalletVerifyRequest (required):
+  Future<CreateCbxWalletVerifyResponse> createCbxWalletVerify(CreateCbxWalletVerifyRequest createCbxWalletVerifyRequest,) async {
+    final response = await createCbxWalletVerifyWithHttpInfo(createCbxWalletVerifyRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

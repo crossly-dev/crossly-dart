@@ -160,14 +160,14 @@ class CreateWorldExperiencePlaceAssistantResponseDataAllowanceReasonEnum {
 
   String toJson() => value;
 
-  static const monthly = CreateWorldExperiencePlaceAssistantResponseDataAllowanceReasonEnum._(r'monthly');
   static const daily = CreateWorldExperiencePlaceAssistantResponseDataAllowanceReasonEnum._(r'daily');
+  static const monthly = CreateWorldExperiencePlaceAssistantResponseDataAllowanceReasonEnum._(r'monthly');
   static const plan = CreateWorldExperiencePlaceAssistantResponseDataAllowanceReasonEnum._(r'plan');
 
   /// List of all possible values in this [enum][CreateWorldExperiencePlaceAssistantResponseDataAllowanceReasonEnum].
   static const values = <CreateWorldExperiencePlaceAssistantResponseDataAllowanceReasonEnum>[
-    monthly,
     daily,
+    monthly,
     plan,
   ];
 
@@ -200,8 +200,8 @@ class CreateWorldExperiencePlaceAssistantResponseDataAllowanceReasonEnumTypeTran
   CreateWorldExperiencePlaceAssistantResponseDataAllowanceReasonEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'monthly': return CreateWorldExperiencePlaceAssistantResponseDataAllowanceReasonEnum.monthly;
         case r'daily': return CreateWorldExperiencePlaceAssistantResponseDataAllowanceReasonEnum.daily;
+        case r'monthly': return CreateWorldExperiencePlaceAssistantResponseDataAllowanceReasonEnum.monthly;
         case r'plan': return CreateWorldExperiencePlaceAssistantResponseDataAllowanceReasonEnum.plan;
         default:
           if (allowNull == false) {

@@ -59,7 +59,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createMobilePushToken**
-> OkResponse createMobilePushToken()
+> OkResponse createMobilePushToken(createMobilePushTokenRequest)
 
 Register an Expo push token for this user.
 
@@ -74,9 +74,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = MobileApi();
+final createMobilePushTokenRequest = CreateMobilePushTokenRequest(); // CreateMobilePushTokenRequest | 
 
 try {
-    final result = api_instance.createMobilePushToken();
+    final result = api_instance.createMobilePushToken(createMobilePushTokenRequest);
     print(result);
 } catch (e) {
     print('Exception when calling MobileApi->createMobilePushToken: $e\n');
@@ -84,7 +85,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createMobilePushTokenRequest** | **CreateMobilePushTokenRequest**|  | 
 
 ### Return type
 
@@ -96,7 +100,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

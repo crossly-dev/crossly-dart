@@ -210,16 +210,16 @@ class GetEventPolicyResponseDataMatrixOwnershipEnum {
 
   String toJson() => value;
 
-  static const imported = GetEventPolicyResponseDataMatrixOwnershipEnum._(r'imported');
   static const crossly = GetEventPolicyResponseDataMatrixOwnershipEnum._(r'crossly');
+  static const imported = GetEventPolicyResponseDataMatrixOwnershipEnum._(r'imported');
   static const otherTool = GetEventPolicyResponseDataMatrixOwnershipEnum._(r'other_tool');
   static const appManaged = GetEventPolicyResponseDataMatrixOwnershipEnum._(r'app_managed');
   static const untracked = GetEventPolicyResponseDataMatrixOwnershipEnum._(r'untracked');
 
   /// List of all possible values in this [enum][GetEventPolicyResponseDataMatrixOwnershipEnum].
   static const values = <GetEventPolicyResponseDataMatrixOwnershipEnum>[
-    imported,
     crossly,
+    imported,
     otherTool,
     appManaged,
     untracked,
@@ -254,8 +254,8 @@ class GetEventPolicyResponseDataMatrixOwnershipEnumTypeTransformer {
   GetEventPolicyResponseDataMatrixOwnershipEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'imported': return GetEventPolicyResponseDataMatrixOwnershipEnum.imported;
         case r'crossly': return GetEventPolicyResponseDataMatrixOwnershipEnum.crossly;
+        case r'imported': return GetEventPolicyResponseDataMatrixOwnershipEnum.imported;
         case r'other_tool': return GetEventPolicyResponseDataMatrixOwnershipEnum.otherTool;
         case r'app_managed': return GetEventPolicyResponseDataMatrixOwnershipEnum.appManaged;
         case r'untracked': return GetEventPolicyResponseDataMatrixOwnershipEnum.untracked;

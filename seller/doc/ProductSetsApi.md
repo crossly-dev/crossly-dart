@@ -20,7 +20,7 @@ Method | HTTP request | Description
 
 
 # **createProductSet**
-> ListProductSetsItem createProductSet()
+> ListProductSetsItem createProductSet(createProductSetRequest)
 
 Create a product set (filters, explicit picks, or both).
 
@@ -35,9 +35,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = ProductSetsApi();
+final createProductSetRequest = CreateProductSetRequest(); // CreateProductSetRequest | 
 
 try {
-    final result = api_instance.createProductSet();
+    final result = api_instance.createProductSet(createProductSetRequest);
     print(result);
 } catch (e) {
     print('Exception when calling ProductSetsApi->createProductSet: $e\n');
@@ -45,7 +46,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createProductSetRequest** | **CreateProductSetRequest**|  | 
 
 ### Return type
 
@@ -57,13 +61,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createProductSetBulk**
-> CreateProductSetBulkResponse createProductSetBulk(id)
+> CreateProductSetBulkResponse createProductSetBulk(id, createProductSetBulkRequest)
 
 Run a bulk action (delist / relist / check-status) against the set's current members.
 
@@ -79,9 +83,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = ProductSetsApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createProductSetBulkRequest = CreateProductSetBulkRequest(); // CreateProductSetBulkRequest | 
 
 try {
-    final result = api_instance.createProductSetBulk(id);
+    final result = api_instance.createProductSetBulk(id, createProductSetBulkRequest);
     print(result);
 } catch (e) {
     print('Exception when calling ProductSetsApi->createProductSetBulk: $e\n');
@@ -93,6 +98,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createProductSetBulkRequest** | **CreateProductSetBulkRequest**|  | 
 
 ### Return type
 
@@ -104,13 +110,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createProductSetMember**
-> ListProductSetsItem createProductSetMember(id)
+> ListProductSetsItem createProductSetMember(id, createProductSetMemberRequest)
 
 Add / exclude / remove explicit picks for a set.
 
@@ -126,9 +132,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = ProductSetsApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createProductSetMemberRequest = CreateProductSetMemberRequest(); // CreateProductSetMemberRequest | 
 
 try {
-    final result = api_instance.createProductSetMember(id);
+    final result = api_instance.createProductSetMember(id, createProductSetMemberRequest);
     print(result);
 } catch (e) {
     print('Exception when calling ProductSetsApi->createProductSetMember: $e\n');
@@ -140,6 +147,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createProductSetMemberRequest** | **CreateProductSetMemberRequest**|  | 
 
 ### Return type
 
@@ -151,7 +159,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -345,7 +353,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateProductSet**
-> ListProductSetsItem updateProductSet(id)
+> ListProductSetsItem updateProductSet(id, updateProductSetRequest)
 
 Update a set: rename, description, or replace its filters.
 
@@ -361,9 +369,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = ProductSetsApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final updateProductSetRequest = UpdateProductSetRequest(); // UpdateProductSetRequest | 
 
 try {
-    final result = api_instance.updateProductSet(id);
+    final result = api_instance.updateProductSet(id, updateProductSetRequest);
     print(result);
 } catch (e) {
     print('Exception when calling ProductSetsApi->updateProductSet: $e\n');
@@ -375,6 +384,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateProductSetRequest** | **UpdateProductSetRequest**|  | 
 
 ### Return type
 
@@ -386,7 +396,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

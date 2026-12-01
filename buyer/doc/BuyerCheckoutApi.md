@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 
 # **createBuyerCheckout**
-> CreateBuyerCheckoutResponse createBuyerCheckout()
+> CreateBuyerCheckoutResponse createBuyerCheckout(createBuyerCheckoutRequest)
 
 Buy a listing without being present.
 
@@ -32,9 +32,10 @@ import 'package:crossly_buyer/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = BuyerCheckoutApi();
+final createBuyerCheckoutRequest = CreateBuyerCheckoutRequest(); // CreateBuyerCheckoutRequest | 
 
 try {
-    final result = api_instance.createBuyerCheckout();
+    final result = api_instance.createBuyerCheckout(createBuyerCheckoutRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerCheckoutApi->createBuyerCheckout: $e\n');
@@ -42,7 +43,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerCheckoutRequest** | **CreateBuyerCheckoutRequest**|  | 
 
 ### Return type
 
@@ -54,7 +58,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -105,7 +109,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateBuyerCheckoutControl**
-> GetBuyerCheckoutControlResponse updateBuyerCheckoutControl()
+> GetBuyerCheckoutControlResponse updateBuyerCheckoutControl(updateBuyerCheckoutControlRequest)
 
 Switch this key on for spending, and set its limits.
 
@@ -122,9 +126,10 @@ import 'package:crossly_buyer/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = BuyerCheckoutApi();
+final updateBuyerCheckoutControlRequest = UpdateBuyerCheckoutControlRequest(); // UpdateBuyerCheckoutControlRequest | 
 
 try {
-    final result = api_instance.updateBuyerCheckoutControl();
+    final result = api_instance.updateBuyerCheckoutControl(updateBuyerCheckoutControlRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerCheckoutApi->updateBuyerCheckoutControl: $e\n');
@@ -132,7 +137,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBuyerCheckoutControlRequest** | **UpdateBuyerCheckoutControlRequest**|  | 
 
 ### Return type
 
@@ -144,7 +152,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

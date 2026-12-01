@@ -19,6 +19,7 @@ class GetAnalyticMarketplaceResponseDataInsights {
     @required this.body,
     this.metricId,
     this.action,
+    this.subject,
   });
 
   String id;
@@ -33,6 +34,8 @@ class GetAnalyticMarketplaceResponseDataInsights {
 
   GetAnalyticMarketplaceResponseDataInsightsAction action;
 
+  GetAnalyticMarketplaceResponseDataInsightsSubject subject;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetAnalyticMarketplaceResponseDataInsights &&
      other.id == id &&
@@ -40,7 +43,8 @@ class GetAnalyticMarketplaceResponseDataInsights {
      other.title == title &&
      other.body == body &&
      other.metricId == metricId &&
-     other.action == action;
+     other.action == action &&
+     other.subject == subject;
 
   @override
   int get hashCode =>
@@ -50,10 +54,11 @@ class GetAnalyticMarketplaceResponseDataInsights {
     (title == null ? 0 : title.hashCode) +
     (body == null ? 0 : body.hashCode) +
     (metricId == null ? 0 : metricId.hashCode) +
-    (action == null ? 0 : action.hashCode);
+    (action == null ? 0 : action.hashCode) +
+    (subject == null ? 0 : subject.hashCode);
 
   @override
-  String toString() => 'GetAnalyticMarketplaceResponseDataInsights[id=$id, severity=$severity, title=$title, body=$body, metricId=$metricId, action=$action]';
+  String toString() => 'GetAnalyticMarketplaceResponseDataInsights[id=$id, severity=$severity, title=$title, body=$body, metricId=$metricId, action=$action, subject=$subject]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -66,6 +71,9 @@ class GetAnalyticMarketplaceResponseDataInsights {
     }
     if (action != null) {
       json[r'action'] = action;
+    }
+    if (subject != null) {
+      json[r'subject'] = subject;
     }
     return json;
   }
@@ -83,6 +91,7 @@ class GetAnalyticMarketplaceResponseDataInsights {
         body: mapValueOfType<String>(json, r'body'),
         metricId: GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.fromJson(json[r'metricId']),
         action: GetAnalyticMarketplaceResponseDataInsightsAction.fromJson(json[r'action']),
+        subject: GetAnalyticMarketplaceResponseDataInsightsSubject.fromJson(json[r'subject']),
       );
     }
     return null;
@@ -229,6 +238,11 @@ class GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum {
   static const offers = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'offers');
   static const offerAcceptRate = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'offerAcceptRate');
   static const avgOfferPctOfAsk = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'avgOfferPctOfAsk');
+  static const offersSent = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'offersSent');
+  static const offerConvertRate = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'offerConvertRate');
+  static const offerGrossSales = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'offerGrossSales');
+  static const offerNetProfit = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'offerNetProfit');
+  static const offerDiscountGiven = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'offerDiscountGiven');
   static const views = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'views');
   static const favorites = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'favorites');
   static const favoriteRate = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'favoriteRate');
@@ -265,6 +279,11 @@ class GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum {
     offers,
     offerAcceptRate,
     avgOfferPctOfAsk,
+    offersSent,
+    offerConvertRate,
+    offerGrossSales,
+    offerNetProfit,
+    offerDiscountGiven,
     views,
     favorites,
     favoriteRate,
@@ -329,6 +348,11 @@ class GetAnalyticMarketplaceResponseDataInsightsMetricIdEnumTypeTransformer {
         case r'offers': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.offers;
         case r'offerAcceptRate': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.offerAcceptRate;
         case r'avgOfferPctOfAsk': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.avgOfferPctOfAsk;
+        case r'offersSent': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.offersSent;
+        case r'offerConvertRate': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.offerConvertRate;
+        case r'offerGrossSales': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.offerGrossSales;
+        case r'offerNetProfit': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.offerNetProfit;
+        case r'offerDiscountGiven': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.offerDiscountGiven;
         case r'views': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.views;
         case r'favorites': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.favorites;
         case r'favoriteRate': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.favoriteRate;

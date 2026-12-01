@@ -28,7 +28,7 @@ Method | HTTP request | Description
 
 
 # **createWorldExperienceExperienceEvent**
-> WorldExperienceExperienceEventResponse createWorldExperienceExperienceEvent(experienceId)
+> WorldExperienceExperienceEventResponse createWorldExperienceExperienceEvent(experienceId, createWorldExperienceExperienceEventRequest)
 
 Schedule an Experience Event shown on the game's card: title, description, start/end (5 min–14 days, ≤ 180 days ahead), thumbnail, place. With liveEventId it follows that live-ops event's schedule.
 
@@ -44,9 +44,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsEngagementApi();
 final experienceId = experienceId_example; // String | 
+final createWorldExperienceExperienceEventRequest = CreateWorldExperienceExperienceEventRequest(); // CreateWorldExperienceExperienceEventRequest | 
 
 try {
-    final result = api_instance.createWorldExperienceExperienceEvent(experienceId);
+    final result = api_instance.createWorldExperienceExperienceEvent(experienceId, createWorldExperienceExperienceEventRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsEngagementApi->createWorldExperienceExperienceEvent: $e\n');
@@ -58,6 +59,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createWorldExperienceExperienceEventRequest** | **CreateWorldExperienceExperienceEventRequest**|  | [optional] 
 
 ### Return type
 
@@ -69,7 +71,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -124,7 +126,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceExperienceEventRsvp**
-> WorldExperienceExperienceEventResponse createWorldExperienceExperienceEventRsvp(experienceId, eventId)
+> WorldExperienceExperienceEventResponse createWorldExperienceExperienceEventRsvp(experienceId, eventId, createWorldExperienceExperienceEventRsvpRequest)
 
 RSVP (going: true) or take it back. remind: true also turns the experience's notifications on, so the 15-minute reminder can reach you.
 
@@ -141,9 +143,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsEngagementApi();
 final experienceId = experienceId_example; // String | 
 final eventId = eventId_example; // String | 
+final createWorldExperienceExperienceEventRsvpRequest = CreateWorldExperienceExperienceEventRsvpRequest(); // CreateWorldExperienceExperienceEventRsvpRequest | 
 
 try {
-    final result = api_instance.createWorldExperienceExperienceEventRsvp(experienceId, eventId);
+    final result = api_instance.createWorldExperienceExperienceEventRsvp(experienceId, eventId, createWorldExperienceExperienceEventRsvpRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsEngagementApi->createWorldExperienceExperienceEventRsvp: $e\n');
@@ -156,6 +159,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **eventId** | **String**|  | 
+ **createWorldExperienceExperienceEventRsvpRequest** | **CreateWorldExperienceExperienceEventRsvpRequest**|  | [optional] 
 
 ### Return type
 
@@ -167,13 +171,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceNotification**
-> CreateWorldExperienceNotificationResponse createWorldExperienceNotification(experienceId)
+> CreateWorldExperienceNotificationResponse createWorldExperienceNotification(experienceId, createWorldExperienceNotificationRequest)
 
 Send an approved template to one player (sub) or up to 100 (subs). Only players who turned notifications on, 13+, not banned, at most 2 a day per player and outside their quiet hours receive it; every other send is logged as suppressed with its reason.
 
@@ -189,9 +193,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsEngagementApi();
 final experienceId = experienceId_example; // String | 
+final createWorldExperienceNotificationRequest = CreateWorldExperienceNotificationRequest(); // CreateWorldExperienceNotificationRequest | 
 
 try {
-    final result = api_instance.createWorldExperienceNotification(experienceId);
+    final result = api_instance.createWorldExperienceNotification(experienceId, createWorldExperienceNotificationRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsEngagementApi->createWorldExperienceNotification: $e\n');
@@ -203,6 +208,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **createWorldExperienceNotificationRequest** | **CreateWorldExperienceNotificationRequest**|  | [optional] 
 
 ### Return type
 
@@ -214,7 +220,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -316,7 +322,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getWorldExperienceNotificationReport**
-> GetWorldExperienceNotificationReportResponse getWorldExperienceNotificationReport(experienceId)
+> GetWorldExperienceNotificationReportResponse getWorldExperienceNotificationReport(experienceId, days)
 
 Sends over the last N days (default 7, max 90): delivered, suppressed by reason, per template, and how many players turned notifications on.
 
@@ -332,9 +338,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsEngagementApi();
 final experienceId = experienceId_example; // String | 
+final days = 8.14; // num | 
 
 try {
-    final result = api_instance.getWorldExperienceNotificationReport(experienceId);
+    final result = api_instance.getWorldExperienceNotificationReport(experienceId, days);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsEngagementApi->getWorldExperienceNotificationReport: $e\n');
@@ -346,6 +353,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **days** | **num**|  | [optional] 
 
 ### Return type
 
@@ -363,7 +371,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listWorldExperienceEventUpcoming**
-> ListWorldExperienceEventUpcomingResponse listWorldExperienceEventUpcoming()
+> ListWorldExperienceEventUpcomingResponse listWorldExperienceEventUpcoming(limit)
 
 Events across public experiences in the next 7 days (and live now), soonest first — the Carnival Plaza's \"Coming up\" board.
 
@@ -378,9 +386,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = WorldsEngagementApi();
+final limit = 8.14; // num | 
 
 try {
-    final result = api_instance.listWorldExperienceEventUpcoming();
+    final result = api_instance.listWorldExperienceEventUpcoming(limit);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsEngagementApi->listWorldExperienceEventUpcoming: $e\n');
@@ -388,7 +397,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 
@@ -633,7 +645,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceExperienceEvent**
-> WorldExperienceExperienceEventResponse updateWorldExperienceExperienceEvent(experienceId, eventId)
+> WorldExperienceExperienceEventResponse updateWorldExperienceExperienceEvent(experienceId, eventId, updateWorldExperienceExperienceEventRequest)
 
 Change an event. A started event keeps its start; a new start time earns RSVPs a new reminder.
 
@@ -650,9 +662,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsEngagementApi();
 final experienceId = experienceId_example; // String | 
 final eventId = eventId_example; // String | 
+final updateWorldExperienceExperienceEventRequest = UpdateWorldExperienceExperienceEventRequest(); // UpdateWorldExperienceExperienceEventRequest | 
 
 try {
-    final result = api_instance.updateWorldExperienceExperienceEvent(experienceId, eventId);
+    final result = api_instance.updateWorldExperienceExperienceEvent(experienceId, eventId, updateWorldExperienceExperienceEventRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsEngagementApi->updateWorldExperienceExperienceEvent: $e\n');
@@ -665,6 +678,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **eventId** | **String**|  | 
+ **updateWorldExperienceExperienceEventRequest** | **UpdateWorldExperienceExperienceEventRequest**|  | [optional] 
 
 ### Return type
 
@@ -676,13 +690,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceNotificationOptIn**
-> GetWorldExperienceNotificationOptInResponse updateWorldExperienceNotificationOptIn(experienceId)
+> GetWorldExperienceNotificationOptInResponse updateWorldExperienceNotificationOptIn(experienceId, updateWorldExperienceNotificationOptInRequest)
 
 Turn this experience's notifications on or off for you. timeZone (IANA) keeps them out of your night.
 
@@ -698,9 +712,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WorldsEngagementApi();
 final experienceId = experienceId_example; // String | 
+final updateWorldExperienceNotificationOptInRequest = UpdateWorldExperienceNotificationOptInRequest(); // UpdateWorldExperienceNotificationOptInRequest | 
 
 try {
-    final result = api_instance.updateWorldExperienceNotificationOptIn(experienceId);
+    final result = api_instance.updateWorldExperienceNotificationOptIn(experienceId, updateWorldExperienceNotificationOptInRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsEngagementApi->updateWorldExperienceNotificationOptIn: $e\n');
@@ -712,6 +727,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
+ **updateWorldExperienceNotificationOptInRequest** | **UpdateWorldExperienceNotificationOptInRequest**|  | [optional] 
 
 ### Return type
 
@@ -723,13 +739,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateWorldExperienceNotificationTemplate**
-> UpdateWorldExperienceNotificationTemplateResponse updateWorldExperienceNotificationTemplate(experienceId, key)
+> UpdateWorldExperienceNotificationTemplateResponse updateWorldExperienceNotificationTemplate(experienceId, key, createGroupBuyMessageRequest)
 
 Create or reword a template. Clean words with no link are approved at once; anything the text filter flags, or any link, waits for Crossly review (24 h). Rewording re-reviews.
 
@@ -746,9 +762,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsEngagementApi();
 final experienceId = experienceId_example; // String | 
 final key = key_example; // String | 
+final createGroupBuyMessageRequest = CreateGroupBuyMessageRequest(); // CreateGroupBuyMessageRequest | 
 
 try {
-    final result = api_instance.updateWorldExperienceNotificationTemplate(experienceId, key);
+    final result = api_instance.updateWorldExperienceNotificationTemplate(experienceId, key, createGroupBuyMessageRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsEngagementApi->updateWorldExperienceNotificationTemplate: $e\n');
@@ -761,6 +778,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **key** | **String**|  | 
+ **createGroupBuyMessageRequest** | **CreateGroupBuyMessageRequest**|  | [optional] 
 
 ### Return type
 
@@ -772,7 +790,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

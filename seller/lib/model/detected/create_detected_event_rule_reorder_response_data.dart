@@ -208,14 +208,14 @@ class CreateDetectedEventRuleReorderResponseDataSource_Enum {
   String toJson() => value;
 
   static const default_ = CreateDetectedEventRuleReorderResponseDataSource_Enum._(r'default');
-  static const seller = CreateDetectedEventRuleReorderResponseDataSource_Enum._(r'seller');
   static const legacy = CreateDetectedEventRuleReorderResponseDataSource_Enum._(r'legacy');
+  static const seller = CreateDetectedEventRuleReorderResponseDataSource_Enum._(r'seller');
 
   /// List of all possible values in this [enum][CreateDetectedEventRuleReorderResponseDataSource_Enum].
   static const values = <CreateDetectedEventRuleReorderResponseDataSource_Enum>[
     default_,
-    seller,
     legacy,
+    seller,
   ];
 
   static CreateDetectedEventRuleReorderResponseDataSource_Enum fromJson(dynamic value) =>
@@ -248,8 +248,8 @@ class CreateDetectedEventRuleReorderResponseDataSource_EnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'default': return CreateDetectedEventRuleReorderResponseDataSource_Enum.default_;
-        case r'seller': return CreateDetectedEventRuleReorderResponseDataSource_Enum.seller;
         case r'legacy': return CreateDetectedEventRuleReorderResponseDataSource_Enum.legacy;
+        case r'seller': return CreateDetectedEventRuleReorderResponseDataSource_Enum.seller;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

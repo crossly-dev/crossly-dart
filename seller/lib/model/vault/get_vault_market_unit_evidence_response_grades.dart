@@ -250,8 +250,8 @@ class GetVaultMarketUnitEvidenceResponseGradesSource_Enum {
 
   String toJson() => value;
 
-  static const deposit = GetVaultMarketUnitEvidenceResponseGradesSource_Enum._(r'deposit');
   static const owner = GetVaultMarketUnitEvidenceResponseGradesSource_Enum._(r'owner');
+  static const deposit = GetVaultMarketUnitEvidenceResponseGradesSource_Enum._(r'deposit');
   static const ops = GetVaultMarketUnitEvidenceResponseGradesSource_Enum._(r'ops');
   static const gradeToVault = GetVaultMarketUnitEvidenceResponseGradesSource_Enum._(r'grade_to_vault');
   static const vaultGrading = GetVaultMarketUnitEvidenceResponseGradesSource_Enum._(r'vault_grading');
@@ -259,8 +259,8 @@ class GetVaultMarketUnitEvidenceResponseGradesSource_Enum {
 
   /// List of all possible values in this [enum][GetVaultMarketUnitEvidenceResponseGradesSource_Enum].
   static const values = <GetVaultMarketUnitEvidenceResponseGradesSource_Enum>[
-    deposit,
     owner,
+    deposit,
     ops,
     gradeToVault,
     vaultGrading,
@@ -296,8 +296,8 @@ class GetVaultMarketUnitEvidenceResponseGradesSource_EnumTypeTransformer {
   GetVaultMarketUnitEvidenceResponseGradesSource_Enum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'deposit': return GetVaultMarketUnitEvidenceResponseGradesSource_Enum.deposit;
         case r'owner': return GetVaultMarketUnitEvidenceResponseGradesSource_Enum.owner;
+        case r'deposit': return GetVaultMarketUnitEvidenceResponseGradesSource_Enum.deposit;
         case r'ops': return GetVaultMarketUnitEvidenceResponseGradesSource_Enum.ops;
         case r'grade_to_vault': return GetVaultMarketUnitEvidenceResponseGradesSource_Enum.gradeToVault;
         case r'vault_grading': return GetVaultMarketUnitEvidenceResponseGradesSource_Enum.vaultGrading;

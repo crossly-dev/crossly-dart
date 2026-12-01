@@ -398,16 +398,16 @@ class ListEventPolicyDecisionsItemOwnershipEnum {
 
   String toJson() => value;
 
-  static const imported = ListEventPolicyDecisionsItemOwnershipEnum._(r'imported');
   static const crossly = ListEventPolicyDecisionsItemOwnershipEnum._(r'crossly');
+  static const imported = ListEventPolicyDecisionsItemOwnershipEnum._(r'imported');
   static const otherTool = ListEventPolicyDecisionsItemOwnershipEnum._(r'other_tool');
   static const appManaged = ListEventPolicyDecisionsItemOwnershipEnum._(r'app_managed');
   static const untracked = ListEventPolicyDecisionsItemOwnershipEnum._(r'untracked');
 
   /// List of all possible values in this [enum][ListEventPolicyDecisionsItemOwnershipEnum].
   static const values = <ListEventPolicyDecisionsItemOwnershipEnum>[
-    imported,
     crossly,
+    imported,
     otherTool,
     appManaged,
     untracked,
@@ -442,8 +442,8 @@ class ListEventPolicyDecisionsItemOwnershipEnumTypeTransformer {
   ListEventPolicyDecisionsItemOwnershipEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'imported': return ListEventPolicyDecisionsItemOwnershipEnum.imported;
         case r'crossly': return ListEventPolicyDecisionsItemOwnershipEnum.crossly;
+        case r'imported': return ListEventPolicyDecisionsItemOwnershipEnum.imported;
         case r'other_tool': return ListEventPolicyDecisionsItemOwnershipEnum.otherTool;
         case r'app_managed': return ListEventPolicyDecisionsItemOwnershipEnum.appManaged;
         case r'untracked': return ListEventPolicyDecisionsItemOwnershipEnum.untracked;
@@ -476,13 +476,13 @@ class ListEventPolicyDecisionsItemActionEnum {
 
   static const record = ListEventPolicyDecisionsItemActionEnum._(r'record');
   static const ignore = ListEventPolicyDecisionsItemActionEnum._(r'ignore');
+  static const notify = ListEventPolicyDecisionsItemActionEnum._(r'notify');
   static const review = ListEventPolicyDecisionsItemActionEnum._(r'review');
   static const markEnded = ListEventPolicyDecisionsItemActionEnum._(r'mark_ended');
-  static const notify = ListEventPolicyDecisionsItemActionEnum._(r'notify');
+  static const import_ = ListEventPolicyDecisionsItemActionEnum._(r'import');
   static const recordAndDelist = ListEventPolicyDecisionsItemActionEnum._(r'record_and_delist');
   static const importAndRecord = ListEventPolicyDecisionsItemActionEnum._(r'import_and_record');
   static const markEndedAndDelist = ListEventPolicyDecisionsItemActionEnum._(r'mark_ended_and_delist');
-  static const import_ = ListEventPolicyDecisionsItemActionEnum._(r'import');
   static const apply = ListEventPolicyDecisionsItemActionEnum._(r'apply');
   static const applyAndRestock = ListEventPolicyDecisionsItemActionEnum._(r'apply_and_restock');
 
@@ -490,13 +490,13 @@ class ListEventPolicyDecisionsItemActionEnum {
   static const values = <ListEventPolicyDecisionsItemActionEnum>[
     record,
     ignore,
+    notify,
     review,
     markEnded,
-    notify,
+    import_,
     recordAndDelist,
     importAndRecord,
     markEndedAndDelist,
-    import_,
     apply,
     applyAndRestock,
   ];
@@ -532,13 +532,13 @@ class ListEventPolicyDecisionsItemActionEnumTypeTransformer {
       switch (data.toString()) {
         case r'record': return ListEventPolicyDecisionsItemActionEnum.record;
         case r'ignore': return ListEventPolicyDecisionsItemActionEnum.ignore;
+        case r'notify': return ListEventPolicyDecisionsItemActionEnum.notify;
         case r'review': return ListEventPolicyDecisionsItemActionEnum.review;
         case r'mark_ended': return ListEventPolicyDecisionsItemActionEnum.markEnded;
-        case r'notify': return ListEventPolicyDecisionsItemActionEnum.notify;
+        case r'import': return ListEventPolicyDecisionsItemActionEnum.import_;
         case r'record_and_delist': return ListEventPolicyDecisionsItemActionEnum.recordAndDelist;
         case r'import_and_record': return ListEventPolicyDecisionsItemActionEnum.importAndRecord;
         case r'mark_ended_and_delist': return ListEventPolicyDecisionsItemActionEnum.markEndedAndDelist;
-        case r'import': return ListEventPolicyDecisionsItemActionEnum.import_;
         case r'apply': return ListEventPolicyDecisionsItemActionEnum.apply;
         case r'apply_and_restock': return ListEventPolicyDecisionsItemActionEnum.applyAndRestock;
         default:
@@ -570,13 +570,13 @@ class ListEventPolicyDecisionsItemRequestedActionEnum {
 
   static const record = ListEventPolicyDecisionsItemRequestedActionEnum._(r'record');
   static const ignore = ListEventPolicyDecisionsItemRequestedActionEnum._(r'ignore');
+  static const notify = ListEventPolicyDecisionsItemRequestedActionEnum._(r'notify');
   static const review = ListEventPolicyDecisionsItemRequestedActionEnum._(r'review');
   static const markEnded = ListEventPolicyDecisionsItemRequestedActionEnum._(r'mark_ended');
-  static const notify = ListEventPolicyDecisionsItemRequestedActionEnum._(r'notify');
+  static const import_ = ListEventPolicyDecisionsItemRequestedActionEnum._(r'import');
   static const recordAndDelist = ListEventPolicyDecisionsItemRequestedActionEnum._(r'record_and_delist');
   static const importAndRecord = ListEventPolicyDecisionsItemRequestedActionEnum._(r'import_and_record');
   static const markEndedAndDelist = ListEventPolicyDecisionsItemRequestedActionEnum._(r'mark_ended_and_delist');
-  static const import_ = ListEventPolicyDecisionsItemRequestedActionEnum._(r'import');
   static const apply = ListEventPolicyDecisionsItemRequestedActionEnum._(r'apply');
   static const applyAndRestock = ListEventPolicyDecisionsItemRequestedActionEnum._(r'apply_and_restock');
 
@@ -584,13 +584,13 @@ class ListEventPolicyDecisionsItemRequestedActionEnum {
   static const values = <ListEventPolicyDecisionsItemRequestedActionEnum>[
     record,
     ignore,
+    notify,
     review,
     markEnded,
-    notify,
+    import_,
     recordAndDelist,
     importAndRecord,
     markEndedAndDelist,
-    import_,
     apply,
     applyAndRestock,
   ];
@@ -626,13 +626,13 @@ class ListEventPolicyDecisionsItemRequestedActionEnumTypeTransformer {
       switch (data.toString()) {
         case r'record': return ListEventPolicyDecisionsItemRequestedActionEnum.record;
         case r'ignore': return ListEventPolicyDecisionsItemRequestedActionEnum.ignore;
+        case r'notify': return ListEventPolicyDecisionsItemRequestedActionEnum.notify;
         case r'review': return ListEventPolicyDecisionsItemRequestedActionEnum.review;
         case r'mark_ended': return ListEventPolicyDecisionsItemRequestedActionEnum.markEnded;
-        case r'notify': return ListEventPolicyDecisionsItemRequestedActionEnum.notify;
+        case r'import': return ListEventPolicyDecisionsItemRequestedActionEnum.import_;
         case r'record_and_delist': return ListEventPolicyDecisionsItemRequestedActionEnum.recordAndDelist;
         case r'import_and_record': return ListEventPolicyDecisionsItemRequestedActionEnum.importAndRecord;
         case r'mark_ended_and_delist': return ListEventPolicyDecisionsItemRequestedActionEnum.markEndedAndDelist;
-        case r'import': return ListEventPolicyDecisionsItemRequestedActionEnum.import_;
         case r'apply': return ListEventPolicyDecisionsItemRequestedActionEnum.apply;
         case r'apply_and_restock': return ListEventPolicyDecisionsItemRequestedActionEnum.applyAndRestock;
         default:
@@ -663,15 +663,15 @@ class ListEventPolicyDecisionsItemScopeEnum {
   String toJson() => value;
 
   static const default_ = ListEventPolicyDecisionsItemScopeEnum._(r'default');
-  static const platform = ListEventPolicyDecisionsItemScopeEnum._(r'platform');
   static const app = ListEventPolicyDecisionsItemScopeEnum._(r'app');
+  static const platform = ListEventPolicyDecisionsItemScopeEnum._(r'platform');
   static const global = ListEventPolicyDecisionsItemScopeEnum._(r'global');
 
   /// List of all possible values in this [enum][ListEventPolicyDecisionsItemScopeEnum].
   static const values = <ListEventPolicyDecisionsItemScopeEnum>[
     default_,
-    platform,
     app,
+    platform,
     global,
   ];
 
@@ -705,8 +705,8 @@ class ListEventPolicyDecisionsItemScopeEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'default': return ListEventPolicyDecisionsItemScopeEnum.default_;
-        case r'platform': return ListEventPolicyDecisionsItemScopeEnum.platform;
         case r'app': return ListEventPolicyDecisionsItemScopeEnum.app;
+        case r'platform': return ListEventPolicyDecisionsItemScopeEnum.platform;
         case r'global': return ListEventPolicyDecisionsItemScopeEnum.global;
         default:
           if (allowNull == false) {
@@ -737,15 +737,15 @@ class ListEventPolicyDecisionsItemOutcomeEnum {
 
   static const skipped = ListEventPolicyDecisionsItemOutcomeEnum._(r'skipped');
   static const failed = ListEventPolicyDecisionsItemOutcomeEnum._(r'failed');
-  static const review = ListEventPolicyDecisionsItemOutcomeEnum._(r'review');
   static const done = ListEventPolicyDecisionsItemOutcomeEnum._(r'done');
+  static const review = ListEventPolicyDecisionsItemOutcomeEnum._(r'review');
 
   /// List of all possible values in this [enum][ListEventPolicyDecisionsItemOutcomeEnum].
   static const values = <ListEventPolicyDecisionsItemOutcomeEnum>[
     skipped,
     failed,
-    review,
     done,
+    review,
   ];
 
   static ListEventPolicyDecisionsItemOutcomeEnum fromJson(dynamic value) =>
@@ -779,8 +779,8 @@ class ListEventPolicyDecisionsItemOutcomeEnumTypeTransformer {
       switch (data.toString()) {
         case r'skipped': return ListEventPolicyDecisionsItemOutcomeEnum.skipped;
         case r'failed': return ListEventPolicyDecisionsItemOutcomeEnum.failed;
-        case r'review': return ListEventPolicyDecisionsItemOutcomeEnum.review;
         case r'done': return ListEventPolicyDecisionsItemOutcomeEnum.done;
+        case r'review': return ListEventPolicyDecisionsItemOutcomeEnum.review;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

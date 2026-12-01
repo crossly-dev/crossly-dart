@@ -21,6 +21,7 @@ class UpdateLiveStreamLineupItem {
     this.imageUrl,
     @required this.available,
     @required this.pinned,
+    @required this.fromVault,
   });
 
   String platformListingId;
@@ -39,6 +40,8 @@ class UpdateLiveStreamLineupItem {
 
   bool pinned;
 
+  bool fromVault;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateLiveStreamLineupItem &&
      other.platformListingId == platformListingId &&
@@ -48,7 +51,8 @@ class UpdateLiveStreamLineupItem {
      other.priceCents == priceCents &&
      other.imageUrl == imageUrl &&
      other.available == available &&
-     other.pinned == pinned;
+     other.pinned == pinned &&
+     other.fromVault == fromVault;
 
   @override
   int get hashCode =>
@@ -60,10 +64,11 @@ class UpdateLiveStreamLineupItem {
     (priceCents == null ? 0 : priceCents.hashCode) +
     (imageUrl == null ? 0 : imageUrl.hashCode) +
     (available == null ? 0 : available.hashCode) +
-    (pinned == null ? 0 : pinned.hashCode);
+    (pinned == null ? 0 : pinned.hashCode) +
+    (fromVault == null ? 0 : fromVault.hashCode);
 
   @override
-  String toString() => 'UpdateLiveStreamLineupItem[platformListingId=$platformListingId, position=$position, slug=$slug, title=$title, priceCents=$priceCents, imageUrl=$imageUrl, available=$available, pinned=$pinned]';
+  String toString() => 'UpdateLiveStreamLineupItem[platformListingId=$platformListingId, position=$position, slug=$slug, title=$title, priceCents=$priceCents, imageUrl=$imageUrl, available=$available, pinned=$pinned, fromVault=$fromVault]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -81,6 +86,7 @@ class UpdateLiveStreamLineupItem {
     }
       json[r'available'] = available;
       json[r'pinned'] = pinned;
+      json[r'fromVault'] = fromVault;
     return json;
   }
 
@@ -103,6 +109,7 @@ class UpdateLiveStreamLineupItem {
         imageUrl: mapValueOfType<String>(json, r'imageUrl'),
         available: mapValueOfType<bool>(json, r'available'),
         pinned: mapValueOfType<bool>(json, r'pinned'),
+        fromVault: mapValueOfType<bool>(json, r'fromVault'),
       );
     }
     return null;

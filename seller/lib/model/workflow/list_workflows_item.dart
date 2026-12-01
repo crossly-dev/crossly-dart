@@ -22,6 +22,7 @@ class ListWorkflowsItem {
     this.tags = const [],
     this.lastRunAt,
     @required this.version,
+    this.managedBy,
     this.templateId,
     this.lastRunStatus,
     this.triggerTypes = const [],
@@ -50,6 +51,9 @@ class ListWorkflowsItem {
   /// Bumps on every save; a save names the version it edited (optimistic concurrency).
   num version;
 
+  /// The surface that owns the graph ('offer-rules': an Inbox › Offers › Rules rule set compiles it). The canvas shows a managed workflow read-only and the api refuses graph saves to it; absent or null = drawn by the seller.
+  String managedBy;
+
   /// Template the workflow was created from, for \"update available\" and analytics.
   String templateId;
 
@@ -77,6 +81,7 @@ class ListWorkflowsItem {
      other.tags == tags &&
      other.lastRunAt == lastRunAt &&
      other.version == version &&
+     other.managedBy == managedBy &&
      other.templateId == templateId &&
      other.lastRunStatus == lastRunStatus &&
      other.triggerTypes == triggerTypes &&
@@ -97,6 +102,7 @@ class ListWorkflowsItem {
     (tags == null ? 0 : tags.hashCode) +
     (lastRunAt == null ? 0 : lastRunAt.hashCode) +
     (version == null ? 0 : version.hashCode) +
+    (managedBy == null ? 0 : managedBy.hashCode) +
     (templateId == null ? 0 : templateId.hashCode) +
     (lastRunStatus == null ? 0 : lastRunStatus.hashCode) +
     (triggerTypes == null ? 0 : triggerTypes.hashCode) +
@@ -106,7 +112,7 @@ class ListWorkflowsItem {
     (sparkline == null ? 0 : sparkline.hashCode);
 
   @override
-  String toString() => 'ListWorkflowsItem[id=$id, name=$name, active=$active, createdAt=$createdAt, updatedAt=$updatedAt, description=$description, tags=$tags, lastRunAt=$lastRunAt, version=$version, templateId=$templateId, lastRunStatus=$lastRunStatus, triggerTypes=$triggerTypes, nodeTypes=$nodeTypes, runCount=$runCount, legacyRef=$legacyRef, sparkline=$sparkline]';
+  String toString() => 'ListWorkflowsItem[id=$id, name=$name, active=$active, createdAt=$createdAt, updatedAt=$updatedAt, description=$description, tags=$tags, lastRunAt=$lastRunAt, version=$version, managedBy=$managedBy, templateId=$templateId, lastRunStatus=$lastRunStatus, triggerTypes=$triggerTypes, nodeTypes=$nodeTypes, runCount=$runCount, legacyRef=$legacyRef, sparkline=$sparkline]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -123,6 +129,9 @@ class ListWorkflowsItem {
       json[r'lastRunAt'] = lastRunAt;
     }
       json[r'version'] = version;
+    if (managedBy != null) {
+      json[r'managedBy'] = managedBy;
+    }
     if (templateId != null) {
       json[r'templateId'] = templateId;
     }
@@ -159,6 +168,7 @@ class ListWorkflowsItem {
         version: json[r'version'] == null
           ? null
           : num.parse(json[r'version'].toString()),
+        managedBy: mapValueOfType<String>(json, r'managedBy'),
         templateId: mapValueOfType<String>(json, r'templateId'),
         lastRunStatus: ListWorkflowsItemLastRunStatusEnum.fromJson(json[r'lastRunStatus']),
         triggerTypes: json[r'triggerTypes'] is List

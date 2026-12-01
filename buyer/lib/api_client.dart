@@ -303,6 +303,8 @@ class ApiClient {
           return CreateBuyerActivityResponseDataMatchCatalog.fromJson(value);
         case 'CreateBuyerActivityResponseDataMatchOffer':
           return CreateBuyerActivityResponseDataMatchOffer.fromJson(value);
+        case 'CreateBuyerAgentSessionActRequest':
+          return CreateBuyerAgentSessionActRequest.fromJson(value);
         case 'CreateBuyerAgentSessionActResponse':
           return CreateBuyerAgentSessionActResponse.fromJson(value);
         case 'CreateBuyerAgentSessionActResponseLinks':
@@ -319,12 +321,16 @@ class ApiClient {
           return CreateBuyerAgentSessionActResponseQuotePriceCheck.fromJson(value);
         case 'CreateBuyerAgentSessionActResponseQuoteProtectionPlans':
           return CreateBuyerAgentSessionActResponseQuoteProtectionPlans.fromJson(value);
+        case 'CreateBuyerAgentSessionReactRequest':
+          return CreateBuyerAgentSessionReactRequest.fromJson(value);
         case 'CreateBuyerAgentSessionResponse':
           return CreateBuyerAgentSessionResponse.fromJson(value);
         case 'CreateBuyerAgentSessionResponseBrief':
           return CreateBuyerAgentSessionResponseBrief.fromJson(value);
         case 'CreateBuyerAgentSessionResponseBriefPending':
           return CreateBuyerAgentSessionResponseBriefPending.fromJson(value);
+        case 'CreateBuyerAgentSessionTurnRequest':
+          return CreateBuyerAgentSessionTurnRequest.fromJson(value);
         case 'CreateBuyerAgentSessionTurnResponse':
           return CreateBuyerAgentSessionTurnResponse.fromJson(value);
         case 'CreateBuyerAgentSessionTurnResponseAction':
@@ -351,6 +357,10 @@ class ApiClient {
           return CreateBuyerAuctionRetractResponse.fromJson(value);
         case 'CreateBuyerAuctionRetractResponseData':
           return CreateBuyerAuctionRetractResponseData.fromJson(value);
+        case 'CreateBuyerBoardItemRequest':
+          return CreateBuyerBoardItemRequest.fromJson(value);
+        case 'CreateBuyerBoardRequest':
+          return CreateBuyerBoardRequest.fromJson(value);
         case 'CreateBuyerBoardResponse':
           return CreateBuyerBoardResponse.fromJson(value);
         case 'CreateBuyerBoardResponseData':
@@ -365,6 +375,8 @@ class ApiClient {
           return CreateBuyerCartItemResponse.fromJson(value);
         case 'CreateBuyerCartItemResponseData':
           return CreateBuyerCartItemResponseData.fromJson(value);
+        case 'CreateBuyerCartOptimizerRequest':
+          return CreateBuyerCartOptimizerRequest.fromJson(value);
         case 'CreateBuyerCartOptimizerResponse':
           return CreateBuyerCartOptimizerResponse.fromJson(value);
         case 'CreateBuyerCartOptimizerResponseData':
@@ -375,6 +387,8 @@ class ApiClient {
           return CreateBuyerCartOptimizerResponseDataLinesLine.fromJson(value);
         case 'CreateBuyerCartOptimizerResponseDataLinesPick':
           return CreateBuyerCartOptimizerResponseDataLinesPick.fromJson(value);
+        case 'CreateBuyerCartQuoteRequest':
+          return CreateBuyerCartQuoteRequest.fromJson(value);
         case 'CreateBuyerCartQuoteResponse':
           return CreateBuyerCartQuoteResponse.fromJson(value);
         case 'CreateBuyerCartQuoteResponseData':
@@ -399,16 +413,32 @@ class ApiClient {
           return CreateBuyerCatalogListingRentalQuoteResponseDataCancellationTiers.fromJson(value);
         case 'CreateBuyerCatalogListingRentalQuoteResponseDataLines':
           return CreateBuyerCatalogListingRentalQuoteResponseDataLines.fromJson(value);
+        case 'CreateBuyerCatalogListingRentalRequest':
+          return CreateBuyerCatalogListingRentalRequest.fromJson(value);
+        case 'CreateBuyerCatalogListingRentalRequestShipTo':
+          return CreateBuyerCatalogListingRentalRequestShipTo.fromJson(value);
         case 'CreateBuyerCatalogListingRentalResponse':
           return CreateBuyerCatalogListingRentalResponse.fromJson(value);
         case 'CreateBuyerCatalogListingRentalResponseData':
           return CreateBuyerCatalogListingRentalResponseData.fromJson(value);
         case 'CreateBuyerCatalogListingRentalResponseDataQuote':
           return CreateBuyerCatalogListingRentalResponseDataQuote.fromJson(value);
+        case 'CreateBuyerCatalogListingVideoRequestRequest':
+          return CreateBuyerCatalogListingVideoRequestRequest.fromJson(value);
         case 'CreateBuyerCatalogListingVideoRequestResponse':
           return CreateBuyerCatalogListingVideoRequestResponse.fromJson(value);
         case 'CreateBuyerCatalogListingVideoRequestResponseData':
           return CreateBuyerCatalogListingVideoRequestResponseData.fromJson(value);
+        case 'CreateBuyerCheckoutRequest':
+          return CreateBuyerCheckoutRequest.fromJson(value);
+        case 'CreateBuyerCheckoutRequestGift':
+          return CreateBuyerCheckoutRequestGift.fromJson(value);
+        case 'CreateBuyerCheckoutRequestPickupPoint':
+          return CreateBuyerCheckoutRequestPickupPoint.fromJson(value);
+        case 'CreateBuyerCheckoutRequestPickupPointAddress':
+          return CreateBuyerCheckoutRequestPickupPointAddress.fromJson(value);
+        case 'CreateBuyerCheckoutRequestShipTo':
+          return CreateBuyerCheckoutRequestShipTo.fromJson(value);
         case 'CreateBuyerCheckoutResponse':
           return CreateBuyerCheckoutResponse.fromJson(value);
         case 'CreateBuyerCompanyApprovalResponse':
@@ -423,6 +453,8 @@ class ApiClient {
           return CreateBuyerDropJoinResponse.fromJson(value);
         case 'CreateBuyerDropJoinResponseMe':
           return CreateBuyerDropJoinResponseMe.fromJson(value);
+        case 'CreateBuyerEventRsvpRequest':
+          return CreateBuyerEventRsvpRequest.fromJson(value);
         case 'CreateBuyerEventRsvpResponse':
           return CreateBuyerEventRsvpResponse.fromJson(value);
         case 'CreateBuyerEventRsvpResponseData':
@@ -457,18 +489,26 @@ class ApiClient {
           return CreateBuyerGroupBuyJoinResponse.fromJson(value);
         case 'CreateBuyerGroupBuyJoinResponseData':
           return CreateBuyerGroupBuyJoinResponseData.fromJson(value);
+        case 'CreateBuyerIdentifyRequest':
+          return CreateBuyerIdentifyRequest.fromJson(value);
         case 'CreateBuyerIdentifyResponse':
           return CreateBuyerIdentifyResponse.fromJson(value);
         case 'CreateBuyerIdentifyResponseVisualMatches':
           return CreateBuyerIdentifyResponseVisualMatches.fromJson(value);
+        case 'CreateBuyerLayawayPayRequest':
+          return CreateBuyerLayawayPayRequest.fromJson(value);
         case 'CreateBuyerListingSplitResponse':
           return CreateBuyerListingSplitResponse.fromJson(value);
         case 'CreateBuyerListingSplitResponseData':
           return CreateBuyerListingSplitResponseData.fromJson(value);
         case 'CreateBuyerListingSplitResponseDataShares':
           return CreateBuyerListingSplitResponseDataShares.fromJson(value);
+        case 'CreateBuyerListingTryOnRequest':
+          return CreateBuyerListingTryOnRequest.fromJson(value);
         case 'CreateBuyerListingTryOnResponse':
           return CreateBuyerListingTryOnResponse.fromJson(value);
+        case 'CreateBuyerLockonConfirmRequest':
+          return CreateBuyerLockonConfirmRequest.fromJson(value);
         case 'CreateBuyerLockonConfirmResponse':
           return CreateBuyerLockonConfirmResponse.fromJson(value);
         case 'CreateBuyerLockonConfirmResponseAlternates':
@@ -493,12 +533,26 @@ class ApiClient {
           return CreateBuyerLockonConfirmResponseIdentifier.fromJson(value);
         case 'CreateBuyerLockonConfirmResponseOffsite':
           return CreateBuyerLockonConfirmResponseOffsite.fromJson(value);
+        case 'CreateBuyerLockonObserveRequest':
+          return CreateBuyerLockonObserveRequest.fromJson(value);
+        case 'CreateBuyerLockonObserveRequestAttributes':
+          return CreateBuyerLockonObserveRequestAttributes.fromJson(value);
+        case 'CreateBuyerLockonRequest':
+          return CreateBuyerLockonRequest.fromJson(value);
         case 'CreateBuyerLockonResponse':
           return CreateBuyerLockonResponse.fromJson(value);
+        case 'CreateBuyerLoyaltyRewardRedeemResponse':
+          return CreateBuyerLoyaltyRewardRedeemResponse.fromJson(value);
+        case 'CreateBuyerLoyaltyRewardRedeemResponseData':
+          return CreateBuyerLoyaltyRewardRedeemResponseData.fromJson(value);
         case 'CreateBuyerMarketBidResponse':
           return CreateBuyerMarketBidResponse.fromJson(value);
         case 'CreateBuyerMarketBidResponseData':
           return CreateBuyerMarketBidResponseData.fromJson(value);
+        case 'CreateBuyerMonitorRequest':
+          return CreateBuyerMonitorRequest.fromJson(value);
+        case 'CreateBuyerMonitorRequestQuery':
+          return CreateBuyerMonitorRequestQuery.fromJson(value);
         case 'CreateBuyerOfferRequest':
           return CreateBuyerOfferRequest.fromJson(value);
         case 'CreateBuyerOfferRespondRequest':
@@ -531,6 +585,10 @@ class ApiClient {
           return CreateBuyerOrderTipResponse.fromJson(value);
         case 'CreateBuyerOrderTipResponseData':
           return CreateBuyerOrderTipResponseData.fromJson(value);
+        case 'CreateBuyerPackFairnessRotateRequest':
+          return CreateBuyerPackFairnessRotateRequest.fromJson(value);
+        case 'CreateBuyerPackOpenRequest':
+          return CreateBuyerPackOpenRequest.fromJson(value);
         case 'CreateBuyerPackOpenResponse':
           return CreateBuyerPackOpenResponse.fromJson(value);
         case 'CreateBuyerPackOpenResponseData':
@@ -539,26 +597,40 @@ class ApiClient {
           return CreateBuyerPackOpeningSellBackResponse.fromJson(value);
         case 'CreateBuyerPackOpeningSellBackResponseData':
           return CreateBuyerPackOpeningSellBackResponseData.fromJson(value);
+        case 'CreateBuyerPassportClaimRequest':
+          return CreateBuyerPassportClaimRequest.fromJson(value);
         case 'CreateBuyerProtectionPlanCancelResponse':
           return CreateBuyerProtectionPlanCancelResponse.fromJson(value);
         case 'CreateBuyerProtectionPlanCancelResponseData':
           return CreateBuyerProtectionPlanCancelResponseData.fromJson(value);
+        case 'CreateBuyerPurchaseFitRequest':
+          return CreateBuyerPurchaseFitRequest.fromJson(value);
+        case 'CreateBuyerRegistryGiftThankedRequest':
+          return CreateBuyerRegistryGiftThankedRequest.fromJson(value);
         case 'CreateBuyerRegistryGiftThankedResponse':
           return CreateBuyerRegistryGiftThankedResponse.fromJson(value);
         case 'CreateBuyerRegistryGiftThankedResponseData':
           return CreateBuyerRegistryGiftThankedResponseData.fromJson(value);
+        case 'CreateBuyerRegistryRequest':
+          return CreateBuyerRegistryRequest.fromJson(value);
         case 'CreateBuyerRegistryResponse':
           return CreateBuyerRegistryResponse.fromJson(value);
         case 'CreateBuyerRegistryResponseData':
           return CreateBuyerRegistryResponseData.fromJson(value);
+        case 'CreateBuyerRentalArrivalPhotoRequest':
+          return CreateBuyerRentalArrivalPhotoRequest.fromJson(value);
         case 'CreateBuyerRentalBuyoutResponse':
           return CreateBuyerRentalBuyoutResponse.fromJson(value);
         case 'CreateBuyerRentalBuyoutResponseData':
           return CreateBuyerRentalBuyoutResponseData.fromJson(value);
+        case 'CreateBuyerRentalClaimResponseRequest':
+          return CreateBuyerRentalClaimResponseRequest.fromJson(value);
         case 'CreateBuyerRentalExtensionPayResponse':
           return CreateBuyerRentalExtensionPayResponse.fromJson(value);
         case 'CreateBuyerRentalExtensionPayResponseData':
           return CreateBuyerRentalExtensionPayResponseData.fromJson(value);
+        case 'CreateBuyerRentalExtensionRequest':
+          return CreateBuyerRentalExtensionRequest.fromJson(value);
         case 'CreateBuyerRentalExtensionResponse':
           return CreateBuyerRentalExtensionResponse.fromJson(value);
         case 'CreateBuyerRentalExtensionResponseData':
@@ -567,12 +639,16 @@ class ApiClient {
           return CreateBuyerRentalIdentityStartResponse.fromJson(value);
         case 'CreateBuyerRentalIdentityStartResponseData':
           return CreateBuyerRentalIdentityStartResponseData.fromJson(value);
+        case 'CreateBuyerRentalReturnShippedRequest':
+          return CreateBuyerRentalReturnShippedRequest.fromJson(value);
+        case 'CreateBuyerScanRequest':
+          return CreateBuyerScanRequest.fromJson(value);
         case 'CreateBuyerScanResponse':
           return CreateBuyerScanResponse.fromJson(value);
-        case 'CreateBuyerScanResponseIdentifier':
-          return CreateBuyerScanResponseIdentifier.fromJson(value);
         case 'CreateBuyerScanSessionEndResponse':
           return CreateBuyerScanSessionEndResponse.fromJson(value);
+        case 'CreateBuyerScanSessionRequest':
+          return CreateBuyerScanSessionRequest.fromJson(value);
         case 'CreateBuyerScanSessionResponse':
           return CreateBuyerScanSessionResponse.fromJson(value);
         case 'CreateBuyerSellerClubJoinResponse':
@@ -601,10 +677,14 @@ class ApiClient {
           return CreateBuyerTotalRequestResponse.fromJson(value);
         case 'CreateBuyerTotalRequestResponseData':
           return CreateBuyerTotalRequestResponseData.fromJson(value);
+        case 'CreateBuyerVaultListRequest':
+          return CreateBuyerVaultListRequest.fromJson(value);
         case 'CreateBuyerVaultListResponse':
           return CreateBuyerVaultListResponse.fromJson(value);
         case 'CreateBuyerVaultListResponseData':
           return CreateBuyerVaultListResponseData.fromJson(value);
+        case 'CreateBuyerVaultWithdrawRequest':
+          return CreateBuyerVaultWithdrawRequest.fromJson(value);
         case 'CreateBuyerVaultWithdrawResponse':
           return CreateBuyerVaultWithdrawResponse.fromJson(value);
         case 'CreateBuyerVaultWithdrawResponseData':
@@ -761,12 +841,18 @@ class ApiClient {
           return GetBuyerCatalogListingRentalResponseDataOptionsLateEscalation.fromJson(value);
         case 'GetBuyerCatalogListingRentalResponseDataOptionsLengthDiscounts':
           return GetBuyerCatalogListingRentalResponseDataOptionsLengthDiscounts.fromJson(value);
+        case 'GetBuyerCatalogListingRentalResponseDataOptionsPhotosBack':
+          return GetBuyerCatalogListingRentalResponseDataOptionsPhotosBack.fromJson(value);
         case 'GetBuyerCatalogListingRentalResponseDataOptionsPhotosOut':
           return GetBuyerCatalogListingRentalResponseDataOptionsPhotosOut.fromJson(value);
         case 'GetBuyerCatalogListingRentalResponseDataOptionsPickup':
           return GetBuyerCatalogListingRentalResponseDataOptionsPickup.fromJson(value);
         case 'GetBuyerCatalogListingRentalResponseDataOptionsSeasonal':
           return GetBuyerCatalogListingRentalResponseDataOptionsSeasonal.fromJson(value);
+        case 'GetBuyerCatalogListingRentalResponseDataPolicy':
+          return GetBuyerCatalogListingRentalResponseDataPolicy.fromJson(value);
+        case 'GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos':
+          return GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos.fromJson(value);
         case 'GetBuyerCatalogListingResponse':
           return GetBuyerCatalogListingResponse.fromJson(value);
         case 'GetBuyerCatalogListingResponseDescriptionBlocksItem':
@@ -855,6 +941,18 @@ class ApiClient {
           return GetBuyerGiftFinderOptionResponseDataBudgets.fromJson(value);
         case 'GetBuyerGiftFinderOptionResponseDataRecipients':
           return GetBuyerGiftFinderOptionResponseDataRecipients.fromJson(value);
+        case 'GetBuyerGroupBuyShareLinkResponse':
+          return GetBuyerGroupBuyShareLinkResponse.fromJson(value);
+        case 'GetBuyerGroupBuyShareLinkResponseData':
+          return GetBuyerGroupBuyShareLinkResponseData.fromJson(value);
+        case 'GetBuyerGroupBuyShareLinkResponseDataNext':
+          return GetBuyerGroupBuyShareLinkResponseDataNext.fromJson(value);
+        case 'GetBuyerHomePetResponse':
+          return GetBuyerHomePetResponse.fromJson(value);
+        case 'GetBuyerHomePetResponseData':
+          return GetBuyerHomePetResponseData.fromJson(value);
+        case 'GetBuyerHomePetResponseDataPets':
+          return GetBuyerHomePetResponseDataPets.fromJson(value);
         case 'GetBuyerHomePlaceableResponse':
           return GetBuyerHomePlaceableResponse.fromJson(value);
         case 'GetBuyerHomePlaceableResponseData':
@@ -923,6 +1021,14 @@ class ApiClient {
           return GetBuyerLiveStreamAuctionResponse.fromJson(value);
         case 'GetBuyerLiveStreamAuctionResponseData':
           return GetBuyerLiveStreamAuctionResponseData.fromJson(value);
+        case 'GetBuyerLoyaltyRewardResponse':
+          return GetBuyerLoyaltyRewardResponse.fromJson(value);
+        case 'GetBuyerLoyaltyRewardResponseData':
+          return GetBuyerLoyaltyRewardResponseData.fromJson(value);
+        case 'GetBuyerLoyaltyRewardResponseDataItems':
+          return GetBuyerLoyaltyRewardResponseDataItems.fromJson(value);
+        case 'GetBuyerLoyaltyRewardResponseDataRedeemed':
+          return GetBuyerLoyaltyRewardResponseDataRedeemed.fromJson(value);
         case 'GetBuyerMarketPurchaseOptionResponse':
           return GetBuyerMarketPurchaseOptionResponse.fromJson(value);
         case 'GetBuyerMarketPurchaseOptionResponseData':
@@ -1491,6 +1597,10 @@ class ApiClient {
           return ListBuyerLiveStreamLineupResponse.fromJson(value);
         case 'ListBuyerLoyaltyItem':
           return ListBuyerLoyaltyItem.fromJson(value);
+        case 'ListBuyerLoyaltyPointsItem':
+          return ListBuyerLoyaltyPointsItem.fromJson(value);
+        case 'ListBuyerLoyaltyPointsResponse':
+          return ListBuyerLoyaltyPointsResponse.fromJson(value);
         case 'ListBuyerLoyaltyResponse':
           return ListBuyerLoyaltyResponse.fromJson(value);
         case 'ListBuyerMonitorMatchesItem':
@@ -1567,6 +1677,10 @@ class ApiClient {
           return ListBuyerSizeMemorySizesItem.fromJson(value);
         case 'ListBuyerSizeMemorySizesResponse':
           return ListBuyerSizeMemorySizesResponse.fromJson(value);
+        case 'ListBuyerStoreCreditItem':
+          return ListBuyerStoreCreditItem.fromJson(value);
+        case 'ListBuyerStoreCreditResponse':
+          return ListBuyerStoreCreditResponse.fromJson(value);
         case 'ListBuyerStoreListingsItem':
           return ListBuyerStoreListingsItem.fromJson(value);
         case 'ListBuyerStoreListingsResponse':
@@ -1701,8 +1815,20 @@ class ApiClient {
           return ListBuyerWishlistsItem.fromJson(value);
         case 'ListBuyerWishlistsResponse':
           return ListBuyerWishlistsResponse.fromJson(value);
+        case 'NsValue':
+          return NsValue.fromJson(value);
         case 'Pagination':
           return Pagination.fromJson(value);
+        case 'UpdateBuyerBoardLayoutRequest':
+          return UpdateBuyerBoardLayoutRequest.fromJson(value);
+        case 'UpdateBuyerBoardLayoutRequestItems':
+          return UpdateBuyerBoardLayoutRequestItems.fromJson(value);
+        case 'UpdateBuyerBoardRequest':
+          return UpdateBuyerBoardRequest.fromJson(value);
+        case 'UpdateBuyerCheckoutControlRequest':
+          return UpdateBuyerCheckoutControlRequest.fromJson(value);
+        case 'UpdateBuyerCollectionSetLeaderboardRequest':
+          return UpdateBuyerCollectionSetLeaderboardRequest.fromJson(value);
         case 'UpdateBuyerCollectionSetLeaderboardResponse':
           return UpdateBuyerCollectionSetLeaderboardResponse.fromJson(value);
         case 'UpdateBuyerCollectionSetLeaderboardResponseData':
@@ -1713,10 +1839,28 @@ class ApiClient {
           return UpdateBuyerCreationReviewResponse.fromJson(value);
         case 'UpdateBuyerFeedbackRequest':
           return UpdateBuyerFeedbackRequest.fromJson(value);
+        case 'UpdateBuyerHomeBuilderRequest':
+          return UpdateBuyerHomeBuilderRequest.fromJson(value);
+        case 'UpdateBuyerHomeLayoutRequest':
+          return UpdateBuyerHomeLayoutRequest.fromJson(value);
+        case 'UpdateBuyerHomePetActiveRequest':
+          return UpdateBuyerHomePetActiveRequest.fromJson(value);
+        case 'UpdateBuyerHomePetActiveResponse':
+          return UpdateBuyerHomePetActiveResponse.fromJson(value);
+        case 'UpdateBuyerHomePetActiveResponseData':
+          return UpdateBuyerHomePetActiveResponseData.fromJson(value);
+        case 'UpdateBuyerHomeRequest':
+          return UpdateBuyerHomeRequest.fromJson(value);
+        case 'UpdateBuyerHomeRequestDecor':
+          return UpdateBuyerHomeRequestDecor.fromJson(value);
+        case 'UpdateBuyerMonitorRequest':
+          return UpdateBuyerMonitorRequest.fromJson(value);
         case 'UpdateBuyerPaymentMethodDefaultResponse':
           return UpdateBuyerPaymentMethodDefaultResponse.fromJson(value);
         case 'UpdateBuyerPaymentMethodDefaultResponseData':
           return UpdateBuyerPaymentMethodDefaultResponseData.fromJson(value);
+        case 'UpdateBuyerRegistryItemRequest':
+          return UpdateBuyerRegistryItemRequest.fromJson(value);
         case 'UpdateBuyerRegistryItemResponse':
           return UpdateBuyerRegistryItemResponse.fromJson(value);
         case 'UpdateBuyerRegistryItemResponseData':

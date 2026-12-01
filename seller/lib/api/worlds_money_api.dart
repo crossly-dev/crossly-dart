@@ -69,7 +69,9 @@ class WorldsMoneyApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<Response> createWorldExperienceDropTableWithHttpInfo(String experienceId,) async {
+  ///
+  /// * [CreateWorldExperienceDropTableRequest] createWorldExperienceDropTableRequest:
+  Future<Response> createWorldExperienceDropTableWithHttpInfo(String experienceId, { CreateWorldExperienceDropTableRequest createWorldExperienceDropTableRequest, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -80,14 +82,14 @@ class WorldsMoneyApi {
       .replaceAll('{experienceId}', experienceId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldExperienceDropTableRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -107,8 +109,10 @@ class WorldsMoneyApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<CreateWorldExperienceDropTableResponse> createWorldExperienceDropTable(String experienceId,) async {
-    final response = await createWorldExperienceDropTableWithHttpInfo(experienceId,);
+  ///
+  /// * [CreateWorldExperienceDropTableRequest] createWorldExperienceDropTableRequest:
+  Future<CreateWorldExperienceDropTableResponse> createWorldExperienceDropTable(String experienceId, { CreateWorldExperienceDropTableRequest createWorldExperienceDropTableRequest, }) async {
+    final response = await createWorldExperienceDropTableWithHttpInfo(experienceId,  createWorldExperienceDropTableRequest: createWorldExperienceDropTableRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -129,7 +133,9 @@ class WorldsMoneyApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<Response> createWorldExperienceProductWithHttpInfo(String experienceId,) async {
+  ///
+  /// * [CreateWorldExperienceProductRequest] createWorldExperienceProductRequest:
+  Future<Response> createWorldExperienceProductWithHttpInfo(String experienceId, { CreateWorldExperienceProductRequest createWorldExperienceProductRequest, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -140,14 +146,14 @@ class WorldsMoneyApi {
       .replaceAll('{experienceId}', experienceId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldExperienceProductRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -167,8 +173,10 @@ class WorldsMoneyApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<WorldExperienceProductResponse> createWorldExperienceProduct(String experienceId,) async {
-    final response = await createWorldExperienceProductWithHttpInfo(experienceId,);
+  ///
+  /// * [CreateWorldExperienceProductRequest] createWorldExperienceProductRequest:
+  Future<WorldExperienceProductResponse> createWorldExperienceProduct(String experienceId, { CreateWorldExperienceProductRequest createWorldExperienceProductRequest, }) async {
+    final response = await createWorldExperienceProductWithHttpInfo(experienceId,  createWorldExperienceProductRequest: createWorldExperienceProductRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -257,7 +265,9 @@ class WorldsMoneyApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<Response> createWorldExperiencePurchaseWithHttpInfo(String experienceId,) async {
+  ///
+  /// * [CreateWorldExperiencePurchaseRequest] createWorldExperiencePurchaseRequest:
+  Future<Response> createWorldExperiencePurchaseWithHttpInfo(String experienceId, { CreateWorldExperiencePurchaseRequest createWorldExperiencePurchaseRequest, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -268,14 +278,14 @@ class WorldsMoneyApi {
       .replaceAll('{experienceId}', experienceId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldExperiencePurchaseRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -295,8 +305,10 @@ class WorldsMoneyApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<CreateWorldExperiencePurchaseResponse> createWorldExperiencePurchase(String experienceId,) async {
-    final response = await createWorldExperiencePurchaseWithHttpInfo(experienceId,);
+  ///
+  /// * [CreateWorldExperiencePurchaseRequest] createWorldExperiencePurchaseRequest:
+  Future<CreateWorldExperiencePurchaseResponse> createWorldExperiencePurchase(String experienceId, { CreateWorldExperiencePurchaseRequest createWorldExperiencePurchaseRequest, }) async {
+    final response = await createWorldExperiencePurchaseWithHttpInfo(experienceId,  createWorldExperiencePurchaseRequest: createWorldExperiencePurchaseRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -985,7 +997,15 @@ class WorldsMoneyApi {
   /// Your creator ledger, newest first: every earning and reversal. Cursor-paged.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listWorldEarningLedgerWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] cursor:
+  ///
+  /// * [num] limit:
+  Future<Response> listWorldEarningLedgerWithHttpInfo({ String cursor, num limit, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/earnings/ledger';
 
@@ -995,6 +1015,13 @@ class WorldsMoneyApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (cursor != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'cursor', cursor));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -1013,8 +1040,14 @@ class WorldsMoneyApi {
   }
 
   /// Your creator ledger, newest first: every earning and reversal. Cursor-paged.
-  Future<ListWorldEarningLedgerResponse> listWorldEarningLedger() async {
-    final response = await listWorldEarningLedgerWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] cursor:
+  ///
+  /// * [num] limit:
+  Future<ListWorldEarningLedgerResponse> listWorldEarningLedger({ String cursor, num limit, }) async {
+    final response = await listWorldEarningLedgerWithHttpInfo( cursor: cursor, limit: limit, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1201,7 +1234,13 @@ class WorldsMoneyApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<Response> listWorldExperienceReceiptsWithHttpInfo(String experienceId,) async {
+  ///
+  /// * [String] cursor:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [String] since:
+  Future<Response> listWorldExperienceReceiptsWithHttpInfo(String experienceId, { String cursor, num limit, String since, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -1217,6 +1256,16 @@ class WorldsMoneyApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (cursor != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'cursor', cursor));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
+    if (since != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'since', since));
+    }
 
     const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
@@ -1239,8 +1288,14 @@ class WorldsMoneyApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<ListWorldExperienceReceiptsResponse> listWorldExperienceReceipts(String experienceId,) async {
-    final response = await listWorldExperienceReceiptsWithHttpInfo(experienceId,);
+  ///
+  /// * [String] cursor:
+  ///
+  /// * [num] limit:
+  ///
+  /// * [String] since:
+  Future<ListWorldExperienceReceiptsResponse> listWorldExperienceReceipts(String experienceId, { String cursor, num limit, String since, }) async {
+    final response = await listWorldExperienceReceiptsWithHttpInfo(experienceId,  cursor: cursor, limit: limit, since: since, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1309,7 +1364,9 @@ class WorldsMoneyApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] productId (required):
-  Future<Response> updateWorldExperienceProductWithHttpInfo(String experienceId, String productId,) async {
+  ///
+  /// * [UpdateWorldExperienceProductRequest] updateWorldExperienceProductRequest:
+  Future<Response> updateWorldExperienceProductWithHttpInfo(String experienceId, String productId, { UpdateWorldExperienceProductRequest updateWorldExperienceProductRequest, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -1324,14 +1381,14 @@ class WorldsMoneyApi {
       .replaceAll('{productId}', productId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWorldExperienceProductRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1353,8 +1410,10 @@ class WorldsMoneyApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] productId (required):
-  Future<WorldExperienceProductResponse> updateWorldExperienceProduct(String experienceId, String productId,) async {
-    final response = await updateWorldExperienceProductWithHttpInfo(experienceId, productId,);
+  ///
+  /// * [UpdateWorldExperienceProductRequest] updateWorldExperienceProductRequest:
+  Future<WorldExperienceProductResponse> updateWorldExperienceProduct(String experienceId, String productId, { UpdateWorldExperienceProductRequest updateWorldExperienceProductRequest, }) async {
+    final response = await updateWorldExperienceProductWithHttpInfo(experienceId, productId,  updateWorldExperienceProductRequest: updateWorldExperienceProductRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

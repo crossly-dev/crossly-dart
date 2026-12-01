@@ -23,6 +23,7 @@ class ListBrandingDropsItemConfig {
     @required this.promotion,
     @required this.fulfilment,
     @required this.after,
+    @required this.release,
     this.world,
   });
 
@@ -46,6 +47,8 @@ class ListBrandingDropsItemConfig {
 
   ListBrandingDropsItemConfigAfter after;
 
+  ListBrandingDropsItemConfigRelease release;
+
   ListBrandingDropsItemConfigWorld world;
 
   @override
@@ -60,6 +63,7 @@ class ListBrandingDropsItemConfig {
      other.promotion == promotion &&
      other.fulfilment == fulfilment &&
      other.after == after &&
+     other.release == release &&
      other.world == world;
 
   @override
@@ -75,10 +79,11 @@ class ListBrandingDropsItemConfig {
     (promotion == null ? 0 : promotion.hashCode) +
     (fulfilment == null ? 0 : fulfilment.hashCode) +
     (after == null ? 0 : after.hashCode) +
+    (release == null ? 0 : release.hashCode) +
     (world == null ? 0 : world.hashCode);
 
   @override
-  String toString() => 'ListBrandingDropsItemConfig[what=$what, where=$where, format=$format, access=$access, limits=$limits, pricing=$pricing, schedule=$schedule, promotion=$promotion, fulfilment=$fulfilment, after=$after, world=$world]';
+  String toString() => 'ListBrandingDropsItemConfig[what=$what, where=$where, format=$format, access=$access, limits=$limits, pricing=$pricing, schedule=$schedule, promotion=$promotion, fulfilment=$fulfilment, after=$after, release=$release, world=$world]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -92,6 +97,7 @@ class ListBrandingDropsItemConfig {
       json[r'promotion'] = promotion;
       json[r'fulfilment'] = fulfilment;
       json[r'after'] = after;
+      json[r'release'] = release;
     if (world != null) {
       json[r'world'] = world;
     }
@@ -115,6 +121,7 @@ class ListBrandingDropsItemConfig {
         promotion: ListBrandingDropsItemConfigPromotion.fromJson(json[r'promotion']),
         fulfilment: ListBrandingDropsItemConfigFulfilment.fromJson(json[r'fulfilment']),
         after: ListBrandingDropsItemConfigAfter.fromJson(json[r'after']),
+        release: ListBrandingDropsItemConfigRelease.fromJson(json[r'release']),
         world: ListBrandingDropsItemConfigWorld.fromJson(json[r'world']),
       );
     }

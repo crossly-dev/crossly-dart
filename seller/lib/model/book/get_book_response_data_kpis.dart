@@ -22,19 +22,19 @@ class GetBookResponseDataKpis {
     @required this.setAside,
   });
 
-  GetAnalyticOverviewResponseDataKpisNetSales netSales;
+  GetAnalyticOfferResponseDataKpisOffers netSales;
 
-  GetAnalyticOverviewResponseDataKpisNetSales netProfit;
+  GetAnalyticOfferResponseDataKpisOffers netProfit;
 
-  GetAnalyticOverviewResponseDataKpisNetSales marginRate;
+  GetAnalyticOfferResponseDataKpisOffers marginRate;
 
-  GetAnalyticOverviewResponseDataKpisNetSales grossSales;
+  GetAnalyticOfferResponseDataKpisOffers grossSales;
 
-  GetAnalyticOverviewResponseDataKpisNetSales refunds;
+  GetAnalyticOfferResponseDataKpisOffers refunds;
 
-  GetAnalyticOverviewResponseDataKpisNetSales grossProfit;
+  GetAnalyticOfferResponseDataKpisOffers grossProfit;
 
-  GetAnalyticOverviewResponseDataKpisNetSales setAside;
+  GetAnalyticOfferResponseDataKpisOffers setAside;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetBookResponseDataKpis &&
@@ -79,13 +79,13 @@ class GetBookResponseDataKpis {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return GetBookResponseDataKpis(
-        netSales: GetAnalyticOverviewResponseDataKpisNetSales.fromJson(json[r'netSales']),
-        netProfit: GetAnalyticOverviewResponseDataKpisNetSales.fromJson(json[r'netProfit']),
-        marginRate: GetAnalyticOverviewResponseDataKpisNetSales.fromJson(json[r'marginRate']),
-        grossSales: GetAnalyticOverviewResponseDataKpisNetSales.fromJson(json[r'grossSales']),
-        refunds: GetAnalyticOverviewResponseDataKpisNetSales.fromJson(json[r'refunds']),
-        grossProfit: GetAnalyticOverviewResponseDataKpisNetSales.fromJson(json[r'grossProfit']),
-        setAside: GetAnalyticOverviewResponseDataKpisNetSales.fromJson(json[r'setAside']),
+        netSales: GetAnalyticOfferResponseDataKpisOffers.fromJson(json[r'netSales']),
+        netProfit: GetAnalyticOfferResponseDataKpisOffers.fromJson(json[r'netProfit']),
+        marginRate: GetAnalyticOfferResponseDataKpisOffers.fromJson(json[r'marginRate']),
+        grossSales: GetAnalyticOfferResponseDataKpisOffers.fromJson(json[r'grossSales']),
+        refunds: GetAnalyticOfferResponseDataKpisOffers.fromJson(json[r'refunds']),
+        grossProfit: GetAnalyticOfferResponseDataKpisOffers.fromJson(json[r'grossProfit']),
+        setAside: GetAnalyticOfferResponseDataKpisOffers.fromJson(json[r'setAside']),
       );
     }
     return null;

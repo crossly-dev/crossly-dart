@@ -399,8 +399,8 @@ class CreateVaultMarketAgentDraftCancelResponseDraftStatusEnum {
 
   String toJson() => value;
 
-  static const cancelled = CreateVaultMarketAgentDraftCancelResponseDraftStatusEnum._(r'cancelled');
   static const expired = CreateVaultMarketAgentDraftCancelResponseDraftStatusEnum._(r'expired');
+  static const cancelled = CreateVaultMarketAgentDraftCancelResponseDraftStatusEnum._(r'cancelled');
   static const drafted = CreateVaultMarketAgentDraftCancelResponseDraftStatusEnum._(r'drafted');
   static const rejected = CreateVaultMarketAgentDraftCancelResponseDraftStatusEnum._(r'rejected');
   static const placing = CreateVaultMarketAgentDraftCancelResponseDraftStatusEnum._(r'placing');
@@ -408,8 +408,8 @@ class CreateVaultMarketAgentDraftCancelResponseDraftStatusEnum {
 
   /// List of all possible values in this [enum][CreateVaultMarketAgentDraftCancelResponseDraftStatusEnum].
   static const values = <CreateVaultMarketAgentDraftCancelResponseDraftStatusEnum>[
-    cancelled,
     expired,
+    cancelled,
     drafted,
     rejected,
     placing,
@@ -445,8 +445,8 @@ class CreateVaultMarketAgentDraftCancelResponseDraftStatusEnumTypeTransformer {
   CreateVaultMarketAgentDraftCancelResponseDraftStatusEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'cancelled': return CreateVaultMarketAgentDraftCancelResponseDraftStatusEnum.cancelled;
         case r'expired': return CreateVaultMarketAgentDraftCancelResponseDraftStatusEnum.expired;
+        case r'cancelled': return CreateVaultMarketAgentDraftCancelResponseDraftStatusEnum.cancelled;
         case r'drafted': return CreateVaultMarketAgentDraftCancelResponseDraftStatusEnum.drafted;
         case r'rejected': return CreateVaultMarketAgentDraftCancelResponseDraftStatusEnum.rejected;
         case r'placing': return CreateVaultMarketAgentDraftCancelResponseDraftStatusEnum.placing;

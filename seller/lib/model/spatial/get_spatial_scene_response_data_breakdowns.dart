@@ -113,8 +113,8 @@ class GetSpatialSceneResponseDataBreakdownsFacetEnum {
   static const title = GetSpatialSceneResponseDataBreakdownsFacetEnum._(r'title');
   static const valueOption = GetSpatialSceneResponseDataBreakdownsFacetEnum._(r'value');
   static const set = GetSpatialSceneResponseDataBreakdownsFacetEnum._(r'set');
-  static const team = GetSpatialSceneResponseDataBreakdownsFacetEnum._(r'team');
   static const year = GetSpatialSceneResponseDataBreakdownsFacetEnum._(r'year');
+  static const team = GetSpatialSceneResponseDataBreakdownsFacetEnum._(r'team');
   static const grade = GetSpatialSceneResponseDataBreakdownsFacetEnum._(r'grade');
   static const game = GetSpatialSceneResponseDataBreakdownsFacetEnum._(r'game');
   static const franchise = GetSpatialSceneResponseDataBreakdownsFacetEnum._(r'franchise');
@@ -134,8 +134,8 @@ class GetSpatialSceneResponseDataBreakdownsFacetEnum {
     title,
     valueOption,
     set,
-    team,
     year,
+    team,
     grade,
     game,
     franchise,
@@ -183,8 +183,8 @@ class GetSpatialSceneResponseDataBreakdownsFacetEnumTypeTransformer {
         case r'title': return GetSpatialSceneResponseDataBreakdownsFacetEnum.title;
         case r'value': return GetSpatialSceneResponseDataBreakdownsFacetEnum.valueOption;
         case r'set': return GetSpatialSceneResponseDataBreakdownsFacetEnum.set;
-        case r'team': return GetSpatialSceneResponseDataBreakdownsFacetEnum.team;
         case r'year': return GetSpatialSceneResponseDataBreakdownsFacetEnum.year;
+        case r'team': return GetSpatialSceneResponseDataBreakdownsFacetEnum.team;
         case r'grade': return GetSpatialSceneResponseDataBreakdownsFacetEnum.grade;
         case r'game': return GetSpatialSceneResponseDataBreakdownsFacetEnum.game;
         case r'franchise': return GetSpatialSceneResponseDataBreakdownsFacetEnum.franchise;

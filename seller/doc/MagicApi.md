@@ -13,7 +13,7 @@ Method | HTTP request | Description
 [**createMagicAutoItem**](MagicApi.md#createmagicautoitem) | **POST** /v1/magic/auto/items | Scan one item and match it automatically (drafts only, never publishes).
 [**createMagicAutoRun**](MagicApi.md#createmagicautorun) | **POST** /v1/magic/auto/runs/{runId} | Score a Magic List run automatically; a confident match in auto mode becomes a draft.
 [**createMagicAutoRunSwipe**](MagicApi.md#createmagicautorunswipe) | **POST** /v1/magic/auto/runs/{runId}/swipes | Record a seller swipe session (kept and rejected match keys) for a Magic List run.
-[**createMagicScan**](MagicApi.md#createmagicscan) | **POST** /v1/magic/scan | Run a Magic List image scan.
+[**createMagicScan**](MagicApi.md#createmagicscan) | **POST** /v1/magic/scan | Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan's automated matching; omitted = your remembered default.
 [**createMagicScanSynthesize**](MagicApi.md#createmagicscansynthesize) | **POST** /v1/magic/scan/{runId}/synthesize | Synthesize a draft from confirmed matches.
 [**getMagicAutoSetting**](MagicApi.md#getmagicautosetting) | **GET** /v1/magic/auto/settings | The seller’s Magic List automated-matching mode.
 [**getMagicDraft**](MagicApi.md#getmagicdraft) | **GET** /v1/magic/drafts/{draftId} | Get a synthesized Magic List draft.
@@ -70,7 +70,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createMagicAutoItem**
-> CreateMagicAutoItemResponse createMagicAutoItem()
+> CreateMagicAutoItemResponse createMagicAutoItem(createMagicAutoItemRequest)
 
 Scan one item and match it automatically (drafts only, never publishes).
 
@@ -85,9 +85,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = MagicApi();
+final createMagicAutoItemRequest = CreateMagicAutoItemRequest(); // CreateMagicAutoItemRequest | 
 
 try {
-    final result = api_instance.createMagicAutoItem();
+    final result = api_instance.createMagicAutoItem(createMagicAutoItemRequest);
     print(result);
 } catch (e) {
     print('Exception when calling MagicApi->createMagicAutoItem: $e\n');
@@ -95,7 +96,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createMagicAutoItemRequest** | **CreateMagicAutoItemRequest**|  | 
 
 ### Return type
 
@@ -107,13 +111,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createMagicAutoRun**
-> CreateMagicAutoRunResponse createMagicAutoRun(runId)
+> CreateMagicAutoRunResponse createMagicAutoRun(runId, createMagicAutoRunRequest)
 
 Score a Magic List run automatically; a confident match in auto mode becomes a draft.
 
@@ -129,9 +133,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = MagicApi();
 final runId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createMagicAutoRunRequest = CreateMagicAutoRunRequest(); // CreateMagicAutoRunRequest | 
 
 try {
-    final result = api_instance.createMagicAutoRun(runId);
+    final result = api_instance.createMagicAutoRun(runId, createMagicAutoRunRequest);
     print(result);
 } catch (e) {
     print('Exception when calling MagicApi->createMagicAutoRun: $e\n');
@@ -143,6 +148,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **runId** | **String**|  | 
+ **createMagicAutoRunRequest** | **CreateMagicAutoRunRequest**|  | [optional] 
 
 ### Return type
 
@@ -154,13 +160,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createMagicAutoRunSwipe**
-> CreateMagicAutoRunSwipeResponse createMagicAutoRunSwipe(runId)
+> CreateMagicAutoRunSwipeResponse createMagicAutoRunSwipe(runId, createMagicAutoRunSwipeRequest)
 
 Record a seller swipe session (kept and rejected match keys) for a Magic List run.
 
@@ -176,9 +182,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = MagicApi();
 final runId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createMagicAutoRunSwipeRequest = CreateMagicAutoRunSwipeRequest(); // CreateMagicAutoRunSwipeRequest | 
 
 try {
-    final result = api_instance.createMagicAutoRunSwipe(runId);
+    final result = api_instance.createMagicAutoRunSwipe(runId, createMagicAutoRunSwipeRequest);
     print(result);
 } catch (e) {
     print('Exception when calling MagicApi->createMagicAutoRunSwipe: $e\n');
@@ -190,6 +197,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **runId** | **String**|  | 
+ **createMagicAutoRunSwipeRequest** | **CreateMagicAutoRunSwipeRequest**|  | [optional] 
 
 ### Return type
 
@@ -201,15 +209,15 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createMagicScan**
-> CreateMagicScanResponse createMagicScan()
+> CreateMagicScanResponse createMagicScan(createMagicScanRequest)
 
-Run a Magic List image scan.
+Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan's automated matching; omitted = your remembered default.
 
 ### Example
 ```dart
@@ -222,9 +230,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = MagicApi();
+final createMagicScanRequest = CreateMagicScanRequest(); // CreateMagicScanRequest | 
 
 try {
-    final result = api_instance.createMagicScan();
+    final result = api_instance.createMagicScan(createMagicScanRequest);
     print(result);
 } catch (e) {
     print('Exception when calling MagicApi->createMagicScan: $e\n');
@@ -232,7 +241,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createMagicScanRequest** | **CreateMagicScanRequest**|  | 
 
 ### Return type
 
@@ -244,13 +256,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createMagicScanSynthesize**
-> CreateMagicScanSynthesizeResponse createMagicScanSynthesize(runId)
+> CreateMagicScanSynthesizeResponse createMagicScanSynthesize(runId, createMagicScanSynthesizeRequest)
 
 Synthesize a draft from confirmed matches.
 
@@ -266,9 +278,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = MagicApi();
 final runId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createMagicScanSynthesizeRequest = CreateMagicScanSynthesizeRequest(); // CreateMagicScanSynthesizeRequest | 
 
 try {
-    final result = api_instance.createMagicScanSynthesize(runId);
+    final result = api_instance.createMagicScanSynthesize(runId, createMagicScanSynthesizeRequest);
     print(result);
 } catch (e) {
     print('Exception when calling MagicApi->createMagicScanSynthesize: $e\n');
@@ -280,6 +293,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **runId** | **String**|  | 
+ **createMagicScanSynthesizeRequest** | **CreateMagicScanSynthesizeRequest**|  | 
 
 ### Return type
 
@@ -291,7 +305,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -479,7 +493,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateMagicAutoSetting**
-> GetMagicAutoSettingResponse updateMagicAutoSetting(updateMagicAutoSettingRequest)
+> GetMagicAutoSettingResponse updateMagicAutoSetting(getMagicAutoSettingResponse)
 
 Set the Magic List automated-matching mode (off | auto | review_all).
 
@@ -494,10 +508,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = MagicApi();
-final updateMagicAutoSettingRequest = UpdateMagicAutoSettingRequest(); // UpdateMagicAutoSettingRequest | 
+final getMagicAutoSettingResponse = GetMagicAutoSettingResponse(); // GetMagicAutoSettingResponse | 
 
 try {
-    final result = api_instance.updateMagicAutoSetting(updateMagicAutoSettingRequest);
+    final result = api_instance.updateMagicAutoSetting(getMagicAutoSettingResponse);
     print(result);
 } catch (e) {
     print('Exception when calling MagicApi->updateMagicAutoSetting: $e\n');
@@ -508,7 +522,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **updateMagicAutoSettingRequest** | **UpdateMagicAutoSettingRequest**|  | 
+ **getMagicAutoSettingResponse** | **GetMagicAutoSettingResponse**|  | 
 
 ### Return type
 

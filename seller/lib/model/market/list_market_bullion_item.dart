@@ -394,8 +394,8 @@ class ListMarketBullionItemSizeEnum {
 
   String toJson() => value;
 
-  static const fractional = ListMarketBullionItemSizeEnum._(r'fractional');
   static const quarter = ListMarketBullionItemSizeEnum._(r'quarter');
+  static const fractional = ListMarketBullionItemSizeEnum._(r'fractional');
   static const half = ListMarketBullionItemSizeEnum._(r'half');
   static const one = ListMarketBullionItemSizeEnum._(r'one');
   static const twoFive = ListMarketBullionItemSizeEnum._(r'two-five');
@@ -405,8 +405,8 @@ class ListMarketBullionItemSizeEnum {
 
   /// List of all possible values in this [enum][ListMarketBullionItemSizeEnum].
   static const values = <ListMarketBullionItemSizeEnum>[
-    fractional,
     quarter,
+    fractional,
     half,
     one,
     twoFive,
@@ -444,8 +444,8 @@ class ListMarketBullionItemSizeEnumTypeTransformer {
   ListMarketBullionItemSizeEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'fractional': return ListMarketBullionItemSizeEnum.fractional;
         case r'quarter': return ListMarketBullionItemSizeEnum.quarter;
+        case r'fractional': return ListMarketBullionItemSizeEnum.fractional;
         case r'half': return ListMarketBullionItemSizeEnum.half;
         case r'one': return ListMarketBullionItemSizeEnum.one;
         case r'two-five': return ListMarketBullionItemSizeEnum.twoFive;

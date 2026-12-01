@@ -41,7 +41,7 @@ class ListVaultMarketShareAutoInvestItem {
 
   String basketId;
 
-  List<ListVaultMarketShareAutoInvestItemTargets> targets;
+  List<SeriesIdWeightBps> targets;
 
   num amountCents;
 
@@ -144,7 +144,7 @@ class ListVaultMarketShareAutoInvestItem {
         practice: mapValueOfType<bool>(json, r'practice'),
         targetKind: ListVaultMarketShareAutoInvestItemTargetKindEnum.fromJson(json[r'targetKind']),
         basketId: mapValueOfType<String>(json, r'basketId'),
-        targets: ListVaultMarketShareAutoInvestItemTargets.listFromJson(json[r'targets']),
+        targets: SeriesIdWeightBps.listFromJson(json[r'targets']),
         amountCents: json[r'amountCents'] == null
           ? null
           : num.parse(json[r'amountCents'].toString()),
@@ -279,13 +279,13 @@ class ListVaultMarketShareAutoInvestItemEveryEnum {
 
   String toJson() => value;
 
-  static const monthly = ListVaultMarketShareAutoInvestItemEveryEnum._(r'monthly');
   static const weekly = ListVaultMarketShareAutoInvestItemEveryEnum._(r'weekly');
+  static const monthly = ListVaultMarketShareAutoInvestItemEveryEnum._(r'monthly');
 
   /// List of all possible values in this [enum][ListVaultMarketShareAutoInvestItemEveryEnum].
   static const values = <ListVaultMarketShareAutoInvestItemEveryEnum>[
-    monthly,
     weekly,
+    monthly,
   ];
 
   static ListVaultMarketShareAutoInvestItemEveryEnum fromJson(dynamic value) =>
@@ -317,8 +317,8 @@ class ListVaultMarketShareAutoInvestItemEveryEnumTypeTransformer {
   ListVaultMarketShareAutoInvestItemEveryEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'monthly': return ListVaultMarketShareAutoInvestItemEveryEnum.monthly;
         case r'weekly': return ListVaultMarketShareAutoInvestItemEveryEnum.weekly;
+        case r'monthly': return ListVaultMarketShareAutoInvestItemEveryEnum.monthly;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

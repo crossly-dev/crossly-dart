@@ -172,17 +172,17 @@ class StorefrontResponse3DataDraftThemeProductCardStyleEnum {
 
   String toJson() => value;
 
+  static const minimal = StorefrontResponse3DataDraftThemeProductCardStyleEnum._(r'minimal');
   static const standard = StorefrontResponse3DataDraftThemeProductCardStyleEnum._(r'standard');
   static const overlay = StorefrontResponse3DataDraftThemeProductCardStyleEnum._(r'overlay');
-  static const minimal = StorefrontResponse3DataDraftThemeProductCardStyleEnum._(r'minimal');
   static const bordered = StorefrontResponse3DataDraftThemeProductCardStyleEnum._(r'bordered');
   static const polaroid = StorefrontResponse3DataDraftThemeProductCardStyleEnum._(r'polaroid');
 
   /// List of all possible values in this [enum][StorefrontResponse3DataDraftThemeProductCardStyleEnum].
   static const values = <StorefrontResponse3DataDraftThemeProductCardStyleEnum>[
+    minimal,
     standard,
     overlay,
-    minimal,
     bordered,
     polaroid,
   ];
@@ -216,9 +216,9 @@ class StorefrontResponse3DataDraftThemeProductCardStyleEnumTypeTransformer {
   StorefrontResponse3DataDraftThemeProductCardStyleEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'minimal': return StorefrontResponse3DataDraftThemeProductCardStyleEnum.minimal;
         case r'standard': return StorefrontResponse3DataDraftThemeProductCardStyleEnum.standard;
         case r'overlay': return StorefrontResponse3DataDraftThemeProductCardStyleEnum.overlay;
-        case r'minimal': return StorefrontResponse3DataDraftThemeProductCardStyleEnum.minimal;
         case r'bordered': return StorefrontResponse3DataDraftThemeProductCardStyleEnum.bordered;
         case r'polaroid': return StorefrontResponse3DataDraftThemeProductCardStyleEnum.polaroid;
         default:

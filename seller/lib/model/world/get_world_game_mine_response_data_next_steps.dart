@@ -117,16 +117,16 @@ class GetWorldGameMineResponseDataNextStepsIdEnum {
   String toJson() => value;
 
   static const thumbnail = GetWorldGameMineResponseDataNextStepsIdEnum._(r'thumbnail');
-  static const access = GetWorldGameMineResponseDataNextStepsIdEnum._(r'access');
   static const publish = GetWorldGameMineResponseDataNextStepsIdEnum._(r'publish');
+  static const access = GetWorldGameMineResponseDataNextStepsIdEnum._(r'access');
   static const questionnaire = GetWorldGameMineResponseDataNextStepsIdEnum._(r'questionnaire');
   static const fixReview = GetWorldGameMineResponseDataNextStepsIdEnum._(r'fix_review');
 
   /// List of all possible values in this [enum][GetWorldGameMineResponseDataNextStepsIdEnum].
   static const values = <GetWorldGameMineResponseDataNextStepsIdEnum>[
     thumbnail,
-    access,
     publish,
+    access,
     questionnaire,
     fixReview,
   ];
@@ -161,8 +161,8 @@ class GetWorldGameMineResponseDataNextStepsIdEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'thumbnail': return GetWorldGameMineResponseDataNextStepsIdEnum.thumbnail;
-        case r'access': return GetWorldGameMineResponseDataNextStepsIdEnum.access;
         case r'publish': return GetWorldGameMineResponseDataNextStepsIdEnum.publish;
+        case r'access': return GetWorldGameMineResponseDataNextStepsIdEnum.access;
         case r'questionnaire': return GetWorldGameMineResponseDataNextStepsIdEnum.questionnaire;
         case r'fix_review': return GetWorldGameMineResponseDataNextStepsIdEnum.fixReview;
         default:
@@ -199,6 +199,7 @@ class GetWorldGameMineResponseDataNextStepsTabEnum {
   static const rewards = GetWorldGameMineResponseDataNextStepsTabEnum._(r'rewards');
   static const access = GetWorldGameMineResponseDataNextStepsTabEnum._(r'access');
   static const places = GetWorldGameMineResponseDataNextStepsTabEnum._(r'places');
+  static const localization = GetWorldGameMineResponseDataNextStepsTabEnum._(r'localization');
   static const versions = GetWorldGameMineResponseDataNextStepsTabEnum._(r'versions');
   static const assets = GetWorldGameMineResponseDataNextStepsTabEnum._(r'assets');
   static const safety = GetWorldGameMineResponseDataNextStepsTabEnum._(r'safety');
@@ -216,6 +217,7 @@ class GetWorldGameMineResponseDataNextStepsTabEnum {
     rewards,
     access,
     places,
+    localization,
     versions,
     assets,
     safety,
@@ -261,6 +263,7 @@ class GetWorldGameMineResponseDataNextStepsTabEnumTypeTransformer {
         case r'rewards': return GetWorldGameMineResponseDataNextStepsTabEnum.rewards;
         case r'access': return GetWorldGameMineResponseDataNextStepsTabEnum.access;
         case r'places': return GetWorldGameMineResponseDataNextStepsTabEnum.places;
+        case r'localization': return GetWorldGameMineResponseDataNextStepsTabEnum.localization;
         case r'versions': return GetWorldGameMineResponseDataNextStepsTabEnum.versions;
         case r'assets': return GetWorldGameMineResponseDataNextStepsTabEnum.assets;
         case r'safety': return GetWorldGameMineResponseDataNextStepsTabEnum.safety;

@@ -14,25 +14,31 @@ class CreateAiTestKeyResponse {
   /// Returns a new [CreateAiTestKeyResponse] instance.
   CreateAiTestKeyResponse({
     @required this.valid,
+    @required this.message,
   });
 
   bool valid;
 
+  String message;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateAiTestKeyResponse &&
-     other.valid == valid;
+     other.valid == valid &&
+     other.message == message;
 
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
-    (valid == null ? 0 : valid.hashCode);
+    (valid == null ? 0 : valid.hashCode) +
+    (message == null ? 0 : message.hashCode);
 
   @override
-  String toString() => 'CreateAiTestKeyResponse[valid=$valid]';
+  String toString() => 'CreateAiTestKeyResponse[valid=$valid, message=$message]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'valid'] = valid;
+      json[r'message'] = message;
     return json;
   }
 
@@ -44,6 +50,7 @@ class CreateAiTestKeyResponse {
       final json = value.cast<String, dynamic>();
       return CreateAiTestKeyResponse(
         valid: mapValueOfType<bool>(json, r'valid'),
+        message: mapValueOfType<String>(json, r'message'),
       );
     }
     return null;

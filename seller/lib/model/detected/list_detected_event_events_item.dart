@@ -25,6 +25,10 @@ class ListDetectedEventEventsItem {
     @required this.canUndo,
     this.candidateTitles,
     this.title,
+    this.legacy,
+    this.dismissedAt,
+    this.orderId,
+    this.listingId,
     @required this.createdAt,
   });
 
@@ -52,6 +56,18 @@ class ListDetectedEventEventsItem {
 
   String title;
 
+  /// A legacy event_policy_decisions row shown in History (read-only, no actions).
+  bool legacy;
+
+  /// Dismiss on an ask (status dismissed).
+  String dismissedAt;
+
+  /// orders.id the event is about (1460).
+  String orderId;
+
+  /// listings.id (the master listing, not the platform row) the event is about: the event page links to it.
+  String listingId;
+
   String createdAt;
 
   @override
@@ -68,6 +84,10 @@ class ListDetectedEventEventsItem {
      other.canUndo == canUndo &&
      other.candidateTitles == candidateTitles &&
      other.title == title &&
+     other.legacy == legacy &&
+     other.dismissedAt == dismissedAt &&
+     other.orderId == orderId &&
+     other.listingId == listingId &&
      other.createdAt == createdAt;
 
   @override
@@ -85,10 +105,14 @@ class ListDetectedEventEventsItem {
     (canUndo == null ? 0 : canUndo.hashCode) +
     (candidateTitles == null ? 0 : candidateTitles.hashCode) +
     (title == null ? 0 : title.hashCode) +
+    (legacy == null ? 0 : legacy.hashCode) +
+    (dismissedAt == null ? 0 : dismissedAt.hashCode) +
+    (orderId == null ? 0 : orderId.hashCode) +
+    (listingId == null ? 0 : listingId.hashCode) +
     (createdAt == null ? 0 : createdAt.hashCode);
 
   @override
-  String toString() => 'ListDetectedEventEventsItem[id=$id, status=$status, ruleId=$ruleId, ruleName=$ruleName, reports=$reports, guards=$guards, plan=$plan, actions=$actions, canConfirm=$canConfirm, canUndo=$canUndo, candidateTitles=$candidateTitles, title=$title, createdAt=$createdAt]';
+  String toString() => 'ListDetectedEventEventsItem[id=$id, status=$status, ruleId=$ruleId, ruleName=$ruleName, reports=$reports, guards=$guards, plan=$plan, actions=$actions, canConfirm=$canConfirm, canUndo=$canUndo, candidateTitles=$candidateTitles, title=$title, legacy=$legacy, dismissedAt=$dismissedAt, orderId=$orderId, listingId=$listingId, createdAt=$createdAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -111,6 +135,18 @@ class ListDetectedEventEventsItem {
     }
     if (title != null) {
       json[r'title'] = title;
+    }
+    if (legacy != null) {
+      json[r'legacy'] = legacy;
+    }
+    if (dismissedAt != null) {
+      json[r'dismissedAt'] = dismissedAt;
+    }
+    if (orderId != null) {
+      json[r'orderId'] = orderId;
+    }
+    if (listingId != null) {
+      json[r'listingId'] = listingId;
     }
       json[r'createdAt'] = createdAt;
     return json;
@@ -135,6 +171,10 @@ class ListDetectedEventEventsItem {
         canUndo: mapValueOfType<bool>(json, r'canUndo'),
         candidateTitles: mapValueOfType<Map<String, Object>>(json, r'candidateTitles'),
         title: mapValueOfType<String>(json, r'title'),
+        legacy: mapValueOfType<bool>(json, r'legacy'),
+        dismissedAt: mapValueOfType<String>(json, r'dismissedAt'),
+        orderId: mapValueOfType<String>(json, r'orderId'),
+        listingId: mapValueOfType<String>(json, r'listingId'),
         createdAt: mapValueOfType<String>(json, r'createdAt'),
       );
     }
@@ -188,6 +228,7 @@ class ListDetectedEventEventsItemStatusEnum {
   String toJson() => value;
 
   static const confirmed = ListDetectedEventEventsItemStatusEnum._(r'confirmed');
+  static const dismissed = ListDetectedEventEventsItemStatusEnum._(r'dismissed');
   static const failed = ListDetectedEventEventsItemStatusEnum._(r'failed');
   static const acted = ListDetectedEventEventsItemStatusEnum._(r'acted');
   static const held = ListDetectedEventEventsItemStatusEnum._(r'held');
@@ -198,6 +239,7 @@ class ListDetectedEventEventsItemStatusEnum {
   /// List of all possible values in this [enum][ListDetectedEventEventsItemStatusEnum].
   static const values = <ListDetectedEventEventsItemStatusEnum>[
     confirmed,
+    dismissed,
     failed,
     acted,
     held,
@@ -236,6 +278,7 @@ class ListDetectedEventEventsItemStatusEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'confirmed': return ListDetectedEventEventsItemStatusEnum.confirmed;
+        case r'dismissed': return ListDetectedEventEventsItemStatusEnum.dismissed;
         case r'failed': return ListDetectedEventEventsItemStatusEnum.failed;
         case r'acted': return ListDetectedEventEventsItemStatusEnum.acted;
         case r'held': return ListDetectedEventEventsItemStatusEnum.held;

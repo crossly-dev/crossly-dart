@@ -127,22 +127,22 @@ class ListWholesaleSetupStepsItemIdEnum {
   String toJson() => value;
 
   static const live = ListWholesaleSetupStepsItemIdEnum._(r'live');
+  static const visibility = ListWholesaleSetupStepsItemIdEnum._(r'visibility');
   static const catalog = ListWholesaleSetupStepsItemIdEnum._(r'catalog');
   static const returns = ListWholesaleSetupStepsItemIdEnum._(r'returns');
-  static const visibility = ListWholesaleSetupStepsItemIdEnum._(r'visibility');
+  static const profile = ListWholesaleSetupStepsItemIdEnum._(r'profile');
   static const payment = ListWholesaleSetupStepsItemIdEnum._(r'payment');
   static const shipsFrom = ListWholesaleSetupStepsItemIdEnum._(r'ships_from');
-  static const profile = ListWholesaleSetupStepsItemIdEnum._(r'profile');
 
   /// List of all possible values in this [enum][ListWholesaleSetupStepsItemIdEnum].
   static const values = <ListWholesaleSetupStepsItemIdEnum>[
     live,
+    visibility,
     catalog,
     returns,
-    visibility,
+    profile,
     payment,
     shipsFrom,
-    profile,
   ];
 
   static ListWholesaleSetupStepsItemIdEnum fromJson(dynamic value) =>
@@ -175,12 +175,12 @@ class ListWholesaleSetupStepsItemIdEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'live': return ListWholesaleSetupStepsItemIdEnum.live;
+        case r'visibility': return ListWholesaleSetupStepsItemIdEnum.visibility;
         case r'catalog': return ListWholesaleSetupStepsItemIdEnum.catalog;
         case r'returns': return ListWholesaleSetupStepsItemIdEnum.returns;
-        case r'visibility': return ListWholesaleSetupStepsItemIdEnum.visibility;
+        case r'profile': return ListWholesaleSetupStepsItemIdEnum.profile;
         case r'payment': return ListWholesaleSetupStepsItemIdEnum.payment;
         case r'ships_from': return ListWholesaleSetupStepsItemIdEnum.shipsFrom;
-        case r'profile': return ListWholesaleSetupStepsItemIdEnum.profile;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');
@@ -209,16 +209,16 @@ class ListWholesaleSetupStepsItemTabEnum {
   String toJson() => value;
 
   static const invoices = ListWholesaleSetupStepsItemTabEnum._(r'invoices');
+  static const profile = ListWholesaleSetupStepsItemTabEnum._(r'profile');
   static const buyers = ListWholesaleSetupStepsItemTabEnum._(r'buyers');
   static const catalogs = ListWholesaleSetupStepsItemTabEnum._(r'catalogs');
-  static const profile = ListWholesaleSetupStepsItemTabEnum._(r'profile');
 
   /// List of all possible values in this [enum][ListWholesaleSetupStepsItemTabEnum].
   static const values = <ListWholesaleSetupStepsItemTabEnum>[
     invoices,
+    profile,
     buyers,
     catalogs,
-    profile,
   ];
 
   static ListWholesaleSetupStepsItemTabEnum fromJson(dynamic value) =>
@@ -251,9 +251,9 @@ class ListWholesaleSetupStepsItemTabEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'invoices': return ListWholesaleSetupStepsItemTabEnum.invoices;
+        case r'profile': return ListWholesaleSetupStepsItemTabEnum.profile;
         case r'buyers': return ListWholesaleSetupStepsItemTabEnum.buyers;
         case r'catalogs': return ListWholesaleSetupStepsItemTabEnum.catalogs;
-        case r'profile': return ListWholesaleSetupStepsItemTabEnum.profile;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

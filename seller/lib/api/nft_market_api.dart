@@ -19,19 +19,28 @@ class NFTMarketApi {
   /// Ops: record a Crossly NFT resold on ANY marketplace — maps mint → design and funds the pot. Admin PAT only.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createNftMarketExternalResaleWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateNftMarketExternalResaleRequest] createNftMarketExternalResaleRequest (required):
+  Future<Response> createNftMarketExternalResaleWithHttpInfo(CreateNftMarketExternalResaleRequest createNftMarketExternalResaleRequest,) async {
+    // Verify required params are set.
+    if (createNftMarketExternalResaleRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createNftMarketExternalResaleRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/nft-market/external-resale';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createNftMarketExternalResaleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -47,8 +56,12 @@ class NFTMarketApi {
   }
 
   /// Ops: record a Crossly NFT resold on ANY marketplace — maps mint → design and funds the pot. Admin PAT only.
-  Future<CreateNftMarketExternalResaleResponse> createNftMarketExternalResale() async {
-    final response = await createNftMarketExternalResaleWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateNftMarketExternalResaleRequest] createNftMarketExternalResaleRequest (required):
+  Future<CreateNftMarketExternalResaleResponse> createNftMarketExternalResale(CreateNftMarketExternalResaleRequest createNftMarketExternalResaleRequest,) async {
+    final response = await createNftMarketExternalResaleWithHttpInfo(createNftMarketExternalResaleRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -65,19 +78,28 @@ class NFTMarketApi {
   /// List an NFT you own for resale on the Crossly marketplace.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createNftMarketListingWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateNftMarketListingRequest] createNftMarketListingRequest (required):
+  Future<Response> createNftMarketListingWithHttpInfo(CreateNftMarketListingRequest createNftMarketListingRequest,) async {
+    // Verify required params are set.
+    if (createNftMarketListingRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createNftMarketListingRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/nft-market/listings';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createNftMarketListingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -93,8 +115,12 @@ class NFTMarketApi {
   }
 
   /// List an NFT you own for resale on the Crossly marketplace.
-  Future<CreateNftMarketListingResponse> createNftMarketListing() async {
-    final response = await createNftMarketListingWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateNftMarketListingRequest] createNftMarketListingRequest (required):
+  Future<CreateNftMarketListingResponse> createNftMarketListing(CreateNftMarketListingRequest createNftMarketListingRequest,) async {
+    final response = await createNftMarketListingWithHttpInfo(createNftMarketListingRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -175,10 +201,15 @@ class NFTMarketApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createNftMarketListingConfirmSaleWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateNftMarketListingConfirmSaleRequest] createNftMarketListingConfirmSaleRequest (required):
+  Future<Response> createNftMarketListingConfirmSaleWithHttpInfo(String id, CreateNftMarketListingConfirmSaleRequest createNftMarketListingConfirmSaleRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createNftMarketListingConfirmSaleRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createNftMarketListingConfirmSaleRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -186,14 +217,14 @@ class NFTMarketApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createNftMarketListingConfirmSaleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -213,8 +244,10 @@ class NFTMarketApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<OkResponse> createNftMarketListingConfirmSale(String id,) async {
-    final response = await createNftMarketListingConfirmSaleWithHttpInfo(id,);
+  ///
+  /// * [CreateNftMarketListingConfirmSaleRequest] createNftMarketListingConfirmSaleRequest (required):
+  Future<OkResponse> createNftMarketListingConfirmSale(String id, CreateNftMarketListingConfirmSaleRequest createNftMarketListingConfirmSaleRequest,) async {
+    final response = await createNftMarketListingConfirmSaleWithHttpInfo(id, createNftMarketListingConfirmSaleRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

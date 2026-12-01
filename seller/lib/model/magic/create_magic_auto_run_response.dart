@@ -164,14 +164,14 @@ class CreateMagicAutoRunResponseModeEnum {
 
   String toJson() => value;
 
-  static const auto = CreateMagicAutoRunResponseModeEnum._(r'auto');
   static const off = CreateMagicAutoRunResponseModeEnum._(r'off');
+  static const auto = CreateMagicAutoRunResponseModeEnum._(r'auto');
   static const reviewAll = CreateMagicAutoRunResponseModeEnum._(r'review_all');
 
   /// List of all possible values in this [enum][CreateMagicAutoRunResponseModeEnum].
   static const values = <CreateMagicAutoRunResponseModeEnum>[
-    auto,
     off,
+    auto,
     reviewAll,
   ];
 
@@ -204,8 +204,8 @@ class CreateMagicAutoRunResponseModeEnumTypeTransformer {
   CreateMagicAutoRunResponseModeEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'auto': return CreateMagicAutoRunResponseModeEnum.auto;
         case r'off': return CreateMagicAutoRunResponseModeEnum.off;
+        case r'auto': return CreateMagicAutoRunResponseModeEnum.auto;
         case r'review_all': return CreateMagicAutoRunResponseModeEnum.reviewAll;
         default:
           if (allowNull == false) {

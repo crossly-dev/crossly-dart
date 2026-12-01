@@ -9,16 +9,16 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**createSavedView**](SavedViewsApi.md#createsavedview) | **POST** /v1/saved-views | Create a saved view preset.
-[**deleteSavedView**](SavedViewsApi.md#deletesavedview) | **DELETE** /v1/saved-views/{id} | Delete a saved view preset.
-[**listSavedViews**](SavedViewsApi.md#listsavedviews) | **GET** /v1/saved-views | List the seller's saved view presets.
-[**updateSavedView**](SavedViewsApi.md#updatesavedview) | **PATCH** /v1/saved-views/{id} | Update a saved view preset.
+[**createSavedView**](SavedViewsApi.md#createsavedview) | **POST** /v1/saved-views | Create a saved view in the store (private or shared, optionally pinned).
+[**deleteSavedView**](SavedViewsApi.md#deletesavedview) | **DELETE** /v1/saved-views/{id} | Delete a saved view.
+[**listSavedViews**](SavedViewsApi.md#listsavedviews) | **GET** /v1/saved-views | List the seller's saved views in the store (private ones of the caller + the store's shared ones).
+[**updateSavedView**](SavedViewsApi.md#updatesavedview) | **PATCH** /v1/saved-views/{id} | Update a saved view, or set it as your default.
 
 
 # **createSavedView**
-> ListSavedViewsItem createSavedView()
+> ListSavedViewsItem createSavedView(createSavedViewRequest)
 
-Create a saved view preset.
+Create a saved view in the store (private or shared, optionally pinned).
 
 ### Example
 ```dart
@@ -31,9 +31,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = SavedViewsApi();
+final createSavedViewRequest = CreateSavedViewRequest(); // CreateSavedViewRequest | 
 
 try {
-    final result = api_instance.createSavedView();
+    final result = api_instance.createSavedView(createSavedViewRequest);
     print(result);
 } catch (e) {
     print('Exception when calling SavedViewsApi->createSavedView: $e\n');
@@ -41,7 +42,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSavedViewRequest** | **CreateSavedViewRequest**|  | 
 
 ### Return type
 
@@ -53,7 +57,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -61,7 +65,7 @@ This endpoint does not need any parameter.
 # **deleteSavedView**
 > OkResponse deleteSavedView(id)
 
-Delete a saved view preset.
+Delete a saved view.
 
 ### Example
 ```dart
@@ -108,7 +112,7 @@ Name | Type | Description  | Notes
 # **listSavedViews**
 > ListSavedViewsResponse listSavedViews(resource)
 
-List the seller's saved view presets.
+List the seller's saved views in the store (private ones of the caller + the store's shared ones).
 
 ### Example
 ```dart
@@ -153,9 +157,9 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateSavedView**
-> ListSavedViewsItem updateSavedView(id)
+> ListSavedViewsItem updateSavedView(id, updateSavedViewRequest)
 
-Update a saved view preset.
+Update a saved view, or set it as your default.
 
 ### Example
 ```dart
@@ -169,9 +173,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = SavedViewsApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final updateSavedViewRequest = UpdateSavedViewRequest(); // UpdateSavedViewRequest | 
 
 try {
-    final result = api_instance.updateSavedView(id);
+    final result = api_instance.updateSavedView(id, updateSavedViewRequest);
     print(result);
 } catch (e) {
     print('Exception when calling SavedViewsApi->updateSavedView: $e\n');
@@ -183,6 +188,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateSavedViewRequest** | **UpdateSavedViewRequest**|  | 
 
 ### Return type
 
@@ -194,7 +200,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -20,7 +20,7 @@ class CreateActionLogSearchTranslateResponse {
   });
 
   /// The search for the list filter `q`; null when none parsed.
-  Object q;
+  String q;
 
   /// What the search does, in one or two sentences.
   String explanation;
@@ -29,7 +29,7 @@ class CreateActionLogSearchTranslateResponse {
   List<String> assumptions;
 
   /// Why there is no `q`, when there is none.
-  Object error;
+  String error;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateActionLogSearchTranslateResponse &&
@@ -65,12 +65,12 @@ class CreateActionLogSearchTranslateResponse {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return CreateActionLogSearchTranslateResponse(
-        q: mapValueOfType<Object>(json, r'q'),
+        q: mapValueOfType<String>(json, r'q'),
         explanation: mapValueOfType<String>(json, r'explanation'),
         assumptions: json[r'assumptions'] is List
           ? (json[r'assumptions'] as List).cast<String>()
           : null,
-        error: mapValueOfType<Object>(json, r'error'),
+        error: mapValueOfType<String>(json, r'error'),
       );
     }
     return null;

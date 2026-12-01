@@ -195,6 +195,8 @@ class ApiClient {
           return valueString == 'true' || valueString == '1';
         case 'AccountIdLabel':
           return AccountIdLabel.fromJson(value);
+        case 'AmountCurrency':
+          return AmountCurrency.fromJson(value);
         case 'AnalyticExperimentResponse':
           return AnalyticExperimentResponse.fromJson(value);
         case 'AnalyticExperimentResponseData':
@@ -209,12 +211,24 @@ class ApiClient {
           return AnalyticExperimentResponseDataRecommendation.fromJson(value);
         case 'AuctionRoom':
           return AuctionRoom.fromJson(value);
+        case 'AutomationResponse':
+          return AutomationResponse.fromJson(value);
+        case 'AutomationResponseData':
+          return AutomationResponseData.fromJson(value);
+        case 'AutomationResponseDataLimits':
+          return AutomationResponseDataLimits.fromJson(value);
+        case 'AutomationResponseDataQuietHours':
+          return AutomationResponseDataQuietHours.fromJson(value);
+        case 'AutomationSharingScheduleResponse':
+          return AutomationSharingScheduleResponse.fromJson(value);
         case 'AverageCount':
           return AverageCount.fromJson(value);
         case 'AverageCount2':
           return AverageCount2.fromJson(value);
         case 'BackfillStaleCatchUp':
           return BackfillStaleCatchUp.fromJson(value);
+        case 'BodyRequest':
+          return BodyRequest.fromJson(value);
         case 'BrandDropResponse':
           return BrandDropResponse.fromJson(value);
         case 'CodeName':
@@ -229,8 +243,14 @@ class ApiClient {
           return CreateAccountIdentityVerificationStartRequest.fromJson(value);
         case 'CreateAccountLogoutAllResponse':
           return CreateAccountLogoutAllResponse.fromJson(value);
+        case 'CreateAccountReconfirmDeletionRequest':
+          return CreateAccountReconfirmDeletionRequest.fromJson(value);
         case 'CreateAccountReconfirmDeletionResponse':
           return CreateAccountReconfirmDeletionResponse.fromJson(value);
+        case 'CreateAccountRequest':
+          return CreateAccountRequest.fromJson(value);
+        case 'CreateAccountRequestDeletionRequest':
+          return CreateAccountRequestDeletionRequest.fromJson(value);
         case 'CreateAccountRequestDeletionResponse':
           return CreateAccountRequestDeletionResponse.fromJson(value);
         case 'CreateAccountResponse':
@@ -243,6 +263,8 @@ class ApiClient {
           return CreateActionLogSearchTranslateRequest.fromJson(value);
         case 'CreateActionLogSearchTranslateResponse':
           return CreateActionLogSearchTranslateResponse.fromJson(value);
+        case 'CreateAdOffsiteCampaignRequest':
+          return CreateAdOffsiteCampaignRequest.fromJson(value);
         case 'CreateAdOffsiteCampaignResponse':
           return CreateAdOffsiteCampaignResponse.fromJson(value);
         case 'CreateAdOffsiteCampaignResponseData':
@@ -251,24 +273,62 @@ class ApiClient {
           return CreateAdOffsiteResumeResponse.fromJson(value);
         case 'CreateAdOffsiteResumeResponseData':
           return CreateAdOffsiteResumeResponseData.fromJson(value);
+        case 'CreateAiCategorizeRequest':
+          return CreateAiCategorizeRequest.fromJson(value);
         case 'CreateAiCategorizeResponse':
           return CreateAiCategorizeResponse.fromJson(value);
         case 'CreateAiCategorizeResponseColors':
           return CreateAiCategorizeResponseColors.fromJson(value);
+        case 'CreateAiCopyRequest':
+          return CreateAiCopyRequest.fromJson(value);
+        case 'CreateAiCopyResponse':
+          return CreateAiCopyResponse.fromJson(value);
         case 'CreateAiDetectionDisputeResponse':
           return CreateAiDetectionDisputeResponse.fromJson(value);
+        case 'CreateAiEnhanceDescriptionRequest':
+          return CreateAiEnhanceDescriptionRequest.fromJson(value);
         case 'CreateAiEnhanceDescriptionResponse':
           return CreateAiEnhanceDescriptionResponse.fromJson(value);
+        case 'CreateAiEnhanceListingRequest':
+          return CreateAiEnhanceListingRequest.fromJson(value);
         case 'CreateAiEnhanceListingResponse':
           return CreateAiEnhanceListingResponse.fromJson(value);
+        case 'CreateAiEnhanceTitleRequest':
+          return CreateAiEnhanceTitleRequest.fromJson(value);
         case 'CreateAiEnhanceTitleResponse':
           return CreateAiEnhanceTitleResponse.fromJson(value);
+        case 'CreateAiExtractReceiptRequest':
+          return CreateAiExtractReceiptRequest.fromJson(value);
         case 'CreateAiExtractReceiptResponse':
           return CreateAiExtractReceiptResponse.fromJson(value);
         case 'CreateAiExtractReceiptResponseError':
           return CreateAiExtractReceiptResponseError.fromJson(value);
+        case 'CreateAiGenerateListingRequest':
+          return CreateAiGenerateListingRequest.fromJson(value);
+        case 'CreateAiHelpRequest':
+          return CreateAiHelpRequest.fromJson(value);
+        case 'CreateAiHelpRequestContext':
+          return CreateAiHelpRequestContext.fromJson(value);
         case 'CreateAiHelpResponse':
           return CreateAiHelpResponse.fromJson(value);
+        case 'CreateAiKeyRequest':
+          return CreateAiKeyRequest.fromJson(value);
+        case 'CreateAiKeyResponse':
+          return CreateAiKeyResponse.fromJson(value);
+        case 'CreateAiKeyResponseKey':
+          return CreateAiKeyResponseKey.fromJson(value);
+        case 'CreateAiKeyResponseKeyCustomConfig':
+          return CreateAiKeyResponseKeyCustomConfig.fromJson(value);
+        case 'CreateAiKeyResponseKeyGrants':
+          return CreateAiKeyResponseKeyGrants.fromJson(value);
+        case 'CreateAiKeyResponseTest':
+          return CreateAiKeyResponseTest.fromJson(value);
+        case 'CreateAiKeyTestRequest':
+          return CreateAiKeyTestRequest.fromJson(value);
+        case 'CreateAiKeyTestResponse':
+          return CreateAiKeyTestResponse.fromJson(value);
+        case 'CreateAiMagicListingRequest':
+          return CreateAiMagicListingRequest.fromJson(value);
         case 'CreateAiMagicListingResponse':
           return CreateAiMagicListingResponse.fromJson(value);
         case 'CreateAiMagicListingResponsePriceRange':
@@ -279,34 +339,128 @@ class ApiClient {
           return CreateAiMagicListingResponseSuggestedPrice.fromJson(value);
         case 'CreateAiTestKeyResponse':
           return CreateAiTestKeyResponse.fromJson(value);
+        case 'CreateAnalyticExperimentDeclareRequest':
+          return CreateAnalyticExperimentDeclareRequest.fromJson(value);
+        case 'CreateAnalyticExperimentRequest':
+          return CreateAnalyticExperimentRequest.fromJson(value);
+        case 'CreateAnalyticExperimentRequestApplyPrice':
+          return CreateAnalyticExperimentRequestApplyPrice.fromJson(value);
+        case 'CreateAnalyticExperimentRequestArms':
+          return CreateAnalyticExperimentRequestArms.fromJson(value);
+        case 'CreateAnalyticGoalResponse':
+          return CreateAnalyticGoalResponse.fromJson(value);
+        case 'CreateAnalyticGoalResponseData':
+          return CreateAnalyticGoalResponseData.fromJson(value);
+        case 'CreateApprovalDecideRequest':
+          return CreateApprovalDecideRequest.fromJson(value);
+        case 'CreateApprovalDecideResponse':
+          return CreateApprovalDecideResponse.fromJson(value);
+        case 'CreateApprovalDecideResponseData':
+          return CreateApprovalDecideResponseData.fromJson(value);
+        case 'CreateApprovalDecideResponseDataOneOf1Reprice':
+          return CreateApprovalDecideResponseDataOneOf1Reprice.fromJson(value);
+        case 'CreateApprovalDecideResponseDataOneOf2DetectedEvent':
+          return CreateApprovalDecideResponseDataOneOf2DetectedEvent.fromJson(value);
+        case 'CreateApprovalDecideResponseDataOneOf2DetectedEventSteps':
+          return CreateApprovalDecideResponseDataOneOf2DetectedEventSteps.fromJson(value);
+        case 'CreateApprovalDecideResponseDataOneOfProposed':
+          return CreateApprovalDecideResponseDataOneOfProposed.fromJson(value);
+        case 'CreateApprovalDecideResponseDataOneOfSubject':
+          return CreateApprovalDecideResponseDataOneOfSubject.fromJson(value);
+        case 'CreateAuthSessionSignOutRequest':
+          return CreateAuthSessionSignOutRequest.fromJson(value);
+        case 'CreateAuthSessionSignOutResponse':
+          return CreateAuthSessionSignOutResponse.fromJson(value);
+        case 'CreateAutomaticDiscountPreviewRequest':
+          return CreateAutomaticDiscountPreviewRequest.fromJson(value);
+        case 'CreateAutomaticDiscountPreviewRequestCart':
+          return CreateAutomaticDiscountPreviewRequestCart.fromJson(value);
+        case 'CreateAutomaticDiscountPreviewRequestDraft':
+          return CreateAutomaticDiscountPreviewRequestDraft.fromJson(value);
+        case 'CreateAutomaticDiscountPreviewRequestDraftChannelsItem':
+          return CreateAutomaticDiscountPreviewRequestDraftChannelsItemTypeTransformer().decode(value);
         case 'CreateAutomaticDiscountPreviewResponse':
           return CreateAutomaticDiscountPreviewResponse.fromJson(value);
         case 'CreateAutomaticDiscountPreviewResponseData':
           return CreateAutomaticDiscountPreviewResponseData.fromJson(value);
         case 'CreateAutomaticDiscountPreviewResponseDataLines':
           return CreateAutomaticDiscountPreviewResponseDataLines.fromJson(value);
+        case 'CreateAutomaticDiscountRequest':
+          return CreateAutomaticDiscountRequest.fromJson(value);
+        case 'CreateAutomaticDiscountRequestChannelsItem':
+          return CreateAutomaticDiscountRequestChannelsItemTypeTransformer().decode(value);
+        case 'CreateAutomaticDiscountRequestExclusions':
+          return CreateAutomaticDiscountRequestExclusions.fromJson(value);
+        case 'CreateAutomaticDiscountRequestSchedule':
+          return CreateAutomaticDiscountRequestSchedule.fromJson(value);
+        case 'CreateAutomaticDiscountRequestScheduleWindows':
+          return CreateAutomaticDiscountRequestScheduleWindows.fromJson(value);
+        case 'CreateAutomaticDiscountRequestStacking':
+          return CreateAutomaticDiscountRequestStacking.fromJson(value);
         case 'CreateAutomaticDiscountResponse':
           return CreateAutomaticDiscountResponse.fromJson(value);
+        case 'CreateAutomationPauseRequest':
+          return CreateAutomationPauseRequest.fromJson(value);
+        case 'CreateAutomationRuleImportRequest':
+          return CreateAutomationRuleImportRequest.fromJson(value);
+        case 'CreateAutomationRuleImportRequestOneOf1Recipes':
+          return CreateAutomationRuleImportRequestOneOf1Recipes.fromJson(value);
+        case 'CreateAutomationRuleImportRequestOneOfMetadata':
+          return CreateAutomationRuleImportRequestOneOfMetadata.fromJson(value);
+        case 'CreateAutomationRuleImportRequestOneOfTrigger':
+          return CreateAutomationRuleImportRequestOneOfTrigger.fromJson(value);
         case 'CreateAutomationRuleImportResponse':
           return CreateAutomationRuleImportResponse.fromJson(value);
         case 'CreateAutomationRuleImportResponseErrors':
           return CreateAutomationRuleImportResponseErrors.fromJson(value);
         case 'CreateAutomationRuleRunNowResponse':
           return CreateAutomationRuleRunNowResponse.fromJson(value);
+        case 'CreateAutomationRuleValidateRecipeRequest':
+          return CreateAutomationRuleValidateRecipeRequest.fromJson(value);
         case 'CreateAutomationRuleValidateRecipeResponse':
           return CreateAutomationRuleValidateRecipeResponse.fromJson(value);
         case 'CreateAutomationRuleValidateRecipeResponseResults':
           return CreateAutomationRuleValidateRecipeResponseResults.fromJson(value);
+        case 'CreateAutomationSharingScheduleRequest':
+          return CreateAutomationSharingScheduleRequest.fromJson(value);
+        case 'CreateAutomationSharingScheduleRunResponse':
+          return CreateAutomationSharingScheduleRunResponse.fromJson(value);
+        case 'CreateAutomationSharingScheduleRunResponseData':
+          return CreateAutomationSharingScheduleRunResponseData.fromJson(value);
         case 'CreateBillingUpgradeRequest':
           return CreateBillingUpgradeRequest.fromJson(value);
         case 'CreateBillingUpgradeResponse':
           return CreateBillingUpgradeResponse.fromJson(value);
         case 'CreateBillingUpgradeResponseData':
           return CreateBillingUpgradeResponseData.fromJson(value);
+        case 'CreateBookExpenseImportResponse':
+          return CreateBookExpenseImportResponse.fromJson(value);
+        case 'CreateBookExpenseImportResponseData':
+          return CreateBookExpenseImportResponseData.fromJson(value);
+        case 'CreateBookExpenseImportResponseDataRows':
+          return CreateBookExpenseImportResponseDataRows.fromJson(value);
+        case 'CreateBookExpenseImportResponseDataSummary':
+          return CreateBookExpenseImportResponseDataSummary.fromJson(value);
+        case 'CreateBookExpenseRequest':
+          return CreateBookExpenseRequest.fromJson(value);
         case 'CreateBookExpenseResponse':
           return CreateBookExpenseResponse.fromJson(value);
         case 'CreateBookExpenseResponseData':
           return CreateBookExpenseResponseData.fromJson(value);
+        case 'CreateBookExpenseResponseDataPossibleDuplicateOf':
+          return CreateBookExpenseResponseDataPossibleDuplicateOf.fromJson(value);
+        case 'CreateBookReceiptInboxReceiptAcceptResponse':
+          return CreateBookReceiptInboxReceiptAcceptResponse.fromJson(value);
+        case 'CreateBookReceiptInboxReceiptAcceptResponseData':
+          return CreateBookReceiptInboxReceiptAcceptResponseData.fromJson(value);
+        case 'CreateBookReceiptInboxReceiptAcceptResponseDataReceipt':
+          return CreateBookReceiptInboxReceiptAcceptResponseDataReceipt.fromJson(value);
+        case 'CreateBookReceiptInboxReceiptDismissResponse':
+          return CreateBookReceiptInboxReceiptDismissResponse.fromJson(value);
+        case 'CreateBrandDropRequest':
+          return CreateBrandDropRequest.fromJson(value);
+        case 'CreateBrandingDropControlRequest':
+          return CreateBrandingDropControlRequest.fromJson(value);
         case 'CreateBrandingDropPublishResponse':
           return CreateBrandingDropPublishResponse.fromJson(value);
         case 'CreateBrandingDropPublishResponseData':
@@ -331,6 +485,12 @@ class ApiClient {
           return CreateBrandingDropPublishResponseDataConfigWhatKindsItemTypeTransformer().decode(value);
         case 'CreateBrandingDropPublishResponseDataConfigWorld':
           return CreateBrandingDropPublishResponseDataConfigWorld.fromJson(value);
+        case 'CreateBrandingDropReleaseRetryResponse':
+          return CreateBrandingDropReleaseRetryResponse.fromJson(value);
+        case 'CreateBrandingDropReleaseRetryResponseData':
+          return CreateBrandingDropReleaseRetryResponseData.fromJson(value);
+        case 'CreateBrandingDropRequest':
+          return CreateBrandingDropRequest.fromJson(value);
         case 'CreateBrandingDropResponse':
           return CreateBrandingDropResponse.fromJson(value);
         case 'CreateBrandingDropResponseData':
@@ -339,16 +499,26 @@ class ApiClient {
           return CreateBrandingDropResponseDataDrop.fromJson(value);
         case 'CreateBrandingDropResponseDataDropConfig':
           return CreateBrandingDropResponseDataDropConfig.fromJson(value);
+        case 'CreateBrandingDropRestockRunRequest':
+          return CreateBrandingDropRestockRunRequest.fromJson(value);
+        case 'CreateBrandingDropRestockRunResponse':
+          return CreateBrandingDropRestockRunResponse.fromJson(value);
+        case 'CreateBrandingDropRestockRunResponseData':
+          return CreateBrandingDropRestockRunResponseData.fromJson(value);
         case 'CreateBrandingEventCancelResponse':
           return CreateBrandingEventCancelResponse.fromJson(value);
         case 'CreateBrandingEventCancelResponseData':
           return CreateBrandingEventCancelResponseData.fromJson(value);
         case 'CreateBrandingEventCancelResponseDataWorldRef':
           return CreateBrandingEventCancelResponseDataWorldRef.fromJson(value);
+        case 'CreateBrandingEventCheckInRequest':
+          return CreateBrandingEventCheckInRequest.fromJson(value);
         case 'CreateBrandingEventCheckInResponse':
           return CreateBrandingEventCheckInResponse.fromJson(value);
         case 'CreateBrandingEventCheckInResponseData':
           return CreateBrandingEventCheckInResponseData.fromJson(value);
+        case 'CreateBrandingEventMessageRequest':
+          return CreateBrandingEventMessageRequest.fromJson(value);
         case 'CreateBrandingEventMessageResponse':
           return CreateBrandingEventMessageResponse.fromJson(value);
         case 'CreateBrandingEventMessageResponseData':
@@ -357,16 +527,30 @@ class ApiClient {
           return CreateBreakDrawResponse.fromJson(value);
         case 'CreateBreakDrawResponseData':
           return CreateBreakDrawResponseData.fromJson(value);
+        case 'CreateBreakRequest':
+          return CreateBreakRequest.fromJson(value);
         case 'CreateBreakResponse':
           return CreateBreakResponse.fromJson(value);
+        case 'CreateBreakSpotHitRequest':
+          return CreateBreakSpotHitRequest.fromJson(value);
+        case 'CreateBulkBatchIdentifyRequest':
+          return CreateBulkBatchIdentifyRequest.fromJson(value);
         case 'CreateBulkBatchIdentifyResponse':
           return CreateBulkBatchIdentifyResponse.fromJson(value);
+        case 'CreateBulkBatchItemBulkRequest':
+          return CreateBulkBatchItemBulkRequest.fromJson(value);
+        case 'CreateBulkBatchItemBulkRequestPatch':
+          return CreateBulkBatchItemBulkRequestPatch.fromJson(value);
+        case 'CreateBulkBatchItemRequest':
+          return CreateBulkBatchItemRequest.fromJson(value);
         case 'CreateBulkBatchItemResponse':
           return CreateBulkBatchItemResponse.fromJson(value);
         case 'CreateBulkBatchItemResponseCellRegion':
           return CreateBulkBatchItemResponseCellRegion.fromJson(value);
         case 'CreateBulkBatchItemResponseGrading':
           return CreateBulkBatchItemResponseGrading.fromJson(value);
+        case 'CreateBulkBatchPublishRequest':
+          return CreateBulkBatchPublishRequest.fromJson(value);
         case 'CreateBulkBatchPublishResponse':
           return CreateBulkBatchPublishResponse.fromJson(value);
         case 'CreateBulkBatchPublishResponseMerged':
@@ -375,14 +559,22 @@ class ApiClient {
           return CreateBulkBatchPublishResponseSkipped.fromJson(value);
         case 'CreateCatalogMatchConfirmResponse':
           return CreateCatalogMatchConfirmResponse.fromJson(value);
+        case 'CreateCbxAccrualPurchaseRequest':
+          return CreateCbxAccrualPurchaseRequest.fromJson(value);
+        case 'CreateCbxAccrualPurchaseRequestTarget':
+          return CreateCbxAccrualPurchaseRequestTarget.fromJson(value);
         case 'CreateCbxAccrualPurchaseResponse':
           return CreateCbxAccrualPurchaseResponse.fromJson(value);
         case 'CreateCbxAccrualPurchaseResponseData':
           return CreateCbxAccrualPurchaseResponseData.fromJson(value);
+        case 'CreateCbxAccrualRequest':
+          return CreateCbxAccrualRequest.fromJson(value);
         case 'CreateCbxAccrualResponse':
           return CreateCbxAccrualResponse.fromJson(value);
         case 'CreateCbxAccrualResponseData':
           return CreateCbxAccrualResponseData.fromJson(value);
+        case 'CreateCbxAdCreditPurchaseRequest':
+          return CreateCbxAdCreditPurchaseRequest.fromJson(value);
         case 'CreateCbxAdCreditPurchaseResponse':
           return CreateCbxAdCreditPurchaseResponse.fromJson(value);
         case 'CreateCbxAdCreditPurchaseResponseData':
@@ -391,18 +583,22 @@ class ApiClient {
           return CreateCbxAdCreditQuoteResponse.fromJson(value);
         case 'CreateCbxAdCreditQuoteResponseData':
           return CreateCbxAdCreditQuoteResponseData.fromJson(value);
+        case 'CreateCbxAdCreditSpendRequest':
+          return CreateCbxAdCreditSpendRequest.fromJson(value);
         case 'CreateCbxAdCreditSpendResponse':
           return CreateCbxAdCreditSpendResponse.fromJson(value);
         case 'CreateCbxAdCreditSpendResponseData':
           return CreateCbxAdCreditSpendResponseData.fromJson(value);
         case 'CreateCbxBoostPauseResponse':
           return CreateCbxBoostPauseResponse.fromJson(value);
-        case 'CreateCbxBoostPauseResponseData':
-          return CreateCbxBoostPauseResponseData.fromJson(value);
+        case 'CreateCbxBoostRequest':
+          return CreateCbxBoostRequest.fromJson(value);
         case 'CreateCbxBoostResponse':
           return CreateCbxBoostResponse.fromJson(value);
         case 'CreateCbxBoostResponseData':
           return CreateCbxBoostResponseData.fromJson(value);
+        case 'CreateCbxCampaignExecuteByCampaignIdRequest':
+          return CreateCbxCampaignExecuteByCampaignIdRequest.fromJson(value);
         case 'CreateCbxCampaignExecuteByCampaignIdResponse':
           return CreateCbxCampaignExecuteByCampaignIdResponse.fromJson(value);
         case 'CreateCbxCampaignExecuteByCampaignIdResponseData':
@@ -413,14 +609,26 @@ class ApiClient {
           return CreateCbxCampaignPreviewResponseData.fromJson(value);
         case 'CreateCbxCampaignPreviewResponseDataAllocations':
           return CreateCbxCampaignPreviewResponseDataAllocations.fromJson(value);
+        case 'CreateCbxCampaignRequest':
+          return CreateCbxCampaignRequest.fromJson(value);
+        case 'CreateCbxCampaignRequestEligibility':
+          return CreateCbxCampaignRequestEligibility.fromJson(value);
+        case 'CreateCbxCampaignRequestEligibilityMinMetric':
+          return CreateCbxCampaignRequestEligibilityMinMetric.fromJson(value);
+        case 'CreateCbxCampaignRequestWeighting':
+          return CreateCbxCampaignRequestWeighting.fromJson(value);
         case 'CreateCbxCampaignResponse':
           return CreateCbxCampaignResponse.fromJson(value);
         case 'CreateCbxCampaignResponseData':
           return CreateCbxCampaignResponseData.fromJson(value);
+        case 'CreateCbxClaimQuoteRequest':
+          return CreateCbxClaimQuoteRequest.fromJson(value);
         case 'CreateCbxClaimQuoteResponse':
           return CreateCbxClaimQuoteResponse.fromJson(value);
         case 'CreateCbxClaimQuoteResponseData':
           return CreateCbxClaimQuoteResponseData.fromJson(value);
+        case 'CreateCbxClaimRequest':
+          return CreateCbxClaimRequest.fromJson(value);
         case 'CreateCbxClaimResponse':
           return CreateCbxClaimResponse.fromJson(value);
         case 'CreateCbxClaimResponseData':
@@ -429,10 +637,14 @@ class ApiClient {
           return CreateCbxClaimSendResponse.fromJson(value);
         case 'CreateCbxClaimSendResponseData':
           return CreateCbxClaimSendResponseData.fromJson(value);
+        case 'CreateCbxCreditDrawRequest':
+          return CreateCbxCreditDrawRequest.fromJson(value);
         case 'CreateCbxCreditDrawResponse':
           return CreateCbxCreditDrawResponse.fromJson(value);
         case 'CreateCbxCreditDrawResponseData':
           return CreateCbxCreditDrawResponseData.fromJson(value);
+        case 'CreateCbxCreditFreezeRequest':
+          return CreateCbxCreditFreezeRequest.fromJson(value);
         case 'CreateCbxCreditFreezeResponse':
           return CreateCbxCreditFreezeResponse.fromJson(value);
         case 'CreateCbxCreditFreezeResponseData':
@@ -441,6 +653,8 @@ class ApiClient {
           return CreateCbxCreditRefreshResponse.fromJson(value);
         case 'CreateCbxCreditRefreshResponseData':
           return CreateCbxCreditRefreshResponseData.fromJson(value);
+        case 'CreateCbxCreditRepayRequest':
+          return CreateCbxCreditRepayRequest.fromJson(value);
         case 'CreateCbxCreditRepayResponse':
           return CreateCbxCreditRepayResponse.fromJson(value);
         case 'CreateCbxCreditRepayResponseData':
@@ -449,36 +663,52 @@ class ApiClient {
           return CreateCbxDisbursementRuleCheckResponse.fromJson(value);
         case 'CreateCbxDisbursementRuleCheckResponseData':
           return CreateCbxDisbursementRuleCheckResponseData.fromJson(value);
+        case 'CreateCbxDisbursementRuleRequest':
+          return CreateCbxDisbursementRuleRequest.fromJson(value);
         case 'CreateCbxDisbursementRuleResponse':
           return CreateCbxDisbursementRuleResponse.fromJson(value);
         case 'CreateCbxDisbursementRuleResponseData':
           return CreateCbxDisbursementRuleResponseData.fromJson(value);
+        case 'CreateCbxEarnTierRequest':
+          return CreateCbxEarnTierRequest.fromJson(value);
         case 'CreateCbxEarnTierResponse':
           return CreateCbxEarnTierResponse.fromJson(value);
         case 'CreateCbxEarnTierResponseData':
           return CreateCbxEarnTierResponseData.fromJson(value);
+        case 'CreateCbxRateQuoteRequest':
+          return CreateCbxRateQuoteRequest.fromJson(value);
         case 'CreateCbxRateQuoteResponse':
           return CreateCbxRateQuoteResponse.fromJson(value);
         case 'CreateCbxRateQuoteResponseData':
           return CreateCbxRateQuoteResponseData.fromJson(value);
+        case 'CreateCbxRedemptionQuoteRequest':
+          return CreateCbxRedemptionQuoteRequest.fromJson(value);
         case 'CreateCbxRedemptionQuoteResponse':
           return CreateCbxRedemptionQuoteResponse.fromJson(value);
         case 'CreateCbxRedemptionQuoteResponseData':
           return CreateCbxRedemptionQuoteResponseData.fromJson(value);
+        case 'CreateCbxRedemptionRequest':
+          return CreateCbxRedemptionRequest.fromJson(value);
         case 'CreateCbxRedemptionResponse':
           return CreateCbxRedemptionResponse.fromJson(value);
         case 'CreateCbxRedemptionResponseData':
           return CreateCbxRedemptionResponseData.fromJson(value);
+        case 'CreateCbxReserveRequest':
+          return CreateCbxReserveRequest.fromJson(value);
         case 'CreateCbxReserveResponse':
           return CreateCbxReserveResponse.fromJson(value);
         case 'CreateCbxReserveResponseData':
           return CreateCbxReserveResponseData.fromJson(value);
+        case 'CreateCbxRevenueSweepRequest':
+          return CreateCbxRevenueSweepRequest.fromJson(value);
         case 'CreateCbxRevenueSweepResponse':
           return CreateCbxRevenueSweepResponse.fromJson(value);
         case 'CreateCbxRevenueSweepResponseData':
           return CreateCbxRevenueSweepResponseData.fromJson(value);
         case 'CreateCbxRevenueSweepResponseDataBreakdown':
           return CreateCbxRevenueSweepResponseDataBreakdown.fromJson(value);
+        case 'CreateCbxSpendRequest':
+          return CreateCbxSpendRequest.fromJson(value);
         case 'CreateCbxSpendResponse':
           return CreateCbxSpendResponse.fromJson(value);
         case 'CreateCbxSpendResponseData':
@@ -487,24 +717,34 @@ class ApiClient {
           return CreateCbxSpendReverseResponse.fromJson(value);
         case 'CreateCbxSpendReverseResponseData':
           return CreateCbxSpendReverseResponseData.fromJson(value);
+        case 'CreateCbxStakeTierRequest':
+          return CreateCbxStakeTierRequest.fromJson(value);
         case 'CreateCbxStakeTierResponse':
           return CreateCbxStakeTierResponse.fromJson(value);
         case 'CreateCbxStakeTierResponseData':
           return CreateCbxStakeTierResponseData.fromJson(value);
+        case 'CreateCbxSubjectGrantRequest':
+          return CreateCbxSubjectGrantRequest.fromJson(value);
         case 'CreateCbxSubjectGrantResponse':
           return CreateCbxSubjectGrantResponse.fromJson(value);
         case 'CreateCbxSubjectGrantResponseData':
           return CreateCbxSubjectGrantResponseData.fromJson(value);
+        case 'CreateCbxSubjectRequest':
+          return CreateCbxSubjectRequest.fromJson(value);
         case 'CreateCbxSubjectResponse':
           return CreateCbxSubjectResponse.fromJson(value);
         case 'CreateCbxSubjectResponseData':
           return CreateCbxSubjectResponseData.fromJson(value);
+        case 'CreateCbxSubjectSpendPlanRequest':
+          return CreateCbxSubjectSpendPlanRequest.fromJson(value);
         case 'CreateCbxSubjectSpendPlanResponse':
           return CreateCbxSubjectSpendPlanResponse.fromJson(value);
         case 'CreateCbxSubjectSpendPlanResponseData':
           return CreateCbxSubjectSpendPlanResponseData.fromJson(value);
         case 'CreateCbxSubjectSpendPlanResponseDataLegs':
           return CreateCbxSubjectSpendPlanResponseDataLegs.fromJson(value);
+        case 'CreateCbxSubjectStakeRequest':
+          return CreateCbxSubjectStakeRequest.fromJson(value);
         case 'CreateCbxSubjectStakeResponse':
           return CreateCbxSubjectStakeResponse.fromJson(value);
         case 'CreateCbxSubjectStakeResponseData':
@@ -513,50 +753,98 @@ class ApiClient {
           return CreateCbxSubjectStakeUnstakeResponse.fromJson(value);
         case 'CreateCbxSubjectStakeUnstakeResponseData':
           return CreateCbxSubjectStakeUnstakeResponseData.fromJson(value);
+        case 'CreateCbxWalletChallengeRequest':
+          return CreateCbxWalletChallengeRequest.fromJson(value);
         case 'CreateCbxWalletChallengeResponse':
           return CreateCbxWalletChallengeResponse.fromJson(value);
         case 'CreateCbxWalletChallengeResponseData':
           return CreateCbxWalletChallengeResponseData.fromJson(value);
+        case 'CreateCbxWalletPaymentConfirmRequest':
+          return CreateCbxWalletPaymentConfirmRequest.fromJson(value);
         case 'CreateCbxWalletPaymentConfirmResponse':
           return CreateCbxWalletPaymentConfirmResponse.fromJson(value);
         case 'CreateCbxWalletPaymentConfirmResponseData':
           return CreateCbxWalletPaymentConfirmResponseData.fromJson(value);
+        case 'CreateCbxWalletPaymentQuoteRequest':
+          return CreateCbxWalletPaymentQuoteRequest.fromJson(value);
         case 'CreateCbxWalletPaymentQuoteResponse':
           return CreateCbxWalletPaymentQuoteResponse.fromJson(value);
         case 'CreateCbxWalletPaymentQuoteResponseData':
           return CreateCbxWalletPaymentQuoteResponseData.fromJson(value);
+        case 'CreateCbxWalletPaymentResolveRequest':
+          return CreateCbxWalletPaymentResolveRequest.fromJson(value);
         case 'CreateCbxWalletPaymentResolveResponse':
           return CreateCbxWalletPaymentResolveResponse.fromJson(value);
         case 'CreateCbxWalletPaymentResolveResponseData':
           return CreateCbxWalletPaymentResolveResponseData.fromJson(value);
+        case 'CreateCbxWalletVerifyRequest':
+          return CreateCbxWalletVerifyRequest.fromJson(value);
         case 'CreateCbxWalletVerifyResponse':
           return CreateCbxWalletVerifyResponse.fromJson(value);
         case 'CreateCbxWalletVerifyResponseData':
           return CreateCbxWalletVerifyResponseData.fromJson(value);
+        case 'CreateCompWatchlistRequest':
+          return CreateCompWatchlistRequest.fromJson(value);
         case 'CreateCompWatchlistScrapeResponse':
           return CreateCompWatchlistScrapeResponse.fromJson(value);
         case 'CreateConnectionCardnexusApiKeyResponse':
           return CreateConnectionCardnexusApiKeyResponse.fromJson(value);
+        case 'CreateConnectionEmailCheckResponse':
+          return CreateConnectionEmailCheckResponse.fromJson(value);
+        case 'CreateConnectionEmailCheckResponseData':
+          return CreateConnectionEmailCheckResponseData.fromJson(value);
+        case 'CreateConnectionEmailImapRequest':
+          return CreateConnectionEmailImapRequest.fromJson(value);
+        case 'CreateConnectionEmailImapRequestWatchedPlatformsItem':
+          return CreateConnectionEmailImapRequestWatchedPlatformsItemTypeTransformer().decode(value);
         case 'CreateConnectionEmailImapResponse':
           return CreateConnectionEmailImapResponse.fromJson(value);
+        case 'CreateConnectionEmailImapTestRequest':
+          return CreateConnectionEmailImapTestRequest.fromJson(value);
         case 'CreateConnectionEmailImapTestResponse':
           return CreateConnectionEmailImapTestResponse.fromJson(value);
         case 'CreateConnectionLightspeedXTokenRequest':
           return CreateConnectionLightspeedXTokenRequest.fromJson(value);
         case 'CreateConnectionLightspeedXTokenResponse':
           return CreateConnectionLightspeedXTokenResponse.fromJson(value);
+        case 'CreateConnectionSettingActionResponse':
+          return CreateConnectionSettingActionResponse.fromJson(value);
+        case 'CreateConnectionSettingActionResponseData':
+          return CreateConnectionSettingActionResponseData.fromJson(value);
+        case 'CreateConnectionStoreAttachRequest':
+          return CreateConnectionStoreAttachRequest.fromJson(value);
+        case 'CreateConnectionStoreAttachResponse':
+          return CreateConnectionStoreAttachResponse.fromJson(value);
+        case 'CreateConnectionStoreAttachResponseData':
+          return CreateConnectionStoreAttachResponseData.fromJson(value);
+        case 'CreateConnectionStoreCopyRequest':
+          return CreateConnectionStoreCopyRequest.fromJson(value);
+        case 'CreateConnectionStoreCopyResponse':
+          return CreateConnectionStoreCopyResponse.fromJson(value);
+        case 'CreateConnectionStoreCopyResponseData':
+          return CreateConnectionStoreCopyResponseData.fromJson(value);
+        case 'CreateConnectionStoreDetachResponse':
+          return CreateConnectionStoreDetachResponse.fromJson(value);
+        case 'CreateConnectionStoreDetachResponseData':
+          return CreateConnectionStoreDetachResponseData.fromJson(value);
         case 'CreateConversationMessageRequest':
           return CreateConversationMessageRequest.fromJson(value);
         case 'CreateConversationMessageResponse':
           return CreateConversationMessageResponse.fromJson(value);
+        case 'CreateCosmAttestationAnchorRequest':
+          return CreateCosmAttestationAnchorRequest.fromJson(value);
         case 'CreateCosmAttestationAnchorResponse':
           return CreateCosmAttestationAnchorResponse.fromJson(value);
         case 'CreateCosmAttestationAnchorResponseData':
           return CreateCosmAttestationAnchorResponseData.fromJson(value);
+        case 'CreateCosmAuctionRequest':
+          return CreateCosmAuctionRequest.fromJson(value);
         case 'CreateCosmAuctionResponse':
           return CreateCosmAuctionResponse.fromJson(value);
         case 'CreateCosmAuctionResponseData':
           return CreateCosmAuctionResponseData.fromJson(value);
+        case 'CreateCosmCosmeticBuyCbxRequest':
+          return CreateCosmCosmeticBuyCbxRequest.fromJson(value);
         case 'CreateCosmCosmeticBuyCbxResponse':
           return CreateCosmCosmeticBuyCbxResponse.fromJson(value);
         case 'CreateCosmCosmeticBuyCbxResponseData':
@@ -571,20 +859,30 @@ class ApiClient {
           return CreateCosmCosmeticClaimResponse.fromJson(value);
         case 'CreateCosmCosmeticClaimResponseData':
           return CreateCosmCosmeticClaimResponseData.fromJson(value);
+        case 'CreateCosmDesignerChainAutoUnlockRequest':
+          return CreateCosmDesignerChainAutoUnlockRequest.fromJson(value);
         case 'CreateCosmDesignerChainAutoUnlockResponse':
           return CreateCosmDesignerChainAutoUnlockResponse.fromJson(value);
         case 'CreateCosmDesignerChainAutoUnlockResponseData':
           return CreateCosmDesignerChainAutoUnlockResponseData.fromJson(value);
         case 'CreateCosmDesignerChainAutoUnlockResponseDataPopularity':
           return CreateCosmDesignerChainAutoUnlockResponseDataPopularity.fromJson(value);
+        case 'CreateCosmDesignerChainUnlockRequest':
+          return CreateCosmDesignerChainUnlockRequest.fromJson(value);
         case 'CreateCosmDesignerChainUnlockResponse':
           return CreateCosmDesignerChainUnlockResponse.fromJson(value);
         case 'CreateCosmDesignerChainUnlockResponseData':
           return CreateCosmDesignerChainUnlockResponseData.fromJson(value);
+        case 'CreateCosmDesignerMaterialiseConfirmRequest':
+          return CreateCosmDesignerMaterialiseConfirmRequest.fromJson(value);
         case 'CreateCosmDesignerMaterialiseConfirmResponse':
           return CreateCosmDesignerMaterialiseConfirmResponse.fromJson(value);
         case 'CreateCosmDesignerMaterialiseConfirmResponseData':
           return CreateCosmDesignerMaterialiseConfirmResponseData.fromJson(value);
+        case 'CreateCosmDesignerMaterialiseReleaseRequest':
+          return CreateCosmDesignerMaterialiseReleaseRequest.fromJson(value);
+        case 'CreateCosmDesignerMaterialiseRequest':
+          return CreateCosmDesignerMaterialiseRequest.fromJson(value);
         case 'CreateCosmDesignerMaterialiseResponse':
           return CreateCosmDesignerMaterialiseResponse.fromJson(value);
         case 'CreateCosmDesignerMaterialiseResponseData':
@@ -593,6 +891,10 @@ class ApiClient {
           return CreateCosmDesignerSubmitForReviewResponse.fromJson(value);
         case 'CreateCosmDesignerSubmitForReviewResponseData':
           return CreateCosmDesignerSubmitForReviewResponseData.fromJson(value);
+        case 'CreateCosmDesignerTermRequest':
+          return CreateCosmDesignerTermRequest.fromJson(value);
+        case 'CreateCosmDesignerTermRequestSplits':
+          return CreateCosmDesignerTermRequestSplits.fromJson(value);
         case 'CreateCosmDesignerTermResponse':
           return CreateCosmDesignerTermResponse.fromJson(value);
         case 'CreateCosmDesignerTermResponseData':
@@ -601,24 +903,40 @@ class ApiClient {
           return CreateCosmFusionResponse.fromJson(value);
         case 'CreateCosmFusionResponseData':
           return CreateCosmFusionResponseData.fromJson(value);
+        case 'CreateCosmHandleRequest':
+          return CreateCosmHandleRequest.fromJson(value);
         case 'CreateCosmHandleResponse':
           return CreateCosmHandleResponse.fromJson(value);
         case 'CreateCosmHandleResponseData':
           return CreateCosmHandleResponseData.fromJson(value);
+        case 'CreateCosmWithdrawalRequest':
+          return CreateCosmWithdrawalRequest.fromJson(value);
         case 'CreateCosmWithdrawalResponse':
           return CreateCosmWithdrawalResponse.fromJson(value);
         case 'CreateCosmWithdrawalResponseData':
           return CreateCosmWithdrawalResponseData.fromJson(value);
+        case 'CreateCreatorCardGamePublishResponse':
+          return CreateCreatorCardGamePublishResponse.fromJson(value);
+        case 'CreateCreatorCardGamePublishResponseData':
+          return CreateCreatorCardGamePublishResponseData.fromJson(value);
+        case 'CreateCreatorCardGamePublishResponseDataSubmitted':
+          return CreateCreatorCardGamePublishResponseDataSubmitted.fromJson(value);
+        case 'CreateCreatorCardSetArtRequest':
+          return CreateCreatorCardSetArtRequest.fromJson(value);
         case 'CreateCreatorCardSetPublishResponse':
           return CreateCreatorCardSetPublishResponse.fromJson(value);
         case 'CreateCreatorCardSetPublishResponseData':
           return CreateCreatorCardSetPublishResponseData.fromJson(value);
-        case 'CreateCreatorCardSetPublishResponseDataSubmitted':
-          return CreateCreatorCardSetPublishResponseDataSubmitted.fromJson(value);
+        case 'CreateCreatorCardSetRequest':
+          return CreateCreatorCardSetRequest.fromJson(value);
+        case 'CreateCreatorCreationSubmitRequest':
+          return CreateCreatorCreationSubmitRequest.fromJson(value);
         case 'CreateCreatorCreationSubmitResponse':
           return CreateCreatorCreationSubmitResponse.fromJson(value);
         case 'CreateCreatorCreationSubmitResponseData':
           return CreateCreatorCreationSubmitResponseData.fromJson(value);
+        case 'CreateCreatorExperienceKeyRequest':
+          return CreateCreatorExperienceKeyRequest.fromJson(value);
         case 'CreateCreatorExperienceKeyResponse':
           return CreateCreatorExperienceKeyResponse.fromJson(value);
         case 'CreateCreatorExperienceKeyResponseData':
@@ -629,6 +947,8 @@ class ApiClient {
           return CreateCreatorExperienceKeyResponseN201Data.fromJson(value);
         case 'CreateCreatorExperienceKeyResponseN201DataKey':
           return CreateCreatorExperienceKeyResponseN201DataKey.fromJson(value);
+        case 'CreateCreatorExperienceKeyRotateRequest':
+          return CreateCreatorExperienceKeyRotateRequest.fromJson(value);
         case 'CreateCreatorExperienceKeyRotateResponse':
           return CreateCreatorExperienceKeyRotateResponse.fromJson(value);
         case 'CreateCreatorExperienceKeyRotateResponseData':
@@ -645,44 +965,104 @@ class ApiClient {
           return CreateCreatorImportCommitResponseDataCreated.fromJson(value);
         case 'CreateCreatorImportCommitResponseDataPending':
           return CreateCreatorImportCommitResponseDataPending.fromJson(value);
+        case 'CreateCreatorImportRequest':
+          return CreateCreatorImportRequest.fromJson(value);
+        case 'CreateCreatorItemModelCheckRequest':
+          return CreateCreatorItemModelCheckRequest.fromJson(value);
         case 'CreateCreatorItemModelCheckResponse':
           return CreateCreatorItemModelCheckResponse.fromJson(value);
+        case 'CreateCreatorItemModelRequest':
+          return CreateCreatorItemModelRequest.fromJson(value);
         case 'CreateCreatorItemPreviewResponse':
           return CreateCreatorItemPreviewResponse.fromJson(value);
         case 'CreateCreatorItemPreviewResponseData':
           return CreateCreatorItemPreviewResponseData.fromJson(value);
+        case 'CreateCreatorItemWearableRequest':
+          return CreateCreatorItemWearableRequest.fromJson(value);
+        case 'CreateCreatorItemWearableSubmitRequest':
+          return CreateCreatorItemWearableSubmitRequest.fromJson(value);
+        case 'CreateCreatorReviewReplyRequest':
+          return CreateCreatorReviewReplyRequest.fromJson(value);
+        case 'CreateCrmIntegrationRequest':
+          return CreateCrmIntegrationRequest.fromJson(value);
+        case 'CreateCrmIntegrationRequestSync':
+          return CreateCrmIntegrationRequestSync.fromJson(value);
+        case 'CreateCrmIntegrationRequestSyncSourcesItem':
+          return CreateCrmIntegrationRequestSyncSourcesItemTypeTransformer().decode(value);
+        case 'CreateCrmIntegrationResponse':
+          return CreateCrmIntegrationResponse.fromJson(value);
+        case 'CreateCrmIntegrationTestResponse':
+          return CreateCrmIntegrationTestResponse.fromJson(value);
+        case 'CreateCrmIntegrationTestResponseData':
+          return CreateCrmIntegrationTestResponseData.fromJson(value);
+        case 'CreateCrmIntegrationTestResponseDataLog':
+          return CreateCrmIntegrationTestResponseDataLog.fromJson(value);
+        case 'CreateCustomerBulkDeleteRequest':
+          return CreateCustomerBulkDeleteRequest.fromJson(value);
         case 'CreateCustomerBulkDeleteResponse':
           return CreateCustomerBulkDeleteResponse.fromJson(value);
         case 'CreateCustomerRefreshProfileResponse':
           return CreateCustomerRefreshProfileResponse.fromJson(value);
         case 'CreateCustomerRefreshProfileResponsePlatforms':
           return CreateCustomerRefreshProfileResponsePlatforms.fromJson(value);
+        case 'CreateCustomerSendCouponRequest':
+          return CreateCustomerSendCouponRequest.fromJson(value);
+        case 'CreateCustomerSendCouponRequestQuick':
+          return CreateCustomerSendCouponRequestQuick.fromJson(value);
+        case 'CreateCustomerSendCouponResponse':
+          return CreateCustomerSendCouponResponse.fromJson(value);
+        case 'CreateCustomerSendCouponResponseCoupon':
+          return CreateCustomerSendCouponResponseCoupon.fromJson(value);
         case 'CreateDaoProposalFinaliseResponse':
           return CreateDaoProposalFinaliseResponse.fromJson(value);
         case 'CreateDaoProposalFinaliseResponseData':
           return CreateDaoProposalFinaliseResponseData.fromJson(value);
+        case 'CreateDaoProposalOpenRequest':
+          return CreateDaoProposalOpenRequest.fromJson(value);
         case 'CreateDaoProposalOpenResponse':
           return CreateDaoProposalOpenResponse.fromJson(value);
         case 'CreateDaoProposalOpenResponseData':
           return CreateDaoProposalOpenResponseData.fromJson(value);
+        case 'CreateDaoProposalRequest':
+          return CreateDaoProposalRequest.fromJson(value);
+        case 'CreateDaoProposalRequestCharityGoal':
+          return CreateDaoProposalRequestCharityGoal.fromJson(value);
         case 'CreateDaoProposalResponse':
           return CreateDaoProposalResponse.fromJson(value);
+        case 'CreateDaoProposalVetoRequest':
+          return CreateDaoProposalVetoRequest.fromJson(value);
         case 'CreateDaoProposalVetoResponse':
           return CreateDaoProposalVetoResponse.fromJson(value);
         case 'CreateDaoProposalVetoResponseData':
           return CreateDaoProposalVetoResponseData.fromJson(value);
+        case 'CreateDaoProposalVoteRequest':
+          return CreateDaoProposalVoteRequest.fromJson(value);
         case 'CreateDaoProposalVoteResponse':
           return CreateDaoProposalVoteResponse.fromJson(value);
         case 'CreateDaoProposalVoteResponseData':
           return CreateDaoProposalVoteResponseData.fromJson(value);
+        case 'CreateDesignToolImportRequest':
+          return CreateDesignToolImportRequest.fromJson(value);
+        case 'CreateDesignToolImportResponse':
+          return CreateDesignToolImportResponse.fromJson(value);
+        case 'CreateDesignToolImportResponseData':
+          return CreateDesignToolImportResponseData.fromJson(value);
         case 'CreateDetectedEventEventConfirmRequest':
           return CreateDetectedEventEventConfirmRequest.fromJson(value);
-        case 'CreateDetectedEventEventUndoResponse':
-          return CreateDetectedEventEventUndoResponse.fromJson(value);
-        case 'CreateDetectedEventEventUndoResponseData':
-          return CreateDetectedEventEventUndoResponseData.fromJson(value);
-        case 'CreateDetectedEventEventUndoResponseDataEvent':
-          return CreateDetectedEventEventUndoResponseDataEvent.fromJson(value);
+        case 'CreateDetectedEventEventDismissRequest':
+          return CreateDetectedEventEventDismissRequest.fromJson(value);
+        case 'CreateDetectedEventEventRejectRequest':
+          return CreateDetectedEventEventRejectRequest.fromJson(value);
+        case 'CreateDetectedEventRuleCopyRequest':
+          return CreateDetectedEventRuleCopyRequest.fromJson(value);
+        case 'CreateDetectedEventRuleCopyResponse':
+          return CreateDetectedEventRuleCopyResponse.fromJson(value);
+        case 'CreateDetectedEventRuleCopyResponseData':
+          return CreateDetectedEventRuleCopyResponseData.fromJson(value);
+        case 'CreateDetectedEventRuleCopyResponseDataCopied':
+          return CreateDetectedEventRuleCopyResponseDataCopied.fromJson(value);
+        case 'CreateDetectedEventRuleCopyResponseDataSkipped':
+          return CreateDetectedEventRuleCopyResponseDataSkipped.fromJson(value);
         case 'CreateDetectedEventRulePlaceRequest':
           return CreateDetectedEventRulePlaceRequest.fromJson(value);
         case 'CreateDetectedEventRulePlaceResponse':
@@ -745,6 +1125,12 @@ class ApiClient {
           return CreateDetectedEventSimulateResponseDataResolutionShadowed.fromJson(value);
         case 'CreateDetectedEventSimulateResponseDataResolutionTrace':
           return CreateDetectedEventSimulateResponseDataResolutionTrace.fromJson(value);
+        case 'CreateDetectedEventStartingPointPreviewResponse':
+          return CreateDetectedEventStartingPointPreviewResponse.fromJson(value);
+        case 'CreateDetectedEventStartingPointPreviewResponseData':
+          return CreateDetectedEventStartingPointPreviewResponseData.fromJson(value);
+        case 'CreateDetectedEventStartingPointPreviewResponseDataChanges':
+          return CreateDetectedEventStartingPointPreviewResponseDataChanges.fromJson(value);
         case 'CreateDeveloperAppClientVersionResponse':
           return CreateDeveloperAppClientVersionResponse.fromJson(value);
         case 'CreateDeveloperAppClientVersionResponseData':
@@ -753,18 +1139,88 @@ class ApiClient {
           return CreateDeveloperAppConformanceRunAbortResponse.fromJson(value);
         case 'CreateDeveloperAppConformanceRunAbortResponseData':
           return CreateDeveloperAppConformanceRunAbortResponseData.fromJson(value);
+        case 'CreateDeveloperAppRequest':
+          return CreateDeveloperAppRequest.fromJson(value);
+        case 'CreateDeveloperAppResponse':
+          return CreateDeveloperAppResponse.fromJson(value);
+        case 'CreateDeveloperAppResponseData':
+          return CreateDeveloperAppResponseData.fromJson(value);
+        case 'CreateDiscountCodeGenerateRequest':
+          return CreateDiscountCodeGenerateRequest.fromJson(value);
         case 'CreateDiscountCodeGenerateResponse':
           return CreateDiscountCodeGenerateResponse.fromJson(value);
         case 'CreateDiscountCodeGenerateResponseData':
           return CreateDiscountCodeGenerateResponseData.fromJson(value);
+        case 'CreateDiscountCodePauseAllRequest':
+          return CreateDiscountCodePauseAllRequest.fromJson(value);
+        case 'CreateDiscountCodePauseAllResponse':
+          return CreateDiscountCodePauseAllResponse.fromJson(value);
+        case 'CreateDiscountCodePauseAllResponseData':
+          return CreateDiscountCodePauseAllResponseData.fromJson(value);
+        case 'CreateDiscountCodeRequest':
+          return CreateDiscountCodeRequest.fromJson(value);
+        case 'CreateDiscountCodeRequestRules':
+          return CreateDiscountCodeRequestRules.fromJson(value);
+        case 'CreateDiscountCodeRequestRulesBxgy':
+          return CreateDiscountCodeRequestRulesBxgy.fromJson(value);
+        case 'CreateDiscountCodeRequestRulesChannelsItem':
+          return CreateDiscountCodeRequestRulesChannelsItemTypeTransformer().decode(value);
+        case 'CreateDiscountCodeRequestRulesDisplay':
+          return CreateDiscountCodeRequestRulesDisplay.fromJson(value);
+        case 'CreateDiscountCodeRequestRulesFixedPriceSet':
+          return CreateDiscountCodeRequestRulesFixedPriceSet.fromJson(value);
+        case 'CreateDiscountCodeRequestRulesLimits':
+          return CreateDiscountCodeRequestRulesLimits.fromJson(value);
+        case 'CreateDiscountCodeRequestRulesLimitsRegions':
+          return CreateDiscountCodeRequestRulesLimitsRegions.fromJson(value);
+        case 'CreateDiscountCodeRequestRulesRequirements':
+          return CreateDiscountCodeRequestRulesRequirements.fromJson(value);
+        case 'CreateDiscountCodeRequestRulesSchedule':
+          return CreateDiscountCodeRequestRulesSchedule.fromJson(value);
+        case 'CreateDiscountCodeRequestRulesSpendTiers':
+          return CreateDiscountCodeRequestRulesSpendTiers.fromJson(value);
+        case 'CreateDiscountCodeRequestRulesValue':
+          return CreateDiscountCodeRequestRulesValue.fromJson(value);
         case 'CreateDiscountHolderResponse':
           return CreateDiscountHolderResponse.fromJson(value);
+        case 'CreateDiscountOfferRuleSendNowResponse':
+          return CreateDiscountOfferRuleSendNowResponse.fromJson(value);
+        case 'CreateDiscountOfferRuleSendNowResponseData':
+          return CreateDiscountOfferRuleSendNowResponseData.fromJson(value);
+        case 'CreateDiscountOfferRuleSendNowResponseDataOffers':
+          return CreateDiscountOfferRuleSendNowResponseDataOffers.fromJson(value);
+        case 'CreateDiscountOfferRuleSendNowResponseDataSkipped':
+          return CreateDiscountOfferRuleSendNowResponseDataSkipped.fromJson(value);
+        case 'CreateDiscountSaleEndResponse':
+          return CreateDiscountSaleEndResponse.fromJson(value);
+        case 'CreateDiscountSaleEndResponseData':
+          return CreateDiscountSaleEndResponseData.fromJson(value);
+        case 'CreateDiscountSaleResponse':
+          return CreateDiscountSaleResponse.fromJson(value);
+        case 'CreateDiscountSaleResponseData':
+          return CreateDiscountSaleResponseData.fromJson(value);
         case 'CreateDropResponse':
           return CreateDropResponse.fromJson(value);
         case 'CreateEmailEventConfirmRequest':
           return CreateEmailEventConfirmRequest.fromJson(value);
         case 'CreateEmailEventConfirmResponse':
           return CreateEmailEventConfirmResponse.fromJson(value);
+        case 'CreateEmailProviderRequest':
+          return CreateEmailProviderRequest.fromJson(value);
+        case 'CreateEmailProviderResponse':
+          return CreateEmailProviderResponse.fromJson(value);
+        case 'CreateEmailProviderResponseData':
+          return CreateEmailProviderResponseData.fromJson(value);
+        case 'CreateEmailProviderTestRequest':
+          return CreateEmailProviderTestRequest.fromJson(value);
+        case 'CreateEmailProviderTestResponse':
+          return CreateEmailProviderTestResponse.fromJson(value);
+        case 'CreateEmailProviderTestResponseData':
+          return CreateEmailProviderTestResponseData.fromJson(value);
+        case 'CreateEmailProviderWebhookUrlResponse':
+          return CreateEmailProviderWebhookUrlResponse.fromJson(value);
+        case 'CreateEmailProviderWebhookUrlResponseData':
+          return CreateEmailProviderWebhookUrlResponseData.fromJson(value);
         case 'CreateEmbedKeyRequest':
           return CreateEmbedKeyRequest.fromJson(value);
         case 'CreateEmbedKeyResponse':
@@ -775,6 +1231,14 @@ class ApiClient {
           return CreateEventPolicyDecisionConfirmResponse.fromJson(value);
         case 'CreateEventPolicyDecisionConfirmResponseData':
           return CreateEventPolicyDecisionConfirmResponseData.fromJson(value);
+        case 'CreateEventRequest':
+          return CreateEventRequest.fromJson(value);
+        case 'CreateFieldRulePreviewRequest':
+          return CreateFieldRulePreviewRequest.fromJson(value);
+        case 'CreateFieldRulePreviewRequestRules':
+          return CreateFieldRulePreviewRequestRules.fromJson(value);
+        case 'CreateFieldRulePreviewRequestRulesConditions':
+          return CreateFieldRulePreviewRequestRulesConditions.fromJson(value);
         case 'CreateFieldRulePreviewResponse':
           return CreateFieldRulePreviewResponse.fromJson(value);
         case 'CreateFieldRulePreviewResponseData':
@@ -783,12 +1247,32 @@ class ApiClient {
           return CreateFieldRulePreviewResponseDataFields.fromJson(value);
         case 'CreateFieldRulePreviewResponseDataTrace':
           return CreateFieldRulePreviewResponseDataTrace.fromJson(value);
+        case 'CreateFieldRuleReorderRequest':
+          return CreateFieldRuleReorderRequest.fromJson(value);
+        case 'CreateFieldRuleReorderRequestOrder':
+          return CreateFieldRuleReorderRequestOrder.fromJson(value);
+        case 'CreateFieldRuleRequest':
+          return CreateFieldRuleRequest.fromJson(value);
+        case 'CreateFieldRuleRequestActionsItem':
+          return CreateFieldRuleRequestActionsItem.fromJson(value);
+        case 'CreateFieldRuleRequestConditions':
+          return CreateFieldRuleRequestConditions.fromJson(value);
+        case 'CreateFieldRuleRequestConditionsItems':
+          return CreateFieldRuleRequestConditionsItems.fromJson(value);
+        case 'CreateFundingApplyRequest':
+          return CreateFundingApplyRequest.fromJson(value);
+        case 'CreateFundingApplyRequestUseBreakdown':
+          return CreateFundingApplyRequestUseBreakdown.fromJson(value);
+        case 'CreateFundingApplyRequestUsesItem':
+          return CreateFundingApplyRequestUsesItemTypeTransformer().decode(value);
         case 'CreateFundingApplyResponse':
           return CreateFundingApplyResponse.fromJson(value);
         case 'CreateFundingApplyResponseData':
           return CreateFundingApplyResponseData.fromJson(value);
         case 'CreateFundingApplyResponseDataUseBreakdown':
           return CreateFundingApplyResponseDataUseBreakdown.fromJson(value);
+        case 'CreateFundingDrawQuoteRequest':
+          return CreateFundingDrawQuoteRequest.fromJson(value);
         case 'CreateFundingDrawQuoteResponse':
           return CreateFundingDrawQuoteResponse.fromJson(value);
         case 'CreateFundingDrawQuoteResponseData':
@@ -797,14 +1281,20 @@ class ApiClient {
           return CreateFundingDrawRejectResponse.fromJson(value);
         case 'CreateFundingDrawRejectResponseData':
           return CreateFundingDrawRejectResponseData.fromJson(value);
+        case 'CreateFundingDrawRequest':
+          return CreateFundingDrawRequest.fromJson(value);
         case 'CreateFundingDrawResponse':
           return CreateFundingDrawResponse.fromJson(value);
         case 'CreateFundingDrawResponseData':
           return CreateFundingDrawResponseData.fromJson(value);
+        case 'CreateFundingDrawUseRequest':
+          return CreateFundingDrawUseRequest.fromJson(value);
         case 'CreateFundingDrawUseResponse':
           return CreateFundingDrawUseResponse.fromJson(value);
         case 'CreateFundingDrawUseResponseData':
           return CreateFundingDrawUseResponseData.fromJson(value);
+        case 'CreateFundingInvoiceFileRequest':
+          return CreateFundingInvoiceFileRequest.fromJson(value);
         case 'CreateFundingInvoiceFileResponse':
           return CreateFundingInvoiceFileResponse.fromJson(value);
         case 'CreateFundingInvoiceFileResponseData':
@@ -813,26 +1303,46 @@ class ApiClient {
           return CreateFundingInvoiceFileResponseDataFile.fromJson(value);
         case 'CreateFundingInvoiceFileResponseDataHeaders':
           return CreateFundingInvoiceFileResponseDataHeaders.fromJson(value);
+        case 'CreateFundingPayCrosslyFeeRequest':
+          return CreateFundingPayCrosslyFeeRequest.fromJson(value);
         case 'CreateFundingPayCrosslyFeeResponse':
           return CreateFundingPayCrosslyFeeResponse.fromJson(value);
         case 'CreateFundingPayCrosslyFeeResponseData':
           return CreateFundingPayCrosslyFeeResponseData.fromJson(value);
+        case 'CreateFundingPayShippingLabelRequest':
+          return CreateFundingPayShippingLabelRequest.fromJson(value);
         case 'CreateFundingPayShippingLabelResponse':
           return CreateFundingPayShippingLabelResponse.fromJson(value);
         case 'CreateFundingPayShippingLabelResponseData':
           return CreateFundingPayShippingLabelResponseData.fromJson(value);
+        case 'CreateFundingPayVaultFeeRequest':
+          return CreateFundingPayVaultFeeRequest.fromJson(value);
         case 'CreateFundingPayVaultFeeResponse':
           return CreateFundingPayVaultFeeResponse.fromJson(value);
         case 'CreateFundingPayVaultFeeResponseData':
           return CreateFundingPayVaultFeeResponseData.fromJson(value);
+        case 'CreateFundingPoolStakeRequest':
+          return CreateFundingPoolStakeRequest.fromJson(value);
         case 'CreateFundingPoolStakeResponse':
           return CreateFundingPoolStakeResponse.fromJson(value);
         case 'CreateFundingPoolStakeResponseData':
           return CreateFundingPoolStakeResponseData.fromJson(value);
+        case 'CreateFundingPoolUnstakeRequest':
+          return CreateFundingPoolUnstakeRequest.fromJson(value);
+        case 'CreateFundingRepayRequest':
+          return CreateFundingRepayRequest.fromJson(value);
         case 'CreateFundingRepayResponse':
           return CreateFundingRepayResponse.fromJson(value);
         case 'CreateFundingRepayResponseData':
           return CreateFundingRepayResponseData.fromJson(value);
+        case 'CreateFundingWaitlistRequest':
+          return CreateFundingWaitlistRequest.fromJson(value);
+        case 'CreateFundingWaitlistResponse':
+          return CreateFundingWaitlistResponse.fromJson(value);
+        case 'CreateFundingWaitlistResponseData':
+          return CreateFundingWaitlistResponseData.fromJson(value);
+        case 'CreateGamePackBreakPickRequest':
+          return CreateGamePackBreakPickRequest.fromJson(value);
         case 'CreateGamePackBreakPickResponse':
           return CreateGamePackBreakPickResponse.fromJson(value);
         case 'CreateGamePackBreakPickResponseData':
@@ -847,6 +1357,10 @@ class ApiClient {
           return CreateGamePackBreakResponseData.fromJson(value);
         case 'CreateGamePackBreakResponseDataPulls':
           return CreateGamePackBreakResponseDataPulls.fromJson(value);
+        case 'CreateGeoLocationCheckRequest':
+          return CreateGeoLocationCheckRequest.fromJson(value);
+        case 'CreateGeoLocationCheckRequestAddress':
+          return CreateGeoLocationCheckRequestAddress.fromJson(value);
         case 'CreateGeoLocationCheckResponse':
           return CreateGeoLocationCheckResponse.fromJson(value);
         case 'CreateGeoLocationCheckResponseFacts':
@@ -857,6 +1371,12 @@ class ApiClient {
           return CreateGeoLocationCheckResponseRule.fromJson(value);
         case 'CreateGeoLocationCheckResponseServices':
           return CreateGeoLocationCheckResponseServices.fromJson(value);
+        case 'CreateGradingRunReserveRequest':
+          return CreateGradingRunReserveRequest.fromJson(value);
+        case 'CreateGradingSubmissionShippedRequest':
+          return CreateGradingSubmissionShippedRequest.fromJson(value);
+        case 'CreateGradingVerifyCertRequest':
+          return CreateGradingVerifyCertRequest.fromJson(value);
         case 'CreateGradingVerifyCertResponse':
           return CreateGradingVerifyCertResponse.fromJson(value);
         case 'CreateGroupBuyCancelResponse':
@@ -867,30 +1387,70 @@ class ApiClient {
           return CreateGroupBuyCloseResponse.fromJson(value);
         case 'CreateGroupBuyCloseResponseData':
           return CreateGroupBuyCloseResponseData.fromJson(value);
+        case 'CreateGroupBuyExtendRequest':
+          return CreateGroupBuyExtendRequest.fromJson(value);
         case 'CreateGroupBuyExtendResponse':
           return CreateGroupBuyExtendResponse.fromJson(value);
         case 'CreateGroupBuyExtendResponseData':
           return CreateGroupBuyExtendResponseData.fromJson(value);
+        case 'CreateGroupBuyMessageRequest':
+          return CreateGroupBuyMessageRequest.fromJson(value);
         case 'CreateGroupBuyMessageResponse':
           return CreateGroupBuyMessageResponse.fromJson(value);
         case 'CreateGroupBuyMessageResponseData':
           return CreateGroupBuyMessageResponseData.fromJson(value);
+        case 'CreateGroupBuyRequest':
+          return CreateGroupBuyRequest.fromJson(value);
+        case 'CreateGroupBuyRequestPlacement':
+          return CreateGroupBuyRequestPlacement.fromJson(value);
+        case 'CreateHubAgentChangeApplyResponse':
+          return CreateHubAgentChangeApplyResponse.fromJson(value);
+        case 'CreateHubAgentChangeApplyResponseData':
+          return CreateHubAgentChangeApplyResponseData.fromJson(value);
+        case 'CreateHubAgentChangeRequest':
+          return CreateHubAgentChangeRequest.fromJson(value);
+        case 'CreateImportCompetitorRequest':
+          return CreateImportCompetitorRequest.fromJson(value);
+        case 'CreateImportCompetitorResponse':
+          return CreateImportCompetitorResponse.fromJson(value);
+        case 'CreateImportCompetitorResponseCapacity':
+          return CreateImportCompetitorResponseCapacity.fromJson(value);
+        case 'CreateImportCompetitorResponseColumns':
+          return CreateImportCompetitorResponseColumns.fromJson(value);
+        case 'CreateImportCompetitorResponseCounts':
+          return CreateImportCompetitorResponseCounts.fromJson(value);
+        case 'CreateImportCompetitorResponseRows':
+          return CreateImportCompetitorResponseRows.fromJson(value);
+        case 'CreateImportRequest':
+          return CreateImportRequest.fromJson(value);
         case 'CreateImportResponse':
           return CreateImportResponse.fromJson(value);
+        case 'CreateInboxAiSuggestRequest':
+          return CreateInboxAiSuggestRequest.fromJson(value);
         case 'CreateInboxAiSuggestResponse':
           return CreateInboxAiSuggestResponse.fromJson(value);
+        case 'CreateInboxCannedResponseRequest':
+          return CreateInboxCannedResponseRequest.fromJson(value);
         case 'CreateInboxCannedResponseResponse':
           return CreateInboxCannedResponseResponse.fromJson(value);
         case 'CreateInboxCannedResponseResponseCannedResponse':
           return CreateInboxCannedResponseResponseCannedResponse.fromJson(value);
+        case 'CreateInboxConversationBulkAiRespondRequest':
+          return CreateInboxConversationBulkAiRespondRequest.fromJson(value);
         case 'CreateInboxConversationBulkAiRespondResponse':
           return CreateInboxConversationBulkAiRespondResponse.fromJson(value);
         case 'CreateInboxConversationBulkAiRespondResponseResults':
           return CreateInboxConversationBulkAiRespondResponseResults.fromJson(value);
+        case 'CreateInboxConversationBulkRequest':
+          return CreateInboxConversationBulkRequest.fromJson(value);
         case 'CreateInboxConversationBulkResponse':
           return CreateInboxConversationBulkResponse.fromJson(value);
+        case 'CreateInboxConversationOfferActionRequest':
+          return CreateInboxConversationOfferActionRequest.fromJson(value);
         case 'CreateInboxMessageTriageResponse':
           return CreateInboxMessageTriageResponse.fromJson(value);
+        case 'CreateInboxOfferRequest':
+          return CreateInboxOfferRequest.fromJson(value);
         case 'CreateInboxOfferResponse':
           return CreateInboxOfferResponse.fromJson(value);
         case 'CreateInboxReplyResponse':
@@ -901,12 +1461,48 @@ class ApiClient {
           return CreateInboxSendOfferResponse.fromJson(value);
         case 'CreateInboxSendOfferResponseMessage':
           return CreateInboxSendOfferResponseMessage.fromJson(value);
+        case 'CreateIntegrationLinearIssueRequest':
+          return CreateIntegrationLinearIssueRequest.fromJson(value);
+        case 'CreateIntegrationLinearIssueResponse':
+          return CreateIntegrationLinearIssueResponse.fromJson(value);
+        case 'CreateIntegrationQuickbookDocRepostResponse':
+          return CreateIntegrationQuickbookDocRepostResponse.fromJson(value);
+        case 'CreateIntegrationQuickbookStartResponse':
+          return CreateIntegrationQuickbookStartResponse.fromJson(value);
+        case 'CreateIntegrationQuickbookStartResponseData':
+          return CreateIntegrationQuickbookStartResponseData.fromJson(value);
+        case 'CreateIntegrationQuickbookStartResponseDataCompany':
+          return CreateIntegrationQuickbookStartResponseDataCompany.fromJson(value);
+        case 'CreateIntegrationQuickbookStartResponseDataLastSyncCounts':
+          return CreateIntegrationQuickbookStartResponseDataLastSyncCounts.fromJson(value);
+        case 'CreateIntegrationQuickbookStartResponseDataSettings':
+          return CreateIntegrationQuickbookStartResponseDataSettings.fromJson(value);
+        case 'CreateIntegrationQuickbookStartResponseDataSettingsAccounts':
+          return CreateIntegrationQuickbookStartResponseDataSettingsAccounts.fromJson(value);
+        case 'CreateIntegrationSlackTestResponse':
+          return CreateIntegrationSlackTestResponse.fromJson(value);
+        case 'CreateInventoryAdjustRequest':
+          return CreateInventoryAdjustRequest.fromJson(value);
+        case 'CreateInventoryAdjustResponse':
+          return CreateInventoryAdjustResponse.fromJson(value);
+        case 'CreateInventoryAdjustResponseData':
+          return CreateInventoryAdjustResponseData.fromJson(value);
+        case 'CreateInventoryAdjustResponseDataCascade':
+          return CreateInventoryAdjustResponseDataCascade.fromJson(value);
+        case 'CreateInventoryAdjustResponseDataQuantity':
+          return CreateInventoryAdjustResponseDataQuantity.fromJson(value);
         case 'CreateInventoryBulkArchiveResponse':
           return CreateInventoryBulkArchiveResponse.fromJson(value);
+        case 'CreateInventoryBulkDeleteRequest':
+          return CreateInventoryBulkDeleteRequest.fromJson(value);
         case 'CreateInventoryBulkDeleteResponse':
           return CreateInventoryBulkDeleteResponse.fromJson(value);
         case 'CreateInventoryBulkDeleteResponseRefused':
           return CreateInventoryBulkDeleteResponseRefused.fromJson(value);
+        case 'CreateInventoryBulkLabelRequest':
+          return CreateInventoryBulkLabelRequest.fromJson(value);
+        case 'CreateInventoryBulkLabelResponse':
+          return CreateInventoryBulkLabelResponse.fromJson(value);
         case 'CreateInventoryBulkQuantityResponse':
           return CreateInventoryBulkQuantityResponse.fromJson(value);
         case 'CreateInventoryBulkRestoreResponse':
@@ -915,80 +1511,314 @@ class ApiClient {
           return CreateInventoryCatalogMatchRefreshResponse.fromJson(value);
         case 'CreateInventoryCatalogMatchRefreshResponseRun':
           return CreateInventoryCatalogMatchRefreshResponseRun.fromJson(value);
+        case 'CreateInventoryCsvExportRequest':
+          return CreateInventoryCsvExportRequest.fromJson(value);
+        case 'CreateInventoryCsvImportRequest':
+          return CreateInventoryCsvImportRequest.fromJson(value);
         case 'CreateInventoryCsvImportResponse':
           return CreateInventoryCsvImportResponse.fromJson(value);
-        case 'CreateInventoryCsvImportResponseCapacity':
-          return CreateInventoryCsvImportResponseCapacity.fromJson(value);
         case 'CreateInventoryCsvImportResponseProblems':
           return CreateInventoryCsvImportResponseProblems.fromJson(value);
+        case 'CreateInventoryCsvImportResponseRows':
+          return CreateInventoryCsvImportResponseRows.fromJson(value);
+        case 'CreateInventoryHoldReleaseRequest':
+          return CreateInventoryHoldReleaseRequest.fromJson(value);
+        case 'CreateInventoryHoldReleaseResponse':
+          return CreateInventoryHoldReleaseResponse.fromJson(value);
+        case 'CreateInventoryLabelPrintRequest':
+          return CreateInventoryLabelPrintRequest.fromJson(value);
+        case 'CreateInventoryLabelPrintRequestFieldsItem':
+          return CreateInventoryLabelPrintRequestFieldsItemTypeTransformer().decode(value);
+        case 'CreateInventoryLabelPrintResponse':
+          return CreateInventoryLabelPrintResponse.fromJson(value);
+        case 'CreateInventoryLabelPrintResponseData':
+          return CreateInventoryLabelPrintResponseData.fromJson(value);
+        case 'CreateInventoryMergeRequest':
+          return CreateInventoryMergeRequest.fromJson(value);
         case 'CreateInventoryMergeResponse':
           return CreateInventoryMergeResponse.fromJson(value);
+        case 'CreateInventoryMoveRequest':
+          return CreateInventoryMoveRequest.fromJson(value);
+        case 'CreateInventoryMoveResponse':
+          return CreateInventoryMoveResponse.fromJson(value);
+        case 'CreateInventoryMoveResponseData':
+          return CreateInventoryMoveResponseData.fromJson(value);
+        case 'CreateInventoryRequest':
+          return CreateInventoryRequest.fromJson(value);
+        case 'CreateInventoryRequestCategory':
+          return CreateInventoryRequestCategory.fromJson(value);
+        case 'CreateInventoryRequestSupplier':
+          return CreateInventoryRequestSupplier.fromJson(value);
         case 'CreateInventoryResponse':
           return CreateInventoryResponse.fromJson(value);
+        case 'CreateInventoryStockCountApplyRequest':
+          return CreateInventoryStockCountApplyRequest.fromJson(value);
+        case 'CreateInventoryStockCountApplyResponse':
+          return CreateInventoryStockCountApplyResponse.fromJson(value);
+        case 'CreateInventoryStockCountApplyResponseData':
+          return CreateInventoryStockCountApplyResponseData.fromJson(value);
+        case 'CreateInventoryStockCountApplyResponseDataSummary':
+          return CreateInventoryStockCountApplyResponseDataSummary.fromJson(value);
+        case 'CreateInventoryUnitIdentifierRequest':
+          return CreateInventoryUnitIdentifierRequest.fromJson(value);
         case 'CreateInventoryUnitIdentifierResponse':
           return CreateInventoryUnitIdentifierResponse.fromJson(value);
+        case 'CreateInventoryUnitLookupRequest':
+          return CreateInventoryUnitLookupRequest.fromJson(value);
         case 'CreateInventoryUnitLookupResponse':
           return CreateInventoryUnitLookupResponse.fromJson(value);
         case 'CreateInventoryUnitLookupResponseData':
           return CreateInventoryUnitLookupResponseData.fromJson(value);
         case 'CreateListingAdBulkAddItem':
           return CreateListingAdBulkAddItem.fromJson(value);
+        case 'CreateListingAdBulkAddRequest':
+          return CreateListingAdBulkAddRequest.fromJson(value);
         case 'CreateListingAdBulkAddResponse':
           return CreateListingAdBulkAddResponse.fromJson(value);
         case 'CreateListingAdCampaignListingItem':
           return CreateListingAdCampaignListingItem.fromJson(value);
+        case 'CreateListingAdCampaignListingRequest':
+          return CreateListingAdCampaignListingRequest.fromJson(value);
         case 'CreateListingAdCampaignListingResponse':
           return CreateListingAdCampaignListingResponse.fromJson(value);
+        case 'CreateListingAdCampaignRequest':
+          return CreateListingAdCampaignRequest.fromJson(value);
         case 'CreateListingAdCampaignResponse':
           return CreateListingAdCampaignResponse.fromJson(value);
+        case 'CreateListingAiImagePromptRequest':
+          return CreateListingAiImagePromptRequest.fromJson(value);
         case 'CreateListingAiImagePromptResponse':
           return CreateListingAiImagePromptResponse.fromJson(value);
+        case 'CreateListingAiImageRequest':
+          return CreateListingAiImageRequest.fromJson(value);
         case 'CreateListingAiImageResponse':
           return CreateListingAiImageResponse.fromJson(value);
+        case 'CreateListingBulkAttachShowResponse':
+          return CreateListingBulkAttachShowResponse.fromJson(value);
+        case 'CreateListingBulkAttachShowResponseData':
+          return CreateListingBulkAttachShowResponseData.fromJson(value);
+        case 'CreateListingBulkAttachShowResponseDataItems':
+          return CreateListingBulkAttachShowResponseDataItems.fromJson(value);
+        case 'CreateListingBulkAutomationResponse':
+          return CreateListingBulkAutomationResponse.fromJson(value);
+        case 'CreateListingBulkAutomationResponseData':
+          return CreateListingBulkAutomationResponseData.fromJson(value);
+        case 'CreateListingBulkAutomationResponseDataRows':
+          return CreateListingBulkAutomationResponseDataRows.fromJson(value);
+        case 'CreateListingBulkAutomationResponseDataRuns':
+          return CreateListingBulkAutomationResponseDataRuns.fromJson(value);
+        case 'CreateListingBulkAutomationResponseDataSkippedWhy':
+          return CreateListingBulkAutomationResponseDataSkippedWhy.fromJson(value);
+        case 'CreateListingBulkCrosspostPreflightRequest':
+          return CreateListingBulkCrosspostPreflightRequest.fromJson(value);
+        case 'CreateListingBulkCrosspostPreflightResponse':
+          return CreateListingBulkCrosspostPreflightResponse.fromJson(value);
+        case 'CreateListingBulkCrosspostPreflightResponseAccounts':
+          return CreateListingBulkCrosspostPreflightResponseAccounts.fromJson(value);
+        case 'CreateListingBulkCrosspostPreflightResponseAccountsAction':
+          return CreateListingBulkCrosspostPreflightResponseAccountsAction.fromJson(value);
+        case 'CreateListingBulkCrosspostPreflightResponseAccountsBlockedCounts':
+          return CreateListingBulkCrosspostPreflightResponseAccountsBlockedCounts.fromJson(value);
+        case 'CreateListingBulkCrosspostPreflightResponseSample':
+          return CreateListingBulkCrosspostPreflightResponseSample.fromJson(value);
+        case 'CreateListingBulkCrosspostRequest':
+          return CreateListingBulkCrosspostRequest.fromJson(value);
+        case 'CreateListingBulkCrosspostRequestDrip':
+          return CreateListingBulkCrosspostRequestDrip.fromJson(value);
+        case 'CreateListingBulkCrosspostResponse':
+          return CreateListingBulkCrosspostResponse.fromJson(value);
+        case 'CreateListingBulkCrosspostResponseRefused':
+          return CreateListingBulkCrosspostResponseRefused.fromJson(value);
+        case 'CreateListingBulkCrosspostResponseRefusedError':
+          return CreateListingBulkCrosspostResponseRefusedError.fromJson(value);
+        case 'CreateListingBulkCrosspostResponseSchedule':
+          return CreateListingBulkCrosspostResponseSchedule.fromJson(value);
+        case 'CreateListingBulkDeleteRequest':
+          return CreateListingBulkDeleteRequest.fromJson(value);
+        case 'CreateListingBulkDeleteRequestFilters':
+          return CreateListingBulkDeleteRequestFilters.fromJson(value);
         case 'CreateListingBulkDeleteResponse':
           return CreateListingBulkDeleteResponse.fromJson(value);
         case 'CreateListingBulkDelistPreviewResponse':
           return CreateListingBulkDelistPreviewResponse.fromJson(value);
         case 'CreateListingBulkDelistPreviewResponseMarketplaces':
           return CreateListingBulkDelistPreviewResponseMarketplaces.fromJson(value);
+        case 'CreateListingBulkDuplicateRequest':
+          return CreateListingBulkDuplicateRequest.fromJson(value);
+        case 'CreateListingBulkDuplicateResponse':
+          return CreateListingBulkDuplicateResponse.fromJson(value);
+        case 'CreateListingBulkDuplicateResponseResults':
+          return CreateListingBulkDuplicateResponseResults.fromJson(value);
+        case 'CreateListingBulkDuplicateResponseResultsError':
+          return CreateListingBulkDuplicateResponseResultsError.fromJson(value);
         case 'CreateListingBulkHardDeleteResponse':
           return CreateListingBulkHardDeleteResponse.fromJson(value);
+        case 'CreateListingBulkRelistRequest':
+          return CreateListingBulkRelistRequest.fromJson(value);
+        case 'CreateListingBulkRequest':
+          return CreateListingBulkRequest.fromJson(value);
         case 'CreateListingBulkResponse':
           return CreateListingBulkResponse.fromJson(value);
         case 'CreateListingBulkResponseData':
           return CreateListingBulkResponseData.fromJson(value);
-        case 'CreateListingBulkResponseDataError':
-          return CreateListingBulkResponseDataError.fromJson(value);
         case 'CreateListingBulkResponseMeta':
           return CreateListingBulkResponseMeta.fromJson(value);
+        case 'CreateListingBulkUpdatePreviewRequest':
+          return CreateListingBulkUpdatePreviewRequest.fromJson(value);
+        case 'CreateListingBulkUpdatePreviewRequestUpdates':
+          return CreateListingBulkUpdatePreviewRequestUpdates.fromJson(value);
+        case 'CreateListingBulkUpdatePreviewRequestUpdatesAcceptOffers':
+          return CreateListingBulkUpdatePreviewRequestUpdatesAcceptOffers.fromJson(value);
+        case 'CreateListingBulkUpdatePreviewRequestUpdatesBrand':
+          return CreateListingBulkUpdatePreviewRequestUpdatesBrand.fromJson(value);
+        case 'CreateListingBulkUpdatePreviewRequestUpdatesCategoryId':
+          return CreateListingBulkUpdatePreviewRequestUpdatesCategoryId.fromJson(value);
+        case 'CreateListingBulkUpdatePreviewRequestUpdatesCogs':
+          return CreateListingBulkUpdatePreviewRequestUpdatesCogs.fromJson(value);
+        case 'CreateListingBulkUpdatePreviewRequestUpdatesColors':
+          return CreateListingBulkUpdatePreviewRequestUpdatesColors.fromJson(value);
+        case 'CreateListingBulkUpdatePreviewRequestUpdatesCondition':
+          return CreateListingBulkUpdatePreviewRequestUpdatesCondition.fromJson(value);
+        case 'CreateListingBulkUpdatePreviewRequestUpdatesDescriptionFooter':
+          return CreateListingBulkUpdatePreviewRequestUpdatesDescriptionFooter.fromJson(value);
+        case 'CreateListingBulkUpdatePreviewRequestUpdatesOfferFloor':
+          return CreateListingBulkUpdatePreviewRequestUpdatesOfferFloor.fromJson(value);
+        case 'CreateListingBulkUpdatePreviewRequestUpdatesPackage':
+          return CreateListingBulkUpdatePreviewRequestUpdatesPackage.fromJson(value);
+        case 'CreateListingBulkUpdatePreviewRequestUpdatesPlatformPrice':
+          return CreateListingBulkUpdatePreviewRequestUpdatesPlatformPrice.fromJson(value);
+        case 'CreateListingBulkUpdatePreviewRequestUpdatesPolicyPresetId':
+          return CreateListingBulkUpdatePreviewRequestUpdatesPolicyPresetId.fromJson(value);
+        case 'CreateListingBulkUpdatePreviewRequestUpdatesPrice':
+          return CreateListingBulkUpdatePreviewRequestUpdatesPrice.fromJson(value);
+        case 'CreateListingBulkUpdatePreviewRequestUpdatesQuantity':
+          return CreateListingBulkUpdatePreviewRequestUpdatesQuantity.fromJson(value);
+        case 'CreateListingBulkUpdatePreviewRequestUpdatesSku':
+          return CreateListingBulkUpdatePreviewRequestUpdatesSku.fromJson(value);
+        case 'CreateListingBulkUpdatePreviewRequestUpdatesTags':
+          return CreateListingBulkUpdatePreviewRequestUpdatesTags.fromJson(value);
+        case 'CreateListingBulkUpdatePreviewRequestUpdatesTitle':
+          return CreateListingBulkUpdatePreviewRequestUpdatesTitle.fromJson(value);
+        case 'CreateListingBulkUpdatePreviewResponse':
+          return CreateListingBulkUpdatePreviewResponse.fromJson(value);
+        case 'CreateListingBulkUpdatePreviewResponseRejects':
+          return CreateListingBulkUpdatePreviewResponseRejects.fromJson(value);
+        case 'CreateListingBulkUpdatePreviewResponseRejectsReasons':
+          return CreateListingBulkUpdatePreviewResponseRejectsReasons.fromJson(value);
+        case 'CreateListingBulkUpdatePreviewResponseRows':
+          return CreateListingBulkUpdatePreviewResponseRows.fromJson(value);
+        case 'CreateListingBulkUpdateRequest':
+          return CreateListingBulkUpdateRequest.fromJson(value);
+        case 'CreateListingBulkUpdateRequestRows':
+          return CreateListingBulkUpdateRequestRows.fromJson(value);
+        case 'CreateListingBulkUpdateRequestRowsFields':
+          return CreateListingBulkUpdateRequestRowsFields.fromJson(value);
         case 'CreateListingBulkUpdateResponse':
           return CreateListingBulkUpdateResponse.fromJson(value);
+        case 'CreateListingBulkUpdateResponseRows':
+          return CreateListingBulkUpdateResponseRows.fromJson(value);
+        case 'CreateListingBulkUpdateResponseSkipped':
+          return CreateListingBulkUpdateResponseSkipped.fromJson(value);
+        case 'CreateListingByIdRequest':
+          return CreateListingByIdRequest.fromJson(value);
         case 'CreateListingByIdResponse':
           return CreateListingByIdResponse.fromJson(value);
         case 'CreateListingByIdResponseItems':
           return CreateListingByIdResponseItems.fromJson(value);
+        case 'CreateListingChangeSetRevertResponse':
+          return CreateListingChangeSetRevertResponse.fromJson(value);
+        case 'CreateListingChangeSetRevertResponseData':
+          return CreateListingChangeSetRevertResponseData.fromJson(value);
+        case 'CreateListingChangeSetRevertResponseDataSkipped':
+          return CreateListingChangeSetRevertResponseDataSkipped.fromJson(value);
+        case 'CreateListingCheckDuplicateRequest':
+          return CreateListingCheckDuplicateRequest.fromJson(value);
         case 'CreateListingCheckDuplicateResponse':
           return CreateListingCheckDuplicateResponse.fromJson(value);
         case 'CreateListingCheckDuplicateResponseMatches':
           return CreateListingCheckDuplicateResponseMatches.fromJson(value);
         case 'CreateListingCombineResponse':
           return CreateListingCombineResponse.fromJson(value);
+        case 'CreateListingCommandCompleteRequest':
+          return CreateListingCommandCompleteRequest.fromJson(value);
+        case 'CreateListingCommandFailRequest':
+          return CreateListingCommandFailRequest.fromJson(value);
+        case 'CreateListingCsvImportCommitRequest':
+          return CreateListingCsvImportCommitRequest.fromJson(value);
+        case 'CreateListingCsvImportCommitResponse':
+          return CreateListingCsvImportCommitResponse.fromJson(value);
+        case 'CreateListingCsvImportCommitResponseData':
+          return CreateListingCsvImportCommitResponseData.fromJson(value);
+        case 'CreateListingCsvImportCommitResponseDataColumns':
+          return CreateListingCsvImportCommitResponseDataColumns.fromJson(value);
+        case 'CreateListingCsvImportCommitResponseDataRows':
+          return CreateListingCsvImportCommitResponseDataRows.fromJson(value);
+        case 'CreateListingCsvImportCommitResponseDataUpdateErrors':
+          return CreateListingCsvImportCommitResponseDataUpdateErrors.fromJson(value);
+        case 'CreateListingCsvImportValidateResponse':
+          return CreateListingCsvImportValidateResponse.fromJson(value);
+        case 'CreateListingCsvImportValidateResponseData':
+          return CreateListingCsvImportValidateResponseData.fromJson(value);
+        case 'CreateListingCsvImportValidateResponseDataIssues':
+          return CreateListingCsvImportValidateResponseDataIssues.fromJson(value);
+        case 'CreateListingDelistOutcomeRetryRequest':
+          return CreateListingDelistOutcomeRetryRequest.fromJson(value);
+        case 'CreateListingDelistOutcomeRetryResponse':
+          return CreateListingDelistOutcomeRetryResponse.fromJson(value);
+        case 'CreateListingDelistOutcomeRetryResponseData':
+          return CreateListingDelistOutcomeRetryResponseData.fromJson(value);
+        case 'CreateListingDiscrepancyResolveRequest':
+          return CreateListingDiscrepancyResolveRequest.fromJson(value);
         case 'CreateListingDiscrepancyResolveResponse':
           return CreateListingDiscrepancyResolveResponse.fromJson(value);
+        case 'CreateListingDuplicateRequest':
+          return CreateListingDuplicateRequest.fromJson(value);
+        case 'CreateListingDuplicateResponse':
+          return CreateListingDuplicateResponse.fromJson(value);
+        case 'CreateListingDuplicateResponseCopies':
+          return CreateListingDuplicateResponseCopies.fromJson(value);
+        case 'CreateListingEvent2Request':
+          return CreateListingEvent2Request.fromJson(value);
         case 'CreateListingEvent2Response':
           return CreateListingEvent2Response.fromJson(value);
+        case 'CreateListingEventRequest':
+          return CreateListingEventRequest.fromJson(value);
+        case 'CreateListingEventRequestOneOf3Order':
+          return CreateListingEventRequestOneOf3Order.fromJson(value);
+        case 'CreateListingEventRequestOneOf3OrderBuyer':
+          return CreateListingEventRequestOneOf3OrderBuyer.fromJson(value);
+        case 'CreateListingEventRequestOneOfChanges':
+          return CreateListingEventRequestOneOfChanges.fromJson(value);
         case 'CreateListingEventResponse':
           return CreateListingEventResponse.fromJson(value);
         case 'CreateListingEventResponseError':
           return CreateListingEventResponseError.fromJson(value);
+        case 'CreateListingImportByUrlRequest':
+          return CreateListingImportByUrlRequest.fromJson(value);
         case 'CreateListingImportByUrlResponse':
           return CreateListingImportByUrlResponse.fromJson(value);
         case 'CreateListingImportByUrlResponseListing':
           return CreateListingImportByUrlResponseListing.fromJson(value);
+        case 'CreateListingIssueDismissRequest':
+          return CreateListingIssueDismissRequest.fromJson(value);
+        case 'CreateListingIssueDismissResponse':
+          return CreateListingIssueDismissResponse.fromJson(value);
+        case 'CreateListingIssueDismissResponseData':
+          return CreateListingIssueDismissResponseData.fromJson(value);
+        case 'CreateListingIssueFixResponse':
+          return CreateListingIssueFixResponse.fromJson(value);
+        case 'CreateListingIssueFixResponseData':
+          return CreateListingIssueFixResponseData.fromJson(value);
+        case 'CreateListingLinkBulkRequest':
+          return CreateListingLinkBulkRequest.fromJson(value);
         case 'CreateListingLinkBulkResponse':
           return CreateListingLinkBulkResponse.fromJson(value);
         case 'CreateListingLinkBulkResponseMeta':
           return CreateListingLinkBulkResponseMeta.fromJson(value);
+        case 'CreateListingLinkRequest':
+          return CreateListingLinkRequest.fromJson(value);
+        case 'CreateListingLinkRequestSnapshot':
+          return CreateListingLinkRequestSnapshot.fromJson(value);
         case 'CreateListingLinkResponse':
           return CreateListingLinkResponse.fromJson(value);
         case 'CreateListingLinkResponseManagement':
@@ -997,16 +1827,76 @@ class ApiClient {
           return CreateListingLinkResponseManagementAttention.fromJson(value);
         case 'CreateListingLinkResponseManagementManagingApp':
           return CreateListingLinkResponseManagementManagingApp.fromJson(value);
+        case 'CreateListingMagicFillRequest':
+          return CreateListingMagicFillRequest.fromJson(value);
         case 'CreateListingMagicFillResponse':
           return CreateListingMagicFillResponse.fromJson(value);
+        case 'CreateListingMarketplaceFitRequest':
+          return CreateListingMarketplaceFitRequest.fromJson(value);
+        case 'CreateListingMarketplaceFitResponse':
+          return CreateListingMarketplaceFitResponse.fromJson(value);
+        case 'CreateListingMarketplaceFitResponseRows':
+          return CreateListingMarketplaceFitResponseRows.fromJson(value);
+        case 'CreateListingMarketplaceFitResponseSegment':
+          return CreateListingMarketplaceFitResponseSegment.fromJson(value);
+        case 'CreateListingMergeRequest':
+          return CreateListingMergeRequest.fromJson(value);
         case 'CreateListingMergeResponse':
           return CreateListingMergeResponse.fromJson(value);
+        case 'CreateListingPhotoCleanupRequest':
+          return CreateListingPhotoCleanupRequest.fromJson(value);
+        case 'CreateListingPhotoCleanupResponse':
+          return CreateListingPhotoCleanupResponse.fromJson(value);
+        case 'CreateListingPhotoVariantRevertResponse':
+          return CreateListingPhotoVariantRevertResponse.fromJson(value);
+        case 'CreateListingPlatformRecloneRequest':
+          return CreateListingPlatformRecloneRequest.fromJson(value);
         case 'CreateListingPlatformRecloneResponse':
           return CreateListingPlatformRecloneResponse.fromJson(value);
         case 'CreateListingPlatformTakeOverResponse':
           return CreateListingPlatformTakeOverResponse.fromJson(value);
         case 'CreateListingPlatformTakeOverResponseInFlightCommands':
           return CreateListingPlatformTakeOverResponseInFlightCommands.fromJson(value);
+        case 'CreateListingProposalApplyRequest':
+          return CreateListingProposalApplyRequest.fromJson(value);
+        case 'CreateListingProposalApplyResponse':
+          return CreateListingProposalApplyResponse.fromJson(value);
+        case 'CreateListingProposalApplyResponseData':
+          return CreateListingProposalApplyResponseData.fromJson(value);
+        case 'CreateListingProposalApplyResponseDataProposal':
+          return CreateListingProposalApplyResponseDataProposal.fromJson(value);
+        case 'CreateListingProposalApplyResponseDataProposalFieldsItem':
+          return CreateListingProposalApplyResponseDataProposalFieldsItemTypeTransformer().decode(value);
+        case 'CreateListingProposalRegenerateRequest':
+          return CreateListingProposalRegenerateRequest.fromJson(value);
+        case 'CreateListingProposalRequest':
+          return CreateListingProposalRequest.fromJson(value);
+        case 'CreateListingProposalRequestGenerate':
+          return CreateListingProposalRequestGenerate.fromJson(value);
+        case 'CreateListingProposalRequestGenerateFieldsItem':
+          return CreateListingProposalRequestGenerateFieldsItemTypeTransformer().decode(value);
+        case 'CreateListingProposalRequestItems':
+          return CreateListingProposalRequestItems.fromJson(value);
+        case 'CreateListingProposalRequestRows':
+          return CreateListingProposalRequestRows.fromJson(value);
+        case 'CreateListingPublishTaskDiscardResponse':
+          return CreateListingPublishTaskDiscardResponse.fromJson(value);
+        case 'CreateListingPublishTaskRetryRequest':
+          return CreateListingPublishTaskRetryRequest.fromJson(value);
+        case 'CreateListingPublishTaskRetryResponse':
+          return CreateListingPublishTaskRetryResponse.fromJson(value);
+        case 'CreateListingPublishTaskRetryResponseData':
+          return CreateListingPublishTaskRetryResponseData.fromJson(value);
+        case 'CreateListingPublishTaskRetryResponseDataRetried':
+          return CreateListingPublishTaskRetryResponseDataRetried.fromJson(value);
+        case 'CreateListingPublishTaskRetryResponseDataSkipped':
+          return CreateListingPublishTaskRetryResponseDataSkipped.fromJson(value);
+        case 'CreateListingRequest':
+          return CreateListingRequest.fromJson(value);
+        case 'CreateListingRequestPolicies':
+          return CreateListingRequestPolicies.fromJson(value);
+        case 'CreateListingRequestSupplier':
+          return CreateListingRequestSupplier.fromJson(value);
         case 'CreateListingResponse':
           return CreateListingResponse.fromJson(value);
         case 'CreateListingResponseJobs':
@@ -1015,20 +1905,78 @@ class ApiClient {
           return CreateListingResponseSkipped.fromJson(value);
         case 'CreateListingResponseWarnings':
           return CreateListingResponseWarnings.fromJson(value);
+        case 'CreateListingScheduleRequest':
+          return CreateListingScheduleRequest.fromJson(value);
+        case 'CreateListingScheduleResponse':
+          return CreateListingScheduleResponse.fromJson(value);
+        case 'CreateListingScheduleResponseData':
+          return CreateListingScheduleResponseData.fromJson(value);
+        case 'CreateListingScheduleResponseDataSkipped':
+          return CreateListingScheduleResponseDataSkipped.fromJson(value);
+        case 'CreateListingSearchParseRequest':
+          return CreateListingSearchParseRequest.fromJson(value);
+        case 'CreateListingSearchParseResponse':
+          return CreateListingSearchParseResponse.fromJson(value);
+        case 'CreateListingSearchParseResponseFilters':
+          return CreateListingSearchParseResponseFilters.fromJson(value);
+        case 'CreateListingSearchParseResponseFiltersAdvanced':
+          return CreateListingSearchParseResponseFiltersAdvanced.fromJson(value);
+        case 'CreateListingTagBulkRequest':
+          return CreateListingTagBulkRequest.fromJson(value);
         case 'CreateListingTagBulkResponse':
           return CreateListingTagBulkResponse.fromJson(value);
+        case 'CreateListingTagRenameRequest':
+          return CreateListingTagRenameRequest.fromJson(value);
         case 'CreateListingTagRenameResponse':
           return CreateListingTagRenameResponse.fromJson(value);
         case 'CreateListingUnlinkResponse':
           return CreateListingUnlinkResponse.fromJson(value);
+        case 'CreateListingUnscheduleRequest':
+          return CreateListingUnscheduleRequest.fromJson(value);
+        case 'CreateListingUnscheduleResponse':
+          return CreateListingUnscheduleResponse.fromJson(value);
+        case 'CreateListingUnscheduleResponseData':
+          return CreateListingUnscheduleResponseData.fromJson(value);
+        case 'CreateListingWordCheckResponse':
+          return CreateListingWordCheckResponse.fromJson(value);
+        case 'CreateListingWordCheckResponseData':
+          return CreateListingWordCheckResponseData.fromJson(value);
+        case 'CreateListingWordCheckResponseDataResults':
+          return CreateListingWordCheckResponseDataResults.fromJson(value);
+        case 'CreateListingWordRuleResponse':
+          return CreateListingWordRuleResponse.fromJson(value);
+        case 'CreateListingWordRuleResponseData':
+          return CreateListingWordRuleResponseData.fromJson(value);
+        case 'CreateListingWordRuleResponseDataFieldsItem':
+          return CreateListingWordRuleResponseDataFieldsItemTypeTransformer().decode(value);
+        case 'CreateLiveDestinationRequest':
+          return CreateLiveDestinationRequest.fromJson(value);
+        case 'CreateLiveShipmentShipRequest':
+          return CreateLiveShipmentShipRequest.fromJson(value);
         case 'CreateLiveShipmentShipResponse':
           return CreateLiveShipmentShipResponse.fromJson(value);
+        case 'CreateLiveStreamClipRequest':
+          return CreateLiveStreamClipRequest.fromJson(value);
+        case 'CreateLiveStreamClipResponse':
+          return CreateLiveStreamClipResponse.fromJson(value);
         case 'CreateLiveStreamConnectionResponse':
           return CreateLiveStreamConnectionResponse.fromJson(value);
         case 'CreateLiveStreamConnectionResponseData':
           return CreateLiveStreamConnectionResponseData.fromJson(value);
         case 'CreateLiveStreamConnectionResponseDataCapabilities':
           return CreateLiveStreamConnectionResponseDataCapabilities.fromJson(value);
+        case 'CreateLiveStreamNextLineupRequest':
+          return CreateLiveStreamNextLineupRequest.fromJson(value);
+        case 'CreateLiveStreamNextLineupResponse':
+          return CreateLiveStreamNextLineupResponse.fromJson(value);
+        case 'CreateLiveStreamNextLineupResponseData':
+          return CreateLiveStreamNextLineupResponseData.fromJson(value);
+        case 'CreateLiveStreamRequest':
+          return CreateLiveStreamRequest.fromJson(value);
+        case 'CreateLiveStreamRequestFromVault':
+          return CreateLiveStreamRequestFromVault.fromJson(value);
+        case 'CreateLocationRequest':
+          return CreateLocationRequest.fromJson(value);
         case 'CreateLookbookCampaignPreviewResponse':
           return CreateLookbookCampaignPreviewResponse.fromJson(value);
         case 'CreateLookbookCampaignPreviewResponseData':
@@ -1037,6 +1985,12 @@ class ApiClient {
           return CreateLookbookCampaignPreviewResponseDataAudience.fromJson(value);
         case 'CreateLookbookCampaignPreviewResponseDataAudienceSample':
           return CreateLookbookCampaignPreviewResponseDataAudienceSample.fromJson(value);
+        case 'CreateLookbookCampaignRequest':
+          return CreateLookbookCampaignRequest.fromJson(value);
+        case 'CreateLookbookCampaignRequestAudience':
+          return CreateLookbookCampaignRequestAudience.fromJson(value);
+        case 'CreateLookbookRequest':
+          return CreateLookbookRequest.fromJson(value);
         case 'CreateLookbookResponse':
           return CreateLookbookResponse.fromJson(value);
         case 'CreateLookbookResponseData':
@@ -1049,6 +2003,8 @@ class ApiClient {
           return CreateLookbookResponseDataDesignBrand.fromJson(value);
         case 'CreateLookbookResponseDataLookbook':
           return CreateLookbookResponseDataLookbook.fromJson(value);
+        case 'CreateLookbookShareLinkRequest':
+          return CreateLookbookShareLinkRequest.fromJson(value);
         case 'CreateLookbookShareLinkResponse':
           return CreateLookbookShareLinkResponse.fromJson(value);
         case 'CreateLookbookShareLinkResponseData':
@@ -1059,10 +2015,22 @@ class ApiClient {
           return CreateLoyaltyAirdropPrepareResponseData.fromJson(value);
         case 'CreateLoyaltyAirdropPrepareResponseDataOneOfTxs':
           return CreateLoyaltyAirdropPrepareResponseDataOneOfTxs.fromJson(value);
+        case 'CreateLoyaltyAirdropSubmitRequest':
+          return CreateLoyaltyAirdropSubmitRequest.fromJson(value);
+        case 'CreateLoyaltyProgramInviteRequest':
+          return CreateLoyaltyProgramInviteRequest.fromJson(value);
         case 'CreateLoyaltyProgramInviteResponse':
           return CreateLoyaltyProgramInviteResponse.fromJson(value);
         case 'CreateLoyaltyProgramInviteResponseData':
           return CreateLoyaltyProgramInviteResponseData.fromJson(value);
+        case 'CreateLoyaltyProgramMemberOverrideRequest':
+          return CreateLoyaltyProgramMemberOverrideRequest.fromJson(value);
+        case 'CreateLoyaltyProgramMemberPointRequest':
+          return CreateLoyaltyProgramMemberPointRequest.fromJson(value);
+        case 'CreateLoyaltyProgramMemberPointResponse':
+          return CreateLoyaltyProgramMemberPointResponse.fromJson(value);
+        case 'CreateLoyaltyProgramMemberPointResponseData':
+          return CreateLoyaltyProgramMemberPointResponseData.fromJson(value);
         case 'CreateLoyaltyTierResponse':
           return CreateLoyaltyTierResponse.fromJson(value);
         case 'CreateLoyaltyTierResponseData':
@@ -1071,12 +2039,20 @@ class ApiClient {
           return CreateLoyaltyTierResponseDataPerksItem.fromJson(value);
         case 'CreateMagicAutoDecisionUndoResponse':
           return CreateMagicAutoDecisionUndoResponse.fromJson(value);
+        case 'CreateMagicAutoItemRequest':
+          return CreateMagicAutoItemRequest.fromJson(value);
         case 'CreateMagicAutoItemResponse':
           return CreateMagicAutoItemResponse.fromJson(value);
+        case 'CreateMagicAutoRunRequest':
+          return CreateMagicAutoRunRequest.fromJson(value);
         case 'CreateMagicAutoRunResponse':
           return CreateMagicAutoRunResponse.fromJson(value);
+        case 'CreateMagicAutoRunSwipeRequest':
+          return CreateMagicAutoRunSwipeRequest.fromJson(value);
         case 'CreateMagicAutoRunSwipeResponse':
           return CreateMagicAutoRunSwipeResponse.fromJson(value);
+        case 'CreateMagicScanRequest':
+          return CreateMagicScanRequest.fromJson(value);
         case 'CreateMagicScanResponse':
           return CreateMagicScanResponse.fromJson(value);
         case 'CreateMagicScanResponseEbayHits':
@@ -1097,82 +2073,268 @@ class ApiClient {
           return CreateMagicScanResponsePossibleDuplicates.fromJson(value);
         case 'CreateMagicScanResponseTopHits':
           return CreateMagicScanResponseTopHits.fromJson(value);
+        case 'CreateMagicScanSynthesizeRequest':
+          return CreateMagicScanSynthesizeRequest.fromJson(value);
         case 'CreateMagicScanSynthesizeResponse':
           return CreateMagicScanSynthesizeResponse.fromJson(value);
         case 'CreateMagicScanSynthesizeResponsePayload':
           return CreateMagicScanSynthesizeResponsePayload.fromJson(value);
-        case 'CreateMagicScanSynthesizeResponsePayloadCategory':
-          return CreateMagicScanSynthesizeResponsePayloadCategory.fromJson(value);
-        case 'CreateMagicScanSynthesizeResponsePayloadDimensions':
-          return CreateMagicScanSynthesizeResponsePayloadDimensions.fromJson(value);
         case 'CreateMagicScanSynthesizeResponsePayloadSectionApplicability':
           return CreateMagicScanSynthesizeResponsePayloadSectionApplicability.fromJson(value);
+        case 'CreateMarketingCampaignPreviewRequest':
+          return CreateMarketingCampaignPreviewRequest.fromJson(value);
+        case 'CreateMarketingCampaignPreviewResponse':
+          return CreateMarketingCampaignPreviewResponse.fromJson(value);
+        case 'CreateMarketingCampaignPreviewResponseData':
+          return CreateMarketingCampaignPreviewResponseData.fromJson(value);
+        case 'CreateMarketingCampaignPreviewResponseDataAudience':
+          return CreateMarketingCampaignPreviewResponseDataAudience.fromJson(value);
+        case 'CreateMarketingCampaignPreviewResponseDataProblems':
+          return CreateMarketingCampaignPreviewResponseDataProblems.fromJson(value);
+        case 'CreateMarketingCampaignTestResponse':
+          return CreateMarketingCampaignTestResponse.fromJson(value);
+        case 'CreateMarketingCampaignTestResponseData':
+          return CreateMarketingCampaignTestResponseData.fromJson(value);
+        case 'CreateMarketingSegmentPreviewResponse':
+          return CreateMarketingSegmentPreviewResponse.fromJson(value);
+        case 'CreateMarketingSegmentPreviewResponseData':
+          return CreateMarketingSegmentPreviewResponseData.fromJson(value);
+        case 'CreateMarketingSegmentPreviewResponseDataSample':
+          return CreateMarketingSegmentPreviewResponseDataSample.fromJson(value);
+        case 'CreateMarketingSubscriberImportResponse':
+          return CreateMarketingSubscriberImportResponse.fromJson(value);
+        case 'CreateMarketingSubscriberImportResponseData':
+          return CreateMarketingSubscriberImportResponseData.fromJson(value);
+        case 'CreateMarketingSubscriberImportResponseDataSkipped':
+          return CreateMarketingSubscriberImportResponseDataSkipped.fromJson(value);
+        case 'CreateMarketplaceAdCampaignEnrolRequest':
+          return CreateMarketplaceAdCampaignEnrolRequest.fromJson(value);
+        case 'CreateMarketplaceAdCampaignEnrolResponse':
+          return CreateMarketplaceAdCampaignEnrolResponse.fromJson(value);
+        case 'CreateMarketplaceAdCampaignEnrolResponseData':
+          return CreateMarketplaceAdCampaignEnrolResponseData.fromJson(value);
+        case 'CreateMarketplaceAdCampaignEnrolResponseDataCounts':
+          return CreateMarketplaceAdCampaignEnrolResponseDataCounts.fromJson(value);
+        case 'CreateMarketplaceAdCampaignEnrolResponseDataOutcomes':
+          return CreateMarketplaceAdCampaignEnrolResponseDataOutcomes.fromJson(value);
+        case 'CreateMarketplaceAdCampaignEnrolResponseDataPlan':
+          return CreateMarketplaceAdCampaignEnrolResponseDataPlan.fromJson(value);
+        case 'CreateMarketplaceAdRuleRequest':
+          return CreateMarketplaceAdRuleRequest.fromJson(value);
+        case 'CreateMarketplaceAdRuleRequestFilters':
+          return CreateMarketplaceAdRuleRequestFilters.fromJson(value);
+        case 'CreateMarketplaceAdRuleRunRequest':
+          return CreateMarketplaceAdRuleRunRequest.fromJson(value);
+        case 'CreateMarketplaceAdRuleRunResponse':
+          return CreateMarketplaceAdRuleRunResponse.fromJson(value);
+        case 'CreateMarketplaceAdRuleRunResponseData':
+          return CreateMarketplaceAdRuleRunResponseData.fromJson(value);
+        case 'CreateMarketplaceAdRuleRunResponseDataSummary':
+          return CreateMarketplaceAdRuleRunResponseDataSummary.fromJson(value);
+        case 'CreateMeTemplateApplyBulkRequest':
+          return CreateMeTemplateApplyBulkRequest.fromJson(value);
+        case 'CreateMeTemplateApplyBulkResponse':
+          return CreateMeTemplateApplyBulkResponse.fromJson(value);
         case 'CreateMeTemplateImportResponse':
           return CreateMeTemplateImportResponse.fromJson(value);
+        case 'CreateMeTemplateRenderRequest':
+          return CreateMeTemplateRenderRequest.fromJson(value);
         case 'CreateMeTemplateRenderResponse':
           return CreateMeTemplateRenderResponse.fromJson(value);
         case 'CreateMeTemplateRenderResponseMissingTokensItem':
           return CreateMeTemplateRenderResponseMissingTokensItemTypeTransformer().decode(value);
         case 'CreateMeTemplateRenderResponseTokensUsedItem':
           return CreateMeTemplateRenderResponseTokensUsedItemTypeTransformer().decode(value);
-        case 'CreateMeTemplateShareResponse':
-          return CreateMeTemplateShareResponse.fromJson(value);
+        case 'CreateMeTemplateRequest':
+          return CreateMeTemplateRequest.fromJson(value);
+        case 'CreateMeTemplateRequestCategoryPath':
+          return CreateMeTemplateRequestCategoryPath.fromJson(value);
+        case 'CreateMeTemplateRequestDimensions':
+          return CreateMeTemplateRequestDimensions.fromJson(value);
+        case 'CreateMileageFromSourcingRequest':
+          return CreateMileageFromSourcingRequest.fromJson(value);
+        case 'CreateMileageFromSourcingResponse':
+          return CreateMileageFromSourcingResponse.fromJson(value);
+        case 'CreateMileageFromSourcingResponseSuggestions':
+          return CreateMileageFromSourcingResponseSuggestions.fromJson(value);
+        case 'CreateMileageFromSourcingResponseSuggestionsDraft':
+          return CreateMileageFromSourcingResponseSuggestionsDraft.fromJson(value);
+        case 'CreateMileagePlaceRequest':
+          return CreateMileagePlaceRequest.fromJson(value);
+        case 'CreateMileageRequest':
+          return CreateMileageRequest.fromJson(value);
         case 'CreateMileageResponse':
           return CreateMileageResponse.fromJson(value);
+        case 'CreateMobilePushTokenRequest':
+          return CreateMobilePushTokenRequest.fromJson(value);
         case 'CreateNetworkPoolResponse':
           return CreateNetworkPoolResponse.fromJson(value);
+        case 'CreateNftMarketExternalResaleRequest':
+          return CreateNftMarketExternalResaleRequest.fromJson(value);
         case 'CreateNftMarketExternalResaleResponse':
           return CreateNftMarketExternalResaleResponse.fromJson(value);
+        case 'CreateNftMarketListingConfirmSaleRequest':
+          return CreateNftMarketListingConfirmSaleRequest.fromJson(value);
+        case 'CreateNftMarketListingRequest':
+          return CreateNftMarketListingRequest.fromJson(value);
         case 'CreateNftMarketListingResponse':
           return CreateNftMarketListingResponse.fromJson(value);
         case 'CreateNftMarketListingResponseListing':
           return CreateNftMarketListingResponseListing.fromJson(value);
+        case 'CreateNotificationIntegrationRequest':
+          return CreateNotificationIntegrationRequest.fromJson(value);
+        case 'CreateNotificationIntegrationResponse':
+          return CreateNotificationIntegrationResponse.fromJson(value);
         case 'CreateNotificationIntegrationTestResponse':
           return CreateNotificationIntegrationTestResponse.fromJson(value);
+        case 'CreateNotifyActionResponse':
+          return CreateNotifyActionResponse.fromJson(value);
         case 'CreateOfferRespondRequest':
           return CreateOfferRespondRequest.fromJson(value);
         case 'CreateOfferRespondResponse':
           return CreateOfferRespondResponse.fromJson(value);
+        case 'CreateOfferRuleCopyRequest':
+          return CreateOfferRuleCopyRequest.fromJson(value);
+        case 'CreateOfferRuleCopyResponse':
+          return CreateOfferRuleCopyResponse.fromJson(value);
+        case 'CreateOfferRuleCopyResponseData':
+          return CreateOfferRuleCopyResponseData.fromJson(value);
+        case 'CreateOfferRuleRequest':
+          return CreateOfferRuleRequest.fromJson(value);
+        case 'CreateOfferRuleRequestConfig':
+          return CreateOfferRuleRequestConfig.fromJson(value);
+        case 'CreateOfferRuleRequestConfigBands':
+          return CreateOfferRuleRequestConfigBands.fromJson(value);
+        case 'CreateOfferRuleRequestConfigExclusions':
+          return CreateOfferRuleRequestConfigExclusions.fromJson(value);
+        case 'CreateOfferRuleRequestConfigExclusionsConditionsItem':
+          return CreateOfferRuleRequestConfigExclusionsConditionsItemTypeTransformer().decode(value);
+        case 'CreateOfferRuleRequestConfigFollowUps':
+          return CreateOfferRuleRequestConfigFollowUps.fromJson(value);
+        case 'CreateOfferRuleResponse':
+          return CreateOfferRuleResponse.fromJson(value);
+        case 'CreateOfferRuleResponseData':
+          return CreateOfferRuleResponseData.fromJson(value);
+        case 'CreateOfferRuleResponseDataConfig':
+          return CreateOfferRuleResponseDataConfig.fromJson(value);
+        case 'CreateOfferRuleResponseDataConfigExclusions':
+          return CreateOfferRuleResponseDataConfigExclusions.fromJson(value);
+        case 'CreateOfferRuleResponseDataConfigExclusionsConditionsItem':
+          return CreateOfferRuleResponseDataConfigExclusionsConditionsItemTypeTransformer().decode(value);
+        case 'CreateOrderBulkCancelRequest':
+          return CreateOrderBulkCancelRequest.fromJson(value);
+        case 'CreateOrderBulkCancelResponse':
+          return CreateOrderBulkCancelResponse.fromJson(value);
+        case 'CreateOrderBulkCancelResponseEligible':
+          return CreateOrderBulkCancelResponseEligible.fromJson(value);
+        case 'CreateOrderBulkCancelResponseIneligible':
+          return CreateOrderBulkCancelResponseIneligible.fromJson(value);
+        case 'CreateOrderBulkCancelResponseResults':
+          return CreateOrderBulkCancelResponseResults.fromJson(value);
+        case 'CreateOrderBulkCancelResponseSummary':
+          return CreateOrderBulkCancelResponseSummary.fromJson(value);
+        case 'CreateOrderBulkDeleteRequest':
+          return CreateOrderBulkDeleteRequest.fromJson(value);
         case 'CreateOrderBulkDeleteResponse':
           return CreateOrderBulkDeleteResponse.fromJson(value);
+        case 'CreateOrderBulkExportRequest':
+          return CreateOrderBulkExportRequest.fromJson(value);
+        case 'CreateOrderBulkMarkCompletedResponse':
+          return CreateOrderBulkMarkCompletedResponse.fromJson(value);
+        case 'CreateOrderBulkMarkCompletedResponseResults':
+          return CreateOrderBulkMarkCompletedResponseResults.fromJson(value);
+        case 'CreateOrderBulkMarkDisputedRequest':
+          return CreateOrderBulkMarkDisputedRequest.fromJson(value);
+        case 'CreateOrderBulkMarkShippedRequest':
+          return CreateOrderBulkMarkShippedRequest.fromJson(value);
         case 'CreateOrderBulkMarkShippedResponse':
           return CreateOrderBulkMarkShippedResponse.fromJson(value);
+        case 'CreateOrderBulkMessageRequest':
+          return CreateOrderBulkMessageRequest.fromJson(value);
+        case 'CreateOrderBulkMessageResponse':
+          return CreateOrderBulkMessageResponse.fromJson(value);
+        case 'CreateOrderBulkMessageResponseResults':
+          return CreateOrderBulkMessageResponseResults.fromJson(value);
+        case 'CreateOrderBulkMessageResponseSummary':
+          return CreateOrderBulkMessageResponseSummary.fromJson(value);
+        case 'CreateOrderBulkReprintLabelRequest':
+          return CreateOrderBulkReprintLabelRequest.fromJson(value);
+        case 'CreateOrderCancelRequest':
+          return CreateOrderCancelRequest.fromJson(value);
+        case 'CreateOrderCancelRequestRespondRequest':
+          return CreateOrderCancelRequestRespondRequest.fromJson(value);
+        case 'CreateOrderCancelRequestRespondResponse':
+          return CreateOrderCancelRequestRespondResponse.fromJson(value);
         case 'CreateOrderCancelResponse':
           return CreateOrderCancelResponse.fromJson(value);
         case 'CreateOrderCancelResponseRefund':
           return CreateOrderCancelResponseRefund.fromJson(value);
+        case 'CreateOrderCorrectTrackingRequest':
+          return CreateOrderCorrectTrackingRequest.fromJson(value);
         case 'CreateOrderCorrectTrackingResponse':
           return CreateOrderCorrectTrackingResponse.fromJson(value);
+        case 'CreateOrderDisputeRequest':
+          return CreateOrderDisputeRequest.fromJson(value);
         case 'CreateOrderDisputeResponse':
           return CreateOrderDisputeResponse.fromJson(value);
-        case 'CreateOrderDisputeResponseError':
-          return CreateOrderDisputeResponseError.fromJson(value);
+        case 'CreateOrderEventRequest':
+          return CreateOrderEventRequest.fromJson(value);
+        case 'CreateOrderEventRequestEvents':
+          return CreateOrderEventRequestEvents.fromJson(value);
+        case 'CreateOrderEventRequestEventsTracking':
+          return CreateOrderEventRequestEventsTracking.fromJson(value);
         case 'CreateOrderEventResponse':
           return CreateOrderEventResponse.fromJson(value);
         case 'CreateOrderEventResponseData':
           return CreateOrderEventResponseData.fromJson(value);
+        case 'CreateOrderImportRequest':
+          return CreateOrderImportRequest.fromJson(value);
         case 'CreateOrderImportResponse':
           return CreateOrderImportResponse.fromJson(value);
         case 'CreateOrderImportResponseResults':
           return CreateOrderImportResponseResults.fromJson(value);
+        case 'CreateOrderLabelPrintRequest':
+          return CreateOrderLabelPrintRequest.fromJson(value);
+        case 'CreateOrderLabelPrintResponse':
+          return CreateOrderLabelPrintResponse.fromJson(value);
+        case 'CreateOrderLabelRequest':
+          return CreateOrderLabelRequest.fromJson(value);
         case 'CreateOrderLabelResponse':
           return CreateOrderLabelResponse.fromJson(value);
         case 'CreateOrderLabelVoidResponse':
           return CreateOrderLabelVoidResponse.fromJson(value);
         case 'CreateOrderLabelVoidResponseTracking':
           return CreateOrderLabelVoidResponseTracking.fromJson(value);
+        case 'CreateOrderLinkListingRequest':
+          return CreateOrderLinkListingRequest.fromJson(value);
         case 'CreateOrderLinkListingResponse':
           return CreateOrderLinkListingResponse.fromJson(value);
         case 'CreateOrderLinkListingResponseStubArchived':
           return CreateOrderLinkListingResponseStubArchived.fromJson(value);
+        case 'CreateOrderMessageRequest':
+          return CreateOrderMessageRequest.fromJson(value);
         case 'CreateOrderMessageResponse':
           return CreateOrderMessageResponse.fromJson(value);
         case 'CreateOrderOrderChatRequest':
           return CreateOrderOrderChatRequest.fromJson(value);
+        case 'CreateOrderPackScanRequest':
+          return CreateOrderPackScanRequest.fromJson(value);
+        case 'CreateOrderPackScanResponse':
+          return CreateOrderPackScanResponse.fromJson(value);
+        case 'CreateOrderPackScanResponseOneOf1Expected':
+          return CreateOrderPackScanResponseOneOf1Expected.fromJson(value);
+        case 'CreateOrderPackScanResponseOneOfUnit':
+          return CreateOrderPackScanResponseOneOfUnit.fromJson(value);
+        case 'CreateOrderPickupLabelRequest':
+          return CreateOrderPickupLabelRequest.fromJson(value);
         case 'CreateOrderPickupLabelResponse':
           return CreateOrderPickupLabelResponse.fromJson(value);
         case 'CreateOrderPickupLabelResponseData':
           return CreateOrderPickupLabelResponseData.fromJson(value);
+        case 'CreateOrderPickupRequest':
+          return CreateOrderPickupRequest.fromJson(value);
+        case 'CreateOrderPickupRequestAddress':
+          return CreateOrderPickupRequestAddress.fromJson(value);
         case 'CreateOrderPickupResponse':
           return CreateOrderPickupResponse.fromJson(value);
         case 'CreateOrderPickupResponseData':
@@ -1185,32 +2347,76 @@ class ApiClient {
           return CreateOrderPlatformLabelQuoteResponse.fromJson(value);
         case 'CreateOrderPullPlatformLabelResponse':
           return CreateOrderPullPlatformLabelResponse.fromJson(value);
+        case 'CreateOrderRateRequest':
+          return CreateOrderRateRequest.fromJson(value);
+        case 'CreateOrderRateRequestCustoms':
+          return CreateOrderRateRequestCustoms.fromJson(value);
+        case 'CreateOrderRateRequestCustomsItems':
+          return CreateOrderRateRequestCustomsItems.fromJson(value);
+        case 'CreateOrderRateRequestInsurance':
+          return CreateOrderRateRequestInsurance.fromJson(value);
         case 'CreateOrderRateResponse':
           return CreateOrderRateResponse.fromJson(value);
+        case 'CreateOrderRefundByIdRequest':
+          return CreateOrderRefundByIdRequest.fromJson(value);
+        case 'CreateOrderRefundByIdRequestLineItems':
+          return CreateOrderRefundByIdRequestLineItems.fromJson(value);
         case 'CreateOrderRefundByIdResponse':
           return CreateOrderRefundByIdResponse.fromJson(value);
+        case 'CreateOrderRefundRequest':
+          return CreateOrderRefundRequest.fromJson(value);
+        case 'CreateOrderRefundResolveRequest':
+          return CreateOrderRefundResolveRequest.fromJson(value);
         case 'CreateOrderRefundResponse':
           return CreateOrderRefundResponse.fromJson(value);
+        case 'CreateOrderScanFormRequest':
+          return CreateOrderScanFormRequest.fromJson(value);
         case 'CreateOrderScanFormResponse':
           return CreateOrderScanFormResponse.fromJson(value);
         case 'CreateOrderScanFormResponseData':
           return CreateOrderScanFormResponseData.fromJson(value);
+        case 'CreateOrderShipGroupLabelRequest':
+          return CreateOrderShipGroupLabelRequest.fromJson(value);
+        case 'CreateOrderShipGroupLabelResponse':
+          return CreateOrderShipGroupLabelResponse.fromJson(value);
+        case 'CreateOrderShipGroupLabelResponseMembers':
+          return CreateOrderShipGroupLabelResponseMembers.fromJson(value);
+        case 'CreateOrderShipGroupLabelResponseRefunds':
+          return CreateOrderShipGroupLabelResponseRefunds.fromJson(value);
+        case 'CreateOrderTakeOverRequest':
+          return CreateOrderTakeOverRequest.fromJson(value);
         case 'CreateOrderTakeOverResponse':
           return CreateOrderTakeOverResponse.fromJson(value);
+        case 'CreateOrderTrackingRequest':
+          return CreateOrderTrackingRequest.fromJson(value);
         case 'CreateOrderTrackingResponse':
           return CreateOrderTrackingResponse.fromJson(value);
+        case 'CreateOrderWhatnotLabelRequest':
+          return CreateOrderWhatnotLabelRequest.fromJson(value);
         case 'CreateOrderWhatnotLabelResponse':
           return CreateOrderWhatnotLabelResponse.fromJson(value);
         case 'CreateOrderWhatnotPackageQuoteResponse':
           return CreateOrderWhatnotPackageQuoteResponse.fromJson(value);
+        case 'CreateOrderWhatnotPackageRequest':
+          return CreateOrderWhatnotPackageRequest.fromJson(value);
         case 'CreatePassportDraftCaptureLinkResponse':
           return CreatePassportDraftCaptureLinkResponse.fromJson(value);
         case 'CreatePassportDraftCaptureLinkResponseData':
           return CreatePassportDraftCaptureLinkResponseData.fromJson(value);
+        case 'CreatePassportDraftRequest':
+          return CreatePassportDraftRequest.fromJson(value);
+        case 'CreatePassportPrintRequest':
+          return CreatePassportPrintRequest.fromJson(value);
         case 'CreatePassportPrintResponse':
           return CreatePassportPrintResponse.fromJson(value);
         case 'CreatePassportPrintResponseData':
           return CreatePassportPrintResponseData.fromJson(value);
+        case 'CreatePassportRequest':
+          return CreatePassportRequest.fromJson(value);
+        case 'CreatePassportTagRequest':
+          return CreatePassportTagRequest.fromJson(value);
+        case 'CreatePatRequest':
+          return CreatePatRequest.fromJson(value);
         case 'CreatePatResponse':
           return CreatePatResponse.fromJson(value);
         case 'CreatePayoutConnectOnboardRequest':
@@ -1231,6 +2437,8 @@ class ApiClient {
           return CreatePayoutPayoutResponseData.fromJson(value);
         case 'CreatePayoutPayoutResponseDataPayout':
           return CreatePayoutPayoutResponseDataPayout.fromJson(value);
+        case 'CreatePlatformAccountConnectRequest':
+          return CreatePlatformAccountConnectRequest.fromJson(value);
         case 'CreatePlatformAccountConnectResponse':
           return CreatePlatformAccountConnectResponse.fromJson(value);
         case 'CreatePlatformAccountDisconnectResponse':
@@ -1243,8 +2451,12 @@ class ApiClient {
           return CreatePlatformAccountRefreshStatusResponse.fromJson(value);
         case 'CreatePlatformAccountRefreshStatusResponseResults':
           return CreatePlatformAccountRefreshStatusResponseResults.fromJson(value);
+        case 'CreatePolicyPresetRequest':
+          return CreatePolicyPresetRequest.fromJson(value);
         case 'CreatePolicyPresetResponse':
           return CreatePolicyPresetResponse.fromJson(value);
+        case 'CreatePolicyReturnReceivedRequest':
+          return CreatePolicyReturnReceivedRequest.fromJson(value);
         case 'CreatePolicyReturnReceivedResponse':
           return CreatePolicyReturnReceivedResponse.fromJson(value);
         case 'CreatePolicyReturnReceivedResponseData':
@@ -1255,8 +2467,26 @@ class ApiClient {
           return CreatePriceRulePreviewItemStepsItem.fromJson(value);
         case 'CreatePriceRulePreviewResponse':
           return CreatePriceRulePreviewResponse.fromJson(value);
+        case 'CreatePrintMailCredentialRequest':
+          return CreatePrintMailCredentialRequest.fromJson(value);
+        case 'CreatePrintMailCredentialResponse':
+          return CreatePrintMailCredentialResponse.fromJson(value);
+        case 'CreatePrintMailCredentialTestByIdResponse':
+          return CreatePrintMailCredentialTestByIdResponse.fromJson(value);
+        case 'CreatePrintMailCredentialTestByIdResponseData':
+          return CreatePrintMailCredentialTestByIdResponseData.fromJson(value);
+        case 'CreatePrintMailCredentialTestRequest':
+          return CreatePrintMailCredentialTestRequest.fromJson(value);
+        case 'CreatePrintMailCredentialTestResponse':
+          return CreatePrintMailCredentialTestResponse.fromJson(value);
+        case 'CreatePrintMailCredentialTestResponseData':
+          return CreatePrintMailCredentialTestResponseData.fromJson(value);
+        case 'CreatePrintMailJobConfirmRequest':
+          return CreatePrintMailJobConfirmRequest.fromJson(value);
         case 'CreatePrintMailJobConfirmResponse':
           return CreatePrintMailJobConfirmResponse.fromJson(value);
+        case 'CreatePrintMailJobRequest':
+          return CreatePrintMailJobRequest.fromJson(value);
         case 'CreatePrintMailJobResponse':
           return CreatePrintMailJobResponse.fromJson(value);
         case 'CreatePrintMailJobResponseData':
@@ -1265,16 +2495,68 @@ class ApiClient {
           return CreatePrintMailJobResponseDataEstimate.fromJson(value);
         case 'CreatePrintMailJobResponseDataSkipped':
           return CreatePrintMailJobResponseDataSkipped.fromJson(value);
+        case 'CreateProductFeedCopyRequest':
+          return CreateProductFeedCopyRequest.fromJson(value);
+        case 'CreateProductFeedCopyResponse':
+          return CreateProductFeedCopyResponse.fromJson(value);
+        case 'CreateProductFeedCopyResponseCreated':
+          return CreateProductFeedCopyResponseCreated.fromJson(value);
+        case 'CreateProductFeedCopyResponseCreatedFormatsItem':
+          return CreateProductFeedCopyResponseCreatedFormatsItemTypeTransformer().decode(value);
+        case 'CreateProductFeedCopyResponseCreatedLastStats':
+          return CreateProductFeedCopyResponseCreatedLastStats.fromJson(value);
+        case 'CreateProductFeedCopyResponseCreatedSettings':
+          return CreateProductFeedCopyResponseCreatedSettings.fromJson(value);
+        case 'CreateProductFeedRequest':
+          return CreateProductFeedRequest.fromJson(value);
+        case 'CreateProductFeedRequestFilters':
+          return CreateProductFeedRequestFilters.fromJson(value);
+        case 'CreateProductFeedRequestFiltersConditionsItem':
+          return CreateProductFeedRequestFiltersConditionsItemTypeTransformer().decode(value);
+        case 'CreateProductFeedRequestFiltersStatusesItem':
+          return CreateProductFeedRequestFiltersStatusesItemTypeTransformer().decode(value);
+        case 'CreateProductFeedRequestSettings':
+          return CreateProductFeedRequestSettings.fromJson(value);
+        case 'CreateProductFeedRequestSettingsImages':
+          return CreateProductFeedRequestSettingsImages.fromJson(value);
+        case 'CreateProductFeedRequestSettingsRefresh':
+          return CreateProductFeedRequestSettingsRefresh.fromJson(value);
+        case 'CreateProductFeedRequestSettingsUtm':
+          return CreateProductFeedRequestSettingsUtm.fromJson(value);
+        case 'CreateProductFeedRotateRequest':
+          return CreateProductFeedRotateRequest.fromJson(value);
+        case 'CreateProductSetBulkRequest':
+          return CreateProductSetBulkRequest.fromJson(value);
         case 'CreateProductSetBulkResponse':
           return CreateProductSetBulkResponse.fromJson(value);
-        case 'CreateProductSetBulkResponseRefused':
-          return CreateProductSetBulkResponseRefused.fromJson(value);
+        case 'CreateProductSetMemberRequest':
+          return CreateProductSetMemberRequest.fromJson(value);
+        case 'CreateProductSetRequest':
+          return CreateProductSetRequest.fromJson(value);
+        case 'CreateProductSetRequestFilters':
+          return CreateProductSetRequestFilters.fromJson(value);
+        case 'CreateProductSetRequestFiltersStatusesItem':
+          return CreateProductSetRequestFiltersStatusesItemTypeTransformer().decode(value);
+        case 'CreateProductionCandidateAcceptRequest':
+          return CreateProductionCandidateAcceptRequest.fromJson(value);
+        case 'CreateProductionCandidateAcceptRequestSpec':
+          return CreateProductionCandidateAcceptRequestSpec.fromJson(value);
         case 'CreateProductionCandidateAcceptResponse':
           return CreateProductionCandidateAcceptResponse.fromJson(value);
         case 'CreateProductionCandidateAcceptResponseCandidate':
           return CreateProductionCandidateAcceptResponseCandidate.fromJson(value);
+        case 'CreateProductionCandidateVoteRequest':
+          return CreateProductionCandidateVoteRequest.fromJson(value);
         case 'CreateProductionCandidateVoteResponse':
           return CreateProductionCandidateVoteResponse.fromJson(value);
+        case 'CreateProductionDesignBriefRequest':
+          return CreateProductionDesignBriefRequest.fromJson(value);
+        case 'CreateProductionDesignBriefRequestBox':
+          return CreateProductionDesignBriefRequestBox.fromJson(value);
+        case 'CreateProductionDesignConsentRequest':
+          return CreateProductionDesignConsentRequest.fromJson(value);
+        case 'CreateProductionDesignSpecRequest':
+          return CreateProductionDesignSpecRequest.fromJson(value);
         case 'CreateProductionDesignSpecResponse':
           return CreateProductionDesignSpecResponse.fromJson(value);
         case 'CreateProductionDesignSpecResponsePrefs':
@@ -1285,32 +2567,138 @@ class ApiClient {
           return CreateProductionDesignSpecResponsePrefsBriefBox.fromJson(value);
         case 'CreateProductionDesignSpecResponsePrefsSpec':
           return CreateProductionDesignSpecResponsePrefsSpec.fromJson(value);
+        case 'CreateProductionEstimateRequest':
+          return CreateProductionEstimateRequest.fromJson(value);
         case 'CreateProductionEstimateResponse':
           return CreateProductionEstimateResponse.fromJson(value);
         case 'CreateProductionEstimateResponseEstimate':
           return CreateProductionEstimateResponseEstimate.fromJson(value);
         case 'CreateProductionEstimateResponseEstimateBreakdown':
           return CreateProductionEstimateResponseEstimateBreakdown.fromJson(value);
+        case 'CreateProductionRunPurchaseRequest':
+          return CreateProductionRunPurchaseRequest.fromJson(value);
         case 'CreateProductionRunPurchaseResponse':
           return CreateProductionRunPurchaseResponse.fromJson(value);
+        case 'CreateProfileMilestoneCelebrateRequest':
+          return CreateProfileMilestoneCelebrateRequest.fromJson(value);
+        case 'CreateProfileMilestoneCelebrateResponse':
+          return CreateProfileMilestoneCelebrateResponse.fromJson(value);
+        case 'CreateProfileMilestoneCelebrateResponseData':
+          return CreateProfileMilestoneCelebrateResponseData.fromJson(value);
+        case 'CreateProfilePublishRequest':
+          return CreateProfilePublishRequest.fromJson(value);
+        case 'CreateProfilePublishResponse':
+          return CreateProfilePublishResponse.fromJson(value);
+        case 'CreateProfilePublishResponseData':
+          return CreateProfilePublishResponseData.fromJson(value);
+        case 'CreateProfilePublishResponseDataDocument':
+          return CreateProfilePublishResponseDataDocument.fromJson(value);
+        case 'CreateProfileShareCardRequest':
+          return CreateProfileShareCardRequest.fromJson(value);
+        case 'CreateProfileShareCardRequestRef':
+          return CreateProfileShareCardRequestRef.fromJson(value);
+        case 'CreateProfileShareCardResponse':
+          return CreateProfileShareCardResponse.fromJson(value);
+        case 'CreateProfileShareCardResponseData':
+          return CreateProfileShareCardResponseData.fromJson(value);
+        case 'CreatePromoRulePreviewRequest':
+          return CreatePromoRulePreviewRequest.fromJson(value);
+        case 'CreatePromoRulePreviewRequestDraft':
+          return CreatePromoRulePreviewRequestDraft.fromJson(value);
+        case 'CreatePromoRulePreviewRequestDraftReward':
+          return CreatePromoRulePreviewRequestDraftReward.fromJson(value);
+        case 'CreatePromoRulePreviewResponse':
+          return CreatePromoRulePreviewResponse.fromJson(value);
+        case 'CreatePromoRulePreviewResponseData':
+          return CreatePromoRulePreviewResponseData.fromJson(value);
+        case 'CreatePromoRulePreviewResponseDataApplied':
+          return CreatePromoRulePreviewResponseDataApplied.fromJson(value);
+        case 'CreatePromoRulePreviewResponseDataAppliedShort':
+          return CreatePromoRulePreviewResponseDataAppliedShort.fromJson(value);
+        case 'CreatePromoRulePreviewResponseDataLines':
+          return CreatePromoRulePreviewResponseDataLines.fromJson(value);
+        case 'CreatePromoRuleRequest':
+          return CreatePromoRuleRequest.fromJson(value);
+        case 'CreatePromoRuleRequestConditions':
+          return CreatePromoRuleRequestConditions.fromJson(value);
+        case 'CreatePromoRuleRequestConditionsEligible':
+          return CreatePromoRuleRequestConditionsEligible.fromJson(value);
+        case 'CreatePromoRuleRequestReward':
+          return CreatePromoRuleRequestReward.fromJson(value);
+        case 'CreatePromoRuleStatusRequest':
+          return CreatePromoRuleStatusRequest.fromJson(value);
         case 'CreateReceiptRelistResponse':
           return CreateReceiptRelistResponse.fromJson(value);
         case 'CreateRentalBulkRentableItem':
           return CreateRentalBulkRentableItem.fromJson(value);
+        case 'CreateRentalBulkRentableRequest':
+          return CreateRentalBulkRentableRequest.fromJson(value);
         case 'CreateRentalBulkRentableResponse':
           return CreateRentalBulkRentableResponse.fromJson(value);
+        case 'CreateRentalClaimRequest':
+          return CreateRentalClaimRequest.fromJson(value);
+        case 'CreateRentalExtensionDecideRequest':
+          return CreateRentalExtensionDecideRequest.fromJson(value);
         case 'CreateRentalExtensionDecideResponse':
           return CreateRentalExtensionDecideResponse.fromJson(value);
         case 'CreateRentalExtensionDecideResponseData':
           return CreateRentalExtensionDecideResponseData.fromJson(value);
+        case 'CreateRentalInspectRequest':
+          return CreateRentalInspectRequest.fromJson(value);
+        case 'CreateRentalShippedRequest':
+          return CreateRentalShippedRequest.fromJson(value);
         case 'CreateRepriceEventSkipResponse':
           return CreateRepriceEventSkipResponse.fromJson(value);
+        case 'CreateRepricingAssignmentRequest':
+          return CreateRepricingAssignmentRequest.fromJson(value);
+        case 'CreateRepricingAssignmentRequestScope':
+          return CreateRepricingAssignmentRequestScope.fromJson(value);
+        case 'CreateRepricingAssignmentResponse':
+          return CreateRepricingAssignmentResponse.fromJson(value);
+        case 'CreateRestockOrderPayWithFundingRequest':
+          return CreateRestockOrderPayWithFundingRequest.fromJson(value);
+        case 'CreateRestockOrderPayWithFundingResponse':
+          return CreateRestockOrderPayWithFundingResponse.fromJson(value);
+        case 'CreateRestockOrderPayWithFundingResponseData':
+          return CreateRestockOrderPayWithFundingResponseData.fromJson(value);
+        case 'CreateRestockOrderReceiveRequest':
+          return CreateRestockOrderReceiveRequest.fromJson(value);
+        case 'CreateRestockOrderReceiveRequestLines':
+          return CreateRestockOrderReceiveRequestLines.fromJson(value);
+        case 'CreateRestockOrderReceiveResponse':
+          return CreateRestockOrderReceiveResponse.fromJson(value);
+        case 'CreateRestockOrderReceiveResponseData':
+          return CreateRestockOrderReceiveResponseData.fromJson(value);
+        case 'CreateRestockOrderReceiveResponseDataItems':
+          return CreateRestockOrderReceiveResponseDataItems.fromJson(value);
+        case 'CreateRestockOrderReceiveResponseDataReceipt':
+          return CreateRestockOrderReceiveResponseDataReceipt.fromJson(value);
+        case 'CreateRestockOrderRequest':
+          return CreateRestockOrderRequest.fromJson(value);
+        case 'CreateRestockOrderRequestLines':
+          return CreateRestockOrderRequestLines.fromJson(value);
+        case 'CreateRestockOrderRequestLinesNewItem':
+          return CreateRestockOrderRequestLinesNewItem.fromJson(value);
+        case 'CreateRestockOrderResponse':
+          return CreateRestockOrderResponse.fromJson(value);
+        case 'CreateRestockPromptRepublishRequest':
+          return CreateRestockPromptRepublishRequest.fromJson(value);
         case 'CreateRestockPromptRepublishResponse':
           return CreateRestockPromptRepublishResponse.fromJson(value);
+        case 'CreateReturnAcceptRequest':
+          return CreateReturnAcceptRequest.fromJson(value);
         case 'CreateReturnAcceptResponse':
           return CreateReturnAcceptResponse.fromJson(value);
         case 'CreateReturnDeclineRequest':
           return CreateReturnDeclineRequest.fromJson(value);
+        case 'CreateReturnLabelRequest':
+          return CreateReturnLabelRequest.fromJson(value);
+        case 'CreateReturnLabelResponse':
+          return CreateReturnLabelResponse.fromJson(value);
+        case 'CreateReturnRequest':
+          return CreateReturnRequest.fromJson(value);
+        case 'CreateSaleBulkDeleteRequest':
+          return CreateSaleBulkDeleteRequest.fromJson(value);
         case 'CreateSaleBulkDeleteResponse':
           return CreateSaleBulkDeleteResponse.fromJson(value);
         case 'CreateSandboxResetResponse':
@@ -1323,38 +2711,80 @@ class ApiClient {
           return CreateSandboxResetResponseSeedOrders.fromJson(value);
         case 'CreateSandboxResetResponseSeller':
           return CreateSandboxResetResponseSeller.fromJson(value);
+        case 'CreateSandboxSimulateInventoryRequest':
+          return CreateSandboxSimulateInventoryRequest.fromJson(value);
+        case 'CreateSandboxSimulateListingSoldOutRequest':
+          return CreateSandboxSimulateListingSoldOutRequest.fromJson(value);
         case 'CreateSandboxSimulateListingSoldOutResponse':
           return CreateSandboxSimulateListingSoldOutResponse.fromJson(value);
+        case 'CreateSandboxSimulateOrderAddressRequest':
+          return CreateSandboxSimulateOrderAddressRequest.fromJson(value);
+        case 'CreateSandboxSimulateOrderAddressRequestAddress':
+          return CreateSandboxSimulateOrderAddressRequestAddress.fromJson(value);
         case 'CreateSandboxSimulateOrderAddressResponse':
           return CreateSandboxSimulateOrderAddressResponse.fromJson(value);
         case 'CreateSandboxSimulateOrderAddressResponseAddress':
           return CreateSandboxSimulateOrderAddressResponseAddress.fromJson(value);
+        case 'CreateSandboxSimulateOrderCancelledRequest':
+          return CreateSandboxSimulateOrderCancelledRequest.fromJson(value);
         case 'CreateSandboxSimulateOrderCancelledResponse':
           return CreateSandboxSimulateOrderCancelledResponse.fromJson(value);
         case 'CreateSandboxSimulateOrderDeliveredResponse':
           return CreateSandboxSimulateOrderDeliveredResponse.fromJson(value);
+        case 'CreateSandboxSimulateOrderRequest':
+          return CreateSandboxSimulateOrderRequest.fromJson(value);
+        case 'CreateSandboxSimulateOrderRequestBuyer':
+          return CreateSandboxSimulateOrderRequestBuyer.fromJson(value);
+        case 'CreateSandboxSimulateOrderRequestLines':
+          return CreateSandboxSimulateOrderRequestLines.fromJson(value);
         case 'CreateSandboxSimulateOrderResponse':
           return CreateSandboxSimulateOrderResponse.fromJson(value);
+        case 'CreateSandboxSimulateRefundRequest':
+          return CreateSandboxSimulateRefundRequest.fromJson(value);
         case 'CreateSandboxSimulateRefundResponse':
           return CreateSandboxSimulateRefundResponse.fromJson(value);
+        case 'CreateSavedViewRequest':
+          return CreateSavedViewRequest.fromJson(value);
+        case 'CreateSavedViewRequestLayout':
+          return CreateSavedViewRequestLayout.fromJson(value);
+        case 'CreateSavedViewRequestLayoutMobileMetaItem':
+          return CreateSavedViewRequestLayoutMobileMetaItemTypeTransformer().decode(value);
         case 'CreateShopLimitRequestRequest':
           return CreateShopLimitRequestRequest.fromJson(value);
         case 'CreateShopLimitRequestResponse':
           return CreateShopLimitRequestResponse.fromJson(value);
         case 'CreateShopLimitRequestResponseData':
           return CreateShopLimitRequestResponseData.fromJson(value);
+        case 'CreateShowroomPlacementRequest':
+          return CreateShowroomPlacementRequest.fromJson(value);
         case 'CreateShowroomPlacementResponse':
           return CreateShowroomPlacementResponse.fromJson(value);
         case 'CreateShowroomPlacementResponseData':
           return CreateShowroomPlacementResponseData.fromJson(value);
         case 'CreateShowroomPlacementResponseDataPlacements':
           return CreateShowroomPlacementResponseDataPlacements.fromJson(value);
+        case 'CreateShowroomRequest':
+          return CreateShowroomRequest.fromJson(value);
         case 'CreateShowroomResponse':
           return CreateShowroomResponse.fromJson(value);
+        case 'CreateSkuPresetPreviewRequest':
+          return CreateSkuPresetPreviewRequest.fromJson(value);
+        case 'CreateSkuPresetPreviewRequestFields':
+          return CreateSkuPresetPreviewRequestFields.fromJson(value);
+        case 'CreateSkuPresetPreviewResponse':
+          return CreateSkuPresetPreviewResponse.fromJson(value);
+        case 'CreateSkuPresetRequest':
+          return CreateSkuPresetRequest.fromJson(value);
         case 'CreateSourceSyncSyncResponse':
           return CreateSourceSyncSyncResponse.fromJson(value);
+        case 'CreateSourcingReceiptRequest':
+          return CreateSourcingReceiptRequest.fromJson(value);
+        case 'CreateSourcingReceiptRequestItems':
+          return CreateSourcingReceiptRequestItems.fromJson(value);
         case 'CreateSourcingReceiptResponse':
           return CreateSourcingReceiptResponse.fromJson(value);
+        case 'CreateSpatialAuctionRoomBidRequest':
+          return CreateSpatialAuctionRoomBidRequest.fromJson(value);
         case 'CreateSpatialAuctionRoomBidResponse':
           return CreateSpatialAuctionRoomBidResponse.fromJson(value);
         case 'CreateSpatialInviteAcceptResponse':
@@ -1385,14 +2815,20 @@ class ApiClient {
           return CreateSpatialPropertyListingBuyResponse.fromJson(value);
         case 'CreateSpatialPropertyListingBuyResponseData':
           return CreateSpatialPropertyListingBuyResponseData.fromJson(value);
+        case 'CreateSpatialSceneGrantRequest':
+          return CreateSpatialSceneGrantRequest.fromJson(value);
         case 'CreateSpatialSceneGrantResponse':
           return CreateSpatialSceneGrantResponse.fromJson(value);
         case 'CreateSpatialSceneGrantResponseData':
           return CreateSpatialSceneGrantResponseData.fromJson(value);
+        case 'CreateSpatialSceneInviteRequest':
+          return CreateSpatialSceneInviteRequest.fromJson(value);
         case 'CreateSpatialSceneInviteResponse':
           return CreateSpatialSceneInviteResponse.fromJson(value);
         case 'CreateSpatialSceneInviteResponseData':
           return CreateSpatialSceneInviteResponseData.fromJson(value);
+        case 'CreateSpatialSceneNodeRequest':
+          return CreateSpatialSceneNodeRequest.fromJson(value);
         case 'CreateSpatialSceneNodeResponse':
           return CreateSpatialSceneNodeResponse.fromJson(value);
         case 'CreateSpatialSceneNodeResponseData':
@@ -1407,12 +2843,16 @@ class ApiClient {
           return CreateSpatialSceneRenameRequest.fromJson(value);
         case 'CreateSpatialSceneRequest':
           return CreateSpatialSceneRequest.fromJson(value);
+        case 'CreateSpatialSceneShopPlaceRequest':
+          return CreateSpatialSceneShopPlaceRequest.fromJson(value);
         case 'CreateSpatialSceneShopPlaceResponse':
           return CreateSpatialSceneShopPlaceResponse.fromJson(value);
         case 'CreateSpatialSceneShopPlaceResponseData':
           return CreateSpatialSceneShopPlaceResponseData.fromJson(value);
         case 'CreateSpatialSceneVisibilityRequest':
           return CreateSpatialSceneVisibilityRequest.fromJson(value);
+        case 'CreateSpatialSceneWarehouseStockRequest':
+          return CreateSpatialSceneWarehouseStockRequest.fromJson(value);
         case 'CreateSpatialShopStaffPayResponse':
           return CreateSpatialShopStaffPayResponse.fromJson(value);
         case 'CreateSpatialShopStaffPayResponseData':
@@ -1425,6 +2865,8 @@ class ApiClient {
           return CreateSpatialStreetClaimResponse.fromJson(value);
         case 'CreateSpatialStreetClaimResponseData':
           return CreateSpatialStreetClaimResponseData.fromJson(value);
+        case 'CreateSpatialStreetInviteRequest':
+          return CreateSpatialStreetInviteRequest.fromJson(value);
         case 'CreateSpatialStreetOwnedUpkeepResponse':
           return CreateSpatialStreetOwnedUpkeepResponse.fromJson(value);
         case 'CreateSpatialStreetOwnedUpkeepResponseData':
@@ -1433,14 +2875,30 @@ class ApiClient {
           return CreateSpatialStreetPlotBuyResponse.fromJson(value);
         case 'CreateSpatialStreetPlotBuyResponseData':
           return CreateSpatialStreetPlotBuyResponseData.fromJson(value);
+        case 'CreateSponsoredAdBillingTopupLinkRequest':
+          return CreateSponsoredAdBillingTopupLinkRequest.fromJson(value);
         case 'CreateSponsoredAdBillingTopupLinkResponse':
           return CreateSponsoredAdBillingTopupLinkResponse.fromJson(value);
         case 'CreateSponsoredAdBillingTopupLinkResponseData':
           return CreateSponsoredAdBillingTopupLinkResponseData.fromJson(value);
+        case 'CreateSponsoredAdBoostRemoveRequest':
+          return CreateSponsoredAdBoostRemoveRequest.fromJson(value);
         case 'CreateSponsoredAdBoostRemoveResponse':
           return CreateSponsoredAdBoostRemoveResponse.fromJson(value);
         case 'CreateSponsoredAdBoostRemoveResponseData':
           return CreateSponsoredAdBoostRemoveResponseData.fromJson(value);
+        case 'CreateSponsoredAdCampaignRequest':
+          return CreateSponsoredAdCampaignRequest.fromJson(value);
+        case 'CreateSponsoredAdCampaignRequestKeywords':
+          return CreateSponsoredAdCampaignRequestKeywords.fromJson(value);
+        case 'CreateSponsoredAdCampaignRequestListings':
+          return CreateSponsoredAdCampaignRequestListings.fromJson(value);
+        case 'CreateSponsoredAdCampaignRequestPlacementsItem':
+          return CreateSponsoredAdCampaignRequestPlacementsItemTypeTransformer().decode(value);
+        case 'CreateSponsoredAdCampaignRequestTargetDevicesItem':
+          return CreateSponsoredAdCampaignRequestTargetDevicesItemTypeTransformer().decode(value);
+        case 'CreateSponsoredAdCampaignRequestWorldTargets':
+          return CreateSponsoredAdCampaignRequestWorldTargets.fromJson(value);
         case 'CreateStallBookResponse':
           return CreateStallBookResponse.fromJson(value);
         case 'CreateStallBookResponseBooking':
@@ -1457,6 +2915,70 @@ class ApiClient {
           return CreateStallBookResponseBookingUnits.fromJson(value);
         case 'CreateStallBookingCancelResponse':
           return CreateStallBookingCancelResponse.fromJson(value);
+        case 'CreateStoreCreditResponse':
+          return CreateStoreCreditResponse.fromJson(value);
+        case 'CreateStoreCreditResponseData':
+          return CreateStoreCreditResponseData.fromJson(value);
+        case 'CreateStoreCreditResponseDataEntry':
+          return CreateStoreCreditResponseDataEntry.fromJson(value);
+        case 'CreateStoreSettingCopyRequest':
+          return CreateStoreSettingCopyRequest.fromJson(value);
+        case 'CreateStoreSettingCopyResponse':
+          return CreateStoreSettingCopyResponse.fromJson(value);
+        case 'CreateStoreSettingCopyResponseStores':
+          return CreateStoreSettingCopyResponseStores.fromJson(value);
+        case 'CreateStoreSettingImportRequest':
+          return CreateStoreSettingImportRequest.fromJson(value);
+        case 'CreateStoreSettingImportRequestDocument':
+          return CreateStoreSettingImportRequestDocument.fromJson(value);
+        case 'CreateStoreSettingImportRequestDocumentStore':
+          return CreateStoreSettingImportRequestDocumentStore.fromJson(value);
+        case 'CreateStoreSettingImportResponse':
+          return CreateStoreSettingImportResponse.fromJson(value);
+        case 'CreateStoreSettingImportResponseFamilies':
+          return CreateStoreSettingImportResponseFamilies.fromJson(value);
+        case 'CreateStorefrontConsignmentConsignorAgreementRequest':
+          return CreateStorefrontConsignmentConsignorAgreementRequest.fromJson(value);
+        case 'CreateStorefrontConsignmentConsignorAgreementRequestTerms':
+          return CreateStorefrontConsignmentConsignorAgreementRequestTerms.fromJson(value);
+        case 'CreateStorefrontConsignmentConsignorAgreementResponse':
+          return CreateStorefrontConsignmentConsignorAgreementResponse.fromJson(value);
+        case 'CreateStorefrontConsignmentConsignorAgreementResponseData':
+          return CreateStorefrontConsignmentConsignorAgreementResponseData.fromJson(value);
+        case 'CreateStorefrontConsignmentConsignorAgreementResponseDataTerms':
+          return CreateStorefrontConsignmentConsignorAgreementResponseDataTerms.fromJson(value);
+        case 'CreateStorefrontConsignmentConsignorPayoutRequest':
+          return CreateStorefrontConsignmentConsignorPayoutRequest.fromJson(value);
+        case 'CreateStorefrontConsignmentConsignorPayoutResponse':
+          return CreateStorefrontConsignmentConsignorPayoutResponse.fromJson(value);
+        case 'CreateStorefrontConsignmentConsignorPayoutResponseData':
+          return CreateStorefrontConsignmentConsignorPayoutResponseData.fromJson(value);
+        case 'CreateStorefrontConsignmentConsignorRequest':
+          return CreateStorefrontConsignmentConsignorRequest.fromJson(value);
+        case 'CreateStorefrontConsignmentConsignorResponse':
+          return CreateStorefrontConsignmentConsignorResponse.fromJson(value);
+        case 'CreateStorefrontConsignmentIntakeAcceptRequest':
+          return CreateStorefrontConsignmentIntakeAcceptRequest.fromJson(value);
+        case 'CreateStorefrontConsignmentIntakeAcceptRequestItems':
+          return CreateStorefrontConsignmentIntakeAcceptRequestItems.fromJson(value);
+        case 'CreateStorefrontConsignmentIntakeAcceptResponse':
+          return CreateStorefrontConsignmentIntakeAcceptResponse.fromJson(value);
+        case 'CreateStorefrontConsignmentIntakeAcceptResponseData':
+          return CreateStorefrontConsignmentIntakeAcceptResponseData.fromJson(value);
+        case 'CreateStorefrontConsignmentIntakeDeclineRequest':
+          return CreateStorefrontConsignmentIntakeDeclineRequest.fromJson(value);
+        case 'CreateStorefrontConsignmentIntakeDeclineResponse':
+          return CreateStorefrontConsignmentIntakeDeclineResponse.fromJson(value);
+        case 'CreateStorefrontConsignmentItemResolveRequest':
+          return CreateStorefrontConsignmentItemResolveRequest.fromJson(value);
+        case 'CreateStorefrontConsignmentItemResolveResponse':
+          return CreateStorefrontConsignmentItemResolveResponse.fromJson(value);
+        case 'CreateStorefrontConsignmentItemResolveResponseData':
+          return CreateStorefrontConsignmentItemResolveResponseData.fromJson(value);
+        case 'CreateStorefrontHighlightItemRequest':
+          return CreateStorefrontHighlightItemRequest.fromJson(value);
+        case 'CreateStorefrontHighlightRequest':
+          return CreateStorefrontHighlightRequest.fromJson(value);
         case 'CreateStorefrontHighlightResponse':
           return CreateStorefrontHighlightResponse.fromJson(value);
         case 'CreateStorefrontHighlightResponseData':
@@ -1479,14 +3001,30 @@ class ApiClient {
           return CreateStorefrontProfileSuggestShelveResponseDataShelves.fromJson(value);
         case 'CreateStorefrontProfileSuggestShelveResponseDataShelvesSource':
           return CreateStorefrontProfileSuggestShelveResponseDataShelvesSource.fromJson(value);
+        case 'CreateStorefrontRequest':
+          return CreateStorefrontRequest.fromJson(value);
+        case 'CreateStorefrontReviewImportRequest':
+          return CreateStorefrontReviewImportRequest.fromJson(value);
+        case 'CreateStorefrontReviewImportResponse':
+          return CreateStorefrontReviewImportResponse.fromJson(value);
+        case 'CreateStorefrontReviewImportResponseData':
+          return CreateStorefrontReviewImportResponseData.fromJson(value);
+        case 'CreateStorefrontReviewSuggestReplyRequest':
+          return CreateStorefrontReviewSuggestReplyRequest.fromJson(value);
+        case 'CreateStorefrontReviewSuggestReplyResponse':
+          return CreateStorefrontReviewSuggestReplyResponse.fromJson(value);
+        case 'CreateStorefrontReviewSuggestReplyResponseData':
+          return CreateStorefrontReviewSuggestReplyResponseData.fromJson(value);
+        case 'CreateStorefrontSectionRequest':
+          return CreateStorefrontSectionRequest.fromJson(value);
+        case 'CreateStorefrontSitePostRequest':
+          return CreateStorefrontSitePostRequest.fromJson(value);
         case 'CreateStorefrontSitePreviewResponse':
           return CreateStorefrontSitePreviewResponse.fromJson(value);
         case 'CreateStorefrontSitePreviewResponseData':
           return CreateStorefrontSitePreviewResponseData.fromJson(value);
         case 'CreateStorefrontSitePreviewResponseDataPage':
           return CreateStorefrontSitePreviewResponseDataPage.fromJson(value);
-        case 'CreateStorefrontSitePreviewResponseDataPageSeo':
-          return CreateStorefrontSitePreviewResponseDataPageSeo.fromJson(value);
         case 'CreateStorefrontSitePreviewResponseDataStore':
           return CreateStorefrontSitePreviewResponseDataStore.fromJson(value);
         case 'CreateStorefrontSitePreviewResponseDataStorePolicies':
@@ -1513,8 +3051,18 @@ class ApiClient {
           return CreateStorefrontSiteSuggestResponseData.fromJson(value);
         case 'CreateStorefrontSiteSuggestResponseDataSectionsItem':
           return CreateStorefrontSiteSuggestResponseDataSectionsItem.fromJson(value);
+        case 'CreateStorefrontTradeSitePublishRequest':
+          return CreateStorefrontTradeSitePublishRequest.fromJson(value);
+        case 'CreateStorefrontTradeSiteResolveRequest':
+          return CreateStorefrontTradeSiteResolveRequest.fromJson(value);
+        case 'CreateStorefrontTradeSiteStarterRequest':
+          return CreateStorefrontTradeSiteStarterRequest.fromJson(value);
         case 'CreateStoryItem':
           return CreateStoryItem.fromJson(value);
+        case 'CreateStoryRequest':
+          return CreateStoryRequest.fromJson(value);
+        case 'CreateStoryRequestSlides':
+          return CreateStoryRequestSlides.fromJson(value);
         case 'CreateStoryResponse':
           return CreateStoryResponse.fromJson(value);
         case 'CreateTcgCreatorGameCheckResponse':
@@ -1527,14 +3075,24 @@ class ApiClient {
           return CreateTcgCreatorGamePackOpenResponseData.fromJson(value);
         case 'CreateTcgCreatorGamePackOpenResponseDataCards':
           return CreateTcgCreatorGamePackOpenResponseDataCards.fromJson(value);
+        case 'CreateTcgCreatorGameRequest':
+          return CreateTcgCreatorGameRequest.fromJson(value);
         case 'CreateTcgCreatorGameResponse':
           return CreateTcgCreatorGameResponse.fromJson(value);
         case 'CreateTcgCreatorGameResponseData':
           return CreateTcgCreatorGameResponseData.fromJson(value);
+        case 'CreateTcgCreatorGameStarterRequest':
+          return CreateTcgCreatorGameStarterRequest.fromJson(value);
+        case 'CreateTcgDeckRequest':
+          return CreateTcgDeckRequest.fromJson(value);
         case 'CreateTcgDeckResponse':
           return CreateTcgDeckResponse.fromJson(value);
         case 'CreateTcgDeckResponseData':
           return CreateTcgDeckResponseData.fromJson(value);
+        case 'CreateTcgMatchActRequest':
+          return CreateTcgMatchActRequest.fromJson(value);
+        case 'CreateTcgMatchActRequestAction':
+          return CreateTcgMatchActRequestAction.fromJson(value);
         case 'CreateTcgNftReconcileResponse':
           return CreateTcgNftReconcileResponse.fromJson(value);
         case 'CreateTcgNftReconcileResponseData':
@@ -1547,22 +3105,56 @@ class ApiClient {
           return CreateTcgQueueResponse.fromJson(value);
         case 'CreateTcgQueueResponseData':
           return CreateTcgQueueResponseData.fromJson(value);
+        case 'CreateTcgStarterRequest':
+          return CreateTcgStarterRequest.fromJson(value);
         case 'CreateTcgStarterResponse':
           return CreateTcgStarterResponse.fromJson(value);
-        case 'CreateTcgStarterResponseData':
-          return CreateTcgStarterResponseData.fromJson(value);
+        case 'CreateTcgTableRequest':
+          return CreateTcgTableRequest.fromJson(value);
+        case 'CreateTcgTournamentRequest':
+          return CreateTcgTournamentRequest.fromJson(value);
         case 'CreateTcgTournamentResponse':
           return CreateTcgTournamentResponse.fromJson(value);
         case 'CreateTcgTournamentResponseData':
           return CreateTcgTournamentResponseData.fromJson(value);
         case 'CreateTeamAcceptResponse':
           return CreateTeamAcceptResponse.fromJson(value);
+        case 'CreateTeamInvite2Request':
+          return CreateTeamInvite2Request.fromJson(value);
+        case 'CreateTeamInvite2Response':
+          return CreateTeamInvite2Response.fromJson(value);
+        case 'CreateTeamInviteRequest':
+          return CreateTeamInviteRequest.fromJson(value);
         case 'CreateTeamInviteResponse':
           return CreateTeamInviteResponse.fromJson(value);
+        case 'CreateTeamInviteResponseData':
+          return CreateTeamInviteResponseData.fromJson(value);
+        case 'CreateTeamInviteResponseDataStores':
+          return CreateTeamInviteResponseDataStores.fromJson(value);
         case 'CreateTeamLeaveResponse':
           return CreateTeamLeaveResponse.fromJson(value);
+        case 'CreateTeamMemberStoreRequest':
+          return CreateTeamMemberStoreRequest.fromJson(value);
+        case 'CreateTeamRevokeRequest':
+          return CreateTeamRevokeRequest.fromJson(value);
         case 'CreateTeamRevokeResponse':
           return CreateTeamRevokeResponse.fromJson(value);
+        case 'CreateTeamRoleRequest':
+          return CreateTeamRoleRequest.fromJson(value);
+        case 'CreateTeamRoleResponse':
+          return CreateTeamRoleResponse.fromJson(value);
+        case 'CreateTeamRoleResponseData':
+          return CreateTeamRoleResponseData.fromJson(value);
+        case 'CreateTeamRoleResponseDataFailed':
+          return CreateTeamRoleResponseDataFailed.fromJson(value);
+        case 'CreateTeamRoleResponseDataFollowing':
+          return CreateTeamRoleResponseDataFollowing.fromJson(value);
+        case 'CreateToolboxAssetRequest':
+          return CreateToolboxAssetRequest.fromJson(value);
+        case 'CreateToolboxAssetRequestPayload':
+          return CreateToolboxAssetRequestPayload.fromJson(value);
+        case 'CreateToolboxAssetUseRequest':
+          return CreateToolboxAssetUseRequest.fromJson(value);
         case 'CreateToolboxAssetUseResponse':
           return CreateToolboxAssetUseResponse.fromJson(value);
         case 'CreateToolboxAssetUseResponseData':
@@ -1573,34 +3165,66 @@ class ApiClient {
           return CreateToolboxAssetUseResponseDataInserted.fromJson(value);
         case 'CreateToolboxAssetUseResponseDataNodes':
           return CreateToolboxAssetUseResponseDataNodes.fromJson(value);
+        case 'CreateToolboxAssetVersionRequest':
+          return CreateToolboxAssetVersionRequest.fromJson(value);
         case 'CreateTradeBlockEvolutionClaimResponse':
           return CreateTradeBlockEvolutionClaimResponse.fromJson(value);
+        case 'CreateTradeBlockEvolutionRecipeRequest':
+          return CreateTradeBlockEvolutionRecipeRequest.fromJson(value);
+        case 'CreateTradeBlockEvolutionRecipeRequestInputA':
+          return CreateTradeBlockEvolutionRecipeRequestInputA.fromJson(value);
+        case 'CreateTradeBlockEvolutionRecipeRequestInputB':
+          return CreateTradeBlockEvolutionRecipeRequestInputB.fromJson(value);
         case 'CreateTradeBlockEvolutionRecipeResponse':
           return CreateTradeBlockEvolutionRecipeResponse.fromJson(value);
         case 'CreateTradeBlockEvolutionRecipeResponseRecipe':
           return CreateTradeBlockEvolutionRecipeResponseRecipe.fromJson(value);
+        case 'CreateTradeBlockOfferRespondRequest':
+          return CreateTradeBlockOfferRespondRequest.fromJson(value);
         case 'CreateTradeBlockOfferRespondResponse':
           return CreateTradeBlockOfferRespondResponse.fromJson(value);
+        case 'CreateTradeBlockPostOfferRequest':
+          return CreateTradeBlockPostOfferRequest.fromJson(value);
+        case 'CreateTradeBlockPostOfferRequestFromItems':
+          return CreateTradeBlockPostOfferRequestFromItems.fromJson(value);
+        case 'CreateTradeBlockSetRecipeRequest':
+          return CreateTradeBlockSetRecipeRequest.fromJson(value);
         case 'CreateTradeBlockSetRecipeResponse':
           return CreateTradeBlockSetRecipeResponse.fromJson(value);
         case 'CreateTradeBlockSetRecipeResponseRecipe':
           return CreateTradeBlockSetRecipeResponseRecipe.fromJson(value);
-        case 'CreateTradeBlockSetRecipeResponseRecipeMembers':
-          return CreateTradeBlockSetRecipeResponseRecipeMembers.fromJson(value);
+        case 'CreateVariationGroupGenerateMatrixRequest':
+          return CreateVariationGroupGenerateMatrixRequest.fromJson(value);
+        case 'CreateVariationGroupGenerateMatrixRequestAxes':
+          return CreateVariationGroupGenerateMatrixRequestAxes.fromJson(value);
+        case 'CreateVariationGroupGenerateMatrixRequestCells':
+          return CreateVariationGroupGenerateMatrixRequestCells.fromJson(value);
         case 'CreateVariationGroupGenerateMatrixResponse':
           return CreateVariationGroupGenerateMatrixResponse.fromJson(value);
         case 'CreateVariationGroupGenerateMatrixResponseData':
           return CreateVariationGroupGenerateMatrixResponseData.fromJson(value);
+        case 'CreateVariationGroupGenerateRequest':
+          return CreateVariationGroupGenerateRequest.fromJson(value);
+        case 'CreateVariationGroupGenerateRequestOptions':
+          return CreateVariationGroupGenerateRequestOptions.fromJson(value);
         case 'CreateVariationGroupGenerateResponse':
           return CreateVariationGroupGenerateResponse.fromJson(value);
         case 'CreateVariationGroupGenerateResponseData':
           return CreateVariationGroupGenerateResponseData.fromJson(value);
+        case 'CreateVariationGroupPublishRequest':
+          return CreateVariationGroupPublishRequest.fromJson(value);
         case 'CreateVariationGroupPublishResponse':
           return CreateVariationGroupPublishResponse.fromJson(value);
         case 'CreateVariationGroupPublishResponseData':
           return CreateVariationGroupPublishResponseData.fromJson(value);
         case 'CreateVariationGroupPublishResponseDataOutcomes':
           return CreateVariationGroupPublishResponseDataOutcomes.fromJson(value);
+        case 'CreateVariationGroupRequest':
+          return CreateVariationGroupRequest.fromJson(value);
+        case 'CreateVariationGroupRequestMembers':
+          return CreateVariationGroupRequestMembers.fromJson(value);
+        case 'CreateVariationGroupRequestRule':
+          return CreateVariationGroupRequestRule.fromJson(value);
         case 'CreateVariationGroupResponse':
           return CreateVariationGroupResponse.fromJson(value);
         case 'CreateVariationGroupResponseData':
@@ -1641,6 +3265,12 @@ class ApiClient {
           return CreateVaultMarketAutoBuyResumeResponse.fromJson(value);
         case 'CreateVaultMarketBlockAllocateResponse':
           return CreateVaultMarketBlockAllocateResponse.fromJson(value);
+        case 'CreateVaultMarketBlockRequest':
+          return CreateVaultMarketBlockRequest.fromJson(value);
+        case 'CreateVaultMarketBlockRequestOrder':
+          return CreateVaultMarketBlockRequestOrder.fromJson(value);
+        case 'CreateVaultMarketBlockRequestPlan':
+          return CreateVaultMarketBlockRequestPlan.fromJson(value);
         case 'CreateVaultMarketCollectionWorthWatchResponse':
           return CreateVaultMarketCollectionWorthWatchResponse.fromJson(value);
         case 'CreateVaultMarketCreatorAttributionResponse':
@@ -1651,12 +3281,16 @@ class ApiClient {
           return CreateVaultMarketCreatorCohostInviteRespondResponse.fromJson(value);
         case 'CreateVaultMarketCreditRepayResponse':
           return CreateVaultMarketCreditRepayResponse.fromJson(value);
+        case 'CreateVaultMarketDcmLinkRequest':
+          return CreateVaultMarketDcmLinkRequest.fromJson(value);
         case 'CreateVaultMarketDcmLinkResponse':
           return CreateVaultMarketDcmLinkResponse.fromJson(value);
         case 'CreateVaultMarketDcmLinkResponseOneOfAccount':
           return CreateVaultMarketDcmLinkResponseOneOfAccount.fromJson(value);
         case 'CreateVaultMarketDcmLinkResponseOneOfPositions':
           return CreateVaultMarketDcmLinkResponseOneOfPositions.fromJson(value);
+        case 'CreateVaultMarketDcmUnlinkRequest':
+          return CreateVaultMarketDcmUnlinkRequest.fromJson(value);
         case 'CreateVaultMarketDcmUnlinkResponse':
           return CreateVaultMarketDcmUnlinkResponse.fromJson(value);
         case 'CreateVaultMarketDealerApplyResponse':
@@ -1667,6 +3301,8 @@ class ApiClient {
           return CreateVaultMarketDepositResponse.fromJson(value);
         case 'CreateVaultMarketDonationResponse':
           return CreateVaultMarketDonationResponse.fromJson(value);
+        case 'CreateVaultMarketEntityHaltRequest':
+          return CreateVaultMarketEntityHaltRequest.fromJson(value);
         case 'CreateVaultMarketEntityHaltResponse':
           return CreateVaultMarketEntityHaltResponse.fromJson(value);
         case 'CreateVaultMarketEntityHaltResponseView':
@@ -1675,14 +3311,36 @@ class ApiClient {
           return CreateVaultMarketEntityHaltResponseViewSubaccounts.fromJson(value);
         case 'CreateVaultMarketEntityKybResponse':
           return CreateVaultMarketEntityKybResponse.fromJson(value);
+        case 'CreateVaultMarketEntityMemberRequest':
+          return CreateVaultMarketEntityMemberRequest.fromJson(value);
+        case 'CreateVaultMarketEntityMemberRequestLimits':
+          return CreateVaultMarketEntityMemberRequestLimits.fromJson(value);
+        case 'CreateVaultMarketEntityRequest':
+          return CreateVaultMarketEntityRequest.fromJson(value);
         case 'CreateVaultMarketEntityResponse':
           return CreateVaultMarketEntityResponse.fromJson(value);
+        case 'CreateVaultMarketEntitySubaccountRequest':
+          return CreateVaultMarketEntitySubaccountRequest.fromJson(value);
         case 'CreateVaultMarketFollowCopyWatchAlertReadResponse':
           return CreateVaultMarketFollowCopyWatchAlertReadResponse.fromJson(value);
         case 'CreateVaultMarketGiftResponse':
           return CreateVaultMarketGiftResponse.fromJson(value);
+        case 'CreateVaultMarketGradeToVaultBookRequest':
+          return CreateVaultMarketGradeToVaultBookRequest.fromJson(value);
+        case 'CreateVaultMarketGradeToVaultListRequest':
+          return CreateVaultMarketGradeToVaultListRequest.fromJson(value);
+        case 'CreateVaultMarketGradeToVaultRequest':
+          return CreateVaultMarketGradeToVaultRequest.fromJson(value);
+        case 'CreateVaultMarketGradingOrderPayConfirmRequest':
+          return CreateVaultMarketGradingOrderPayConfirmRequest.fromJson(value);
+        case 'CreateVaultMarketGradingOrderPayRequest':
+          return CreateVaultMarketGradingOrderPayRequest.fromJson(value);
         case 'CreateVaultMarketGradingOrderPayResponse':
           return CreateVaultMarketGradingOrderPayResponse.fromJson(value);
+        case 'CreateVaultMarketGradingOrderRequest':
+          return CreateVaultMarketGradingOrderRequest.fromJson(value);
+        case 'CreateVaultMarketGradingOrderRequestCards':
+          return CreateVaultMarketGradingOrderRequestCards.fromJson(value);
         case 'CreateVaultMarketGradingOrderResponse':
           return CreateVaultMarketGradingOrderResponse.fromJson(value);
         case 'CreateVaultMarketGradingResponse':
@@ -1753,6 +3411,10 @@ class ApiClient {
           return CreateVaultMarketMmMassCancelResponse.fromJson(value);
         case 'CreateVaultMarketOpeningWaitlistResponse':
           return CreateVaultMarketOpeningWaitlistResponse.fromJson(value);
+        case 'CreateVaultMarketOptionComboRequest':
+          return CreateVaultMarketOptionComboRequest.fromJson(value);
+        case 'CreateVaultMarketOptionComboRequestLegs':
+          return CreateVaultMarketOptionComboRequestLegs.fromJson(value);
         case 'CreateVaultMarketOptionComboResponse':
           return CreateVaultMarketOptionComboResponse.fromJson(value);
         case 'CreateVaultMarketOptionComboRfqAcceptResponse':
@@ -1761,6 +3423,8 @@ class ApiClient {
           return CreateVaultMarketOptionComboRfqResponse.fromJson(value);
         case 'CreateVaultMarketOptionCoveredCallReleaseResponse':
           return CreateVaultMarketOptionCoveredCallReleaseResponse.fromJson(value);
+        case 'CreateVaultMarketOptionCoveredCallRequest':
+          return CreateVaultMarketOptionCoveredCallRequest.fromJson(value);
         case 'CreateVaultMarketOptionCoveredCallResponse':
           return CreateVaultMarketOptionCoveredCallResponse.fromJson(value);
         case 'CreateVaultMarketOptionCoveredCallResponseOneOf1Fills':
@@ -1773,6 +3437,8 @@ class ApiClient {
           return CreateVaultMarketOptionMmQuoteResponse.fromJson(value);
         case 'CreateVaultMarketOptionOrderCancelResponse':
           return CreateVaultMarketOptionOrderCancelResponse.fromJson(value);
+        case 'CreateVaultMarketOptionOrderRequest':
+          return CreateVaultMarketOptionOrderRequest.fromJson(value);
         case 'CreateVaultMarketOptionOrderResponse':
           return CreateVaultMarketOptionOrderResponse.fromJson(value);
         case 'CreateVaultMarketOptionPracticeComboResponse':
@@ -1781,6 +3447,8 @@ class ApiClient {
           return CreateVaultMarketOptionPracticeOrderResponse.fromJson(value);
         case 'CreateVaultMarketOptionPracticeOrderResponseQuote':
           return CreateVaultMarketOptionPracticeOrderResponseQuote.fromJson(value);
+        case 'CreateVaultMarketOptionQuoteRequest':
+          return CreateVaultMarketOptionQuoteRequest.fromJson(value);
         case 'CreateVaultMarketOptionQuoteResponse':
           return CreateVaultMarketOptionQuoteResponse.fromJson(value);
         case 'CreateVaultMarketOptionQuoteResponseOneOf1Greeks':
@@ -1795,6 +3463,8 @@ class ApiClient {
           return CreateVaultMarketOptionRfqAcceptResponse.fromJson(value);
         case 'CreateVaultMarketOptionRfqRespondResponse':
           return CreateVaultMarketOptionRfqRespondResponse.fromJson(value);
+        case 'CreateVaultMarketOptionRollRequest':
+          return CreateVaultMarketOptionRollRequest.fromJson(value);
         case 'CreateVaultMarketOptionRollResponse':
           return CreateVaultMarketOptionRollResponse.fromJson(value);
         case 'CreateVaultMarketOptionStrategyPreviewResponse':
@@ -1811,6 +3481,16 @@ class ApiClient {
           return CreateVaultMarketOptionStrategyPreviewResponsePayoff.fromJson(value);
         case 'CreateVaultMarketOptionStrategyPreviewResponseUnderlying':
           return CreateVaultMarketOptionStrategyPreviewResponseUnderlying.fromJson(value);
+        case 'CreateVaultMarketP2pLoanRefiAuctionRequest':
+          return CreateVaultMarketP2pLoanRefiAuctionRequest.fromJson(value);
+        case 'CreateVaultMarketP2pLoanRefinanceRequest':
+          return CreateVaultMarketP2pLoanRefinanceRequest.fromJson(value);
+        case 'CreateVaultMarketP2pLoanRepayRequest':
+          return CreateVaultMarketP2pLoanRepayRequest.fromJson(value);
+        case 'CreateVaultMarketP2pOfferRequest':
+          return CreateVaultMarketP2pOfferRequest.fromJson(value);
+        case 'CreateVaultMarketP2pOfferTakeRequest':
+          return CreateVaultMarketP2pOfferTakeRequest.fromJson(value);
         case 'CreateVaultMarketPaperMissionMarkCheckResponse':
           return CreateVaultMarketPaperMissionMarkCheckResponse.fromJson(value);
         case 'CreateVaultMarketPaperMissionMarkCheckResponseMission':
@@ -1851,6 +3531,8 @@ class ApiClient {
           return CreateVaultMarketPortfolioMarginEnrollResponseOneOfCurrent.fromJson(value);
         case 'CreateVaultMarketPortfolioMarginEnrollResponseOneOfEligibility':
           return CreateVaultMarketPortfolioMarginEnrollResponseOneOfEligibility.fromJson(value);
+        case 'CreateVaultMarketPortfolioMarginLeaveRequest':
+          return CreateVaultMarketPortfolioMarginLeaveRequest.fromJson(value);
         case 'CreateVaultMarketPortfolioMarginLeaveResponse':
           return CreateVaultMarketPortfolioMarginLeaveResponse.fromJson(value);
         case 'CreateVaultMarketPortfolioMarginWhatIfResponse':
@@ -1925,8 +3607,12 @@ class ApiClient {
           return CreateVaultMarketProBracketResponse.fromJson(value);
         case 'CreateVaultMarketProOcoResponse':
           return CreateVaultMarketProOcoResponse.fromJson(value);
+        case 'CreateVaultMarketProOrderCancelAllRequest':
+          return CreateVaultMarketProOrderCancelAllRequest.fromJson(value);
         case 'CreateVaultMarketProOrderCancelAllResponse':
           return CreateVaultMarketProOrderCancelAllResponse.fromJson(value);
+        case 'CreateVaultMarketProOrderRequest':
+          return CreateVaultMarketProOrderRequest.fromJson(value);
         case 'CreateVaultMarketProOrderResponse':
           return CreateVaultMarketProOrderResponse.fromJson(value);
         case 'CreateVaultMarketProQuoteResponse':
@@ -1941,34 +3627,80 @@ class ApiClient {
           return CreateVaultMarketRfqRespondResponse.fromJson(value);
         case 'CreateVaultMarketRfqResponse':
           return CreateVaultMarketRfqResponse.fromJson(value);
+        case 'CreateVaultMarketShareAutoInvestRequest':
+          return CreateVaultMarketShareAutoInvestRequest.fromJson(value);
         case 'CreateVaultMarketShareAutoInvestRunResponse':
           return CreateVaultMarketShareAutoInvestRunResponse.fromJson(value);
+        case 'CreateVaultMarketShareAutoInvestUpdateRequest':
+          return CreateVaultMarketShareAutoInvestUpdateRequest.fromJson(value);
+        case 'CreateVaultMarketShareBasketBuyRequest':
+          return CreateVaultMarketShareBasketBuyRequest.fromJson(value);
         case 'CreateVaultMarketShareBasketBuyResponse':
           return CreateVaultMarketShareBasketBuyResponse.fromJson(value);
         case 'CreateVaultMarketShareBuyoutFundResponse':
           return CreateVaultMarketShareBuyoutFundResponse.fromJson(value);
+        case 'CreateVaultMarketShareBuyoutVoteRequest':
+          return CreateVaultMarketShareBuyoutVoteRequest.fromJson(value);
+        case 'CreateVaultMarketShareInvestorRequest':
+          return CreateVaultMarketShareInvestorRequest.fromJson(value);
         case 'CreateVaultMarketSharePaperSeryOrderResponse':
           return CreateVaultMarketSharePaperSeryOrderResponse.fromJson(value);
+        case 'CreateVaultMarketSharePaperSerySubscribeRequest':
+          return CreateVaultMarketSharePaperSerySubscribeRequest.fromJson(value);
         case 'CreateVaultMarketShareRoomHideResponse':
           return CreateVaultMarketShareRoomHideResponse.fromJson(value);
+        case 'CreateVaultMarketShareSeryBuyoutRequest':
+          return CreateVaultMarketShareSeryBuyoutRequest.fromJson(value);
+        case 'CreateVaultMarketShareSeryGiftRequest':
+          return CreateVaultMarketShareSeryGiftRequest.fromJson(value);
+        case 'CreateVaultMarketShareSeryOrderRequest':
+          return CreateVaultMarketShareSeryOrderRequest.fromJson(value);
+        case 'CreateVaultMarketShareSeryRecombineRequest':
+          return CreateVaultMarketShareSeryRecombineRequest.fromJson(value);
+        case 'CreateVaultMarketShareSeryRecombineRequestWithdraw':
+          return CreateVaultMarketShareSeryRecombineRequestWithdraw.fromJson(value);
         case 'CreateVaultMarketShareSeryRecombineResponse':
           return CreateVaultMarketShareSeryRecombineResponse.fromJson(value);
         case 'CreateVaultMarketShareSeryRecombineResponseWithdrawal':
           return CreateVaultMarketShareSeryRecombineResponseWithdrawal.fromJson(value);
+        case 'CreateVaultMarketShareSeryRequest':
+          return CreateVaultMarketShareSeryRequest.fromJson(value);
         case 'CreateVaultMarketShareSeryRoomResponse':
           return CreateVaultMarketShareSeryRoomResponse.fromJson(value);
+        case 'CreateVaultMarketShareSerySubscribeRequest':
+          return CreateVaultMarketShareSerySubscribeRequest.fromJson(value);
+        case 'CreateVaultMarketShareSeryUnwatchRequest':
+          return CreateVaultMarketShareSeryUnwatchRequest.fromJson(value);
+        case 'CreateVaultMarketShareSeryUpdateRequest':
+          return CreateVaultMarketShareSeryUpdateRequest.fromJson(value);
+        case 'CreateVaultMarketShareSeryWatchRequest':
+          return CreateVaultMarketShareSeryWatchRequest.fromJson(value);
         case 'CreateVaultMarketShareSeryWatchResponse':
           return CreateVaultMarketShareSeryWatchResponse.fromJson(value);
+        case 'CreateVaultMarketShareViewingBookRequest':
+          return CreateVaultMarketShareViewingBookRequest.fromJson(value);
         case 'CreateVaultMarketShareViewingBookResponse':
           return CreateVaultMarketShareViewingBookResponse.fromJson(value);
         case 'CreateVaultMarketShareViewingBookingCancelResponse':
           return CreateVaultMarketShareViewingBookingCancelResponse.fromJson(value);
+        case 'CreateVaultMarketSupplyBatchLabelRequest':
+          return CreateVaultMarketSupplyBatchLabelRequest.fromJson(value);
+        case 'CreateVaultMarketSupplyBatchLabelRequestParcel':
+          return CreateVaultMarketSupplyBatchLabelRequestParcel.fromJson(value);
+        case 'CreateVaultMarketSupplySendInRequest':
+          return CreateVaultMarketSupplySendInRequest.fromJson(value);
+        case 'CreateVaultMarketSupplySendInRequestItems':
+          return CreateVaultMarketSupplySendInRequestItems.fromJson(value);
         case 'CreateVaultMarketSupplySendInResponse':
           return CreateVaultMarketSupplySendInResponse.fromJson(value);
         case 'CreateVaultMarketSupplySendInResponseOneOf1Created':
           return CreateVaultMarketSupplySendInResponseOneOf1Created.fromJson(value);
         case 'CreateVaultMarketSupplySendInResponseOneOfPartner':
           return CreateVaultMarketSupplySendInResponseOneOfPartner.fromJson(value);
+        case 'CreateVaultMarketSupplySendRequest':
+          return CreateVaultMarketSupplySendRequest.fromJson(value);
+        case 'CreateVaultMarketSupplySendRequestItems':
+          return CreateVaultMarketSupplySendRequestItems.fromJson(value);
         case 'CreateVaultMarketSupplySendResponse':
           return CreateVaultMarketSupplySendResponse.fromJson(value);
         case 'CreateVaultMarketTodClaimObjectResponse':
@@ -1977,6 +3709,8 @@ class ApiClient {
           return CreateVaultMarketTodMyClaimDocumentResponse.fromJson(value);
         case 'CreateVaultMarketTodMyClaimResponse':
           return CreateVaultMarketTodMyClaimResponse.fromJson(value);
+        case 'CreateVaultMarketValuationStatementRequest':
+          return CreateVaultMarketValuationStatementRequest.fromJson(value);
         case 'CreateVaultMarketValuationStatementResponse':
           return CreateVaultMarketValuationStatementResponse.fromJson(value);
         case 'CreateVaultMarketValuationStatementResponseAccount':
@@ -1997,42 +3731,70 @@ class ApiClient {
           return CreateVaultMarketValuationStatementResponseUnitsLastTrade.fromJson(value);
         case 'CreateVaultMarketWatchlistResponse':
           return CreateVaultMarketWatchlistResponse.fromJson(value);
+        case 'CreateVaultMarketWidgetTokenRequest':
+          return CreateVaultMarketWidgetTokenRequest.fromJson(value);
         case 'CreateVaultMarketWidgetTokenResponse':
           return CreateVaultMarketWidgetTokenResponse.fromJson(value);
+        case 'CreateVaultReceiptTokenConfirmRequest':
+          return CreateVaultReceiptTokenConfirmRequest.fromJson(value);
         case 'CreateVaultReceiptTokenConfirmResponse':
           return CreateVaultReceiptTokenConfirmResponse.fromJson(value);
         case 'CreateVaultReceiptTokenConfirmResponseToken':
           return CreateVaultReceiptTokenConfirmResponseToken.fromJson(value);
+        case 'CreateVaultReceiptTokenExportRequest':
+          return CreateVaultReceiptTokenExportRequest.fromJson(value);
         case 'CreateVaultReceiptTokenExportResponse':
           return CreateVaultReceiptTokenExportResponse.fromJson(value);
         case 'CreateVaultReceiptTokenRedeemConfirmResponse':
           return CreateVaultReceiptTokenRedeemConfirmResponse.fromJson(value);
+        case 'CreateVaultReceiptTokenRedeemRequest':
+          return CreateVaultReceiptTokenRedeemRequest.fromJson(value);
         case 'CreateVaultReceiptTokenRedeemResponse':
           return CreateVaultReceiptTokenRedeemResponse.fromJson(value);
         case 'CreateVaultReceiptTokenWalletAllowResponse':
           return CreateVaultReceiptTokenWalletAllowResponse.fromJson(value);
+        case 'CreateVideoRequestAnswerRequest':
+          return CreateVideoRequestAnswerRequest.fromJson(value);
         case 'CreateVideoRequestAnswerResponse':
           return CreateVideoRequestAnswerResponse.fromJson(value);
         case 'CreateVideoRequestAnswerResponseData':
           return CreateVideoRequestAnswerResponseData.fromJson(value);
+        case 'CreateVideoRequestDeclineRequest':
+          return CreateVideoRequestDeclineRequest.fromJson(value);
         case 'CreateVideoRequestUploadUrlResponse':
           return CreateVideoRequestUploadUrlResponse.fromJson(value);
         case 'CreateVideoRequestUploadUrlResponseData':
           return CreateVideoRequestUploadUrlResponseData.fromJson(value);
+        case 'CreateVideoStudioFinalizeRequest':
+          return CreateVideoStudioFinalizeRequest.fromJson(value);
         case 'CreateVideoStudioFinalizeResponse':
           return CreateVideoStudioFinalizeResponse.fromJson(value);
         case 'CreateVideoStudioUploadUrlResponse':
           return CreateVideoStudioUploadUrlResponse.fromJson(value);
+        case 'CreateWeb3AlertRequest':
+          return CreateWeb3AlertRequest.fromJson(value);
+        case 'CreateWeb3AuctionRequest':
+          return CreateWeb3AuctionRequest.fromJson(value);
         case 'CreateWeb3AuctionResponse':
           return CreateWeb3AuctionResponse.fromJson(value);
+        case 'CreateWeb3CreatorClaimRequest':
+          return CreateWeb3CreatorClaimRequest.fromJson(value);
         case 'CreateWeb3CreatorClaimResponse':
           return CreateWeb3CreatorClaimResponse.fromJson(value);
         case 'CreateWeb3CrosslistItem':
           return CreateWeb3CrosslistItem.fromJson(value);
+        case 'CreateWeb3CrosslistRequest':
+          return CreateWeb3CrosslistRequest.fromJson(value);
+        case 'CreateWeb3CrosslistRequestOrders':
+          return CreateWeb3CrosslistRequestOrders.fromJson(value);
+        case 'CreateWeb3CrosslistRequestOrdersComponents':
+          return CreateWeb3CrosslistRequestOrdersComponents.fromJson(value);
         case 'CreateWeb3CrosslistResponse':
           return CreateWeb3CrosslistResponse.fromJson(value);
         case 'CreateWeb3DropRemindResponse':
           return CreateWeb3DropRemindResponse.fromJson(value);
+        case 'CreateWeb3FavoriteRequest':
+          return CreateWeb3FavoriteRequest.fromJson(value);
         case 'CreateWeb3FavoriteResponse':
           return CreateWeb3FavoriteResponse.fromJson(value);
         case 'CreateWeb3LaunchAirdropResponse':
@@ -2045,8 +3807,14 @@ class ApiClient {
           return CreateWeb3LaunchArtResponse.fromJson(value);
         case 'CreateWeb3LaunchFollowCreatorResponse':
           return CreateWeb3LaunchFollowCreatorResponse.fromJson(value);
+        case 'CreateWeb3LaunchRequest':
+          return CreateWeb3LaunchRequest.fromJson(value);
+        case 'CreateWeb3LaunchRequestHolderPerksItem':
+          return CreateWeb3LaunchRequestHolderPerksItem.fromJson(value);
         case 'CreateWeb3LaunchRevealResponse':
           return CreateWeb3LaunchRevealResponse.fromJson(value);
+        case 'CreateWeb3OrderFulfillmentBatchRequest':
+          return CreateWeb3OrderFulfillmentBatchRequest.fromJson(value);
         case 'CreateWeb3OrderFulfillmentBatchResponse':
           return CreateWeb3OrderFulfillmentBatchResponse.fromJson(value);
         case 'CreateWeb3OrderFulfillmentBatchResponseFulfillments':
@@ -2055,6 +3823,16 @@ class ApiClient {
           return CreateWeb3OrderFulfillmentBatchResponseFulfillmentsComponents.fromJson(value);
         case 'CreateWeb3OrderFulfillmentBatchResponseSkipped':
           return CreateWeb3OrderFulfillmentBatchResponseSkipped.fromJson(value);
+        case 'CreateWeb3OrderRequest':
+          return CreateWeb3OrderRequest.fromJson(value);
+        case 'CreateWeb3OrderRequestComponents':
+          return CreateWeb3OrderRequestComponents.fromJson(value);
+        case 'CreateWeb3OrderRequestComponentsConsideration':
+          return CreateWeb3OrderRequestComponentsConsideration.fromJson(value);
+        case 'CreateWeb3OrderRequestComponentsOffer':
+          return CreateWeb3OrderRequestComponentsOffer.fromJson(value);
+        case 'CreateWeb3OrderRequestCriteria':
+          return CreateWeb3OrderRequestCriteria.fromJson(value);
         case 'CreateWeb3OrderResponse':
           return CreateWeb3OrderResponse.fromJson(value);
         case 'CreateWeb3OrderResponseOrder':
@@ -2063,8 +3841,16 @@ class ApiClient {
           return CreateWeb3OrderResponseOrderBundle.fromJson(value);
         case 'CreateWeb3OrderResponseOrderCriteria':
           return CreateWeb3OrderResponseOrderCriteria.fromJson(value);
+        case 'CreateWeb3PhygitalRedeemRequest':
+          return CreateWeb3PhygitalRedeemRequest.fromJson(value);
+        case 'CreateWeb3PhygitalRedeemRequestShipTo':
+          return CreateWeb3PhygitalRedeemRequestShipTo.fromJson(value);
         case 'CreateWeb3PhygitalRedeemResponse':
           return CreateWeb3PhygitalRedeemResponse.fromJson(value);
+        case 'CreateWeb3PhygitalRedemptionShipRequest':
+          return CreateWeb3PhygitalRedemptionShipRequest.fromJson(value);
+        case 'CreateWeb3PhygitalRequest':
+          return CreateWeb3PhygitalRequest.fromJson(value);
         case 'CreateWeb3PhygitalResponse':
           return CreateWeb3PhygitalResponse.fromJson(value);
         case 'CreateWeb3PhygitalResponsePhygital':
@@ -2073,6 +3859,8 @@ class ApiClient {
           return CreateWeb3PhygitalResponsePhygitalItem.fromJson(value);
         case 'CreateWeb3PhygitalResponsePhygitalRedemption':
           return CreateWeb3PhygitalResponsePhygitalRedemption.fromJson(value);
+        case 'CreateWeb3RaribleDraftRequest':
+          return CreateWeb3RaribleDraftRequest.fromJson(value);
         case 'CreateWeb3RaribleDraftResponse':
           return CreateWeb3RaribleDraftResponse.fromJson(value);
         case 'CreateWeb3RaribleDraftResponseApproval':
@@ -2089,14 +3877,34 @@ class ApiClient {
           return CreateWeb3RaribleDraftResponseTypedDataMessageMakeAsset.fromJson(value);
         case 'CreateWeb3RaribleDraftResponseTypedDataTypes':
           return CreateWeb3RaribleDraftResponseTypedDataTypes.fromJson(value);
+        case 'CreateWeb3RaribleListingRequest':
+          return CreateWeb3RaribleListingRequest.fromJson(value);
+        case 'CreateWeb3SolanaListTxRequest':
+          return CreateWeb3SolanaListTxRequest.fromJson(value);
         case 'CreateWeb3SolanaListTxResponse':
           return CreateWeb3SolanaListTxResponse.fromJson(value);
+        case 'CreateWeb3SolanaListingRequest':
+          return CreateWeb3SolanaListingRequest.fromJson(value);
+        case 'CreateWeb3SolanaOfferAcceptTxRequest':
+          return CreateWeb3SolanaOfferAcceptTxRequest.fromJson(value);
+        case 'CreateWeb3SolanaOfferCancelTxRequest':
+          return CreateWeb3SolanaOfferCancelTxRequest.fromJson(value);
+        case 'CreateWeb3SolanaOfferConfirmRequest':
+          return CreateWeb3SolanaOfferConfirmRequest.fromJson(value);
         case 'CreateWeb3SolanaOfferConfirmResponse':
           return CreateWeb3SolanaOfferConfirmResponse.fromJson(value);
+        case 'CreateWeb3SolanaOfferRequest':
+          return CreateWeb3SolanaOfferRequest.fromJson(value);
+        case 'CreateWeb3SolanaOfferTxRequest':
+          return CreateWeb3SolanaOfferTxRequest.fromJson(value);
         case 'CreateWeb3SolanaOfferTxResponse':
           return CreateWeb3SolanaOfferTxResponse.fromJson(value);
+        case 'CreateWeb3SolanaOrderBuyTxRequest':
+          return CreateWeb3SolanaOrderBuyTxRequest.fromJson(value);
         case 'CreateWeb3SolanaOrderBuyTxResponse':
           return CreateWeb3SolanaOrderBuyTxResponse.fromJson(value);
+        case 'CreateWeb3SolanaOrderConfirmRequest':
+          return CreateWeb3SolanaOrderConfirmRequest.fromJson(value);
         case 'CreateWeb3SolanaTensorBidConfirmResponse':
           return CreateWeb3SolanaTensorBidConfirmResponse.fromJson(value);
         case 'CreateWeb3SolanaTensorBidPlaceTxResponse':
@@ -2111,6 +3919,10 @@ class ApiClient {
           return CreateWeb3StakingUnstakeResponse.fromJson(value);
         case 'CreateWeb3StakingUnstakeResponseData':
           return CreateWeb3StakingUnstakeResponseData.fromJson(value);
+        case 'CreateWeb3StoreWalletImportRequest':
+          return CreateWeb3StoreWalletImportRequest.fromJson(value);
+        case 'CreateWeb3StoreWalletRequest':
+          return CreateWeb3StoreWalletRequest.fromJson(value);
         case 'CreateWeb3StoreWalletResponse':
           return CreateWeb3StoreWalletResponse.fromJson(value);
         case 'CreateWeb3StoreWalletSyncResponse':
@@ -2119,10 +3931,16 @@ class ApiClient {
           return CreateWeb3StoreWalletSyncResponseData.fromJson(value);
         case 'CreateWeb3StoreWalletSyncResponseDataChains':
           return CreateWeb3StoreWalletSyncResponseDataChains.fromJson(value);
+        case 'CreateWeb3StoreWalletVerifyRequest':
+          return CreateWeb3StoreWalletVerifyRequest.fromJson(value);
         case 'CreateWeb3TokenRefreshResponse':
           return CreateWeb3TokenRefreshResponse.fromJson(value);
+        case 'CreateWeb3TransactionRequest':
+          return CreateWeb3TransactionRequest.fromJson(value);
         case 'CreateWeb3TransactionResponse':
           return CreateWeb3TransactionResponse.fromJson(value);
+        case 'CreateWeb3WalletChallengeRequest':
+          return CreateWeb3WalletChallengeRequest.fromJson(value);
         case 'CreateWeb3WalletChallengeResponse':
           return CreateWeb3WalletChallengeResponse.fromJson(value);
         case 'CreateWeb3WalletImportResponse':
@@ -2131,24 +3949,46 @@ class ApiClient {
           return CreateWeb3WalletImportResponseData.fromJson(value);
         case 'CreateWeb3WalletSyncResponse':
           return CreateWeb3WalletSyncResponse.fromJson(value);
+        case 'CreateWeb3WalletVerifyRequest':
+          return CreateWeb3WalletVerifyRequest.fromJson(value);
         case 'CreateWeb3WalletVerifyResponse':
           return CreateWeb3WalletVerifyResponse.fromJson(value);
         case 'CreateWebhookDeliveryRedeliverResponse':
           return CreateWebhookDeliveryRedeliverResponse.fromJson(value);
+        case 'CreateWebhookRequest':
+          return CreateWebhookRequest.fromJson(value);
         case 'CreateWebhookResponse':
           return CreateWebhookResponse.fromJson(value);
+        case 'CreateWebhookRotateSecretResponse':
+          return CreateWebhookRotateSecretResponse.fromJson(value);
+        case 'CreateWebhookTestRequest':
+          return CreateWebhookTestRequest.fromJson(value);
         case 'CreateWebhookTestResponse':
           return CreateWebhookTestResponse.fromJson(value);
+        case 'CreateWholesaleBuyerInviteRequest':
+          return CreateWholesaleBuyerInviteRequest.fromJson(value);
         case 'CreateWholesaleBuyerInviteResponse':
           return CreateWholesaleBuyerInviteResponse.fromJson(value);
         case 'CreateWholesaleBuyerInviteResponseData':
           return CreateWholesaleBuyerInviteResponseData.fromJson(value);
+        case 'CreateWholesaleBuyerRemoveRequest':
+          return CreateWholesaleBuyerRemoveRequest.fromJson(value);
         case 'CreateWholesaleBuyerRemoveResponse':
           return CreateWholesaleBuyerRemoveResponse.fromJson(value);
+        case 'CreateWholesaleCatalogAccessResendResponse':
+          return CreateWholesaleCatalogAccessResendResponse.fromJson(value);
+        case 'CreateWholesaleCatalogAccessResendResponseData':
+          return CreateWholesaleCatalogAccessResendResponseData.fromJson(value);
+        case 'CreateWholesaleCatalogItemRequest':
+          return CreateWholesaleCatalogItemRequest.fromJson(value);
+        case 'CreateWholesaleCatalogItemRequestItems':
+          return CreateWholesaleCatalogItemRequestItems.fromJson(value);
         case 'CreateWholesaleCatalogItemResponse':
           return CreateWholesaleCatalogItemResponse.fromJson(value);
         case 'CreateWholesaleCatalogItemResponseData':
           return CreateWholesaleCatalogItemResponseData.fromJson(value);
+        case 'CreateWholesaleCatalogRequest':
+          return CreateWholesaleCatalogRequest.fromJson(value);
         case 'CreateWholesaleCatalogResponse':
           return CreateWholesaleCatalogResponse.fromJson(value);
         case 'CreateWholesaleCatalogResponseData':
@@ -2157,10 +3997,14 @@ class ApiClient {
           return CreateWholesaleDropReleaseResponse.fromJson(value);
         case 'CreateWholesaleDropReleaseResponseData':
           return CreateWholesaleDropReleaseResponseData.fromJson(value);
+        case 'CreateWholesaleDropRequest':
+          return CreateWholesaleDropRequest.fromJson(value);
         case 'CreateWholesaleDropResponse':
           return CreateWholesaleDropResponse.fromJson(value);
         case 'CreateWholesaleDropResponseData':
           return CreateWholesaleDropResponseData.fromJson(value);
+        case 'CreateWholesaleFreightRequestAnswerRequest':
+          return CreateWholesaleFreightRequestAnswerRequest.fromJson(value);
         case 'CreateWholesaleFreightRequestAnswerResponse':
           return CreateWholesaleFreightRequestAnswerResponse.fromJson(value);
         case 'CreateWholesaleFreightRequestAnswerResponseData':
@@ -2171,10 +4015,14 @@ class ApiClient {
           return CreateWholesaleGroupMemberResponse.fromJson(value);
         case 'CreateWholesaleGroupMemberResponseData':
           return CreateWholesaleGroupMemberResponseData.fromJson(value);
+        case 'CreateWholesaleGroupRequest':
+          return CreateWholesaleGroupRequest.fromJson(value);
         case 'CreateWholesaleGroupResponse':
           return CreateWholesaleGroupResponse.fromJson(value);
         case 'CreateWholesaleGroupResponseData':
           return CreateWholesaleGroupResponseData.fromJson(value);
+        case 'CreateWholesaleInvoiceCreditNoteRequest':
+          return CreateWholesaleInvoiceCreditNoteRequest.fromJson(value);
         case 'CreateWholesaleInvoiceCreditNoteResponse':
           return CreateWholesaleInvoiceCreditNoteResponse.fromJson(value);
         case 'CreateWholesaleInvoiceCreditNoteResponseData':
@@ -2183,18 +4031,32 @@ class ApiClient {
           return CreateWholesaleInvoiceCreditNoteResponseDataCreditNote.fromJson(value);
         case 'CreateWholesaleInvoiceCreditNoteResponseDataInvoice':
           return CreateWholesaleInvoiceCreditNoteResponseDataInvoice.fromJson(value);
+        case 'CreateWholesaleInvoiceMarkPaidRequest':
+          return CreateWholesaleInvoiceMarkPaidRequest.fromJson(value);
         case 'CreateWholesaleInvoiceSendResponse':
           return CreateWholesaleInvoiceSendResponse.fromJson(value);
         case 'CreateWholesaleInvoiceSendResponseData':
           return CreateWholesaleInvoiceSendResponseData.fromJson(value);
+        case 'CreateWholesaleProfileShipsFromValidateRequest':
+          return CreateWholesaleProfileShipsFromValidateRequest.fromJson(value);
         case 'CreateWholesaleProfileShipsFromValidateResponse':
           return CreateWholesaleProfileShipsFromValidateResponse.fromJson(value);
         case 'CreateWholesaleProfileShipsFromValidateResponseData':
           return CreateWholesaleProfileShipsFromValidateResponseData.fromJson(value);
+        case 'CreateWholesaleQuoteAnswerRequest':
+          return CreateWholesaleQuoteAnswerRequest.fromJson(value);
+        case 'CreateWholesaleQuoteAnswerRequestItems':
+          return CreateWholesaleQuoteAnswerRequestItems.fromJson(value);
+        case 'CreateWholesaleRequestDecideRequest':
+          return CreateWholesaleRequestDecideRequest.fromJson(value);
         case 'CreateWholesaleRequestDecideResponse':
           return CreateWholesaleRequestDecideResponse.fromJson(value);
         case 'CreateWholesaleRequestDecideResponseData':
           return CreateWholesaleRequestDecideResponseData.fromJson(value);
+        case 'CreateWholesaleTierBulkRequest':
+          return CreateWholesaleTierBulkRequest.fromJson(value);
+        case 'CreateWholesaleTierBulkRequestBreaks':
+          return CreateWholesaleTierBulkRequestBreaks.fromJson(value);
         case 'CreateWholesaleTierBulkResponse':
           return CreateWholesaleTierBulkResponse.fromJson(value);
         case 'CreateWholesaleTierBulkResponseData':
@@ -2205,12 +4067,30 @@ class ApiClient {
           return CreateWorkflowApprovalDecideRequest.fromJson(value);
         case 'CreateWorkflowApprovalDecideResponse':
           return CreateWorkflowApprovalDecideResponse.fromJson(value);
+        case 'CreateWorkflowChainRequest':
+          return CreateWorkflowChainRequest.fromJson(value);
+        case 'CreateWorkflowChainRequestSteps':
+          return CreateWorkflowChainRequestSteps.fromJson(value);
         case 'CreateWorkflowChainRunNowResponse':
           return CreateWorkflowChainRunNowResponse.fromJson(value);
         case 'CreateWorkflowChainToggleResponse':
           return CreateWorkflowChainToggleResponse.fromJson(value);
         case 'CreateWorkflowChainToggleResponseChain':
           return CreateWorkflowChainToggleResponseChain.fromJson(value);
+        case 'CreateWorkflowDraftFromPromptRequest':
+          return CreateWorkflowDraftFromPromptRequest.fromJson(value);
+        case 'CreateWorkflowDraftFromPromptResponse':
+          return CreateWorkflowDraftFromPromptResponse.fromJson(value);
+        case 'CreateWorkflowDraftFromPromptResponseData':
+          return CreateWorkflowDraftFromPromptResponseData.fromJson(value);
+        case 'CreateWorkflowDraftFromPromptResponseDataAi':
+          return CreateWorkflowDraftFromPromptResponseDataAi.fromJson(value);
+        case 'CreateWorkflowDraftFromPromptResponseDataGraph':
+          return CreateWorkflowDraftFromPromptResponseDataGraph.fromJson(value);
+        case 'CreateWorkflowDraftFromPromptResponseDataGraphSettings':
+          return CreateWorkflowDraftFromPromptResponseDataGraphSettings.fromJson(value);
+        case 'CreateWorkflowDraftFromPromptResponseDataSteps':
+          return CreateWorkflowDraftFromPromptResponseDataSteps.fromJson(value);
         case 'CreateWorkflowDuplicateRequest':
           return CreateWorkflowDuplicateRequest.fromJson(value);
         case 'CreateWorkflowDuplicateResponse':
@@ -2225,6 +4105,10 @@ class ApiClient {
           return CreateWorkflowExpressionPreviewResponseData.fromJson(value);
         case 'CreateWorkflowExpressionPreviewResponseDataOneOf1Error':
           return CreateWorkflowExpressionPreviewResponseDataOneOf1Error.fromJson(value);
+        case 'CreateWorkflowImportRequest':
+          return CreateWorkflowImportRequest.fromJson(value);
+        case 'CreateWorkflowImportRequestOneOf':
+          return CreateWorkflowImportRequestOneOf.fromJson(value);
         case 'CreateWorkflowImportResponse':
           return CreateWorkflowImportResponse.fromJson(value);
         case 'CreateWorkflowImportResponseData':
@@ -2257,10 +4141,6 @@ class ApiClient {
           return CreateWorkflowRunRetryResponse.fromJson(value);
         case 'CreateWorkflowRunRetryResponseData':
           return CreateWorkflowRunRetryResponseData.fromJson(value);
-        case 'CreateWorkflowSaleEndResponse':
-          return CreateWorkflowSaleEndResponse.fromJson(value);
-        case 'CreateWorkflowSaleEndResponseData':
-          return CreateWorkflowSaleEndResponseData.fromJson(value);
         case 'CreateWorkflowTemplateUseRequest':
           return CreateWorkflowTemplateUseRequest.fromJson(value);
         case 'CreateWorkflowTestRequest':
@@ -2275,12 +4155,16 @@ class ApiClient {
           return CreateWorkflowValidateResponse.fromJson(value);
         case 'CreateWorkflowValidateResponseData':
           return CreateWorkflowValidateResponseData.fromJson(value);
+        case 'CreateWorkflowVersionRestoreRequest':
+          return CreateWorkflowVersionRestoreRequest.fromJson(value);
         case 'CreateWorkflowWebhookRotateRequest':
           return CreateWorkflowWebhookRotateRequest.fromJson(value);
         case 'CreateWorkflowWebhookRotateResponse':
           return CreateWorkflowWebhookRotateResponse.fromJson(value);
         case 'CreateWorkflowWebhookRotateResponseData':
           return CreateWorkflowWebhookRotateResponseData.fromJson(value);
+        case 'CreateWorldAttendantTestChatRequest':
+          return CreateWorldAttendantTestChatRequest.fromJson(value);
         case 'CreateWorldAttendantTestChatResponse':
           return CreateWorldAttendantTestChatResponse.fromJson(value);
         case 'CreateWorldAttendantTestChatResponseData':
@@ -2307,6 +4191,8 @@ class ApiClient {
           return CreateWorldAvatarUnequipResponse.fromJson(value);
         case 'CreateWorldAvatarUnequipResponseData':
           return CreateWorldAvatarUnequipResponseData.fromJson(value);
+        case 'CreateWorldAvatarWearableRequest':
+          return CreateWorldAvatarWearableRequest.fromJson(value);
         case 'CreateWorldAvatarWearableResponse':
           return CreateWorldAvatarWearableResponse.fromJson(value);
         case 'CreateWorldAvatarWearableResponseData':
@@ -2329,6 +4215,8 @@ class ApiClient {
           return CreateWorldContestJoinResponseDataPayment.fromJson(value);
         case 'CreateWorldContestResponse':
           return CreateWorldContestResponse.fromJson(value);
+        case 'CreateWorldConventionAcceptRequest':
+          return CreateWorldConventionAcceptRequest.fromJson(value);
         case 'CreateWorldConventionAcceptResponse':
           return CreateWorldConventionAcceptResponse.fromJson(value);
         case 'CreateWorldConventionAcceptResponseData':
@@ -2337,20 +4225,46 @@ class ApiClient {
           return CreateWorldConventionApplyResponse.fromJson(value);
         case 'CreateWorldConventionApplyResponseData':
           return CreateWorldConventionApplyResponseData.fromJson(value);
+        case 'CreateWorldConventionBoothApplyRequest':
+          return CreateWorldConventionBoothApplyRequest.fromJson(value);
         case 'CreateWorldConventionBoothApplyResponse':
           return CreateWorldConventionBoothApplyResponse.fromJson(value);
+        case 'CreateWorldConventionBoothFeeRequest':
+          return CreateWorldConventionBoothFeeRequest.fromJson(value);
         case 'CreateWorldConventionBoothFeeResponse':
           return CreateWorldConventionBoothFeeResponse.fromJson(value);
+        case 'CreateWorldConventionCheckInRequest':
+          return CreateWorldConventionCheckInRequest.fromJson(value);
         case 'CreateWorldConventionCheckInResponse':
           return CreateWorldConventionCheckInResponse.fromJson(value);
+        case 'CreateWorldConventionFullRequest':
+          return CreateWorldConventionFullRequest.fromJson(value);
+        case 'CreateWorldConventionFullRequestPromotion':
+          return CreateWorldConventionFullRequestPromotion.fromJson(value);
+        case 'CreateWorldConventionFullRequestSellerLimits':
+          return CreateWorldConventionFullRequestSellerLimits.fromJson(value);
+        case 'CreateWorldConventionFullRequestTiers':
+          return CreateWorldConventionFullRequestTiers.fromJson(value);
+        case 'CreateWorldConventionMessageRequest':
+          return CreateWorldConventionMessageRequest.fromJson(value);
         case 'CreateWorldConventionMessageResponse':
           return CreateWorldConventionMessageResponse.fromJson(value);
+        case 'CreateWorldConventionPaidRequest':
+          return CreateWorldConventionPaidRequest.fromJson(value);
+        case 'CreateWorldConventionRequest':
+          return CreateWorldConventionRequest.fromJson(value);
         case 'CreateWorldConventionResponse':
           return CreateWorldConventionResponse.fromJson(value);
         case 'CreateWorldConventionResponseData':
           return CreateWorldConventionResponseData.fromJson(value);
+        case 'CreateWorldConventionSellerAssignRequest':
+          return CreateWorldConventionSellerAssignRequest.fromJson(value);
         case 'CreateWorldConventionSellerAssignResponse':
           return CreateWorldConventionSellerAssignResponse.fromJson(value);
+        case 'CreateWorldConventionSellerDecideRequest':
+          return CreateWorldConventionSellerDecideRequest.fromJson(value);
+        case 'CreateWorldConventionWithdrawRequest':
+          return CreateWorldConventionWithdrawRequest.fromJson(value);
         case 'CreateWorldCrewChatRequest':
           return CreateWorldCrewChatRequest.fromJson(value);
         case 'CreateWorldCrewJoinRequest':
@@ -2367,6 +4281,8 @@ class ApiClient {
           return CreateWorldCrewResponse.fromJson(value);
         case 'CreateWorldCrewResponseData':
           return CreateWorldCrewResponseData.fromJson(value);
+        case 'CreateWorldDecorDesignRequest':
+          return CreateWorldDecorDesignRequest.fromJson(value);
         case 'CreateWorldDecorDesignResponse':
           return CreateWorldDecorDesignResponse.fromJson(value);
         case 'CreateWorldDecorDesignResponseData':
@@ -2375,6 +4291,10 @@ class ApiClient {
           return CreateWorldDecorDesignSubmitResponse.fromJson(value);
         case 'CreateWorldDecorDesignSubmitResponseData':
           return CreateWorldDecorDesignSubmitResponseData.fromJson(value);
+        case 'CreateWorldDecorRetractRequest':
+          return CreateWorldDecorRetractRequest.fromJson(value);
+        case 'CreateWorldDecorRetractRequestSpace':
+          return CreateWorldDecorRetractRequestSpace.fromJson(value);
         case 'CreateWorldDecorRetractResponse':
           return CreateWorldDecorRetractResponse.fromJson(value);
         case 'CreateWorldDecorRetractResponseData':
@@ -2391,6 +4311,8 @@ class ApiClient {
           return CreateWorldEarningPayoutAccountOnboardResponse.fromJson(value);
         case 'CreateWorldEarningPayoutAccountOnboardResponseData':
           return CreateWorldEarningPayoutAccountOnboardResponseData.fromJson(value);
+        case 'CreateWorldExperienceAccessRequest':
+          return CreateWorldExperienceAccessRequest.fromJson(value);
         case 'CreateWorldExperienceActivityRevertResponse':
           return CreateWorldExperienceActivityRevertResponse.fromJson(value);
         case 'CreateWorldExperienceActivityRevertResponseData':
@@ -2401,16 +4323,22 @@ class ApiClient {
           return CreateWorldExperienceAlertAckResponse.fromJson(value);
         case 'CreateWorldExperienceAlertAckResponseData':
           return CreateWorldExperienceAlertAckResponseData.fromJson(value);
+        case 'CreateWorldExperienceAnalyticQueryRequest':
+          return CreateWorldExperienceAnalyticQueryRequest.fromJson(value);
         case 'CreateWorldExperienceAnalyticQueryResponse':
           return CreateWorldExperienceAnalyticQueryResponse.fromJson(value);
         case 'CreateWorldExperienceAnalyticQueryResponseData':
           return CreateWorldExperienceAnalyticQueryResponseData.fromJson(value);
         case 'CreateWorldExperienceAnalyticQueryResponseDataSeries':
           return CreateWorldExperienceAnalyticQueryResponseDataSeries.fromJson(value);
+        case 'CreateWorldExperienceAssetMeshCheckRequest':
+          return CreateWorldExperienceAssetMeshCheckRequest.fromJson(value);
         case 'CreateWorldExperienceAssetMeshCheckResponse':
           return CreateWorldExperienceAssetMeshCheckResponse.fromJson(value);
         case 'CreateWorldExperienceAssetMeshCheckResponseData':
           return CreateWorldExperienceAssetMeshCheckResponseData.fromJson(value);
+        case 'CreateWorldExperienceAssetMeshRequest':
+          return CreateWorldExperienceAssetMeshRequest.fromJson(value);
         case 'CreateWorldExperienceAssetMeshResponse':
           return CreateWorldExperienceAssetMeshResponse.fromJson(value);
         case 'CreateWorldExperienceAssetMeshResponseData':
@@ -2421,32 +4349,72 @@ class ApiClient {
           return CreateWorldExperienceAssetMeshResponseDataAssetReport.fromJson(value);
         case 'CreateWorldExperienceAssetMeshResponseDataCheck':
           return CreateWorldExperienceAssetMeshResponseDataCheck.fromJson(value);
+        case 'CreateWorldExperienceBadgeRequest':
+          return CreateWorldExperienceBadgeRequest.fromJson(value);
         case 'CreateWorldExperienceBadgeResponse':
           return CreateWorldExperienceBadgeResponse.fromJson(value);
         case 'CreateWorldExperienceBadgeResponseData':
           return CreateWorldExperienceBadgeResponseData.fromJson(value);
+        case 'CreateWorldExperienceBanRequest':
+          return CreateWorldExperienceBanRequest.fromJson(value);
+        case 'CreateWorldExperienceCollaboratorRequest':
+          return CreateWorldExperienceCollaboratorRequest.fromJson(value);
         case 'CreateWorldExperienceCollaboratorResponse':
           return CreateWorldExperienceCollaboratorResponse.fromJson(value);
         case 'CreateWorldExperienceCollaboratorResponseData':
           return CreateWorldExperienceCollaboratorResponseData.fromJson(value);
+        case 'CreateWorldExperienceConfigRollbackRequest':
+          return CreateWorldExperienceConfigRollbackRequest.fromJson(value);
         case 'CreateWorldExperienceDatastoreEntryIncrementResponse':
           return CreateWorldExperienceDatastoreEntryIncrementResponse.fromJson(value);
         case 'CreateWorldExperienceDatastoreEntryIncrementResponseData':
           return CreateWorldExperienceDatastoreEntryIncrementResponseData.fromJson(value);
+        case 'CreateWorldExperienceDropTableRequest':
+          return CreateWorldExperienceDropTableRequest.fromJson(value);
         case 'CreateWorldExperienceDropTableResponse':
           return CreateWorldExperienceDropTableResponse.fromJson(value);
+        case 'CreateWorldExperienceEventRequest':
+          return CreateWorldExperienceEventRequest.fromJson(value);
+        case 'CreateWorldExperienceExperienceEventRequest':
+          return CreateWorldExperienceExperienceEventRequest.fromJson(value);
+        case 'CreateWorldExperienceExperienceEventRsvpRequest':
+          return CreateWorldExperienceExperienceEventRsvpRequest.fromJson(value);
+        case 'CreateWorldExperienceExperimentRequest':
+          return CreateWorldExperienceExperimentRequest.fromJson(value);
+        case 'CreateWorldExperienceExperimentRequestGuardrails':
+          return CreateWorldExperienceExperimentRequestGuardrails.fromJson(value);
+        case 'CreateWorldExperienceExperimentRequestVariants':
+          return CreateWorldExperienceExperimentRequestVariants.fromJson(value);
+        case 'CreateWorldExperienceExperimentShipRequest':
+          return CreateWorldExperienceExperimentShipRequest.fromJson(value);
+        case 'CreateWorldExperienceGalleryRequest':
+          return CreateWorldExperienceGalleryRequest.fromJson(value);
+        case 'CreateWorldExperienceGalleryUploadUrlRequest':
+          return CreateWorldExperienceGalleryUploadUrlRequest.fromJson(value);
         case 'CreateWorldExperienceGalleryUploadUrlResponse':
           return CreateWorldExperienceGalleryUploadUrlResponse.fromJson(value);
         case 'CreateWorldExperienceGalleryUploadUrlResponseData':
           return CreateWorldExperienceGalleryUploadUrlResponseData.fromJson(value);
+        case 'CreateWorldExperienceHttpDomainRequest':
+          return CreateWorldExperienceHttpDomainRequest.fromJson(value);
         case 'CreateWorldExperienceHttpDomainResponse':
           return CreateWorldExperienceHttpDomainResponse.fromJson(value);
         case 'CreateWorldExperienceHttpDomainResponseData':
           return CreateWorldExperienceHttpDomainResponseData.fromJson(value);
+        case 'CreateWorldExperienceJoinRequest':
+          return CreateWorldExperienceJoinRequest.fromJson(value);
         case 'CreateWorldExperienceJoinResponse':
           return CreateWorldExperienceJoinResponse.fromJson(value);
         case 'CreateWorldExperienceJoinResponseData':
           return CreateWorldExperienceJoinResponseData.fromJson(value);
+        case 'CreateWorldExperienceLocalizationImportResponse':
+          return CreateWorldExperienceLocalizationImportResponse.fromJson(value);
+        case 'CreateWorldExperienceLocalizationImportResponseData':
+          return CreateWorldExperienceLocalizationImportResponseData.fromJson(value);
+        case 'CreateWorldExperienceLocalizationImportResponseDataIssues':
+          return CreateWorldExperienceLocalizationImportResponseDataIssues.fromJson(value);
+        case 'CreateWorldExperienceLocalizationImportResponseDataLocalesItem':
+          return CreateWorldExperienceLocalizationImportResponseDataLocalesItemTypeTransformer().decode(value);
         case 'CreateWorldExperienceMemoryQueueReadResponse':
           return CreateWorldExperienceMemoryQueueReadResponse.fromJson(value);
         case 'CreateWorldExperienceMemoryQueueReadResponseData':
@@ -2457,18 +4425,26 @@ class ApiClient {
           return CreateWorldExperienceMessagingResponseData.fromJson(value);
         case 'CreateWorldExperienceModerationAppealResponse':
           return CreateWorldExperienceModerationAppealResponse.fromJson(value);
+        case 'CreateWorldExperienceNotificationRequest':
+          return CreateWorldExperienceNotificationRequest.fromJson(value);
         case 'CreateWorldExperienceNotificationResponse':
           return CreateWorldExperienceNotificationResponse.fromJson(value);
         case 'CreateWorldExperienceNotificationResponseData':
           return CreateWorldExperienceNotificationResponseData.fromJson(value);
         case 'CreateWorldExperienceNotificationResponseDataResults':
           return CreateWorldExperienceNotificationResponseDataResults.fromJson(value);
+        case 'CreateWorldExperiencePlaceAssistantApplyRequest':
+          return CreateWorldExperiencePlaceAssistantApplyRequest.fromJson(value);
         case 'CreateWorldExperiencePlaceAssistantApplyResponse':
           return CreateWorldExperiencePlaceAssistantApplyResponse.fromJson(value);
         case 'CreateWorldExperiencePlaceAssistantApplyResponseData':
           return CreateWorldExperiencePlaceAssistantApplyResponseData.fromJson(value);
         case 'CreateWorldExperiencePlaceAssistantApplyResponseDataChanges':
           return CreateWorldExperiencePlaceAssistantApplyResponseDataChanges.fromJson(value);
+        case 'CreateWorldExperiencePlaceAssistantRequest':
+          return CreateWorldExperiencePlaceAssistantRequest.fromJson(value);
+        case 'CreateWorldExperiencePlaceAssistantRequestHistory':
+          return CreateWorldExperiencePlaceAssistantRequestHistory.fromJson(value);
         case 'CreateWorldExperiencePlaceAssistantResponse':
           return CreateWorldExperiencePlaceAssistantResponse.fromJson(value);
         case 'CreateWorldExperiencePlaceAssistantResponseData':
@@ -2479,6 +4455,8 @@ class ApiClient {
           return CreateWorldExperiencePlaceAssistantResponseDataChangesItem.fromJson(value);
         case 'CreateWorldExperiencePlaceAssistantResponseDataChecked':
           return CreateWorldExperiencePlaceAssistantResponseDataChecked.fromJson(value);
+        case 'CreateWorldExperiencePlaceCheckRequest':
+          return CreateWorldExperiencePlaceCheckRequest.fromJson(value);
         case 'CreateWorldExperiencePlaceCheckResponse':
           return CreateWorldExperiencePlaceCheckResponse.fromJson(value);
         case 'CreateWorldExperiencePlaceCheckResponseData':
@@ -2487,6 +4465,8 @@ class ApiClient {
           return CreateWorldExperiencePlaceCheckResponseDataBudgets.fromJson(value);
         case 'CreateWorldExperiencePlaceCheckResponseDataProblems':
           return CreateWorldExperiencePlaceCheckResponseDataProblems.fromJson(value);
+        case 'CreateWorldExperiencePlaceCollabOpRequest':
+          return CreateWorldExperiencePlaceCollabOpRequest.fromJson(value);
         case 'CreateWorldExperiencePlaceCollabOpResponse':
           return CreateWorldExperiencePlaceCollabOpResponse.fromJson(value);
         case 'CreateWorldExperiencePlaceCollabOpResponseData':
@@ -2497,24 +4477,38 @@ class ApiClient {
           return CreateWorldExperiencePlaceCollabSaveResponse.fromJson(value);
         case 'CreateWorldExperiencePlaceCollabSaveResponseData':
           return CreateWorldExperiencePlaceCollabSaveResponseData.fromJson(value);
+        case 'CreateWorldExperiencePlaceCollabScriptCommitRequest':
+          return CreateWorldExperiencePlaceCollabScriptCommitRequest.fromJson(value);
         case 'CreateWorldExperiencePlaceCollabScriptCommitResponse':
           return CreateWorldExperiencePlaceCollabScriptCommitResponse.fromJson(value);
         case 'CreateWorldExperiencePlaceCollabScriptCommitResponseData':
           return CreateWorldExperiencePlaceCollabScriptCommitResponseData.fromJson(value);
+        case 'CreateWorldExperiencePlacePackageRequest':
+          return CreateWorldExperiencePlacePackageRequest.fromJson(value);
         case 'CreateWorldExperiencePlacePackageResponse':
           return CreateWorldExperiencePlacePackageResponse.fromJson(value);
         case 'CreateWorldExperiencePlacePackageResponseData':
           return CreateWorldExperiencePlacePackageResponseData.fromJson(value);
+        case 'CreateWorldExperiencePlacePackageUpdateRequest':
+          return CreateWorldExperiencePlacePackageUpdateRequest.fromJson(value);
         case 'CreateWorldExperiencePlacePackageUpdateResponse':
           return CreateWorldExperiencePlacePackageUpdateResponse.fromJson(value);
         case 'CreateWorldExperiencePlacePackageUpdateResponseData':
           return CreateWorldExperiencePlacePackageUpdateResponseData.fromJson(value);
+        case 'CreateWorldExperiencePlacePublishRequest':
+          return CreateWorldExperiencePlacePublishRequest.fromJson(value);
+        case 'CreateWorldExperiencePlaceRequest':
+          return CreateWorldExperiencePlaceRequest.fromJson(value);
+        case 'CreateWorldExperiencePlaceStudioEditRequest':
+          return CreateWorldExperiencePlaceStudioEditRequest.fromJson(value);
         case 'CreateWorldExperiencePlaceStudioEditResponse':
           return CreateWorldExperiencePlaceStudioEditResponse.fromJson(value);
         case 'CreateWorldExperiencePlaceStudioEditResponseData':
           return CreateWorldExperiencePlaceStudioEditResponseData.fromJson(value);
         case 'CreateWorldExperiencePlaceStudioEditResponseDataInserted':
           return CreateWorldExperiencePlaceStudioEditResponseDataInserted.fromJson(value);
+        case 'CreateWorldExperiencePlaceStudioInsertAssetRequest':
+          return CreateWorldExperiencePlaceStudioInsertAssetRequest.fromJson(value);
         case 'CreateWorldExperiencePlaceStudioInsertAssetResponse':
           return CreateWorldExperiencePlaceStudioInsertAssetResponse.fromJson(value);
         case 'CreateWorldExperiencePlaceStudioInsertAssetResponseData':
@@ -2529,10 +4523,16 @@ class ApiClient {
           return CreateWorldExperiencePlaceStudioPlaytestStopResponse.fromJson(value);
         case 'CreateWorldExperiencePlaceStudioPlaytestStopResponseData':
           return CreateWorldExperiencePlaceStudioPlaytestStopResponseData.fromJson(value);
+        case 'CreateWorldExperiencePlaceStudioPublishRequest':
+          return CreateWorldExperiencePlaceStudioPublishRequest.fromJson(value);
+        case 'CreateWorldExperiencePlaceStudioPublishRequestDetails':
+          return CreateWorldExperiencePlaceStudioPublishRequestDetails.fromJson(value);
         case 'CreateWorldExperiencePlaceStudioPublishResponse':
           return CreateWorldExperiencePlaceStudioPublishResponse.fromJson(value);
         case 'CreateWorldExperiencePlaceStudioPublishResponseData':
           return CreateWorldExperiencePlaceStudioPublishResponseData.fromJson(value);
+        case 'CreateWorldExperiencePlaceStudioScriptCommitRequest':
+          return CreateWorldExperiencePlaceStudioScriptCommitRequest.fromJson(value);
         case 'CreateWorldExperiencePlaceStudioScriptCommitResponse':
           return CreateWorldExperiencePlaceStudioScriptCommitResponse.fromJson(value);
         case 'CreateWorldExperiencePlaceStudioScriptCommitResponseData':
@@ -2545,8 +4545,18 @@ class ApiClient {
           return CreateWorldExperiencePlaceTestResponseData.fromJson(value);
         case 'CreateWorldExperiencePlaceTestResponseDataJoin':
           return CreateWorldExperiencePlaceTestResponseDataJoin.fromJson(value);
+        case 'CreateWorldExperiencePlaceVersionRequest':
+          return CreateWorldExperiencePlaceVersionRequest.fromJson(value);
+        case 'CreateWorldExperiencePlaytesterRequest':
+          return CreateWorldExperiencePlaytesterRequest.fromJson(value);
         case 'CreateWorldExperiencePlaytesterResponse':
           return CreateWorldExperiencePlaytesterResponse.fromJson(value);
+        case 'CreateWorldExperienceProductRequest':
+          return CreateWorldExperienceProductRequest.fromJson(value);
+        case 'CreateWorldExperiencePublishRolloutRequest':
+          return CreateWorldExperiencePublishRolloutRequest.fromJson(value);
+        case 'CreateWorldExperiencePurchaseRequest':
+          return CreateWorldExperiencePurchaseRequest.fromJson(value);
         case 'CreateWorldExperiencePurchaseResponse':
           return CreateWorldExperiencePurchaseResponse.fromJson(value);
         case 'CreateWorldExperiencePurchaseResponseData':
@@ -2555,6 +4565,10 @@ class ApiClient {
           return CreateWorldExperienceReceiptAckResponse.fromJson(value);
         case 'CreateWorldExperienceReceiptAckResponseData':
           return CreateWorldExperienceReceiptAckResponseData.fromJson(value);
+        case 'CreateWorldExperienceRequest':
+          return CreateWorldExperienceRequest.fromJson(value);
+        case 'CreateWorldExperienceReservedServerRequest':
+          return CreateWorldExperienceReservedServerRequest.fromJson(value);
         case 'CreateWorldExperienceReservedServerResponse':
           return CreateWorldExperienceReservedServerResponse.fromJson(value);
         case 'CreateWorldExperienceReservedServerResponseData':
@@ -2569,10 +4583,14 @@ class ApiClient {
           return CreateWorldExperienceRewardCloseResponseData.fromJson(value);
         case 'CreateWorldExperienceRewardCloseResponseDataPool':
           return CreateWorldExperienceRewardCloseResponseDataPool.fromJson(value);
+        case 'CreateWorldExperienceRewardDefinitionRequest':
+          return CreateWorldExperienceRewardDefinitionRequest.fromJson(value);
         case 'CreateWorldExperienceRewardDefinitionResponse':
           return CreateWorldExperienceRewardDefinitionResponse.fromJson(value);
         case 'CreateWorldExperienceRewardDefinitionResponseData':
           return CreateWorldExperienceRewardDefinitionResponseData.fromJson(value);
+        case 'CreateWorldExperienceRewardDepositRequest':
+          return CreateWorldExperienceRewardDepositRequest.fromJson(value);
         case 'CreateWorldExperienceRewardDepositResponse':
           return CreateWorldExperienceRewardDepositResponse.fromJson(value);
         case 'CreateWorldExperienceRewardDepositResponseData':
@@ -2581,10 +4599,14 @@ class ApiClient {
           return CreateWorldExperienceRewardDepositResponseDataPool.fromJson(value);
         case 'CreateWorldExperienceRewardTopupResponse':
           return CreateWorldExperienceRewardTopupResponse.fromJson(value);
+        case 'CreateWorldExperienceServerShutdownRequest':
+          return CreateWorldExperienceServerShutdownRequest.fromJson(value);
         case 'CreateWorldExperienceServerShutdownResponse':
           return CreateWorldExperienceServerShutdownResponse.fromJson(value);
         case 'CreateWorldExperienceServerShutdownResponseData':
           return CreateWorldExperienceServerShutdownResponseData.fromJson(value);
+        case 'CreateWorldExperienceTransferRequestRequest':
+          return CreateWorldExperienceTransferRequestRequest.fromJson(value);
         case 'CreateWorldFollowResponse':
           return CreateWorldFollowResponse.fromJson(value);
         case 'CreateWorldFriendInviteRequest':
@@ -2601,10 +4623,14 @@ class ApiClient {
           return CreateWorldGamePackageCheckResponseDataFits.fromJson(value);
         case 'CreateWorldGamePackageCheckResponseDataManifest':
           return CreateWorldGamePackageCheckResponseDataManifest.fromJson(value);
+        case 'CreateWorldGamePackagePublishRequest':
+          return CreateWorldGamePackagePublishRequest.fromJson(value);
         case 'CreateWorldGamePackagePublishResponse':
           return CreateWorldGamePackagePublishResponse.fromJson(value);
         case 'CreateWorldGamePackagePublishResponseData':
           return CreateWorldGamePackagePublishResponseData.fromJson(value);
+        case 'CreateWorldGamePackageRequest':
+          return CreateWorldGamePackageRequest.fromJson(value);
         case 'CreateWorldGamePackageResponse':
           return CreateWorldGamePackageResponse.fromJson(value);
         case 'CreateWorldGamePackageResponseData':
@@ -2627,10 +4653,14 @@ class ApiClient {
           return CreateWorldGamePackageVersionSubmitResponse.fromJson(value);
         case 'CreateWorldGamePackageVersionSubmitResponseData':
           return CreateWorldGamePackageVersionSubmitResponseData.fromJson(value);
+        case 'CreateWorldGameRatingRequest':
+          return CreateWorldGameRatingRequest.fromJson(value);
         case 'CreateWorldGameRatingResponse':
           return CreateWorldGameRatingResponse.fromJson(value);
         case 'CreateWorldGameRatingResponseData':
           return CreateWorldGameRatingResponseData.fromJson(value);
+        case 'CreateWorldGameReportRequest':
+          return CreateWorldGameReportRequest.fromJson(value);
         case 'CreateWorldGameReportResponse':
           return CreateWorldGameReportResponse.fromJson(value);
         case 'CreateWorldGameReportResponseData':
@@ -2639,22 +4669,32 @@ class ApiClient {
           return CreateWorldGameStoreCheckoutResponse.fromJson(value);
         case 'CreateWorldGameStoreCheckoutResponseData':
           return CreateWorldGameStoreCheckoutResponseData.fromJson(value);
+        case 'CreateWorldGrailMatchRequest':
+          return CreateWorldGrailMatchRequest.fromJson(value);
         case 'CreateWorldGrailMatchResponse':
           return CreateWorldGrailMatchResponse.fromJson(value);
         case 'CreateWorldGrailMatchResponseData':
           return CreateWorldGrailMatchResponseData.fromJson(value);
+        case 'CreateWorldHallLoanRequest':
+          return CreateWorldHallLoanRequest.fromJson(value);
         case 'CreateWorldHallLoanResponse':
           return CreateWorldHallLoanResponse.fromJson(value);
         case 'CreateWorldHallLoanResponseData':
           return CreateWorldHallLoanResponseData.fromJson(value);
+        case 'CreateWorldHomeAskRequest':
+          return CreateWorldHomeAskRequest.fromJson(value);
         case 'CreateWorldHomeAskResponse':
           return CreateWorldHomeAskResponse.fromJson(value);
         case 'CreateWorldHomeAskResponseData':
           return CreateWorldHomeAskResponseData.fromJson(value);
+        case 'CreateWorldHomeGuestbookReportRequest':
+          return CreateWorldHomeGuestbookReportRequest.fromJson(value);
         case 'CreateWorldHomeGuestbookResponse':
           return CreateWorldHomeGuestbookResponse.fromJson(value);
         case 'CreateWorldHomeGuestbookResponseData':
           return CreateWorldHomeGuestbookResponseData.fromJson(value);
+        case 'CreateWorldInteractiveAssetRequest':
+          return CreateWorldInteractiveAssetRequest.fromJson(value);
         case 'CreateWorldInteractiveAssetResponse':
           return CreateWorldInteractiveAssetResponse.fromJson(value);
         case 'CreateWorldInteractiveAssetResponseData':
@@ -2667,6 +4707,8 @@ class ApiClient {
           return CreateWorldInteractiveDesignPreviewResponse.fromJson(value);
         case 'CreateWorldInteractiveDesignPreviewResponseData':
           return CreateWorldInteractiveDesignPreviewResponseData.fromJson(value);
+        case 'CreateWorldInteractiveDesignRequest':
+          return CreateWorldInteractiveDesignRequest.fromJson(value);
         case 'CreateWorldInteractiveDesignSubmitResponse':
           return CreateWorldInteractiveDesignSubmitResponse.fromJson(value);
         case 'CreateWorldInteractiveDesignSubmitResponseData':
@@ -2677,10 +4719,14 @@ class ApiClient {
           return CreateWorldInteractiveDesignSubmitResponseDataVersionReport.fromJson(value);
         case 'CreateWorldInteractiveDesignSubmitResponseDataVersionReportStats':
           return CreateWorldInteractiveDesignSubmitResponseDataVersionReportStats.fromJson(value);
+        case 'CreateWorldInteractiveResetRequest':
+          return CreateWorldInteractiveResetRequest.fromJson(value);
         case 'CreateWorldInteractiveResetResponse':
           return CreateWorldInteractiveResetResponse.fromJson(value);
         case 'CreateWorldInteractiveResetResponseData':
           return CreateWorldInteractiveResetResponseData.fromJson(value);
+        case 'CreateWorldJobAppraisalAnswerRequest':
+          return CreateWorldJobAppraisalAnswerRequest.fromJson(value);
         case 'CreateWorldJobAppraisalAnswerResponse':
           return CreateWorldJobAppraisalAnswerResponse.fromJson(value);
         case 'CreateWorldJobAppraisalAnswerResponseData':
@@ -2691,10 +4737,14 @@ class ApiClient {
           return CreateWorldJobShiftReleaseResponse.fromJson(value);
         case 'CreateWorldJobShiftReleaseResponseData':
           return CreateWorldJobShiftReleaseResponseData.fromJson(value);
+        case 'CreateWorldMarketBuyRequest':
+          return CreateWorldMarketBuyRequest.fromJson(value);
         case 'CreateWorldMarketBuyResponse':
           return CreateWorldMarketBuyResponse.fromJson(value);
         case 'CreateWorldMarketBuyResponseData':
           return CreateWorldMarketBuyResponseData.fromJson(value);
+        case 'CreateWorldMarketListingRequest':
+          return CreateWorldMarketListingRequest.fromJson(value);
         case 'CreateWorldMarketListingResponse':
           return CreateWorldMarketListingResponse.fromJson(value);
         case 'CreateWorldMarketListingResponseData':
@@ -2705,6 +4755,8 @@ class ApiClient {
           return CreateWorldMarketPlotRentResponseData.fromJson(value);
         case 'CreateWorldMarketPlotRentResponseDataOneOf2Placed':
           return CreateWorldMarketPlotRentResponseDataOneOf2Placed.fromJson(value);
+        case 'CreateWorldMatureVerifyRequest':
+          return CreateWorldMatureVerifyRequest.fromJson(value);
         case 'CreateWorldMatureVerifyResponse':
           return CreateWorldMatureVerifyResponse.fromJson(value);
         case 'CreateWorldMatureVerifyResponseData':
@@ -2735,28 +4787,40 @@ class ApiClient {
           return CreateWorldOutfitResponseDataPreset.fromJson(value);
         case 'CreateWorldOutfitResponseDataPresetAppearance':
           return CreateWorldOutfitResponseDataPresetAppearance.fromJson(value);
+        case 'CreateWorldPackageRequest':
+          return CreateWorldPackageRequest.fromJson(value);
+        case 'CreateWorldPackageRequestFrom':
+          return CreateWorldPackageRequestFrom.fromJson(value);
+        case 'CreateWorldPackageToolboxRequest':
+          return CreateWorldPackageToolboxRequest.fromJson(value);
         case 'CreateWorldPackageToolboxResponse':
           return CreateWorldPackageToolboxResponse.fromJson(value);
         case 'CreateWorldPackageToolboxResponseData':
           return CreateWorldPackageToolboxResponseData.fromJson(value);
+        case 'CreateWorldPackageVersionRequest':
+          return CreateWorldPackageVersionRequest.fromJson(value);
         case 'CreateWorldPackageVersionResponse':
           return CreateWorldPackageVersionResponse.fromJson(value);
         case 'CreateWorldPackageVersionResponseData':
           return CreateWorldPackageVersionResponseData.fromJson(value);
         case 'CreateWorldPackageVersionResponseDataPropagation':
           return CreateWorldPackageVersionResponseDataPropagation.fromJson(value);
+        case 'CreateWorldParentalAcceptRequest':
+          return CreateWorldParentalAcceptRequest.fromJson(value);
+        case 'CreateWorldParentalChildrenPinRequest':
+          return CreateWorldParentalChildrenPinRequest.fromJson(value);
         case 'CreateWorldParentalChildrenPinResponse':
           return CreateWorldParentalChildrenPinResponse.fromJson(value);
         case 'CreateWorldParentalChildrenPinResponseData':
           return CreateWorldParentalChildrenPinResponseData.fromJson(value);
-        case 'CreateWorldParentalChildrenUnlinkResponse':
-          return CreateWorldParentalChildrenUnlinkResponse.fromJson(value);
-        case 'CreateWorldParentalChildrenUnlinkResponseData':
-          return CreateWorldParentalChildrenUnlinkResponseData.fromJson(value);
+        case 'CreateWorldParentalChildrenUnlinkRequest':
+          return CreateWorldParentalChildrenUnlinkRequest.fromJson(value);
         case 'CreateWorldParentalInviteResponse':
           return CreateWorldParentalInviteResponse.fromJson(value);
         case 'CreateWorldParentalInviteResponseData':
           return CreateWorldParentalInviteResponseData.fromJson(value);
+        case 'CreateWorldPartyChatRequest':
+          return CreateWorldPartyChatRequest.fromJson(value);
         case 'CreateWorldPartyInviteAcceptResponse':
           return CreateWorldPartyInviteAcceptResponse.fromJson(value);
         case 'CreateWorldPartyInviteAcceptResponseData':
@@ -2777,18 +4841,28 @@ class ApiClient {
           return CreateWorldPartyLeaveResponseData.fromJson(value);
         case 'CreateWorldPartyWishlistItem':
           return CreateWorldPartyWishlistItem.fromJson(value);
+        case 'CreateWorldPartyWishlistRequest':
+          return CreateWorldPartyWishlistRequest.fromJson(value);
         case 'CreateWorldPartyWishlistResponse':
           return CreateWorldPartyWishlistResponse.fromJson(value);
         case 'CreateWorldPlaceItemWantResponse':
           return CreateWorldPlaceItemWantResponse.fromJson(value);
         case 'CreateWorldPlaceItemWantResponseData':
           return CreateWorldPlaceItemWantResponseData.fromJson(value);
+        case 'CreateWorldPropertyPlotPhotoUploadUrlRequest':
+          return CreateWorldPropertyPlotPhotoUploadUrlRequest.fromJson(value);
         case 'CreateWorldPropertyPlotPhotoUploadUrlResponse':
           return CreateWorldPropertyPlotPhotoUploadUrlResponse.fromJson(value);
         case 'CreateWorldPropertyPlotPhotoUploadUrlResponseData':
           return CreateWorldPropertyPlotPhotoUploadUrlResponseData.fromJson(value);
+        case 'CreateWorldPropertyPlotShowroomRequest':
+          return CreateWorldPropertyPlotShowroomRequest.fromJson(value);
         case 'CreateWorldPropertyPlotShowroomResponse':
           return CreateWorldPropertyPlotShowroomResponse.fromJson(value);
+        case 'CreateWorldPropertyTrespassedRequest':
+          return CreateWorldPropertyTrespassedRequest.fromJson(value);
+        case 'CreateWorldRatingComputeRequest':
+          return CreateWorldRatingComputeRequest.fromJson(value);
         case 'CreateWorldRatingComputeResponse':
           return CreateWorldRatingComputeResponse.fromJson(value);
         case 'CreateWorldRatingComputeResponseData':
@@ -2799,20 +4873,26 @@ class ApiClient {
           return CreateWorldReportResponse.fromJson(value);
         case 'CreateWorldReportResponseData':
           return CreateWorldReportResponseData.fromJson(value);
+        case 'CreateWorldSpaceEventRequest':
+          return CreateWorldSpaceEventRequest.fromJson(value);
         case 'CreateWorldSpaceEventResponse':
           return CreateWorldSpaceEventResponse.fromJson(value);
         case 'CreateWorldSpaceEventResponseData':
           return CreateWorldSpaceEventResponseData.fromJson(value);
+        case 'CreateWorldSpaceEventRsvpRequest':
+          return CreateWorldSpaceEventRsvpRequest.fromJson(value);
         case 'CreateWorldSpaceEventRsvpResponse':
           return CreateWorldSpaceEventRsvpResponse.fromJson(value);
-        case 'CreateWorldSpaceEventRsvpResponseData':
-          return CreateWorldSpaceEventRsvpResponseData.fromJson(value);
         case 'CreateWorldSpaceInviteResponse':
           return CreateWorldSpaceInviteResponse.fromJson(value);
         case 'CreateWorldSpaceInviteResponseData':
           return CreateWorldSpaceInviteResponseData.fromJson(value);
         case 'CreateWorldSpaceJoinResponse':
           return CreateWorldSpaceJoinResponse.fromJson(value);
+        case 'CreateWorldSpaceRequest':
+          return CreateWorldSpaceRequest.fromJson(value);
+        case 'CreateWorldSpaceRequestByUserIdRequest':
+          return CreateWorldSpaceRequestByUserIdRequest.fromJson(value);
         case 'CreateWorldSpaceRequestByUserIdResponse':
           return CreateWorldSpaceRequestByUserIdResponse.fromJson(value);
         case 'CreateWorldSpaceRequestByUserIdResponseData':
@@ -2821,28 +4901,50 @@ class ApiClient {
           return CreateWorldSpaceResponse.fromJson(value);
         case 'CreateWorldSpaceResponseData':
           return CreateWorldSpaceResponseData.fromJson(value);
+        case 'CreateWorldSpaceRoleRequest':
+          return CreateWorldSpaceRoleRequest.fromJson(value);
         case 'CreateWorldSpaceRoleResponse':
           return CreateWorldSpaceRoleResponse.fromJson(value);
-        case 'CreateWorldSpaceRoleResponseData':
-          return CreateWorldSpaceRoleResponseData.fromJson(value);
+        case 'CreateWorldStaffApplicationDecideRequest':
+          return CreateWorldStaffApplicationDecideRequest.fromJson(value);
         case 'CreateWorldStaffApplicationDecideResponse':
           return CreateWorldStaffApplicationDecideResponse.fromJson(value);
         case 'CreateWorldStaffApplicationDecideResponseData':
           return CreateWorldStaffApplicationDecideResponseData.fromJson(value);
+        case 'CreateWorldStaffAssignmentRateWorkerRequest':
+          return CreateWorldStaffAssignmentRateWorkerRequest.fromJson(value);
         case 'CreateWorldStaffAssignmentRateWorkerResponse':
           return CreateWorldStaffAssignmentRateWorkerResponse.fromJson(value);
         case 'CreateWorldStaffAssignmentRateWorkerResponseData':
           return CreateWorldStaffAssignmentRateWorkerResponseData.fromJson(value);
+        case 'CreateWorldStaffPostingRequest':
+          return CreateWorldStaffPostingRequest.fromJson(value);
+        case 'CreateWorldStaffPostingRequestAutoApprove':
+          return CreateWorldStaffPostingRequestAutoApprove.fromJson(value);
+        case 'CreateWorldStaffPostingRequestPay':
+          return CreateWorldStaffPostingRequestPay.fromJson(value);
+        case 'CreateWorldStaffPostingRequestRecurrence':
+          return CreateWorldStaffPostingRequestRecurrence.fromJson(value);
+        case 'CreateWorldStaffPostingRequestWhitelist':
+          return CreateWorldStaffPostingRequestWhitelist.fromJson(value);
+        case 'CreateWorldStaffPostingStatusRequest':
+          return CreateWorldStaffPostingStatusRequest.fromJson(value);
+        case 'CreateWorldStreetOwnedUpkeepPayRequest':
+          return CreateWorldStreetOwnedUpkeepPayRequest.fromJson(value);
         case 'CreateWorldStreetOwnedUpkeepPayResponse':
           return CreateWorldStreetOwnedUpkeepPayResponse.fromJson(value);
         case 'CreateWorldStreetOwnedUpkeepPayResponseData':
           return CreateWorldStreetOwnedUpkeepPayResponseData.fromJson(value);
         case 'CreateWorldVenueBookingCancelResponse':
           return CreateWorldVenueBookingCancelResponse.fromJson(value);
+        case 'CreateWorldWorkAssignmentRateEmployerRequest':
+          return CreateWorldWorkAssignmentRateEmployerRequest.fromJson(value);
         case 'CreateWorldWorkPostingApplyResponse':
           return CreateWorldWorkPostingApplyResponse.fromJson(value);
         case 'CreateWorldWorkPostingApplyResponseData':
           return CreateWorldWorkPostingApplyResponseData.fromJson(value);
+        case 'CreatorCardGameResponse':
+          return CreatorCardGameResponse.fromJson(value);
         case 'CreatorCardSetResponse':
           return CreatorCardSetResponse.fromJson(value);
         case 'CreatorCardSetResponseData':
@@ -2869,6 +4971,12 @@ class ApiClient {
           return CreatorItemWearableResponse.fromJson(value);
         case 'CreatorReviewResponse':
           return CreatorReviewResponse.fromJson(value);
+        case 'CustomChannelResponse':
+          return CustomChannelResponse.fromJson(value);
+        case 'CustomFieldResponse':
+          return CustomFieldResponse.fromJson(value);
+        case 'DeckIdRequest':
+          return DeckIdRequest.fromJson(value);
         case 'DeleteAuthSessionResponse':
           return DeleteAuthSessionResponse.fromJson(value);
         case 'DeleteBrandingDropResponse':
@@ -2877,20 +4985,46 @@ class ApiClient {
           return DeleteBrandingDropResponseData.fromJson(value);
         case 'DeleteBrandingDropResponseDataDrop':
           return DeleteBrandingDropResponseDataDrop.fromJson(value);
+        case 'DeleteConnectionEmailResponse':
+          return DeleteConnectionEmailResponse.fromJson(value);
+        case 'DeleteConnectionEmailResponseData':
+          return DeleteConnectionEmailResponseData.fromJson(value);
+        case 'DeleteConnectionOwnAppResponse':
+          return DeleteConnectionOwnAppResponse.fromJson(value);
+        case 'DeleteConnectionOwnAppResponseData':
+          return DeleteConnectionOwnAppResponseData.fromJson(value);
+        case 'DeleteCosmHandleRequest':
+          return DeleteCosmHandleRequest.fromJson(value);
         case 'DeleteCosmHandleResponse':
           return DeleteCosmHandleResponse.fromJson(value);
         case 'DeleteCosmHandleResponseData':
           return DeleteCosmHandleResponseData.fromJson(value);
+        case 'DeleteCosmPegRequest':
+          return DeleteCosmPegRequest.fromJson(value);
         case 'DeleteCosmPegResponse':
           return DeleteCosmPegResponse.fromJson(value);
         case 'DeleteCosmPegResponseData':
           return DeleteCosmPegResponseData.fromJson(value);
         case 'DeleteCreatorExperienceKeyResponse':
           return DeleteCreatorExperienceKeyResponse.fromJson(value);
+        case 'DeleteCustomChannelResponse':
+          return DeleteCustomChannelResponse.fromJson(value);
+        case 'DeleteCustomChannelResponseData':
+          return DeleteCustomChannelResponseData.fromJson(value);
+        case 'DeleteCustomFieldResponse':
+          return DeleteCustomFieldResponse.fromJson(value);
+        case 'DeleteCustomFieldResponseData':
+          return DeleteCustomFieldResponseData.fromJson(value);
         case 'DeleteDaoProposalResponse':
           return DeleteDaoProposalResponse.fromJson(value);
-        case 'DeleteDaoProposalResponseData':
-          return DeleteDaoProposalResponseData.fromJson(value);
+        case 'DeleteDeviceResponse':
+          return DeleteDeviceResponse.fromJson(value);
+        case 'DeleteDeviceResponseData':
+          return DeleteDeviceResponseData.fromJson(value);
+        case 'DeleteDiscordResponse':
+          return DeleteDiscordResponse.fromJson(value);
+        case 'DeleteDiscordResponseData':
+          return DeleteDiscordResponseData.fromJson(value);
         case 'DeleteDropResponse':
           return DeleteDropResponse.fromJson(value);
         case 'DeleteEventResponse':
@@ -2905,8 +5039,22 @@ class ApiClient {
           return DeleteFundingMemberResponseData.fromJson(value);
         case 'DeleteFundingMemberResponseDataMembers':
           return DeleteFundingMemberResponseDataMembers.fromJson(value);
+        case 'DeleteIntegrationLinearResponse':
+          return DeleteIntegrationLinearResponse.fromJson(value);
+        case 'DeleteIntegrationSentryResponse':
+          return DeleteIntegrationSentryResponse.fromJson(value);
         case 'DeleteListingResponse':
           return DeleteListingResponse.fromJson(value);
+        case 'DeleteListingWordRuleResponse':
+          return DeleteListingWordRuleResponse.fromJson(value);
+        case 'DeleteListingWordRuleResponseData':
+          return DeleteListingWordRuleResponseData.fromJson(value);
+        case 'DeleteListingWordRuleResponseDataRule':
+          return DeleteListingWordRuleResponseDataRule.fromJson(value);
+        case 'DeleteListingWordRuleResponseDataRuleFieldsItem':
+          return DeleteListingWordRuleResponseDataRuleFieldsItemTypeTransformer().decode(value);
+        case 'DeleteLiveClipResponse':
+          return DeleteLiveClipResponse.fromJson(value);
         case 'DeleteMobilePushTokenResponse':
           return DeleteMobilePushTokenResponse.fromJson(value);
         case 'DeletePolicyPresetResponse':
@@ -2915,18 +5063,26 @@ class ApiClient {
           return DeleteShowroomResponse.fromJson(value);
         case 'DeleteShowroomResponseData':
           return DeleteShowroomResponseData.fromJson(value);
+        case 'DeleteSkuPresetResponse':
+          return DeleteSkuPresetResponse.fromJson(value);
         case 'DeleteSpatialSceneGrantResponse':
           return DeleteSpatialSceneGrantResponse.fromJson(value);
         case 'DeleteSpatialSceneGrantResponseData':
           return DeleteSpatialSceneGrantResponseData.fromJson(value);
+        case 'DeleteSpatialSceneNodeRequest':
+          return DeleteSpatialSceneNodeRequest.fromJson(value);
         case 'DeleteSpatialSceneNodeResponse':
           return DeleteSpatialSceneNodeResponse.fromJson(value);
         case 'DeleteSpatialSceneNodeResponseData':
           return DeleteSpatialSceneNodeResponseData.fromJson(value);
+        case 'DeleteSpatialSceneWarehouseStockRequest':
+          return DeleteSpatialSceneWarehouseStockRequest.fromJson(value);
         case 'DeleteStoryResponse':
           return DeleteStoryResponse.fromJson(value);
-        case 'DeleteStoryResponseData':
-          return DeleteStoryResponseData.fromJson(value);
+        case 'DeleteTeamRoleResponse':
+          return DeleteTeamRoleResponse.fromJson(value);
+        case 'DeleteTeamRoleResponseData':
+          return DeleteTeamRoleResponseData.fromJson(value);
         case 'DeleteVaultMarketAutoBuyResponse':
           return DeleteVaultMarketAutoBuyResponse.fromJson(value);
         case 'DeleteVaultMarketFollowCopyWatchResponse':
@@ -2943,6 +5099,10 @@ class ApiClient {
           return DeleteVaultMarketWidgetTokenByIdResponse.fromJson(value);
         case 'DeleteVaultMarketWidgetTokenResponse':
           return DeleteVaultMarketWidgetTokenResponse.fromJson(value);
+        case 'DeleteWholesaleCatalogAccessResponse':
+          return DeleteWholesaleCatalogAccessResponse.fromJson(value);
+        case 'DeleteWholesaleCatalogAccessResponseData':
+          return DeleteWholesaleCatalogAccessResponseData.fromJson(value);
         case 'DeleteWorkflowResponse':
           return DeleteWorkflowResponse.fromJson(value);
         case 'DeleteWorkflowResponseData':
@@ -2967,6 +5127,8 @@ class ApiClient {
           return DeleteWorldExperiencePlaceCollabScriptResponse.fromJson(value);
         case 'DeleteWorldExperiencePlaceCollabScriptResponseData':
           return DeleteWorldExperiencePlaceCollabScriptResponseData.fromJson(value);
+        case 'DeleteWorldExperienceRequest':
+          return DeleteWorldExperienceRequest.fromJson(value);
         case 'DeleteWorldExperienceResponse':
           return DeleteWorldExperienceResponse.fromJson(value);
         case 'DeleteWorldExperienceResponseData':
@@ -3007,6 +5169,12 @@ class ApiClient {
           return DeleteWorldSpaceResponse.fromJson(value);
         case 'DeleteWorldSpaceResponseData':
           return DeleteWorldSpaceResponseData.fromJson(value);
+        case 'DetectedEventEventResponse':
+          return DetectedEventEventResponse.fromJson(value);
+        case 'DetectedEventEventResponseData':
+          return DetectedEventEventResponseData.fromJson(value);
+        case 'DetectedEventEventResponseDataEvent':
+          return DetectedEventEventResponseDataEvent.fromJson(value);
         case 'DeveloperAppCertificationResponse':
           return DeveloperAppCertificationResponse.fromJson(value);
         case 'DeveloperAppCertificationResponseData':
@@ -3025,6 +5193,10 @@ class ApiClient {
           return DiscountCodeResponse.fromJson(value);
         case 'DiscountCodeResponseData':
           return DiscountCodeResponseData.fromJson(value);
+        case 'DiscountGiftCardResponse':
+          return DiscountGiftCardResponse.fromJson(value);
+        case 'EnabledRequest':
+          return EnabledRequest.fromJson(value);
         case 'Error':
           return Error.fromJson(value);
         case 'ErrorError':
@@ -3033,8 +5205,6 @@ class ApiClient {
           return EventResponse.fromJson(value);
         case 'FromTo':
           return FromTo.fromJson(value);
-        case 'FromTo2':
-          return FromTo2.fromJson(value);
         case 'FundingPoolResponse':
           return FundingPoolResponse.fromJson(value);
         case 'FundingPoolResponseData':
@@ -3065,6 +5235,24 @@ class ApiClient {
           return GetAccountIdentityVerificationResponseData.fromJson(value);
         case 'GetAccountIdentityVerificationResponseDataLastError':
           return GetAccountIdentityVerificationResponseDataLastError.fromJson(value);
+        case 'GetAccountNotificationPreferenceResponse':
+          return GetAccountNotificationPreferenceResponse.fromJson(value);
+        case 'GetAccountNotificationPreferenceResponseChannelsItem':
+          return GetAccountNotificationPreferenceResponseChannelsItemTypeTransformer().decode(value);
+        case 'GetAccountNotificationPreferenceResponseGroups':
+          return GetAccountNotificationPreferenceResponseGroups.fromJson(value);
+        case 'GetAccountNotificationPreferenceResponseSchedule':
+          return GetAccountNotificationPreferenceResponseSchedule.fromJson(value);
+        case 'GetAccountNotificationPreferenceResponseScheduleDigest':
+          return GetAccountNotificationPreferenceResponseScheduleDigest.fromJson(value);
+        case 'GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem':
+          return GetAccountNotificationPreferenceResponseScheduleDigestGroupsItemTypeTransformer().decode(value);
+        case 'GetAccountNotificationPreferenceResponseScheduleQuietHours':
+          return GetAccountNotificationPreferenceResponseScheduleQuietHours.fromJson(value);
+        case 'GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem':
+          return GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItemTypeTransformer().decode(value);
+        case 'GetAccountSignInIdentityResponse':
+          return GetAccountSignInIdentityResponse.fromJson(value);
         case 'GetActionLogExportDownloadResponse':
           return GetActionLogExportDownloadResponse.fromJson(value);
         case 'GetActionLogExportResponse':
@@ -3093,20 +5281,72 @@ class ApiClient {
           return GetAdOffsiteResponseData.fromJson(value);
         case 'GetAdOffsiteResponseDataTerms':
           return GetAdOffsiteResponseDataTerms.fromJson(value);
+        case 'GetAiKeyResolutionResponse':
+          return GetAiKeyResolutionResponse.fromJson(value);
+        case 'GetAiKeyResolutionResponseFeatures':
+          return GetAiKeyResolutionResponseFeatures.fromJson(value);
+        case 'GetAiKeyResolutionResponseFeaturesFallback':
+          return GetAiKeyResolutionResponseFeaturesFallback.fromJson(value);
+        case 'GetAiKeyResolutionResponseGroups':
+          return GetAiKeyResolutionResponseGroups.fromJson(value);
+        case 'GetAiKeyResponse':
+          return GetAiKeyResponse.fromJson(value);
+        case 'GetAiKeyResponseKeys':
+          return GetAiKeyResponseKeys.fromJson(value);
         case 'GetAiProviderResponse':
           return GetAiProviderResponse.fromJson(value);
         case 'GetAiProviderResponseProviders':
           return GetAiProviderResponseProviders.fromJson(value);
+        case 'GetAiRoutingResponse':
+          return GetAiRoutingResponse.fromJson(value);
+        case 'GetAiRoutingResponseGroups':
+          return GetAiRoutingResponseGroups.fromJson(value);
+        case 'GetAiRoutingResponseImage':
+          return GetAiRoutingResponseImage.fromJson(value);
+        case 'GetAiRoutingResponseImageSupportedProvidersItem':
+          return GetAiRoutingResponseImageSupportedProvidersItemTypeTransformer().decode(value);
         case 'GetAiStatusResponse':
           return GetAiStatusResponse.fromJson(value);
-        case 'GetAiStatusResponseCapabilities':
-          return GetAiStatusResponseCapabilities.fromJson(value);
-        case 'GetAiStatusResponseCustomConfig':
-          return GetAiStatusResponseCustomConfig.fromJson(value);
-        case 'GetAiStatusResponseImage':
-          return GetAiStatusResponseImage.fromJson(value);
-        case 'GetAiStatusResponseImageSupportedProvidersItem':
-          return GetAiStatusResponseImageSupportedProvidersItemTypeTransformer().decode(value);
+        case 'GetAiStatusResponseOneOf1Actions':
+          return GetAiStatusResponseOneOf1Actions.fromJson(value);
+        case 'GetAiStatusResponseOneOfActions':
+          return GetAiStatusResponseOneOfActions.fromJson(value);
+        case 'GetAiStatusResponseOneOfCapabilities':
+          return GetAiStatusResponseOneOfCapabilities.fromJson(value);
+        case 'GetAnalyticAutomationByWorkflowIdResponse':
+          return GetAnalyticAutomationByWorkflowIdResponse.fromJson(value);
+        case 'GetAnalyticAutomationByWorkflowIdResponseSeries':
+          return GetAnalyticAutomationByWorkflowIdResponseSeries.fromJson(value);
+        case 'GetAnalyticAutomationByWorkflowIdResponseWindow':
+          return GetAnalyticAutomationByWorkflowIdResponseWindow.fromJson(value);
+        case 'GetAnalyticAutomationByWorkflowIdResponseWorkflow':
+          return GetAnalyticAutomationByWorkflowIdResponseWorkflow.fromJson(value);
+        case 'GetAnalyticAutomationByWorkflowIdResponseWorkflowCost':
+          return GetAnalyticAutomationByWorkflowIdResponseWorkflowCost.fromJson(value);
+        case 'GetAnalyticAutomationByWorkflowIdResponseWorkflowTouchesByAction':
+          return GetAnalyticAutomationByWorkflowIdResponseWorkflowTouchesByAction.fromJson(value);
+        case 'GetAnalyticAutomationResponse':
+          return GetAnalyticAutomationResponse.fromJson(value);
+        case 'GetAnalyticAutomationResponseTotals':
+          return GetAnalyticAutomationResponseTotals.fromJson(value);
+        case 'GetAnalyticBenchmarkResponse':
+          return GetAnalyticBenchmarkResponse.fromJson(value);
+        case 'GetAnalyticBenchmarkResponseData':
+          return GetAnalyticBenchmarkResponseData.fromJson(value);
+        case 'GetAnalyticBenchmarkResponseDataByPlatform':
+          return GetAnalyticBenchmarkResponseDataByPlatform.fromJson(value);
+        case 'GetAnalyticBenchmarkResponseDataByPlatformMetrics':
+          return GetAnalyticBenchmarkResponseDataByPlatformMetrics.fromJson(value);
+        case 'GetAnalyticBenchmarkResponseDataOverall':
+          return GetAnalyticBenchmarkResponseDataOverall.fromJson(value);
+        case 'GetAnalyticBenchmarkResponseDataOverallMetrics':
+          return GetAnalyticBenchmarkResponseDataOverallMetrics.fromJson(value);
+        case 'GetAnalyticBenchmarkResponseDataOverallMetricsMedianDaysToSell':
+          return GetAnalyticBenchmarkResponseDataOverallMetricsMedianDaysToSell.fromJson(value);
+        case 'GetAnalyticBenchmarkSharingResponse':
+          return GetAnalyticBenchmarkSharingResponse.fromJson(value);
+        case 'GetAnalyticBenchmarkSharingResponseData':
+          return GetAnalyticBenchmarkSharingResponseData.fromJson(value);
         case 'GetAnalyticBookkeepingResponse':
           return GetAnalyticBookkeepingResponse.fromJson(value);
         case 'GetAnalyticBookkeepingResponseAnnualTotals':
@@ -3179,6 +5419,18 @@ class ApiClient {
           return GetAnalyticExperimentResponseDataPage.fromJson(value);
         case 'GetAnalyticExperimentResponseDataRows':
           return GetAnalyticExperimentResponseDataRows.fromJson(value);
+        case 'GetAnalyticGoalProgressResponse':
+          return GetAnalyticGoalProgressResponse.fromJson(value);
+        case 'GetAnalyticGoalProgressResponseData':
+          return GetAnalyticGoalProgressResponseData.fromJson(value);
+        case 'GetAnalyticGoalProgressResponseDataRows':
+          return GetAnalyticGoalProgressResponseDataRows.fromJson(value);
+        case 'GetAnalyticGoalProgressResponseDataRowsWindow':
+          return GetAnalyticGoalProgressResponseDataRowsWindow.fromJson(value);
+        case 'GetAnalyticGoalResponse':
+          return GetAnalyticGoalResponse.fromJson(value);
+        case 'GetAnalyticGoalResponseData':
+          return GetAnalyticGoalResponseData.fromJson(value);
         case 'GetAnalyticInventoryResponse':
           return GetAnalyticInventoryResponse.fromJson(value);
         case 'GetAnalyticInventoryResponseData':
@@ -3251,10 +5503,34 @@ class ApiClient {
           return GetAnalyticMarketplaceResponseDataInsights.fromJson(value);
         case 'GetAnalyticMarketplaceResponseDataInsightsAction':
           return GetAnalyticMarketplaceResponseDataInsightsAction.fromJson(value);
+        case 'GetAnalyticMarketplaceResponseDataInsightsSubject':
+          return GetAnalyticMarketplaceResponseDataInsightsSubject.fromJson(value);
+        case 'GetAnalyticMarketplaceResponseDataReturnReasons':
+          return GetAnalyticMarketplaceResponseDataReturnReasons.fromJson(value);
         case 'GetAnalyticMarketplaceResponseDataRows':
           return GetAnalyticMarketplaceResponseDataRows.fromJson(value);
         case 'GetAnalyticMarketplaceResponseDataRowsMetrics':
           return GetAnalyticMarketplaceResponseDataRowsMetrics.fromJson(value);
+        case 'GetAnalyticOfferResponse':
+          return GetAnalyticOfferResponse.fromJson(value);
+        case 'GetAnalyticOfferResponseData':
+          return GetAnalyticOfferResponseData.fromJson(value);
+        case 'GetAnalyticOfferResponseDataByPlatform':
+          return GetAnalyticOfferResponseDataByPlatform.fromJson(value);
+        case 'GetAnalyticOfferResponseDataBySource':
+          return GetAnalyticOfferResponseDataBySource.fromJson(value);
+        case 'GetAnalyticOfferResponseDataDiscountBands':
+          return GetAnalyticOfferResponseDataDiscountBands.fromJson(value);
+        case 'GetAnalyticOfferResponseDataKpis':
+          return GetAnalyticOfferResponseDataKpis.fromJson(value);
+        case 'GetAnalyticOfferResponseDataKpisOffers':
+          return GetAnalyticOfferResponseDataKpisOffers.fromJson(value);
+        case 'GetAnalyticOfferResponseDataKpisOffersDelta':
+          return GetAnalyticOfferResponseDataKpisOffersDelta.fromJson(value);
+        case 'GetAnalyticOfferResponseDataSeries':
+          return GetAnalyticOfferResponseDataSeries.fromJson(value);
+        case 'GetAnalyticOfferResponseDataTotals':
+          return GetAnalyticOfferResponseDataTotals.fromJson(value);
         case 'GetAnalyticOverviewResponse':
           return GetAnalyticOverviewResponse.fromJson(value);
         case 'GetAnalyticOverviewResponseData':
@@ -3265,10 +5541,6 @@ class ApiClient {
           return GetAnalyticOverviewResponseDataByStore.fromJson(value);
         case 'GetAnalyticOverviewResponseDataKpis':
           return GetAnalyticOverviewResponseDataKpis.fromJson(value);
-        case 'GetAnalyticOverviewResponseDataKpisNetSales':
-          return GetAnalyticOverviewResponseDataKpisNetSales.fromJson(value);
-        case 'GetAnalyticOverviewResponseDataKpisNetSalesDelta':
-          return GetAnalyticOverviewResponseDataKpisNetSalesDelta.fromJson(value);
         case 'GetAnalyticOverviewResponseDataSeries':
           return GetAnalyticOverviewResponseDataSeries.fromJson(value);
         case 'GetAnalyticOverviewResponseDataSeriesCompare':
@@ -3351,10 +5623,50 @@ class ApiClient {
           return GetAppListingAllowanceResponse.fromJson(value);
         case 'GetAppListingAllowanceResponseData':
           return GetAppListingAllowanceResponseData.fromJson(value);
+        case 'GetAssigneeResponse':
+          return GetAssigneeResponse.fromJson(value);
+        case 'GetAssigneeResponseMembers':
+          return GetAssigneeResponseMembers.fromJson(value);
+        case 'GetAutomationActivityOutcomeResponse':
+          return GetAutomationActivityOutcomeResponse.fromJson(value);
+        case 'GetAutomationActivityOutcomeResponseData':
+          return GetAutomationActivityOutcomeResponseData.fromJson(value);
+        case 'GetAutomationActivityOutcomeResponseDataByKind':
+          return GetAutomationActivityOutcomeResponseDataByKind.fromJson(value);
+        case 'GetAutomationActivityOutcomeResponseDataLift':
+          return GetAutomationActivityOutcomeResponseDataLift.fromJson(value);
+        case 'GetAutomationActivityOutcomeResponseDataTreated':
+          return GetAutomationActivityOutcomeResponseDataTreated.fromJson(value);
+        case 'GetAutomationActivityOutcomeResponseDataTreatedTotals':
+          return GetAutomationActivityOutcomeResponseDataTreatedTotals.fromJson(value);
+        case 'GetAutomationActivityOutcomeResponseDataUntreated':
+          return GetAutomationActivityOutcomeResponseDataUntreated.fromJson(value);
+        case 'GetAutomationActivityResponse':
+          return GetAutomationActivityResponse.fromJson(value);
+        case 'GetAutomationActivityResponseData':
+          return GetAutomationActivityResponseData.fromJson(value);
+        case 'GetAutomationActivityResponseDataCaps':
+          return GetAutomationActivityResponseDataCaps.fromJson(value);
+        case 'GetAutomationActivityResponseDataCapsItems':
+          return GetAutomationActivityResponseDataCapsItems.fromJson(value);
+        case 'GetAutomationActivityResponseDataNext':
+          return GetAutomationActivityResponseDataNext.fromJson(value);
+        case 'GetAutomationActivityResponseDataNextItems':
+          return GetAutomationActivityResponseDataNextItems.fromJson(value);
+        case 'GetAutomationActivityResponseDataNextItemsActionsItem':
+          return GetAutomationActivityResponseDataNextItemsActionsItemTypeTransformer().decode(value);
+        case 'GetAutomationActivityResponseDataSummary':
+          return GetAutomationActivityResponseDataSummary.fromJson(value);
+        case 'GetAutomationActivityResponseDataSummaryCounts':
+          return GetAutomationActivityResponseDataSummaryCounts.fromJson(value);
+        case 'GetAutomationActivityResponseDataSummaryPlatforms':
+          return GetAutomationActivityResponseDataSummaryPlatforms.fromJson(value);
         case 'GetAutomationCatalogResponse':
           return GetAutomationCatalogResponse.fromJson(value);
         case 'GetAutomationCatalogResponseTriggerTypes':
           return GetAutomationCatalogResponseTriggerTypes.fromJson(value);
+        case 'GetAutomationGuardrailUsageResponse':
+          return GetAutomationGuardrailUsageResponse.fromJson(value);
         case 'GetAutomationRuleExportByIdResponse':
           return GetAutomationRuleExportByIdResponse.fromJson(value);
         case 'GetAutomationRuleExportByIdResponseCondition':
@@ -3367,6 +5679,16 @@ class ApiClient {
           return GetAutomationRuleExportResponse.fromJson(value);
         case 'GetAutomationRuleResponse':
           return GetAutomationRuleResponse.fromJson(value);
+        case 'GetBillingUsagePolicyResponse':
+          return GetBillingUsagePolicyResponse.fromJson(value);
+        case 'GetBillingUsagePolicyResponseData':
+          return GetBillingUsagePolicyResponseData.fromJson(value);
+        case 'GetBillingUsageResponse':
+          return GetBillingUsageResponse.fromJson(value);
+        case 'GetBillingUsageResponseData':
+          return GetBillingUsageResponseData.fromJson(value);
+        case 'GetBillingUsageResponseDataLimits':
+          return GetBillingUsageResponseDataLimits.fromJson(value);
         case 'GetBook1099kResponse':
           return GetBook1099kResponse.fromJson(value);
         case 'GetBook1099kResponseData':
@@ -3383,6 +5705,28 @@ class ApiClient {
           return GetBookExpenseResponseDataRange.fromJson(value);
         case 'GetBookExpenseResponseDataRows':
           return GetBookExpenseResponseDataRows.fromJson(value);
+        case 'GetBookNexusResponse':
+          return GetBookNexusResponse.fromJson(value);
+        case 'GetBookNexusResponseData':
+          return GetBookNexusResponseData.fromJson(value);
+        case 'GetBookNexusResponseDataStates':
+          return GetBookNexusResponseDataStates.fromJson(value);
+        case 'GetBookNexusResponseDataStatesByChannel':
+          return GetBookNexusResponseDataStatesByChannel.fromJson(value);
+        case 'GetBookNexusResponseDataStatesThreshold':
+          return GetBookNexusResponseDataStatesThreshold.fromJson(value);
+        case 'GetBookNexusResponseDataStatesTrailing12':
+          return GetBookNexusResponseDataStatesTrailing12.fromJson(value);
+        case 'GetBookNexusResponseDataWindows':
+          return GetBookNexusResponseDataWindows.fromJson(value);
+        case 'GetBookReceiptInboxReceiptResponse':
+          return GetBookReceiptInboxReceiptResponse.fromJson(value);
+        case 'GetBookReceiptInboxReceiptResponseData':
+          return GetBookReceiptInboxReceiptResponseData.fromJson(value);
+        case 'GetBookReceiptInboxResponse':
+          return GetBookReceiptInboxResponse.fromJson(value);
+        case 'GetBookReceiptInboxResponseData':
+          return GetBookReceiptInboxResponseData.fromJson(value);
         case 'GetBookResponse':
           return GetBookResponse.fromJson(value);
         case 'GetBookResponseData':
@@ -3391,6 +5735,8 @@ class ApiClient {
           return GetBookResponseDataByMarketplace.fromJson(value);
         case 'GetBookResponseDataByMarketplaceForm1099k':
           return GetBookResponseDataByMarketplaceForm1099k.fromJson(value);
+        case 'GetBookResponseDataByStore':
+          return GetBookResponseDataByStore.fromJson(value);
         case 'GetBookResponseDataCogsDetail':
           return GetBookResponseDataCogsDetail.fromJson(value);
         case 'GetBookResponseDataCogsDetailSnapshotCoverage':
@@ -3405,6 +5751,8 @@ class ApiClient {
           return GetBookResponseDataHealth.fromJson(value);
         case 'GetBookResponseDataKpis':
           return GetBookResponseDataKpis.fromJson(value);
+        case 'GetBookResponseDataLiabilities':
+          return GetBookResponseDataLiabilities.fromJson(value);
         case 'GetBookResponseDataMileage':
           return GetBookResponseDataMileage.fromJson(value);
         case 'GetBookResponseDataMonthly':
@@ -3413,6 +5761,12 @@ class ApiClient {
           return GetBookResponseDataPnl.fromJson(value);
         case 'GetBookResponseDataPnlIncome':
           return GetBookResponseDataPnlIncome.fromJson(value);
+        case 'GetBookResponseDataPrograms':
+          return GetBookResponseDataPrograms.fromJson(value);
+        case 'GetBookResponseDataProgramsRentals':
+          return GetBookResponseDataProgramsRentals.fromJson(value);
+        case 'GetBookResponseDataProgramsTips':
+          return GetBookResponseDataProgramsTips.fromJson(value);
         case 'GetBookResponseDataSalesTax':
           return GetBookResponseDataSalesTax.fromJson(value);
         case 'GetBookResponseDataSalesTaxCrosslyNotCollected':
@@ -3445,6 +5799,16 @@ class ApiClient {
           return GetBrandingBrandResponse.fromJson(value);
         case 'GetBrandingBrandResponseData':
           return GetBrandingBrandResponseData.fromJson(value);
+        case 'GetBrandingBrandTermResponse':
+          return GetBrandingBrandTermResponse.fromJson(value);
+        case 'GetBrandingBrandTermResponseData':
+          return GetBrandingBrandTermResponseData.fromJson(value);
+        case 'GetBrandingBrandTermResponseDataCurrent':
+          return GetBrandingBrandTermResponseDataCurrent.fromJson(value);
+        case 'GetBrandingBrandTermResponseDataHistory':
+          return GetBrandingBrandTermResponseDataHistory.fromJson(value);
+        case 'GetBrandingBrandTermResponseDataUsage':
+          return GetBrandingBrandTermResponseDataUsage.fromJson(value);
         case 'GetBrandingBusinessVerificationResponse':
           return GetBrandingBusinessVerificationResponse.fromJson(value);
         case 'GetBrandingBusinessVerificationResponseData':
@@ -3541,12 +5905,16 @@ class ApiClient {
           return GetCbxTreasuryResponse.fromJson(value);
         case 'GetCbxTreasuryResponseData':
           return GetCbxTreasuryResponseData.fromJson(value);
+        case 'GetChannelAccountDefaultResponse':
+          return GetChannelAccountDefaultResponse.fromJson(value);
+        case 'GetChannelAccountHistoryImportResponse':
+          return GetChannelAccountHistoryImportResponse.fromJson(value);
         case 'GetConnectionEmailResponse':
           return GetConnectionEmailResponse.fromJson(value);
         case 'GetConnectionEmailResponseData':
           return GetConnectionEmailResponseData.fromJson(value);
-        case 'GetConnectionEmailResponseOauth':
-          return GetConnectionEmailResponseOauth.fromJson(value);
+        case 'GetConnectionEmailResponseDataStats':
+          return GetConnectionEmailResponseDataStats.fromJson(value);
         case 'GetConnectionExtensionOnlineResponse':
           return GetConnectionExtensionOnlineResponse.fromJson(value);
         case 'GetConnectionHealthResponse':
@@ -3565,6 +5933,18 @@ class ApiClient {
           return GetConnectionPolicyManagementOptionItem.fromJson(value);
         case 'GetConnectionPolicyManagementOptionResponse':
           return GetConnectionPolicyManagementOptionResponse.fromJson(value);
+        case 'GetConnectionSettingResponse':
+          return GetConnectionSettingResponse.fromJson(value);
+        case 'GetConnectionSettingResponseData':
+          return GetConnectionSettingResponseData.fromJson(value);
+        case 'GetConnectionStoreResponse':
+          return GetConnectionStoreResponse.fromJson(value);
+        case 'GetConnectionStoreResponseData':
+          return GetConnectionStoreResponseData.fromJson(value);
+        case 'GetConnectionStoreResponseDataAttachments':
+          return GetConnectionStoreResponseDataAttachments.fromJson(value);
+        case 'GetConnectionStoreResponseDataStores':
+          return GetConnectionStoreResponseDataStores.fromJson(value);
         case 'GetCosmAttestationProofResponse':
           return GetCosmAttestationProofResponse.fromJson(value);
         case 'GetCosmAttestationProofResponseData':
@@ -3627,8 +6007,6 @@ class ApiClient {
           return GetCreatorCollectionPerkResponse.fromJson(value);
         case 'GetCreatorCollectionPerkResponseData':
           return GetCreatorCollectionPerkResponseData.fromJson(value);
-        case 'GetCreatorCollectionPerkResponseDataNotices':
-          return GetCreatorCollectionPerkResponseDataNotices.fromJson(value);
         case 'GetCreatorCollectionPerkResponseDataPerksItem':
           return GetCreatorCollectionPerkResponseDataPerksItem.fromJson(value);
         case 'GetCreatorCollectionResponse':
@@ -3771,6 +6149,18 @@ class ApiClient {
           return GetCreatorTemplateResponseData.fromJson(value);
         case 'GetCustomerNoteResponse':
           return GetCustomerNoteResponse.fromJson(value);
+        case 'GetCustomerResolveResponse':
+          return GetCustomerResolveResponse.fromJson(value);
+        case 'GetCustomerResolveResponseBestRating':
+          return GetCustomerResolveResponseBestRating.fromJson(value);
+        case 'GetCustomerResolveResponseFlags':
+          return GetCustomerResolveResponseFlags.fromJson(value);
+        case 'GetCustomerResolveResponseLastOrder':
+          return GetCustomerResolveResponseLastOrder.fromJson(value);
+        case 'GetCustomerResolveResponseLoyalty':
+          return GetCustomerResolveResponseLoyalty.fromJson(value);
+        case 'GetCustomerResolveResponseOpenOffers':
+          return GetCustomerResolveResponseOpenOffers.fromJson(value);
         case 'GetCustomerResponse':
           return GetCustomerResponse.fromJson(value);
         case 'GetCustomerResponseContact':
@@ -3787,10 +6177,44 @@ class ApiClient {
           return GetDaoProposalTallyResponse.fromJson(value);
         case 'GetDaoProposalTallyResponseData':
           return GetDaoProposalTallyResponseData.fromJson(value);
+        case 'GetDaoSubjectParticipationResponse':
+          return GetDaoSubjectParticipationResponse.fromJson(value);
+        case 'GetDaoSubjectParticipationResponseData':
+          return GetDaoSubjectParticipationResponseData.fromJson(value);
+        case 'GetDaoSubjectParticipationResponseDataPower':
+          return GetDaoSubjectParticipationResponseDataPower.fromJson(value);
+        case 'GetDaoSubjectParticipationResponseDataSummary':
+          return GetDaoSubjectParticipationResponseDataSummary.fromJson(value);
+        case 'GetDaoSubjectParticipationResponseDataVotes':
+          return GetDaoSubjectParticipationResponseDataVotes.fromJson(value);
         case 'GetDepartmentResponse':
           return GetDepartmentResponse.fromJson(value);
+        case 'GetDesignToolResponse':
+          return GetDesignToolResponse.fromJson(value);
+        case 'GetDesignToolResponseData':
+          return GetDesignToolResponseData.fromJson(value);
         case 'GetDetectedEventEventResponse':
           return GetDetectedEventEventResponse.fromJson(value);
+        case 'GetDetectedEventOverviewResponse':
+          return GetDetectedEventOverviewResponse.fromJson(value);
+        case 'GetDetectedEventOverviewResponseData':
+          return GetDetectedEventOverviewResponseData.fromJson(value);
+        case 'GetDetectedEventOverviewResponseDataHeadlines':
+          return GetDetectedEventOverviewResponseDataHeadlines.fromJson(value);
+        case 'GetDetectedEventOverviewResponseDataSituations':
+          return GetDetectedEventOverviewResponseDataSituations.fromJson(value);
+        case 'GetDetectedEventRuleResponse':
+          return GetDetectedEventRuleResponse.fromJson(value);
+        case 'GetDetectedEventRuleResponseData':
+          return GetDetectedEventRuleResponseData.fromJson(value);
+        case 'GetDetectedEventRuleResponseDataSituation':
+          return GetDetectedEventRuleResponseDataSituation.fromJson(value);
+        case 'GetDetectedEventRuleResponseDataSituationChoices':
+          return GetDetectedEventRuleResponseDataSituationChoices.fromJson(value);
+        case 'GetDetectedEventStartingPointResponse':
+          return GetDetectedEventStartingPointResponse.fromJson(value);
+        case 'GetDetectedEventStartingPointResponseData':
+          return GetDetectedEventStartingPointResponseData.fromJson(value);
         case 'GetDeveloperAppCertificationResponse':
           return GetDeveloperAppCertificationResponse.fromJson(value);
         case 'GetDeveloperAppCertificationResponseData':
@@ -3825,6 +6249,12 @@ class ApiClient {
           return GetDeveloperAppProfileResponse.fromJson(value);
         case 'GetDeveloperAppProfileResponseData':
           return GetDeveloperAppProfileResponseData.fromJson(value);
+        case 'GetDeveloperAppResponse':
+          return GetDeveloperAppResponse.fromJson(value);
+        case 'GetDeveloperAppResponseMeta':
+          return GetDeveloperAppResponseMeta.fromJson(value);
+        case 'GetDeveloperAppResponseMetaStores':
+          return GetDeveloperAppResponseMetaStores.fromJson(value);
         case 'GetDeveloperAppReviewResponse':
           return GetDeveloperAppReviewResponse.fromJson(value);
         case 'GetDeveloperAppReviewResponseData':
@@ -3835,12 +6265,66 @@ class ApiClient {
           return GetDeveloperAppReviewResponseDataVerification.fromJson(value);
         case 'GetDeveloperAppVerificationResponse':
           return GetDeveloperAppVerificationResponse.fromJson(value);
+        case 'GetDeviceOverviewResponse':
+          return GetDeviceOverviewResponse.fromJson(value);
+        case 'GetDeviceOverviewResponseData':
+          return GetDeviceOverviewResponseData.fromJson(value);
+        case 'GetDeviceOverviewResponseDataDesktop':
+          return GetDeviceOverviewResponseDataDesktop.fromJson(value);
+        case 'GetDeviceOverviewResponseDataDesktopComputers':
+          return GetDeviceOverviewResponseDataDesktopComputers.fromJson(value);
+        case 'GetDeviceOverviewResponseDataExtension':
+          return GetDeviceOverviewResponseDataExtension.fromJson(value);
+        case 'GetDeviceOverviewResponseDataExtensionKeptAccounts':
+          return GetDeviceOverviewResponseDataExtensionKeptAccounts.fromJson(value);
+        case 'GetDeviceOverviewResponseDataExtensionProfiles':
+          return GetDeviceOverviewResponseDataExtensionProfiles.fromJson(value);
+        case 'GetDeviceOverviewResponseDataPhones':
+          return GetDeviceOverviewResponseDataPhones.fromJson(value);
+        case 'GetDeviceOverviewResponseDataPhonesAppSessions':
+          return GetDeviceOverviewResponseDataPhonesAppSessions.fromJson(value);
+        case 'GetDeviceOverviewResponseDataPhonesPushTokens':
+          return GetDeviceOverviewResponseDataPhonesPushTokens.fromJson(value);
+        case 'GetDeviceOverviewResponseDataPrint':
+          return GetDeviceOverviewResponseDataPrint.fromJson(value);
+        case 'GetDeviceScaleResponse':
+          return GetDeviceScaleResponse.fromJson(value);
+        case 'GetDeviceScaleResponseOneOfRaw':
+          return GetDeviceScaleResponseOneOfRaw.fromJson(value);
+        case 'GetDeviceSettingResponse':
+          return GetDeviceSettingResponse.fromJson(value);
+        case 'GetDeviceSettingResponseData':
+          return GetDeviceSettingResponseData.fromJson(value);
+        case 'GetDeviceSettingResponseDataDefaults':
+          return GetDeviceSettingResponseDataDefaults.fromJson(value);
+        case 'GetDeviceSettingResponseDataKeepWarmCandidates':
+          return GetDeviceSettingResponseDataKeepWarmCandidates.fromJson(value);
+        case 'GetDeviceSettingResponseDataPrintMediaItem':
+          return GetDeviceSettingResponseDataPrintMediaItemTypeTransformer().decode(value);
+        case 'GetDeviceSettingResponseDataSettings':
+          return GetDeviceSettingResponseDataSettings.fromJson(value);
+        case 'GetDiscordResponse':
+          return GetDiscordResponse.fromJson(value);
+        case 'GetDiscordResponseData':
+          return GetDiscordResponseData.fromJson(value);
+        case 'GetDiscordResponseDataAlerts':
+          return GetDiscordResponseDataAlerts.fromJson(value);
+        case 'GetDiscordResponseDataAlertsMutedItem':
+          return GetDiscordResponseDataAlertsMutedItemTypeTransformer().decode(value);
+        case 'GetDiscordResponseDataFeeds':
+          return GetDiscordResponseDataFeeds.fromJson(value);
+        case 'GetDiscordResponseDataFeedsEventsItem':
+          return GetDiscordResponseDataFeedsEventsItemTypeTransformer().decode(value);
         case 'GetDiscountCodeResponse':
           return GetDiscountCodeResponse.fromJson(value);
         case 'GetDiscountCodeShareResponse':
           return GetDiscountCodeShareResponse.fromJson(value);
         case 'GetDiscountCodeShareResponseData':
           return GetDiscountCodeShareResponseData.fromJson(value);
+        case 'GetDiscountGiftCardSettingResponse':
+          return GetDiscountGiftCardSettingResponse.fromJson(value);
+        case 'GetDiscountGiftCardSettingResponseData':
+          return GetDiscountGiftCardSettingResponseData.fromJson(value);
         case 'GetDiscountHolderResponse':
           return GetDiscountHolderResponse.fromJson(value);
         case 'GetDiscountHolderResponseData':
@@ -3849,10 +6333,44 @@ class ApiClient {
           return GetDiscountHolderResponseDataChannelsItemTypeTransformer().decode(value);
         case 'GetDiscountHolderResponseDataUsage':
           return GetDiscountHolderResponseDataUsage.fromJson(value);
+        case 'GetDiscountOfferRuleResponse':
+          return GetDiscountOfferRuleResponse.fromJson(value);
+        case 'GetDiscountOfferRuleResponseData':
+          return GetDiscountOfferRuleResponseData.fromJson(value);
+        case 'GetDiscountOfferRuleResponseDataRules':
+          return GetDiscountOfferRuleResponseDataRules.fromJson(value);
+        case 'GetDiscountOfferRuleResponseDataRulesBands':
+          return GetDiscountOfferRuleResponseDataRulesBands.fromJson(value);
+        case 'GetDiscountOfferRuleResponseDataRulesExclusions':
+          return GetDiscountOfferRuleResponseDataRulesExclusions.fromJson(value);
+        case 'GetDiscountOfferRuleResponseDataRulesFollowUps':
+          return GetDiscountOfferRuleResponseDataRulesFollowUps.fromJson(value);
+        case 'GetDiscountOfferRuleResponseDataRulesPlatforms':
+          return GetDiscountOfferRuleResponseDataRulesPlatforms.fromJson(value);
+        case 'GetDiscountOfferRuleResponseDataWorkflows':
+          return GetDiscountOfferRuleResponseDataWorkflows.fromJson(value);
         case 'GetDropResponse':
           return GetDropResponse.fromJson(value);
         case 'GetDropResponseDrop':
           return GetDropResponseDrop.fromJson(value);
+        case 'GetEmailEventPreviewResponse':
+          return GetEmailEventPreviewResponse.fromJson(value);
+        case 'GetEmailEventPreviewResponseData':
+          return GetEmailEventPreviewResponseData.fromJson(value);
+        case 'GetEmailEventPreviewResponseDataAttachments':
+          return GetEmailEventPreviewResponseDataAttachments.fromJson(value);
+        case 'GetEmailEventPreviewResponseDataLinks':
+          return GetEmailEventPreviewResponseDataLinks.fromJson(value);
+        case 'GetEmailEventResponse':
+          return GetEmailEventResponse.fromJson(value);
+        case 'GetEmailEventResponseData':
+          return GetEmailEventResponseData.fromJson(value);
+        case 'GetEmailEventResponseDataMailbox':
+          return GetEmailEventResponseDataMailbox.fromJson(value);
+        case 'GetEmailEventResponseDataOutcome':
+          return GetEmailEventResponseDataOutcome.fromJson(value);
+        case 'GetEmailEventResponseDataOutcomeRef':
+          return GetEmailEventResponseDataOutcomeRef.fromJson(value);
         case 'GetEventAnalyticResponse':
           return GetEventAnalyticResponse.fromJson(value);
         case 'GetEventAnalyticResponseData':
@@ -3891,10 +6409,20 @@ class ApiClient {
           return GetFundingDrawInvoiceResponseData.fromJson(value);
         case 'GetFundingDrawResponse':
           return GetFundingDrawResponse.fromJson(value);
+        case 'GetFundingInvoiceAdvanceEligibilityResponse':
+          return GetFundingInvoiceAdvanceEligibilityResponse.fromJson(value);
+        case 'GetFundingInvoiceAdvanceEligibilityResponseData':
+          return GetFundingInvoiceAdvanceEligibilityResponseData.fromJson(value);
+        case 'GetFundingInvoiceAdvanceEligibilityResponseDataInvoices':
+          return GetFundingInvoiceAdvanceEligibilityResponseDataInvoices.fromJson(value);
+        case 'GetFundingInvoiceAdvanceEligibilityResponseDataLine':
+          return GetFundingInvoiceAdvanceEligibilityResponseDataLine.fromJson(value);
         case 'GetFundingLineResponse':
           return GetFundingLineResponse.fromJson(value);
         case 'GetFundingLineResponseData':
           return GetFundingLineResponseData.fromJson(value);
+        case 'GetFundingLineResponseDataLateRules':
+          return GetFundingLineResponseDataLateRules.fromJson(value);
         case 'GetFundingLineResponseDataLine':
           return GetFundingLineResponseDataLine.fromJson(value);
         case 'GetFundingLineResponseDataNextDue':
@@ -3967,6 +6495,10 @@ class ApiClient {
           return GetGradingPriceBookResponse.fromJson(value);
         case 'GetGradingPriceBookResponseGraders':
           return GetGradingPriceBookResponseGraders.fromJson(value);
+        case 'GetGradingSettingResponse':
+          return GetGradingSettingResponse.fromJson(value);
+        case 'GetGradingSettingResponseData':
+          return GetGradingSettingResponseData.fromJson(value);
         case 'GetGradingWorthResponse':
           return GetGradingWorthResponse.fromJson(value);
         case 'GetGradingWorthResponseWorth':
@@ -3987,8 +6519,6 @@ class ApiClient {
           return GetGroupBuyResponseDataPlacement.fromJson(value);
         case 'GetGroupBuyResponseDataProgress':
           return GetGroupBuyResponseDataProgress.fromJson(value);
-        case 'GetGroupBuyResponseDataTiers':
-          return GetGroupBuyResponseDataTiers.fromJson(value);
         case 'GetHomeResponse':
           return GetHomeResponse.fromJson(value);
         case 'GetHomeResponseDecor':
@@ -3999,8 +6529,6 @@ class ApiClient {
           return GetHomeResponseGiftShelfItems.fromJson(value);
         case 'GetHomeResponseGuestbook':
           return GetHomeResponseGuestbook.fromJson(value);
-        case 'GetHomeResponseGuestbookAuthor':
-          return GetHomeResponseGuestbookAuthor.fromJson(value);
         case 'GetHomeResponseLayout':
           return GetHomeResponseLayout.fromJson(value);
         case 'GetHomeResponseLayoutItem':
@@ -4027,6 +6555,24 @@ class ApiClient {
           return GetHomeResponseVaultWall.fromJson(value);
         case 'GetHomeResponseVaultWallUnits':
           return GetHomeResponseVaultWallUnits.fromJson(value);
+        case 'GetHubAgentGuardrailResponse':
+          return GetHubAgentGuardrailResponse.fromJson(value);
+        case 'GetHubAgentGuardrailResponseData':
+          return GetHubAgentGuardrailResponseData.fromJson(value);
+        case 'GetHubCapabilityResponse':
+          return GetHubCapabilityResponse.fromJson(value);
+        case 'GetHubCapabilityResponseData':
+          return GetHubCapabilityResponseData.fromJson(value);
+        case 'GetHubCapabilityResponseDataDecor':
+          return GetHubCapabilityResponseDataDecor.fromJson(value);
+        case 'GetHubCapabilityResponseDataFunding':
+          return GetHubCapabilityResponseDataFunding.fromJson(value);
+        case 'GetHubCapabilityResponseDataFundingWaitlist':
+          return GetHubCapabilityResponseDataFundingWaitlist.fromJson(value);
+        case 'GetHubCapabilityResponseDataInvoiceAdvance':
+          return GetHubCapabilityResponseDataInvoiceAdvance.fromJson(value);
+        case 'GetHubCapabilityResponseDataStaking':
+          return GetHubCapabilityResponseDataStaking.fromJson(value);
         case 'GetHubSetupResponse':
           return GetHubSetupResponse.fromJson(value);
         case 'GetHubSetupResponseData':
@@ -4039,6 +6585,10 @@ class ApiClient {
           return GetImportSiteResponseData.fromJson(value);
         case 'GetImportSiteResponseDataSites':
           return GetImportSiteResponseDataSites.fromJson(value);
+        case 'GetInboxAssigneeResponse':
+          return GetInboxAssigneeResponse.fromJson(value);
+        case 'GetInboxAssigneeResponseAssignees':
+          return GetInboxAssigneeResponseAssignees.fromJson(value);
         case 'GetInboxCannedResponseResponse':
           return GetInboxCannedResponseResponse.fromJson(value);
         case 'GetInboxConversationMessageResponse':
@@ -4049,10 +6599,64 @@ class ApiClient {
           return GetInboxCountResponse.fromJson(value);
         case 'GetInboxCountResponseNeedsReply':
           return GetInboxCountResponseNeedsReply.fromJson(value);
+        case 'GetInboxCountResponseTriage':
+          return GetInboxCountResponseTriage.fromJson(value);
         case 'GetInboxCountResponseUnread':
           return GetInboxCountResponseUnread.fromJson(value);
         case 'GetInboxResponse':
           return GetInboxResponse.fromJson(value);
+        case 'GetInboxSettingResponse':
+          return GetInboxSettingResponse.fromJson(value);
+        case 'GetInboxSettingResponseSettings':
+          return GetInboxSettingResponseSettings.fromJson(value);
+        case 'GetInboxSettingResponseSettingsAutoAssignRules':
+          return GetInboxSettingResponseSettingsAutoAssignRules.fromJson(value);
+        case 'GetIntegrationLinearResponse':
+          return GetIntegrationLinearResponse.fromJson(value);
+        case 'GetIntegrationLinearResponseConnection':
+          return GetIntegrationLinearResponseConnection.fromJson(value);
+        case 'GetIntegrationLinearResponseConnectionEvents':
+          return GetIntegrationLinearResponseConnectionEvents.fromJson(value);
+        case 'GetIntegrationLinearResponseConnectionProject':
+          return GetIntegrationLinearResponseConnectionProject.fromJson(value);
+        case 'GetIntegrationLinearResponseConnectionTeam':
+          return GetIntegrationLinearResponseConnectionTeam.fromJson(value);
+        case 'GetIntegrationLinearResponseEventRules':
+          return GetIntegrationLinearResponseEventRules.fromJson(value);
+        case 'GetIntegrationQuickbookResponse':
+          return GetIntegrationQuickbookResponse.fromJson(value);
+        case 'GetIntegrationQuickbookResponseData':
+          return GetIntegrationQuickbookResponseData.fromJson(value);
+        case 'GetIntegrationQuickbookResponseDataSettings':
+          return GetIntegrationQuickbookResponseDataSettings.fromJson(value);
+        case 'GetIntegrationQuickbookResponseDataSettingsAccounts':
+          return GetIntegrationQuickbookResponseDataSettingsAccounts.fromJson(value);
+        case 'GetIntegrationResponse':
+          return GetIntegrationResponse.fromJson(value);
+        case 'GetIntegrationResponseGroups':
+          return GetIntegrationResponseGroups.fromJson(value);
+        case 'GetIntegrationSentryResponse':
+          return GetIntegrationSentryResponse.fromJson(value);
+        case 'GetIntegrationSentryResponseInstallation':
+          return GetIntegrationSentryResponseInstallation.fromJson(value);
+        case 'GetIntegrationSlackChannelResponse':
+          return GetIntegrationSlackChannelResponse.fromJson(value);
+        case 'GetIntegrationSlackChannelResponseChannels':
+          return GetIntegrationSlackChannelResponseChannels.fromJson(value);
+        case 'GetIntegrationSlackResponse':
+          return GetIntegrationSlackResponse.fromJson(value);
+        case 'GetIntegrationSlackResponseInstallations':
+          return GetIntegrationSlackResponseInstallations.fromJson(value);
+        case 'GetIntegrationSlackResponseInstallationsNotify':
+          return GetIntegrationSlackResponseInstallationsNotify.fromJson(value);
+        case 'GetIntegrationSupabaseResponse':
+          return GetIntegrationSupabaseResponse.fromJson(value);
+        case 'GetIntegrationSupabaseResponseData':
+          return GetIntegrationSupabaseResponseData.fromJson(value);
+        case 'GetIntegrationSupabaseResponseDataCounts':
+          return GetIntegrationSupabaseResponseDataCounts.fromJson(value);
+        case 'GetIntegrationSupabaseResponseDataProject':
+          return GetIntegrationSupabaseResponseDataProject.fromJson(value);
         case 'GetInventoryAgingResponse':
           return GetInventoryAgingResponse.fromJson(value);
         case 'GetInventoryAgingResponseData':
@@ -4063,6 +6667,22 @@ class ApiClient {
           return GetInventoryCatalogMatchResponse.fromJson(value);
         case 'GetInventoryCatalogMatchResponseSuggestions':
           return GetInventoryCatalogMatchResponseSuggestions.fromJson(value);
+        case 'GetInventoryKitResponse':
+          return GetInventoryKitResponse.fromJson(value);
+        case 'GetInventoryKitResponseData':
+          return GetInventoryKitResponseData.fromJson(value);
+        case 'GetInventoryKitResponseDataComponents':
+          return GetInventoryKitResponseDataComponents.fromJson(value);
+        case 'GetInventoryLabelPrintSettingResponse':
+          return GetInventoryLabelPrintSettingResponse.fromJson(value);
+        case 'GetInventoryLabelPrintSettingResponseData':
+          return GetInventoryLabelPrintSettingResponseData.fromJson(value);
+        case 'GetInventoryLabelPrintSettingResponseDataDefaults':
+          return GetInventoryLabelPrintSettingResponseDataDefaults.fromJson(value);
+        case 'GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem':
+          return GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItemTypeTransformer().decode(value);
+        case 'GetInventoryLabelPrintSettingResponseDataTemplates':
+          return GetInventoryLabelPrintSettingResponseDataTemplates.fromJson(value);
         case 'GetInventoryLabelResponse':
           return GetInventoryLabelResponse.fromJson(value);
         case 'GetInventoryLabelStatResponse':
@@ -4087,6 +6707,26 @@ class ApiClient {
           return GetInventorySellThroughResponseDataComparison.fromJson(value);
         case 'GetInventorySellThroughResponseDataCurrent':
           return GetInventorySellThroughResponseDataCurrent.fromJson(value);
+        case 'GetInventoryStaleResponse':
+          return GetInventoryStaleResponse.fromJson(value);
+        case 'GetInventoryStaleResponseData':
+          return GetInventoryStaleResponseData.fromJson(value);
+        case 'GetInventoryStaleResponseDataItems':
+          return GetInventoryStaleResponseDataItems.fromJson(value);
+        case 'GetInventoryStockCountResponse':
+          return GetInventoryStockCountResponse.fromJson(value);
+        case 'GetInventoryStockCountResponseData':
+          return GetInventoryStockCountResponseData.fromJson(value);
+        case 'GetInventoryStockCountResponseDataLines':
+          return GetInventoryStockCountResponseDataLines.fromJson(value);
+        case 'GetInventoryStockCountVarianceResponse':
+          return GetInventoryStockCountVarianceResponse.fromJson(value);
+        case 'GetInventoryStockCountVarianceResponseData':
+          return GetInventoryStockCountVarianceResponseData.fromJson(value);
+        case 'GetInventoryStockCountVarianceResponseDataRows':
+          return GetInventoryStockCountVarianceResponseDataRows.fromJson(value);
+        case 'GetInventoryStockCountVarianceResponseDataTotals':
+          return GetInventoryStockCountVarianceResponseDataTotals.fromJson(value);
         case 'GetInventoryValueHistoryResponse':
           return GetInventoryValueHistoryResponse.fromJson(value);
         case 'GetInventoryValueHistoryResponseData':
@@ -4097,16 +6737,52 @@ class ApiClient {
           return GetListingAdListingItem.fromJson(value);
         case 'GetListingAdListingResponse':
           return GetListingAdListingResponse.fromJson(value);
+        case 'GetListingChangeSetResponse':
+          return GetListingChangeSetResponse.fromJson(value);
+        case 'GetListingChangeSetResponseData':
+          return GetListingChangeSetResponseData.fromJson(value);
+        case 'GetListingCsvColumnResponse':
+          return GetListingCsvColumnResponse.fromJson(value);
+        case 'GetListingCsvColumnResponseData':
+          return GetListingCsvColumnResponseData.fromJson(value);
+        case 'GetListingCsvColumnResponseDataColumns':
+          return GetListingCsvColumnResponseDataColumns.fromJson(value);
+        case 'GetListingCsvColumnResponseDataPresets':
+          return GetListingCsvColumnResponseDataPresets.fromJson(value);
+        case 'GetListingCustomDataResponse':
+          return GetListingCustomDataResponse.fromJson(value);
+        case 'GetListingCustomDataResponseData':
+          return GetListingCustomDataResponseData.fromJson(value);
+        case 'GetListingCustomDataResponseDataChannels':
+          return GetListingCustomDataResponseDataChannels.fromJson(value);
+        case 'GetListingDefaultResponse':
+          return GetListingDefaultResponse.fromJson(value);
+        case 'GetListingDefaultResponseData':
+          return GetListingDefaultResponseData.fromJson(value);
+        case 'GetListingDefaultResponseDataAi':
+          return GetListingDefaultResponseDataAi.fromJson(value);
+        case 'GetListingDefaultResponseDataAiInstructions':
+          return GetListingDefaultResponseDataAiInstructions.fromJson(value);
+        case 'GetListingDefaultResponseDataAiTemplates':
+          return GetListingDefaultResponseDataAiTemplates.fromJson(value);
         case 'GetListingFacetResponse':
           return GetListingFacetResponse.fromJson(value);
         case 'GetListingManagementResponse':
           return GetListingManagementResponse.fromJson(value);
         case 'GetListingManagementResponseData':
           return GetListingManagementResponseData.fromJson(value);
+        case 'GetListingOfferFloorResponse':
+          return GetListingOfferFloorResponse.fromJson(value);
+        case 'GetListingPhotoCleanupResponse':
+          return GetListingPhotoCleanupResponse.fromJson(value);
         case 'GetListingPlatformRecloneResponse':
           return GetListingPlatformRecloneResponse.fromJson(value);
         case 'GetListingPlatformRecloneResponseData':
           return GetListingPlatformRecloneResponseData.fromJson(value);
+        case 'GetListingReadinessResponse':
+          return GetListingReadinessResponse.fromJson(value);
+        case 'GetListingReadinessResponsePlatforms':
+          return GetListingReadinessResponsePlatforms.fromJson(value);
         case 'GetListingResponse':
           return GetListingResponse.fromJson(value);
         case 'GetListingResponsePlatformListings':
@@ -4119,10 +6795,72 @@ class ApiClient {
           return GetListingVariationGroupResponse.fromJson(value);
         case 'GetListingVariationGroupResponseGroup':
           return GetListingVariationGroupResponseGroup.fromJson(value);
+        case 'GetListingWordRuleResponse':
+          return GetListingWordRuleResponse.fromJson(value);
+        case 'GetListingWordRuleResponseData':
+          return GetListingWordRuleResponseData.fromJson(value);
+        case 'GetLiveDestinationResponse':
+          return GetLiveDestinationResponse.fromJson(value);
+        case 'GetLiveDestinationResponseData':
+          return GetLiveDestinationResponseData.fromJson(value);
+        case 'GetLiveSettingResponse':
+          return GetLiveSettingResponse.fromJson(value);
+        case 'GetLiveSettingResponseData':
+          return GetLiveSettingResponseData.fromJson(value);
+        case 'GetLiveSettingResponseDataSettings':
+          return GetLiveSettingResponseDataSettings.fromJson(value);
+        case 'GetLiveSettingResponseDataSettingsGiveaway':
+          return GetLiveSettingResponseDataSettingsGiveaway.fromJson(value);
+        case 'GetLiveShowUpcomingResponse':
+          return GetLiveShowUpcomingResponse.fromJson(value);
+        case 'GetLiveShowUpcomingResponseData':
+          return GetLiveShowUpcomingResponseData.fromJson(value);
+        case 'GetLiveShowUpcomingResponseWhatnot':
+          return GetLiveShowUpcomingResponseWhatnot.fromJson(value);
+        case 'GetLiveStreamAnalyticResponse':
+          return GetLiveStreamAnalyticResponse.fromJson(value);
+        case 'GetLiveStreamAnalyticResponseData':
+          return GetLiveStreamAnalyticResponseData.fromJson(value);
+        case 'GetLiveStreamAnalyticResponseDataItems':
+          return GetLiveStreamAnalyticResponseDataItems.fromJson(value);
+        case 'GetLiveStreamAnalyticResponseDataPoints':
+          return GetLiveStreamAnalyticResponseDataPoints.fromJson(value);
+        case 'GetLiveStreamAnalyticResponseDataTimeline':
+          return GetLiveStreamAnalyticResponseDataTimeline.fromJson(value);
+        case 'GetLiveStreamDestinationResponse':
+          return GetLiveStreamDestinationResponse.fromJson(value);
+        case 'GetLiveStreamDestinationResponseData':
+          return GetLiveStreamDestinationResponseData.fromJson(value);
+        case 'GetLiveStreamDestinationResponseDataDestinations':
+          return GetLiveStreamDestinationResponseDataDestinations.fromJson(value);
+        case 'GetLiveStreamPromoteResponse':
+          return GetLiveStreamPromoteResponse.fromJson(value);
+        case 'GetLiveStreamPromoteResponseData':
+          return GetLiveStreamPromoteResponseData.fromJson(value);
+        case 'GetLiveStreamPromoteResponseDataAutopilot':
+          return GetLiveStreamPromoteResponseDataAutopilot.fromJson(value);
+        case 'GetLiveStreamPromoteResponseDataDefaults':
+          return GetLiveStreamPromoteResponseDataDefaults.fromJson(value);
+        case 'GetLiveStreamPromoteResponseDataSent':
+          return GetLiveStreamPromoteResponseDataSent.fromJson(value);
+        case 'GetLiveStreamPromoteSettingResponse':
+          return GetLiveStreamPromoteSettingResponse.fromJson(value);
+        case 'GetLiveStreamPromoteSettingResponseData':
+          return GetLiveStreamPromoteSettingResponseData.fromJson(value);
         case 'GetLiveStreamRecapResponse':
           return GetLiveStreamRecapResponse.fromJson(value);
         case 'GetLiveStreamRecapResponseData':
           return GetLiveStreamRecapResponseData.fromJson(value);
+        case 'GetLocationContentResponse':
+          return GetLocationContentResponse.fromJson(value);
+        case 'GetLocationContentResponseData':
+          return GetLocationContentResponseData.fromJson(value);
+        case 'GetLocationContentResponseDataFill':
+          return GetLocationContentResponseDataFill.fromJson(value);
+        case 'GetLocationContentResponseDataItems':
+          return GetLocationContentResponseDataItems.fromJson(value);
+        case 'GetLocationContentResponseDataUnits':
+          return GetLocationContentResponseDataUnits.fromJson(value);
         case 'GetLookbookDesignResponse':
           return GetLookbookDesignResponse.fromJson(value);
         case 'GetLookbookDesignResponseData':
@@ -4157,8 +6895,12 @@ class ApiClient {
           return GetLoyaltyProgramResponse.fromJson(value);
         case 'GetLoyaltyProgramResponseData':
           return GetLoyaltyProgramResponseData.fromJson(value);
+        case 'GetLoyaltyProgramResponseDataEarnRules':
+          return GetLoyaltyProgramResponseDataEarnRules.fromJson(value);
         case 'GetLoyaltyProgramResponseDataPaidMembership':
           return GetLoyaltyProgramResponseDataPaidMembership.fromJson(value);
+        case 'GetLoyaltyProgramResponseDataRewards':
+          return GetLoyaltyProgramResponseDataRewards.fromJson(value);
         case 'GetLoyaltyProgramResponseDataTiers':
           return GetLoyaltyProgramResponseDataTiers.fromJson(value);
         case 'GetMagicAutoSettingResponse':
@@ -4229,6 +6971,12 @@ class ApiClient {
           return GetMarketVariantBookResponseData.fromJson(value);
         case 'GetMarketVariantBookResponseDataBids':
           return GetMarketVariantBookResponseDataBids.fromJson(value);
+        case 'GetMarketplaceAdCampaignResponse':
+          return GetMarketplaceAdCampaignResponse.fromJson(value);
+        case 'GetMarketplaceAdCampaignResponseData':
+          return GetMarketplaceAdCampaignResponseData.fromJson(value);
+        case 'GetMarketplaceAdCampaignResponseDataVerbs':
+          return GetMarketplaceAdCampaignResponseDataVerbs.fromJson(value);
         case 'GetMeResponse':
           return GetMeResponse.fromJson(value);
         case 'GetMeTemplateSuggestResponse':
@@ -4237,6 +6985,8 @@ class ApiClient {
           return GetMembershipResponse.fromJson(value);
         case 'GetMembershipResponseBenefits':
           return GetMembershipResponseBenefits.fromJson(value);
+        case 'GetMileagePlaceRouteResponse':
+          return GetMileagePlaceRouteResponse.fromJson(value);
         case 'GetMileageSummaryResponse':
           return GetMileageSummaryResponse.fromJson(value);
         case 'GetMileageSummaryResponseRates':
@@ -4259,8 +7009,14 @@ class ApiClient {
           return GetOfferResponse.fromJson(value);
         case 'GetOfferResponseOffers':
           return GetOfferResponseOffers.fromJson(value);
+        case 'GetOfferRuleResponse':
+          return GetOfferRuleResponse.fromJson(value);
         case 'GetOrderCancelEligibilityResponse':
           return GetOrderCancelEligibilityResponse.fromJson(value);
+        case 'GetOrderCancelRequestResponse':
+          return GetOrderCancelRequestResponse.fromJson(value);
+        case 'GetOrderCancelRequestResponseData':
+          return GetOrderCancelRequestResponseData.fromJson(value);
         case 'GetOrderDeliveryPhotoResponse':
           return GetOrderDeliveryPhotoResponse.fromJson(value);
         case 'GetOrderDeliveryPhotoResponseData':
@@ -4295,6 +7051,10 @@ class ApiClient {
           return GetOrderOrderChatResponse.fromJson(value);
         case 'GetOrderOrderChatResponseMessages':
           return GetOrderOrderChatResponseMessages.fromJson(value);
+        case 'GetOrderPickListResponse':
+          return GetOrderPickListResponse.fromJson(value);
+        case 'GetOrderPickListResponseGroups':
+          return GetOrderPickListResponseGroups.fromJson(value);
         case 'GetOrderPlatformLabelOptionResponse':
           return GetOrderPlatformLabelOptionResponse.fromJson(value);
         case 'GetOrderPlatformLabelOptionResponseOneOf1Services':
@@ -4311,6 +7071,10 @@ class ApiClient {
           return GetOrderResponse.fromJson(value);
         case 'GetOrderResponseAppShare':
           return GetOrderResponseAppShare.fromJson(value);
+        case 'GetOrderResponseBuyerAddress':
+          return GetOrderResponseBuyerAddress.fromJson(value);
+        case 'GetOrderResponseBuyerCompany':
+          return GetOrderResponseBuyerCompany.fromJson(value);
         case 'GetOrderResponseLineItems':
           return GetOrderResponseLineItems.fromJson(value);
         case 'GetOrderResponseTrackingHistory':
@@ -4321,10 +7085,22 @@ class ApiClient {
           return GetOrderSalesTaxResponse.fromJson(value);
         case 'GetOrderScanFormResponse':
           return GetOrderScanFormResponse.fromJson(value);
+        case 'GetOrderShipGroupResponse':
+          return GetOrderShipGroupResponse.fromJson(value);
         case 'GetOrderShipmentResponse':
           return GetOrderShipmentResponse.fromJson(value);
         case 'GetOrderShipmentResponseData':
           return GetOrderShipmentResponseData.fromJson(value);
+        case 'GetOrderShippingProtectionResponse':
+          return GetOrderShippingProtectionResponse.fromJson(value);
+        case 'GetOrderShippingProtectionResponseCustoms':
+          return GetOrderShippingProtectionResponseCustoms.fromJson(value);
+        case 'GetOrderShippingProtectionResponseCustomsItems':
+          return GetOrderShippingProtectionResponseCustomsItems.fromJson(value);
+        case 'GetOrderShippingProtectionResponseDefaults':
+          return GetOrderShippingProtectionResponseDefaults.fromJson(value);
+        case 'GetOrderSuggestedParcelResponse':
+          return GetOrderSuggestedParcelResponse.fromJson(value);
         case 'GetOrderWhatnotShipmentResponse':
           return GetOrderWhatnotShipmentResponse.fromJson(value);
         case 'GetOrderWhatnotShipmentResponseShipment':
@@ -4397,10 +7173,30 @@ class ApiClient {
           return GetPlatformLimitResponseEbaySellingCap.fromJson(value);
         case 'GetPlatformLimitResponseEtsy':
           return GetPlatformLimitResponseEtsy.fromJson(value);
+        case 'GetPolicyGeneralResponse':
+          return GetPolicyGeneralResponse.fromJson(value);
+        case 'GetPolicyGeneralResponseVacation':
+          return GetPolicyGeneralResponseVacation.fromJson(value);
+        case 'GetPolicyGeneralResponseVacationAccounts':
+          return GetPolicyGeneralResponseVacationAccounts.fromJson(value);
+        case 'GetPolicyGeneralResponseVacationActions':
+          return GetPolicyGeneralResponseVacationActions.fromJson(value);
+        case 'GetPolicyPresetResponse':
+          return GetPolicyPresetResponse.fromJson(value);
+        case 'GetPolicyPresetResponseApplications':
+          return GetPolicyPresetResponseApplications.fromJson(value);
+        case 'GetPolicyPresetResponseApplicationsResolved':
+          return GetPolicyPresetResponseApplicationsResolved.fromJson(value);
+        case 'GetPolicyPresetResponseApplicationsRow':
+          return GetPolicyPresetResponseApplicationsRow.fromJson(value);
+        case 'GetPolicyPresetResponseHistory':
+          return GetPolicyPresetResponseHistory.fromJson(value);
         case 'GetPolicyResponse':
           return GetPolicyResponse.fromJson(value);
         case 'GetPolicyResponseShipping':
           return GetPolicyResponseShipping.fromJson(value);
+        case 'GetPolicyResponseShippingPresets':
+          return GetPolicyResponseShippingPresets.fromJson(value);
         case 'GetPricingSettingResponse':
           return GetPricingSettingResponse.fromJson(value);
         case 'GetPricingSettingResponseData':
@@ -4409,14 +7205,50 @@ class ApiClient {
           return GetPricingSoldCompResponse.fromJson(value);
         case 'GetPricingSoldCompResponseData':
           return GetPricingSoldCompResponseData.fromJson(value);
+        case 'GetPrintMailEstimateResponse':
+          return GetPrintMailEstimateResponse.fromJson(value);
+        case 'GetPrintMailEstimateResponseData':
+          return GetPrintMailEstimateResponseData.fromJson(value);
+        case 'GetPrintMailEstimateResponseDataCredential':
+          return GetPrintMailEstimateResponseDataCredential.fromJson(value);
+        case 'GetPrintMailEstimateResponseDataEstimates':
+          return GetPrintMailEstimateResponseDataEstimates.fromJson(value);
+        case 'GetProductFeedFetchResponse':
+          return GetProductFeedFetchResponse.fromJson(value);
+        case 'GetProductFeedFetchResponseByFetcher':
+          return GetProductFeedFetchResponseByFetcher.fromJson(value);
+        case 'GetProductFeedFetchResponseFetches':
+          return GetProductFeedFetchResponseFetches.fromJson(value);
+        case 'GetProductFeedIssueResponse':
+          return GetProductFeedIssueResponse.fromJson(value);
+        case 'GetProductFeedIssueResponseItems':
+          return GetProductFeedIssueResponseItems.fromJson(value);
+        case 'GetProductFeedItemResponse':
+          return GetProductFeedItemResponse.fromJson(value);
+        case 'GetProductFeedItemResponseOverrides':
+          return GetProductFeedItemResponseOverrides.fromJson(value);
+        case 'GetProductFeedPreviewResponse':
+          return GetProductFeedPreviewResponse.fromJson(value);
+        case 'GetProductFeedPreviewResponseRows':
+          return GetProductFeedPreviewResponseRows.fromJson(value);
         case 'GetProductFeedReportResponse':
           return GetProductFeedReportResponse.fromJson(value);
-        case 'GetProductFeedReportResponseItems':
-          return GetProductFeedReportResponseItems.fromJson(value);
+        case 'GetProductFeedReportResponseCurrency':
+          return GetProductFeedReportResponseCurrency.fromJson(value);
         case 'GetProductFeedReportResponseSample':
           return GetProductFeedReportResponseSample.fromJson(value);
         case 'GetProductFeedReportResponseStats':
           return GetProductFeedReportResponseStats.fromJson(value);
+        case 'GetProductFeedReportResponseStore':
+          return GetProductFeedReportResponseStore.fromJson(value);
+        case 'GetProductFeedResponse':
+          return GetProductFeedResponse.fromJson(value);
+        case 'GetProductFeedResponseFormatsItem':
+          return GetProductFeedResponseFormatsItemTypeTransformer().decode(value);
+        case 'GetProductFeedResponseSnapshots':
+          return GetProductFeedResponseSnapshots.fromJson(value);
+        case 'GetProductFeedResponseStore':
+          return GetProductFeedResponseStore.fromJson(value);
         case 'GetProductionBallotResponse':
           return GetProductionBallotResponse.fromJson(value);
         case 'GetProductionBallotResponseBallot':
@@ -4459,6 +7291,44 @@ class ApiClient {
           return GetProductionRunResponse.fromJson(value);
         case 'GetProductionRunResponseRuns':
           return GetProductionRunResponseRuns.fromJson(value);
+        case 'GetProfileInsightResponse':
+          return GetProfileInsightResponse.fromJson(value);
+        case 'GetProfileInsightResponseData':
+          return GetProfileInsightResponseData.fromJson(value);
+        case 'GetProfileInsightResponseDataDaily':
+          return GetProfileInsightResponseDataDaily.fromJson(value);
+        case 'GetProfileInsightResponseDataTopRefs':
+          return GetProfileInsightResponseDataTopRefs.fromJson(value);
+        case 'GetProfileInsightResponseDataTotals':
+          return GetProfileInsightResponseDataTotals.fromJson(value);
+        case 'GetProfileInsightResponseDataUnfurlsBy':
+          return GetProfileInsightResponseDataUnfurlsBy.fromJson(value);
+        case 'GetProfileResponse':
+          return GetProfileResponse.fromJson(value);
+        case 'GetProfileResponseData':
+          return GetProfileResponseData.fromJson(value);
+        case 'GetProfileResponseDataDraft':
+          return GetProfileResponseDataDraft.fromJson(value);
+        case 'GetProfileResponseDataDraftContact':
+          return GetProfileResponseDataDraftContact.fromJson(value);
+        case 'GetProfileResponseDataDraftContactEmail':
+          return GetProfileResponseDataDraftContactEmail.fromJson(value);
+        case 'GetProfileResponseDataDraftHero':
+          return GetProfileResponseDataDraftHero.fromJson(value);
+        case 'GetProfileResponseDataDraftHeroAvatar':
+          return GetProfileResponseDataDraftHeroAvatar.fromJson(value);
+        case 'GetProfileResponseDataDraftHeroButtonsItem':
+          return GetProfileResponseDataDraftHeroButtonsItemTypeTransformer().decode(value);
+        case 'GetProfileResponseDataDraftPrivacy':
+          return GetProfileResponseDataDraftPrivacy.fromJson(value);
+        case 'GetProfileResponseDataDraftShare':
+          return GetProfileResponseDataDraftShare.fromJson(value);
+        case 'GetProfileResponseDataDraftSocials':
+          return GetProfileResponseDataDraftSocials.fromJson(value);
+        case 'GetProfileResponseDataDraftSources':
+          return GetProfileResponseDataDraftSources.fromJson(value);
+        case 'GetProfileResponseDataDraftTheme':
+          return GetProfileResponseDataDraftTheme.fromJson(value);
         case 'GetPublicCreatorRewardReconciliationResponse':
           return GetPublicCreatorRewardReconciliationResponse.fromJson(value);
         case 'GetPublicCreatorRewardReconciliationResponseData':
@@ -4483,6 +7353,22 @@ class ApiClient {
           return GetRentalCalendarResponseData.fromJson(value);
         case 'GetRentalCalendarResponseDataItems':
           return GetRentalCalendarResponseDataItems.fromJson(value);
+        case 'GetRentalInventoryResponse':
+          return GetRentalInventoryResponse.fromJson(value);
+        case 'GetRentalInventoryResponseData':
+          return GetRentalInventoryResponseData.fromJson(value);
+        case 'GetRentalInventoryResponseDataRentals':
+          return GetRentalInventoryResponseDataRentals.fromJson(value);
+        case 'GetRentalPolicyResponse':
+          return GetRentalPolicyResponse.fromJson(value);
+        case 'GetRentalPolicyResponseData':
+          return GetRentalPolicyResponseData.fromJson(value);
+        case 'GetRentalPolicyResponseDataPayment':
+          return GetRentalPolicyResponseDataPayment.fromJson(value);
+        case 'GetRentalPolicyResponseDataReturn':
+          return GetRentalPolicyResponseDataReturn.fromJson(value);
+        case 'GetRentalPolicyResponseDataReturnArrivalPhotos':
+          return GetRentalPolicyResponseDataReturnArrivalPhotos.fromJson(value);
         case 'GetRentalResponse':
           return GetRentalResponse.fromJson(value);
         case 'GetRentalResponseData':
@@ -4527,12 +7413,22 @@ class ApiClient {
           return GetRentalSettingResponseDataDefaultsLateEscalation.fromJson(value);
         case 'GetRentalSettingResponseDataDefaultsLengthDiscounts':
           return GetRentalSettingResponseDataDefaultsLengthDiscounts.fromJson(value);
+        case 'GetRentalSettingResponseDataDefaultsPhotosBack':
+          return GetRentalSettingResponseDataDefaultsPhotosBack.fromJson(value);
         case 'GetRentalSettingResponseDataDefaultsPhotosOut':
           return GetRentalSettingResponseDataDefaultsPhotosOut.fromJson(value);
         case 'GetRentalSettingResponseDataDefaultsPickup':
           return GetRentalSettingResponseDataDefaultsPickup.fromJson(value);
         case 'GetRentalSettingResponseDataDefaultsSeasonal':
           return GetRentalSettingResponseDataDefaultsSeasonal.fromJson(value);
+        case 'GetRepricingStrategyResponse':
+          return GetRepricingStrategyResponse.fromJson(value);
+        case 'GetRepricingStrategyResponseData':
+          return GetRepricingStrategyResponseData.fromJson(value);
+        case 'GetRepricingStrategyResponseDataCommon':
+          return GetRepricingStrategyResponseDataCommon.fromJson(value);
+        case 'GetRepricingStrategyResponseDataItems':
+          return GetRepricingStrategyResponseDataItems.fromJson(value);
         case 'GetReputationMineResponse':
           return GetReputationMineResponse.fromJson(value);
         case 'GetReputationMineResponseTop':
@@ -4551,8 +7447,26 @@ class ApiClient {
           return GetReputationResponse.fromJson(value);
         case 'GetReputationResponseLevels':
           return GetReputationResponseLevels.fromJson(value);
+        case 'GetRestockOrderResponse':
+          return GetRestockOrderResponse.fromJson(value);
+        case 'GetRestockOrderResponseData':
+          return GetRestockOrderResponseData.fromJson(value);
+        case 'GetRestockOrderResponseDataLines':
+          return GetRestockOrderResponseDataLines.fromJson(value);
         case 'GetRestockPromptSettingResponse':
           return GetRestockPromptSettingResponse.fromJson(value);
+        case 'GetReturnBackToSellingResponse':
+          return GetReturnBackToSellingResponse.fromJson(value);
+        case 'GetReturnBackToSellingResponseChoicesItem':
+          return GetReturnBackToSellingResponseChoicesItemTypeTransformer().decode(value);
+        case 'GetReturnBackToSellingResponseDowngradesItem':
+          return GetReturnBackToSellingResponseDowngradesItemTypeTransformer().decode(value);
+        case 'GetReturnBackToSellingResponseRestockPrompt':
+          return GetReturnBackToSellingResponseRestockPrompt.fromJson(value);
+        case 'GetReturnRefundQuoteResponse':
+          return GetReturnRefundQuoteResponse.fromJson(value);
+        case 'GetReturnRefundQuoteResponsePolicy':
+          return GetReturnRefundQuoteResponsePolicy.fromJson(value);
         case 'GetReturnResponse':
           return GetReturnResponse.fromJson(value);
         case 'GetSandboxResponse':
@@ -4573,6 +7487,56 @@ class ApiClient {
           return GetSearchResponseParsedTypesItemTypeTransformer().decode(value);
         case 'GetSearchResponseTop':
           return GetSearchResponseTop.fromJson(value);
+        case 'GetSellerProfileResponse':
+          return GetSellerProfileResponse.fromJson(value);
+        case 'GetSellerProfileResponseData':
+          return GetSellerProfileResponseData.fromJson(value);
+        case 'GetSellerProfileResponseDataConnections':
+          return GetSellerProfileResponseDataConnections.fromJson(value);
+        case 'GetSellerProfileResponseDataInventory':
+          return GetSellerProfileResponseDataInventory.fromJson(value);
+        case 'GetSellerProfileResponseDataProfile':
+          return GetSellerProfileResponseDataProfile.fromJson(value);
+        case 'GetSellerProfileResponseDataResolved':
+          return GetSellerProfileResponseDataResolved.fromJson(value);
+        case 'GetSellerProfileResponseDataResolvedDocument':
+          return GetSellerProfileResponseDataResolvedDocument.fromJson(value);
+        case 'GetSellerProfileResponseDataResolvedDocumentContact':
+          return GetSellerProfileResponseDataResolvedDocumentContact.fromJson(value);
+        case 'GetSellerProfileResponseDataResolvedDocumentHero':
+          return GetSellerProfileResponseDataResolvedDocumentHero.fromJson(value);
+        case 'GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem':
+          return GetSellerProfileResponseDataResolvedDocumentHeroButtonsItemTypeTransformer().decode(value);
+        case 'GetSellerProfileResponseDataResolvedDocumentTheme':
+          return GetSellerProfileResponseDataResolvedDocumentTheme.fromJson(value);
+        case 'GetSellerProfileResponseDataResolvedMilestones':
+          return GetSellerProfileResponseDataResolvedMilestones.fromJson(value);
+        case 'GetSellerProfileResponseDataResolvedPerson':
+          return GetSellerProfileResponseDataResolvedPerson.fromJson(value);
+        case 'GetSellerProfileResponseDataResolvedPersonVacation':
+          return GetSellerProfileResponseDataResolvedPersonVacation.fromJson(value);
+        case 'GetSellerProfileResponseDataResolvedPlatforms':
+          return GetSellerProfileResponseDataResolvedPlatforms.fromJson(value);
+        case 'GetSellerProfileResponseDataResolvedStores':
+          return GetSellerProfileResponseDataResolvedStores.fromJson(value);
+        case 'GetSellerProfileResponseDataResolvedVault':
+          return GetSellerProfileResponseDataResolvedVault.fromJson(value);
+        case 'GetSellerProfileResponseDataStores':
+          return GetSellerProfileResponseDataStores.fromJson(value);
+        case 'GetSellerShareTargetResponse':
+          return GetSellerShareTargetResponse.fromJson(value);
+        case 'GetSellerShareTargetResponseData':
+          return GetSellerShareTargetResponseData.fromJson(value);
+        case 'GetSellerShareTargetResponseDataMilestones':
+          return GetSellerShareTargetResponseDataMilestones.fromJson(value);
+        case 'GetSellerShareTargetResponseDataStats':
+          return GetSellerShareTargetResponseDataStats.fromJson(value);
+        case 'GetSetupStoreResponse':
+          return GetSetupStoreResponse.fromJson(value);
+        case 'GetSetupStoreResponseData':
+          return GetSetupStoreResponseData.fromJson(value);
+        case 'GetSetupStoreResponseDataSteps':
+          return GetSetupStoreResponseDataSteps.fromJson(value);
         case 'GetShopLimitResponse':
           return GetShopLimitResponse.fromJson(value);
         case 'GetShopLimitResponseData':
@@ -4913,6 +7877,72 @@ class ApiClient {
           return GetStallStreetAerialResponseLinks.fromJson(value);
         case 'GetStallStreetAerialResponseStreet':
           return GetStallStreetAerialResponseStreet.fromJson(value);
+        case 'GetStockxCatalogResponse':
+          return GetStockxCatalogResponse.fromJson(value);
+        case 'GetStockxCatalogResponseData':
+          return GetStockxCatalogResponseData.fromJson(value);
+        case 'GetStockxCatalogVariantMarketDataResponse':
+          return GetStockxCatalogVariantMarketDataResponse.fromJson(value);
+        case 'GetStockxCatalogVariantMarketDataResponseData':
+          return GetStockxCatalogVariantMarketDataResponseData.fromJson(value);
+        case 'GetStoreCreditAccountResponse':
+          return GetStoreCreditAccountResponse.fromJson(value);
+        case 'GetStoreCreditAccountResponseData':
+          return GetStoreCreditAccountResponseData.fromJson(value);
+        case 'GetStoreCreditCustomerByHandleResponse':
+          return GetStoreCreditCustomerByHandleResponse.fromJson(value);
+        case 'GetStoreCreditCustomerByHandleResponseData':
+          return GetStoreCreditCustomerByHandleResponseData.fromJson(value);
+        case 'GetStoreCreditCustomerByHandleResponseDataAccount':
+          return GetStoreCreditCustomerByHandleResponseDataAccount.fromJson(value);
+        case 'GetStoreCreditCustomerResponse':
+          return GetStoreCreditCustomerResponse.fromJson(value);
+        case 'GetStoreCreditPolicyResponse':
+          return GetStoreCreditPolicyResponse.fromJson(value);
+        case 'GetStoreCreditPolicyResponseData':
+          return GetStoreCreditPolicyResponseData.fromJson(value);
+        case 'GetStoreSettingExportResponse':
+          return GetStoreSettingExportResponse.fromJson(value);
+        case 'GetStoreSettingExportResponseFamilies':
+          return GetStoreSettingExportResponseFamilies.fromJson(value);
+        case 'GetStoreSettingExportResponseFamiliesCurrency':
+          return GetStoreSettingExportResponseFamiliesCurrency.fromJson(value);
+        case 'GetStorefrontBrandKitResponse':
+          return GetStorefrontBrandKitResponse.fromJson(value);
+        case 'GetStorefrontBrandKitResponseData':
+          return GetStorefrontBrandKitResponseData.fromJson(value);
+        case 'GetStorefrontBrandKitResponseDataKit':
+          return GetStorefrontBrandKitResponseDataKit.fromJson(value);
+        case 'GetStorefrontBrandKitResponseDataKitColors':
+          return GetStorefrontBrandKitResponseDataKitColors.fromJson(value);
+        case 'GetStorefrontBrandKitResponseDataKitFonts':
+          return GetStorefrontBrandKitResponseDataKitFonts.fromJson(value);
+        case 'GetStorefrontBrandKitResponseDataKitVoice':
+          return GetStorefrontBrandKitResponseDataKitVoice.fromJson(value);
+        case 'GetStorefrontConsignmentConsignorResponse':
+          return GetStorefrontConsignmentConsignorResponse.fromJson(value);
+        case 'GetStorefrontConsignmentConsignorResponseData':
+          return GetStorefrontConsignmentConsignorResponseData.fromJson(value);
+        case 'GetStorefrontConsignmentConsignorResponseDataItems':
+          return GetStorefrontConsignmentConsignorResponseDataItems.fromJson(value);
+        case 'GetStorefrontConsignmentConsignorStatementResponse':
+          return GetStorefrontConsignmentConsignorStatementResponse.fromJson(value);
+        case 'GetStorefrontConsignmentConsignorStatementResponseData':
+          return GetStorefrontConsignmentConsignorStatementResponseData.fromJson(value);
+        case 'GetStorefrontConsignmentConsignorStatementResponseDataConsignor':
+          return GetStorefrontConsignmentConsignorStatementResponseDataConsignor.fromJson(value);
+        case 'GetStorefrontConsignmentConsignorStatementResponseDataLines':
+          return GetStorefrontConsignmentConsignorStatementResponseDataLines.fromJson(value);
+        case 'GetStorefrontConsignmentNeedsYouResponse':
+          return GetStorefrontConsignmentNeedsYouResponse.fromJson(value);
+        case 'GetStorefrontConsignmentNeedsYouResponseData':
+          return GetStorefrontConsignmentNeedsYouResponseData.fromJson(value);
+        case 'GetStorefrontConsignmentNeedsYouResponseDataDue':
+          return GetStorefrontConsignmentNeedsYouResponseDataDue.fromJson(value);
+        case 'GetStorefrontConsignmentSettingResponse':
+          return GetStorefrontConsignmentSettingResponse.fromJson(value);
+        case 'GetStorefrontConsignmentSettingResponseData':
+          return GetStorefrontConsignmentSettingResponseData.fromJson(value);
         case 'GetStorefrontMerchResponse':
           return GetStorefrontMerchResponse.fromJson(value);
         case 'GetStorefrontMerchResponseData':
@@ -4955,6 +7985,12 @@ class ApiClient {
           return GetStorefrontProfileResponseDataProfileShelves.fromJson(value);
         case 'GetStorefrontRequirementResponse':
           return GetStorefrontRequirementResponse.fromJson(value);
+        case 'GetStorefrontRequirementResponseData':
+          return GetStorefrontRequirementResponseData.fromJson(value);
+        case 'GetStorefrontRequirementResponseDataMissingItem':
+          return GetStorefrontRequirementResponseDataMissingItemTypeTransformer().decode(value);
+        case 'GetStorefrontRequirementResponseDataRequirements':
+          return GetStorefrontRequirementResponseDataRequirements.fromJson(value);
         case 'GetStorefrontResponse':
           return GetStorefrontResponse.fromJson(value);
         case 'GetStorefrontResponseData':
@@ -4963,6 +7999,16 @@ class ApiClient {
           return GetStorefrontResponseDataSocialLinks.fromJson(value);
         case 'GetStorefrontResponseDataTheme':
           return GetStorefrontResponseDataTheme.fromJson(value);
+        case 'GetStorefrontReviewSummaryResponse':
+          return GetStorefrontReviewSummaryResponse.fromJson(value);
+        case 'GetStorefrontReviewSummaryResponseData':
+          return GetStorefrontReviewSummaryResponseData.fromJson(value);
+        case 'GetStorefrontReviewSummaryResponseDataSources':
+          return GetStorefrontReviewSummaryResponseDataSources.fromJson(value);
+        case 'GetStorefrontReviewSummaryResponseDataSummary':
+          return GetStorefrontReviewSummaryResponseDataSummary.fromJson(value);
+        case 'GetStorefrontReviewSummaryResponseDataSummarySources':
+          return GetStorefrontReviewSummaryResponseDataSummarySources.fromJson(value);
         case 'GetStorefrontSettingResponse':
           return GetStorefrontSettingResponse.fromJson(value);
         case 'GetStorefrontShippingResponse':
@@ -4973,6 +8019,14 @@ class ApiClient {
           return GetStorefrontShippingResponseDataShipFrom.fromJson(value);
         case 'GetStorefrontSlugAvailableResponse':
           return GetStorefrontSlugAvailableResponse.fromJson(value);
+        case 'GetStoryAnalyticResponse':
+          return GetStoryAnalyticResponse.fromJson(value);
+        case 'GetStoryAnalyticResponseData':
+          return GetStoryAnalyticResponseData.fromJson(value);
+        case 'GetStoryAnalyticResponseDataAttributedSales':
+          return GetStoryAnalyticResponseDataAttributedSales.fromJson(value);
+        case 'GetStoryAnalyticResponseDataSlides':
+          return GetStoryAnalyticResponseDataSlides.fromJson(value);
         case 'GetStyleResponse':
           return GetStyleResponse.fromJson(value);
         case 'GetTaxSalesTaxResponse':
@@ -5071,12 +8125,46 @@ class ApiClient {
           return GetTcgPrintResponseData.fromJson(value);
         case 'GetTcgPrintResponseDataFiles':
           return GetTcgPrintResponseDataFiles.fromJson(value);
+        case 'GetTeamAlertRoutingResponse':
+          return GetTeamAlertRoutingResponse.fromJson(value);
+        case 'GetTeamAlertRoutingResponseData':
+          return GetTeamAlertRoutingResponseData.fromJson(value);
+        case 'GetTeamAlertRoutingResponseDataGroups':
+          return GetTeamAlertRoutingResponseDataGroups.fromJson(value);
+        case 'GetTeamAlertRoutingResponseDataGroupsRule':
+          return GetTeamAlertRoutingResponseDataGroupsRule.fromJson(value);
+        case 'GetTeamAlertRoutingResponseDataMembers':
+          return GetTeamAlertRoutingResponseDataMembers.fromJson(value);
+        case 'GetTeamMemberGovernanceResponse':
+          return GetTeamMemberGovernanceResponse.fromJson(value);
+        case 'GetTeamMemberGovernanceResponseData':
+          return GetTeamMemberGovernanceResponseData.fromJson(value);
+        case 'GetTeamMemberGovernanceResponseDataWorkingHours':
+          return GetTeamMemberGovernanceResponseDataWorkingHours.fromJson(value);
+        case 'GetTeamMemberResponse':
+          return GetTeamMemberResponse.fromJson(value);
+        case 'GetTeamMemberResponseData':
+          return GetTeamMemberResponseData.fromJson(value);
+        case 'GetTeamMemberResponseDataAddableStores':
+          return GetTeamMemberResponseDataAddableStores.fromJson(value);
+        case 'GetTeamMemberResponseDataStores':
+          return GetTeamMemberResponseDataStores.fromJson(value);
         case 'GetTeamResponse':
           return GetTeamResponse.fromJson(value);
         case 'GetTeamResponseInvitations':
           return GetTeamResponseInvitations.fromJson(value);
         case 'GetTeamResponseMembers':
           return GetTeamResponseMembers.fromJson(value);
+        case 'GetTeamRoleResponse':
+          return GetTeamRoleResponse.fromJson(value);
+        case 'GetTeamRoleResponseData':
+          return GetTeamRoleResponseData.fromJson(value);
+        case 'GetTeamSecurityResponse':
+          return GetTeamSecurityResponse.fromJson(value);
+        case 'GetTeamSecurityResponseData':
+          return GetTeamSecurityResponseData.fromJson(value);
+        case 'GetTeamSecurityResponseDataMembers':
+          return GetTeamSecurityResponseDataMembers.fromJson(value);
         case 'GetToolboxAssetRatingResponse':
           return GetToolboxAssetRatingResponse.fromJson(value);
         case 'GetToolboxAssetRatingResponseData':
@@ -5163,8 +8251,8 @@ class ApiClient {
           return GetVaultMarketAlertPrefResponseLocked.fromJson(value);
         case 'GetVaultMarketAlertPrefResponseMatrix':
           return GetVaultMarketAlertPrefResponseMatrix.fromJson(value);
-        case 'GetVaultMarketAlertPrefResponseMatrixAccount':
-          return GetVaultMarketAlertPrefResponseMatrixAccount.fromJson(value);
+        case 'GetVaultMarketAlertPrefResponseMatrixFill':
+          return GetVaultMarketAlertPrefResponseMatrixFill.fromJson(value);
         case 'GetVaultMarketAlertPrefResponseQuietHours':
           return GetVaultMarketAlertPrefResponseQuietHours.fromJson(value);
         case 'GetVaultMarketAlertPrefResponseTelegram':
@@ -5649,8 +8737,6 @@ class ApiClient {
           return GetVaultMarketNavResponseHoldings.fromJson(value);
         case 'GetVaultMarketNavResponseHoldingsAdministratorMark':
           return GetVaultMarketNavResponseHoldingsAdministratorMark.fromJson(value);
-        case 'GetVaultMarketNavResponseHoldingsAsc820':
-          return GetVaultMarketNavResponseHoldingsAsc820.fromJson(value);
         case 'GetVaultMarketNavResponseHoldingsBid':
           return GetVaultMarketNavResponseHoldingsBid.fromJson(value);
         case 'GetVaultMarketNavResponseHoldingsLiquidation':
@@ -6741,6 +9827,12 @@ class ApiClient {
           return GetWeb3WalletHoldingResponseDataChains.fromJson(value);
         case 'GetWeb3WalletHoldingResponseDataHoldings':
           return GetWeb3WalletHoldingResponseDataHoldings.fromJson(value);
+        case 'GetWebhookDeliveryResponse':
+          return GetWebhookDeliveryResponse.fromJson(value);
+        case 'GetWebhookDeliveryResponseRequest':
+          return GetWebhookDeliveryResponseRequest.fromJson(value);
+        case 'GetWebhookDeliveryResponseResponse':
+          return GetWebhookDeliveryResponseResponse.fromJson(value);
         case 'GetWholesaleCatalogLineSheetResponse':
           return GetWholesaleCatalogLineSheetResponse.fromJson(value);
         case 'GetWholesaleCatalogLineSheetResponseData':
@@ -7315,8 +10407,6 @@ class ApiClient {
           return GetWorldExperienceNotificationReportResponse.fromJson(value);
         case 'GetWorldExperienceNotificationReportResponseData':
           return GetWorldExperienceNotificationReportResponseData.fromJson(value);
-        case 'GetWorldExperienceNotificationReportResponseDataByReason':
-          return GetWorldExperienceNotificationReportResponseDataByReason.fromJson(value);
         case 'GetWorldExperienceNotificationReportResponseDataByTemplate':
           return GetWorldExperienceNotificationReportResponseDataByTemplate.fromJson(value);
         case 'GetWorldExperienceOrderedItem':
@@ -7583,8 +10673,6 @@ class ApiClient {
           return GetWorldGameTemplateResponse.fromJson(value);
         case 'GetWorldGameTemplateResponseData':
           return GetWorldGameTemplateResponseData.fromJson(value);
-        case 'GetWorldGameTemplateResponseDataFiles':
-          return GetWorldGameTemplateResponseDataFiles.fromJson(value);
         case 'GetWorldHallLoanResponse':
           return GetWorldHallLoanResponse.fromJson(value);
         case 'GetWorldHallLoanResponseData':
@@ -7737,8 +10825,6 @@ class ApiClient {
           return GetWorldMatureResponseDataSteps.fromJson(value);
         case 'GetWorldMePrefResponse':
           return GetWorldMePrefResponse.fromJson(value);
-        case 'GetWorldMePrefResponseData':
-          return GetWorldMePrefResponseData.fromJson(value);
         case 'GetWorldNeighbourhoodClaimResponse':
           return GetWorldNeighbourhoodClaimResponse.fromJson(value);
         case 'GetWorldNeighbourhoodClaimResponseData':
@@ -7933,6 +11019,14 @@ class ApiClient {
           return GetWorldStaffReputationResponseDataRatings.fromJson(value);
         case 'GetWorldStaffReputationResponseDataScore':
           return GetWorldStaffReputationResponseDataScore.fromJson(value);
+        case 'GetWorldStandResponse':
+          return GetWorldStandResponse.fromJson(value);
+        case 'GetWorldStandResponseData':
+          return GetWorldStandResponseData.fromJson(value);
+        case 'GetWorldStandResponseDataStands':
+          return GetWorldStandResponseDataStands.fromJson(value);
+        case 'GetWorldStandResponseDataStandsTakenBy':
+          return GetWorldStandResponseDataStandsTakenBy.fromJson(value);
         case 'GetWorldStreetFundResponse':
           return GetWorldStreetFundResponse.fromJson(value);
         case 'GetWorldStreetFundResponseData':
@@ -8059,20 +11153,48 @@ class ApiClient {
           return GetWorldWorkMineResponseDataShiftsShift.fromJson(value);
         case 'HrefPlace':
           return HrefPlace.fromJson(value);
+        case 'HubAgentChangeResponse':
+          return HubAgentChangeResponse.fromJson(value);
         case 'IdName':
           return IdName.fromJson(value);
-        case 'IdName2':
-          return IdName2.fromJson(value);
         case 'IdResponse':
           return IdResponse.fromJson(value);
         case 'IdStatusResponse':
           return IdStatusResponse.fromJson(value);
         case 'InCentsOutCents':
           return InCentsOutCents.fromJson(value);
+        case 'IntegrationNotionResponse':
+          return IntegrationNotionResponse.fromJson(value);
+        case 'IntegrationNotionResponseData':
+          return IntegrationNotionResponseData.fromJson(value);
+        case 'IntegrationNotionResponseDataCounts':
+          return IntegrationNotionResponseDataCounts.fromJson(value);
+        case 'IntegrationNotionResponseDataDatabases':
+          return IntegrationNotionResponseDataDatabases.fromJson(value);
+        case 'IntegrationNotionResponseDataParentPage':
+          return IntegrationNotionResponseDataParentPage.fromJson(value);
+        case 'IntegrationNotionResponseDataWorkspace':
+          return IntegrationNotionResponseDataWorkspace.fromJson(value);
+        case 'IntegrationResponse':
+          return IntegrationResponse.fromJson(value);
+        case 'IntegrationResponse2':
+          return IntegrationResponse2.fromJson(value);
+        case 'IntegrationResponse2Data':
+          return IntegrationResponse2Data.fromJson(value);
+        case 'IntegrationResponse3':
+          return IntegrationResponse3.fromJson(value);
+        case 'IntegrationResponse3Data':
+          return IntegrationResponse3Data.fromJson(value);
         case 'InventoryItemIdReason':
           return InventoryItemIdReason.fromJson(value);
+        case 'ItemOk':
+          return ItemOk.fromJson(value);
+        case 'KindId':
+          return KindId.fromJson(value);
         case 'KindUrl':
           return KindUrl.fromJson(value);
+        case 'LabelUrl':
+          return LabelUrl.fromJson(value);
         case 'LabelUrlTrackingCode':
           return LabelUrlTrackingCode.fromJson(value);
         case 'LineMessage':
@@ -8121,12 +11243,14 @@ class ApiClient {
           return ListActionLogItemViewTechnical.fromJson(value);
         case 'ListActionLogResponse':
           return ListActionLogResponse.fromJson(value);
+        case 'ListApprovalsItem':
+          return ListApprovalsItem.fromJson(value);
+        case 'ListApprovalsResponse':
+          return ListApprovalsResponse.fromJson(value);
         case 'ListAppsItem':
           return ListAppsItem.fromJson(value);
         case 'ListAppsItemCapabilities':
           return ListAppsItemCapabilities.fromJson(value);
-        case 'ListAppsItemDocsLinks':
-          return ListAppsItemDocsLinks.fromJson(value);
         case 'ListAppsResponse':
           return ListAppsResponse.fromJson(value);
         case 'ListAuthSessionsItem':
@@ -8135,8 +11259,6 @@ class ApiClient {
           return ListAuthSessionsResponse.fromJson(value);
         case 'ListAutomaticDiscountsItem':
           return ListAutomaticDiscountsItem.fromJson(value);
-        case 'ListAutomaticDiscountsItemAppliesTo':
-          return ListAutomaticDiscountsItemAppliesTo.fromJson(value);
         case 'ListAutomaticDiscountsItemChannelsItem':
           return ListAutomaticDiscountsItemChannelsItemTypeTransformer().decode(value);
         case 'ListAutomaticDiscountsItemExclusions':
@@ -8147,10 +11269,12 @@ class ApiClient {
           return ListAutomaticDiscountsItemScheduleWindows.fromJson(value);
         case 'ListAutomaticDiscountsItemStacking':
           return ListAutomaticDiscountsItemStacking.fromJson(value);
-        case 'ListAutomaticDiscountsItemTiers':
-          return ListAutomaticDiscountsItemTiers.fromJson(value);
         case 'ListAutomaticDiscountsResponse':
           return ListAutomaticDiscountsResponse.fromJson(value);
+        case 'ListAutomationActivityEventsItem':
+          return ListAutomationActivityEventsItem.fromJson(value);
+        case 'ListAutomationActivityEventsResponse':
+          return ListAutomationActivityEventsResponse.fromJson(value);
         case 'ListAutomationRulesItem':
           return ListAutomationRulesItem.fromJson(value);
         case 'ListAutomationRulesResponse':
@@ -8159,10 +11283,28 @@ class ApiClient {
           return ListAutomationRunsItem.fromJson(value);
         case 'ListAutomationRunsResponse':
           return ListAutomationRunsResponse.fromJson(value);
+        case 'ListAutomationSharingScheduleOptionsItem':
+          return ListAutomationSharingScheduleOptionsItem.fromJson(value);
+        case 'ListAutomationSharingScheduleOptionsItemActionsItem':
+          return ListAutomationSharingScheduleOptionsItemActionsItemTypeTransformer().decode(value);
+        case 'ListAutomationSharingScheduleOptionsResponse':
+          return ListAutomationSharingScheduleOptionsResponse.fromJson(value);
+        case 'ListAutomationSharingSchedulesItem':
+          return ListAutomationSharingSchedulesItem.fromJson(value);
+        case 'ListAutomationSharingSchedulesItemConfig':
+          return ListAutomationSharingSchedulesItemConfig.fromJson(value);
+        case 'ListAutomationSharingSchedulesItemConfigFilters':
+          return ListAutomationSharingSchedulesItemConfigFilters.fromJson(value);
+        case 'ListAutomationSharingSchedulesResponse':
+          return ListAutomationSharingSchedulesResponse.fromJson(value);
         case 'ListBillingAppAllowancesItem':
           return ListBillingAppAllowancesItem.fromJson(value);
         case 'ListBillingAppAllowancesResponse':
           return ListBillingAppAllowancesResponse.fromJson(value);
+        case 'ListBillingInvoicesItem':
+          return ListBillingInvoicesItem.fromJson(value);
+        case 'ListBillingInvoicesResponse':
+          return ListBillingInvoicesResponse.fromJson(value);
         case 'ListBillingPlansItem':
           return ListBillingPlansItem.fromJson(value);
         case 'ListBillingPlansItemLimits':
@@ -8177,6 +11319,18 @@ class ApiClient {
           return ListBrandDropsItem.fromJson(value);
         case 'ListBrandDropsResponse':
           return ListBrandDropsResponse.fromJson(value);
+        case 'ListBrandingBrandSellerSearchItem':
+          return ListBrandingBrandSellerSearchItem.fromJson(value);
+        case 'ListBrandingBrandSellerSearchResponse':
+          return ListBrandingBrandSellerSearchResponse.fromJson(value);
+        case 'ListBrandingBrandSellersItem':
+          return ListBrandingBrandSellersItem.fromJson(value);
+        case 'ListBrandingBrandSellersResponse':
+          return ListBrandingBrandSellersResponse.fromJson(value);
+        case 'ListBrandingDropBuyersItem':
+          return ListBrandingDropBuyersItem.fromJson(value);
+        case 'ListBrandingDropBuyersResponse':
+          return ListBrandingDropBuyersResponse.fromJson(value);
         case 'ListBrandingDropsItem':
           return ListBrandingDropsItem.fromJson(value);
         case 'ListBrandingDropsItemConfig':
@@ -8211,6 +11365,8 @@ class ApiClient {
           return ListBrandingDropsItemConfigPromotion.fromJson(value);
         case 'ListBrandingDropsItemConfigPromotionNotify':
           return ListBrandingDropsItemConfigPromotionNotify.fromJson(value);
+        case 'ListBrandingDropsItemConfigRelease':
+          return ListBrandingDropsItemConfigRelease.fromJson(value);
         case 'ListBrandingDropsItemConfigSchedule':
           return ListBrandingDropsItemConfigSchedule.fromJson(value);
         case 'ListBrandingDropsItemConfigWhat':
@@ -8233,6 +11389,12 @@ class ApiClient {
           return ListBrandingDropsItemConfigWorldAvatarGate.fromJson(value);
         case 'ListBrandingDropsItemCounts':
           return ListBrandingDropsItemCounts.fromJson(value);
+        case 'ListBrandingDropsItemLinkedGroupBuy':
+          return ListBrandingDropsItemLinkedGroupBuy.fromJson(value);
+        case 'ListBrandingDropsItemReleases':
+          return ListBrandingDropsItemReleases.fromJson(value);
+        case 'ListBrandingDropsItemRestockListings':
+          return ListBrandingDropsItemRestockListings.fromJson(value);
         case 'ListBrandingDropsItemWaves':
           return ListBrandingDropsItemWaves.fromJson(value);
         case 'ListBrandingDropsResponse':
@@ -8245,6 +11407,10 @@ class ApiClient {
           return ListBulkBatchesItem.fromJson(value);
         case 'ListBulkBatchesResponse':
           return ListBulkBatchesResponse.fromJson(value);
+        case 'ListCalendarItem':
+          return ListCalendarItem.fromJson(value);
+        case 'ListCalendarResponse':
+          return ListCalendarResponse.fromJson(value);
         case 'ListCatalogMatchesItem':
           return ListCatalogMatchesItem.fromJson(value);
         case 'ListCatalogMatchesItemItem':
@@ -8309,18 +11475,22 @@ class ApiClient {
           return ListCbxWalletPaymentReviewItem.fromJson(value);
         case 'ListCbxWalletPaymentReviewResponse':
           return ListCbxWalletPaymentReviewResponse.fromJson(value);
-        case 'ListChannelInventoryItem':
-          return ListChannelInventoryItem.fromJson(value);
-        case 'ListChannelInventoryItemCapabilities':
-          return ListChannelInventoryItemCapabilities.fromJson(value);
-        case 'ListChannelInventoryItemCapabilitiesOutOfStockActionsItem':
-          return ListChannelInventoryItemCapabilitiesOutOfStockActionsItemTypeTransformer().decode(value);
-        case 'ListChannelInventoryItemExclusions':
-          return ListChannelInventoryItemExclusions.fromJson(value);
-        case 'ListChannelInventoryItemPolicy':
-          return ListChannelInventoryItemPolicy.fromJson(value);
-        case 'ListChannelInventoryResponse':
-          return ListChannelInventoryResponse.fromJson(value);
+        case 'ListChannelAccountsItem':
+          return ListChannelAccountsItem.fromJson(value);
+        case 'ListChannelAccountsItemCapabilities':
+          return ListChannelAccountsItemCapabilities.fromJson(value);
+        case 'ListChannelAccountsItemCapabilitiesOutOfStockActionsItem':
+          return ListChannelAccountsItemCapabilitiesOutOfStockActionsItemTypeTransformer().decode(value);
+        case 'ListChannelAccountsItemExclusions':
+          return ListChannelAccountsItemExclusions.fromJson(value);
+        case 'ListChannelAccountsItemPolicy':
+          return ListChannelAccountsItemPolicy.fromJson(value);
+        case 'ListChannelAccountsItemRestock':
+          return ListChannelAccountsItemRestock.fromJson(value);
+        case 'ListChannelAccountsItemStockPush':
+          return ListChannelAccountsItemStockPush.fromJson(value);
+        case 'ListChannelAccountsResponse':
+          return ListChannelAccountsResponse.fromJson(value);
         case 'ListCompWatchlistRecentItem':
           return ListCompWatchlistRecentItem.fromJson(value);
         case 'ListCompWatchlistRecentResponse':
@@ -8333,6 +11503,30 @@ class ApiClient {
           return ListConnectedAppsItem.fromJson(value);
         case 'ListConnectedAppsResponse':
           return ListConnectedAppsResponse.fromJson(value);
+        case 'ListConnectionEmailEmailsItem':
+          return ListConnectionEmailEmailsItem.fromJson(value);
+        case 'ListConnectionEmailEmailsResponse':
+          return ListConnectionEmailEmailsResponse.fromJson(value);
+        case 'ListConnectionEmailItem':
+          return ListConnectionEmailItem.fromJson(value);
+        case 'ListConnectionEmailResponse':
+          return ListConnectionEmailResponse.fromJson(value);
+        case 'ListConnectionHealthItem':
+          return ListConnectionHealthItem.fromJson(value);
+        case 'ListConnectionHealthItemForecast':
+          return ListConnectionHealthItemForecast.fromJson(value);
+        case 'ListConnectionHealthItemWorkflows':
+          return ListConnectionHealthItemWorkflows.fromJson(value);
+        case 'ListConnectionHealthResponse':
+          return ListConnectionHealthResponse.fromJson(value);
+        case 'ListConnectionOwnAppsItem':
+          return ListConnectionOwnAppsItem.fromJson(value);
+        case 'ListConnectionOwnAppsItemParams':
+          return ListConnectionOwnAppsItemParams.fromJson(value);
+        case 'ListConnectionOwnAppsItemSecretParams':
+          return ListConnectionOwnAppsItemSecretParams.fromJson(value);
+        case 'ListConnectionOwnAppsResponse':
+          return ListConnectionOwnAppsResponse.fromJson(value);
         case 'ListConnectionPolicyManagementItem':
           return ListConnectionPolicyManagementItem.fromJson(value);
         case 'ListConnectionPolicyManagementItemNotes':
@@ -8391,6 +11585,22 @@ class ApiClient {
           return ListCosmWithdrawalsItem.fromJson(value);
         case 'ListCosmWithdrawalsResponse':
           return ListCosmWithdrawalsResponse.fromJson(value);
+        case 'ListCreatorCardGamesItem':
+          return ListCreatorCardGamesItem.fromJson(value);
+        case 'ListCreatorCardGamesItemCheck':
+          return ListCreatorCardGamesItemCheck.fromJson(value);
+        case 'ListCreatorCardGamesItemCoverCards':
+          return ListCreatorCardGamesItemCoverCards.fromJson(value);
+        case 'ListCreatorCardGamesItemSets':
+          return ListCreatorCardGamesItemSets.fromJson(value);
+        case 'ListCreatorCardGamesItemSpec':
+          return ListCreatorCardGamesItemSpec.fromJson(value);
+        case 'ListCreatorCardGamesItemSpecCover':
+          return ListCreatorCardGamesItemSpecCover.fromJson(value);
+        case 'ListCreatorCardGamesItemSpecWin':
+          return ListCreatorCardGamesItemSpecWin.fromJson(value);
+        case 'ListCreatorCardGamesResponse':
+          return ListCreatorCardGamesResponse.fromJson(value);
         case 'ListCreatorCardSetsItem':
           return ListCreatorCardSetsItem.fromJson(value);
         case 'ListCreatorCardSetsResponse':
@@ -8465,10 +11675,28 @@ class ApiClient {
           return ListCreatorRewardMonthsItem.fromJson(value);
         case 'ListCreatorRewardMonthsResponse':
           return ListCreatorRewardMonthsResponse.fromJson(value);
+        case 'ListCrmIntegrationLogsItem':
+          return ListCrmIntegrationLogsItem.fromJson(value);
+        case 'ListCrmIntegrationLogsResponse':
+          return ListCrmIntegrationLogsResponse.fromJson(value);
+        case 'ListCrmIntegrationsItem':
+          return ListCrmIntegrationsItem.fromJson(value);
+        case 'ListCrmIntegrationsItemSync':
+          return ListCrmIntegrationsItemSync.fromJson(value);
+        case 'ListCrmIntegrationsItemSyncSourcesItem':
+          return ListCrmIntegrationsItemSyncSourcesItemTypeTransformer().decode(value);
+        case 'ListCrmIntegrationsResponse':
+          return ListCrmIntegrationsResponse.fromJson(value);
+        case 'ListCustomChannelsItem':
+          return ListCustomChannelsItem.fromJson(value);
+        case 'ListCustomChannelsResponse':
+          return ListCustomChannelsResponse.fromJson(value);
+        case 'ListCustomFieldsItem':
+          return ListCustomFieldsItem.fromJson(value);
+        case 'ListCustomFieldsResponse':
+          return ListCustomFieldsResponse.fromJson(value);
         case 'ListCustomersItem':
           return ListCustomersItem.fromJson(value);
-        case 'ListCustomersItemBestRating':
-          return ListCustomersItemBestRating.fromJson(value);
         case 'ListCustomersResponse':
           return ListCustomersResponse.fromJson(value);
         case 'ListDaoProposalsItem':
@@ -8499,6 +11727,14 @@ class ApiClient {
           return ListDetectedEventRulesItemThenItem.fromJson(value);
         case 'ListDetectedEventRulesResponse':
           return ListDetectedEventRulesResponse.fromJson(value);
+        case 'ListDetectedEventSituationsItem':
+          return ListDetectedEventSituationsItem.fromJson(value);
+        case 'ListDetectedEventSituationsItemChoices':
+          return ListDetectedEventSituationsItemChoices.fromJson(value);
+        case 'ListDetectedEventSituationsItemChoicesBody':
+          return ListDetectedEventSituationsItemChoicesBody.fromJson(value);
+        case 'ListDetectedEventSituationsResponse':
+          return ListDetectedEventSituationsResponse.fromJson(value);
         case 'ListDeveloperAppClientVersionsItem':
           return ListDeveloperAppClientVersionsItem.fromJson(value);
         case 'ListDeveloperAppClientVersionsResponse':
@@ -8511,6 +11747,14 @@ class ApiClient {
           return ListDeveloperAppConformanceRunsItemCounters.fromJson(value);
         case 'ListDeveloperAppConformanceRunsResponse':
           return ListDeveloperAppConformanceRunsResponse.fromJson(value);
+        case 'ListDeveloperAppsItem':
+          return ListDeveloperAppsItem.fromJson(value);
+        case 'ListDeveloperAppsResponse':
+          return ListDeveloperAppsResponse.fromJson(value);
+        case 'ListDeviceActivityItem':
+          return ListDeviceActivityItem.fromJson(value);
+        case 'ListDeviceActivityResponse':
+          return ListDeviceActivityResponse.fromJson(value);
         case 'ListDevicesItem':
           return ListDevicesItem.fromJson(value);
         case 'ListDevicesResponse':
@@ -8529,8 +11773,6 @@ class ApiClient {
           return ListDiscountCodesItemRulesChannelsItemTypeTransformer().decode(value);
         case 'ListDiscountCodesItemRulesDisplay':
           return ListDiscountCodesItemRulesDisplay.fromJson(value);
-        case 'ListDiscountCodesItemRulesFixedPriceSet':
-          return ListDiscountCodesItemRulesFixedPriceSet.fromJson(value);
         case 'ListDiscountCodesItemRulesLimits':
           return ListDiscountCodesItemRulesLimits.fromJson(value);
         case 'ListDiscountCodesItemRulesLimitsRegions':
@@ -8539,14 +11781,16 @@ class ApiClient {
           return ListDiscountCodesItemRulesRequirements.fromJson(value);
         case 'ListDiscountCodesItemRulesSchedule':
           return ListDiscountCodesItemRulesSchedule.fromJson(value);
-        case 'ListDiscountCodesItemRulesSpendTiers':
-          return ListDiscountCodesItemRulesSpendTiers.fromJson(value);
         case 'ListDiscountCodesItemRulesValue':
           return ListDiscountCodesItemRulesValue.fromJson(value);
         case 'ListDiscountCodesItemUsage':
           return ListDiscountCodesItemUsage.fromJson(value);
         case 'ListDiscountCodesResponse':
           return ListDiscountCodesResponse.fromJson(value);
+        case 'ListDiscountGiftCardsItem':
+          return ListDiscountGiftCardsItem.fromJson(value);
+        case 'ListDiscountGiftCardsResponse':
+          return ListDiscountGiftCardsResponse.fromJson(value);
         case 'ListDiscountHoldersItem':
           return ListDiscountHoldersItem.fromJson(value);
         case 'ListDiscountHoldersItemChannelsItem':
@@ -8557,6 +11801,12 @@ class ApiClient {
           return ListDiscountHoldersItemLimits.fromJson(value);
         case 'ListDiscountHoldersResponse':
           return ListDiscountHoldersResponse.fromJson(value);
+        case 'ListDiscountSalesItem':
+          return ListDiscountSalesItem.fromJson(value);
+        case 'ListDiscountSalesItemWorkflow':
+          return ListDiscountSalesItemWorkflow.fromJson(value);
+        case 'ListDiscountSalesResponse':
+          return ListDiscountSalesResponse.fromJson(value);
         case 'ListDropMineItem':
           return ListDropMineItem.fromJson(value);
         case 'ListDropMineItemListings':
@@ -8573,8 +11823,6 @@ class ApiClient {
           return ListEmailEventsItem.fromJson(value);
         case 'ListEmailEventsItemCandidates':
           return ListEmailEventsItemCandidates.fromJson(value);
-        case 'ListEmailEventsItemPrice':
-          return ListEmailEventsItemPrice.fromJson(value);
         case 'ListEmailEventsResponse':
           return ListEmailEventsResponse.fromJson(value);
         case 'ListEmailProvidersItem':
@@ -8595,8 +11843,6 @@ class ApiClient {
           return ListEventPolicyDecisionsResponse.fromJson(value);
         case 'ListEventsItem':
           return ListEventsItem.fromJson(value);
-        case 'ListEventsItemDropRef':
-          return ListEventsItemDropRef.fromJson(value);
         case 'ListEventsResponse':
           return ListEventsResponse.fromJson(value);
         case 'ListFestivalsItem':
@@ -8685,6 +11931,14 @@ class ApiClient {
           return ListHomeOfTheWeekItem.fromJson(value);
         case 'ListHomeOfTheWeekResponse':
           return ListHomeOfTheWeekResponse.fromJson(value);
+        case 'ListHubAgentChangesItem':
+          return ListHubAgentChangesItem.fromJson(value);
+        case 'ListHubAgentChangesItemAgent':
+          return ListHubAgentChangesItemAgent.fromJson(value);
+        case 'ListHubAgentChangesItemDiff':
+          return ListHubAgentChangesItemDiff.fromJson(value);
+        case 'ListHubAgentChangesResponse':
+          return ListHubAgentChangesResponse.fromJson(value);
         case 'ListImportsItem':
           return ListImportsItem.fromJson(value);
         case 'ListImportsItemFilters':
@@ -8699,16 +11953,78 @@ class ApiClient {
           return ListInsightByPlatformItem.fromJson(value);
         case 'ListInsightByPlatformResponse':
           return ListInsightByPlatformResponse.fromJson(value);
+        case 'ListIntegrationLinearIssuesItem':
+          return ListIntegrationLinearIssuesItem.fromJson(value);
+        case 'ListIntegrationLinearIssuesResponse':
+          return ListIntegrationLinearIssuesResponse.fromJson(value);
+        case 'ListIntegrationLinearTeamLabelsItem':
+          return ListIntegrationLinearTeamLabelsItem.fromJson(value);
+        case 'ListIntegrationLinearTeamLabelsResponse':
+          return ListIntegrationLinearTeamLabelsResponse.fromJson(value);
+        case 'ListIntegrationLinearTeamsItem':
+          return ListIntegrationLinearTeamsItem.fromJson(value);
+        case 'ListIntegrationLinearTeamsResponse':
+          return ListIntegrationLinearTeamsResponse.fromJson(value);
+        case 'ListIntegrationNotionPagesItem':
+          return ListIntegrationNotionPagesItem.fromJson(value);
+        case 'ListIntegrationNotionPagesResponse':
+          return ListIntegrationNotionPagesResponse.fromJson(value);
+        case 'ListIntegrationQuickbookAccountsItem':
+          return ListIntegrationQuickbookAccountsItem.fromJson(value);
+        case 'ListIntegrationQuickbookAccountsResponse':
+          return ListIntegrationQuickbookAccountsResponse.fromJson(value);
+        case 'ListIntegrationQuickbookDocsItem':
+          return ListIntegrationQuickbookDocsItem.fromJson(value);
+        case 'ListIntegrationQuickbookDocsResponse':
+          return ListIntegrationQuickbookDocsResponse.fromJson(value);
+        case 'ListIntegrationQuickbookTaxCodesItem':
+          return ListIntegrationQuickbookTaxCodesItem.fromJson(value);
+        case 'ListIntegrationQuickbookTaxCodesResponse':
+          return ListIntegrationQuickbookTaxCodesResponse.fromJson(value);
+        case 'ListIntegrationSentryActionsItem':
+          return ListIntegrationSentryActionsItem.fromJson(value);
+        case 'ListIntegrationSentryActionsResponse':
+          return ListIntegrationSentryActionsResponse.fromJson(value);
+        case 'ListIntegrationSentryLinksItem':
+          return ListIntegrationSentryLinksItem.fromJson(value);
+        case 'ListIntegrationSentryLinksResponse':
+          return ListIntegrationSentryLinksResponse.fromJson(value);
+        case 'ListIntegrationSupabaseProjectsItem':
+          return ListIntegrationSupabaseProjectsItem.fromJson(value);
+        case 'ListIntegrationSupabaseProjectsResponse':
+          return ListIntegrationSupabaseProjectsResponse.fromJson(value);
         case 'ListInventoryActivityItem':
           return ListInventoryActivityItem.fromJson(value);
         case 'ListInventoryActivityResponse':
           return ListInventoryActivityResponse.fromJson(value);
+        case 'ListInventoryAdjustmentsItem':
+          return ListInventoryAdjustmentsItem.fromJson(value);
+        case 'ListInventoryAdjustmentsResponse':
+          return ListInventoryAdjustmentsResponse.fromJson(value);
+        case 'ListInventoryHoldIssuesItem':
+          return ListInventoryHoldIssuesItem.fromJson(value);
+        case 'ListInventoryHoldIssuesResponse':
+          return ListInventoryHoldIssuesResponse.fromJson(value);
+        case 'ListInventoryHoldsItem':
+          return ListInventoryHoldsItem.fromJson(value);
+        case 'ListInventoryHoldsResponse':
+          return ListInventoryHoldsResponse.fromJson(value);
         case 'ListInventoryItem':
           return ListInventoryItem.fromJson(value);
         case 'ListInventoryItemSupplier':
           return ListInventoryItemSupplier.fromJson(value);
+        case 'ListInventoryReorderItem':
+          return ListInventoryReorderItem.fromJson(value);
+        case 'ListInventoryReorderResponse':
+          return ListInventoryReorderResponse.fromJson(value);
         case 'ListInventoryResponse':
           return ListInventoryResponse.fromJson(value);
+        case 'ListInventoryStockCountsItem':
+          return ListInventoryStockCountsItem.fromJson(value);
+        case 'ListInventoryStockCountsItemApplySummary':
+          return ListInventoryStockCountsItemApplySummary.fromJson(value);
+        case 'ListInventoryStockCountsResponse':
+          return ListInventoryStockCountsResponse.fromJson(value);
         case 'ListInventoryUnitsItem':
           return ListInventoryUnitsItem.fromJson(value);
         case 'ListInventoryUnitsItemIdentifiers':
@@ -8739,24 +12055,66 @@ class ApiClient {
           return ListListingAdPlatformsItem.fromJson(value);
         case 'ListListingAdPlatformsItemPrograms':
           return ListListingAdPlatformsItemPrograms.fromJson(value);
-        case 'ListListingAdPlatformsItemVerbs':
-          return ListListingAdPlatformsItemVerbs.fromJson(value);
         case 'ListListingAdPlatformsResponse':
           return ListListingAdPlatformsResponse.fromJson(value);
         case 'ListListingAiDetectionsItem':
           return ListListingAiDetectionsItem.fromJson(value);
         case 'ListListingAiDetectionsResponse':
           return ListListingAiDetectionsResponse.fromJson(value);
+        case 'ListListingChangeSetsItem':
+          return ListListingChangeSetsItem.fromJson(value);
+        case 'ListListingChangeSetsItemFieldsItem':
+          return ListListingChangeSetsItemFieldsItemTypeTransformer().decode(value);
+        case 'ListListingChangeSetsItemSample':
+          return ListListingChangeSetsItemSample.fromJson(value);
+        case 'ListListingChangeSetsResponse':
+          return ListListingChangeSetsResponse.fromJson(value);
         case 'ListListingCommandsItem':
           return ListListingCommandsItem.fromJson(value);
         case 'ListListingCommandsResponse':
           return ListListingCommandsResponse.fromJson(value);
+        case 'ListListingDelistOutcomesItem':
+          return ListListingDelistOutcomesItem.fromJson(value);
+        case 'ListListingDelistOutcomesItemOutcomes':
+          return ListListingDelistOutcomesItemOutcomes.fromJson(value);
+        case 'ListListingDelistOutcomesResponse':
+          return ListListingDelistOutcomesResponse.fromJson(value);
         case 'ListListingDiscrepanciesItem':
           return ListListingDiscrepanciesItem.fromJson(value);
         case 'ListListingDiscrepanciesResponse':
           return ListListingDiscrepanciesResponse.fromJson(value);
         case 'ListListingIdsResponse':
           return ListListingIdsResponse.fromJson(value);
+        case 'ListListingIssuesItem':
+          return ListListingIssuesItem.fromJson(value);
+        case 'ListListingIssuesItemFix':
+          return ListListingIssuesItemFix.fromJson(value);
+        case 'ListListingIssuesResponse':
+          return ListListingIssuesResponse.fromJson(value);
+        case 'ListListingProposalsItem':
+          return ListListingProposalsItem.fromJson(value);
+        case 'ListListingProposalsItemFieldsItem':
+          return ListListingProposalsItemFieldsItemTypeTransformer().decode(value);
+        case 'ListListingProposalsResponse':
+          return ListListingProposalsResponse.fromJson(value);
+        case 'ListListingPublishTasksItem':
+          return ListListingPublishTasksItem.fromJson(value);
+        case 'ListListingPublishTasksItemFailure':
+          return ListListingPublishTasksItemFailure.fromJson(value);
+        case 'ListListingPublishTasksItemSent':
+          return ListListingPublishTasksItemSent.fromJson(value);
+        case 'ListListingPublishTasksResponse':
+          return ListListingPublishTasksResponse.fromJson(value);
+        case 'ListListingRevisionsItem':
+          return ListListingRevisionsItem.fromJson(value);
+        case 'ListListingRevisionsItemDiff':
+          return ListListingRevisionsItemDiff.fromJson(value);
+        case 'ListListingRevisionsResponse':
+          return ListListingRevisionsResponse.fromJson(value);
+        case 'ListListingScheduledItem':
+          return ListListingScheduledItem.fromJson(value);
+        case 'ListListingScheduledResponse':
+          return ListListingScheduledResponse.fromJson(value);
         case 'ListListingTagSuggestItem':
           return ListListingTagSuggestItem.fromJson(value);
         case 'ListListingTagSuggestResponse':
@@ -8771,6 +12129,8 @@ class ApiClient {
           return ListListingsItemPricing.fromJson(value);
         case 'ListListingsItemPricingAvgAsking':
           return ListListingsItemPricingAvgAsking.fromJson(value);
+        case 'ListListingsItemPricingByPlatform':
+          return ListListingsItemPricingByPlatform.fromJson(value);
         case 'ListListingsResponse':
           return ListListingsResponse.fromJson(value);
         case 'ListLiveShipmentsItem':
@@ -8779,10 +12139,24 @@ class ApiClient {
           return ListLiveShipmentsItemOrders.fromJson(value);
         case 'ListLiveShipmentsResponse':
           return ListLiveShipmentsResponse.fromJson(value);
+        case 'ListLiveStreamClipsItem':
+          return ListLiveStreamClipsItem.fromJson(value);
+        case 'ListLiveStreamClipsItemItems':
+          return ListLiveStreamClipsItemItems.fromJson(value);
+        case 'ListLiveStreamClipsResponse':
+          return ListLiveStreamClipsResponse.fromJson(value);
+        case 'ListLiveStreamVaultFulfilmentItem':
+          return ListLiveStreamVaultFulfilmentItem.fromJson(value);
+        case 'ListLiveStreamVaultFulfilmentResponse':
+          return ListLiveStreamVaultFulfilmentResponse.fromJson(value);
         case 'ListLiveStreamsItem':
           return ListLiveStreamsItem.fromJson(value);
         case 'ListLiveStreamsResponse':
           return ListLiveStreamsResponse.fromJson(value);
+        case 'ListLocationsItem':
+          return ListLocationsItem.fromJson(value);
+        case 'ListLocationsResponse':
+          return ListLocationsResponse.fromJson(value);
         case 'ListLookbookCampaignRecipientsItem':
           return ListLookbookCampaignRecipientsItem.fromJson(value);
         case 'ListLookbookCampaignRecipientsResponse':
@@ -8807,10 +12181,22 @@ class ApiClient {
           return ListLoyaltyProgramInviteCandidatesItem.fromJson(value);
         case 'ListLoyaltyProgramInviteCandidatesResponse':
           return ListLoyaltyProgramInviteCandidatesResponse.fromJson(value);
+        case 'ListLoyaltyProgramMemberPointsItem':
+          return ListLoyaltyProgramMemberPointsItem.fromJson(value);
+        case 'ListLoyaltyProgramMemberPointsResponse':
+          return ListLoyaltyProgramMemberPointsResponse.fromJson(value);
         case 'ListLoyaltyProgramMembersItem':
           return ListLoyaltyProgramMembersItem.fromJson(value);
         case 'ListLoyaltyProgramMembersResponse':
           return ListLoyaltyProgramMembersResponse.fromJson(value);
+        case 'ListLoyaltyRewardsItem':
+          return ListLoyaltyRewardsItem.fromJson(value);
+        case 'ListLoyaltyRewardsItemPerk':
+          return ListLoyaltyRewardsItemPerk.fromJson(value);
+        case 'ListLoyaltyRewardsItemPerkOneOfScope':
+          return ListLoyaltyRewardsItemPerkOneOfScope.fromJson(value);
+        case 'ListLoyaltyRewardsResponse':
+          return ListLoyaltyRewardsResponse.fromJson(value);
         case 'ListMagicAutoRunDecisionsItem':
           return ListMagicAutoRunDecisionsItem.fromJson(value);
         case 'ListMagicAutoRunDecisionsResponse':
@@ -8843,12 +12229,68 @@ class ApiClient {
           return ListMarketVariantTiersItem.fromJson(value);
         case 'ListMarketVariantTiersResponse':
           return ListMarketVariantTiersResponse.fromJson(value);
+        case 'ListMarketingCampaignSendsItem':
+          return ListMarketingCampaignSendsItem.fromJson(value);
+        case 'ListMarketingCampaignSendsResponse':
+          return ListMarketingCampaignSendsResponse.fromJson(value);
+        case 'ListMarketingCampaignsItem':
+          return ListMarketingCampaignsItem.fromJson(value);
+        case 'ListMarketingCampaignsItemAudience':
+          return ListMarketingCampaignsItemAudience.fromJson(value);
+        case 'ListMarketingCampaignsItemBlocksItem':
+          return ListMarketingCampaignsItemBlocksItem.fromJson(value);
+        case 'ListMarketingCampaignsItemCounts':
+          return ListMarketingCampaignsItemCounts.fromJson(value);
+        case 'ListMarketingCampaignsResponse':
+          return ListMarketingCampaignsResponse.fromJson(value);
+        case 'ListMarketingFlowsItem':
+          return ListMarketingFlowsItem.fromJson(value);
+        case 'ListMarketingFlowsItemAutoCode':
+          return ListMarketingFlowsItemAutoCode.fromJson(value);
+        case 'ListMarketingFlowsResponse':
+          return ListMarketingFlowsResponse.fromJson(value);
+        case 'ListMarketingSegmentsItem':
+          return ListMarketingSegmentsItem.fromJson(value);
+        case 'ListMarketingSegmentsItemRules':
+          return ListMarketingSegmentsItemRules.fromJson(value);
+        case 'ListMarketingSegmentsItemRulesConditions':
+          return ListMarketingSegmentsItemRulesConditions.fromJson(value);
+        case 'ListMarketingSegmentsResponse':
+          return ListMarketingSegmentsResponse.fromJson(value);
+        case 'ListMarketingSubscribersItem':
+          return ListMarketingSubscribersItem.fromJson(value);
+        case 'ListMarketingSubscribersResponse':
+          return ListMarketingSubscribersResponse.fromJson(value);
+        case 'ListMarketplaceAdCampaignCandidatesItem':
+          return ListMarketplaceAdCampaignCandidatesItem.fromJson(value);
+        case 'ListMarketplaceAdCampaignCandidatesResponse':
+          return ListMarketplaceAdCampaignCandidatesResponse.fromJson(value);
+        case 'ListMarketplaceAdCampaignListingsItem':
+          return ListMarketplaceAdCampaignListingsItem.fromJson(value);
+        case 'ListMarketplaceAdCampaignListingsResponse':
+          return ListMarketplaceAdCampaignListingsResponse.fromJson(value);
+        case 'ListMarketplaceAdRulesItem':
+          return ListMarketplaceAdRulesItem.fromJson(value);
+        case 'ListMarketplaceAdRulesItemFilters':
+          return ListMarketplaceAdRulesItemFilters.fromJson(value);
+        case 'ListMarketplaceAdRulesItemLastRunSummary':
+          return ListMarketplaceAdRulesItemLastRunSummary.fromJson(value);
+        case 'ListMarketplaceAdRulesResponse':
+          return ListMarketplaceAdRulesResponse.fromJson(value);
+        case 'ListMarketplaceAdsItem':
+          return ListMarketplaceAdsItem.fromJson(value);
+        case 'ListMarketplaceAdsResponse':
+          return ListMarketplaceAdsResponse.fromJson(value);
         case 'ListMeTemplatesItem':
           return ListMeTemplatesItem.fromJson(value);
         case 'ListMeTemplatesResponse':
           return ListMeTemplatesResponse.fromJson(value);
         case 'ListMileageItem':
           return ListMileageItem.fromJson(value);
+        case 'ListMileagePlacesItem':
+          return ListMileagePlacesItem.fromJson(value);
+        case 'ListMileagePlacesResponse':
+          return ListMileagePlacesResponse.fromJson(value);
         case 'ListMileageResponse':
           return ListMileageResponse.fromJson(value);
         case 'ListMobilePushTokensItem':
@@ -8871,6 +12313,26 @@ class ApiClient {
           return ListNotificationIntegrationsItem.fromJson(value);
         case 'ListNotificationIntegrationsResponse':
           return ListNotificationIntegrationsResponse.fromJson(value);
+        case 'ListOfferRuleActivityItem':
+          return ListOfferRuleActivityItem.fromJson(value);
+        case 'ListOfferRuleActivityResponse':
+          return ListOfferRuleActivityResponse.fromJson(value);
+        case 'ListOfferRulesItem':
+          return ListOfferRulesItem.fromJson(value);
+        case 'ListOfferRulesItemConfig':
+          return ListOfferRulesItemConfig.fromJson(value);
+        case 'ListOfferRulesItemConfigBands':
+          return ListOfferRulesItemConfigBands.fromJson(value);
+        case 'ListOfferRulesResponse':
+          return ListOfferRulesResponse.fromJson(value);
+        case 'ListOrderCancelRequestsItem':
+          return ListOrderCancelRequestsItem.fromJson(value);
+        case 'ListOrderCancelRequestsItemRefund':
+          return ListOrderCancelRequestsItemRefund.fromJson(value);
+        case 'ListOrderCancelRequestsItemResponse':
+          return ListOrderCancelRequestsItemResponse.fromJson(value);
+        case 'ListOrderCancelRequestsResponse':
+          return ListOrderCancelRequestsResponse.fromJson(value);
         case 'ListOrderPickupReadyItem':
           return ListOrderPickupReadyItem.fromJson(value);
         case 'ListOrderPickupReadyItemOrders':
@@ -8891,6 +12353,12 @@ class ApiClient {
           return ListOrderScanFormsItem.fromJson(value);
         case 'ListOrderScanFormsResponse':
           return ListOrderScanFormsResponse.fromJson(value);
+        case 'ListOrderShipGroupsItem':
+          return ListOrderShipGroupsItem.fromJson(value);
+        case 'ListOrderShipGroupsItemOrders':
+          return ListOrderShipGroupsItemOrders.fromJson(value);
+        case 'ListOrderShipGroupsResponse':
+          return ListOrderShipGroupsResponse.fromJson(value);
         case 'ListOrderUnitsItem':
           return ListOrderUnitsItem.fromJson(value);
         case 'ListOrderUnitsResponse':
@@ -8921,6 +12389,16 @@ class ApiClient {
           return ListPayoutCompareItem.fromJson(value);
         case 'ListPayoutCompareResponse':
           return ListPayoutCompareResponse.fromJson(value);
+        case 'ListPlatformsItem':
+          return ListPlatformsItem.fromJson(value);
+        case 'ListPlatformsItemChips':
+          return ListPlatformsItemChips.fromJson(value);
+        case 'ListPlatformsResponse':
+          return ListPlatformsResponse.fromJson(value);
+        case 'ListPolicyPresetAccountsItem':
+          return ListPolicyPresetAccountsItem.fromJson(value);
+        case 'ListPolicyPresetAccountsResponse':
+          return ListPolicyPresetAccountsResponse.fromJson(value);
         case 'ListPolicyPresetsItem':
           return ListPolicyPresetsItem.fromJson(value);
         case 'ListPolicyPresetsResponse':
@@ -8933,6 +12411,12 @@ class ApiClient {
           return ListPriceRulesItem.fromJson(value);
         case 'ListPriceRulesResponse':
           return ListPriceRulesResponse.fromJson(value);
+        case 'ListPrintMailCredentialsItem':
+          return ListPrintMailCredentialsItem.fromJson(value);
+        case 'ListPrintMailCredentialsItemReturnAddress':
+          return ListPrintMailCredentialsItemReturnAddress.fromJson(value);
+        case 'ListPrintMailCredentialsResponse':
+          return ListPrintMailCredentialsResponse.fromJson(value);
         case 'ListPrintMailJobsItem':
           return ListPrintMailJobsItem.fromJson(value);
         case 'ListPrintMailJobsResponse':
@@ -8941,6 +12425,12 @@ class ApiClient {
           return ListProductFeedsItem.fromJson(value);
         case 'ListProductFeedsItemFilters':
           return ListProductFeedsItemFilters.fromJson(value);
+        case 'ListProductFeedsItemFiltersConditionsItem':
+          return ListProductFeedsItemFiltersConditionsItemTypeTransformer().decode(value);
+        case 'ListProductFeedsItemFiltersStatusesItem':
+          return ListProductFeedsItemFiltersStatusesItemTypeTransformer().decode(value);
+        case 'ListProductFeedsItemFormatLabels':
+          return ListProductFeedsItemFormatLabels.fromJson(value);
         case 'ListProductFeedsItemFormatsItem':
           return ListProductFeedsItemFormatsItemTypeTransformer().decode(value);
         case 'ListProductFeedsItemLastStats':
@@ -8949,8 +12439,14 @@ class ApiClient {
           return ListProductFeedsItemLastStatsIssues.fromJson(value);
         case 'ListProductFeedsItemSettings':
           return ListProductFeedsItemSettings.fromJson(value);
-        case 'ListProductFeedsItemUrls':
-          return ListProductFeedsItemUrls.fromJson(value);
+        case 'ListProductFeedsItemSettingsImages':
+          return ListProductFeedsItemSettingsImages.fromJson(value);
+        case 'ListProductFeedsItemSettingsRefresh':
+          return ListProductFeedsItemSettingsRefresh.fromJson(value);
+        case 'ListProductFeedsItemSettingsShipping':
+          return ListProductFeedsItemSettingsShipping.fromJson(value);
+        case 'ListProductFeedsItemSettingsUtm':
+          return ListProductFeedsItemSettingsUtm.fromJson(value);
         case 'ListProductFeedsResponse':
           return ListProductFeedsResponse.fromJson(value);
         case 'ListProductSetMembersItem':
@@ -8965,6 +12461,50 @@ class ApiClient {
           return ListProductSetsItemFiltersStatusesItemTypeTransformer().decode(value);
         case 'ListProductSetsResponse':
           return ListProductSetsResponse.fromJson(value);
+        case 'ListProfileMilestonesItem':
+          return ListProfileMilestonesItem.fromJson(value);
+        case 'ListProfileMilestonesResponse':
+          return ListProfileMilestonesResponse.fromJson(value);
+        case 'ListProfileSourcesItem':
+          return ListProfileSourcesItem.fromJson(value);
+        case 'ListProfileSourcesItemConnections':
+          return ListProfileSourcesItemConnections.fromJson(value);
+        case 'ListProfileSourcesItemStores':
+          return ListProfileSourcesItemStores.fromJson(value);
+        case 'ListProfileSourcesResponse':
+          return ListProfileSourcesResponse.fromJson(value);
+        case 'ListProfileStatsItem':
+          return ListProfileStatsItem.fromJson(value);
+        case 'ListProfileStatsItemCompare':
+          return ListProfileStatsItemCompare.fromJson(value);
+        case 'ListProfileStatsItemCoverage':
+          return ListProfileStatsItemCoverage.fromJson(value);
+        case 'ListProfileStatsItemDetail':
+          return ListProfileStatsItemDetail.fromJson(value);
+        case 'ListProfileStatsItemDisplay':
+          return ListProfileStatsItemDisplay.fromJson(value);
+        case 'ListProfileStatsItemDisplayBand':
+          return ListProfileStatsItemDisplayBand.fromJson(value);
+        case 'ListProfileStatsItemItems':
+          return ListProfileStatsItemItems.fromJson(value);
+        case 'ListProfileStatsItemPerPlatform':
+          return ListProfileStatsItemPerPlatform.fromJson(value);
+        case 'ListProfileStatsItemSeries':
+          return ListProfileStatsItemSeries.fromJson(value);
+        case 'ListProfileStatsResponse':
+          return ListProfileStatsResponse.fromJson(value);
+        case 'ListPromoRulesItem':
+          return ListPromoRulesItem.fromJson(value);
+        case 'ListPromoRulesItemConditions':
+          return ListPromoRulesItemConditions.fromJson(value);
+        case 'ListPromoRulesItemConditionsEligible':
+          return ListPromoRulesItemConditionsEligible.fromJson(value);
+        case 'ListPromoRulesItemReward':
+          return ListPromoRulesItemReward.fromJson(value);
+        case 'ListPromoRulesItemRewardTiers':
+          return ListPromoRulesItemRewardTiers.fromJson(value);
+        case 'ListPromoRulesResponse':
+          return ListPromoRulesResponse.fromJson(value);
         case 'ListReferenceCountriesItem':
           return ListReferenceCountriesItem.fromJson(value);
         case 'ListReferenceCountriesResponse':
@@ -8989,6 +12529,20 @@ class ApiClient {
           return ListRepriceEventsItem.fromJson(value);
         case 'ListRepriceEventsResponse':
           return ListRepriceEventsResponse.fromJson(value);
+        case 'ListRepricingAssignmentsItem':
+          return ListRepricingAssignmentsItem.fromJson(value);
+        case 'ListRepricingAssignmentsItemLastMove':
+          return ListRepricingAssignmentsItemLastMove.fromJson(value);
+        case 'ListRepricingAssignmentsItemScope':
+          return ListRepricingAssignmentsItemScope.fromJson(value);
+        case 'ListRepricingAssignmentsItemScopeOneOf2Filters':
+          return ListRepricingAssignmentsItemScopeOneOf2Filters.fromJson(value);
+        case 'ListRepricingAssignmentsResponse':
+          return ListRepricingAssignmentsResponse.fromJson(value);
+        case 'ListRestockOrdersItem':
+          return ListRestockOrdersItem.fromJson(value);
+        case 'ListRestockOrdersResponse':
+          return ListRestockOrdersResponse.fromJson(value);
         case 'ListRestockPromptsItem':
           return ListRestockPromptsItem.fromJson(value);
         case 'ListRestockPromptsResponse':
@@ -9033,6 +12587,10 @@ class ApiClient {
           return ListShowroomsItemBilling.fromJson(value);
         case 'ListShowroomsResponse':
           return ListShowroomsResponse.fromJson(value);
+        case 'ListSkuPresetsItem':
+          return ListSkuPresetsItem.fromJson(value);
+        case 'ListSkuPresetsResponse':
+          return ListSkuPresetsResponse.fromJson(value);
         case 'ListSourceSyncEventsItem':
           return ListSourceSyncEventsItem.fromJson(value);
         case 'ListSourceSyncEventsResponse':
@@ -9163,6 +12721,22 @@ class ApiClient {
           return ListStallMineItemStats.fromJson(value);
         case 'ListStallMineResponse':
           return ListStallMineResponse.fromJson(value);
+        case 'ListStockxCatalogVariantsItem':
+          return ListStockxCatalogVariantsItem.fromJson(value);
+        case 'ListStockxCatalogVariantsResponse':
+          return ListStockxCatalogVariantsResponse.fromJson(value);
+        case 'ListStoreCreditItem':
+          return ListStoreCreditItem.fromJson(value);
+        case 'ListStoreCreditResponse':
+          return ListStoreCreditResponse.fromJson(value);
+        case 'ListStorefrontConsignmentConsignorsItem':
+          return ListStorefrontConsignmentConsignorsItem.fromJson(value);
+        case 'ListStorefrontConsignmentConsignorsResponse':
+          return ListStorefrontConsignmentConsignorsResponse.fromJson(value);
+        case 'ListStorefrontConsignmentIntakesItem':
+          return ListStorefrontConsignmentIntakesItem.fromJson(value);
+        case 'ListStorefrontConsignmentIntakesResponse':
+          return ListStorefrontConsignmentIntakesResponse.fromJson(value);
         case 'ListStorefrontHighlightsItem':
           return ListStorefrontHighlightsItem.fromJson(value);
         case 'ListStorefrontHighlightsItemItems':
@@ -9173,8 +12747,18 @@ class ApiClient {
           return ListStorefrontHighlightsItemItemsMediaTransform.fromJson(value);
         case 'ListStorefrontHighlightsResponse':
           return ListStorefrontHighlightsResponse.fromJson(value);
+        case 'ListStorefrontReviewsItem':
+          return ListStorefrontReviewsItem.fromJson(value);
+        case 'ListStorefrontReviewsItemReply':
+          return ListStorefrontReviewsItemReply.fromJson(value);
+        case 'ListStorefrontReviewsResponse':
+          return ListStorefrontReviewsResponse.fromJson(value);
         case 'ListStorefrontSectionsItem':
           return ListStorefrontSectionsItem.fromJson(value);
+        case 'ListStorefrontSitePostsItem':
+          return ListStorefrontSitePostsItem.fromJson(value);
+        case 'ListStorefrontSitePostsResponse':
+          return ListStorefrontSitePostsResponse.fromJson(value);
         case 'ListStorefrontSiteVersionsItem':
           return ListStorefrontSiteVersionsItem.fromJson(value);
         case 'ListStorefrontSiteVersionsResponse':
@@ -9197,6 +12781,10 @@ class ApiClient {
           return ListStoriesItemOverlaysItem.fromJson(value);
         case 'ListStoriesResponse':
           return ListStoriesResponse.fromJson(value);
+        case 'ListStoryAutoItem':
+          return ListStoryAutoItem.fromJson(value);
+        case 'ListStoryAutoResponse':
+          return ListStoryAutoResponse.fromJson(value);
         case 'ListStreetDropsItem':
           return ListStreetDropsItem.fromJson(value);
         case 'ListStreetDropsResponse':
@@ -9263,6 +12851,24 @@ class ApiClient {
           return ListTcgTournamentsItem.fromJson(value);
         case 'ListTcgTournamentsResponse':
           return ListTcgTournamentsResponse.fromJson(value);
+        case 'ListTeamInvitesItem':
+          return ListTeamInvitesItem.fromJson(value);
+        case 'ListTeamInvitesItemStores':
+          return ListTeamInvitesItemStores.fromJson(value);
+        case 'ListTeamInvitesResponse':
+          return ListTeamInvitesResponse.fromJson(value);
+        case 'ListTeamMembersItem':
+          return ListTeamMembersItem.fromJson(value);
+        case 'ListTeamMembersResponse':
+          return ListTeamMembersResponse.fromJson(value);
+        case 'ListTeamRolesItem':
+          return ListTeamRolesItem.fromJson(value);
+        case 'ListTeamRolesResponse':
+          return ListTeamRolesResponse.fromJson(value);
+        case 'ListTeamStoresItem':
+          return ListTeamStoresItem.fromJson(value);
+        case 'ListTeamStoresResponse':
+          return ListTeamStoresResponse.fromJson(value);
         case 'ListToolboxAssetsItem':
           return ListToolboxAssetsItem.fromJson(value);
         case 'ListToolboxAssetsResponse':
@@ -9481,6 +13087,10 @@ class ApiClient {
           return ListVaultMarketHallLendersItem.fromJson(value);
         case 'ListVaultMarketHallLendersResponse':
           return ListVaultMarketHallLendersResponse.fromJson(value);
+        case 'ListVaultMarketHoldingSellSourcesItem':
+          return ListVaultMarketHoldingSellSourcesItem.fromJson(value);
+        case 'ListVaultMarketHoldingSellSourcesResponse':
+          return ListVaultMarketHoldingSellSourcesResponse.fromJson(value);
         case 'ListVaultMarketHoldingsItem':
           return ListVaultMarketHoldingsItem.fromJson(value);
         case 'ListVaultMarketHoldingsItemActions':
@@ -9841,8 +13451,6 @@ class ApiClient {
           return ListVaultMarketSetGoalsResponse.fromJson(value);
         case 'ListVaultMarketShareAutoInvestItem':
           return ListVaultMarketShareAutoInvestItem.fromJson(value);
-        case 'ListVaultMarketShareAutoInvestItemTargets':
-          return ListVaultMarketShareAutoInvestItemTargets.fromJson(value);
         case 'ListVaultMarketShareAutoInvestResponse':
           return ListVaultMarketShareAutoInvestResponse.fromJson(value);
         case 'ListVaultMarketShareAutoInvestRunsItem':
@@ -10123,8 +13731,16 @@ class ApiClient {
           return ListWeb3StoreWalletBalancesItemNative.fromJson(value);
         case 'ListWeb3StoreWalletBalancesResponse':
           return ListWeb3StoreWalletBalancesResponse.fromJson(value);
+        case 'ListWeb3StoreWalletMarketplacesItem':
+          return ListWeb3StoreWalletMarketplacesItem.fromJson(value);
+        case 'ListWeb3StoreWalletMarketplacesItemYourKey':
+          return ListWeb3StoreWalletMarketplacesItemYourKey.fromJson(value);
+        case 'ListWeb3StoreWalletMarketplacesResponse':
+          return ListWeb3StoreWalletMarketplacesResponse.fromJson(value);
         case 'ListWeb3StoreWalletsItem':
           return ListWeb3StoreWalletsItem.fromJson(value);
+        case 'ListWeb3StoreWalletsItemMarketplacesItem':
+          return ListWeb3StoreWalletsItemMarketplacesItemTypeTransformer().decode(value);
         case 'ListWeb3StoreWalletsResponse':
           return ListWeb3StoreWalletsResponse.fromJson(value);
         case 'ListWeb3WalletsItem':
@@ -10143,6 +13759,16 @@ class ApiClient {
           return ListWebhookDeliveriesItem.fromJson(value);
         case 'ListWebhookDeliveriesResponse':
           return ListWebhookDeliveriesResponse.fromJson(value);
+        case 'ListWebhookEventsItem':
+          return ListWebhookEventsItem.fromJson(value);
+        case 'ListWebhookEventsResponse':
+          return ListWebhookEventsResponse.fromJson(value);
+        case 'ListWebhookTypesItem':
+          return ListWebhookTypesItem.fromJson(value);
+        case 'ListWebhookTypesItemFields':
+          return ListWebhookTypesItemFields.fromJson(value);
+        case 'ListWebhookTypesResponse':
+          return ListWebhookTypesResponse.fromJson(value);
         case 'ListWebhooksItem':
           return ListWebhooksItem.fromJson(value);
         case 'ListWebhooksResponse':
@@ -10233,8 +13859,6 @@ class ApiClient {
           return ListWorkflowRunsResponse.fromJson(value);
         case 'ListWorkflowSaleActiveItem':
           return ListWorkflowSaleActiveItem.fromJson(value);
-        case 'ListWorkflowSaleActiveItemWorkflow':
-          return ListWorkflowSaleActiveItemWorkflow.fromJson(value);
         case 'ListWorkflowSaleActiveResponse':
           return ListWorkflowSaleActiveResponse.fromJson(value);
         case 'ListWorkflowTemplatesItem':
@@ -10791,10 +14415,26 @@ class ApiClient {
           return ListWorldVenuesResponse.fromJson(value);
         case 'ListingIdPriceCents':
           return ListingIdPriceCents.fromJson(value);
+        case 'ListingProposalResponse':
+          return ListingProposalResponse.fromJson(value);
+        case 'ListingProposalResponseData':
+          return ListingProposalResponseData.fromJson(value);
+        case 'ListingProposalResponseDataCounts':
+          return ListingProposalResponseDataCounts.fromJson(value);
+        case 'ListingProposalResponseDataFieldsItem':
+          return ListingProposalResponseDataFieldsItemTypeTransformer().decode(value);
+        case 'ListingProposalResponseDataItems':
+          return ListingProposalResponseDataItems.fromJson(value);
         case 'ListingsValueCents':
           return ListingsValueCents.fromJson(value);
+        case 'LiveDestinationResponse':
+          return LiveDestinationResponse.fromJson(value);
+        case 'LiveDestinationResponseData':
+          return LiveDestinationResponseData.fromJson(value);
         case 'LiveStreamResponse':
           return LiveStreamResponse.fromJson(value);
+        case 'LocationResponse':
+          return LocationResponse.fromJson(value);
         case 'LookbookCampaignResponse':
           return LookbookCampaignResponse.fromJson(value);
         case 'LowCentsHighCents':
@@ -10805,24 +14445,44 @@ class ApiClient {
           return MainSub.fromJson(value);
         case 'MakerTaker':
           return MakerTaker.fromJson(value);
+        case 'MarketingCampaignResponse':
+          return MarketingCampaignResponse.fromJson(value);
+        case 'MarketingSegmentResponse':
+          return MarketingSegmentResponse.fromJson(value);
+        case 'MarketingSubscriberResponse':
+          return MarketingSubscriberResponse.fromJson(value);
+        case 'MarketplaceAdRuleResponse':
+          return MarketplaceAdRuleResponse.fromJson(value);
         case 'MinMax':
           return MinMax.fromJson(value);
+        case 'MinQtyPercentBps':
+          return MinQtyPercentBps.fromJson(value);
+        case 'MinQtyPriceCents':
+          return MinQtyPriceCents.fromJson(value);
         case 'NameObject':
           return NameObject.fromJson(value);
         case 'NameObject2':
           return NameObject2.fromJson(value);
+        case 'NameObject3':
+          return NameObject3.fromJson(value);
         case 'NameSlug':
           return NameSlug.fromJson(value);
         case 'NameSlug2':
           return NameSlug2.fromJson(value);
+        case 'NoteRequest':
+          return NoteRequest.fromJson(value);
         case 'OkResponse':
           return OkResponse.fromJson(value);
         case 'OpenClose':
           return OpenClose.fromJson(value);
+        case 'OpenClose2':
+          return OpenClose2.fromJson(value);
         case 'OrderHashResponse':
           return OrderHashResponse.fromJson(value);
         case 'OrderIdError':
           return OrderIdError.fromJson(value);
+        case 'PageUrlImageUrl':
+          return PageUrlImageUrl.fromJson(value);
         case 'Pagination':
           return Pagination.fromJson(value);
         case 'PassportDraftResponse':
@@ -10837,18 +14497,38 @@ class ApiClient {
           return PassportResponseData.fromJson(value);
         case 'PassportResponseDataDetails':
           return PassportResponseDataDetails.fromJson(value);
+        case 'PathBase64':
+          return PathBase64.fromJson(value);
         case 'PathMessage':
           return PathMessage.fromJson(value);
         case 'PathText':
           return PathText.fromJson(value);
         case 'PenaltyRepStrikesToBlock':
           return PenaltyRepStrikesToBlock.fromJson(value);
+        case 'PromoRuleResponse':
+          return PromoRuleResponse.fromJson(value);
+        case 'ReasonRequest':
+          return ReasonRequest.fromJson(value);
+        case 'ReasonRequest2':
+          return ReasonRequest2.fromJson(value);
         case 'RentalResponse':
           return RentalResponse.fromJson(value);
         case 'RentalResponseData':
           return RentalResponseData.fromJson(value);
-        case 'RentalResponseDataInspection':
-          return RentalResponseDataInspection.fromJson(value);
+        case 'SalesCentsTransactions':
+          return SalesCentsTransactions.fromJson(value);
+        case 'SearchInventoryUnitsItem':
+          return SearchInventoryUnitsItem.fromJson(value);
+        case 'SearchInventoryUnitsItemIdentifiers':
+          return SearchInventoryUnitsItemIdentifiers.fromJson(value);
+        case 'SearchInventoryUnitsResponse':
+          return SearchInventoryUnitsResponse.fromJson(value);
+        case 'SeriesIdWeightBps':
+          return SeriesIdWeightBps.fromJson(value);
+        case 'ShareImageResponse':
+          return ShareImageResponse.fromJson(value);
+        case 'ShareImageResponseData':
+          return ShareImageResponseData.fromJson(value);
         case 'SpatialSceneResponse':
           return SpatialSceneResponse.fromJson(value);
         case 'SpatialSceneResponseData':
@@ -10857,6 +14537,10 @@ class ApiClient {
           return SpatialSceneResponseDataSettings.fromJson(value);
         case 'SpatialSceneResponseDataSettingsCamera':
           return SpatialSceneResponseDataSettingsCamera.fromJson(value);
+        case 'SpatialStreetAdmissionResponse':
+          return SpatialStreetAdmissionResponse.fromJson(value);
+        case 'SpatialStreetAdmissionResponseData':
+          return SpatialStreetAdmissionResponseData.fromJson(value);
         case 'SpatialStreetResponse':
           return SpatialStreetResponse.fromJson(value);
         case 'SponsoredAdCampaignResponse':
@@ -10901,6 +14585,8 @@ class ApiClient {
           return StorefrontResponse2DataDraftTemplates.fromJson(value);
         case 'StorefrontResponse2DataDraftTheme':
           return StorefrontResponse2DataDraftTheme.fromJson(value);
+        case 'StorefrontResponse2DataDraftTracking':
+          return StorefrontResponse2DataDraftTracking.fromJson(value);
         case 'StorefrontResponse2DataPublished':
           return StorefrontResponse2DataPublished.fromJson(value);
         case 'StorefrontResponse3':
@@ -10937,12 +14623,26 @@ class ApiClient {
           return StorefrontResponse3DataDraftThemeProductCard.fromJson(value);
         case 'StorefrontResponse3DataDraftThemeRadius':
           return StorefrontResponse3DataDraftThemeRadius.fromJson(value);
+        case 'StorefrontResponse3DataDraftTracking':
+          return StorefrontResponse3DataDraftTracking.fromJson(value);
+        case 'StorefrontResponse3DataDraftTrackingConsentCopy':
+          return StorefrontResponse3DataDraftTrackingConsentCopy.fromJson(value);
         case 'StorefrontResponse3DataPublished':
           return StorefrontResponse3DataPublished.fromJson(value);
         case 'StorefrontResponse4':
           return StorefrontResponse4.fromJson(value);
         case 'StorefrontSectionResponse':
           return StorefrontSectionResponse.fromJson(value);
+        case 'StorefrontSitePostResponse':
+          return StorefrontSitePostResponse.fromJson(value);
+        case 'StorefrontSitePostResponseData':
+          return StorefrontSitePostResponseData.fromJson(value);
+        case 'StorefrontSitePostResponseDataDraft':
+          return StorefrontSitePostResponseDataDraft.fromJson(value);
+        case 'StorefrontSitePostResponseDataPublished':
+          return StorefrontSitePostResponseDataPublished.fromJson(value);
+        case 'SubjectIdRequest':
+          return SubjectIdRequest.fromJson(value);
         case 'SuccessResponse':
           return SuccessResponse.fromJson(value);
         case 'SummaryIncomplete':
@@ -10963,36 +14663,172 @@ class ApiClient {
           return TcgTournamentResponseDataPairingsB.fromJson(value);
         case 'TcgTournamentResponseDataStandings':
           return TcgTournamentResponseDataStandings.fromJson(value);
+        case 'TeamMemberStoreResponse':
+          return TeamMemberStoreResponse.fromJson(value);
+        case 'TeamMemberStoreResponseData':
+          return TeamMemberStoreResponseData.fromJson(value);
+        case 'TeamMemberStoreResponseDataAccess':
+          return TeamMemberStoreResponseDataAccess.fromJson(value);
+        case 'TeamMemberStoreResponseDataAccessLimits':
+          return TeamMemberStoreResponseDataAccessLimits.fromJson(value);
+        case 'TeamMemberStoreResponseDataCeiling':
+          return TeamMemberStoreResponseDataCeiling.fromJson(value);
+        case 'TeamMemberStoreResponseDataMember':
+          return TeamMemberStoreResponseDataMember.fromJson(value);
+        case 'TeamMemberStoreResponseDataStore':
+          return TeamMemberStoreResponseDataStore.fromJson(value);
         case 'TermsVersionResponse':
           return TermsVersionResponse.fromJson(value);
         case 'TextChatFilter':
           return TextChatFilter.fromJson(value);
+        case 'TitleDescription':
+          return TitleDescription.fromJson(value);
+        case 'TitleDescription2':
+          return TitleDescription2.fromJson(value);
+        case 'TokenObject':
+          return TokenObject.fromJson(value);
         case 'ToolboxAssetResponse':
           return ToolboxAssetResponse.fromJson(value);
         case 'TxV0Object':
           return TxV0Object.fromJson(value);
+        case 'TypeId2':
+          return TypeId2.fromJson(value);
         case 'UnitsCents':
           return UnitsCents.fromJson(value);
+        case 'UpdateAccountNotificationPreference2Request':
+          return UpdateAccountNotificationPreference2Request.fromJson(value);
+        case 'UpdateAccountNotificationPreference2RequestDigest':
+          return UpdateAccountNotificationPreference2RequestDigest.fromJson(value);
+        case 'UpdateAccountNotificationPreference2RequestInheritItem':
+          return UpdateAccountNotificationPreference2RequestInheritItemTypeTransformer().decode(value);
+        case 'UpdateAccountNotificationPreference2RequestQuietHours':
+          return UpdateAccountNotificationPreference2RequestQuietHours.fromJson(value);
+        case 'UpdateAccountNotificationPreferenceRequest':
+          return UpdateAccountNotificationPreferenceRequest.fromJson(value);
+        case 'UpdateAccountNotificationPreferenceRequestChanges':
+          return UpdateAccountNotificationPreferenceRequestChanges.fromJson(value);
+        case 'UpdateAdOffsiteRequest':
+          return UpdateAdOffsiteRequest.fromJson(value);
         case 'UpdateAdOffsiteResponse':
           return UpdateAdOffsiteResponse.fromJson(value);
         case 'UpdateAdOffsiteResponseData':
           return UpdateAdOffsiteResponseData.fromJson(value);
+        case 'UpdateAiImageConfigRequest':
+          return UpdateAiImageConfigRequest.fromJson(value);
         case 'UpdateAiImageConfigResponse':
           return UpdateAiImageConfigResponse.fromJson(value);
+        case 'UpdateAiKeyByIdRequest':
+          return UpdateAiKeyByIdRequest.fromJson(value);
+        case 'UpdateAiKeyRequest':
+          return UpdateAiKeyRequest.fromJson(value);
+        case 'UpdateAiKeyRequestCustomConfig':
+          return UpdateAiKeyRequestCustomConfig.fromJson(value);
+        case 'UpdateAiRoutingRequest':
+          return UpdateAiRoutingRequest.fromJson(value);
+        case 'UpdateAiRoutingRequestChain':
+          return UpdateAiRoutingRequestChain.fromJson(value);
+        case 'UpdateAiRoutingResponse':
+          return UpdateAiRoutingResponse.fromJson(value);
+        case 'UpdateAiRoutingResponseRouting':
+          return UpdateAiRoutingResponseRouting.fromJson(value);
+        case 'UpdateAnalyticBenchmarkSharingRequest':
+          return UpdateAnalyticBenchmarkSharingRequest.fromJson(value);
+        case 'UpdateAnalyticExperimentRequest':
+          return UpdateAnalyticExperimentRequest.fromJson(value);
+        case 'UpdateAutomationGuardrailRequest':
+          return UpdateAutomationGuardrailRequest.fromJson(value);
+        case 'UpdateAutomationSharingScheduleRequest':
+          return UpdateAutomationSharingScheduleRequest.fromJson(value);
+        case 'UpdateBillingUsagePolicyRequest':
+          return UpdateBillingUsagePolicyRequest.fromJson(value);
+        case 'UpdateBook1099kRequest':
+          return UpdateBook1099kRequest.fromJson(value);
+        case 'UpdateBookExpenseRequest':
+          return UpdateBookExpenseRequest.fromJson(value);
+        case 'UpdateBookTaxProfileRequest':
+          return UpdateBookTaxProfileRequest.fromJson(value);
+        case 'UpdateBrandDropListingRequest':
+          return UpdateBrandDropListingRequest.fromJson(value);
+        case 'UpdateBrandDropRequest':
+          return UpdateBrandDropRequest.fromJson(value);
+        case 'UpdateBrandingBrandSellerRequest':
+          return UpdateBrandingBrandSellerRequest.fromJson(value);
+        case 'UpdateBrandingBrandSellerResponse':
+          return UpdateBrandingBrandSellerResponse.fromJson(value);
+        case 'UpdateBrandingBrandSellerResponseData':
+          return UpdateBrandingBrandSellerResponseData.fromJson(value);
+        case 'UpdateBrandingDropRequest':
+          return UpdateBrandingDropRequest.fromJson(value);
+        case 'UpdateBrandingEventSettingRequest':
+          return UpdateBrandingEventSettingRequest.fromJson(value);
         case 'UpdateBrandingEventSettingResponse':
           return UpdateBrandingEventSettingResponse.fromJson(value);
         case 'UpdateBrandingEventSettingResponseData':
           return UpdateBrandingEventSettingResponseData.fromJson(value);
+        case 'UpdateBrandingSettingRequest':
+          return UpdateBrandingSettingRequest.fromJson(value);
+        case 'UpdateBulkBatchItemRequest':
+          return UpdateBulkBatchItemRequest.fromJson(value);
+        case 'UpdateBulkBatchRequest':
+          return UpdateBulkBatchRequest.fromJson(value);
+        case 'UpdateBulkBatchRequestOptions':
+          return UpdateBulkBatchRequestOptions.fromJson(value);
+        case 'UpdateBulkBatchRequestOptionsPriceRule':
+          return UpdateBulkBatchRequestOptionsPriceRule.fromJson(value);
+        case 'UpdateBulkBatchRequestOptionsPricingRule':
+          return UpdateBulkBatchRequestOptionsPricingRule.fromJson(value);
+        case 'UpdateChannelAccountDefaultRequest':
+          return UpdateChannelAccountDefaultRequest.fromJson(value);
+        case 'UpdateChannelAccountHistoryImportRequest':
+          return UpdateChannelAccountHistoryImportRequest.fromJson(value);
+        case 'UpdateChannelAccountHistoryImportResponse':
+          return UpdateChannelAccountHistoryImportResponse.fromJson(value);
+        case 'UpdateChannelAccountHistoryImportResponseBackfill':
+          return UpdateChannelAccountHistoryImportResponseBackfill.fromJson(value);
+        case 'UpdateChannelInventoryRequest':
+          return UpdateChannelInventoryRequest.fromJson(value);
+        case 'UpdateConnectionEmailImapRequest':
+          return UpdateConnectionEmailImapRequest.fromJson(value);
+        case 'UpdateConnectionEmailImapRequestWatchedPlatformsItem':
+          return UpdateConnectionEmailImapRequestWatchedPlatformsItemTypeTransformer().decode(value);
+        case 'UpdateConnectionEmailResponse':
+          return UpdateConnectionEmailResponse.fromJson(value);
+        case 'UpdateConnectionOwnAppRequest':
+          return UpdateConnectionOwnAppRequest.fromJson(value);
+        case 'UpdateConnectionOwnAppResponse':
+          return UpdateConnectionOwnAppResponse.fromJson(value);
+        case 'UpdateConnectionOwnAppResponseData':
+          return UpdateConnectionOwnAppResponseData.fromJson(value);
+        case 'UpdateConnectionPolicyManagementRequest':
+          return UpdateConnectionPolicyManagementRequest.fromJson(value);
+        case 'UpdateCosmCosmeticUnlockRequest':
+          return UpdateCosmCosmeticUnlockRequest.fromJson(value);
         case 'UpdateCosmCosmeticUnlockResponse':
           return UpdateCosmCosmeticUnlockResponse.fromJson(value);
         case 'UpdateCosmCosmeticUnlockResponseData':
           return UpdateCosmCosmeticUnlockResponseData.fromJson(value);
+        case 'UpdateCosmPegRequest':
+          return UpdateCosmPegRequest.fromJson(value);
         case 'UpdateCosmPegResponse':
           return UpdateCosmPegResponse.fromJson(value);
         case 'UpdateCosmPegResponseData':
           return UpdateCosmPegResponseData.fromJson(value);
+        case 'UpdateCreatorItemWearableRequest':
+          return UpdateCreatorItemWearableRequest.fromJson(value);
+        case 'UpdateCrmIntegrationRequest':
+          return UpdateCrmIntegrationRequest.fromJson(value);
+        case 'UpdateCustomerFlagRequest':
+          return UpdateCustomerFlagRequest.fromJson(value);
         case 'UpdateCustomerNoteRequest':
           return UpdateCustomerNoteRequest.fromJson(value);
+        case 'UpdateDesignToolResponse':
+          return UpdateDesignToolResponse.fromJson(value);
+        case 'UpdateDesignToolResponseData':
+          return UpdateDesignToolResponseData.fromJson(value);
+        case 'UpdateDetectedEventStartingPointRequest':
+          return UpdateDetectedEventStartingPointRequest.fromJson(value);
+        case 'UpdateDeveloperAppListingRequest':
+          return UpdateDeveloperAppListingRequest.fromJson(value);
         case 'UpdateDeveloperAppListingResponse':
           return UpdateDeveloperAppListingResponse.fromJson(value);
         case 'UpdateDeveloperAppListingResponseData':
@@ -11009,60 +14845,254 @@ class ApiClient {
           return UpdateDeveloperAppProfileResponseDataDecision.fromJson(value);
         case 'UpdateDeveloperAppProfileResponseDataDecisionChangedItem':
           return UpdateDeveloperAppProfileResponseDataDecisionChangedItemTypeTransformer().decode(value);
+        case 'UpdateDeveloperAppRequest':
+          return UpdateDeveloperAppRequest.fromJson(value);
+        case 'UpdateDeveloperAppResponse':
+          return UpdateDeveloperAppResponse.fromJson(value);
+        case 'UpdateDeveloperAppResponseData':
+          return UpdateDeveloperAppResponseData.fromJson(value);
+        case 'UpdateDeveloperAppResponseDataReReviewItem':
+          return UpdateDeveloperAppResponseDataReReviewItemTypeTransformer().decode(value);
+        case 'UpdateDeveloperAppStoreRequest':
+          return UpdateDeveloperAppStoreRequest.fromJson(value);
+        case 'UpdateDeveloperAppStoreResponse':
+          return UpdateDeveloperAppStoreResponse.fromJson(value);
+        case 'UpdateDeveloperAppStoreResponseData':
+          return UpdateDeveloperAppStoreResponseData.fromJson(value);
+        case 'UpdateDeviceRequest':
+          return UpdateDeviceRequest.fromJson(value);
+        case 'UpdateDeviceResponse':
+          return UpdateDeviceResponse.fromJson(value);
+        case 'UpdateDeviceSettingRequest':
+          return UpdateDeviceSettingRequest.fromJson(value);
+        case 'UpdateDeviceSettingResponse':
+          return UpdateDeviceSettingResponse.fromJson(value);
+        case 'UpdateDiscordAlertRequest':
+          return UpdateDiscordAlertRequest.fromJson(value);
+        case 'UpdateDiscordAlertRequestMutedItem':
+          return UpdateDiscordAlertRequestMutedItemTypeTransformer().decode(value);
+        case 'UpdateDiscordAlertResponse':
+          return UpdateDiscordAlertResponse.fromJson(value);
+        case 'UpdateDiscordAlertResponseData':
+          return UpdateDiscordAlertResponseData.fromJson(value);
+        case 'UpdateDiscountCodeRequest':
+          return UpdateDiscountCodeRequest.fromJson(value);
+        case 'UpdateEmailProviderRequest':
+          return UpdateEmailProviderRequest.fromJson(value);
+        case 'UpdateEmailProviderResponse':
+          return UpdateEmailProviderResponse.fromJson(value);
+        case 'UpdateEmailProviderUsRequest':
+          return UpdateEmailProviderUsRequest.fromJson(value);
+        case 'UpdateEmailProviderUsRequestUsesItem':
+          return UpdateEmailProviderUsRequestUsesItemTypeTransformer().decode(value);
+        case 'UpdateEmailProviderUsResponse':
+          return UpdateEmailProviderUsResponse.fromJson(value);
+        case 'UpdateEmailProviderUsResponseData':
+          return UpdateEmailProviderUsResponseData.fromJson(value);
+        case 'UpdateEmailProviderUsResponseDataUsesItem':
+          return UpdateEmailProviderUsResponseDataUsesItemTypeTransformer().decode(value);
         case 'UpdateEventPolicyRuleRequest':
           return UpdateEventPolicyRuleRequest.fromJson(value);
         case 'UpdateEventPolicyRuleResponse':
           return UpdateEventPolicyRuleResponse.fromJson(value);
+        case 'UpdateEventRequest':
+          return UpdateEventRequest.fromJson(value);
+        case 'UpdateFieldRuleRequest':
+          return UpdateFieldRuleRequest.fromJson(value);
+        case 'UpdateFieldRuleRequestActionsItem':
+          return UpdateFieldRuleRequestActionsItem.fromJson(value);
+        case 'UpdateFundingAutorepayRequest':
+          return UpdateFundingAutorepayRequest.fromJson(value);
         case 'UpdateFundingAutorepayResponse':
           return UpdateFundingAutorepayResponse.fromJson(value);
         case 'UpdateFundingAutorepayResponseData':
           return UpdateFundingAutorepayResponseData.fromJson(value);
+        case 'UpdateFundingControlRequest':
+          return UpdateFundingControlRequest.fromJson(value);
+        case 'UpdateFundingControlRequestAllowedUsesItem':
+          return UpdateFundingControlRequestAllowedUsesItemTypeTransformer().decode(value);
         case 'UpdateFundingControlResponse':
           return UpdateFundingControlResponse.fromJson(value);
+        case 'UpdateFundingMemberRequest':
+          return UpdateFundingMemberRequest.fromJson(value);
         case 'UpdateFundingMemberResponse':
           return UpdateFundingMemberResponse.fromJson(value);
-        case 'UpdateGroupBuyResponse':
-          return UpdateGroupBuyResponse.fromJson(value);
+        case 'UpdateGradingSettingRequest':
+          return UpdateGradingSettingRequest.fromJson(value);
+        case 'UpdateGroupBuyRequest':
+          return UpdateGroupBuyRequest.fromJson(value);
         case 'UpdateHotspotItem':
           return UpdateHotspotItem.fromJson(value);
+        case 'UpdateHotspotRequest':
+          return UpdateHotspotRequest.fromJson(value);
+        case 'UpdateHotspotRequestSpots':
+          return UpdateHotspotRequestSpots.fromJson(value);
         case 'UpdateHotspotResponse':
           return UpdateHotspotResponse.fromJson(value);
         case 'UpdateInboxCannedResponseOrderRequest':
           return UpdateInboxCannedResponseOrderRequest.fromJson(value);
+        case 'UpdateInboxCannedResponseRequest':
+          return UpdateInboxCannedResponseRequest.fromJson(value);
+        case 'UpdateInboxConversationRequest':
+          return UpdateInboxConversationRequest.fromJson(value);
         case 'UpdateInboxConversationResponse':
           return UpdateInboxConversationResponse.fromJson(value);
         case 'UpdateInboxConversationResponseConversation':
           return UpdateInboxConversationResponseConversation.fromJson(value);
+        case 'UpdateInboxSettingRequest':
+          return UpdateInboxSettingRequest.fromJson(value);
+        case 'UpdateInboxSettingRequestAutoAssignRules':
+          return UpdateInboxSettingRequestAutoAssignRules.fromJson(value);
+        case 'UpdateIntegrationLinearRequest':
+          return UpdateIntegrationLinearRequest.fromJson(value);
+        case 'UpdateIntegrationLinearRequestEvents':
+          return UpdateIntegrationLinearRequestEvents.fromJson(value);
+        case 'UpdateIntegrationLinearResponse':
+          return UpdateIntegrationLinearResponse.fromJson(value);
+        case 'UpdateIntegrationLinearResponseConnection':
+          return UpdateIntegrationLinearResponseConnection.fromJson(value);
+        case 'UpdateIntegrationNotionPageRequest':
+          return UpdateIntegrationNotionPageRequest.fromJson(value);
+        case 'UpdateIntegrationNotionSettingRequest':
+          return UpdateIntegrationNotionSettingRequest.fromJson(value);
+        case 'UpdateIntegrationQuickbookSettingRequest':
+          return UpdateIntegrationQuickbookSettingRequest.fromJson(value);
+        case 'UpdateIntegrationQuickbookSettingRequestAccounts':
+          return UpdateIntegrationQuickbookSettingRequestAccounts.fromJson(value);
+        case 'UpdateIntegrationSlackRequest':
+          return UpdateIntegrationSlackRequest.fromJson(value);
+        case 'UpdateIntegrationSlackResponse':
+          return UpdateIntegrationSlackResponse.fromJson(value);
+        case 'UpdateIntegrationSupabaseProjectRequest':
+          return UpdateIntegrationSupabaseProjectRequest.fromJson(value);
+        case 'UpdateInventoryKitRequest':
+          return UpdateInventoryKitRequest.fromJson(value);
+        case 'UpdateInventoryKitRequestComponents':
+          return UpdateInventoryKitRequestComponents.fromJson(value);
+        case 'UpdateInventoryKitResponse':
+          return UpdateInventoryKitResponse.fromJson(value);
+        case 'UpdateInventoryKitResponseData':
+          return UpdateInventoryKitResponseData.fromJson(value);
+        case 'UpdateInventoryKitResponseDataKit':
+          return UpdateInventoryKitResponseDataKit.fromJson(value);
+        case 'UpdateInventoryRequest':
+          return UpdateInventoryRequest.fromJson(value);
+        case 'UpdateListingAdCampaignRequest':
+          return UpdateListingAdCampaignRequest.fromJson(value);
+        case 'UpdateListingAdListingRateRequest':
+          return UpdateListingAdListingRateRequest.fromJson(value);
         case 'UpdateListingAdListingRateResponse':
           return UpdateListingAdListingRateResponse.fromJson(value);
+        case 'UpdateListingCsvPresetResponse':
+          return UpdateListingCsvPresetResponse.fromJson(value);
+        case 'UpdateListingCsvPresetResponseData':
+          return UpdateListingCsvPresetResponseData.fromJson(value);
+        case 'UpdateListingCustomChannelResponse':
+          return UpdateListingCustomChannelResponse.fromJson(value);
+        case 'UpdateListingCustomChannelResponseData':
+          return UpdateListingCustomChannelResponseData.fromJson(value);
+        case 'UpdateListingCustomChannelResponseDataSale':
+          return UpdateListingCustomChannelResponseDataSale.fromJson(value);
+        case 'UpdateListingCustomRequest':
+          return UpdateListingCustomRequest.fromJson(value);
         case 'UpdateListingCustomResponse':
           return UpdateListingCustomResponse.fromJson(value);
         case 'UpdateListingCustomResponseData':
           return UpdateListingCustomResponseData.fromJson(value);
+        case 'UpdateListingDefaultResponse':
+          return UpdateListingDefaultResponse.fromJson(value);
+        case 'UpdateListingDefaultResponseData':
+          return UpdateListingDefaultResponseData.fromJson(value);
+        case 'UpdateListingDefaultResponseDataAi':
+          return UpdateListingDefaultResponseDataAi.fromJson(value);
+        case 'UpdateListingPlatformListingRequest':
+          return UpdateListingPlatformListingRequest.fromJson(value);
         case 'UpdateListingPlatformListingResponse':
           return UpdateListingPlatformListingResponse.fromJson(value);
         case 'UpdateListingPlatformListingResponseData':
           return UpdateListingPlatformListingResponseData.fromJson(value);
+        case 'UpdateListingRequest':
+          return UpdateListingRequest.fromJson(value);
+        case 'UpdateListingRequestOverridesValueValue':
+          return UpdateListingRequestOverridesValueValue.fromJson(value);
+        case 'UpdateListingRequestOverridesValueValueAnyOf3':
+          return UpdateListingRequestOverridesValueValueAnyOf3.fromJson(value);
+        case 'UpdateListingRequestPolicies':
+          return UpdateListingRequestPolicies.fromJson(value);
         case 'UpdateListingResponse':
           return UpdateListingResponse.fromJson(value);
         case 'UpdateListingResponseJobs':
           return UpdateListingResponseJobs.fromJson(value);
+        case 'UpdateLiveDestinationRequest':
+          return UpdateLiveDestinationRequest.fromJson(value);
+        case 'UpdateLiveSettingRequest':
+          return UpdateLiveSettingRequest.fromJson(value);
+        case 'UpdateLiveSettingRequestGiveaway':
+          return UpdateLiveSettingRequestGiveaway.fromJson(value);
+        case 'UpdateLiveStreamDestinationRequest':
+          return UpdateLiveStreamDestinationRequest.fromJson(value);
         case 'UpdateLiveStreamLineupItem':
           return UpdateLiveStreamLineupItem.fromJson(value);
+        case 'UpdateLiveStreamLineupRequest':
+          return UpdateLiveStreamLineupRequest.fromJson(value);
         case 'UpdateLiveStreamLineupResponse':
           return UpdateLiveStreamLineupResponse.fromJson(value);
+        case 'UpdateLiveStreamPromoteRequest':
+          return UpdateLiveStreamPromoteRequest.fromJson(value);
+        case 'UpdateLiveStreamPromoteSettingRequest':
+          return UpdateLiveStreamPromoteSettingRequest.fromJson(value);
+        case 'UpdateLiveStreamRequest':
+          return UpdateLiveStreamRequest.fromJson(value);
+        case 'UpdateLocationRequest':
+          return UpdateLocationRequest.fromJson(value);
+        case 'UpdateLookbookDesignRequest':
+          return UpdateLookbookDesignRequest.fromJson(value);
         case 'UpdateLookbookDesignResponse':
           return UpdateLookbookDesignResponse.fromJson(value);
-        case 'UpdateLookbookDesignResponseData':
-          return UpdateLookbookDesignResponseData.fromJson(value);
+        case 'UpdateLoyaltyClubRequest':
+          return UpdateLoyaltyClubRequest.fromJson(value);
+        case 'UpdateLoyaltyClubRequestTiers':
+          return UpdateLoyaltyClubRequestTiers.fromJson(value);
         case 'UpdateLoyaltyProgramResponse':
           return UpdateLoyaltyProgramResponse.fromJson(value);
         case 'UpdateLoyaltyProgramResponseData':
           return UpdateLoyaltyProgramResponseData.fromJson(value);
-        case 'UpdateMagicAutoSettingRequest':
-          return UpdateMagicAutoSettingRequest.fromJson(value);
+        case 'UpdateLoyaltyRewardByRewardIdResponse':
+          return UpdateLoyaltyRewardByRewardIdResponse.fromJson(value);
+        case 'UpdateLoyaltyRewardRequest':
+          return UpdateLoyaltyRewardRequest.fromJson(value);
+        case 'UpdateMarketingFlowResponse':
+          return UpdateMarketingFlowResponse.fromJson(value);
+        case 'UpdateMarketplaceAdRuleRequest':
+          return UpdateMarketplaceAdRuleRequest.fromJson(value);
+        case 'UpdateMeRequest':
+          return UpdateMeRequest.fromJson(value);
+        case 'UpdateMileagePlaceRequest':
+          return UpdateMileagePlaceRequest.fromJson(value);
+        case 'UpdateMileageRequest':
+          return UpdateMileageRequest.fromJson(value);
+        case 'UpdateMileageResponse':
+          return UpdateMileageResponse.fromJson(value);
+        case 'UpdateNetworkPoolRequest':
+          return UpdateNetworkPoolRequest.fromJson(value);
+        case 'UpdateNotificationIntegrationRequest':
+          return UpdateNotificationIntegrationRequest.fromJson(value);
+        case 'UpdateOfferRuleRequest':
+          return UpdateOfferRuleRequest.fromJson(value);
+        case 'UpdateOrderAssigneeByIdResponse':
+          return UpdateOrderAssigneeByIdResponse.fromJson(value);
+        case 'UpdateOrderAssigneeResponse':
+          return UpdateOrderAssigneeResponse.fromJson(value);
+        case 'UpdateOrderAssigneeResponseAssignments':
+          return UpdateOrderAssigneeResponseAssignments.fromJson(value);
+        case 'UpdateOrderRequest':
+          return UpdateOrderRequest.fromJson(value);
         case 'UpdateOrderResponse':
           return UpdateOrderResponse.fromJson(value);
+        case 'UpdatePassportDraftRequest':
+          return UpdatePassportDraftRequest.fromJson(value);
+        case 'UpdatePassportRequest':
+          return UpdatePassportRequest.fromJson(value);
         case 'UpdatePassportResponse':
           return UpdatePassportResponse.fromJson(value);
         case 'UpdatePayoutScheduleRequest':
@@ -11071,16 +15101,78 @@ class ApiClient {
           return UpdatePayoutScheduleResponse.fromJson(value);
         case 'UpdatePayoutScheduleResponseData':
           return UpdatePayoutScheduleResponseData.fromJson(value);
+        case 'UpdatePlatformPreferenceRequest':
+          return UpdatePlatformPreferenceRequest.fromJson(value);
         case 'UpdatePlatformPreferenceResponse':
           return UpdatePlatformPreferenceResponse.fromJson(value);
+        case 'UpdatePolicyGeneralRequest':
+          return UpdatePolicyGeneralRequest.fromJson(value);
+        case 'UpdatePolicyGeneralRequestVacation':
+          return UpdatePolicyGeneralRequestVacation.fromJson(value);
+        case 'UpdatePolicyGeneralRequestVacationActions':
+          return UpdatePolicyGeneralRequestVacationActions.fromJson(value);
+        case 'UpdatePolicyGeneralResponse':
+          return UpdatePolicyGeneralResponse.fromJson(value);
+        case 'UpdatePolicyPresetApplicationRequest':
+          return UpdatePolicyPresetApplicationRequest.fromJson(value);
+        case 'UpdatePolicyPresetApplicationRequestApplications':
+          return UpdatePolicyPresetApplicationRequestApplications.fromJson(value);
+        case 'UpdatePolicyPresetApplicationResponse':
+          return UpdatePolicyPresetApplicationResponse.fromJson(value);
+        case 'UpdatePolicyPresetRequest':
+          return UpdatePolicyPresetRequest.fromJson(value);
+        case 'UpdatePriceRuleByIdRequest':
+          return UpdatePriceRuleByIdRequest.fromJson(value);
+        case 'UpdatePriceRuleRequest':
+          return UpdatePriceRuleRequest.fromJson(value);
+        case 'UpdatePricingSettingRequest':
+          return UpdatePricingSettingRequest.fromJson(value);
+        case 'UpdatePrintMailCredentialRequest':
+          return UpdatePrintMailCredentialRequest.fromJson(value);
+        case 'UpdateProductFeedItemRequest':
+          return UpdateProductFeedItemRequest.fromJson(value);
+        case 'UpdateProductFeedItemResponse':
+          return UpdateProductFeedItemResponse.fromJson(value);
+        case 'UpdateProductFeedItemResponseOverride':
+          return UpdateProductFeedItemResponseOverride.fromJson(value);
+        case 'UpdateProductFeedRequest':
+          return UpdateProductFeedRequest.fromJson(value);
+        case 'UpdateProductSetRequest':
+          return UpdateProductSetRequest.fromJson(value);
+        case 'UpdateProductionPoRequest':
+          return UpdateProductionPoRequest.fromJson(value);
         case 'UpdateProductionPoResponse':
           return UpdateProductionPoResponse.fromJson(value);
         case 'UpdateProductionPoResponsePo':
           return UpdateProductionPoResponsePo.fromJson(value);
+        case 'UpdateProfileDocumentRequest':
+          return UpdateProfileDocumentRequest.fromJson(value);
+        case 'UpdateProfileDocumentResponse':
+          return UpdateProfileDocumentResponse.fromJson(value);
+        case 'UpdateProfileDocumentResponseData':
+          return UpdateProfileDocumentResponseData.fromJson(value);
+        case 'UpdateRentalOfferRequest':
+          return UpdateRentalOfferRequest.fromJson(value);
         case 'UpdateRentalOfferResponse':
           return UpdateRentalOfferResponse.fromJson(value);
         case 'UpdateRentalOfferResponseData':
           return UpdateRentalOfferResponseData.fromJson(value);
+        case 'UpdateRentalSettingRequest':
+          return UpdateRentalSettingRequest.fromJson(value);
+        case 'UpdateRepricingAssignmentRequest':
+          return UpdateRepricingAssignmentRequest.fromJson(value);
+        case 'UpdateRepricingAssignmentRequestScope':
+          return UpdateRepricingAssignmentRequestScope.fromJson(value);
+        case 'UpdateRestockOrderRequest':
+          return UpdateRestockOrderRequest.fromJson(value);
+        case 'UpdateReturnRequest':
+          return UpdateReturnRequest.fromJson(value);
+        case 'UpdateSavedViewRequest':
+          return UpdateSavedViewRequest.fromJson(value);
+        case 'UpdateShowroom2Request':
+          return UpdateShowroom2Request.fromJson(value);
+        case 'UpdateShowroom2RequestOpsItem':
+          return UpdateShowroom2RequestOpsItem.fromJson(value);
         case 'UpdateShowroom2Response':
           return UpdateShowroom2Response.fromJson(value);
         case 'UpdateShowroom2ResponseData':
@@ -11109,10 +15201,40 @@ class ApiClient {
           return UpdateShowroom2ResponseDataStats.fromJson(value);
         case 'UpdateShowroom2ResponseResults':
           return UpdateShowroom2ResponseResults.fromJson(value);
+        case 'UpdateShowroomRequest':
+          return UpdateShowroomRequest.fromJson(value);
+        case 'UpdateShowroomRequestFixtures':
+          return UpdateShowroomRequestFixtures.fromJson(value);
+        case 'UpdateShowroomRequestPlacements':
+          return UpdateShowroomRequestPlacements.fromJson(value);
+        case 'UpdateShowroomRequestRoom':
+          return UpdateShowroomRequestRoom.fromJson(value);
+        case 'UpdateShowroomRequestRoomLook':
+          return UpdateShowroomRequestRoomLook.fromJson(value);
+        case 'UpdateShowroomRequestSettings':
+          return UpdateShowroomRequestSettings.fromJson(value);
+        case 'UpdateShowroomRequestSettingsGroupByItem':
+          return UpdateShowroomRequestSettingsGroupByItemTypeTransformer().decode(value);
+        case 'UpdateShowroomRequestSettingsSortByItem':
+          return UpdateShowroomRequestSettingsSortByItemTypeTransformer().decode(value);
         case 'UpdateShowroomResponse':
           return UpdateShowroomResponse.fromJson(value);
+        case 'UpdateSkuPresetDefaultRequest':
+          return UpdateSkuPresetDefaultRequest.fromJson(value);
+        case 'UpdateSkuPresetDefaultResponse':
+          return UpdateSkuPresetDefaultResponse.fromJson(value);
+        case 'UpdateSkuPresetDefaultResponseAutoFill':
+          return UpdateSkuPresetDefaultResponseAutoFill.fromJson(value);
+        case 'UpdateSkuPresetRequest':
+          return UpdateSkuPresetRequest.fromJson(value);
         case 'UpdateSourceSyncLocationRequest':
           return UpdateSourceSyncLocationRequest.fromJson(value);
+        case 'UpdateSourceSyncRequest':
+          return UpdateSourceSyncRequest.fromJson(value);
+        case 'UpdateSourceSyncRequestSourceOwnedFieldsItem':
+          return UpdateSourceSyncRequestSourceOwnedFieldsItemTypeTransformer().decode(value);
+        case 'UpdateSpatialEmployeeConfigRequest':
+          return UpdateSpatialEmployeeConfigRequest.fromJson(value);
         case 'UpdateSpatialEmployeeConfigResponse':
           return UpdateSpatialEmployeeConfigResponse.fromJson(value);
         case 'UpdateSpatialEmployeeConfigResponseData':
@@ -11123,10 +15245,18 @@ class ApiClient {
           return UpdateSpatialSceneCosmeticResponse.fromJson(value);
         case 'UpdateSpatialSceneCosmeticResponseData':
           return UpdateSpatialSceneCosmeticResponseData.fromJson(value);
+        case 'UpdateSpatialSceneNodeRequest':
+          return UpdateSpatialSceneNodeRequest.fromJson(value);
         case 'UpdateSpatialSceneNodeResponse':
           return UpdateSpatialSceneNodeResponse.fromJson(value);
         case 'UpdateSpatialSceneNodeResponseData':
           return UpdateSpatialSceneNodeResponseData.fromJson(value);
+        case 'UpdateSpatialSceneSettingRequest':
+          return UpdateSpatialSceneSettingRequest.fromJson(value);
+        case 'UpdateSpatialSceneSettingRequestCamera':
+          return UpdateSpatialSceneSettingRequestCamera.fromJson(value);
+        case 'UpdateSpatialSceneShopLayoutRequest':
+          return UpdateSpatialSceneShopLayoutRequest.fromJson(value);
         case 'UpdateSpatialSceneShopLayoutResponse':
           return UpdateSpatialSceneShopLayoutResponse.fromJson(value);
         case 'UpdateSpatialSceneShopLayoutResponseData':
@@ -11143,16 +15273,52 @@ class ApiClient {
           return UpdateSpatialShopStaffWageResponse.fromJson(value);
         case 'UpdateSpatialShopStaffWageResponseData':
           return UpdateSpatialShopStaffWageResponseData.fromJson(value);
+        case 'UpdateSpatialStreetOwnedRequest':
+          return UpdateSpatialStreetOwnedRequest.fromJson(value);
+        case 'UpdateSponsoredAdBillingAutoTopupRequest':
+          return UpdateSponsoredAdBillingAutoTopupRequest.fromJson(value);
+        case 'UpdateSponsoredAdBoostRequest':
+          return UpdateSponsoredAdBoostRequest.fromJson(value);
         case 'UpdateSponsoredAdBoostResponse':
           return UpdateSponsoredAdBoostResponse.fromJson(value);
         case 'UpdateSponsoredAdBoostResponseData':
           return UpdateSponsoredAdBoostResponseData.fromJson(value);
+        case 'UpdateSponsoredAdCampaignRequest':
+          return UpdateSponsoredAdCampaignRequest.fromJson(value);
+        case 'UpdateSponsoredAdCampaignRequestPlacementsItem':
+          return UpdateSponsoredAdCampaignRequestPlacementsItemTypeTransformer().decode(value);
+        case 'UpdateSponsoredAdCampaignRequestTargetDevicesItem':
+          return UpdateSponsoredAdCampaignRequestTargetDevicesItemTypeTransformer().decode(value);
+        case 'UpdateStallBookingRequest':
+          return UpdateStallBookingRequest.fromJson(value);
+        case 'UpdateStallBookingRequestAwning':
+          return UpdateStallBookingRequestAwning.fromJson(value);
+        case 'UpdateStallBookingRequestBooth':
+          return UpdateStallBookingRequestBooth.fromJson(value);
+        case 'UpdateStorefrontByIdRequest':
+          return UpdateStorefrontByIdRequest.fromJson(value);
+        case 'UpdateStorefrontConsignmentConsignorRequest':
+          return UpdateStorefrontConsignmentConsignorRequest.fromJson(value);
+        case 'UpdateStorefrontConsignmentSettingRequest':
+          return UpdateStorefrontConsignmentSettingRequest.fromJson(value);
+        case 'UpdateStorefrontHighlightRequest':
+          return UpdateStorefrontHighlightRequest.fromJson(value);
         case 'UpdateStorefrontProfileResponse':
           return UpdateStorefrontProfileResponse.fromJson(value);
         case 'UpdateStorefrontProfileResponseData':
           return UpdateStorefrontProfileResponseData.fromJson(value);
         case 'UpdateStorefrontProfileResponseDataProfile':
           return UpdateStorefrontProfileResponseDataProfile.fromJson(value);
+        case 'UpdateStorefrontRequest':
+          return UpdateStorefrontRequest.fromJson(value);
+        case 'UpdateStorefrontRequestTheme':
+          return UpdateStorefrontRequestTheme.fromJson(value);
+        case 'UpdateStorefrontReviewRequest':
+          return UpdateStorefrontReviewRequest.fromJson(value);
+        case 'UpdateStorefrontReviewResponse':
+          return UpdateStorefrontReviewResponse.fromJson(value);
+        case 'UpdateStorefrontSectionRequest':
+          return UpdateStorefrontSectionRequest.fromJson(value);
         case 'UpdateStorefrontSettingResponse':
           return UpdateStorefrontSettingResponse.fromJson(value);
         case 'UpdateStorefrontSettingResponseData':
@@ -11165,24 +15331,106 @@ class ApiClient {
           return UpdateStorefrontSettingResponseDataStorePolicies.fromJson(value);
         case 'UpdateStorefrontSettingResponseDataStorePoliciesShipping':
           return UpdateStorefrontSettingResponseDataStorePoliciesShipping.fromJson(value);
+        case 'UpdateStorefrontShippingRequest':
+          return UpdateStorefrontShippingRequest.fromJson(value);
+        case 'UpdateStorefrontShippingRequestShipFrom':
+          return UpdateStorefrontShippingRequestShipFrom.fromJson(value);
+        case 'UpdateStorefrontShippingRequestShippingPolicy':
+          return UpdateStorefrontShippingRequestShippingPolicy.fromJson(value);
+        case 'UpdateStorefrontShippingRequestShippingPolicyCourier':
+          return UpdateStorefrontShippingRequestShippingPolicyCourier.fromJson(value);
+        case 'UpdateStorefrontShippingRequestShippingPolicyDomestic':
+          return UpdateStorefrontShippingRequestShippingPolicyDomestic.fromJson(value);
+        case 'UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated':
+          return UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated.fromJson(value);
+        case 'UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem':
+          return UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItemTypeTransformer().decode(value);
+        case 'UpdateStorefrontShippingRequestShippingPolicyFreight':
+          return UpdateStorefrontShippingRequestShippingPolicyFreight.fromJson(value);
+        case 'UpdateStorefrontShippingRequestShippingPolicyInternational':
+          return UpdateStorefrontShippingRequestShippingPolicyInternational.fromJson(value);
+        case 'UpdateStorefrontShippingRequestShippingPolicyInternationalCarriersItem':
+          return UpdateStorefrontShippingRequestShippingPolicyInternationalCarriersItemTypeTransformer().decode(value);
+        case 'UpdateStorefrontShippingRequestShippingPolicyLocationRules':
+          return UpdateStorefrontShippingRequestShippingPolicyLocationRules.fromJson(value);
+        case 'UpdateStorefrontShippingRequestShippingPolicyOrigin':
+          return UpdateStorefrontShippingRequestShippingPolicyOrigin.fromJson(value);
+        case 'UpdateStorefrontShippingRequestShippingPolicyPackageInfo':
+          return UpdateStorefrontShippingRequestShippingPolicyPackageInfo.fromJson(value);
+        case 'UpdateStorefrontTradeSiteDraftRequest':
+          return UpdateStorefrontTradeSiteDraftRequest.fromJson(value);
+        case 'UpdateStorefrontTradeSiteGatingRequest':
+          return UpdateStorefrontTradeSiteGatingRequest.fromJson(value);
+        case 'UpdateStoryAutoResponse':
+          return UpdateStoryAutoResponse.fromJson(value);
+        case 'UpdateTeamAlertRoutingRequest':
+          return UpdateTeamAlertRoutingRequest.fromJson(value);
+        case 'UpdateTeamAlertRoutingRequestChannels':
+          return UpdateTeamAlertRoutingRequestChannels.fromJson(value);
+        case 'UpdateTeamAlertRoutingResponse':
+          return UpdateTeamAlertRoutingResponse.fromJson(value);
+        case 'UpdateTeamAlertRoutingResponseData':
+          return UpdateTeamAlertRoutingResponseData.fromJson(value);
+        case 'UpdateTeamAlertRoutingResponseDataGroups':
+          return UpdateTeamAlertRoutingResponseDataGroups.fromJson(value);
+        case 'UpdateTeamMemberGovernanceRequest':
+          return UpdateTeamMemberGovernanceRequest.fromJson(value);
+        case 'UpdateTeamMemberGovernanceRequestWorkingHours':
+          return UpdateTeamMemberGovernanceRequestWorkingHours.fromJson(value);
+        case 'UpdateTeamMemberStoreRequest':
+          return UpdateTeamMemberStoreRequest.fromJson(value);
+        case 'UpdateTeamRequest':
+          return UpdateTeamRequest.fromJson(value);
+        case 'UpdateTeamRoleRequest':
+          return UpdateTeamRoleRequest.fromJson(value);
+        case 'UpdateTeamSecurityRequest':
+          return UpdateTeamSecurityRequest.fromJson(value);
+        case 'UpdateToolboxAssetRatingMineRequest':
+          return UpdateToolboxAssetRatingMineRequest.fromJson(value);
         case 'UpdateToolboxAssetRatingMineResponse':
           return UpdateToolboxAssetRatingMineResponse.fromJson(value);
+        case 'UpdateToolboxAssetRequest':
+          return UpdateToolboxAssetRequest.fromJson(value);
+        case 'UpdateVariationGroupRequest':
+          return UpdateVariationGroupRequest.fromJson(value);
+        case 'UpdateVaultMarketAutoBuyRequest':
+          return UpdateVaultMarketAutoBuyRequest.fromJson(value);
+        case 'UpdateVaultMarketAutoBuyRequestWants':
+          return UpdateVaultMarketAutoBuyRequestWants.fromJson(value);
         case 'UpdateVaultMarketAutoBuyResponse':
           return UpdateVaultMarketAutoBuyResponse.fromJson(value);
+        case 'UpdateVaultMarketBlockAllocationRequest':
+          return UpdateVaultMarketBlockAllocationRequest.fromJson(value);
+        case 'UpdateVaultMarketEntityMemberRequest':
+          return UpdateVaultMarketEntityMemberRequest.fromJson(value);
+        case 'UpdateVaultMarketEntitySubaccountLimitRequest':
+          return UpdateVaultMarketEntitySubaccountLimitRequest.fromJson(value);
+        case 'UpdateVaultMarketEntityUsdElectionRequest':
+          return UpdateVaultMarketEntityUsdElectionRequest.fromJson(value);
         case 'UpdateVaultMarketHomeUnitResponse':
           return UpdateVaultMarketHomeUnitResponse.fromJson(value);
         case 'UpdateVaultMarketHomeUnitResponseRefused':
           return UpdateVaultMarketHomeUnitResponseRefused.fromJson(value);
+        case 'UpdateVaultMarketItemSellFromRequest':
+          return UpdateVaultMarketItemSellFromRequest.fromJson(value);
         case 'UpdateVaultMarketOfferAlertResponse':
           return UpdateVaultMarketOfferAlertResponse.fromJson(value);
         case 'UpdateVaultMarketPaperLeaderboardResponse':
           return UpdateVaultMarketPaperLeaderboardResponse.fromJson(value);
+        case 'UpdateVaultMarketPartnerMeRequest':
+          return UpdateVaultMarketPartnerMeRequest.fromJson(value);
+        case 'UpdateVaultMarketPartnerMeRequestServicesItem':
+          return UpdateVaultMarketPartnerMeRequestServicesItemTypeTransformer().decode(value);
         case 'UpdateVaultMarketPartnerMeResponse':
           return UpdateVaultMarketPartnerMeResponse.fromJson(value);
         case 'UpdateVaultMarketPartnerMeResponseProfile':
           return UpdateVaultMarketPartnerMeResponseProfile.fromJson(value);
         case 'UpdateVaultMarketPositionExitResponse':
           return UpdateVaultMarketPositionExitResponse.fromJson(value);
+        case 'UpdateVaultMarketSettingRequest':
+          return UpdateVaultMarketSettingRequest.fromJson(value);
+        case 'UpdateVaultMarketSupplyDepositRequest':
+          return UpdateVaultMarketSupplyDepositRequest.fromJson(value);
         case 'UpdateVaultMarketSupplyDepositResponse':
           return UpdateVaultMarketSupplyDepositResponse.fromJson(value);
         case 'UpdateVaultMarketTodBeneficiaryResponse':
@@ -11195,6 +15443,8 @@ class ApiClient {
           return UpdateVaultMarketWorldRoomVaultGateResponseGate.fromJson(value);
         case 'UpdateVaultMarketWorldRoomVaultGateResponseGateScope':
           return UpdateVaultMarketWorldRoomVaultGateResponseGateScope.fromJson(value);
+        case 'UpdateWeb3HolderPerkRequest':
+          return UpdateWeb3HolderPerkRequest.fromJson(value);
         case 'UpdateWeb3HolderPerkResponse':
           return UpdateWeb3HolderPerkResponse.fromJson(value);
         case 'UpdateWeb3LaunchAllowlistResponse':
@@ -11203,26 +15453,80 @@ class ApiClient {
           return UpdateWeb3LaunchAllowlistResponseRootTx.fromJson(value);
         case 'UpdateWeb3LaunchResponse':
           return UpdateWeb3LaunchResponse.fromJson(value);
+        case 'UpdateWeb3MarketplaceKeyRequest':
+          return UpdateWeb3MarketplaceKeyRequest.fromJson(value);
+        case 'UpdateWeb3StoreWalletRequest':
+          return UpdateWeb3StoreWalletRequest.fromJson(value);
         case 'UpdateWeb3StoreWalletResponse':
           return UpdateWeb3StoreWalletResponse.fromJson(value);
         case 'UpdateWeb3WalletResponse':
           return UpdateWeb3WalletResponse.fromJson(value);
+        case 'UpdateWebhookRequest':
+          return UpdateWebhookRequest.fromJson(value);
+        case 'UpdateWebhookResponse':
+          return UpdateWebhookResponse.fromJson(value);
+        case 'UpdateWebhookResponseWebhook':
+          return UpdateWebhookResponseWebhook.fromJson(value);
+        case 'UpdateWholesaleBuyerTermRequest':
+          return UpdateWholesaleBuyerTermRequest.fromJson(value);
         case 'UpdateWholesaleBuyerTermResponse':
           return UpdateWholesaleBuyerTermResponse.fromJson(value);
         case 'UpdateWholesaleBuyerTermResponseData':
           return UpdateWholesaleBuyerTermResponseData.fromJson(value);
+        case 'UpdateWholesaleCatalogItemByPlatformListingIdRequest':
+          return UpdateWholesaleCatalogItemByPlatformListingIdRequest.fromJson(value);
+        case 'UpdateWholesaleCatalogItemRequest':
+          return UpdateWholesaleCatalogItemRequest.fromJson(value);
+        case 'UpdateWholesaleCatalogItemRequestItems':
+          return UpdateWholesaleCatalogItemRequestItems.fromJson(value);
+        case 'UpdateWholesaleCatalogItemRequestSet':
+          return UpdateWholesaleCatalogItemRequestSet.fromJson(value);
         case 'UpdateWholesaleCatalogItemResponse':
           return UpdateWholesaleCatalogItemResponse.fromJson(value);
         case 'UpdateWholesaleCatalogItemResponseData':
           return UpdateWholesaleCatalogItemResponseData.fromJson(value);
+        case 'UpdateWholesaleCatalogRequest':
+          return UpdateWholesaleCatalogRequest.fromJson(value);
+        case 'UpdateWholesaleDropRequest':
+          return UpdateWholesaleDropRequest.fromJson(value);
+        case 'UpdateWholesaleGroupRequest':
+          return UpdateWholesaleGroupRequest.fromJson(value);
         case 'UpdateWholesaleListingTierItem':
           return UpdateWholesaleListingTierItem.fromJson(value);
+        case 'UpdateWholesaleListingTierRequest':
+          return UpdateWholesaleListingTierRequest.fromJson(value);
         case 'UpdateWholesaleListingTierResponse':
           return UpdateWholesaleListingTierResponse.fromJson(value);
+        case 'UpdateWholesaleProfileRequest':
+          return UpdateWholesaleProfileRequest.fromJson(value);
+        case 'UpdateWholesaleProfileRequestBuyerRequirements':
+          return UpdateWholesaleProfileRequestBuyerRequirements.fromJson(value);
+        case 'UpdateWholesaleProfileRequestBuyerRequirementsQuestions':
+          return UpdateWholesaleProfileRequestBuyerRequirementsQuestions.fromJson(value);
+        case 'UpdateWholesaleProfileRequestInvoiceSettings':
+          return UpdateWholesaleProfileRequestInvoiceSettings.fromJson(value);
+        case 'UpdateWholesaleProfileRequestPaymentTermsOfferedItem':
+          return UpdateWholesaleProfileRequestPaymentTermsOfferedItemTypeTransformer().decode(value);
         case 'UpdateWholesaleProfileResponse':
           return UpdateWholesaleProfileResponse.fromJson(value);
+        case 'UpdateWholesaleReserveRequest':
+          return UpdateWholesaleReserveRequest.fromJson(value);
         case 'UpdateWorkflowRequest':
           return UpdateWorkflowRequest.fromJson(value);
+        case 'UpdateWorldAttendantRequest':
+          return UpdateWorldAttendantRequest.fromJson(value);
+        case 'UpdateWorldAttendantRequestAppearance':
+          return UpdateWorldAttendantRequestAppearance.fromJson(value);
+        case 'UpdateWorldAttendantRequestHours':
+          return UpdateWorldAttendantRequestHours.fromJson(value);
+        case 'UpdateWorldAttendantRequestHoursDays':
+          return UpdateWorldAttendantRequestHoursDays.fromJson(value);
+        case 'UpdateWorldAttendantRequestKnowledge':
+          return UpdateWorldAttendantRequestKnowledge.fromJson(value);
+        case 'UpdateWorldAttendantRequestKnowledgeFaqs':
+          return UpdateWorldAttendantRequestKnowledgeFaqs.fromJson(value);
+        case 'UpdateWorldAttendantRequestLanguagesItem':
+          return UpdateWorldAttendantRequestLanguagesItemTypeTransformer().decode(value);
         case 'UpdateWorldAttendantResponse':
           return UpdateWorldAttendantResponse.fromJson(value);
         case 'UpdateWorldAttendantResponseData':
@@ -11231,34 +15535,42 @@ class ApiClient {
           return UpdateWorldAttendantResponseDataHours.fromJson(value);
         case 'UpdateWorldAttendantResponseDataHoursDays':
           return UpdateWorldAttendantResponseDataHoursDays.fromJson(value);
-        case 'UpdateWorldAttendantResponseDataKnowledge':
-          return UpdateWorldAttendantResponseDataKnowledge.fromJson(value);
-        case 'UpdateWorldAttendantResponseDataKnowledgeFaqs':
-          return UpdateWorldAttendantResponseDataKnowledgeFaqs.fromJson(value);
         case 'UpdateWorldAttendantResponseDataLanguagesItem':
           return UpdateWorldAttendantResponseDataLanguagesItemTypeTransformer().decode(value);
+        case 'UpdateWorldAvatarIdentityRequest':
+          return UpdateWorldAvatarIdentityRequest.fromJson(value);
         case 'UpdateWorldAvatarIdentityResponse':
           return UpdateWorldAvatarIdentityResponse.fromJson(value);
         case 'UpdateWorldAvatarIdentityResponseData':
           return UpdateWorldAvatarIdentityResponseData.fromJson(value);
+        case 'UpdateWorldAvatarLookRequest':
+          return UpdateWorldAvatarLookRequest.fromJson(value);
         case 'UpdateWorldAvatarLookResponse':
           return UpdateWorldAvatarLookResponse.fromJson(value);
         case 'UpdateWorldAvatarLookResponseData':
           return UpdateWorldAvatarLookResponseData.fromJson(value);
         case 'UpdateWorldAvatarLookResponseDataLook':
           return UpdateWorldAvatarLookResponseDataLook.fromJson(value);
+        case 'UpdateWorldBadgeProfileRequest':
+          return UpdateWorldBadgeProfileRequest.fromJson(value);
         case 'UpdateWorldBadgeProfileResponse':
           return UpdateWorldBadgeProfileResponse.fromJson(value);
         case 'UpdateWorldBadgeProfileResponseData':
           return UpdateWorldBadgeProfileResponseData.fromJson(value);
+        case 'UpdateWorldCapabilityWearRequest':
+          return UpdateWorldCapabilityWearRequest.fromJson(value);
+        case 'UpdateWorldControlRequest':
+          return UpdateWorldControlRequest.fromJson(value);
+        case 'UpdateWorldConventionHallRequest':
+          return UpdateWorldConventionHallRequest.fromJson(value);
         case 'UpdateWorldConventionHallResponse':
           return UpdateWorldConventionHallResponse.fromJson(value);
         case 'UpdateWorldConventionMyBoothResponse':
           return UpdateWorldConventionMyBoothResponse.fromJson(value);
+        case 'UpdateWorldConventionStatusRequest':
+          return UpdateWorldConventionStatusRequest.fromJson(value);
         case 'UpdateWorldConventionStatusResponse':
           return UpdateWorldConventionStatusResponse.fromJson(value);
-        case 'UpdateWorldConventionStatusResponseData':
-          return UpdateWorldConventionStatusResponseData.fromJson(value);
         case 'UpdateWorldEmoteWheelRequest':
           return UpdateWorldEmoteWheelRequest.fromJson(value);
         case 'UpdateWorldEmoteWheelResponse':
@@ -11267,20 +15579,52 @@ class ApiClient {
           return UpdateWorldEmoteWheelResponseData.fromJson(value);
         case 'UpdateWorldEmoteWheelResponseDataWheelItem':
           return UpdateWorldEmoteWheelResponseDataWheelItemTypeTransformer().decode(value);
+        case 'UpdateWorldExperienceAccessLimitRequest':
+          return UpdateWorldExperienceAccessLimitRequest.fromJson(value);
+        case 'UpdateWorldExperienceAlertSettingRequest':
+          return UpdateWorldExperienceAlertSettingRequest.fromJson(value);
+        case 'UpdateWorldExperienceAlertSettingRequestRules':
+          return UpdateWorldExperienceAlertSettingRequestRules.fromJson(value);
+        case 'UpdateWorldExperienceBadgeRequest':
+          return UpdateWorldExperienceBadgeRequest.fromJson(value);
+        case 'UpdateWorldExperienceChatSettingRequest':
+          return UpdateWorldExperienceChatSettingRequest.fromJson(value);
+        case 'UpdateWorldExperienceCollaboratorRequest':
+          return UpdateWorldExperienceCollaboratorRequest.fromJson(value);
+        case 'UpdateWorldExperienceConfigRequest':
+          return UpdateWorldExperienceConfigRequest.fromJson(value);
+        case 'UpdateWorldExperienceConfigValueRequest':
+          return UpdateWorldExperienceConfigValueRequest.fromJson(value);
         case 'UpdateWorldExperienceDatastoreEntryResponse':
           return UpdateWorldExperienceDatastoreEntryResponse.fromJson(value);
         case 'UpdateWorldExperienceDatastoreEntryResponseData':
           return UpdateWorldExperienceDatastoreEntryResponseData.fromJson(value);
+        case 'UpdateWorldExperienceEventRequest':
+          return UpdateWorldExperienceEventRequest.fromJson(value);
+        case 'UpdateWorldExperienceExperienceEventRequest':
+          return UpdateWorldExperienceExperienceEventRequest.fromJson(value);
+        case 'UpdateWorldExperienceExperimentRequest':
+          return UpdateWorldExperienceExperimentRequest.fromJson(value);
+        case 'UpdateWorldExperienceGalleryRequest':
+          return UpdateWorldExperienceGalleryRequest.fromJson(value);
         case 'UpdateWorldExperienceGalleryRoleItem':
           return UpdateWorldExperienceGalleryRoleItem.fromJson(value);
         case 'UpdateWorldExperienceGalleryRoleItemExternal':
           return UpdateWorldExperienceGalleryRoleItemExternal.fromJson(value);
+        case 'UpdateWorldExperienceGalleryRoleRequest':
+          return UpdateWorldExperienceGalleryRoleRequest.fromJson(value);
         case 'UpdateWorldExperienceGalleryRoleResponse':
           return UpdateWorldExperienceGalleryRoleResponse.fromJson(value);
+        case 'UpdateWorldExperienceGalleryTrailerUrlRequest':
+          return UpdateWorldExperienceGalleryTrailerUrlRequest.fromJson(value);
+        case 'UpdateWorldExperienceHttpSecretRequest':
+          return UpdateWorldExperienceHttpSecretRequest.fromJson(value);
         case 'UpdateWorldExperienceHttpSecretResponse':
           return UpdateWorldExperienceHttpSecretResponse.fromJson(value);
         case 'UpdateWorldExperienceHttpSecretResponseData':
           return UpdateWorldExperienceHttpSecretResponseData.fromJson(value);
+        case 'UpdateWorldExperienceLocalizationRequest':
+          return UpdateWorldExperienceLocalizationRequest.fromJson(value);
         case 'UpdateWorldExperienceMaturityResponse':
           return UpdateWorldExperienceMaturityResponse.fromJson(value);
         case 'UpdateWorldExperienceMaturityResponseData':
@@ -11289,40 +15633,76 @@ class ApiClient {
           return UpdateWorldExperienceMemoryMapResponse.fromJson(value);
         case 'UpdateWorldExperienceMemoryMapResponseData':
           return UpdateWorldExperienceMemoryMapResponseData.fromJson(value);
+        case 'UpdateWorldExperienceNotificationOptInRequest':
+          return UpdateWorldExperienceNotificationOptInRequest.fromJson(value);
         case 'UpdateWorldExperienceNotificationTemplateResponse':
           return UpdateWorldExperienceNotificationTemplateResponse.fromJson(value);
         case 'UpdateWorldExperiencePlaceCollabScriptResponse':
           return UpdateWorldExperiencePlaceCollabScriptResponse.fromJson(value);
+        case 'UpdateWorldExperiencePlaceDraftRequest':
+          return UpdateWorldExperiencePlaceDraftRequest.fromJson(value);
+        case 'UpdateWorldExperiencePlacePackageRequest':
+          return UpdateWorldExperiencePlacePackageRequest.fromJson(value);
         case 'UpdateWorldExperiencePlacePackageResponse':
           return UpdateWorldExperiencePlacePackageResponse.fromJson(value);
         case 'UpdateWorldExperiencePlacePackageResponseData':
           return UpdateWorldExperiencePlacePackageResponseData.fromJson(value);
+        case 'UpdateWorldExperiencePlaceStudioScriptRequest':
+          return UpdateWorldExperiencePlaceStudioScriptRequest.fromJson(value);
         case 'UpdateWorldExperiencePlaceStudioScriptResponse':
           return UpdateWorldExperiencePlaceStudioScriptResponse.fromJson(value);
         case 'UpdateWorldExperiencePlaceStudioScriptResponseData':
           return UpdateWorldExperiencePlaceStudioScriptResponseData.fromJson(value);
         case 'UpdateWorldExperiencePlaceStudioScriptResponseDataDiff':
           return UpdateWorldExperiencePlaceStudioScriptResponseDataDiff.fromJson(value);
+        case 'UpdateWorldExperiencePlaceVersionNoteRequest':
+          return UpdateWorldExperiencePlaceVersionNoteRequest.fromJson(value);
         case 'UpdateWorldExperiencePlaceVersionNoteResponse':
           return UpdateWorldExperiencePlaceVersionNoteResponse.fromJson(value);
         case 'UpdateWorldExperiencePlaceVersionNoteResponseData':
           return UpdateWorldExperiencePlaceVersionNoteResponseData.fromJson(value);
+        case 'UpdateWorldExperienceProductRequest':
+          return UpdateWorldExperienceProductRequest.fromJson(value);
+        case 'UpdateWorldExperiencePublishRequest':
+          return UpdateWorldExperiencePublishRequest.fromJson(value);
+        case 'UpdateWorldExperiencePublishRequestDetails':
+          return UpdateWorldExperiencePublishRequestDetails.fromJson(value);
+        case 'UpdateWorldExperienceRequest':
+          return UpdateWorldExperienceRequest.fromJson(value);
+        case 'UpdateWorldExperienceRewardDefinitionRequest':
+          return UpdateWorldExperienceRewardDefinitionRequest.fromJson(value);
+        case 'UpdateWorldExperienceRewardPoolRequest':
+          return UpdateWorldExperienceRewardPoolRequest.fromJson(value);
         case 'UpdateWorldExperienceRewardPoolResponse':
           return UpdateWorldExperienceRewardPoolResponse.fromJson(value);
         case 'UpdateWorldExperienceShowcaseResponse':
           return UpdateWorldExperienceShowcaseResponse.fromJson(value);
         case 'UpdateWorldExperienceShowcaseResponseData':
           return UpdateWorldExperienceShowcaseResponseData.fromJson(value);
+        case 'UpdateWorldExperienceSplitRequest':
+          return UpdateWorldExperienceSplitRequest.fromJson(value);
+        case 'UpdateWorldExperienceSplitRequestShares':
+          return UpdateWorldExperienceSplitRequestShares.fromJson(value);
+        case 'UpdateWorldFavoriteRequest':
+          return UpdateWorldFavoriteRequest.fromJson(value);
+        case 'UpdateWorldFitValueShareRequest':
+          return UpdateWorldFitValueShareRequest.fromJson(value);
         case 'UpdateWorldFitValueShareResponse':
           return UpdateWorldFitValueShareResponse.fromJson(value);
-        case 'UpdateWorldFitValueShareResponseData':
-          return UpdateWorldFitValueShareResponseData.fromJson(value);
         case 'UpdateWorldHomeBuilderRequest':
           return UpdateWorldHomeBuilderRequest.fromJson(value);
         case 'UpdateWorldHomeBuilderResponse':
           return UpdateWorldHomeBuilderResponse.fromJson(value);
         case 'UpdateWorldHomeBuilderResponseData':
           return UpdateWorldHomeBuilderResponseData.fromJson(value);
+        case 'UpdateWorldHomeLayoutRequest':
+          return UpdateWorldHomeLayoutRequest.fromJson(value);
+        case 'UpdateWorldHomeRequest':
+          return UpdateWorldHomeRequest.fromJson(value);
+        case 'UpdateWorldHomeRequestDecor':
+          return UpdateWorldHomeRequestDecor.fromJson(value);
+        case 'UpdateWorldInteractiveDesignDraftRequest':
+          return UpdateWorldInteractiveDesignDraftRequest.fromJson(value);
         case 'UpdateWorldInteractiveDesignDraftResponse':
           return UpdateWorldInteractiveDesignDraftResponse.fromJson(value);
         case 'UpdateWorldInteractiveDesignDraftResponseData':
@@ -11331,24 +15711,36 @@ class ApiClient {
           return UpdateWorldListingHoldersOnlyResponse.fromJson(value);
         case 'UpdateWorldListingHoldersOnlyResponseData':
           return UpdateWorldListingHoldersOnlyResponseData.fromJson(value);
+        case 'UpdateWorldMatureRequest':
+          return UpdateWorldMatureRequest.fromJson(value);
+        case 'UpdateWorldMePrefRequest':
+          return UpdateWorldMePrefRequest.fromJson(value);
         case 'UpdateWorldOutfitRequest':
           return UpdateWorldOutfitRequest.fromJson(value);
         case 'UpdateWorldOutfitResponse':
           return UpdateWorldOutfitResponse.fromJson(value);
+        case 'UpdateWorldPackageRequest':
+          return UpdateWorldPackageRequest.fromJson(value);
+        case 'UpdateWorldParentalChildrenRequest':
+          return UpdateWorldParentalChildrenRequest.fromJson(value);
+        case 'UpdateWorldParentalChildrenRequestSettings':
+          return UpdateWorldParentalChildrenRequestSettings.fromJson(value);
         case 'UpdateWorldPetActiveRequest':
           return UpdateWorldPetActiveRequest.fromJson(value);
         case 'UpdateWorldPetActiveResponse':
           return UpdateWorldPetActiveResponse.fromJson(value);
         case 'UpdateWorldPetActiveResponseData':
           return UpdateWorldPetActiveResponseData.fromJson(value);
+        case 'UpdateWorldPropertyPlotPhotoRequest':
+          return UpdateWorldPropertyPlotPhotoRequest.fromJson(value);
         case 'UpdateWorldPropertyPlotPhotoResponse':
           return UpdateWorldPropertyPlotPhotoResponse.fromJson(value);
         case 'UpdateWorldPropertyPlotPhotoResponseData':
           return UpdateWorldPropertyPlotPhotoResponseData.fromJson(value);
+        case 'UpdateWorldPropertyRentingRequest':
+          return UpdateWorldPropertyRentingRequest.fromJson(value);
         case 'UpdateWorldPropertyRentingResponse':
           return UpdateWorldPropertyRentingResponse.fromJson(value);
-        case 'UpdateWorldPropertyRentingResponseData':
-          return UpdateWorldPropertyRentingResponseData.fromJson(value);
         case 'UpdateWorldQuestPinRequest':
           return UpdateWorldQuestPinRequest.fromJson(value);
         case 'UpdateWorldQuestPinResponse':
@@ -11359,6 +15751,8 @@ class ApiClient {
           return UpdateWorldRoomHolderGateResponse.fromJson(value);
         case 'UpdateWorldRoomHolderGateResponseGate':
           return UpdateWorldRoomHolderGateResponseGate.fromJson(value);
+        case 'UpdateWorldSpaceRequest':
+          return UpdateWorldSpaceRequest.fromJson(value);
         case 'UpdateWorldSpaceResponse':
           return UpdateWorldSpaceResponse.fromJson(value);
         case 'UpdateWorldSpaceResponseData':
@@ -11367,16 +15761,22 @@ class ApiClient {
           return UpdateWorldStallBookingBoothResponse.fromJson(value);
         case 'UpdateWorldStallBookingBoothResponseData':
           return UpdateWorldStallBookingBoothResponseData.fromJson(value);
+        case 'UpdateWorldStreetOwnedThemeRequest':
+          return UpdateWorldStreetOwnedThemeRequest.fromJson(value);
         case 'UpdateWorldStreetOwnedThemeResponse':
           return UpdateWorldStreetOwnedThemeResponse.fromJson(value);
         case 'UpdateWorldStreetOwnedThemeResponseData':
           return UpdateWorldStreetOwnedThemeResponseData.fromJson(value);
+        case 'UpdateWorldVoteRequest':
+          return UpdateWorldVoteRequest.fromJson(value);
         case 'UpdatedResponse':
           return UpdatedResponse.fromJson(value);
         case 'UrlExpiresInSecondsResponse':
           return UrlExpiresInSecondsResponse.fromJson(value);
         case 'UserIdName':
           return UserIdName.fromJson(value);
+        case 'UserIdRequest':
+          return UserIdRequest.fromJson(value);
         case 'UsernameHref':
           return UsernameHref.fromJson(value);
         case 'ValueConfidence':
@@ -11405,6 +15805,8 @@ class ApiClient {
           return WholesaleInvoiceResponseDataWriteOffs.fromJson(value);
         case 'WholesaleQuoteResponse':
           return WholesaleQuoteResponse.fromJson(value);
+        case 'WithdrawnObject':
+          return WithdrawnObject.fromJson(value);
         case 'WorkflowResponse':
           return WorkflowResponse.fromJson(value);
         case 'WorkflowResponseData':
@@ -11429,6 +15831,18 @@ class ApiClient {
           return WorldExperienceExperimentResponse.fromJson(value);
         case 'WorldExperienceGalleryResponse':
           return WorldExperienceGalleryResponse.fromJson(value);
+        case 'WorldExperienceLocalizationResponse':
+          return WorldExperienceLocalizationResponse.fromJson(value);
+        case 'WorldExperienceLocalizationResponseData':
+          return WorldExperienceLocalizationResponseData.fromJson(value);
+        case 'WorldExperienceLocalizationResponseDataCoverage':
+          return WorldExperienceLocalizationResponseDataCoverage.fromJson(value);
+        case 'WorldExperienceLocalizationResponseDataLocales':
+          return WorldExperienceLocalizationResponseDataLocales.fromJson(value);
+        case 'WorldExperienceLocalizationResponseDataLocalesId':
+          return WorldExperienceLocalizationResponseDataLocalesId.fromJson(value);
+        case 'WorldExperienceLocalizationResponseDataSource':
+          return WorldExperienceLocalizationResponseDataSource.fromJson(value);
         case 'WorldExperienceOrderedEntryResponse':
           return WorldExperienceOrderedEntryResponse.fromJson(value);
         case 'WorldExperiencePlaceResponse':

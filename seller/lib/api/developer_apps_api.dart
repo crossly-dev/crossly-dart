@@ -16,6 +16,65 @@ class DeveloperAppsApi {
 
   final ApiClient apiClient;
 
+  /// Register an OAuth app for one of your stores (storefrontId; default: the store in X-Storefront-Id, else your default store). The store is paid what the app earns. clientSecret is returned ONCE.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateDeveloperAppRequest] createDeveloperAppRequest (required):
+  Future<Response> createDeveloperAppWithHttpInfo(CreateDeveloperAppRequest createDeveloperAppRequest,) async {
+    // Verify required params are set.
+    if (createDeveloperAppRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createDeveloperAppRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/developer/apps';
+
+    // ignore: prefer_final_locals
+    Object postBody = createDeveloperAppRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Register an OAuth app for one of your stores (storefrontId; default: the store in X-Storefront-Id, else your default store). The store is paid what the app earns. clientSecret is returned ONCE.
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateDeveloperAppRequest] createDeveloperAppRequest (required):
+  Future<CreateDeveloperAppResponse> createDeveloperApp(CreateDeveloperAppRequest createDeveloperAppRequest,) async {
+    final response = await createDeveloperAppWithHttpInfo(createDeveloperAppRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateDeveloperAppResponse',) as CreateDeveloperAppResponse;
+    
+    }
+    return Future<CreateDeveloperAppResponse>.value();
+  }
+
   /// Send the application to Crossly review. Needs a passing conformance run on this client version and report-menu evidence.
   ///
   /// Note: This method returns the HTTP [Response].
@@ -570,6 +629,66 @@ class DeveloperAppsApi {
     
     }
     return Future<DeveloperAppVerificationResponse>.value();
+  }
+
+  /// One of your OAuth apps, with the store that owns it.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] appId (required):
+  Future<Response> getDeveloperAppWithHttpInfo(String appId,) async {
+    // Verify required params are set.
+    if (appId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/developer/apps/{appId}'
+      .replaceAll('{appId}', appId);
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// One of your OAuth apps, with the store that owns it.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] appId (required):
+  Future<GetDeveloperAppResponse> getDeveloperApp(String appId,) async {
+    final response = await getDeveloperAppWithHttpInfo(appId,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDeveloperAppResponse',) as GetDeveloperAppResponse;
+    
+    }
+    return Future<GetDeveloperAppResponse>.value();
   }
 
   /// The Crossly Carnival client certification application (null until you create it): status, client, evidence, the passing run and what still blocks submission.
@@ -1128,6 +1247,161 @@ class DeveloperAppsApi {
     return Future<ListDeveloperAppConformanceRunsResponse>.value();
   }
 
+  /// Your stores' OAuth apps (and any of yours still waiting for a store): filter by storefrontId, status or q; page with page + pageSize. meta.stores lists the stores you may register apps for.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] storefrontId:
+  ///
+  /// * [String] q:
+  ///
+  /// * [String] status:
+  ///
+  /// * [int] page:
+  ///
+  /// * [int] pageSize:
+  Future<Response> listDeveloperAppsWithHttpInfo({ String storefrontId, String q, String status, int page, int pageSize, }) async {
+    // Verify required params are set.
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/developer/apps';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (storefrontId != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'storefrontId', storefrontId));
+    }
+    if (q != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+    }
+    if (status != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+    }
+    if (page != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+    }
+    if (pageSize != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'pageSize', pageSize));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Your stores' OAuth apps (and any of yours still waiting for a store): filter by storefrontId, status or q; page with page + pageSize. meta.stores lists the stores you may register apps for.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] storefrontId:
+  ///
+  /// * [String] q:
+  ///
+  /// * [String] status:
+  ///
+  /// * [int] page:
+  ///
+  /// * [int] pageSize:
+  Future<ListDeveloperAppsResponse> listDeveloperApps({ String storefrontId, String q, String status, int page, int pageSize, }) async {
+    final response = await listDeveloperAppsWithHttpInfo( storefrontId: storefrontId, q: q, status: status, page: page, pageSize: pageSize, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListDeveloperAppsResponse',) as ListDeveloperAppsResponse;
+    
+    }
+    return Future<ListDeveloperAppsResponse>.value();
+  }
+
+  /// Edit an app's name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] appId (required):
+  ///
+  /// * [UpdateDeveloperAppRequest] updateDeveloperAppRequest (required):
+  Future<Response> updateDeveloperAppWithHttpInfo(String appId, UpdateDeveloperAppRequest updateDeveloperAppRequest,) async {
+    // Verify required params are set.
+    if (appId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
+    }
+    if (updateDeveloperAppRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateDeveloperAppRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/developer/apps/{appId}'
+      .replaceAll('{appId}', appId);
+
+    // ignore: prefer_final_locals
+    Object postBody = updateDeveloperAppRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PATCH',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Edit an app's name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] appId (required):
+  ///
+  /// * [UpdateDeveloperAppRequest] updateDeveloperAppRequest (required):
+  Future<UpdateDeveloperAppResponse> updateDeveloperApp(String appId, UpdateDeveloperAppRequest updateDeveloperAppRequest,) async {
+    final response = await updateDeveloperAppWithHttpInfo(appId, updateDeveloperAppRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateDeveloperAppResponse',) as UpdateDeveloperAppResponse;
+    
+    }
+    return Future<UpdateDeveloperAppResponse>.value();
+  }
+
   /// Create or edit the application: client name, platform, version, build and source URLs, description and evidence (report menu, chat, Policy UI). Changing the client clears the passing run.
   ///
   /// Note: This method returns the HTTP [Response].
@@ -1195,7 +1469,9 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<Response> updateDeveloperAppListingWithHttpInfo(String appId,) async {
+  ///
+  /// * [UpdateDeveloperAppListingRequest] updateDeveloperAppListingRequest:
+  Future<Response> updateDeveloperAppListingWithHttpInfo(String appId, { UpdateDeveloperAppListingRequest updateDeveloperAppListingRequest, }) async {
     // Verify required params are set.
     if (appId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
@@ -1206,14 +1482,14 @@ class DeveloperAppsApi {
       .replaceAll('{appId}', appId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateDeveloperAppListingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1233,8 +1509,10 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<UpdateDeveloperAppListingResponse> updateDeveloperAppListing(String appId,) async {
-    final response = await updateDeveloperAppListingWithHttpInfo(appId,);
+  ///
+  /// * [UpdateDeveloperAppListingRequest] updateDeveloperAppListingRequest:
+  Future<UpdateDeveloperAppListingResponse> updateDeveloperAppListing(String appId, { UpdateDeveloperAppListingRequest updateDeveloperAppListingRequest, }) async {
+    final response = await updateDeveloperAppListingWithHttpInfo(appId,  updateDeveloperAppListingRequest: updateDeveloperAppListingRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1306,6 +1584,73 @@ class DeveloperAppsApi {
     
     }
     return Future<UpdateDeveloperAppProfileResponse>.value();
+  }
+
+  /// Choose (or change) the store that owns an app: a store of the same business. Its unpaid earnings move with it; client id, secret, installs and webhooks don't change.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] appId (required):
+  ///
+  /// * [UpdateDeveloperAppStoreRequest] updateDeveloperAppStoreRequest (required):
+  Future<Response> updateDeveloperAppStoreWithHttpInfo(String appId, UpdateDeveloperAppStoreRequest updateDeveloperAppStoreRequest,) async {
+    // Verify required params are set.
+    if (appId == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
+    }
+    if (updateDeveloperAppStoreRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateDeveloperAppStoreRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/developer/apps/{appId}/store'
+      .replaceAll('{appId}', appId);
+
+    // ignore: prefer_final_locals
+    Object postBody = updateDeveloperAppStoreRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PUT',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Choose (or change) the store that owns an app: a store of the same business. Its unpaid earnings move with it; client id, secret, installs and webhooks don't change.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] appId (required):
+  ///
+  /// * [UpdateDeveloperAppStoreRequest] updateDeveloperAppStoreRequest (required):
+  Future<UpdateDeveloperAppStoreResponse> updateDeveloperAppStore(String appId, UpdateDeveloperAppStoreRequest updateDeveloperAppStoreRequest,) async {
+    final response = await updateDeveloperAppStoreWithHttpInfo(appId, updateDeveloperAppStoreRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateDeveloperAppStoreResponse',) as UpdateDeveloperAppStoreResponse;
+    
+    }
+    return Future<UpdateDeveloperAppStoreResponse>.value();
   }
 
   /// Create or edit the verification: domain, requested scopes with a justification each, privacy policy, terms, support email, demo.

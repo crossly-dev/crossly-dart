@@ -105,8 +105,8 @@ class GetWorldExperiencePlaceCollabResponseDataYouRoleEnum {
   String toJson() => value;
 
   static const owner = GetWorldExperiencePlaceCollabResponseDataYouRoleEnum._(r'owner');
-  static const admin = GetWorldExperiencePlaceCollabResponseDataYouRoleEnum._(r'admin');
   static const editor = GetWorldExperiencePlaceCollabResponseDataYouRoleEnum._(r'editor');
+  static const admin = GetWorldExperiencePlaceCollabResponseDataYouRoleEnum._(r'admin');
   static const scripter = GetWorldExperiencePlaceCollabResponseDataYouRoleEnum._(r'scripter');
   static const builder = GetWorldExperiencePlaceCollabResponseDataYouRoleEnum._(r'builder');
   static const tester = GetWorldExperiencePlaceCollabResponseDataYouRoleEnum._(r'tester');
@@ -115,8 +115,8 @@ class GetWorldExperiencePlaceCollabResponseDataYouRoleEnum {
   /// List of all possible values in this [enum][GetWorldExperiencePlaceCollabResponseDataYouRoleEnum].
   static const values = <GetWorldExperiencePlaceCollabResponseDataYouRoleEnum>[
     owner,
-    admin,
     editor,
+    admin,
     scripter,
     builder,
     tester,
@@ -153,8 +153,8 @@ class GetWorldExperiencePlaceCollabResponseDataYouRoleEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'owner': return GetWorldExperiencePlaceCollabResponseDataYouRoleEnum.owner;
-        case r'admin': return GetWorldExperiencePlaceCollabResponseDataYouRoleEnum.admin;
         case r'editor': return GetWorldExperiencePlaceCollabResponseDataYouRoleEnum.editor;
+        case r'admin': return GetWorldExperiencePlaceCollabResponseDataYouRoleEnum.admin;
         case r'scripter': return GetWorldExperiencePlaceCollabResponseDataYouRoleEnum.scripter;
         case r'builder': return GetWorldExperiencePlaceCollabResponseDataYouRoleEnum.builder;
         case r'tester': return GetWorldExperiencePlaceCollabResponseDataYouRoleEnum.tester;

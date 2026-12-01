@@ -174,9 +174,9 @@ class GetListingAdListingItemStatusEnum {
 
   String toJson() => value;
 
-  static const pending = GetListingAdListingItemStatusEnum._(r'pending');
   static const live = GetListingAdListingItemStatusEnum._(r'live');
   static const paused = GetListingAdListingItemStatusEnum._(r'paused');
+  static const pending = GetListingAdListingItemStatusEnum._(r'pending');
   static const failed = GetListingAdListingItemStatusEnum._(r'failed');
   static const ended = GetListingAdListingItemStatusEnum._(r'ended');
   static const rejected = GetListingAdListingItemStatusEnum._(r'rejected');
@@ -186,9 +186,9 @@ class GetListingAdListingItemStatusEnum {
 
   /// List of all possible values in this [enum][GetListingAdListingItemStatusEnum].
   static const values = <GetListingAdListingItemStatusEnum>[
-    pending,
     live,
     paused,
+    pending,
     failed,
     ended,
     rejected,
@@ -226,9 +226,9 @@ class GetListingAdListingItemStatusEnumTypeTransformer {
   GetListingAdListingItemStatusEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'pending': return GetListingAdListingItemStatusEnum.pending;
         case r'live': return GetListingAdListingItemStatusEnum.live;
         case r'paused': return GetListingAdListingItemStatusEnum.paused;
+        case r'pending': return GetListingAdListingItemStatusEnum.pending;
         case r'failed': return GetListingAdListingItemStatusEnum.failed;
         case r'ended': return GetListingAdListingItemStatusEnum.ended;
         case r'rejected': return GetListingAdListingItemStatusEnum.rejected;

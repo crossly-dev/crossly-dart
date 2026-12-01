@@ -21,14 +21,14 @@ class ListRepriceEventsItem {
     this.platformListingId,
     @required this.reason,
     this.ruleId,
-    @required this.strategy,
-    this.oldPriceCents,
-    this.newPriceCents,
-    @required this.changed,
     this.floorCents,
-    @required this.floorWasNet,
-    this.approval,
     this.decidedAt,
+    @required this.strategy,
+    this.newPriceCents,
+    this.approval,
+    this.oldPriceCents,
+    @required this.changed,
+    @required this.floorWasNet,
   });
 
   String id;
@@ -47,21 +47,21 @@ class ListRepriceEventsItem {
 
   String ruleId;
 
-  String strategy;
+  num floorCents;
 
-  num oldPriceCents;
+  DateTime decidedAt;
+
+  String strategy;
 
   num newPriceCents;
 
-  bool changed;
-
-  num floorCents;
-
-  bool floorWasNet;
-
   String approval;
 
-  DateTime decidedAt;
+  num oldPriceCents;
+
+  bool changed;
+
+  bool floorWasNet;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListRepriceEventsItem &&
@@ -73,14 +73,14 @@ class ListRepriceEventsItem {
      other.platformListingId == platformListingId &&
      other.reason == reason &&
      other.ruleId == ruleId &&
-     other.strategy == strategy &&
-     other.oldPriceCents == oldPriceCents &&
-     other.newPriceCents == newPriceCents &&
-     other.changed == changed &&
      other.floorCents == floorCents &&
-     other.floorWasNet == floorWasNet &&
+     other.decidedAt == decidedAt &&
+     other.strategy == strategy &&
+     other.newPriceCents == newPriceCents &&
      other.approval == approval &&
-     other.decidedAt == decidedAt;
+     other.oldPriceCents == oldPriceCents &&
+     other.changed == changed &&
+     other.floorWasNet == floorWasNet;
 
   @override
   int get hashCode =>
@@ -93,17 +93,17 @@ class ListRepriceEventsItem {
     (platformListingId == null ? 0 : platformListingId.hashCode) +
     (reason == null ? 0 : reason.hashCode) +
     (ruleId == null ? 0 : ruleId.hashCode) +
-    (strategy == null ? 0 : strategy.hashCode) +
-    (oldPriceCents == null ? 0 : oldPriceCents.hashCode) +
-    (newPriceCents == null ? 0 : newPriceCents.hashCode) +
-    (changed == null ? 0 : changed.hashCode) +
     (floorCents == null ? 0 : floorCents.hashCode) +
-    (floorWasNet == null ? 0 : floorWasNet.hashCode) +
+    (decidedAt == null ? 0 : decidedAt.hashCode) +
+    (strategy == null ? 0 : strategy.hashCode) +
+    (newPriceCents == null ? 0 : newPriceCents.hashCode) +
     (approval == null ? 0 : approval.hashCode) +
-    (decidedAt == null ? 0 : decidedAt.hashCode);
+    (oldPriceCents == null ? 0 : oldPriceCents.hashCode) +
+    (changed == null ? 0 : changed.hashCode) +
+    (floorWasNet == null ? 0 : floorWasNet.hashCode);
 
   @override
-  String toString() => 'ListRepriceEventsItem[id=$id, createdAt=$createdAt, userId=$userId, platform=$platform, listingId=$listingId, platformListingId=$platformListingId, reason=$reason, ruleId=$ruleId, strategy=$strategy, oldPriceCents=$oldPriceCents, newPriceCents=$newPriceCents, changed=$changed, floorCents=$floorCents, floorWasNet=$floorWasNet, approval=$approval, decidedAt=$decidedAt]';
+  String toString() => 'ListRepriceEventsItem[id=$id, createdAt=$createdAt, userId=$userId, platform=$platform, listingId=$listingId, platformListingId=$platformListingId, reason=$reason, ruleId=$ruleId, floorCents=$floorCents, decidedAt=$decidedAt, strategy=$strategy, newPriceCents=$newPriceCents, approval=$approval, oldPriceCents=$oldPriceCents, changed=$changed, floorWasNet=$floorWasNet]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -123,24 +123,24 @@ class ListRepriceEventsItem {
     if (ruleId != null) {
       json[r'ruleId'] = ruleId;
     }
-      json[r'strategy'] = strategy;
-    if (oldPriceCents != null) {
-      json[r'oldPriceCents'] = oldPriceCents;
-    }
-    if (newPriceCents != null) {
-      json[r'newPriceCents'] = newPriceCents;
-    }
-      json[r'changed'] = changed;
     if (floorCents != null) {
       json[r'floorCents'] = floorCents;
-    }
-      json[r'floorWasNet'] = floorWasNet;
-    if (approval != null) {
-      json[r'approval'] = approval;
     }
     if (decidedAt != null) {
       json[r'decidedAt'] = decidedAt.toUtc().toIso8601String();
     }
+      json[r'strategy'] = strategy;
+    if (newPriceCents != null) {
+      json[r'newPriceCents'] = newPriceCents;
+    }
+    if (approval != null) {
+      json[r'approval'] = approval;
+    }
+    if (oldPriceCents != null) {
+      json[r'oldPriceCents'] = oldPriceCents;
+    }
+      json[r'changed'] = changed;
+      json[r'floorWasNet'] = floorWasNet;
     return json;
   }
 
@@ -159,20 +159,20 @@ class ListRepriceEventsItem {
         platformListingId: mapValueOfType<String>(json, r'platformListingId'),
         reason: mapValueOfType<String>(json, r'reason'),
         ruleId: mapValueOfType<String>(json, r'ruleId'),
-        strategy: mapValueOfType<String>(json, r'strategy'),
-        oldPriceCents: json[r'oldPriceCents'] == null
-          ? null
-          : num.parse(json[r'oldPriceCents'].toString()),
-        newPriceCents: json[r'newPriceCents'] == null
-          ? null
-          : num.parse(json[r'newPriceCents'].toString()),
-        changed: mapValueOfType<bool>(json, r'changed'),
         floorCents: json[r'floorCents'] == null
           ? null
           : num.parse(json[r'floorCents'].toString()),
-        floorWasNet: mapValueOfType<bool>(json, r'floorWasNet'),
-        approval: mapValueOfType<String>(json, r'approval'),
         decidedAt: mapDateTime(json, r'decidedAt', ''),
+        strategy: mapValueOfType<String>(json, r'strategy'),
+        newPriceCents: json[r'newPriceCents'] == null
+          ? null
+          : num.parse(json[r'newPriceCents'].toString()),
+        approval: mapValueOfType<String>(json, r'approval'),
+        oldPriceCents: json[r'oldPriceCents'] == null
+          ? null
+          : num.parse(json[r'oldPriceCents'].toString()),
+        changed: mapValueOfType<bool>(json, r'changed'),
+        floorWasNet: mapValueOfType<bool>(json, r'floorWasNet'),
       );
     }
     return null;

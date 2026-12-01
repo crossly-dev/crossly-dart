@@ -15,6 +15,17 @@ class ListProductFeedsItemSettings {
   ListProductFeedsItemSettings({
     this.fallbackBrand,
     this.idPrefix,
+    this.fieldMap,
+    this.defaultGoogleCategory,
+    this.columns,
+    this.currency,
+    this.targetCountry,
+    this.language,
+    this.shipping,
+    this.images,
+    this.utm,
+    this.refresh,
+    this.rotationGraceHours,
   });
 
   /// Brand to send when a listing has none. Google and Meta both want a brand; a shop's own goods are legitimately branded with the shop name.
@@ -23,19 +34,71 @@ class ListProductFeedsItemSettings {
   /// Prefix added to every item id, so two feeds into one catalogue cannot collide.
   String idPrefix;
 
+  /// Per output column: where its value comes from (absent column = Crossly's own mapping).
+  Map<String, Object> fieldMap;
+
+  /// Google product category id sent when none can be derived from the listing's category.
+  String defaultGoogleCategory;
+
+  /// Generic CSV / JSON / RSS feeds: which columns, in order (absent = all).
+  List<String> columns;
+
+  /// ISO 4217 currency the prices are sent in (converted at the daily rate). Absent = USD, no conversion.
+  String currency;
+
+  /// ISO 3166-1 alpha-2 country the feed targets (shipping rows default to it).
+  String targetCountry;
+
+  /// BCP 47 language of the content (\"en\", \"en-GB\"); generic RSS/Atom/JSON carry it.
+  String language;
+
+  /// Flat shipping rates to state per item.
+  List<ListProductFeedsItemSettingsShipping> shipping;
+
+  ListProductFeedsItemSettingsImages images;
+
+  ListProductFeedsItemSettingsUtm utm;
+
+  ListProductFeedsItemSettingsRefresh refresh;
+
+  /// Rotation grace: how long the old URL keeps answering after a rotation, in hours (0 = dead at once).
+  num rotationGraceHours;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListProductFeedsItemSettings &&
      other.fallbackBrand == fallbackBrand &&
-     other.idPrefix == idPrefix;
+     other.idPrefix == idPrefix &&
+     other.fieldMap == fieldMap &&
+     other.defaultGoogleCategory == defaultGoogleCategory &&
+     other.columns == columns &&
+     other.currency == currency &&
+     other.targetCountry == targetCountry &&
+     other.language == language &&
+     other.shipping == shipping &&
+     other.images == images &&
+     other.utm == utm &&
+     other.refresh == refresh &&
+     other.rotationGraceHours == rotationGraceHours;
 
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
     (fallbackBrand == null ? 0 : fallbackBrand.hashCode) +
-    (idPrefix == null ? 0 : idPrefix.hashCode);
+    (idPrefix == null ? 0 : idPrefix.hashCode) +
+    (fieldMap == null ? 0 : fieldMap.hashCode) +
+    (defaultGoogleCategory == null ? 0 : defaultGoogleCategory.hashCode) +
+    (columns == null ? 0 : columns.hashCode) +
+    (currency == null ? 0 : currency.hashCode) +
+    (targetCountry == null ? 0 : targetCountry.hashCode) +
+    (language == null ? 0 : language.hashCode) +
+    (shipping == null ? 0 : shipping.hashCode) +
+    (images == null ? 0 : images.hashCode) +
+    (utm == null ? 0 : utm.hashCode) +
+    (refresh == null ? 0 : refresh.hashCode) +
+    (rotationGraceHours == null ? 0 : rotationGraceHours.hashCode);
 
   @override
-  String toString() => 'ListProductFeedsItemSettings[fallbackBrand=$fallbackBrand, idPrefix=$idPrefix]';
+  String toString() => 'ListProductFeedsItemSettings[fallbackBrand=$fallbackBrand, idPrefix=$idPrefix, fieldMap=$fieldMap, defaultGoogleCategory=$defaultGoogleCategory, columns=$columns, currency=$currency, targetCountry=$targetCountry, language=$language, shipping=$shipping, images=$images, utm=$utm, refresh=$refresh, rotationGraceHours=$rotationGraceHours]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -44,6 +107,39 @@ class ListProductFeedsItemSettings {
     }
     if (idPrefix != null) {
       json[r'idPrefix'] = idPrefix;
+    }
+    if (fieldMap != null) {
+      json[r'fieldMap'] = fieldMap;
+    }
+    if (defaultGoogleCategory != null) {
+      json[r'defaultGoogleCategory'] = defaultGoogleCategory;
+    }
+    if (columns != null) {
+      json[r'columns'] = columns;
+    }
+    if (currency != null) {
+      json[r'currency'] = currency;
+    }
+    if (targetCountry != null) {
+      json[r'targetCountry'] = targetCountry;
+    }
+    if (language != null) {
+      json[r'language'] = language;
+    }
+    if (shipping != null) {
+      json[r'shipping'] = shipping;
+    }
+    if (images != null) {
+      json[r'images'] = images;
+    }
+    if (utm != null) {
+      json[r'utm'] = utm;
+    }
+    if (refresh != null) {
+      json[r'refresh'] = refresh;
+    }
+    if (rotationGraceHours != null) {
+      json[r'rotationGraceHours'] = rotationGraceHours;
     }
     return json;
   }
@@ -57,6 +153,21 @@ class ListProductFeedsItemSettings {
       return ListProductFeedsItemSettings(
         fallbackBrand: mapValueOfType<String>(json, r'fallbackBrand'),
         idPrefix: mapValueOfType<String>(json, r'idPrefix'),
+        fieldMap: mapValueOfType<Map<String, Object>>(json, r'fieldMap'),
+        defaultGoogleCategory: mapValueOfType<String>(json, r'defaultGoogleCategory'),
+        columns: json[r'columns'] is List
+          ? (json[r'columns'] as List).cast<String>()
+          : null,
+        currency: mapValueOfType<String>(json, r'currency'),
+        targetCountry: mapValueOfType<String>(json, r'targetCountry'),
+        language: mapValueOfType<String>(json, r'language'),
+        shipping: ListProductFeedsItemSettingsShipping.listFromJson(json[r'shipping']),
+        images: ListProductFeedsItemSettingsImages.fromJson(json[r'images']),
+        utm: ListProductFeedsItemSettingsUtm.fromJson(json[r'utm']),
+        refresh: ListProductFeedsItemSettingsRefresh.fromJson(json[r'refresh']),
+        rotationGraceHours: json[r'rotationGraceHours'] == null
+          ? null
+          : num.parse(json[r'rotationGraceHours'].toString()),
       );
     }
     return null;

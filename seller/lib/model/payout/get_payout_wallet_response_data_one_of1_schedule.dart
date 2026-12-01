@@ -127,17 +127,17 @@ class GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum {
 
   String toJson() => value;
 
-  static const manual = GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum._(r'manual');
-  static const monthly = GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum._(r'monthly');
   static const daily = GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum._(r'daily');
   static const weekly = GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum._(r'weekly');
+  static const manual = GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum._(r'manual');
+  static const monthly = GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum._(r'monthly');
 
   /// List of all possible values in this [enum][GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum].
   static const values = <GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum>[
-    manual,
-    monthly,
     daily,
     weekly,
+    manual,
+    monthly,
   ];
 
   static GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum fromJson(dynamic value) =>
@@ -169,10 +169,10 @@ class GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnumTypeTransformer {
   GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'manual': return GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum.manual;
-        case r'monthly': return GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum.monthly;
         case r'daily': return GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum.daily;
         case r'weekly': return GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum.weekly;
+        case r'manual': return GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum.manual;
+        case r'monthly': return GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum.monthly;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

@@ -211,17 +211,17 @@ class CreateBuyerIdentifyResponseTierEnum {
 
   String toJson() => value;
 
+  static const vision = CreateBuyerIdentifyResponseTierEnum._(r'vision');
   static const none = CreateBuyerIdentifyResponseTierEnum._(r'none');
   static const identifier = CreateBuyerIdentifyResponseTierEnum._(r'identifier');
   static const visual = CreateBuyerIdentifyResponseTierEnum._(r'visual');
-  static const vision = CreateBuyerIdentifyResponseTierEnum._(r'vision');
 
   /// List of all possible values in this [enum][CreateBuyerIdentifyResponseTierEnum].
   static const values = <CreateBuyerIdentifyResponseTierEnum>[
+    vision,
     none,
     identifier,
     visual,
-    vision,
   ];
 
   static CreateBuyerIdentifyResponseTierEnum fromJson(dynamic value) =>
@@ -253,10 +253,10 @@ class CreateBuyerIdentifyResponseTierEnumTypeTransformer {
   CreateBuyerIdentifyResponseTierEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'vision': return CreateBuyerIdentifyResponseTierEnum.vision;
         case r'none': return CreateBuyerIdentifyResponseTierEnum.none;
         case r'identifier': return CreateBuyerIdentifyResponseTierEnum.identifier;
         case r'visual': return CreateBuyerIdentifyResponseTierEnum.visual;
-        case r'vision': return CreateBuyerIdentifyResponseTierEnum.vision;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

@@ -69,7 +69,7 @@ class ListWorldPropertyRentalsItem {
   /// Renting out: who rents it. Renting: who owns it. Display name only.
   String counterparty;
 
-  IdName2 showroom;
+  IdName showroom;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListWorldPropertyRentalsItem &&
@@ -186,7 +186,7 @@ class ListWorldPropertyRentalsItem {
         rail: ListWorldPropertyRentalsItemRailEnum.fromJson(json[r'rail']),
         autopay: mapValueOfType<bool>(json, r'autopay'),
         counterparty: mapValueOfType<String>(json, r'counterparty'),
-        showroom: IdName2.fromJson(json[r'showroom']),
+        showroom: IdName.fromJson(json[r'showroom']),
       );
     }
     return null;

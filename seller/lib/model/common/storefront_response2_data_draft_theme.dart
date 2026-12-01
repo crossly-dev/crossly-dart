@@ -158,16 +158,16 @@ class StorefrontResponse2DataDraftThemeButtonStyleEnum {
   String toJson() => value;
 
   static const solid = StorefrontResponse2DataDraftThemeButtonStyleEnum._(r'solid');
-  static const pill = StorefrontResponse2DataDraftThemeButtonStyleEnum._(r'pill');
   static const outline = StorefrontResponse2DataDraftThemeButtonStyleEnum._(r'outline');
+  static const pill = StorefrontResponse2DataDraftThemeButtonStyleEnum._(r'pill');
   static const soft = StorefrontResponse2DataDraftThemeButtonStyleEnum._(r'soft');
   static const underline = StorefrontResponse2DataDraftThemeButtonStyleEnum._(r'underline');
 
   /// List of all possible values in this [enum][StorefrontResponse2DataDraftThemeButtonStyleEnum].
   static const values = <StorefrontResponse2DataDraftThemeButtonStyleEnum>[
     solid,
-    pill,
     outline,
+    pill,
     soft,
     underline,
   ];
@@ -202,8 +202,8 @@ class StorefrontResponse2DataDraftThemeButtonStyleEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'solid': return StorefrontResponse2DataDraftThemeButtonStyleEnum.solid;
-        case r'pill': return StorefrontResponse2DataDraftThemeButtonStyleEnum.pill;
         case r'outline': return StorefrontResponse2DataDraftThemeButtonStyleEnum.outline;
+        case r'pill': return StorefrontResponse2DataDraftThemeButtonStyleEnum.pill;
         case r'soft': return StorefrontResponse2DataDraftThemeButtonStyleEnum.soft;
         case r'underline': return StorefrontResponse2DataDraftThemeButtonStyleEnum.underline;
         default:

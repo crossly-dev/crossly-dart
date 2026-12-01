@@ -156,18 +156,18 @@ class ListConnectionPolicyManagementItemPlatformEnum {
   static const ebay = ListConnectionPolicyManagementItemPlatformEnum._(r'ebay');
   static const etsy = ListConnectionPolicyManagementItemPlatformEnum._(r'etsy');
   static const shopify = ListConnectionPolicyManagementItemPlatformEnum._(r'shopify');
+  static const googleShopping = ListConnectionPolicyManagementItemPlatformEnum._(r'google_shopping');
   static const allegro = ListConnectionPolicyManagementItemPlatformEnum._(r'allegro');
   static const trademe = ListConnectionPolicyManagementItemPlatformEnum._(r'trademe');
-  static const googleShopping = ListConnectionPolicyManagementItemPlatformEnum._(r'google_shopping');
 
   /// List of all possible values in this [enum][ListConnectionPolicyManagementItemPlatformEnum].
   static const values = <ListConnectionPolicyManagementItemPlatformEnum>[
     ebay,
     etsy,
     shopify,
+    googleShopping,
     allegro,
     trademe,
-    googleShopping,
   ];
 
   static ListConnectionPolicyManagementItemPlatformEnum fromJson(dynamic value) =>
@@ -202,9 +202,9 @@ class ListConnectionPolicyManagementItemPlatformEnumTypeTransformer {
         case r'ebay': return ListConnectionPolicyManagementItemPlatformEnum.ebay;
         case r'etsy': return ListConnectionPolicyManagementItemPlatformEnum.etsy;
         case r'shopify': return ListConnectionPolicyManagementItemPlatformEnum.shopify;
+        case r'google_shopping': return ListConnectionPolicyManagementItemPlatformEnum.googleShopping;
         case r'allegro': return ListConnectionPolicyManagementItemPlatformEnum.allegro;
         case r'trademe': return ListConnectionPolicyManagementItemPlatformEnum.trademe;
-        case r'google_shopping': return ListConnectionPolicyManagementItemPlatformEnum.googleShopping;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

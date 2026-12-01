@@ -9,24 +9,28 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**createMileage**](TaxApi.md#createmileage) | **POST** /v1/mileage | Create a mileage entry.
+[**createMileage**](TaxApi.md#createmileage) | **POST** /v1/mileage | Create a mileage entry. roundTrip doubles miles (miles is then one way); fromPlaceId/toPlaceId name saved places (miles may be left out when the pair was driven before); repeatWeeklyUntil writes one trip per week up to that date (not past today); sourcingLogRef ties the trip to a sourcing receipt (one trip per receipt, else 409).
+[**createMileageFromSourcing**](TaxApi.md#createmileagefromsourcing) | **POST** /v1/mileage/from-sourcing | Suggested round trips for sourcing-log receipts that name a vendor: each with a ready POST /v1/mileage draft (from the home place to the saved place the vendor names) and the trip already logged for it, if any. Writes nothing.
+[**createMileagePlace**](TaxApi.md#createmileageplace) | **POST** /v1/mileage/places | Save a mileage place (name, address, optional lat/lng; isHome makes it the one home).
 [**deleteMileage**](TaxApi.md#deletemileage) | **DELETE** /v1/mileage/{id} | Delete a mileage entry.
-[**getBookTaxProfile**](TaxApi.md#getbooktaxprofile) | **GET** /v1/books/tax-profile | Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address.
+[**deleteMileagePlace**](TaxApi.md#deletemileageplace) | **DELETE** /v1/mileage/places/{id} | Delete a saved mileage place.
+[**getMileagePlace**](TaxApi.md#getmileageplace) | **GET** /v1/mileage/places/{id} | One saved mileage place.
+[**getMileagePlaceRoute**](TaxApi.md#getmileageplaceroute) | **GET** /v1/mileage/places/route | The one-way miles of the newest trip logged between two saved places (either direction); legMiles null when never driven.
 [**getMileageSummary**](TaxApi.md#getmileagesummary) | **GET** /v1/mileage/summary | Annual mileage totals + IRS deduction. Each trip is priced at the IRS rate on its own date (2026 has two rates, listed in `rates`); `ratePerMile` is the January rate.
-[**getOrderSalesTax**](TaxApi.md#getordersalestax) | **GET** /v1/orders/{id}/sales-tax | Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
 [**getTaxSalesTax**](TaxApi.md#gettaxsalestax) | **GET** /v1/tax/sales-tax | Crossly marketplace sales Crossly did not collect sales tax on, by jurisdiction.
 [**getTaxScheduleC**](TaxApi.md#gettaxschedulec) | **GET** /v1/tax/schedule-c | Schedule C JSON for a tax year (default the current year), from the same P&L as GET /v1/books: line 1 gross receipts before refunds, line 2 refunds, COGS in Part III, completed sales only. GET /v1/books has the full P&L by period.
 [**listMileage**](TaxApi.md#listmileage) | **GET** /v1/mileage | List mileage entries, newest trip first, paged (limit up to 500). Narrow by year and/or an inclusive from/to date range.
+[**listMileagePlaces**](TaxApi.md#listmileageplaces) | **GET** /v1/mileage/places | List saved mileage places (home first).
 [**listTaxCrosslyCollects**](TaxApi.md#listtaxcrosslycollects) | **GET** /v1/tax/crossly-collects | Where Crossly collects sales tax today (its active Stripe Tax registrations).
 [**listTaxSalesTaxNotCollected**](TaxApi.md#listtaxsalestaxnotcollected) | **GET** /v1/tax/sales-tax/not-collected | The individual Crossly sales Crossly did not collect sales tax on, newest first.
-[**updateBookTaxProfile**](TaxApi.md#updatebooktaxprofile) | **PUT** /v1/books/tax-profile | Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.
-[**updateMileage**](TaxApi.md#updatemileage) | **PATCH** /v1/mileage/{id} | Update a mileage entry.
+[**updateMileage**](TaxApi.md#updatemileage) | **PATCH** /v1/mileage/{id} | Update a mileage entry. Toggling roundTrip without miles keeps the one-way leg and recomputes the total.
+[**updateMileagePlace**](TaxApi.md#updatemileageplace) | **PATCH** /v1/mileage/places/{id} | Update a saved mileage place.
 
 
 # **createMileage**
-> CreateMileageResponse createMileage()
+> CreateMileageResponse createMileage(createMileageRequest)
 
-Create a mileage entry.
+Create a mileage entry. roundTrip doubles miles (miles is then one way); fromPlaceId/toPlaceId name saved places (miles may be left out when the pair was driven before); repeatWeeklyUntil writes one trip per week up to that date (not past today); sourcingLogRef ties the trip to a sourcing receipt (one trip per receipt, else 409).
 
 ### Example
 ```dart
@@ -39,9 +43,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = TaxApi();
+final createMileageRequest = CreateMileageRequest(); // CreateMileageRequest | 
 
 try {
-    final result = api_instance.createMileage();
+    final result = api_instance.createMileage(createMileageRequest);
     print(result);
 } catch (e) {
     print('Exception when calling TaxApi->createMileage: $e\n');
@@ -49,7 +54,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createMileageRequest** | **CreateMileageRequest**|  | 
 
 ### Return type
 
@@ -61,7 +69,101 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createMileageFromSourcing**
+> CreateMileageFromSourcingResponse createMileageFromSourcing(createMileageFromSourcingRequest)
+
+Suggested round trips for sourcing-log receipts that name a vendor: each with a ready POST /v1/mileage draft (from the home place to the saved place the vendor names) and the trip already logged for it, if any. Writes nothing.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = TaxApi();
+final createMileageFromSourcingRequest = CreateMileageFromSourcingRequest(); // CreateMileageFromSourcingRequest | 
+
+try {
+    final result = api_instance.createMileageFromSourcing(createMileageFromSourcingRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling TaxApi->createMileageFromSourcing: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createMileageFromSourcingRequest** | **CreateMileageFromSourcingRequest**|  | [optional] 
+
+### Return type
+
+**CreateMileageFromSourcingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createMileagePlace**
+> ListMileagePlacesItem createMileagePlace(createMileagePlaceRequest)
+
+Save a mileage place (name, address, optional lat/lng; isHome makes it the one home).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = TaxApi();
+final createMileagePlaceRequest = CreateMileagePlaceRequest(); // CreateMileagePlaceRequest | 
+
+try {
+    final result = api_instance.createMileagePlace(createMileagePlaceRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling TaxApi->createMileagePlace: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createMileagePlaceRequest** | **CreateMileagePlaceRequest**|  | 
+
+### Return type
+
+**ListMileagePlacesItem**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -113,10 +215,10 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
-# **getBookTaxProfile**
-> GetBookTaxProfileResponse getBookTaxProfile()
+# **deleteMileagePlace**
+> OkResponse deleteMileagePlace(id)
 
-Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address.
+Delete a saved mileage place.
 
 ### Example
 ```dart
@@ -129,21 +231,121 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = TaxApi();
+final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
 
 try {
-    final result = api_instance.getBookTaxProfile();
+    final result = api_instance.deleteMileagePlace(id);
     print(result);
 } catch (e) {
-    print('Exception when calling TaxApi->getBookTaxProfile: $e\n');
+    print('Exception when calling TaxApi->deleteMileagePlace: $e\n');
 }
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
 
 ### Return type
 
-**GetBookTaxProfileResponse**
+**OkResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getMileagePlace**
+> ListMileagePlacesItem getMileagePlace(id)
+
+One saved mileage place.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = TaxApi();
+final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+
+try {
+    final result = api_instance.getMileagePlace(id);
+    print(result);
+} catch (e) {
+    print('Exception when calling TaxApi->getMileagePlace: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**ListMileagePlacesItem**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getMileagePlaceRoute**
+> GetMileagePlaceRouteResponse getMileagePlaceRoute(fromPlaceId, toPlaceId)
+
+The one-way miles of the newest trip logged between two saved places (either direction); legMiles null when never driven.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = TaxApi();
+final fromPlaceId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final toPlaceId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+
+try {
+    final result = api_instance.getMileagePlaceRoute(fromPlaceId, toPlaceId);
+    print(result);
+} catch (e) {
+    print('Exception when calling TaxApi->getMileagePlaceRoute: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **fromPlaceId** | **String**|  | 
+ **toPlaceId** | **String**|  | 
+
+### Return type
+
+**GetMileagePlaceRouteResponse**
 
 ### Authorization
 
@@ -191,53 +393,6 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetMileageSummaryResponse**
-
-### Authorization
-
-[PersonalAccessToken](../README.md#PersonalAccessToken)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-# **getOrderSalesTax**
-> GetOrderSalesTaxResponse getOrderSalesTax(id)
-
-Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
-
-### Example
-```dart
-import 'package:crossly/api.dart';
-// TODO Configure HTTP Bearer authorization: PersonalAccessToken
-// Case 1. Use String Token
-//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
-// Case 2. Use Function which generate token.
-// String yourTokenGeneratorFunction() { ... }
-//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
-
-final api_instance = TaxApi();
-final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
-
-try {
-    final result = api_instance.getOrderSalesTax(id);
-    print(result);
-} catch (e) {
-    print('Exception when calling TaxApi->getOrderSalesTax: $e\n');
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **String**|  | 
-
-### Return type
-
-**GetOrderSalesTaxResponse**
 
 ### Authorization
 
@@ -300,7 +455,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getTaxScheduleC**
-> GetTaxScheduleCResponse getTaxScheduleC()
+> GetTaxScheduleCResponse getTaxScheduleC(year)
 
 Schedule C JSON for a tax year (default the current year), from the same P&L as GET /v1/books: line 1 gross receipts before refunds, line 2 refunds, COGS in Part III, completed sales only. GET /v1/books has the full P&L by period.
 
@@ -315,9 +470,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = TaxApi();
+final year = 8.14; // num | 
 
 try {
-    final result = api_instance.getTaxScheduleC();
+    final result = api_instance.getTaxScheduleC(year);
     print(result);
 } catch (e) {
     print('Exception when calling TaxApi->getTaxScheduleC: $e\n');
@@ -325,7 +481,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **year** | **num**|  | [optional] 
 
 ### Return type
 
@@ -385,6 +544,49 @@ Name | Type | Description  | Notes
 ### Return type
 
 **ListMileageResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listMileagePlaces**
+> ListMileagePlacesResponse listMileagePlaces()
+
+List saved mileage places (home first).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = TaxApi();
+
+try {
+    final result = api_instance.listMileagePlaces();
+    print(result);
+} catch (e) {
+    print('Exception when calling TaxApi->listMileagePlaces: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListMileagePlacesResponse**
 
 ### Authorization
 
@@ -493,53 +695,10 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
-# **updateBookTaxProfile**
-> GetBookTaxProfileResponse updateBookTaxProfile()
-
-Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.
-
-### Example
-```dart
-import 'package:crossly/api.dart';
-// TODO Configure HTTP Bearer authorization: PersonalAccessToken
-// Case 1. Use String Token
-//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
-// Case 2. Use Function which generate token.
-// String yourTokenGeneratorFunction() { ... }
-//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
-
-final api_instance = TaxApi();
-
-try {
-    final result = api_instance.updateBookTaxProfile();
-    print(result);
-} catch (e) {
-    print('Exception when calling TaxApi->updateBookTaxProfile: $e\n');
-}
-```
-
-### Parameters
-This endpoint does not need any parameter.
-
-### Return type
-
-**GetBookTaxProfileResponse**
-
-### Authorization
-
-[PersonalAccessToken](../README.md#PersonalAccessToken)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
 # **updateMileage**
-> CreateMileageResponse updateMileage(id)
+> UpdateMileageResponse updateMileage(id, updateMileageRequest)
 
-Update a mileage entry.
+Update a mileage entry. Toggling roundTrip without miles keeps the one-way leg and recomputes the total.
 
 ### Example
 ```dart
@@ -553,9 +712,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = TaxApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final updateMileageRequest = UpdateMileageRequest(); // UpdateMileageRequest | 
 
 try {
-    final result = api_instance.updateMileage(id);
+    final result = api_instance.updateMileage(id, updateMileageRequest);
     print(result);
 } catch (e) {
     print('Exception when calling TaxApi->updateMileage: $e\n');
@@ -567,10 +727,11 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateMileageRequest** | **UpdateMileageRequest**|  | 
 
 ### Return type
 
-**CreateMileageResponse**
+**UpdateMileageResponse**
 
 ### Authorization
 
@@ -578,7 +739,56 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateMileagePlace**
+> ListMileagePlacesItem updateMileagePlace(id, updateMileagePlaceRequest)
+
+Update a saved mileage place.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = TaxApi();
+final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final updateMileagePlaceRequest = UpdateMileagePlaceRequest(); // UpdateMileagePlaceRequest | 
+
+try {
+    final result = api_instance.updateMileagePlace(id, updateMileagePlaceRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling TaxApi->updateMileagePlace: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **updateMileagePlaceRequest** | **UpdateMileagePlaceRequest**|  | 
+
+### Return type
+
+**ListMileagePlacesItem**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

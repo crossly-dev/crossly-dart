@@ -129,13 +129,13 @@ class WorldStaffPostingResponseDataRecurrenceFreqEnum {
 
   String toJson() => value;
 
-  static const none = WorldStaffPostingResponseDataRecurrenceFreqEnum._(r'none');
   static const weekly = WorldStaffPostingResponseDataRecurrenceFreqEnum._(r'weekly');
+  static const none = WorldStaffPostingResponseDataRecurrenceFreqEnum._(r'none');
 
   /// List of all possible values in this [enum][WorldStaffPostingResponseDataRecurrenceFreqEnum].
   static const values = <WorldStaffPostingResponseDataRecurrenceFreqEnum>[
-    none,
     weekly,
+    none,
   ];
 
   static WorldStaffPostingResponseDataRecurrenceFreqEnum fromJson(dynamic value) =>
@@ -167,8 +167,8 @@ class WorldStaffPostingResponseDataRecurrenceFreqEnumTypeTransformer {
   WorldStaffPostingResponseDataRecurrenceFreqEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'none': return WorldStaffPostingResponseDataRecurrenceFreqEnum.none;
         case r'weekly': return WorldStaffPostingResponseDataRecurrenceFreqEnum.weekly;
+        case r'none': return WorldStaffPostingResponseDataRecurrenceFreqEnum.none;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

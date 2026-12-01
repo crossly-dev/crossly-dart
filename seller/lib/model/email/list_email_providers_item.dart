@@ -25,6 +25,9 @@ class ListEmailProvidersItem {
     this.lastTestedAt,
     this.lastTestOk,
     this.lastTestError,
+    this.storefrontId,
+    this.lastUsedAt,
+    this.uses = const [],
     @required this.createdAt,
   });
 
@@ -50,7 +53,15 @@ class ListEmailProvidersItem {
 
   bool lastTestOk;
 
+  /// A sanitized line (spec SE4), never the provider's own text.
   String lastTestError;
+
+  String storefrontId;
+
+  DateTime lastUsedAt;
+
+  /// What it sends (migration 1483; store-send.ts EMAIL_SENDER_USES): lookbooks, and on request invoices, receipts.
+  List<String> uses;
 
   DateTime createdAt;
 
@@ -68,6 +79,9 @@ class ListEmailProvidersItem {
      other.lastTestedAt == lastTestedAt &&
      other.lastTestOk == lastTestOk &&
      other.lastTestError == lastTestError &&
+     other.storefrontId == storefrontId &&
+     other.lastUsedAt == lastUsedAt &&
+     other.uses == uses &&
      other.createdAt == createdAt;
 
   @override
@@ -85,10 +99,13 @@ class ListEmailProvidersItem {
     (lastTestedAt == null ? 0 : lastTestedAt.hashCode) +
     (lastTestOk == null ? 0 : lastTestOk.hashCode) +
     (lastTestError == null ? 0 : lastTestError.hashCode) +
+    (storefrontId == null ? 0 : storefrontId.hashCode) +
+    (lastUsedAt == null ? 0 : lastUsedAt.hashCode) +
+    (uses == null ? 0 : uses.hashCode) +
     (createdAt == null ? 0 : createdAt.hashCode);
 
   @override
-  String toString() => 'ListEmailProvidersItem[id=$id, provider=$provider, providerLabel=$providerLabel, label=$label, fromEmail=$fromEmail, fromName=$fromName, replyTo=$replyTo, configPreview=$configPreview, isDefault=$isDefault, lastTestedAt=$lastTestedAt, lastTestOk=$lastTestOk, lastTestError=$lastTestError, createdAt=$createdAt]';
+  String toString() => 'ListEmailProvidersItem[id=$id, provider=$provider, providerLabel=$providerLabel, label=$label, fromEmail=$fromEmail, fromName=$fromName, replyTo=$replyTo, configPreview=$configPreview, isDefault=$isDefault, lastTestedAt=$lastTestedAt, lastTestOk=$lastTestOk, lastTestError=$lastTestError, storefrontId=$storefrontId, lastUsedAt=$lastUsedAt, uses=$uses, createdAt=$createdAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -114,6 +131,13 @@ class ListEmailProvidersItem {
     if (lastTestError != null) {
       json[r'lastTestError'] = lastTestError;
     }
+    if (storefrontId != null) {
+      json[r'storefrontId'] = storefrontId;
+    }
+    if (lastUsedAt != null) {
+      json[r'lastUsedAt'] = lastUsedAt.toUtc().toIso8601String();
+    }
+      json[r'uses'] = uses;
       json[r'createdAt'] = createdAt.toUtc().toIso8601String();
     return json;
   }
@@ -137,6 +161,11 @@ class ListEmailProvidersItem {
         lastTestedAt: mapDateTime(json, r'lastTestedAt', ''),
         lastTestOk: mapValueOfType<bool>(json, r'lastTestOk'),
         lastTestError: mapValueOfType<String>(json, r'lastTestError'),
+        storefrontId: mapValueOfType<String>(json, r'storefrontId'),
+        lastUsedAt: mapDateTime(json, r'lastUsedAt', ''),
+        uses: json[r'uses'] is List
+          ? (json[r'uses'] as List).cast<String>()
+          : null,
         createdAt: mapDateTime(json, r'createdAt', ''),
       );
     }

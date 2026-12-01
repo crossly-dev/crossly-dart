@@ -79,7 +79,7 @@ class GetCreatorCollectionResponseDataLaunch {
 
   GetCreatorCollectionResponseDataLaunchPhaseEnum phase;
 
-  NameObject creator;
+  NameObject2 creator;
 
   /// Card checkout (Crossmint) is set up and the collection is verified there.
   bool card;
@@ -245,7 +245,7 @@ class GetCreatorCollectionResponseDataLaunch {
           ? null
           : num.parse(json[r'platformBps'].toString()),
         phase: GetCreatorCollectionResponseDataLaunchPhaseEnum.fromJson(json[r'phase']),
-        creator: NameObject.fromJson(json[r'creator']),
+        creator: NameObject2.fromJson(json[r'creator']),
         card: mapValueOfType<bool>(json, r'card'),
         allowlist: mapValueOfType<bool>(json, r'allowlist'),
         revealed: mapValueOfType<bool>(json, r'revealed'),
@@ -457,17 +457,17 @@ class GetCreatorCollectionResponseDataLaunchPhaseEnum {
 
   String toJson() => value;
 
+  static const upcoming = GetCreatorCollectionResponseDataLaunchPhaseEnum._(r'upcoming');
   static const public = GetCreatorCollectionResponseDataLaunchPhaseEnum._(r'public');
   static const ended = GetCreatorCollectionResponseDataLaunchPhaseEnum._(r'ended');
-  static const upcoming = GetCreatorCollectionResponseDataLaunchPhaseEnum._(r'upcoming');
   static const holder = GetCreatorCollectionResponseDataLaunchPhaseEnum._(r'holder');
   static const soldOut = GetCreatorCollectionResponseDataLaunchPhaseEnum._(r'sold_out');
 
   /// List of all possible values in this [enum][GetCreatorCollectionResponseDataLaunchPhaseEnum].
   static const values = <GetCreatorCollectionResponseDataLaunchPhaseEnum>[
+    upcoming,
     public,
     ended,
-    upcoming,
     holder,
     soldOut,
   ];
@@ -501,9 +501,9 @@ class GetCreatorCollectionResponseDataLaunchPhaseEnumTypeTransformer {
   GetCreatorCollectionResponseDataLaunchPhaseEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'upcoming': return GetCreatorCollectionResponseDataLaunchPhaseEnum.upcoming;
         case r'public': return GetCreatorCollectionResponseDataLaunchPhaseEnum.public;
         case r'ended': return GetCreatorCollectionResponseDataLaunchPhaseEnum.ended;
-        case r'upcoming': return GetCreatorCollectionResponseDataLaunchPhaseEnum.upcoming;
         case r'holder': return GetCreatorCollectionResponseDataLaunchPhaseEnum.holder;
         case r'sold_out': return GetCreatorCollectionResponseDataLaunchPhaseEnum.soldOut;
         default:

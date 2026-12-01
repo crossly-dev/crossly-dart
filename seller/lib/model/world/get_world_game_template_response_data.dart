@@ -19,7 +19,7 @@ class GetWorldGameTemplateResponseData {
 
   String kind;
 
-  List<GetWorldGameTemplateResponseDataFiles> files;
+  List<PathBase64> files;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldGameTemplateResponseData &&
@@ -50,7 +50,7 @@ class GetWorldGameTemplateResponseData {
       final json = value.cast<String, dynamic>();
       return GetWorldGameTemplateResponseData(
         kind: mapValueOfType<String>(json, r'kind'),
-        files: GetWorldGameTemplateResponseDataFiles.listFromJson(json[r'files']),
+        files: PathBase64.listFromJson(json[r'files']),
       );
     }
     return null;

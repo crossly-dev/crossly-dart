@@ -16,7 +16,9 @@ class CreateBuyerRentalExtensionResponseData {
     @required this.extensionId,
     @required this.status,
     @required this.cents,
+    @required this.freeDays,
     this.clientSecret,
+    this.note,
   });
 
   String extensionId;
@@ -25,14 +27,20 @@ class CreateBuyerRentalExtensionResponseData {
 
   num cents;
 
+  num freeDays;
+
   Object clientSecret;
+
+  String note;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateBuyerRentalExtensionResponseData &&
      other.extensionId == extensionId &&
      other.status == status &&
      other.cents == cents &&
-     other.clientSecret == clientSecret;
+     other.freeDays == freeDays &&
+     other.clientSecret == clientSecret &&
+     other.note == note;
 
   @override
   int get hashCode =>
@@ -40,18 +48,24 @@ class CreateBuyerRentalExtensionResponseData {
     (extensionId == null ? 0 : extensionId.hashCode) +
     (status == null ? 0 : status.hashCode) +
     (cents == null ? 0 : cents.hashCode) +
-    (clientSecret == null ? 0 : clientSecret.hashCode);
+    (freeDays == null ? 0 : freeDays.hashCode) +
+    (clientSecret == null ? 0 : clientSecret.hashCode) +
+    (note == null ? 0 : note.hashCode);
 
   @override
-  String toString() => 'CreateBuyerRentalExtensionResponseData[extensionId=$extensionId, status=$status, cents=$cents, clientSecret=$clientSecret]';
+  String toString() => 'CreateBuyerRentalExtensionResponseData[extensionId=$extensionId, status=$status, cents=$cents, freeDays=$freeDays, clientSecret=$clientSecret, note=$note]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'extensionId'] = extensionId;
       json[r'status'] = status;
       json[r'cents'] = cents;
+      json[r'freeDays'] = freeDays;
     if (clientSecret != null) {
       json[r'clientSecret'] = clientSecret;
+    }
+    if (note != null) {
+      json[r'note'] = note;
     }
     return json;
   }
@@ -68,7 +82,11 @@ class CreateBuyerRentalExtensionResponseData {
         cents: json[r'cents'] == null
           ? null
           : num.parse(json[r'cents'].toString()),
+        freeDays: json[r'freeDays'] == null
+          ? null
+          : num.parse(json[r'freeDays'].toString()),
         clientSecret: mapValueOfType<Object>(json, r'clientSecret'),
+        note: mapValueOfType<String>(json, r'note'),
       );
     }
     return null;

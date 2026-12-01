@@ -46,7 +46,7 @@ class GetWorldExperienceAnalyticResponseData {
     this.regions = const [],
   });
 
-  FromTo2 range;
+  CreateListingTagRenameRequest range;
 
   GetWorldExperienceAnalyticResponseDataOneOfLive live;
 
@@ -64,7 +64,7 @@ class GetWorldExperienceAnalyticResponseData {
 
   List<GetWorldExperienceAnalyticResponseDataOneOfAlerts> alerts;
 
-  FromTo2 rawRange;
+  CreateListingTagRenameRequest rawRange;
 
   List<GetWorldExperienceAnalyticResponseDataOneOf1SessionLength> sessionLength;
 
@@ -283,7 +283,7 @@ class GetWorldExperienceAnalyticResponseData {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return GetWorldExperienceAnalyticResponseData(
-        range: FromTo2.fromJson(json[r'range']),
+        range: CreateListingTagRenameRequest.fromJson(json[r'range']),
         live: GetWorldExperienceAnalyticResponseDataOneOfLive.fromJson(json[r'live']),
         totals: mapValueOfType<Object>(json, r'totals'),
         retention: GetWorldExperienceAnalyticResponseDataOneOfRetention.fromJson(json[r'retention']),
@@ -294,7 +294,7 @@ class GetWorldExperienceAnalyticResponseData {
           ? null
           : num.parse(json[r'sampledOutEvents'].toString()),
         alerts: GetWorldExperienceAnalyticResponseDataOneOfAlerts.listFromJson(json[r'alerts']),
-        rawRange: FromTo2.fromJson(json[r'rawRange']),
+        rawRange: CreateListingTagRenameRequest.fromJson(json[r'rawRange']),
         sessionLength: GetWorldExperienceAnalyticResponseDataOneOf1SessionLength.listFromJson(json[r'sessionLength']),
         byPlatform: GetWorldExperienceAnalyticResponseDataOneOf1ByPlatformItem.listFromJson(json[r'byPlatform']),
         bySource: GetWorldExperienceAnalyticResponseDataOneOf1BySourceItem.listFromJson(json[r'bySource']),

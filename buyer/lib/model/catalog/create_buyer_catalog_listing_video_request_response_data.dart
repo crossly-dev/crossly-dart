@@ -18,9 +18,9 @@ class CreateBuyerCatalogListingVideoRequestResponseData {
     @required this.status,
     this.videoUrl,
     @required this.platformListingId,
-    @required this.buyerUserId,
-    @required this.sellerUserId,
     this.note,
+    @required this.sellerUserId,
+    @required this.buyerUserId,
     this.answeredAt,
     this.sellerNote,
   });
@@ -35,11 +35,11 @@ class CreateBuyerCatalogListingVideoRequestResponseData {
 
   String platformListingId;
 
-  String buyerUserId;
+  String note;
 
   String sellerUserId;
 
-  String note;
+  String buyerUserId;
 
   DateTime answeredAt;
 
@@ -52,9 +52,9 @@ class CreateBuyerCatalogListingVideoRequestResponseData {
      other.status == status &&
      other.videoUrl == videoUrl &&
      other.platformListingId == platformListingId &&
-     other.buyerUserId == buyerUserId &&
-     other.sellerUserId == sellerUserId &&
      other.note == note &&
+     other.sellerUserId == sellerUserId &&
+     other.buyerUserId == buyerUserId &&
      other.answeredAt == answeredAt &&
      other.sellerNote == sellerNote;
 
@@ -66,14 +66,14 @@ class CreateBuyerCatalogListingVideoRequestResponseData {
     (status == null ? 0 : status.hashCode) +
     (videoUrl == null ? 0 : videoUrl.hashCode) +
     (platformListingId == null ? 0 : platformListingId.hashCode) +
-    (buyerUserId == null ? 0 : buyerUserId.hashCode) +
-    (sellerUserId == null ? 0 : sellerUserId.hashCode) +
     (note == null ? 0 : note.hashCode) +
+    (sellerUserId == null ? 0 : sellerUserId.hashCode) +
+    (buyerUserId == null ? 0 : buyerUserId.hashCode) +
     (answeredAt == null ? 0 : answeredAt.hashCode) +
     (sellerNote == null ? 0 : sellerNote.hashCode);
 
   @override
-  String toString() => 'CreateBuyerCatalogListingVideoRequestResponseData[id=$id, createdAt=$createdAt, status=$status, videoUrl=$videoUrl, platformListingId=$platformListingId, buyerUserId=$buyerUserId, sellerUserId=$sellerUserId, note=$note, answeredAt=$answeredAt, sellerNote=$sellerNote]';
+  String toString() => 'CreateBuyerCatalogListingVideoRequestResponseData[id=$id, createdAt=$createdAt, status=$status, videoUrl=$videoUrl, platformListingId=$platformListingId, note=$note, sellerUserId=$sellerUserId, buyerUserId=$buyerUserId, answeredAt=$answeredAt, sellerNote=$sellerNote]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -84,11 +84,11 @@ class CreateBuyerCatalogListingVideoRequestResponseData {
       json[r'videoUrl'] = videoUrl;
     }
       json[r'platformListingId'] = platformListingId;
-      json[r'buyerUserId'] = buyerUserId;
-      json[r'sellerUserId'] = sellerUserId;
     if (note != null) {
       json[r'note'] = note;
     }
+      json[r'sellerUserId'] = sellerUserId;
+      json[r'buyerUserId'] = buyerUserId;
     if (answeredAt != null) {
       json[r'answeredAt'] = answeredAt.toUtc().toIso8601String();
     }
@@ -110,9 +110,9 @@ class CreateBuyerCatalogListingVideoRequestResponseData {
         status: mapValueOfType<String>(json, r'status'),
         videoUrl: mapValueOfType<String>(json, r'videoUrl'),
         platformListingId: mapValueOfType<String>(json, r'platformListingId'),
-        buyerUserId: mapValueOfType<String>(json, r'buyerUserId'),
-        sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
         note: mapValueOfType<String>(json, r'note'),
+        sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
+        buyerUserId: mapValueOfType<String>(json, r'buyerUserId'),
         answeredAt: mapDateTime(json, r'answeredAt', ''),
         sellerNote: mapValueOfType<String>(json, r'sellerNote'),
       );

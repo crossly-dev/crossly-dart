@@ -182,16 +182,16 @@ class GetMarketMetalSpotHistoryResponseDataRangeEnum {
 
   String toJson() => value;
 
-  static const n1d = GetMarketMetalSpotHistoryResponseDataRangeEnum._(r'1d');
   static const n7d = GetMarketMetalSpotHistoryResponseDataRangeEnum._(r'7d');
   static const n30d = GetMarketMetalSpotHistoryResponseDataRangeEnum._(r'30d');
+  static const n1d = GetMarketMetalSpotHistoryResponseDataRangeEnum._(r'1d');
   static const n1y = GetMarketMetalSpotHistoryResponseDataRangeEnum._(r'1y');
 
   /// List of all possible values in this [enum][GetMarketMetalSpotHistoryResponseDataRangeEnum].
   static const values = <GetMarketMetalSpotHistoryResponseDataRangeEnum>[
-    n1d,
     n7d,
     n30d,
+    n1d,
     n1y,
   ];
 
@@ -224,9 +224,9 @@ class GetMarketMetalSpotHistoryResponseDataRangeEnumTypeTransformer {
   GetMarketMetalSpotHistoryResponseDataRangeEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'1d': return GetMarketMetalSpotHistoryResponseDataRangeEnum.n1d;
         case r'7d': return GetMarketMetalSpotHistoryResponseDataRangeEnum.n7d;
         case r'30d': return GetMarketMetalSpotHistoryResponseDataRangeEnum.n30d;
+        case r'1d': return GetMarketMetalSpotHistoryResponseDataRangeEnum.n1d;
         case r'1y': return GetMarketMetalSpotHistoryResponseDataRangeEnum.n1y;
         default:
           if (allowNull == false) {

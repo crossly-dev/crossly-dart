@@ -19,7 +19,7 @@ class GetPolicyResponseShipping {
 
   String defaultPresetId;
 
-  List<ListPolicyPresetsItem> presets;
+  List<GetPolicyResponseShippingPresets> presets;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetPolicyResponseShipping &&
@@ -52,7 +52,7 @@ class GetPolicyResponseShipping {
       final json = value.cast<String, dynamic>();
       return GetPolicyResponseShipping(
         defaultPresetId: mapValueOfType<String>(json, r'defaultPresetId'),
-        presets: ListPolicyPresetsItem.listFromJson(json[r'presets']),
+        presets: GetPolicyResponseShippingPresets.listFromJson(json[r'presets']),
       );
     }
     return null;

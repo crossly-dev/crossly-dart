@@ -23,7 +23,9 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<Response> createTcgChallengeWithHttpInfo(String game,) async {
+  ///
+  /// * [DeckIdRequest] deckIdRequest:
+  Future<Response> createTcgChallengeWithHttpInfo(String game, { DeckIdRequest deckIdRequest, }) async {
     // Verify required params are set.
     if (game == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: game');
@@ -34,14 +36,14 @@ class TCGApi {
       .replaceAll('{game}', game);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = deckIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -61,8 +63,10 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<TcgResponse> createTcgChallenge(String game,) async {
-    final response = await createTcgChallengeWithHttpInfo(game,);
+  ///
+  /// * [DeckIdRequest] deckIdRequest:
+  Future<TcgResponse> createTcgChallenge(String game, { DeckIdRequest deckIdRequest, }) async {
+    final response = await createTcgChallengeWithHttpInfo(game,  deckIdRequest: deckIdRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -83,7 +87,9 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<Response> createTcgDeckWithHttpInfo(String game,) async {
+  ///
+  /// * [CreateTcgDeckRequest] createTcgDeckRequest:
+  Future<Response> createTcgDeckWithHttpInfo(String game, { CreateTcgDeckRequest createTcgDeckRequest, }) async {
     // Verify required params are set.
     if (game == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: game');
@@ -94,14 +100,14 @@ class TCGApi {
       .replaceAll('{game}', game);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createTcgDeckRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -121,8 +127,10 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<CreateTcgDeckResponse> createTcgDeck(String game,) async {
-    final response = await createTcgDeckWithHttpInfo(game,);
+  ///
+  /// * [CreateTcgDeckRequest] createTcgDeckRequest:
+  Future<CreateTcgDeckResponse> createTcgDeck(String game, { CreateTcgDeckRequest createTcgDeckRequest, }) async {
+    final response = await createTcgDeckWithHttpInfo(game,  createTcgDeckRequest: createTcgDeckRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -143,7 +151,9 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createTcgMatchActWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateTcgMatchActRequest] createTcgMatchActRequest:
+  Future<Response> createTcgMatchActWithHttpInfo(String id, { CreateTcgMatchActRequest createTcgMatchActRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -154,14 +164,14 @@ class TCGApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createTcgMatchActRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -181,8 +191,10 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<TcgResponse> createTcgMatchAct(String id,) async {
-    final response = await createTcgMatchActWithHttpInfo(id,);
+  ///
+  /// * [CreateTcgMatchActRequest] createTcgMatchActRequest:
+  Future<TcgResponse> createTcgMatchAct(String id, { CreateTcgMatchActRequest createTcgMatchActRequest, }) async {
+    final response = await createTcgMatchActWithHttpInfo(id,  createTcgMatchActRequest: createTcgMatchActRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -203,7 +215,9 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createTcgMatchJoinWithHttpInfo(String id,) async {
+  ///
+  /// * [DeckIdRequest] deckIdRequest:
+  Future<Response> createTcgMatchJoinWithHttpInfo(String id, { DeckIdRequest deckIdRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -214,14 +228,14 @@ class TCGApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = deckIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -241,8 +255,10 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<TcgResponse> createTcgMatchJoin(String id,) async {
-    final response = await createTcgMatchJoinWithHttpInfo(id,);
+  ///
+  /// * [DeckIdRequest] deckIdRequest:
+  Future<TcgResponse> createTcgMatchJoin(String id, { DeckIdRequest deckIdRequest, }) async {
+    final response = await createTcgMatchJoinWithHttpInfo(id,  deckIdRequest: deckIdRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -323,7 +339,9 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<Response> createTcgPracticeWithHttpInfo(String game,) async {
+  ///
+  /// * [DeckIdRequest] deckIdRequest:
+  Future<Response> createTcgPracticeWithHttpInfo(String game, { DeckIdRequest deckIdRequest, }) async {
     // Verify required params are set.
     if (game == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: game');
@@ -334,14 +352,14 @@ class TCGApi {
       .replaceAll('{game}', game);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = deckIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -361,8 +379,10 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<TcgResponse> createTcgPractice(String game,) async {
-    final response = await createTcgPracticeWithHttpInfo(game,);
+  ///
+  /// * [DeckIdRequest] deckIdRequest:
+  Future<TcgResponse> createTcgPractice(String game, { DeckIdRequest deckIdRequest, }) async {
+    final response = await createTcgPracticeWithHttpInfo(game,  deckIdRequest: deckIdRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -383,7 +403,9 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<Response> createTcgQueueWithHttpInfo(String game,) async {
+  ///
+  /// * [DeckIdRequest] deckIdRequest:
+  Future<Response> createTcgQueueWithHttpInfo(String game, { DeckIdRequest deckIdRequest, }) async {
     // Verify required params are set.
     if (game == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: game');
@@ -394,14 +416,14 @@ class TCGApi {
       .replaceAll('{game}', game);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = deckIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -421,8 +443,10 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<CreateTcgQueueResponse> createTcgQueue(String game,) async {
-    final response = await createTcgQueueWithHttpInfo(game,);
+  ///
+  /// * [DeckIdRequest] deckIdRequest:
+  Future<CreateTcgQueueResponse> createTcgQueue(String game, { DeckIdRequest deckIdRequest, }) async {
+    final response = await createTcgQueueWithHttpInfo(game,  deckIdRequest: deckIdRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -443,7 +467,9 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<Response> createTcgStarterWithHttpInfo(String game,) async {
+  ///
+  /// * [CreateTcgStarterRequest] createTcgStarterRequest:
+  Future<Response> createTcgStarterWithHttpInfo(String game, { CreateTcgStarterRequest createTcgStarterRequest, }) async {
     // Verify required params are set.
     if (game == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: game');
@@ -454,14 +480,14 @@ class TCGApi {
       .replaceAll('{game}', game);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createTcgStarterRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -481,8 +507,10 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<CreateTcgStarterResponse> createTcgStarter(String game,) async {
-    final response = await createTcgStarterWithHttpInfo(game,);
+  ///
+  /// * [CreateTcgStarterRequest] createTcgStarterRequest:
+  Future<CreateTcgStarterResponse> createTcgStarter(String game, { CreateTcgStarterRequest createTcgStarterRequest, }) async {
+    final response = await createTcgStarterWithHttpInfo(game,  createTcgStarterRequest: createTcgStarterRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -503,7 +531,9 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<Response> createTcgTableWithHttpInfo(String game,) async {
+  ///
+  /// * [CreateTcgTableRequest] createTcgTableRequest:
+  Future<Response> createTcgTableWithHttpInfo(String game, { CreateTcgTableRequest createTcgTableRequest, }) async {
     // Verify required params are set.
     if (game == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: game');
@@ -514,14 +544,14 @@ class TCGApi {
       .replaceAll('{game}', game);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createTcgTableRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -541,8 +571,10 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<TcgResponse> createTcgTable(String game,) async {
-    final response = await createTcgTableWithHttpInfo(game,);
+  ///
+  /// * [CreateTcgTableRequest] createTcgTableRequest:
+  Future<TcgResponse> createTcgTable(String game, { CreateTcgTableRequest createTcgTableRequest, }) async {
+    final response = await createTcgTableWithHttpInfo(game,  createTcgTableRequest: createTcgTableRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -563,7 +595,9 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<Response> createTcgTournamentWithHttpInfo(String game,) async {
+  ///
+  /// * [CreateTcgTournamentRequest] createTcgTournamentRequest:
+  Future<Response> createTcgTournamentWithHttpInfo(String game, { CreateTcgTournamentRequest createTcgTournamentRequest, }) async {
     // Verify required params are set.
     if (game == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: game');
@@ -574,14 +608,14 @@ class TCGApi {
       .replaceAll('{game}', game);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createTcgTournamentRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -601,8 +635,10 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<CreateTcgTournamentResponse> createTcgTournament(String game,) async {
-    final response = await createTcgTournamentWithHttpInfo(game,);
+  ///
+  /// * [CreateTcgTournamentRequest] createTcgTournamentRequest:
+  Future<CreateTcgTournamentResponse> createTcgTournament(String game, { CreateTcgTournamentRequest createTcgTournamentRequest, }) async {
+    final response = await createTcgTournamentWithHttpInfo(game,  createTcgTournamentRequest: createTcgTournamentRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -683,7 +719,9 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createTcgTournamentRegisterWithHttpInfo(String id,) async {
+  ///
+  /// * [DeckIdRequest] deckIdRequest:
+  Future<Response> createTcgTournamentRegisterWithHttpInfo(String id, { DeckIdRequest deckIdRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -694,14 +732,14 @@ class TCGApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = deckIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -721,8 +759,10 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<TcgTournamentResponse> createTcgTournamentRegister(String id,) async {
-    final response = await createTcgTournamentRegisterWithHttpInfo(id,);
+  ///
+  /// * [DeckIdRequest] deckIdRequest:
+  Future<TcgTournamentResponse> createTcgTournamentRegister(String id, { DeckIdRequest deckIdRequest, }) async {
+    final response = await createTcgTournamentRegisterWithHttpInfo(id,  deckIdRequest: deckIdRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

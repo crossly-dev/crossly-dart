@@ -28,7 +28,7 @@ class GetTaxScheduleCResponsePartIII {
 
   num line41EndingInventory;
 
-  /// What the books deduct: Σ cost of goods of the sales.
+  /// What the books deduct, = line 4: accrual Σ cost of the units sold + write-offs; cash the inventory bought.
   num line42CostOfGoodsSold;
 
   /// Lines 35 + 36 − 41 when both snapshots exist, for comparison.

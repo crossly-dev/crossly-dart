@@ -9,6 +9,7 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**createDeveloperApp**](DeveloperAppsApi.md#createdeveloperapp) | **POST** /v1/developer/apps | Register an OAuth app for one of your stores (storefrontId; default: the store in X-Storefront-Id, else your default store). The store is paid what the app earns. clientSecret is returned ONCE.
 [**createDeveloperAppCertificationSubmit**](DeveloperAppsApi.md#createdeveloperappcertificationsubmit) | **POST** /v1/developer/apps/{appId}/certification/submit | Send the application to Crossly review. Needs a passing conformance run on this client version and report-menu evidence.
 [**createDeveloperAppCertificationWithdraw**](DeveloperAppsApi.md#createdeveloperappcertificationwithdraw) | **POST** /v1/developer/apps/{appId}/certification/withdraw | Take the application out of review to edit it.
 [**createDeveloperAppClientVersion**](DeveloperAppsApi.md#createdeveloperappclientversion) | **POST** /v1/developer/apps/{appId}/client-versions | Register a new release of your certified client and start its conformance run. A pass on the same major version carries the certification automatically; a new major version goes to Crossly review; a failure keeps your previous certified version.
@@ -18,6 +19,7 @@ Method | HTTP request | Description
 [**createDeveloperAppVerificationCheckDomain**](DeveloperAppsApi.md#createdeveloperappverificationcheckdomain) | **POST** /v1/developer/apps/{appId}/verification/check-domain | Look up the DNS TXT record crossly-app-verification=<token> on your domain (or _crossly.<domain>) now.
 [**createDeveloperAppVerificationSubmit**](DeveloperAppsApi.md#createdeveloperappverificationsubmit) | **POST** /v1/developer/apps/{appId}/verification/submit | Send the verification to Crossly review (each scope is decided separately).
 [**createDeveloperAppVerificationWithdraw**](DeveloperAppsApi.md#createdeveloperappverificationwithdraw) | **POST** /v1/developer/apps/{appId}/verification/withdraw | Take the verification out of review to edit it.
+[**getDeveloperApp**](DeveloperAppsApi.md#getdeveloperapp) | **GET** /v1/developer/apps/{appId} | One of your OAuth apps, with the store that owns it.
 [**getDeveloperAppCertification**](DeveloperAppsApi.md#getdeveloperappcertification) | **GET** /v1/developer/apps/{appId}/certification | The Crossly Carnival client certification application (null until you create it): status, client, evidence, the passing run and what still blocks submission.
 [**getDeveloperAppClientVersion**](DeveloperAppsApi.md#getdeveloperappclientversion) | **GET** /v1/developer/apps/{appId}/client-versions/{versionId} | One client release and its re-certification.
 [**getDeveloperAppConformanceRun**](DeveloperAppsApi.md#getdeveloperappconformancerun) | **GET** /v1/developer/apps/{appId}/conformance-runs/{runId} | A run's step, instruction and every check with its verdict.
@@ -27,11 +29,61 @@ Method | HTTP request | Description
 [**getDeveloperAppVerification**](DeveloperAppsApi.md#getdeveloperappverification) | **GET** /v1/developer/apps/{appId}/verification | The app verification for worlds:publish / worlds:monetize (null until created): domain proof, policies, justifications and per-scope decisions.
 [**listDeveloperAppClientVersions**](DeveloperAppsApi.md#listdeveloperappclientversions) | **GET** /v1/developer/apps/{appId}/client-versions | Releases of your certified client, newest first: the re-certification status (awaiting_run, running, carried, ops_review, approved, rejected, failed, superseded), the rule that decided it and its checks.
 [**listDeveloperAppConformanceRuns**](DeveloperAppsApi.md#listdeveloperappconformanceruns) | **GET** /v1/developer/apps/{appId}/conformance-runs | Your app's conformance runs, newest first.
+[**listDeveloperApps**](DeveloperAppsApi.md#listdeveloperapps) | **GET** /v1/developer/apps | Your stores' OAuth apps (and any of yours still waiting for a store): filter by storefrontId, status or q; page with page + pageSize. meta.stores lists the stores you may register apps for.
+[**updateDeveloperApp**](DeveloperAppsApi.md#updatedeveloperapp) | **PATCH** /v1/developer/apps/{appId} | Edit an app's name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.
 [**updateDeveloperAppCertification**](DeveloperAppsApi.md#updatedeveloperappcertification) | **PUT** /v1/developer/apps/{appId}/certification | Create or edit the application: client name, platform, version, build and source URLs, description and evidence (report menu, chat, Policy UI). Changing the client clears the passing run.
 [**updateDeveloperAppListing**](DeveloperAppsApi.md#updatedeveloperapplisting) | **PUT** /v1/developer/apps/{appId}/listing | Turn \"Listed publicly\" on or off. On: an app Crossly approved whose name, scopes and audience are unchanged is listed at once; anything else goes to review (pending_review). Off: unlisted immediately.
 [**updateDeveloperAppProfile**](DeveloperAppsApi.md#updatedeveloperappprofile) | **PATCH** /v1/developer/apps/{appId}/profile | Edit your app's directory profile: name, slug, tagline, description, longDescription (markdown), category, audience (auto|seller|buyer|both), logoUrl, bannerUrl (4:1, 1600×400), screenshots (≤6), demoVideoUrl, homepageUrl, installUrl, support/privacy/terms links, docsLinks [{label,url}] and pricingNote. Absent keys are kept, null clears. Images not on Crossly's CDN are copied onto it. Renaming a listed app or changing its audience sends it back to review.
+[**updateDeveloperAppStore**](DeveloperAppsApi.md#updatedeveloperappstore) | **PUT** /v1/developer/apps/{appId}/store | Choose (or change) the store that owns an app: a store of the same business. Its unpaid earnings move with it; client id, secret, installs and webhooks don't change.
 [**updateDeveloperAppVerification**](DeveloperAppsApi.md#updatedeveloperappverification) | **PUT** /v1/developer/apps/{appId}/verification | Create or edit the verification: domain, requested scopes with a justification each, privacy policy, terms, support email, demo.
 
+
+# **createDeveloperApp**
+> CreateDeveloperAppResponse createDeveloperApp(createDeveloperAppRequest)
+
+Register an OAuth app for one of your stores (storefrontId; default: the store in X-Storefront-Id, else your default store). The store is paid what the app earns. clientSecret is returned ONCE.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = DeveloperAppsApi();
+final createDeveloperAppRequest = CreateDeveloperAppRequest(); // CreateDeveloperAppRequest | 
+
+try {
+    final result = api_instance.createDeveloperApp(createDeveloperAppRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling DeveloperAppsApi->createDeveloperApp: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createDeveloperAppRequest** | **CreateDeveloperAppRequest**|  | 
+
+### Return type
+
+**CreateDeveloperAppResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createDeveloperAppCertificationSubmit**
 > DeveloperAppCertificationResponse createDeveloperAppCertificationSubmit(appId)
@@ -448,6 +500,53 @@ Name | Type | Description  | Notes
 ### Return type
 
 **DeveloperAppVerificationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getDeveloperApp**
+> GetDeveloperAppResponse getDeveloperApp(appId)
+
+One of your OAuth apps, with the store that owns it.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = DeveloperAppsApi();
+final appId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+
+try {
+    final result = api_instance.getDeveloperApp(appId);
+    print(result);
+} catch (e) {
+    print('Exception when calling DeveloperAppsApi->getDeveloperApp: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **appId** | **String**|  | 
+
+### Return type
+
+**GetDeveloperAppResponse**
 
 ### Authorization
 
@@ -887,6 +986,110 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **listDeveloperApps**
+> ListDeveloperAppsResponse listDeveloperApps(storefrontId, q, status, page, pageSize)
+
+Your stores' OAuth apps (and any of yours still waiting for a store): filter by storefrontId, status or q; page with page + pageSize. meta.stores lists the stores you may register apps for.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = DeveloperAppsApi();
+final storefrontId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final q = q_example; // String | 
+final status = status_example; // String | 
+final page = 56; // int | 
+final pageSize = 56; // int | 
+
+try {
+    final result = api_instance.listDeveloperApps(storefrontId, q, status, page, pageSize);
+    print(result);
+} catch (e) {
+    print('Exception when calling DeveloperAppsApi->listDeveloperApps: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **storefrontId** | **String**|  | [optional] 
+ **q** | **String**|  | [optional] 
+ **status** | **String**|  | [optional] 
+ **page** | **int**|  | [optional] 
+ **pageSize** | **int**|  | [optional] 
+
+### Return type
+
+**ListDeveloperAppsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateDeveloperApp**
+> UpdateDeveloperAppResponse updateDeveloperApp(appId, updateDeveloperAppRequest)
+
+Edit an app's name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = DeveloperAppsApi();
+final appId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final updateDeveloperAppRequest = UpdateDeveloperAppRequest(); // UpdateDeveloperAppRequest | 
+
+try {
+    final result = api_instance.updateDeveloperApp(appId, updateDeveloperAppRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling DeveloperAppsApi->updateDeveloperApp: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **appId** | **String**|  | 
+ **updateDeveloperAppRequest** | **UpdateDeveloperAppRequest**|  | 
+
+### Return type
+
+**UpdateDeveloperAppResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **updateDeveloperAppCertification**
 > DeveloperAppCertificationResponse updateDeveloperAppCertification(appId)
 
@@ -935,7 +1138,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateDeveloperAppListing**
-> UpdateDeveloperAppListingResponse updateDeveloperAppListing(appId)
+> UpdateDeveloperAppListingResponse updateDeveloperAppListing(appId, updateDeveloperAppListingRequest)
 
 Turn \"Listed publicly\" on or off. On: an app Crossly approved whose name, scopes and audience are unchanged is listed at once; anything else goes to review (pending_review). Off: unlisted immediately.
 
@@ -951,9 +1154,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = DeveloperAppsApi();
 final appId = appId_example; // String | 
+final updateDeveloperAppListingRequest = UpdateDeveloperAppListingRequest(); // UpdateDeveloperAppListingRequest | 
 
 try {
-    final result = api_instance.updateDeveloperAppListing(appId);
+    final result = api_instance.updateDeveloperAppListing(appId, updateDeveloperAppListingRequest);
     print(result);
 } catch (e) {
     print('Exception when calling DeveloperAppsApi->updateDeveloperAppListing: $e\n');
@@ -965,6 +1169,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **appId** | **String**|  | 
+ **updateDeveloperAppListingRequest** | **UpdateDeveloperAppListingRequest**|  | [optional] 
 
 ### Return type
 
@@ -976,7 +1181,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -1024,6 +1229,55 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateDeveloperAppStore**
+> UpdateDeveloperAppStoreResponse updateDeveloperAppStore(appId, updateDeveloperAppStoreRequest)
+
+Choose (or change) the store that owns an app: a store of the same business. Its unpaid earnings move with it; client id, secret, installs and webhooks don't change.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = DeveloperAppsApi();
+final appId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final updateDeveloperAppStoreRequest = UpdateDeveloperAppStoreRequest(); // UpdateDeveloperAppStoreRequest | 
+
+try {
+    final result = api_instance.updateDeveloperAppStore(appId, updateDeveloperAppStoreRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling DeveloperAppsApi->updateDeveloperAppStore: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **appId** | **String**|  | 
+ **updateDeveloperAppStoreRequest** | **UpdateDeveloperAppStoreRequest**|  | 
+
+### Return type
+
+**UpdateDeveloperAppStoreResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

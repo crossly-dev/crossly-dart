@@ -15,16 +15,16 @@ class CreateCosmCosmeticBuyCbxResponseDataOwnership {
   CreateCosmCosmeticBuyCbxResponseDataOwnership({
     @required this.id,
     @required this.acquiredAt,
-    @required this.cosmeticId,
     @required this.merchantId,
-    this.retiredAt,
     @required this.subjectId,
+    this.paymentRef,
+    @required this.cosmeticId,
+    this.retiredAt,
     @required this.acquiredVia,
     @required this.bound,
     this.paidCents,
     this.ledgerId,
     this.editionNumber,
-    this.paymentRef,
     this.retiredReason,
     this.requestRef,
   });
@@ -33,13 +33,15 @@ class CreateCosmCosmeticBuyCbxResponseDataOwnership {
 
   DateTime acquiredAt;
 
-  String cosmeticId;
-
   String merchantId;
 
-  DateTime retiredAt;
-
   String subjectId;
+
+  String paymentRef;
+
+  String cosmeticId;
+
+  DateTime retiredAt;
 
   String acquiredVia;
 
@@ -51,8 +53,6 @@ class CreateCosmCosmeticBuyCbxResponseDataOwnership {
 
   num editionNumber;
 
-  String paymentRef;
-
   String retiredReason;
 
   String requestRef;
@@ -61,16 +61,16 @@ class CreateCosmCosmeticBuyCbxResponseDataOwnership {
   bool operator ==(Object other) => identical(this, other) || other is CreateCosmCosmeticBuyCbxResponseDataOwnership &&
      other.id == id &&
      other.acquiredAt == acquiredAt &&
-     other.cosmeticId == cosmeticId &&
      other.merchantId == merchantId &&
-     other.retiredAt == retiredAt &&
      other.subjectId == subjectId &&
+     other.paymentRef == paymentRef &&
+     other.cosmeticId == cosmeticId &&
+     other.retiredAt == retiredAt &&
      other.acquiredVia == acquiredVia &&
      other.bound == bound &&
      other.paidCents == paidCents &&
      other.ledgerId == ledgerId &&
      other.editionNumber == editionNumber &&
-     other.paymentRef == paymentRef &&
      other.retiredReason == retiredReason &&
      other.requestRef == requestRef;
 
@@ -79,32 +79,35 @@ class CreateCosmCosmeticBuyCbxResponseDataOwnership {
   // ignore: unnecessary_parenthesis
     (id == null ? 0 : id.hashCode) +
     (acquiredAt == null ? 0 : acquiredAt.hashCode) +
-    (cosmeticId == null ? 0 : cosmeticId.hashCode) +
     (merchantId == null ? 0 : merchantId.hashCode) +
-    (retiredAt == null ? 0 : retiredAt.hashCode) +
     (subjectId == null ? 0 : subjectId.hashCode) +
+    (paymentRef == null ? 0 : paymentRef.hashCode) +
+    (cosmeticId == null ? 0 : cosmeticId.hashCode) +
+    (retiredAt == null ? 0 : retiredAt.hashCode) +
     (acquiredVia == null ? 0 : acquiredVia.hashCode) +
     (bound == null ? 0 : bound.hashCode) +
     (paidCents == null ? 0 : paidCents.hashCode) +
     (ledgerId == null ? 0 : ledgerId.hashCode) +
     (editionNumber == null ? 0 : editionNumber.hashCode) +
-    (paymentRef == null ? 0 : paymentRef.hashCode) +
     (retiredReason == null ? 0 : retiredReason.hashCode) +
     (requestRef == null ? 0 : requestRef.hashCode);
 
   @override
-  String toString() => 'CreateCosmCosmeticBuyCbxResponseDataOwnership[id=$id, acquiredAt=$acquiredAt, cosmeticId=$cosmeticId, merchantId=$merchantId, retiredAt=$retiredAt, subjectId=$subjectId, acquiredVia=$acquiredVia, bound=$bound, paidCents=$paidCents, ledgerId=$ledgerId, editionNumber=$editionNumber, paymentRef=$paymentRef, retiredReason=$retiredReason, requestRef=$requestRef]';
+  String toString() => 'CreateCosmCosmeticBuyCbxResponseDataOwnership[id=$id, acquiredAt=$acquiredAt, merchantId=$merchantId, subjectId=$subjectId, paymentRef=$paymentRef, cosmeticId=$cosmeticId, retiredAt=$retiredAt, acquiredVia=$acquiredVia, bound=$bound, paidCents=$paidCents, ledgerId=$ledgerId, editionNumber=$editionNumber, retiredReason=$retiredReason, requestRef=$requestRef]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'id'] = id;
       json[r'acquiredAt'] = acquiredAt.toUtc().toIso8601String();
-      json[r'cosmeticId'] = cosmeticId;
       json[r'merchantId'] = merchantId;
+      json[r'subjectId'] = subjectId;
+    if (paymentRef != null) {
+      json[r'paymentRef'] = paymentRef;
+    }
+      json[r'cosmeticId'] = cosmeticId;
     if (retiredAt != null) {
       json[r'retiredAt'] = retiredAt.toUtc().toIso8601String();
     }
-      json[r'subjectId'] = subjectId;
       json[r'acquiredVia'] = acquiredVia;
       json[r'bound'] = bound;
     if (paidCents != null) {
@@ -115,9 +118,6 @@ class CreateCosmCosmeticBuyCbxResponseDataOwnership {
     }
     if (editionNumber != null) {
       json[r'editionNumber'] = editionNumber;
-    }
-    if (paymentRef != null) {
-      json[r'paymentRef'] = paymentRef;
     }
     if (retiredReason != null) {
       json[r'retiredReason'] = retiredReason;
@@ -137,10 +137,11 @@ class CreateCosmCosmeticBuyCbxResponseDataOwnership {
       return CreateCosmCosmeticBuyCbxResponseDataOwnership(
         id: mapValueOfType<String>(json, r'id'),
         acquiredAt: mapDateTime(json, r'acquiredAt', ''),
-        cosmeticId: mapValueOfType<String>(json, r'cosmeticId'),
         merchantId: mapValueOfType<String>(json, r'merchantId'),
-        retiredAt: mapDateTime(json, r'retiredAt', ''),
         subjectId: mapValueOfType<String>(json, r'subjectId'),
+        paymentRef: mapValueOfType<String>(json, r'paymentRef'),
+        cosmeticId: mapValueOfType<String>(json, r'cosmeticId'),
+        retiredAt: mapDateTime(json, r'retiredAt', ''),
         acquiredVia: mapValueOfType<String>(json, r'acquiredVia'),
         bound: mapValueOfType<bool>(json, r'bound'),
         paidCents: json[r'paidCents'] == null
@@ -150,7 +151,6 @@ class CreateCosmCosmeticBuyCbxResponseDataOwnership {
         editionNumber: json[r'editionNumber'] == null
           ? null
           : num.parse(json[r'editionNumber'].toString()),
-        paymentRef: mapValueOfType<String>(json, r'paymentRef'),
         retiredReason: mapValueOfType<String>(json, r'retiredReason'),
         requestRef: mapValueOfType<String>(json, r'requestRef'),
       );

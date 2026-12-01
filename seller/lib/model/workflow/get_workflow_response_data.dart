@@ -27,6 +27,7 @@ class GetWorkflowResponseData {
     this.lastRunStatus,
     this.triggerTypes = const [],
     this.nodeTypes = const [],
+    this.managedBy,
   });
 
   String id;
@@ -60,6 +61,9 @@ class GetWorkflowResponseData {
 
   List<String> nodeTypes;
 
+  /// The surface that owns the graph ('offer-rules': an Inbox › Offers › Rules rule set compiles it). The canvas shows a managed workflow read-only and the api refuses graph saves to it; absent or null = drawn by the seller.
+  String managedBy;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorkflowResponseData &&
      other.id == id &&
@@ -75,7 +79,8 @@ class GetWorkflowResponseData {
      other.lastRunAt == lastRunAt &&
      other.lastRunStatus == lastRunStatus &&
      other.triggerTypes == triggerTypes &&
-     other.nodeTypes == nodeTypes;
+     other.nodeTypes == nodeTypes &&
+     other.managedBy == managedBy;
 
   @override
   int get hashCode =>
@@ -93,10 +98,11 @@ class GetWorkflowResponseData {
     (lastRunAt == null ? 0 : lastRunAt.hashCode) +
     (lastRunStatus == null ? 0 : lastRunStatus.hashCode) +
     (triggerTypes == null ? 0 : triggerTypes.hashCode) +
-    (nodeTypes == null ? 0 : nodeTypes.hashCode);
+    (nodeTypes == null ? 0 : nodeTypes.hashCode) +
+    (managedBy == null ? 0 : managedBy.hashCode);
 
   @override
-  String toString() => 'GetWorkflowResponseData[id=$id, name=$name, description=$description, active=$active, graph=$graph, version=$version, templateId=$templateId, tags=$tags, createdAt=$createdAt, updatedAt=$updatedAt, lastRunAt=$lastRunAt, lastRunStatus=$lastRunStatus, triggerTypes=$triggerTypes, nodeTypes=$nodeTypes]';
+  String toString() => 'GetWorkflowResponseData[id=$id, name=$name, description=$description, active=$active, graph=$graph, version=$version, templateId=$templateId, tags=$tags, createdAt=$createdAt, updatedAt=$updatedAt, lastRunAt=$lastRunAt, lastRunStatus=$lastRunStatus, triggerTypes=$triggerTypes, nodeTypes=$nodeTypes, managedBy=$managedBy]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -122,6 +128,9 @@ class GetWorkflowResponseData {
     }
       json[r'triggerTypes'] = triggerTypes;
       json[r'nodeTypes'] = nodeTypes;
+    if (managedBy != null) {
+      json[r'managedBy'] = managedBy;
+    }
     return json;
   }
 
@@ -154,6 +163,7 @@ class GetWorkflowResponseData {
         nodeTypes: json[r'nodeTypes'] is List
           ? (json[r'nodeTypes'] as List).cast<String>()
           : null,
+        managedBy: mapValueOfType<String>(json, r'managedBy'),
       );
     }
     return null;

@@ -128,17 +128,17 @@ class GetWorldAvatarBasicResponseDataGarmentsSlotEnum {
   String toJson() => value;
 
   static const top = GetWorldAvatarBasicResponseDataGarmentsSlotEnum._(r'top');
+  static const bottom = GetWorldAvatarBasicResponseDataGarmentsSlotEnum._(r'bottom');
   static const shoes = GetWorldAvatarBasicResponseDataGarmentsSlotEnum._(r'shoes');
   static const outer = GetWorldAvatarBasicResponseDataGarmentsSlotEnum._(r'outer');
-  static const bottom = GetWorldAvatarBasicResponseDataGarmentsSlotEnum._(r'bottom');
   static const hat = GetWorldAvatarBasicResponseDataGarmentsSlotEnum._(r'hat');
 
   /// List of all possible values in this [enum][GetWorldAvatarBasicResponseDataGarmentsSlotEnum].
   static const values = <GetWorldAvatarBasicResponseDataGarmentsSlotEnum>[
     top,
+    bottom,
     shoes,
     outer,
-    bottom,
     hat,
   ];
 
@@ -172,9 +172,9 @@ class GetWorldAvatarBasicResponseDataGarmentsSlotEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'top': return GetWorldAvatarBasicResponseDataGarmentsSlotEnum.top;
+        case r'bottom': return GetWorldAvatarBasicResponseDataGarmentsSlotEnum.bottom;
         case r'shoes': return GetWorldAvatarBasicResponseDataGarmentsSlotEnum.shoes;
         case r'outer': return GetWorldAvatarBasicResponseDataGarmentsSlotEnum.outer;
-        case r'bottom': return GetWorldAvatarBasicResponseDataGarmentsSlotEnum.bottom;
         case r'hat': return GetWorldAvatarBasicResponseDataGarmentsSlotEnum.hat;
         default:
           if (allowNull == false) {

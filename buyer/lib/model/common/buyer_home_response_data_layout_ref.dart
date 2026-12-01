@@ -102,20 +102,20 @@ class BuyerHomeResponseDataLayoutRefKindEnum {
 
   String toJson() => value;
 
-  static const inventory = BuyerHomeResponseDataLayoutRefKindEnum._(r'inventory');
   static const vault = BuyerHomeResponseDataLayoutRefKindEnum._(r'vault');
-  static const portal = BuyerHomeResponseDataLayoutRefKindEnum._(r'portal');
   static const token = BuyerHomeResponseDataLayoutRefKindEnum._(r'token');
+  static const inventory = BuyerHomeResponseDataLayoutRefKindEnum._(r'inventory');
+  static const portal = BuyerHomeResponseDataLayoutRefKindEnum._(r'portal');
   static const purchase = BuyerHomeResponseDataLayoutRefKindEnum._(r'purchase');
   static const nft = BuyerHomeResponseDataLayoutRefKindEnum._(r'nft');
   static const portfolio = BuyerHomeResponseDataLayoutRefKindEnum._(r'portfolio');
 
   /// List of all possible values in this [enum][BuyerHomeResponseDataLayoutRefKindEnum].
   static const values = <BuyerHomeResponseDataLayoutRefKindEnum>[
-    inventory,
     vault,
-    portal,
     token,
+    inventory,
+    portal,
     purchase,
     nft,
     portfolio,
@@ -150,10 +150,10 @@ class BuyerHomeResponseDataLayoutRefKindEnumTypeTransformer {
   BuyerHomeResponseDataLayoutRefKindEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'inventory': return BuyerHomeResponseDataLayoutRefKindEnum.inventory;
         case r'vault': return BuyerHomeResponseDataLayoutRefKindEnum.vault;
-        case r'portal': return BuyerHomeResponseDataLayoutRefKindEnum.portal;
         case r'token': return BuyerHomeResponseDataLayoutRefKindEnum.token;
+        case r'inventory': return BuyerHomeResponseDataLayoutRefKindEnum.inventory;
+        case r'portal': return BuyerHomeResponseDataLayoutRefKindEnum.portal;
         case r'purchase': return BuyerHomeResponseDataLayoutRefKindEnum.purchase;
         case r'nft': return BuyerHomeResponseDataLayoutRefKindEnum.nft;
         case r'portfolio': return BuyerHomeResponseDataLayoutRefKindEnum.portfolio;

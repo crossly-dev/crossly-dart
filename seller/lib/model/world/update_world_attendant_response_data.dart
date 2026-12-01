@@ -47,7 +47,7 @@ class UpdateWorldAttendantResponseData {
 
   GetWorldAttendantResponseDataAttendantPersonality personality;
 
-  UpdateWorldAttendantResponseDataKnowledge knowledge;
+  UpdateWorldAttendantRequestKnowledge knowledge;
 
   List<UpdateWorldAttendantResponseDataLanguagesItem> languages;
 
@@ -135,7 +135,7 @@ class UpdateWorldAttendantResponseData {
         enabled: mapValueOfType<bool>(json, r'enabled'),
         appearance: GetWorldAttendantResponseDataAttendantAppearance.fromJson(json[r'appearance']),
         personality: GetWorldAttendantResponseDataAttendantPersonality.fromJson(json[r'personality']),
-        knowledge: UpdateWorldAttendantResponseDataKnowledge.fromJson(json[r'knowledge']),
+        knowledge: UpdateWorldAttendantRequestKnowledge.fromJson(json[r'knowledge']),
         languages: UpdateWorldAttendantResponseDataLanguagesItem.listFromJson(json[r'languages']),
         hours: UpdateWorldAttendantResponseDataHours.fromJson(json[r'hours']),
         allowedActions: GetWorldAttendantResponseDataAttendantAllowedActions.fromJson(json[r'allowedActions']),

@@ -107,6 +107,7 @@ class GetCreatorTemplateResponseDataFormatEnum {
   static const model = GetCreatorTemplateResponseDataFormatEnum._(r'model');
   static const decor = GetCreatorTemplateResponseDataFormatEnum._(r'decor');
   static const interactive = GetCreatorTemplateResponseDataFormatEnum._(r'interactive');
+  static const cardGame = GetCreatorTemplateResponseDataFormatEnum._(r'card_game');
 
   /// List of all possible values in this [enum][GetCreatorTemplateResponseDataFormatEnum].
   static const values = <GetCreatorTemplateResponseDataFormatEnum>[
@@ -115,6 +116,7 @@ class GetCreatorTemplateResponseDataFormatEnum {
     model,
     decor,
     interactive,
+    cardGame,
   ];
 
   static GetCreatorTemplateResponseDataFormatEnum fromJson(dynamic value) =>
@@ -151,6 +153,7 @@ class GetCreatorTemplateResponseDataFormatEnumTypeTransformer {
         case r'model': return GetCreatorTemplateResponseDataFormatEnum.model;
         case r'decor': return GetCreatorTemplateResponseDataFormatEnum.decor;
         case r'interactive': return GetCreatorTemplateResponseDataFormatEnum.interactive;
+        case r'card_game': return GetCreatorTemplateResponseDataFormatEnum.cardGame;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

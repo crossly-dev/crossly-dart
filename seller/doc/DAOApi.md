@@ -16,11 +16,12 @@ Method | HTTP request | Description
 [**createDaoProposalVote**](DAOApi.md#createdaoproposalvote) | **POST** /v1/dao/proposals/{id}/vote | Cast or change a vote while the window is open.
 [**deleteDaoProposal**](DAOApi.md#deletedaoproposal) | **DELETE** /v1/dao/proposals/{id} | Withdraw your own DRAFT.
 [**getDaoProposalTally**](DAOApi.md#getdaoproposaltally) | **GET** /v1/dao/proposals/{id}/tally | The live count.
+[**getDaoSubjectParticipation**](DAOApi.md#getdaosubjectparticipation) | **GET** /v1/dao/subjects/{subjectId}/participation | One holder's participation: votes, voting power over time, share.
 [**listDaoProposals**](DAOApi.md#listdaoproposals) | **GET** /v1/dao/proposals | The proposal queue.
 
 
 # **createDaoProposal**
-> CreateDaoProposalResponse createDaoProposal()
+> CreateDaoProposalResponse createDaoProposal(createDaoProposalRequest)
 
 Raise a proposal. Starts as a draft.
 
@@ -37,9 +38,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = DAOApi();
+final createDaoProposalRequest = CreateDaoProposalRequest(); // CreateDaoProposalRequest | 
 
 try {
-    final result = api_instance.createDaoProposal();
+    final result = api_instance.createDaoProposal(createDaoProposalRequest);
     print(result);
 } catch (e) {
     print('Exception when calling DAOApi->createDaoProposal: $e\n');
@@ -47,7 +49,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createDaoProposalRequest** | **CreateDaoProposalRequest**|  | 
 
 ### Return type
 
@@ -59,7 +64,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -114,7 +119,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createDaoProposalOpen**
-> CreateDaoProposalOpenResponse createDaoProposalOpen(id)
+> CreateDaoProposalOpenResponse createDaoProposalOpen(id, createDaoProposalOpenRequest)
 
 Put your draft to a vote. Snapshots voting power.
 
@@ -132,9 +137,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = DAOApi();
 final id = id_example; // String | 
+final createDaoProposalOpenRequest = CreateDaoProposalOpenRequest(); // CreateDaoProposalOpenRequest | 
 
 try {
-    final result = api_instance.createDaoProposalOpen(id);
+    final result = api_instance.createDaoProposalOpen(id, createDaoProposalOpenRequest);
     print(result);
 } catch (e) {
     print('Exception when calling DAOApi->createDaoProposalOpen: $e\n');
@@ -146,6 +152,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createDaoProposalOpenRequest** | **CreateDaoProposalOpenRequest**|  | 
 
 ### Return type
 
@@ -157,13 +164,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createDaoProposalVeto**
-> CreateDaoProposalVetoResponse createDaoProposalVeto(id)
+> CreateDaoProposalVetoResponse createDaoProposalVeto(id, createDaoProposalVetoRequest)
 
 Operator block. There is no matching power to PASS.
 
@@ -181,9 +188,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = DAOApi();
 final id = id_example; // String | 
+final createDaoProposalVetoRequest = CreateDaoProposalVetoRequest(); // CreateDaoProposalVetoRequest | 
 
 try {
-    final result = api_instance.createDaoProposalVeto(id);
+    final result = api_instance.createDaoProposalVeto(id, createDaoProposalVetoRequest);
     print(result);
 } catch (e) {
     print('Exception when calling DAOApi->createDaoProposalVeto: $e\n');
@@ -195,6 +203,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createDaoProposalVetoRequest** | **CreateDaoProposalVetoRequest**|  | 
 
 ### Return type
 
@@ -206,13 +215,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createDaoProposalVote**
-> CreateDaoProposalVoteResponse createDaoProposalVote(id)
+> CreateDaoProposalVoteResponse createDaoProposalVote(id, createDaoProposalVoteRequest)
 
 Cast or change a vote while the window is open.
 
@@ -230,9 +239,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = DAOApi();
 final id = id_example; // String | 
+final createDaoProposalVoteRequest = CreateDaoProposalVoteRequest(); // CreateDaoProposalVoteRequest | 
 
 try {
-    final result = api_instance.createDaoProposalVote(id);
+    final result = api_instance.createDaoProposalVote(id, createDaoProposalVoteRequest);
     print(result);
 } catch (e) {
     print('Exception when calling DAOApi->createDaoProposalVote: $e\n');
@@ -244,6 +254,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createDaoProposalVoteRequest** | **CreateDaoProposalVoteRequest**|  | 
 
 ### Return type
 
@@ -255,13 +266,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **deleteDaoProposal**
-> DeleteDaoProposalResponse deleteDaoProposal(id)
+> DeleteDaoProposalResponse deleteDaoProposal(id, subjectIdRequest)
 
 Withdraw your own DRAFT.
 
@@ -279,9 +290,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = DAOApi();
 final id = id_example; // String | 
+final subjectIdRequest = SubjectIdRequest(); // SubjectIdRequest | 
 
 try {
-    final result = api_instance.deleteDaoProposal(id);
+    final result = api_instance.deleteDaoProposal(id, subjectIdRequest);
     print(result);
 } catch (e) {
     print('Exception when calling DAOApi->deleteDaoProposal: $e\n');
@@ -293,6 +305,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **subjectIdRequest** | **SubjectIdRequest**|  | [optional] 
 
 ### Return type
 
@@ -304,7 +317,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -358,8 +371,57 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **getDaoSubjectParticipation**
+> GetDaoSubjectParticipationResponse getDaoSubjectParticipation(subjectId)
+
+One holder's participation: votes, voting power over time, share.
+
+Every vote the subject cast (with the frozen weight it carried), the voting power snapshotted for it at each proposal open (oldest first) with that proposal total, and the latest snapshot share of the total in bps. Amounts are strings of base units. Read-only; the subject must belong to the calling merchant.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = DAOApi();
+final subjectId = subjectId_example; // String | 
+
+try {
+    final result = api_instance.getDaoSubjectParticipation(subjectId);
+    print(result);
+} catch (e) {
+    print('Exception when calling DAOApi->getDaoSubjectParticipation: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subjectId** | **String**|  | 
+
+### Return type
+
+**GetDaoSubjectParticipationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **listDaoProposals**
-> ListDaoProposalsResponse listDaoProposals()
+> ListDaoProposalsResponse listDaoProposals(status, limit)
 
 The proposal queue.
 
@@ -376,9 +438,11 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = DAOApi();
+final status = status_example; // String | 
+final limit = 8.14; // num | 
 
 try {
-    final result = api_instance.listDaoProposals();
+    final result = api_instance.listDaoProposals(status, limit);
     print(result);
 } catch (e) {
     print('Exception when calling DAOApi->listDaoProposals: $e\n');
@@ -386,7 +450,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 

@@ -130,15 +130,15 @@ class GetVaultMarketPredictionLeaderboardResponsePeriodEnum {
 
   String toJson() => value;
 
+  static const all = GetVaultMarketPredictionLeaderboardResponsePeriodEnum._(r'all');
   static const week = GetVaultMarketPredictionLeaderboardResponsePeriodEnum._(r'week');
   static const month = GetVaultMarketPredictionLeaderboardResponsePeriodEnum._(r'month');
-  static const all = GetVaultMarketPredictionLeaderboardResponsePeriodEnum._(r'all');
 
   /// List of all possible values in this [enum][GetVaultMarketPredictionLeaderboardResponsePeriodEnum].
   static const values = <GetVaultMarketPredictionLeaderboardResponsePeriodEnum>[
+    all,
     week,
     month,
-    all,
   ];
 
   static GetVaultMarketPredictionLeaderboardResponsePeriodEnum fromJson(dynamic value) =>
@@ -170,9 +170,9 @@ class GetVaultMarketPredictionLeaderboardResponsePeriodEnumTypeTransformer {
   GetVaultMarketPredictionLeaderboardResponsePeriodEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'all': return GetVaultMarketPredictionLeaderboardResponsePeriodEnum.all;
         case r'week': return GetVaultMarketPredictionLeaderboardResponsePeriodEnum.week;
         case r'month': return GetVaultMarketPredictionLeaderboardResponsePeriodEnum.month;
-        case r'all': return GetVaultMarketPredictionLeaderboardResponsePeriodEnum.all;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

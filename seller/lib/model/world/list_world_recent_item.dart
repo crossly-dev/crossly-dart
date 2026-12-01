@@ -344,8 +344,8 @@ class ListWorldRecentItemGenreEnum {
 
   static const shopping = ListWorldRecentItemGenreEnum._(r'shopping');
   static const other = ListWorldRecentItemGenreEnum._(r'other');
-  static const strategy = ListWorldRecentItemGenreEnum._(r'strategy');
   static const social = ListWorldRecentItemGenreEnum._(r'social');
+  static const strategy = ListWorldRecentItemGenreEnum._(r'strategy');
   static const hangout = ListWorldRecentItemGenreEnum._(r'hangout');
   static const simulation = ListWorldRecentItemGenreEnum._(r'simulation');
   static const obby = ListWorldRecentItemGenreEnum._(r'obby');
@@ -359,8 +359,8 @@ class ListWorldRecentItemGenreEnum {
   static const values = <ListWorldRecentItemGenreEnum>[
     shopping,
     other,
-    strategy,
     social,
+    strategy,
     hangout,
     simulation,
     obby,
@@ -402,8 +402,8 @@ class ListWorldRecentItemGenreEnumTypeTransformer {
       switch (data.toString()) {
         case r'shopping': return ListWorldRecentItemGenreEnum.shopping;
         case r'other': return ListWorldRecentItemGenreEnum.other;
-        case r'strategy': return ListWorldRecentItemGenreEnum.strategy;
         case r'social': return ListWorldRecentItemGenreEnum.social;
+        case r'strategy': return ListWorldRecentItemGenreEnum.strategy;
         case r'hangout': return ListWorldRecentItemGenreEnum.hangout;
         case r'simulation': return ListWorldRecentItemGenreEnum.simulation;
         case r'obby': return ListWorldRecentItemGenreEnum.obby;

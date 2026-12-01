@@ -32,8 +32,8 @@ class GetSpatialSpaceResponseDataSpacesFacetsItem {
   static const title = GetSpatialSpaceResponseDataSpacesFacetsItem._(r'title');
   static const valueOption = GetSpatialSpaceResponseDataSpacesFacetsItem._(r'value');
   static const set = GetSpatialSpaceResponseDataSpacesFacetsItem._(r'set');
-  static const team = GetSpatialSpaceResponseDataSpacesFacetsItem._(r'team');
   static const year = GetSpatialSpaceResponseDataSpacesFacetsItem._(r'year');
+  static const team = GetSpatialSpaceResponseDataSpacesFacetsItem._(r'team');
   static const grade = GetSpatialSpaceResponseDataSpacesFacetsItem._(r'grade');
   static const game = GetSpatialSpaceResponseDataSpacesFacetsItem._(r'game');
   static const franchise = GetSpatialSpaceResponseDataSpacesFacetsItem._(r'franchise');
@@ -53,8 +53,8 @@ class GetSpatialSpaceResponseDataSpacesFacetsItem {
     title,
     valueOption,
     set,
-    team,
     year,
+    team,
     grade,
     game,
     franchise,
@@ -102,8 +102,8 @@ class GetSpatialSpaceResponseDataSpacesFacetsItemTypeTransformer {
         case r'title': return GetSpatialSpaceResponseDataSpacesFacetsItem.title;
         case r'value': return GetSpatialSpaceResponseDataSpacesFacetsItem.valueOption;
         case r'set': return GetSpatialSpaceResponseDataSpacesFacetsItem.set;
-        case r'team': return GetSpatialSpaceResponseDataSpacesFacetsItem.team;
         case r'year': return GetSpatialSpaceResponseDataSpacesFacetsItem.year;
+        case r'team': return GetSpatialSpaceResponseDataSpacesFacetsItem.team;
         case r'grade': return GetSpatialSpaceResponseDataSpacesFacetsItem.grade;
         case r'game': return GetSpatialSpaceResponseDataSpacesFacetsItem.game;
         case r'franchise': return GetSpatialSpaceResponseDataSpacesFacetsItem.franchise;

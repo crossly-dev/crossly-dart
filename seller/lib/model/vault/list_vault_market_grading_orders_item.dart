@@ -223,8 +223,8 @@ class ListVaultMarketGradingOrdersItemStatusEnum {
 
   String toJson() => value;
 
-  static const grading = ListVaultMarketGradingOrdersItemStatusEnum._(r'grading');
   static const draft = ListVaultMarketGradingOrdersItemStatusEnum._(r'draft');
+  static const grading = ListVaultMarketGradingOrdersItemStatusEnum._(r'grading');
   static const cancelled = ListVaultMarketGradingOrdersItemStatusEnum._(r'cancelled');
   static const paid = ListVaultMarketGradingOrdersItemStatusEnum._(r'paid');
   static const received = ListVaultMarketGradingOrdersItemStatusEnum._(r'received');
@@ -234,8 +234,8 @@ class ListVaultMarketGradingOrdersItemStatusEnum {
 
   /// List of all possible values in this [enum][ListVaultMarketGradingOrdersItemStatusEnum].
   static const values = <ListVaultMarketGradingOrdersItemStatusEnum>[
-    grading,
     draft,
+    grading,
     cancelled,
     paid,
     received,
@@ -273,8 +273,8 @@ class ListVaultMarketGradingOrdersItemStatusEnumTypeTransformer {
   ListVaultMarketGradingOrdersItemStatusEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'grading': return ListVaultMarketGradingOrdersItemStatusEnum.grading;
         case r'draft': return ListVaultMarketGradingOrdersItemStatusEnum.draft;
+        case r'grading': return ListVaultMarketGradingOrdersItemStatusEnum.grading;
         case r'cancelled': return ListVaultMarketGradingOrdersItemStatusEnum.cancelled;
         case r'paid': return ListVaultMarketGradingOrdersItemStatusEnum.paid;
         case r'received': return ListVaultMarketGradingOrdersItemStatusEnum.received;

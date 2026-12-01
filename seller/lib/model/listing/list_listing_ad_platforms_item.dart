@@ -34,7 +34,7 @@ class ListListingAdPlatformsItem {
 
   List<ListListingAdPlatformsItemPrograms> programs;
 
-  ListListingAdPlatformsItemVerbs verbs;
+  GetMarketplaceAdCampaignResponseDataVerbs verbs;
 
   /// Where the seller manages it on the marketplace itself, shown beside \"coming soon\".
   String uxPath;
@@ -96,7 +96,7 @@ class ListListingAdPlatformsItem {
         supported: mapValueOfType<bool>(json, r'supported'),
         track: ListListingAdPlatformsItemTrackEnum.fromJson(json[r'track']),
         programs: ListListingAdPlatformsItemPrograms.listFromJson(json[r'programs']),
-        verbs: ListListingAdPlatformsItemVerbs.fromJson(json[r'verbs']),
+        verbs: GetMarketplaceAdCampaignResponseDataVerbs.fromJson(json[r'verbs']),
         uxPath: mapValueOfType<String>(json, r'uxPath'),
         note: mapValueOfType<String>(json, r'note'),
       );
@@ -150,14 +150,14 @@ class ListListingAdPlatformsItemTrackEnum {
 
   String toJson() => value;
 
-  static const cookie = ListListingAdPlatformsItemTrackEnum._(r'cookie');
   static const api = ListListingAdPlatformsItemTrackEnum._(r'api');
+  static const cookie = ListListingAdPlatformsItemTrackEnum._(r'cookie');
   static const native_ = ListListingAdPlatformsItemTrackEnum._(r'native');
 
   /// List of all possible values in this [enum][ListListingAdPlatformsItemTrackEnum].
   static const values = <ListListingAdPlatformsItemTrackEnum>[
-    cookie,
     api,
+    cookie,
     native_,
   ];
 
@@ -190,8 +190,8 @@ class ListListingAdPlatformsItemTrackEnumTypeTransformer {
   ListListingAdPlatformsItemTrackEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'cookie': return ListListingAdPlatformsItemTrackEnum.cookie;
         case r'api': return ListListingAdPlatformsItemTrackEnum.api;
+        case r'cookie': return ListListingAdPlatformsItemTrackEnum.cookie;
         case r'native': return ListListingAdPlatformsItemTrackEnum.native_;
         default:
           if (allowNull == false) {

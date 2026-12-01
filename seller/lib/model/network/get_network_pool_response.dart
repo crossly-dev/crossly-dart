@@ -13,7 +13,7 @@ part of openapi.api;
 class GetNetworkPoolResponse {
   /// Returns a new [GetNetworkPoolResponse] instance.
   GetNetworkPoolResponse({
-    @required this.member,
+    this.member,
   });
 
   GetNetworkPoolResponseMember member;
@@ -32,7 +32,9 @@ class GetNetworkPoolResponse {
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
+    if (member != null) {
       json[r'member'] = member;
+    }
     return json;
   }
 

@@ -65,7 +65,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createSandboxSimulateInventory**
-> CreateInboxConversationBulkResponse createSandboxSimulateInventory()
+> CreateInboxConversationBulkResponse createSandboxSimulateInventory(createSandboxSimulateInventoryRequest)
 
 Change stock (set, increase or decrease); the new quantity is pushed to every channel.
 
@@ -80,9 +80,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = SandboxApi();
+final createSandboxSimulateInventoryRequest = CreateSandboxSimulateInventoryRequest(); // CreateSandboxSimulateInventoryRequest | 
 
 try {
-    final result = api_instance.createSandboxSimulateInventory();
+    final result = api_instance.createSandboxSimulateInventory(createSandboxSimulateInventoryRequest);
     print(result);
 } catch (e) {
     print('Exception when calling SandboxApi->createSandboxSimulateInventory: $e\n');
@@ -90,7 +91,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateInventoryRequest** | **CreateSandboxSimulateInventoryRequest**|  | 
 
 ### Return type
 
@@ -102,13 +106,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createSandboxSimulateListingSoldOut**
-> CreateSandboxSimulateListingSoldOutResponse createSandboxSimulateListingSoldOut()
+> CreateSandboxSimulateListingSoldOutResponse createSandboxSimulateListingSoldOut(createSandboxSimulateListingSoldOutRequest)
 
 A listing sells out on a marketplace with no order (stock moves, other channels delist).
 
@@ -123,9 +127,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = SandboxApi();
+final createSandboxSimulateListingSoldOutRequest = CreateSandboxSimulateListingSoldOutRequest(); // CreateSandboxSimulateListingSoldOutRequest | 
 
 try {
-    final result = api_instance.createSandboxSimulateListingSoldOut();
+    final result = api_instance.createSandboxSimulateListingSoldOut(createSandboxSimulateListingSoldOutRequest);
     print(result);
 } catch (e) {
     print('Exception when calling SandboxApi->createSandboxSimulateListingSoldOut: $e\n');
@@ -133,7 +138,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateListingSoldOutRequest** | **CreateSandboxSimulateListingSoldOutRequest**|  | 
 
 ### Return type
 
@@ -145,13 +153,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createSandboxSimulateOrder**
-> CreateSandboxSimulateOrderResponse createSandboxSimulateOrder()
+> CreateSandboxSimulateOrderResponse createSandboxSimulateOrder(createSandboxSimulateOrderRequest)
 
 Simulate a sale through the real sale pipeline (order.created, sale.detected, stock and cross-channel updates).
 
@@ -166,9 +174,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = SandboxApi();
+final createSandboxSimulateOrderRequest = CreateSandboxSimulateOrderRequest(); // CreateSandboxSimulateOrderRequest | 
 
 try {
-    final result = api_instance.createSandboxSimulateOrder();
+    final result = api_instance.createSandboxSimulateOrder(createSandboxSimulateOrderRequest);
     print(result);
 } catch (e) {
     print('Exception when calling SandboxApi->createSandboxSimulateOrder: $e\n');
@@ -176,7 +185,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateOrderRequest** | **CreateSandboxSimulateOrderRequest**|  | 
 
 ### Return type
 
@@ -188,13 +200,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createSandboxSimulateOrderAddress**
-> CreateSandboxSimulateOrderAddressResponse createSandboxSimulateOrderAddress()
+> CreateSandboxSimulateOrderAddressResponse createSandboxSimulateOrderAddress(createSandboxSimulateOrderAddressRequest)
 
 The buyer address of an order simulated with address \"delayed\" arrives now (order.address_available).
 
@@ -209,9 +221,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = SandboxApi();
+final createSandboxSimulateOrderAddressRequest = CreateSandboxSimulateOrderAddressRequest(); // CreateSandboxSimulateOrderAddressRequest | 
 
 try {
-    final result = api_instance.createSandboxSimulateOrderAddress();
+    final result = api_instance.createSandboxSimulateOrderAddress(createSandboxSimulateOrderAddressRequest);
     print(result);
 } catch (e) {
     print('Exception when calling SandboxApi->createSandboxSimulateOrderAddress: $e\n');
@@ -219,7 +232,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateOrderAddressRequest** | **CreateSandboxSimulateOrderAddressRequest**|  | 
 
 ### Return type
 
@@ -231,13 +247,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createSandboxSimulateOrderCancelled**
-> CreateSandboxSimulateOrderCancelledResponse createSandboxSimulateOrderCancelled()
+> CreateSandboxSimulateOrderCancelledResponse createSandboxSimulateOrderCancelled(createSandboxSimulateOrderCancelledRequest)
 
 The buyer or the marketplace cancels an order (order.cancelled).
 
@@ -252,9 +268,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = SandboxApi();
+final createSandboxSimulateOrderCancelledRequest = CreateSandboxSimulateOrderCancelledRequest(); // CreateSandboxSimulateOrderCancelledRequest | 
 
 try {
-    final result = api_instance.createSandboxSimulateOrderCancelled();
+    final result = api_instance.createSandboxSimulateOrderCancelled(createSandboxSimulateOrderCancelledRequest);
     print(result);
 } catch (e) {
     print('Exception when calling SandboxApi->createSandboxSimulateOrderCancelled: $e\n');
@@ -262,7 +279,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateOrderCancelledRequest** | **CreateSandboxSimulateOrderCancelledRequest**|  | 
 
 ### Return type
 
@@ -274,13 +294,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createSandboxSimulateOrderDelivered**
-> CreateSandboxSimulateOrderDeliveredResponse createSandboxSimulateOrderDelivered()
+> CreateSandboxSimulateOrderDeliveredResponse createSandboxSimulateOrderDelivered(createSandboxSimulateOrderCancelledRequest)
 
 The carrier delivers a shipped order (order.delivered).
 
@@ -295,9 +315,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = SandboxApi();
+final createSandboxSimulateOrderCancelledRequest = CreateSandboxSimulateOrderCancelledRequest(); // CreateSandboxSimulateOrderCancelledRequest | 
 
 try {
-    final result = api_instance.createSandboxSimulateOrderDelivered();
+    final result = api_instance.createSandboxSimulateOrderDelivered(createSandboxSimulateOrderCancelledRequest);
     print(result);
 } catch (e) {
     print('Exception when calling SandboxApi->createSandboxSimulateOrderDelivered: $e\n');
@@ -305,7 +326,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateOrderCancelledRequest** | **CreateSandboxSimulateOrderCancelledRequest**|  | 
 
 ### Return type
 
@@ -317,13 +341,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createSandboxSimulateRefund**
-> CreateSandboxSimulateRefundResponse createSandboxSimulateRefund()
+> CreateSandboxSimulateRefundResponse createSandboxSimulateRefund(createSandboxSimulateRefundRequest)
 
 Refund an order in full or in part (refund.issued).
 
@@ -338,9 +362,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = SandboxApi();
+final createSandboxSimulateRefundRequest = CreateSandboxSimulateRefundRequest(); // CreateSandboxSimulateRefundRequest | 
 
 try {
-    final result = api_instance.createSandboxSimulateRefund();
+    final result = api_instance.createSandboxSimulateRefund(createSandboxSimulateRefundRequest);
     print(result);
 } catch (e) {
     print('Exception when calling SandboxApi->createSandboxSimulateRefund: $e\n');
@@ -348,7 +373,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateRefundRequest** | **CreateSandboxSimulateRefundRequest**|  | 
 
 ### Return type
 
@@ -360,7 +388,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -409,7 +437,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listSandboxEvents**
-> ListSandboxEventsResponse listSandboxEvents()
+> ListSandboxEventsResponse listSandboxEvents(limit)
 
 The simulated marketplaces' call log: verb, channel, outcome, latency.
 
@@ -424,9 +452,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = SandboxApi();
+final limit = 8.14; // num | 
 
 try {
-    final result = api_instance.listSandboxEvents();
+    final result = api_instance.listSandboxEvents(limit);
     print(result);
 } catch (e) {
     print('Exception when calling SandboxApi->listSandboxEvents: $e\n');
@@ -434,7 +463,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 

@@ -261,16 +261,16 @@ class GetWorldPolicyMeResponseDataChatLevelEnum {
 
   String toJson() => value;
 
+  static const off = GetWorldPolicyMeResponseDataChatLevelEnum._(r'off');
   static const verified = GetWorldPolicyMeResponseDataChatLevelEnum._(r'verified');
   static const standard = GetWorldPolicyMeResponseDataChatLevelEnum._(r'standard');
-  static const off = GetWorldPolicyMeResponseDataChatLevelEnum._(r'off');
   static const strict = GetWorldPolicyMeResponseDataChatLevelEnum._(r'strict');
 
   /// List of all possible values in this [enum][GetWorldPolicyMeResponseDataChatLevelEnum].
   static const values = <GetWorldPolicyMeResponseDataChatLevelEnum>[
+    off,
     verified,
     standard,
-    off,
     strict,
   ];
 
@@ -303,9 +303,9 @@ class GetWorldPolicyMeResponseDataChatLevelEnumTypeTransformer {
   GetWorldPolicyMeResponseDataChatLevelEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'off': return GetWorldPolicyMeResponseDataChatLevelEnum.off;
         case r'verified': return GetWorldPolicyMeResponseDataChatLevelEnum.verified;
         case r'standard': return GetWorldPolicyMeResponseDataChatLevelEnum.standard;
-        case r'off': return GetWorldPolicyMeResponseDataChatLevelEnum.off;
         case r'strict': return GetWorldPolicyMeResponseDataChatLevelEnum.strict;
         default:
           if (allowNull == false) {
@@ -405,16 +405,16 @@ class GetWorldPolicyMeResponseDataAgeBandEnum {
   String toJson() => value;
 
   static const unknown = GetWorldPolicyMeResponseDataAgeBandEnum._(r'unknown');
+  static const adult = GetWorldPolicyMeResponseDataAgeBandEnum._(r'adult');
   static const under13 = GetWorldPolicyMeResponseDataAgeBandEnum._(r'under13');
   static const n13to17 = GetWorldPolicyMeResponseDataAgeBandEnum._(r'13to17');
-  static const adult = GetWorldPolicyMeResponseDataAgeBandEnum._(r'adult');
 
   /// List of all possible values in this [enum][GetWorldPolicyMeResponseDataAgeBandEnum].
   static const values = <GetWorldPolicyMeResponseDataAgeBandEnum>[
     unknown,
+    adult,
     under13,
     n13to17,
-    adult,
   ];
 
   static GetWorldPolicyMeResponseDataAgeBandEnum fromJson(dynamic value) =>
@@ -447,9 +447,9 @@ class GetWorldPolicyMeResponseDataAgeBandEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'unknown': return GetWorldPolicyMeResponseDataAgeBandEnum.unknown;
+        case r'adult': return GetWorldPolicyMeResponseDataAgeBandEnum.adult;
         case r'under13': return GetWorldPolicyMeResponseDataAgeBandEnum.under13;
         case r'13to17': return GetWorldPolicyMeResponseDataAgeBandEnum.n13to17;
-        case r'adult': return GetWorldPolicyMeResponseDataAgeBandEnum.adult;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

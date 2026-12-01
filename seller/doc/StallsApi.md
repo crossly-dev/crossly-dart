@@ -216,7 +216,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getStallStreetAerial**
-> GetStallStreetAerialResponse getStallStreetAerial(slug)
+> GetStallStreetAerialResponse getStallStreetAerial(slug, from, days)
 
 A street from above for booking: every spot with its owner, booth size, counter capacity and price, the street events, and who is booked on each date.
 
@@ -232,9 +232,11 @@ import 'package:crossly/api.dart';
 
 final api_instance = StallsApi();
 final slug = slug_example; // String | 
+final from = from_example; // String | 
+final days = 8.14; // num | 
 
 try {
-    final result = api_instance.getStallStreetAerial(slug);
+    final result = api_instance.getStallStreetAerial(slug, from, days);
     print(result);
 } catch (e) {
     print('Exception when calling StallsApi->getStallStreetAerial: $e\n');
@@ -246,6 +248,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  | 
+ **from** | **String**|  | [optional] 
+ **days** | **num**|  | [optional] 
 
 ### Return type
 
@@ -443,7 +447,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateStallBooking**
-> CreateStallBookResponse updateStallBooking(id)
+> CreateStallBookResponse updateStallBooking(id, updateStallBookingRequest)
 
 Change a booked stall before or while it is up: listingIds (up to 6 of your live listings), awning { colour, pattern }, booth { canopy, pattern, lights, counter, piece } (premium values need holding), sign, attendant.
 
@@ -459,9 +463,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = StallsApi();
 final id = id_example; // String | 
+final updateStallBookingRequest = UpdateStallBookingRequest(); // UpdateStallBookingRequest | 
 
 try {
-    final result = api_instance.updateStallBooking(id);
+    final result = api_instance.updateStallBooking(id, updateStallBookingRequest);
     print(result);
 } catch (e) {
     print('Exception when calling StallsApi->updateStallBooking: $e\n');
@@ -473,6 +478,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateStallBookingRequest** | **UpdateStallBookingRequest**|  | [optional] 
 
 ### Return type
 
@@ -484,7 +490,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

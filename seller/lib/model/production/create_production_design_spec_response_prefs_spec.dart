@@ -378,14 +378,14 @@ class CreateProductionDesignSpecResponsePrefsSpecPackagingEnum {
 
   String toJson() => value;
 
-  static const poly = CreateProductionDesignSpecResponsePrefsSpecPackagingEnum._(r'poly');
   static const box = CreateProductionDesignSpecResponsePrefsSpecPackagingEnum._(r'box');
+  static const poly = CreateProductionDesignSpecResponsePrefsSpecPackagingEnum._(r'poly');
   static const premiumBox = CreateProductionDesignSpecResponsePrefsSpecPackagingEnum._(r'premium_box');
 
   /// List of all possible values in this [enum][CreateProductionDesignSpecResponsePrefsSpecPackagingEnum].
   static const values = <CreateProductionDesignSpecResponsePrefsSpecPackagingEnum>[
-    poly,
     box,
+    poly,
     premiumBox,
   ];
 
@@ -418,8 +418,8 @@ class CreateProductionDesignSpecResponsePrefsSpecPackagingEnumTypeTransformer {
   CreateProductionDesignSpecResponsePrefsSpecPackagingEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'poly': return CreateProductionDesignSpecResponsePrefsSpecPackagingEnum.poly;
         case r'box': return CreateProductionDesignSpecResponsePrefsSpecPackagingEnum.box;
+        case r'poly': return CreateProductionDesignSpecResponsePrefsSpecPackagingEnum.poly;
         case r'premium_box': return CreateProductionDesignSpecResponsePrefsSpecPackagingEnum.premiumBox;
         default:
           if (allowNull == false) {

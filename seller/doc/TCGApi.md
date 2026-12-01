@@ -39,7 +39,7 @@ Method | HTTP request | Description
 
 
 # **createTcgChallenge**
-> TcgResponse createTcgChallenge(game)
+> TcgResponse createTcgChallenge(game, deckIdRequest)
 
 Open a 1v1 challenge with one of your decks; another player joins it.
 
@@ -55,9 +55,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = TCGApi();
 final game = game_example; // String | 
+final deckIdRequest = DeckIdRequest(); // DeckIdRequest | 
 
 try {
-    final result = api_instance.createTcgChallenge(game);
+    final result = api_instance.createTcgChallenge(game, deckIdRequest);
     print(result);
 } catch (e) {
     print('Exception when calling TCGApi->createTcgChallenge: $e\n');
@@ -69,6 +70,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **String**|  | 
+ **deckIdRequest** | **DeckIdRequest**|  | [optional] 
 
 ### Return type
 
@@ -80,13 +82,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createTcgDeck**
-> CreateTcgDeckResponse createTcgDeck(game)
+> CreateTcgDeckResponse createTcgDeck(game, createTcgDeckRequest)
 
 Create (no id) or update a deck: its lead (Crew Boss, Mastermind or Keeper) and 40 cards you own, checked against the deck rules of its game.
 
@@ -102,9 +104,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = TCGApi();
 final game = game_example; // String | 
+final createTcgDeckRequest = CreateTcgDeckRequest(); // CreateTcgDeckRequest | 
 
 try {
-    final result = api_instance.createTcgDeck(game);
+    final result = api_instance.createTcgDeck(game, createTcgDeckRequest);
     print(result);
 } catch (e) {
     print('Exception when calling TCGApi->createTcgDeck: $e\n');
@@ -116,6 +119,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **String**|  | 
+ **createTcgDeckRequest** | **CreateTcgDeckRequest**|  | [optional] 
 
 ### Return type
 
@@ -127,13 +131,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createTcgMatchAct**
-> TcgResponse createTcgMatchAct(id)
+> TcgResponse createTcgMatchAct(id, createTcgMatchActRequest)
 
 Make one move: { action } as listed in the match's legal moves. The engine checks it.
 
@@ -149,9 +153,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = TCGApi();
 final id = id_example; // String | 
+final createTcgMatchActRequest = CreateTcgMatchActRequest(); // CreateTcgMatchActRequest | 
 
 try {
-    final result = api_instance.createTcgMatchAct(id);
+    final result = api_instance.createTcgMatchAct(id, createTcgMatchActRequest);
     print(result);
 } catch (e) {
     print('Exception when calling TCGApi->createTcgMatchAct: $e\n');
@@ -163,6 +168,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **createTcgMatchActRequest** | **CreateTcgMatchActRequest**|  | [optional] 
 
 ### Return type
 
@@ -174,13 +180,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createTcgMatchJoin**
-> TcgResponse createTcgMatchJoin(id)
+> TcgResponse createTcgMatchJoin(id, deckIdRequest)
 
 Join an open 1v1 challenge with one of your decks.
 
@@ -196,9 +202,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = TCGApi();
 final id = id_example; // String | 
+final deckIdRequest = DeckIdRequest(); // DeckIdRequest | 
 
 try {
-    final result = api_instance.createTcgMatchJoin(id);
+    final result = api_instance.createTcgMatchJoin(id, deckIdRequest);
     print(result);
 } catch (e) {
     print('Exception when calling TCGApi->createTcgMatchJoin: $e\n');
@@ -210,6 +217,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **deckIdRequest** | **DeckIdRequest**|  | [optional] 
 
 ### Return type
 
@@ -221,7 +229,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -274,7 +282,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createTcgPractice**
-> TcgResponse createTcgPractice(game)
+> TcgResponse createTcgPractice(game, deckIdRequest)
 
 Start a practice match against the house bot with one of your decks.
 
@@ -290,9 +298,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = TCGApi();
 final game = game_example; // String | 
+final deckIdRequest = DeckIdRequest(); // DeckIdRequest | 
 
 try {
-    final result = api_instance.createTcgPractice(game);
+    final result = api_instance.createTcgPractice(game, deckIdRequest);
     print(result);
 } catch (e) {
     print('Exception when calling TCGApi->createTcgPractice: $e\n');
@@ -304,6 +313,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **String**|  | 
+ **deckIdRequest** | **DeckIdRequest**|  | [optional] 
 
 ### Return type
 
@@ -315,13 +325,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createTcgQueue**
-> CreateTcgQueueResponse createTcgQueue(game)
+> CreateTcgQueueResponse createTcgQueue(game, deckIdRequest)
 
 Join the ranked queue with an owned, legal deck (free). Returns the match at once when an opponent fits.
 
@@ -337,9 +347,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = TCGApi();
 final game = game_example; // String | 
+final deckIdRequest = DeckIdRequest(); // DeckIdRequest | 
 
 try {
-    final result = api_instance.createTcgQueue(game);
+    final result = api_instance.createTcgQueue(game, deckIdRequest);
     print(result);
 } catch (e) {
     print('Exception when calling TCGApi->createTcgQueue: $e\n');
@@ -351,6 +362,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **String**|  | 
+ **deckIdRequest** | **DeckIdRequest**|  | [optional] 
 
 ### Return type
 
@@ -362,13 +374,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createTcgStarter**
-> CreateTcgStarterResponse createTcgStarter(game)
+> CreateTcgStarterResponse createTcgStarter(game, createTcgStarterRequest)
 
 Claim the free starter deck for a game, choosing its faction (once per account; account-bound, untradeable).
 
@@ -384,9 +396,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = TCGApi();
 final game = game_example; // String | 
+final createTcgStarterRequest = CreateTcgStarterRequest(); // CreateTcgStarterRequest | 
 
 try {
-    final result = api_instance.createTcgStarter(game);
+    final result = api_instance.createTcgStarter(game, createTcgStarterRequest);
     print(result);
 } catch (e) {
     print('Exception when calling TCGApi->createTcgStarter: $e\n');
@@ -398,6 +411,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **String**|  | 
+ **createTcgStarterRequest** | **CreateTcgStarterRequest**|  | [optional] 
 
 ### Return type
 
@@ -409,13 +423,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createTcgTable**
-> TcgResponse createTcgTable(game)
+> TcgResponse createTcgTable(game, createTcgTableRequest)
 
 Sit at a table with your free starter deck (claimed now if you never did: starter names it, else one is picked for you): joins the oldest open 1v1 challenge, or opens one; already waiting, your own seat back.
 
@@ -431,9 +445,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = TCGApi();
 final game = game_example; // String | 
+final createTcgTableRequest = CreateTcgTableRequest(); // CreateTcgTableRequest | 
 
 try {
-    final result = api_instance.createTcgTable(game);
+    final result = api_instance.createTcgTable(game, createTcgTableRequest);
     print(result);
 } catch (e) {
     print('Exception when calling TCGApi->createTcgTable: $e\n');
@@ -445,6 +460,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **String**|  | 
+ **createTcgTableRequest** | **CreateTcgTableRequest**|  | [optional] 
 
 ### Return type
 
@@ -456,13 +472,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createTcgTournament**
-> CreateTcgTournamentResponse createTcgTournament(game)
+> CreateTcgTournamentResponse createTcgTournament(game, createTcgTournamentRequest)
 
 Host a Swiss tournament: name, optional top cut (4 or 8), round length, player cap and start time.
 
@@ -478,9 +494,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = TCGApi();
 final game = game_example; // String | 
+final createTcgTournamentRequest = CreateTcgTournamentRequest(); // CreateTcgTournamentRequest | 
 
 try {
-    final result = api_instance.createTcgTournament(game);
+    final result = api_instance.createTcgTournament(game, createTcgTournamentRequest);
     print(result);
 } catch (e) {
     print('Exception when calling TCGApi->createTcgTournament: $e\n');
@@ -492,6 +509,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **String**|  | 
+ **createTcgTournamentRequest** | **CreateTcgTournamentRequest**|  | [optional] 
 
 ### Return type
 
@@ -503,7 +521,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -556,7 +574,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createTcgTournamentRegister**
-> TcgTournamentResponse createTcgTournamentRegister(id)
+> TcgTournamentResponse createTcgTournamentRegister(id, deckIdRequest)
 
 Enter a tournament with an owned, legal deck before it starts.
 
@@ -572,9 +590,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = TCGApi();
 final id = id_example; // String | 
+final deckIdRequest = DeckIdRequest(); // DeckIdRequest | 
 
 try {
-    final result = api_instance.createTcgTournamentRegister(id);
+    final result = api_instance.createTcgTournamentRegister(id, deckIdRequest);
     print(result);
 } catch (e) {
     print('Exception when calling TCGApi->createTcgTournamentRegister: $e\n');
@@ -586,6 +605,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **deckIdRequest** | **DeckIdRequest**|  | [optional] 
 
 ### Return type
 
@@ -597,7 +617,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

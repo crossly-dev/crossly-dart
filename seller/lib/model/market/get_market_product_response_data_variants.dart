@@ -16,8 +16,8 @@ class GetMarketProductResponseDataVariants {
     @required this.id,
     @required this.label,
     @required this.sortKey,
-    @required this.skuId,
     this.externalId,
+    @required this.skuId,
     this.externalSource,
     this.externalSyncedAt,
     this.lastSaleCents,
@@ -33,9 +33,9 @@ class GetMarketProductResponseDataVariants {
 
   num sortKey;
 
-  String skuId;
-
   String externalId;
+
+  String skuId;
 
   String externalSource;
 
@@ -56,8 +56,8 @@ class GetMarketProductResponseDataVariants {
      other.id == id &&
      other.label == label &&
      other.sortKey == sortKey &&
-     other.skuId == skuId &&
      other.externalId == externalId &&
+     other.skuId == skuId &&
      other.externalSource == externalSource &&
      other.externalSyncedAt == externalSyncedAt &&
      other.lastSaleCents == lastSaleCents &&
@@ -72,8 +72,8 @@ class GetMarketProductResponseDataVariants {
     (id == null ? 0 : id.hashCode) +
     (label == null ? 0 : label.hashCode) +
     (sortKey == null ? 0 : sortKey.hashCode) +
-    (skuId == null ? 0 : skuId.hashCode) +
     (externalId == null ? 0 : externalId.hashCode) +
+    (skuId == null ? 0 : skuId.hashCode) +
     (externalSource == null ? 0 : externalSource.hashCode) +
     (externalSyncedAt == null ? 0 : externalSyncedAt.hashCode) +
     (lastSaleCents == null ? 0 : lastSaleCents.hashCode) +
@@ -83,17 +83,17 @@ class GetMarketProductResponseDataVariants {
     (bestAskCents == null ? 0 : bestAskCents.hashCode);
 
   @override
-  String toString() => 'GetMarketProductResponseDataVariants[id=$id, label=$label, sortKey=$sortKey, skuId=$skuId, externalId=$externalId, externalSource=$externalSource, externalSyncedAt=$externalSyncedAt, lastSaleCents=$lastSaleCents, tradesCount=$tradesCount, lastSaleAt=$lastSaleAt, bestBidCents=$bestBidCents, bestAskCents=$bestAskCents]';
+  String toString() => 'GetMarketProductResponseDataVariants[id=$id, label=$label, sortKey=$sortKey, externalId=$externalId, skuId=$skuId, externalSource=$externalSource, externalSyncedAt=$externalSyncedAt, lastSaleCents=$lastSaleCents, tradesCount=$tradesCount, lastSaleAt=$lastSaleAt, bestBidCents=$bestBidCents, bestAskCents=$bestAskCents]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'id'] = id;
       json[r'label'] = label;
       json[r'sortKey'] = sortKey;
-      json[r'skuId'] = skuId;
     if (externalId != null) {
       json[r'externalId'] = externalId;
     }
+      json[r'skuId'] = skuId;
     if (externalSource != null) {
       json[r'externalSource'] = externalSource;
     }
@@ -128,8 +128,8 @@ class GetMarketProductResponseDataVariants {
         sortKey: json[r'sortKey'] == null
           ? null
           : num.parse(json[r'sortKey'].toString()),
-        skuId: mapValueOfType<String>(json, r'skuId'),
         externalId: mapValueOfType<String>(json, r'externalId'),
+        skuId: mapValueOfType<String>(json, r'skuId'),
         externalSource: mapValueOfType<String>(json, r'externalSource'),
         externalSyncedAt: mapDateTime(json, r'externalSyncedAt', ''),
         lastSaleCents: json[r'lastSaleCents'] == null

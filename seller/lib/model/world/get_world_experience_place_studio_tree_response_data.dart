@@ -147,8 +147,8 @@ class GetWorldExperiencePlaceStudioTreeResponseDataRoleEnum {
   String toJson() => value;
 
   static const owner = GetWorldExperiencePlaceStudioTreeResponseDataRoleEnum._(r'owner');
-  static const admin = GetWorldExperiencePlaceStudioTreeResponseDataRoleEnum._(r'admin');
   static const editor = GetWorldExperiencePlaceStudioTreeResponseDataRoleEnum._(r'editor');
+  static const admin = GetWorldExperiencePlaceStudioTreeResponseDataRoleEnum._(r'admin');
   static const scripter = GetWorldExperiencePlaceStudioTreeResponseDataRoleEnum._(r'scripter');
   static const builder = GetWorldExperiencePlaceStudioTreeResponseDataRoleEnum._(r'builder');
   static const tester = GetWorldExperiencePlaceStudioTreeResponseDataRoleEnum._(r'tester');
@@ -157,8 +157,8 @@ class GetWorldExperiencePlaceStudioTreeResponseDataRoleEnum {
   /// List of all possible values in this [enum][GetWorldExperiencePlaceStudioTreeResponseDataRoleEnum].
   static const values = <GetWorldExperiencePlaceStudioTreeResponseDataRoleEnum>[
     owner,
-    admin,
     editor,
+    admin,
     scripter,
     builder,
     tester,
@@ -195,8 +195,8 @@ class GetWorldExperiencePlaceStudioTreeResponseDataRoleEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'owner': return GetWorldExperiencePlaceStudioTreeResponseDataRoleEnum.owner;
-        case r'admin': return GetWorldExperiencePlaceStudioTreeResponseDataRoleEnum.admin;
         case r'editor': return GetWorldExperiencePlaceStudioTreeResponseDataRoleEnum.editor;
+        case r'admin': return GetWorldExperiencePlaceStudioTreeResponseDataRoleEnum.admin;
         case r'scripter': return GetWorldExperiencePlaceStudioTreeResponseDataRoleEnum.scripter;
         case r'builder': return GetWorldExperiencePlaceStudioTreeResponseDataRoleEnum.builder;
         case r'tester': return GetWorldExperiencePlaceStudioTreeResponseDataRoleEnum.tester;

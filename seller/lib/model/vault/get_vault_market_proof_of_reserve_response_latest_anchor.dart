@@ -149,14 +149,14 @@ class GetVaultMarketProofOfReserveResponseLatestAnchorReasonEnum {
 
   String toJson() => value;
 
-  static const pending = GetVaultMarketProofOfReserveResponseLatestAnchorReasonEnum._(r'pending');
   static const off = GetVaultMarketProofOfReserveResponseLatestAnchorReasonEnum._(r'off');
+  static const pending = GetVaultMarketProofOfReserveResponseLatestAnchorReasonEnum._(r'pending');
   static const retrying = GetVaultMarketProofOfReserveResponseLatestAnchorReasonEnum._(r'retrying');
 
   /// List of all possible values in this [enum][GetVaultMarketProofOfReserveResponseLatestAnchorReasonEnum].
   static const values = <GetVaultMarketProofOfReserveResponseLatestAnchorReasonEnum>[
-    pending,
     off,
+    pending,
     retrying,
   ];
 
@@ -189,8 +189,8 @@ class GetVaultMarketProofOfReserveResponseLatestAnchorReasonEnumTypeTransformer 
   GetVaultMarketProofOfReserveResponseLatestAnchorReasonEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'pending': return GetVaultMarketProofOfReserveResponseLatestAnchorReasonEnum.pending;
         case r'off': return GetVaultMarketProofOfReserveResponseLatestAnchorReasonEnum.off;
+        case r'pending': return GetVaultMarketProofOfReserveResponseLatestAnchorReasonEnum.pending;
         case r'retrying': return GetVaultMarketProofOfReserveResponseLatestAnchorReasonEnum.retrying;
         default:
           if (allowNull == false) {

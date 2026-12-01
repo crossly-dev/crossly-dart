@@ -23,7 +23,9 @@ class WorldsBadgesApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<Response> createWorldExperienceBadgeWithHttpInfo(String experienceId,) async {
+  ///
+  /// * [CreateWorldExperienceBadgeRequest] createWorldExperienceBadgeRequest:
+  Future<Response> createWorldExperienceBadgeWithHttpInfo(String experienceId, { CreateWorldExperienceBadgeRequest createWorldExperienceBadgeRequest, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -34,14 +36,14 @@ class WorldsBadgesApi {
       .replaceAll('{experienceId}', experienceId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldExperienceBadgeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -61,8 +63,10 @@ class WorldsBadgesApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<CreateWorldExperienceBadgeResponse> createWorldExperienceBadge(String experienceId,) async {
-    final response = await createWorldExperienceBadgeWithHttpInfo(experienceId,);
+  ///
+  /// * [CreateWorldExperienceBadgeRequest] createWorldExperienceBadgeRequest:
+  Future<CreateWorldExperienceBadgeResponse> createWorldExperienceBadge(String experienceId, { CreateWorldExperienceBadgeRequest createWorldExperienceBadgeRequest, }) async {
+    final response = await createWorldExperienceBadgeWithHttpInfo(experienceId,  createWorldExperienceBadgeRequest: createWorldExperienceBadgeRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -305,19 +309,25 @@ class WorldsBadgesApi {
   /// Show (or hide) the game badges you hold on your person page. Off by default.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateWorldBadgeProfileWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateWorldBadgeProfileRequest] updateWorldBadgeProfileRequest:
+  Future<Response> updateWorldBadgeProfileWithHttpInfo({ UpdateWorldBadgeProfileRequest updateWorldBadgeProfileRequest, }) async {
+    // Verify required params are set.
+
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/badges/profile';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWorldBadgeProfileRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -333,8 +343,12 @@ class WorldsBadgesApi {
   }
 
   /// Show (or hide) the game badges you hold on your person page. Off by default.
-  Future<UpdateWorldBadgeProfileResponse> updateWorldBadgeProfile() async {
-    final response = await updateWorldBadgeProfileWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateWorldBadgeProfileRequest] updateWorldBadgeProfileRequest:
+  Future<UpdateWorldBadgeProfileResponse> updateWorldBadgeProfile({ UpdateWorldBadgeProfileRequest updateWorldBadgeProfileRequest, }) async {
+    final response = await updateWorldBadgeProfileWithHttpInfo( updateWorldBadgeProfileRequest: updateWorldBadgeProfileRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -357,7 +371,9 @@ class WorldsBadgesApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] badgeId (required):
-  Future<Response> updateWorldExperienceBadgeWithHttpInfo(String experienceId, String badgeId,) async {
+  ///
+  /// * [UpdateWorldExperienceBadgeRequest] updateWorldExperienceBadgeRequest:
+  Future<Response> updateWorldExperienceBadgeWithHttpInfo(String experienceId, String badgeId, { UpdateWorldExperienceBadgeRequest updateWorldExperienceBadgeRequest, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -372,14 +388,14 @@ class WorldsBadgesApi {
       .replaceAll('{badgeId}', badgeId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWorldExperienceBadgeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -401,8 +417,10 @@ class WorldsBadgesApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] badgeId (required):
-  Future<CreateWorldExperienceBadgeResponse> updateWorldExperienceBadge(String experienceId, String badgeId,) async {
-    final response = await updateWorldExperienceBadgeWithHttpInfo(experienceId, badgeId,);
+  ///
+  /// * [UpdateWorldExperienceBadgeRequest] updateWorldExperienceBadgeRequest:
+  Future<CreateWorldExperienceBadgeResponse> updateWorldExperienceBadge(String experienceId, String badgeId, { UpdateWorldExperienceBadgeRequest updateWorldExperienceBadgeRequest, }) async {
+    final response = await updateWorldExperienceBadgeWithHttpInfo(experienceId, badgeId,  updateWorldExperienceBadgeRequest: updateWorldExperienceBadgeRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

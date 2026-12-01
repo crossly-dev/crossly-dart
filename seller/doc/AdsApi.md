@@ -15,15 +15,21 @@ Method | HTTP request | Description
 [**createListingAdCampaign**](AdsApi.md#createlistingadcampaign) | **POST** /v1/listing-ads/{platform}/campaigns | Create a campaign on the marketplace: program (promoted_listing_rate = eBay General, a % of the sale; cpc_campaign = eBay Priority, a daily budget), name, ratePct or dailyBudgetCents, startsAt/endsAt, and the program fields. Idempotency-Key supported.
 [**createListingAdCampaignListing**](AdsApi.md#createlistingadcampaignlisting) | **POST** /v1/listing-ads/{platform}/campaigns/{campaignId}/listings | Promote listings in a marketplace campaign. platformListingIds are Crossly platform-listing ids on that marketplace; ratePct sets the ad rate (eBay General). One result per listing.
 [**createListingAdCampaignListingRemove**](AdsApi.md#createlistingadcampaignlistingremove) | **POST** /v1/listing-ads/{platform}/campaigns/{campaignId}/listings/remove | Stop promoting listings in a marketplace campaign. One result per listing.
+[**createMarketplaceAdCampaignEnrol**](AdsApi.md#createmarketplaceadcampaignenrol) | **POST** /v1/marketplace-ads/{platform}/campaigns/{campaignId}/enrol | Add and remove listings in a marketplace campaign as one reviewed change: add / remove (Crossly platform-listing ids), ratePct, marginGuard (default on: skip a listing whose price minus the ad fee falls below its break-even floor), lowerRateToMargin, dryRun. Returns the plan (create / edit / remove / unchanged / skip) and, unless dryRun, one outcome per change.
+[**createMarketplaceAdRule**](AdsApi.md#createmarketplaceadrule) | **POST** /v1/marketplace-ads/rules | Create an auto-enrol rule: platform, campaignId, filters (minDaysListed, category, priceMinCents, priceMaxCents, labels), ratePct, maxRateByMargin. It runs daily: matching live listings join the campaign behind the margin guard, and ones it enrolled that stop matching leave. Idempotency-Key supported.
+[**createMarketplaceAdRuleRun**](AdsApi.md#createmarketplaceadrulerun) | **POST** /v1/marketplace-ads/rules/{id}/run | Run an auto-enrol rule now. dryRun=true returns the plan (create / remove / skip with the reason) and changes nothing.
 [**createSponsoredAdBillingTopupLink**](AdsApi.md#createsponsoredadbillingtopuplink) | **POST** /v1/sponsored-ads/billing/topup-link | A Stripe Checkout link that adds amountCents ($5–$10,000) to the ad balance when the seller pays it. Nothing is charged until they do. Use an Idempotency-Key to get the same link back on a retry.
 [**createSponsoredAdBoostRemove**](AdsApi.md#createsponsoredadboostremove) | **POST** /v1/sponsored-ads/boosts/remove | Stop boosting listings in bulk.
 [**createSponsoredAdCampaign**](AdsApi.md#createsponsoredadcampaign) | **POST** /v1/sponsored-ads/campaigns | Create a Sponsored Listings campaign: name, dailyBudgetCents (≥100), optional totalBudgetCents, defaultBidCents (5–10000; the max bid under bidStrategy \"auto\"), placements (search, browse, product_page, home_rail, storefront, worlds_surface), goal (sales | visits), optional targetCategories / targetRegions (ISO countries) / targetDevices (mobile, desktop, app), optional startsAt/endsAt, listings [{platformListingId, bidCents?, boostBps? (100–2000, pay-on-sale Boost; null clears)}], keywords [{keyword, matchType broad|phrase|exact, negative?, bidCents?}], worldTargets [{kind showroom|convention, id, bidCents?, status?}] (your showroom or a convention you host, promoted in the Crossly World directory; at least one listing or world target), status active|draft. A catalog boost: targetType \"wholesale_catalog\" + targetCatalogId (your catalog), no listings, keywords or world targets; it ranks Sponsored in the wholesale directory. bidStrategy defaults to your account default. Clicks are charged from your ad funds (ad balance and/or CBX, ad credit first); with none it waits as out_of_budget.
 [**createSponsoredAdCampaignDuplicate**](AdsApi.md#createsponsoredadcampaignduplicate) | **POST** /v1/sponsored-ads/campaigns/{id}/duplicate | Copy a campaign (settings, listings, keywords) as a new draft.
 [**createSponsoredAdCampaignStatus**](AdsApi.md#createsponsoredadcampaignstatus) | **POST** /v1/sponsored-ads/campaigns/{id}/status | Set a campaign active (launch/resume), paused, or ended (final). Resuming with no ad funds to pay for clicks leaves it out_of_budget until you top up.
+[**deleteMarketplaceAdRule**](AdsApi.md#deletemarketplaceadrule) | **DELETE** /v1/marketplace-ads/rules/{id} | Delete an auto-enrol rule. Listings it enrolled stay in the campaign.
 [**getAdOffsite**](AdsApi.md#getadoffsite) | **GET** /v1/ads/offsite | Your offsite-ads opt-in and its terms.
 [**getAdOffsiteEligibility**](AdsApi.md#getadoffsiteeligibility) | **GET** /v1/ads/offsite/eligibility | Whether an item can run offsite, and why not.
 [**getAdOffsiteReport**](AdsApi.md#getadoffsitereport) | **GET** /v1/ads/offsite/report | What your offsite budget bought — including the misses.
 [**getListingAdListing**](AdsApi.md#getlistingadlisting) | **GET** /v1/listing-ads/listings/{listingId} | Every promotion of one listing: its Crossly campaigns and Boost, and each marketplace ad with status, campaign, rate and last sync.
+[**getMarketplaceAdCampaign**](AdsApi.md#getmarketplaceadcampaign) | **GET** /v1/marketplace-ads/{platform}/campaigns/{campaignId} | One marketplace campaign with its listings enrolled, sales while promoted and estimated ad fees (30 days).
+[**getMarketplaceAdRule**](AdsApi.md#getmarketplaceadrule) | **GET** /v1/marketplace-ads/rules/{id} | One auto-enrol rule.
 [**getSponsoredAdBilling**](AdsApi.md#getsponsoredadbilling) | **GET** /v1/sponsored-ads/billing | What pays for your ads: headroom across the billing rails (ad balance and/or CBX), unbilled click spend, settlement charges, daily spend, Boost fees and CBX ad-credit grants; funds is the full funds summary (same as /v1/sponsored-ads/funds). refresh=true re-reads the balance.
 [**getSponsoredAdBillingStatement**](AdsApi.md#getsponsoredadbillingstatement) | **GET** /v1/sponsored-ads/billing/statements/{month} | One month's ads statement: opening and closing ad balance, top-ups, click spend by campaign, how clicks were paid, credits, refunds and Boost fees.
 [**getSponsoredAdBillingStatementPdf**](AdsApi.md#getsponsoredadbillingstatementpdf) | **GET** /v1/sponsored-ads/billing/statements/{month}/pdf | One month's ads statement as a PDF.
@@ -34,6 +40,10 @@ Method | HTTP request | Description
 [**getSponsoredAdSetting**](AdsApi.md#getsponsoredadsetting) | **GET** /v1/sponsored-ads/settings | Ads quick settings: adsPaused, accountDailyCapCents and spentTodayCents, defaultBidStrategy, autoTopup.
 [**listListingAdCampaigns**](AdsApi.md#listlistingadcampaigns) | **GET** /v1/listing-ads/{platform}/campaigns | Your ad campaigns on one marketplace (cached up to 15 minutes; refresh=true asks the marketplace now).
 [**listListingAdPlatforms**](AdsApi.md#listlistingadplatforms) | **GET** /v1/listing-ads/platforms | The ads registry: each marketplace that sells promotion, its programs (kind, scope, campaign and listing fields), which verbs are wired / need a capture / are unsupported, and whether you are connected there.
+[**listMarketplaceAdCampaignCandidates**](AdsApi.md#listmarketplaceadcampaigncandidates) | **GET** /v1/marketplace-ads/{platform}/campaigns/{campaignId}/candidates | Your live listings on that marketplace that are not in this campaign (otherCampaignId when they sit in another).
+[**listMarketplaceAdCampaignListings**](AdsApi.md#listmarketplaceadcampaignlistings) | **GET** /v1/marketplace-ads/{platform}/campaigns/{campaignId}/listings | A marketplace campaign's enrolled listings: price, ad status, rate, the rule that enrolled it. Filters q, status; paged.
+[**listMarketplaceAdRules**](AdsApi.md#listmarketplaceadrules) | **GET** /v1/marketplace-ads/rules | The store's auto-enrol rules for marketplace campaigns, with each one's last run.
+[**listMarketplaceAds**](AdsApi.md#listmarketplaceads) | **GET** /v1/marketplace-ads | Every marketplace ad campaign in one list: platform, name, program, status, ad rate or budget, listings enrolled, sales while promoted and estimated ad fees over `days`. A marketplace Crossly cannot manage yet is one row with its state (not_connected, needs_capture, not_supported, error). Filters q, platform, status; sort platform | name | sales | listings; paged.
 [**listSponsoredAdBillingHistory**](AdsApi.md#listsponsoredadbillinghistory) | **GET** /v1/sponsored-ads/billing/history | Billing history newest first: top-ups (status, receipt number), click charges (how each was paid: ad balance, credit, CBX, written off), credits, refunds and Boost fees. kind filters; before (ISO time) pages; limit ≤ 100.
 [**listSponsoredAdBillingStatements**](AdsApi.md#listsponsoredadbillingstatements) | **GET** /v1/sponsored-ads/billing/statements | Months (YYYY-MM) with any ad billing activity, newest first.
 [**listSponsoredAdBoosts**](AdsApi.md#listsponsoredadboosts) | **GET** /v1/sponsored-ads/boosts | Boosted (pay-on-sale) listings: the rate, sales and fees taken so far. A boost lifts organic ranking by up to 10% and costs its rate only when the listing sells on Crossly.
@@ -42,6 +52,7 @@ Method | HTTP request | Description
 [**updateAdOffsite**](AdsApi.md#updateadoffsite) | **PUT** /v1/ads/offsite | Turn offsite ads on or off. Yours alone to set.
 [**updateListingAdCampaign**](AdsApi.md#updatelistingadcampaign) | **PATCH** /v1/listing-ads/{platform}/campaigns/{campaignId} | Change a marketplace campaign: name, dailyBudgetCents, endsAt (null clears), status paused | running | ended.
 [**updateListingAdListingRate**](AdsApi.md#updatelistingadlistingrate) | **PUT** /v1/listing-ads/{platform}/listings/{platformListingId}/rate | Change one promoted listing's ad rate (percent of the sale) in the campaign it is in.
+[**updateMarketplaceAdRule**](AdsApi.md#updatemarketplaceadrule) | **PATCH** /v1/marketplace-ads/rules/{id} | Change an auto-enrol rule: name, campaignId, filters, ratePct, maxRateByMargin, enabled.
 [**updateSponsoredAdBillingAutoTopup**](AdsApi.md#updatesponsoredadbillingautotopup) | **PUT** /v1/sponsored-ads/billing/auto-topup | Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it), amountCents (how much). Needs a saved payment method (the first top-up saves it).
 [**updateSponsoredAdBoost**](AdsApi.md#updatesponsoredadboost) | **PUT** /v1/sponsored-ads/boosts | Boost listings in bulk (platformListingIds, upliftBps 100–2000 = 1–20%), or change their rate. Your own live Crossly listings only.
 [**updateSponsoredAdCampaign**](AdsApi.md#updatesponsoredadcampaign) | **PATCH** /v1/sponsored-ads/campaigns/{id} | Edit a campaign. Any of the create fields; listings and keywords, when given, replace the current set. Raising the total budget resumes a campaign stopped by it.
@@ -49,7 +60,7 @@ Method | HTTP request | Description
 
 
 # **createAdOffsiteCampaign**
-> CreateAdOffsiteCampaignResponse createAdOffsiteCampaign()
+> CreateAdOffsiteCampaignResponse createAdOffsiteCampaign(createAdOffsiteCampaignRequest)
 
 Launch an offsite campaign for an item.
 
@@ -66,9 +77,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = AdsApi();
+final createAdOffsiteCampaignRequest = CreateAdOffsiteCampaignRequest(); // CreateAdOffsiteCampaignRequest | 
 
 try {
-    final result = api_instance.createAdOffsiteCampaign();
+    final result = api_instance.createAdOffsiteCampaign(createAdOffsiteCampaignRequest);
     print(result);
 } catch (e) {
     print('Exception when calling AdsApi->createAdOffsiteCampaign: $e\n');
@@ -76,7 +88,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAdOffsiteCampaignRequest** | **CreateAdOffsiteCampaignRequest**|  | 
 
 ### Return type
 
@@ -88,7 +103,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -139,7 +154,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createListingAdBulkAdd**
-> CreateListingAdBulkAddResponse createListingAdBulkAdd()
+> CreateListingAdBulkAddResponse createListingAdBulkAdd(createListingAdBulkAddRequest)
 
 Add listings to a campaign by master listing id: each listing's live row on `platform` joins campaignId (a Crossly campaign uuid, or the marketplace's campaign id). A listing not live there is its own failed result.
 
@@ -154,9 +169,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = AdsApi();
+final createListingAdBulkAddRequest = CreateListingAdBulkAddRequest(); // CreateListingAdBulkAddRequest | 
 
 try {
-    final result = api_instance.createListingAdBulkAdd();
+    final result = api_instance.createListingAdBulkAdd(createListingAdBulkAddRequest);
     print(result);
 } catch (e) {
     print('Exception when calling AdsApi->createListingAdBulkAdd: $e\n');
@@ -164,7 +180,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingAdBulkAddRequest** | **CreateListingAdBulkAddRequest**|  | 
 
 ### Return type
 
@@ -176,13 +195,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createListingAdCampaign**
-> CreateListingAdCampaignResponse createListingAdCampaign(platform)
+> CreateListingAdCampaignResponse createListingAdCampaign(platform, createListingAdCampaignRequest)
 
 Create a campaign on the marketplace: program (promoted_listing_rate = eBay General, a % of the sale; cpc_campaign = eBay Priority, a daily budget), name, ratePct or dailyBudgetCents, startsAt/endsAt, and the program fields. Idempotency-Key supported.
 
@@ -198,9 +217,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = AdsApi();
 final platform = platform_example; // String | 
+final createListingAdCampaignRequest = CreateListingAdCampaignRequest(); // CreateListingAdCampaignRequest | 
 
 try {
-    final result = api_instance.createListingAdCampaign(platform);
+    final result = api_instance.createListingAdCampaign(platform, createListingAdCampaignRequest);
     print(result);
 } catch (e) {
     print('Exception when calling AdsApi->createListingAdCampaign: $e\n');
@@ -212,6 +232,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **String**|  | 
+ **createListingAdCampaignRequest** | **CreateListingAdCampaignRequest**|  | 
 
 ### Return type
 
@@ -223,13 +244,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createListingAdCampaignListing**
-> CreateListingAdCampaignListingResponse createListingAdCampaignListing(platform, campaignId)
+> CreateListingAdCampaignListingResponse createListingAdCampaignListing(platform, campaignId, createListingAdCampaignListingRequest)
 
 Promote listings in a marketplace campaign. platformListingIds are Crossly platform-listing ids on that marketplace; ratePct sets the ad rate (eBay General). One result per listing.
 
@@ -246,9 +267,10 @@ import 'package:crossly/api.dart';
 final api_instance = AdsApi();
 final platform = platform_example; // String | 
 final campaignId = campaignId_example; // String | 
+final createListingAdCampaignListingRequest = CreateListingAdCampaignListingRequest(); // CreateListingAdCampaignListingRequest | 
 
 try {
-    final result = api_instance.createListingAdCampaignListing(platform, campaignId);
+    final result = api_instance.createListingAdCampaignListing(platform, campaignId, createListingAdCampaignListingRequest);
     print(result);
 } catch (e) {
     print('Exception when calling AdsApi->createListingAdCampaignListing: $e\n');
@@ -261,6 +283,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **String**|  | 
  **campaignId** | **String**|  | 
+ **createListingAdCampaignListingRequest** | **CreateListingAdCampaignListingRequest**|  | 
 
 ### Return type
 
@@ -272,13 +295,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createListingAdCampaignListingRemove**
-> CreateListingAdCampaignListingResponse createListingAdCampaignListingRemove(platform, campaignId)
+> CreateListingAdCampaignListingResponse createListingAdCampaignListingRemove(platform, campaignId, createSponsoredAdBoostRemoveRequest)
 
 Stop promoting listings in a marketplace campaign. One result per listing.
 
@@ -295,9 +318,10 @@ import 'package:crossly/api.dart';
 final api_instance = AdsApi();
 final platform = platform_example; // String | 
 final campaignId = campaignId_example; // String | 
+final createSponsoredAdBoostRemoveRequest = CreateSponsoredAdBoostRemoveRequest(); // CreateSponsoredAdBoostRemoveRequest | 
 
 try {
-    final result = api_instance.createListingAdCampaignListingRemove(platform, campaignId);
+    final result = api_instance.createListingAdCampaignListingRemove(platform, campaignId, createSponsoredAdBoostRemoveRequest);
     print(result);
 } catch (e) {
     print('Exception when calling AdsApi->createListingAdCampaignListingRemove: $e\n');
@@ -310,6 +334,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **String**|  | 
  **campaignId** | **String**|  | 
+ **createSponsoredAdBoostRemoveRequest** | **CreateSponsoredAdBoostRemoveRequest**|  | 
 
 ### Return type
 
@@ -321,13 +346,160 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createMarketplaceAdCampaignEnrol**
+> CreateMarketplaceAdCampaignEnrolResponse createMarketplaceAdCampaignEnrol(platform, campaignId, createMarketplaceAdCampaignEnrolRequest)
+
+Add and remove listings in a marketplace campaign as one reviewed change: add / remove (Crossly platform-listing ids), ratePct, marginGuard (default on: skip a listing whose price minus the ad fee falls below its break-even floor), lowerRateToMargin, dryRun. Returns the plan (create / edit / remove / unchanged / skip) and, unless dryRun, one outcome per change.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = AdsApi();
+final platform = platform_example; // String | 
+final campaignId = campaignId_example; // String | 
+final createMarketplaceAdCampaignEnrolRequest = CreateMarketplaceAdCampaignEnrolRequest(); // CreateMarketplaceAdCampaignEnrolRequest | 
+
+try {
+    final result = api_instance.createMarketplaceAdCampaignEnrol(platform, campaignId, createMarketplaceAdCampaignEnrolRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling AdsApi->createMarketplaceAdCampaignEnrol: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **platform** | **String**|  | 
+ **campaignId** | **String**|  | 
+ **createMarketplaceAdCampaignEnrolRequest** | **CreateMarketplaceAdCampaignEnrolRequest**|  | 
+
+### Return type
+
+**CreateMarketplaceAdCampaignEnrolResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createMarketplaceAdRule**
+> MarketplaceAdRuleResponse createMarketplaceAdRule(createMarketplaceAdRuleRequest)
+
+Create an auto-enrol rule: platform, campaignId, filters (minDaysListed, category, priceMinCents, priceMaxCents, labels), ratePct, maxRateByMargin. It runs daily: matching live listings join the campaign behind the margin guard, and ones it enrolled that stop matching leave. Idempotency-Key supported.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = AdsApi();
+final createMarketplaceAdRuleRequest = CreateMarketplaceAdRuleRequest(); // CreateMarketplaceAdRuleRequest | 
+
+try {
+    final result = api_instance.createMarketplaceAdRule(createMarketplaceAdRuleRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling AdsApi->createMarketplaceAdRule: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createMarketplaceAdRuleRequest** | **CreateMarketplaceAdRuleRequest**|  | 
+
+### Return type
+
+**MarketplaceAdRuleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createMarketplaceAdRuleRun**
+> CreateMarketplaceAdRuleRunResponse createMarketplaceAdRuleRun(id, createMarketplaceAdRuleRunRequest)
+
+Run an auto-enrol rule now. dryRun=true returns the plan (create / remove / skip with the reason) and changes nothing.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = AdsApi();
+final id = id_example; // String | 
+final createMarketplaceAdRuleRunRequest = CreateMarketplaceAdRuleRunRequest(); // CreateMarketplaceAdRuleRunRequest | 
+
+try {
+    final result = api_instance.createMarketplaceAdRuleRun(id, createMarketplaceAdRuleRunRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling AdsApi->createMarketplaceAdRuleRun: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **createMarketplaceAdRuleRunRequest** | **CreateMarketplaceAdRuleRunRequest**|  | [optional] 
+
+### Return type
+
+**CreateMarketplaceAdRuleRunResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createSponsoredAdBillingTopupLink**
-> CreateSponsoredAdBillingTopupLinkResponse createSponsoredAdBillingTopupLink()
+> CreateSponsoredAdBillingTopupLinkResponse createSponsoredAdBillingTopupLink(createSponsoredAdBillingTopupLinkRequest)
 
 A Stripe Checkout link that adds amountCents ($5–$10,000) to the ad balance when the seller pays it. Nothing is charged until they do. Use an Idempotency-Key to get the same link back on a retry.
 
@@ -342,9 +514,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = AdsApi();
+final createSponsoredAdBillingTopupLinkRequest = CreateSponsoredAdBillingTopupLinkRequest(); // CreateSponsoredAdBillingTopupLinkRequest | 
 
 try {
-    final result = api_instance.createSponsoredAdBillingTopupLink();
+    final result = api_instance.createSponsoredAdBillingTopupLink(createSponsoredAdBillingTopupLinkRequest);
     print(result);
 } catch (e) {
     print('Exception when calling AdsApi->createSponsoredAdBillingTopupLink: $e\n');
@@ -352,7 +525,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSponsoredAdBillingTopupLinkRequest** | **CreateSponsoredAdBillingTopupLinkRequest**|  | 
 
 ### Return type
 
@@ -364,13 +540,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createSponsoredAdBoostRemove**
-> CreateSponsoredAdBoostRemoveResponse createSponsoredAdBoostRemove()
+> CreateSponsoredAdBoostRemoveResponse createSponsoredAdBoostRemove(createSponsoredAdBoostRemoveRequest)
 
 Stop boosting listings in bulk.
 
@@ -385,9 +561,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = AdsApi();
+final createSponsoredAdBoostRemoveRequest = CreateSponsoredAdBoostRemoveRequest(); // CreateSponsoredAdBoostRemoveRequest | 
 
 try {
-    final result = api_instance.createSponsoredAdBoostRemove();
+    final result = api_instance.createSponsoredAdBoostRemove(createSponsoredAdBoostRemoveRequest);
     print(result);
 } catch (e) {
     print('Exception when calling AdsApi->createSponsoredAdBoostRemove: $e\n');
@@ -395,7 +572,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSponsoredAdBoostRemoveRequest** | **CreateSponsoredAdBoostRemoveRequest**|  | 
 
 ### Return type
 
@@ -407,13 +587,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createSponsoredAdCampaign**
-> SponsoredAdCampaignResponse createSponsoredAdCampaign()
+> SponsoredAdCampaignResponse createSponsoredAdCampaign(createSponsoredAdCampaignRequest)
 
 Create a Sponsored Listings campaign: name, dailyBudgetCents (≥100), optional totalBudgetCents, defaultBidCents (5–10000; the max bid under bidStrategy \"auto\"), placements (search, browse, product_page, home_rail, storefront, worlds_surface), goal (sales | visits), optional targetCategories / targetRegions (ISO countries) / targetDevices (mobile, desktop, app), optional startsAt/endsAt, listings [{platformListingId, bidCents?, boostBps? (100–2000, pay-on-sale Boost; null clears)}], keywords [{keyword, matchType broad|phrase|exact, negative?, bidCents?}], worldTargets [{kind showroom|convention, id, bidCents?, status?}] (your showroom or a convention you host, promoted in the Crossly World directory; at least one listing or world target), status active|draft. A catalog boost: targetType \"wholesale_catalog\" + targetCatalogId (your catalog), no listings, keywords or world targets; it ranks Sponsored in the wholesale directory. bidStrategy defaults to your account default. Clicks are charged from your ad funds (ad balance and/or CBX, ad credit first); with none it waits as out_of_budget.
 
@@ -428,9 +608,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = AdsApi();
+final createSponsoredAdCampaignRequest = CreateSponsoredAdCampaignRequest(); // CreateSponsoredAdCampaignRequest | 
 
 try {
-    final result = api_instance.createSponsoredAdCampaign();
+    final result = api_instance.createSponsoredAdCampaign(createSponsoredAdCampaignRequest);
     print(result);
 } catch (e) {
     print('Exception when calling AdsApi->createSponsoredAdCampaign: $e\n');
@@ -438,7 +619,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSponsoredAdCampaignRequest** | **CreateSponsoredAdCampaignRequest**|  | 
 
 ### Return type
 
@@ -450,7 +634,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -549,6 +733,53 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **deleteMarketplaceAdRule**
+> DeleteStoryResponse deleteMarketplaceAdRule(id)
+
+Delete an auto-enrol rule. Listings it enrolled stay in the campaign.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = AdsApi();
+final id = id_example; // String | 
+
+try {
+    final result = api_instance.deleteMarketplaceAdRule(id);
+    print(result);
+} catch (e) {
+    print('Exception when calling AdsApi->deleteMarketplaceAdRule: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**DeleteStoryResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **getAdOffsite**
 > GetAdOffsiteResponse getAdOffsite()
 
@@ -595,7 +826,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getAdOffsiteEligibility**
-> GetAdOffsiteEligibilityResponse getAdOffsiteEligibility()
+> GetAdOffsiteEligibilityResponse getAdOffsiteEligibility(network, category)
 
 Whether an item can run offsite, and why not.
 
@@ -612,9 +843,11 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = AdsApi();
+final network = network_example; // String | 
+final category = category_example; // String | 
 
 try {
-    final result = api_instance.getAdOffsiteEligibility();
+    final result = api_instance.getAdOffsiteEligibility(network, category);
     print(result);
 } catch (e) {
     print('Exception when calling AdsApi->getAdOffsiteEligibility: $e\n');
@@ -622,7 +855,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **network** | **String**|  | 
+ **category** | **String**|  | 
 
 ### Return type
 
@@ -731,8 +968,104 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **getMarketplaceAdCampaign**
+> GetMarketplaceAdCampaignResponse getMarketplaceAdCampaign(platform, campaignId)
+
+One marketplace campaign with its listings enrolled, sales while promoted and estimated ad fees (30 days).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = AdsApi();
+final platform = platform_example; // String | 
+final campaignId = campaignId_example; // String | 
+
+try {
+    final result = api_instance.getMarketplaceAdCampaign(platform, campaignId);
+    print(result);
+} catch (e) {
+    print('Exception when calling AdsApi->getMarketplaceAdCampaign: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **platform** | **String**|  | 
+ **campaignId** | **String**|  | 
+
+### Return type
+
+**GetMarketplaceAdCampaignResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getMarketplaceAdRule**
+> MarketplaceAdRuleResponse getMarketplaceAdRule(id)
+
+One auto-enrol rule.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = AdsApi();
+final id = id_example; // String | 
+
+try {
+    final result = api_instance.getMarketplaceAdRule(id);
+    print(result);
+} catch (e) {
+    print('Exception when calling AdsApi->getMarketplaceAdRule: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**MarketplaceAdRuleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **getSponsoredAdBilling**
-> GetSponsoredAdBillingResponse getSponsoredAdBilling()
+> GetSponsoredAdBillingResponse getSponsoredAdBilling(refresh)
 
 What pays for your ads: headroom across the billing rails (ad balance and/or CBX), unbilled click spend, settlement charges, daily spend, Boost fees and CBX ad-credit grants; funds is the full funds summary (same as /v1/sponsored-ads/funds). refresh=true re-reads the balance.
 
@@ -747,9 +1080,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = AdsApi();
+final refresh = true; // bool | 
 
 try {
-    final result = api_instance.getSponsoredAdBilling();
+    final result = api_instance.getSponsoredAdBilling(refresh);
     print(result);
 } catch (e) {
     print('Exception when calling AdsApi->getSponsoredAdBilling: $e\n');
@@ -757,7 +1091,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **refresh** | **bool**|  | [optional] 
 
 ### Return type
 
@@ -916,7 +1253,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getSponsoredAdCampaign**
-> SponsoredAdCampaignResponse getSponsoredAdCampaign(id)
+> SponsoredAdCampaignResponse getSponsoredAdCampaign(id, from, to)
 
 One campaign: settings, its listings (bid, suggested bid, live, per-listing stats) and keywords. A catalog boost (targetType wholesale_catalog) has `catalogs`: per boosted catalog impressions, clicks, spend, attributed trade orders and revenue, CTR and ROAS.
 
@@ -932,9 +1269,11 @@ import 'package:crossly/api.dart';
 
 final api_instance = AdsApi();
 final id = id_example; // String | 
+final from = from_example; // String | 
+final to = to_example; // String | 
 
 try {
-    final result = api_instance.getSponsoredAdCampaign(id);
+    final result = api_instance.getSponsoredAdCampaign(id, from, to);
     print(result);
 } catch (e) {
     print('Exception when calling AdsApi->getSponsoredAdCampaign: $e\n');
@@ -946,6 +1285,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **from** | **String**|  | [optional] 
+ **to** | **String**|  | [optional] 
 
 ### Return type
 
@@ -963,7 +1304,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getSponsoredAdFund**
-> GetSponsoredAdFundResponse getSponsoredAdFund()
+> GetSponsoredAdFundResponse getSponsoredAdFund(refresh)
 
 What can pay for clicks now: the billing rails in effect (ad balance and/or CBX), the ad balance and ad credit, CBX headroom, unbilled clicks, available cents, auto top-up, the saved payment method and the refundable balance. refresh=true re-reads CBX.
 
@@ -978,9 +1319,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = AdsApi();
+final refresh = true; // bool | 
 
 try {
-    final result = api_instance.getSponsoredAdFund();
+    final result = api_instance.getSponsoredAdFund(refresh);
     print(result);
 } catch (e) {
     print('Exception when calling AdsApi->getSponsoredAdFund: $e\n');
@@ -988,7 +1330,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **refresh** | **bool**|  | [optional] 
 
 ### Return type
 
@@ -1006,7 +1351,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **getSponsoredAdReport**
-> GetSponsoredAdReportResponse getSponsoredAdReport()
+> GetSponsoredAdReportResponse getSponsoredAdReport(from, to)
 
 Sponsored report for a range: totals (spend, impressions, clicks, CTR, average CPC, attributed orders and revenue, ROAS), a zero-filled daily series, per-campaign rows (targetType listings | wholesale_catalog) and `catalogs`, one row per boosted catalog. Listing orders are Crossly purchases of the advertised listing within 7 days of a click by the same buyer; catalog orders are trade orders with that seller within 7 days of a catalog click by the same buyer. Catalog impressions count once per viewer per day.
 
@@ -1021,9 +1366,11 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = AdsApi();
+final from = from_example; // String | 
+final to = to_example; // String | 
 
 try {
-    final result = api_instance.getSponsoredAdReport();
+    final result = api_instance.getSponsoredAdReport(from, to);
     print(result);
 } catch (e) {
     print('Exception when calling AdsApi->getSponsoredAdReport: $e\n');
@@ -1031,7 +1378,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **String**|  | [optional] 
+ **to** | **String**|  | [optional] 
 
 ### Return type
 
@@ -1092,7 +1443,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listListingAdCampaigns**
-> ListListingAdCampaignsResponse listListingAdCampaigns(platform)
+> ListListingAdCampaignsResponse listListingAdCampaigns(platform, refresh)
 
 Your ad campaigns on one marketplace (cached up to 15 minutes; refresh=true asks the marketplace now).
 
@@ -1108,9 +1459,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = AdsApi();
 final platform = platform_example; // String | 
+final refresh = refresh_example; // String | 
 
 try {
-    final result = api_instance.listListingAdCampaigns(platform);
+    final result = api_instance.listListingAdCampaigns(platform, refresh);
     print(result);
 } catch (e) {
     print('Exception when calling AdsApi->listListingAdCampaigns: $e\n');
@@ -1122,6 +1474,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **String**|  | 
+ **refresh** | **String**|  | [optional] 
 
 ### Return type
 
@@ -1181,10 +1534,122 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
-# **listSponsoredAdBillingHistory**
-> ListSponsoredAdBillingHistoryResponse listSponsoredAdBillingHistory()
+# **listMarketplaceAdCampaignCandidates**
+> ListMarketplaceAdCampaignCandidatesResponse listMarketplaceAdCampaignCandidates(platform, campaignId, q, page, pageSize)
 
-Billing history newest first: top-ups (status, receipt number), click charges (how each was paid: ad balance, credit, CBX, written off), credits, refunds and Boost fees. kind filters; before (ISO time) pages; limit ≤ 100.
+Your live listings on that marketplace that are not in this campaign (otherCampaignId when they sit in another).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = AdsApi();
+final platform = platform_example; // String | 
+final campaignId = campaignId_example; // String | 
+final q = q_example; // String | 
+final page = 8.14; // num | 
+final pageSize = 8.14; // num | 
+
+try {
+    final result = api_instance.listMarketplaceAdCampaignCandidates(platform, campaignId, q, page, pageSize);
+    print(result);
+} catch (e) {
+    print('Exception when calling AdsApi->listMarketplaceAdCampaignCandidates: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **platform** | **String**|  | 
+ **campaignId** | **String**|  | 
+ **q** | **String**|  | [optional] 
+ **page** | **num**|  | [optional] 
+ **pageSize** | **num**|  | [optional] 
+
+### Return type
+
+**ListMarketplaceAdCampaignCandidatesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listMarketplaceAdCampaignListings**
+> ListMarketplaceAdCampaignListingsResponse listMarketplaceAdCampaignListings(platform, campaignId, q, status, page, pageSize)
+
+A marketplace campaign's enrolled listings: price, ad status, rate, the rule that enrolled it. Filters q, status; paged.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = AdsApi();
+final platform = platform_example; // String | 
+final campaignId = campaignId_example; // String | 
+final q = q_example; // String | 
+final status = status_example; // String | 
+final page = 8.14; // num | 
+final pageSize = 8.14; // num | 
+
+try {
+    final result = api_instance.listMarketplaceAdCampaignListings(platform, campaignId, q, status, page, pageSize);
+    print(result);
+} catch (e) {
+    print('Exception when calling AdsApi->listMarketplaceAdCampaignListings: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **platform** | **String**|  | 
+ **campaignId** | **String**|  | 
+ **q** | **String**|  | [optional] 
+ **status** | **String**|  | [optional] 
+ **page** | **num**|  | [optional] 
+ **pageSize** | **num**|  | [optional] 
+
+### Return type
+
+**ListMarketplaceAdCampaignListingsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listMarketplaceAdRules**
+> ListMarketplaceAdRulesResponse listMarketplaceAdRules()
+
+The store's auto-enrol rules for marketplace campaigns, with each one's last run.
 
 ### Example
 ```dart
@@ -1199,7 +1664,114 @@ import 'package:crossly/api.dart';
 final api_instance = AdsApi();
 
 try {
-    final result = api_instance.listSponsoredAdBillingHistory();
+    final result = api_instance.listMarketplaceAdRules();
+    print(result);
+} catch (e) {
+    print('Exception when calling AdsApi->listMarketplaceAdRules: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListMarketplaceAdRulesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listMarketplaceAds**
+> ListMarketplaceAdsResponse listMarketplaceAds(q, platform, status, sort, days, refresh, page, pageSize)
+
+Every marketplace ad campaign in one list: platform, name, program, status, ad rate or budget, listings enrolled, sales while promoted and estimated ad fees over `days`. A marketplace Crossly cannot manage yet is one row with its state (not_connected, needs_capture, not_supported, error). Filters q, platform, status; sort platform | name | sales | listings; paged.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = AdsApi();
+final q = q_example; // String | 
+final platform = platform_example; // String | 
+final status = status_example; // String | 
+final sort = sort_example; // String | 
+final days = 8.14; // num | Attribution window for sales while promoted, in days.
+final refresh = refresh_example; // String | 
+final page = 8.14; // num | 
+final pageSize = 8.14; // num | 
+
+try {
+    final result = api_instance.listMarketplaceAds(q, platform, status, sort, days, refresh, page, pageSize);
+    print(result);
+} catch (e) {
+    print('Exception when calling AdsApi->listMarketplaceAds: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **String**|  | [optional] 
+ **platform** | **String**|  | [optional] 
+ **status** | **String**|  | [optional] 
+ **sort** | **String**|  | [optional] 
+ **days** | **num**| Attribution window for sales while promoted, in days. | [optional] 
+ **refresh** | **String**|  | [optional] 
+ **page** | **num**|  | [optional] 
+ **pageSize** | **num**|  | [optional] 
+
+### Return type
+
+**ListMarketplaceAdsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listSponsoredAdBillingHistory**
+> ListSponsoredAdBillingHistoryResponse listSponsoredAdBillingHistory(kind, before, limit)
+
+Billing history newest first: top-ups (status, receipt number), click charges (how each was paid: ad balance, credit, CBX, written off), credits, refunds and Boost fees. kind filters; before (ISO time) pages; limit ≤ 100.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = AdsApi();
+final kind = kind_example; // String | 
+final before = before_example; // String | 
+final limit = 8.14; // num | 
+
+try {
+    final result = api_instance.listSponsoredAdBillingHistory(kind, before, limit);
     print(result);
 } catch (e) {
     print('Exception when calling AdsApi->listSponsoredAdBillingHistory: $e\n');
@@ -1207,7 +1779,12 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **String**|  | [optional] 
+ **before** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
 
 ### Return type
 
@@ -1311,7 +1888,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listSponsoredAdCampaigns**
-> ListSponsoredAdCampaignsResponse listSponsoredAdCampaigns()
+> ListSponsoredAdCampaignsResponse listSponsoredAdCampaigns(from, to)
 
 Your Sponsored Listings campaigns with status, pacing (spent today, daily cap reached), budgets, bids, placements and stats for the range (from/to, YYYY-MM-DD; default last 30 days).
 
@@ -1326,9 +1903,11 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = AdsApi();
+final from = from_example; // String | 
+final to = to_example; // String | 
 
 try {
-    final result = api_instance.listSponsoredAdCampaigns();
+    final result = api_instance.listSponsoredAdCampaigns(from, to);
     print(result);
 } catch (e) {
     print('Exception when calling AdsApi->listSponsoredAdCampaigns: $e\n');
@@ -1336,7 +1915,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **String**|  | [optional] 
+ **to** | **String**|  | [optional] 
 
 ### Return type
 
@@ -1354,7 +1937,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listSponsoredAdListings**
-> ListSponsoredAdListingsResponse listSponsoredAdListings()
+> ListSponsoredAdListingsResponse listSponsoredAdListings(from, to)
 
 Per-listing ad performance across campaigns for a range, plus suggestions: live listings with views but few sales that are not sponsored yet, with a suggested bid.
 
@@ -1369,9 +1952,11 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = AdsApi();
+final from = from_example; // String | 
+final to = to_example; // String | 
 
 try {
-    final result = api_instance.listSponsoredAdListings();
+    final result = api_instance.listSponsoredAdListings(from, to);
     print(result);
 } catch (e) {
     print('Exception when calling AdsApi->listSponsoredAdListings: $e\n');
@@ -1379,7 +1964,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **String**|  | [optional] 
+ **to** | **String**|  | [optional] 
 
 ### Return type
 
@@ -1397,7 +1986,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateAdOffsite**
-> UpdateAdOffsiteResponse updateAdOffsite()
+> UpdateAdOffsiteResponse updateAdOffsite(updateAdOffsiteRequest)
 
 Turn offsite ads on or off. Yours alone to set.
 
@@ -1414,9 +2003,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = AdsApi();
+final updateAdOffsiteRequest = UpdateAdOffsiteRequest(); // UpdateAdOffsiteRequest | 
 
 try {
-    final result = api_instance.updateAdOffsite();
+    final result = api_instance.updateAdOffsite(updateAdOffsiteRequest);
     print(result);
 } catch (e) {
     print('Exception when calling AdsApi->updateAdOffsite: $e\n');
@@ -1424,7 +2014,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateAdOffsiteRequest** | **UpdateAdOffsiteRequest**|  | 
 
 ### Return type
 
@@ -1436,13 +2029,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateListingAdCampaign**
-> CreateListingAdCampaignResponse updateListingAdCampaign(platform, campaignId)
+> CreateListingAdCampaignResponse updateListingAdCampaign(platform, campaignId, updateListingAdCampaignRequest)
 
 Change a marketplace campaign: name, dailyBudgetCents, endsAt (null clears), status paused | running | ended.
 
@@ -1459,9 +2052,10 @@ import 'package:crossly/api.dart';
 final api_instance = AdsApi();
 final platform = platform_example; // String | 
 final campaignId = campaignId_example; // String | 
+final updateListingAdCampaignRequest = UpdateListingAdCampaignRequest(); // UpdateListingAdCampaignRequest | 
 
 try {
-    final result = api_instance.updateListingAdCampaign(platform, campaignId);
+    final result = api_instance.updateListingAdCampaign(platform, campaignId, updateListingAdCampaignRequest);
     print(result);
 } catch (e) {
     print('Exception when calling AdsApi->updateListingAdCampaign: $e\n');
@@ -1474,6 +2068,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **String**|  | 
  **campaignId** | **String**|  | 
+ **updateListingAdCampaignRequest** | **UpdateListingAdCampaignRequest**|  | 
 
 ### Return type
 
@@ -1485,13 +2080,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateListingAdListingRate**
-> UpdateListingAdListingRateResponse updateListingAdListingRate(platform, platformListingId)
+> UpdateListingAdListingRateResponse updateListingAdListingRate(platform, platformListingId, updateListingAdListingRateRequest)
 
 Change one promoted listing's ad rate (percent of the sale) in the campaign it is in.
 
@@ -1508,9 +2103,10 @@ import 'package:crossly/api.dart';
 final api_instance = AdsApi();
 final platform = platform_example; // String | 
 final platformListingId = platformListingId_example; // String | 
+final updateListingAdListingRateRequest = UpdateListingAdListingRateRequest(); // UpdateListingAdListingRateRequest | 
 
 try {
-    final result = api_instance.updateListingAdListingRate(platform, platformListingId);
+    final result = api_instance.updateListingAdListingRate(platform, platformListingId, updateListingAdListingRateRequest);
     print(result);
 } catch (e) {
     print('Exception when calling AdsApi->updateListingAdListingRate: $e\n');
@@ -1523,6 +2119,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **String**|  | 
  **platformListingId** | **String**|  | 
+ **updateListingAdListingRateRequest** | **UpdateListingAdListingRateRequest**|  | 
 
 ### Return type
 
@@ -1534,13 +2131,62 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateMarketplaceAdRule**
+> MarketplaceAdRuleResponse updateMarketplaceAdRule(id, updateMarketplaceAdRuleRequest)
+
+Change an auto-enrol rule: name, campaignId, filters, ratePct, maxRateByMargin, enabled.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = AdsApi();
+final id = id_example; // String | 
+final updateMarketplaceAdRuleRequest = UpdateMarketplaceAdRuleRequest(); // UpdateMarketplaceAdRuleRequest | 
+
+try {
+    final result = api_instance.updateMarketplaceAdRule(id, updateMarketplaceAdRuleRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling AdsApi->updateMarketplaceAdRule: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **updateMarketplaceAdRuleRequest** | **UpdateMarketplaceAdRuleRequest**|  | 
+
+### Return type
+
+**MarketplaceAdRuleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateSponsoredAdBillingAutoTopup**
-> SponsoredAdResponse updateSponsoredAdBillingAutoTopup()
+> SponsoredAdResponse updateSponsoredAdBillingAutoTopup(updateSponsoredAdBillingAutoTopupRequest)
 
 Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it), amountCents (how much). Needs a saved payment method (the first top-up saves it).
 
@@ -1555,9 +2201,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = AdsApi();
+final updateSponsoredAdBillingAutoTopupRequest = UpdateSponsoredAdBillingAutoTopupRequest(); // UpdateSponsoredAdBillingAutoTopupRequest | 
 
 try {
-    final result = api_instance.updateSponsoredAdBillingAutoTopup();
+    final result = api_instance.updateSponsoredAdBillingAutoTopup(updateSponsoredAdBillingAutoTopupRequest);
     print(result);
 } catch (e) {
     print('Exception when calling AdsApi->updateSponsoredAdBillingAutoTopup: $e\n');
@@ -1565,7 +2212,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateSponsoredAdBillingAutoTopupRequest** | **UpdateSponsoredAdBillingAutoTopupRequest**|  | 
 
 ### Return type
 
@@ -1577,13 +2227,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateSponsoredAdBoost**
-> UpdateSponsoredAdBoostResponse updateSponsoredAdBoost()
+> UpdateSponsoredAdBoostResponse updateSponsoredAdBoost(updateSponsoredAdBoostRequest)
 
 Boost listings in bulk (platformListingIds, upliftBps 100–2000 = 1–20%), or change their rate. Your own live Crossly listings only.
 
@@ -1598,9 +2248,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = AdsApi();
+final updateSponsoredAdBoostRequest = UpdateSponsoredAdBoostRequest(); // UpdateSponsoredAdBoostRequest | 
 
 try {
-    final result = api_instance.updateSponsoredAdBoost();
+    final result = api_instance.updateSponsoredAdBoost(updateSponsoredAdBoostRequest);
     print(result);
 } catch (e) {
     print('Exception when calling AdsApi->updateSponsoredAdBoost: $e\n');
@@ -1608,7 +2259,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateSponsoredAdBoostRequest** | **UpdateSponsoredAdBoostRequest**|  | 
 
 ### Return type
 
@@ -1620,13 +2274,13 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **updateSponsoredAdCampaign**
-> SponsoredAdCampaignResponse updateSponsoredAdCampaign(id)
+> SponsoredAdCampaignResponse updateSponsoredAdCampaign(id, updateSponsoredAdCampaignRequest)
 
 Edit a campaign. Any of the create fields; listings and keywords, when given, replace the current set. Raising the total budget resumes a campaign stopped by it.
 
@@ -1642,9 +2296,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = AdsApi();
 final id = id_example; // String | 
+final updateSponsoredAdCampaignRequest = UpdateSponsoredAdCampaignRequest(); // UpdateSponsoredAdCampaignRequest | 
 
 try {
-    final result = api_instance.updateSponsoredAdCampaign(id);
+    final result = api_instance.updateSponsoredAdCampaign(id, updateSponsoredAdCampaignRequest);
     print(result);
 } catch (e) {
     print('Exception when calling AdsApi->updateSponsoredAdCampaign: $e\n');
@@ -1656,6 +2311,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **updateSponsoredAdCampaignRequest** | **UpdateSponsoredAdCampaignRequest**|  | 
 
 ### Return type
 
@@ -1667,7 +2323,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

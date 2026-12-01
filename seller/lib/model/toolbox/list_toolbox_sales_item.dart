@@ -24,7 +24,7 @@ class ListToolboxSalesItem {
 
   String purchaseId;
 
-  IdName asset;
+  ListIntegrationQuickbookTaxCodesItem asset;
 
   num grossCents;
 
@@ -82,7 +82,7 @@ class ListToolboxSalesItem {
       final json = value.cast<String, dynamic>();
       return ListToolboxSalesItem(
         purchaseId: mapValueOfType<String>(json, r'purchaseId'),
-        asset: IdName.fromJson(json[r'asset']),
+        asset: ListIntegrationQuickbookTaxCodesItem.fromJson(json[r'asset']),
         grossCents: json[r'grossCents'] == null
           ? null
           : num.parse(json[r'grossCents'].toString()),
@@ -145,9 +145,9 @@ class ListToolboxSalesItemStatusEnum {
 
   String toJson() => value;
 
+  static const expired = ListToolboxSalesItemStatusEnum._(r'expired');
   static const cancelled = ListToolboxSalesItemStatusEnum._(r'cancelled');
   static const open = ListToolboxSalesItemStatusEnum._(r'open');
-  static const expired = ListToolboxSalesItemStatusEnum._(r'expired');
   static const refunded = ListToolboxSalesItemStatusEnum._(r'refunded');
   static const paid = ListToolboxSalesItemStatusEnum._(r'paid');
   static const revoked = ListToolboxSalesItemStatusEnum._(r'revoked');
@@ -155,9 +155,9 @@ class ListToolboxSalesItemStatusEnum {
 
   /// List of all possible values in this [enum][ListToolboxSalesItemStatusEnum].
   static const values = <ListToolboxSalesItemStatusEnum>[
+    expired,
     cancelled,
     open,
-    expired,
     refunded,
     paid,
     revoked,
@@ -193,9 +193,9 @@ class ListToolboxSalesItemStatusEnumTypeTransformer {
   ListToolboxSalesItemStatusEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'expired': return ListToolboxSalesItemStatusEnum.expired;
         case r'cancelled': return ListToolboxSalesItemStatusEnum.cancelled;
         case r'open': return ListToolboxSalesItemStatusEnum.open;
-        case r'expired': return ListToolboxSalesItemStatusEnum.expired;
         case r'refunded': return ListToolboxSalesItemStatusEnum.refunded;
         case r'paid': return ListToolboxSalesItemStatusEnum.paid;
         case r'revoked': return ListToolboxSalesItemStatusEnum.revoked;

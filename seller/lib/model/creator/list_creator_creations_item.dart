@@ -46,7 +46,7 @@ class ListCreatorCreationsItem {
 
   ListCreatorCreationsItemStatusEnum status;
 
-  NameObject2 collection;
+  NameObject3 collection;
 
   ListCreatorCreationsItemRailEnum rail;
 
@@ -175,7 +175,7 @@ class ListCreatorCreationsItem {
         id: mapValueOfType<String>(json, r'id'),
         name: mapValueOfType<String>(json, r'name'),
         status: ListCreatorCreationsItemStatusEnum.fromJson(json[r'status']),
-        collection: NameObject2.fromJson(json[r'collection']),
+        collection: NameObject3.fromJson(json[r'collection']),
         rail: ListCreatorCreationsItemRailEnum.fromJson(json[r'rail']),
         priceCents: json[r'priceCents'] == null
           ? null
@@ -481,13 +481,13 @@ class ListCreatorCreationsItemRailEnum {
 
   String toJson() => value;
 
-  static const cosm = ListCreatorCreationsItemRailEnum._(r'cosm');
   static const cash = ListCreatorCreationsItemRailEnum._(r'cash');
+  static const cosm = ListCreatorCreationsItemRailEnum._(r'cosm');
 
   /// List of all possible values in this [enum][ListCreatorCreationsItemRailEnum].
   static const values = <ListCreatorCreationsItemRailEnum>[
-    cosm,
     cash,
+    cosm,
   ];
 
   static ListCreatorCreationsItemRailEnum fromJson(dynamic value) =>
@@ -519,8 +519,8 @@ class ListCreatorCreationsItemRailEnumTypeTransformer {
   ListCreatorCreationsItemRailEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'cosm': return ListCreatorCreationsItemRailEnum.cosm;
         case r'cash': return ListCreatorCreationsItemRailEnum.cash;
+        case r'cosm': return ListCreatorCreationsItemRailEnum.cosm;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

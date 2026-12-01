@@ -193,13 +193,13 @@ class GetGameLeaderboardResponseDataWeekPeriodEnum {
 
   String toJson() => value;
 
-  static const week = GetGameLeaderboardResponseDataWeekPeriodEnum._(r'week');
   static const all = GetGameLeaderboardResponseDataWeekPeriodEnum._(r'all');
+  static const week = GetGameLeaderboardResponseDataWeekPeriodEnum._(r'week');
 
   /// List of all possible values in this [enum][GetGameLeaderboardResponseDataWeekPeriodEnum].
   static const values = <GetGameLeaderboardResponseDataWeekPeriodEnum>[
-    week,
     all,
+    week,
   ];
 
   static GetGameLeaderboardResponseDataWeekPeriodEnum fromJson(dynamic value) =>
@@ -231,8 +231,8 @@ class GetGameLeaderboardResponseDataWeekPeriodEnumTypeTransformer {
   GetGameLeaderboardResponseDataWeekPeriodEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'week': return GetGameLeaderboardResponseDataWeekPeriodEnum.week;
         case r'all': return GetGameLeaderboardResponseDataWeekPeriodEnum.all;
+        case r'week': return GetGameLeaderboardResponseDataWeekPeriodEnum.week;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

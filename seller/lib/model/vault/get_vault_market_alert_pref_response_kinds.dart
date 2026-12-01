@@ -123,9 +123,10 @@ class GetVaultMarketAlertPrefResponseKindsKeyEnum {
 
   String toJson() => value;
 
+  static const fill = GetVaultMarketAlertPrefResponseKindsKeyEnum._(r'fill');
   static const account = GetVaultMarketAlertPrefResponseKindsKeyEnum._(r'account');
   static const price = GetVaultMarketAlertPrefResponseKindsKeyEnum._(r'price');
-  static const fill = GetVaultMarketAlertPrefResponseKindsKeyEnum._(r'fill');
+  static const follow = GetVaultMarketAlertPrefResponseKindsKeyEnum._(r'follow');
   static const auction = GetVaultMarketAlertPrefResponseKindsKeyEnum._(r'auction');
   static const prediction = GetVaultMarketAlertPrefResponseKindsKeyEnum._(r'prediction');
   static const optionExpiry = GetVaultMarketAlertPrefResponseKindsKeyEnum._(r'option_expiry');
@@ -135,7 +136,6 @@ class GetVaultMarketAlertPrefResponseKindsKeyEnum {
   static const marketOpen = GetVaultMarketAlertPrefResponseKindsKeyEnum._(r'market_open');
   static const receiptToken = GetVaultMarketAlertPrefResponseKindsKeyEnum._(r'receipt_token');
   static const setGoal = GetVaultMarketAlertPrefResponseKindsKeyEnum._(r'set_goal');
-  static const follow = GetVaultMarketAlertPrefResponseKindsKeyEnum._(r'follow');
   static const shareOffering = GetVaultMarketAlertPrefResponseKindsKeyEnum._(r'share_offering');
   static const shareVote = GetVaultMarketAlertPrefResponseKindsKeyEnum._(r'share_vote');
   static const optionSettlement = GetVaultMarketAlertPrefResponseKindsKeyEnum._(r'option_settlement');
@@ -143,9 +143,10 @@ class GetVaultMarketAlertPrefResponseKindsKeyEnum {
 
   /// List of all possible values in this [enum][GetVaultMarketAlertPrefResponseKindsKeyEnum].
   static const values = <GetVaultMarketAlertPrefResponseKindsKeyEnum>[
+    fill,
     account,
     price,
-    fill,
+    follow,
     auction,
     prediction,
     optionExpiry,
@@ -155,7 +156,6 @@ class GetVaultMarketAlertPrefResponseKindsKeyEnum {
     marketOpen,
     receiptToken,
     setGoal,
-    follow,
     shareOffering,
     shareVote,
     optionSettlement,
@@ -191,9 +191,10 @@ class GetVaultMarketAlertPrefResponseKindsKeyEnumTypeTransformer {
   GetVaultMarketAlertPrefResponseKindsKeyEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'fill': return GetVaultMarketAlertPrefResponseKindsKeyEnum.fill;
         case r'account': return GetVaultMarketAlertPrefResponseKindsKeyEnum.account;
         case r'price': return GetVaultMarketAlertPrefResponseKindsKeyEnum.price;
-        case r'fill': return GetVaultMarketAlertPrefResponseKindsKeyEnum.fill;
+        case r'follow': return GetVaultMarketAlertPrefResponseKindsKeyEnum.follow;
         case r'auction': return GetVaultMarketAlertPrefResponseKindsKeyEnum.auction;
         case r'prediction': return GetVaultMarketAlertPrefResponseKindsKeyEnum.prediction;
         case r'option_expiry': return GetVaultMarketAlertPrefResponseKindsKeyEnum.optionExpiry;
@@ -203,7 +204,6 @@ class GetVaultMarketAlertPrefResponseKindsKeyEnumTypeTransformer {
         case r'market_open': return GetVaultMarketAlertPrefResponseKindsKeyEnum.marketOpen;
         case r'receipt_token': return GetVaultMarketAlertPrefResponseKindsKeyEnum.receiptToken;
         case r'set_goal': return GetVaultMarketAlertPrefResponseKindsKeyEnum.setGoal;
-        case r'follow': return GetVaultMarketAlertPrefResponseKindsKeyEnum.follow;
         case r'share_offering': return GetVaultMarketAlertPrefResponseKindsKeyEnum.shareOffering;
         case r'share_vote': return GetVaultMarketAlertPrefResponseKindsKeyEnum.shareVote;
         case r'option_settlement': return GetVaultMarketAlertPrefResponseKindsKeyEnum.optionSettlement;

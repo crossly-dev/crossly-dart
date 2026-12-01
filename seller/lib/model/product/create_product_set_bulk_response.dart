@@ -25,7 +25,7 @@ class CreateProductSetBulkResponse {
 
   String message;
 
-  CreateProductSetBulkResponseRefused refused;
+  CreateListingBulkCrosspostResponseRefused refused;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateProductSetBulkResponse &&
@@ -70,7 +70,7 @@ class CreateProductSetBulkResponse {
           ? null
           : num.parse(json[r'listingCount'].toString()),
         message: mapValueOfType<String>(json, r'message'),
-        refused: CreateProductSetBulkResponseRefused.fromJson(json[r'refused']),
+        refused: CreateListingBulkCrosspostResponseRefused.fromJson(json[r'refused']),
       );
     }
     return null;

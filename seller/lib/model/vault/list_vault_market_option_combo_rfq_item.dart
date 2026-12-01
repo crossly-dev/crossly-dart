@@ -17,11 +17,11 @@ class ListVaultMarketOptionComboRfqItem {
     @required this.createdAt,
     @required this.expiresAt,
     @required this.status,
-    @required this.strategy,
     this.closedAt,
+    @required this.seriesId,
     this.holderAccountId,
     @required this.side,
-    @required this.seriesId,
+    @required this.strategy,
     @required this.comboKey,
     this.legs = const [],
     @required this.qtyMilli,
@@ -38,15 +38,15 @@ class ListVaultMarketOptionComboRfqItem {
 
   ListVaultMarketOptionComboRfqItemStatusEnum status;
 
-  String strategy;
-
   DateTime closedAt;
+
+  String seriesId;
 
   String holderAccountId;
 
   ListVaultMarketOptionComboRfqItemSideEnum side;
 
-  String seriesId;
+  String strategy;
 
   String comboKey;
 
@@ -66,11 +66,11 @@ class ListVaultMarketOptionComboRfqItem {
      other.createdAt == createdAt &&
      other.expiresAt == expiresAt &&
      other.status == status &&
-     other.strategy == strategy &&
      other.closedAt == closedAt &&
+     other.seriesId == seriesId &&
      other.holderAccountId == holderAccountId &&
      other.side == side &&
-     other.seriesId == seriesId &&
+     other.strategy == strategy &&
      other.comboKey == comboKey &&
      other.legs == legs &&
      other.qtyMilli == qtyMilli &&
@@ -85,11 +85,11 @@ class ListVaultMarketOptionComboRfqItem {
     (createdAt == null ? 0 : createdAt.hashCode) +
     (expiresAt == null ? 0 : expiresAt.hashCode) +
     (status == null ? 0 : status.hashCode) +
-    (strategy == null ? 0 : strategy.hashCode) +
     (closedAt == null ? 0 : closedAt.hashCode) +
+    (seriesId == null ? 0 : seriesId.hashCode) +
     (holderAccountId == null ? 0 : holderAccountId.hashCode) +
     (side == null ? 0 : side.hashCode) +
-    (seriesId == null ? 0 : seriesId.hashCode) +
+    (strategy == null ? 0 : strategy.hashCode) +
     (comboKey == null ? 0 : comboKey.hashCode) +
     (legs == null ? 0 : legs.hashCode) +
     (qtyMilli == null ? 0 : qtyMilli.hashCode) +
@@ -98,7 +98,7 @@ class ListVaultMarketOptionComboRfqItem {
     (comboFillId == null ? 0 : comboFillId.hashCode);
 
   @override
-  String toString() => 'ListVaultMarketOptionComboRfqItem[id=$id, createdAt=$createdAt, expiresAt=$expiresAt, status=$status, strategy=$strategy, closedAt=$closedAt, holderAccountId=$holderAccountId, side=$side, seriesId=$seriesId, comboKey=$comboKey, legs=$legs, qtyMilli=$qtyMilli, limitCents=$limitCents, requesterUserId=$requesterUserId, comboFillId=$comboFillId]';
+  String toString() => 'ListVaultMarketOptionComboRfqItem[id=$id, createdAt=$createdAt, expiresAt=$expiresAt, status=$status, closedAt=$closedAt, seriesId=$seriesId, holderAccountId=$holderAccountId, side=$side, strategy=$strategy, comboKey=$comboKey, legs=$legs, qtyMilli=$qtyMilli, limitCents=$limitCents, requesterUserId=$requesterUserId, comboFillId=$comboFillId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -106,15 +106,15 @@ class ListVaultMarketOptionComboRfqItem {
       json[r'createdAt'] = createdAt.toUtc().toIso8601String();
       json[r'expiresAt'] = expiresAt.toUtc().toIso8601String();
       json[r'status'] = status;
-      json[r'strategy'] = strategy;
     if (closedAt != null) {
       json[r'closedAt'] = closedAt.toUtc().toIso8601String();
     }
+      json[r'seriesId'] = seriesId;
     if (holderAccountId != null) {
       json[r'holderAccountId'] = holderAccountId;
     }
       json[r'side'] = side;
-      json[r'seriesId'] = seriesId;
+      json[r'strategy'] = strategy;
       json[r'comboKey'] = comboKey;
       json[r'legs'] = legs;
       json[r'qtyMilli'] = qtyMilli;
@@ -139,11 +139,11 @@ class ListVaultMarketOptionComboRfqItem {
         createdAt: mapDateTime(json, r'createdAt', ''),
         expiresAt: mapDateTime(json, r'expiresAt', ''),
         status: ListVaultMarketOptionComboRfqItemStatusEnum.fromJson(json[r'status']),
-        strategy: mapValueOfType<String>(json, r'strategy'),
         closedAt: mapDateTime(json, r'closedAt', ''),
+        seriesId: mapValueOfType<String>(json, r'seriesId'),
         holderAccountId: mapValueOfType<String>(json, r'holderAccountId'),
         side: ListVaultMarketOptionComboRfqItemSideEnum.fromJson(json[r'side']),
-        seriesId: mapValueOfType<String>(json, r'seriesId'),
+        strategy: mapValueOfType<String>(json, r'strategy'),
         comboKey: mapValueOfType<String>(json, r'comboKey'),
         legs: ListVaultMarketOptionCombosItemLegs.listFromJson(json[r'legs']),
         qtyMilli: json[r'qtyMilli'] == null
@@ -205,16 +205,16 @@ class ListVaultMarketOptionComboRfqItemStatusEnum {
 
   String toJson() => value;
 
+  static const expired = ListVaultMarketOptionComboRfqItemStatusEnum._(r'expired');
   static const cancelled = ListVaultMarketOptionComboRfqItemStatusEnum._(r'cancelled');
   static const open = ListVaultMarketOptionComboRfqItemStatusEnum._(r'open');
-  static const expired = ListVaultMarketOptionComboRfqItemStatusEnum._(r'expired');
   static const filled = ListVaultMarketOptionComboRfqItemStatusEnum._(r'filled');
 
   /// List of all possible values in this [enum][ListVaultMarketOptionComboRfqItemStatusEnum].
   static const values = <ListVaultMarketOptionComboRfqItemStatusEnum>[
+    expired,
     cancelled,
     open,
-    expired,
     filled,
   ];
 
@@ -247,9 +247,9 @@ class ListVaultMarketOptionComboRfqItemStatusEnumTypeTransformer {
   ListVaultMarketOptionComboRfqItemStatusEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'expired': return ListVaultMarketOptionComboRfqItemStatusEnum.expired;
         case r'cancelled': return ListVaultMarketOptionComboRfqItemStatusEnum.cancelled;
         case r'open': return ListVaultMarketOptionComboRfqItemStatusEnum.open;
-        case r'expired': return ListVaultMarketOptionComboRfqItemStatusEnum.expired;
         case r'filled': return ListVaultMarketOptionComboRfqItemStatusEnum.filled;
         default:
           if (allowNull == false) {

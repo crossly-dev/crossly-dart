@@ -16,6 +16,7 @@ class GetLoyaltyProgramMemberResponseDataStanding {
     @required this.spendCents,
     @required this.orders,
     @required this.points,
+    @required this.balance,
   });
 
   num spendCents;
@@ -24,27 +25,32 @@ class GetLoyaltyProgramMemberResponseDataStanding {
 
   num points;
 
+  num balance;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetLoyaltyProgramMemberResponseDataStanding &&
      other.spendCents == spendCents &&
      other.orders == orders &&
-     other.points == points;
+     other.points == points &&
+     other.balance == balance;
 
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
     (spendCents == null ? 0 : spendCents.hashCode) +
     (orders == null ? 0 : orders.hashCode) +
-    (points == null ? 0 : points.hashCode);
+    (points == null ? 0 : points.hashCode) +
+    (balance == null ? 0 : balance.hashCode);
 
   @override
-  String toString() => 'GetLoyaltyProgramMemberResponseDataStanding[spendCents=$spendCents, orders=$orders, points=$points]';
+  String toString() => 'GetLoyaltyProgramMemberResponseDataStanding[spendCents=$spendCents, orders=$orders, points=$points, balance=$balance]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'spendCents'] = spendCents;
       json[r'orders'] = orders;
       json[r'points'] = points;
+      json[r'balance'] = balance;
     return json;
   }
 
@@ -64,6 +70,9 @@ class GetLoyaltyProgramMemberResponseDataStanding {
         points: json[r'points'] == null
           ? null
           : num.parse(json[r'points'].toString()),
+        balance: json[r'balance'] == null
+          ? null
+          : num.parse(json[r'balance'].toString()),
       );
     }
     return null;

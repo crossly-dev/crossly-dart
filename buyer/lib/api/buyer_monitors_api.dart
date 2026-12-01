@@ -21,19 +21,28 @@ class BuyerMonitorsApi {
   /// Works immediately — there is no review step. The signing secret is returned ONCE, here; it is never readable again. The first sweep SEEDS without firing: a restock alert created while the item is already in stock has not observed a restock, and a new-listing monitor would otherwise deliver the entire back catalogue.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createBuyerMonitorWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateBuyerMonitorRequest] createBuyerMonitorRequest (required):
+  Future<Response> createBuyerMonitorWithHttpInfo(CreateBuyerMonitorRequest createBuyerMonitorRequest,) async {
+    // Verify required params are set.
+    if (createBuyerMonitorRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBuyerMonitorRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/monitors';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createBuyerMonitorRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -51,8 +60,12 @@ class BuyerMonitorsApi {
   /// Watch a search, and be told when it matches.
   ///
   /// Works immediately — there is no review step. The signing secret is returned ONCE, here; it is never readable again. The first sweep SEEDS without firing: a restock alert created while the item is already in stock has not observed a restock, and a new-listing monitor would otherwise deliver the entire back catalogue.
-  Future<ListBuyerMonitorsItem> createBuyerMonitor() async {
-    final response = await createBuyerMonitorWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateBuyerMonitorRequest] createBuyerMonitorRequest (required):
+  Future<ListBuyerMonitorsItem> createBuyerMonitor(CreateBuyerMonitorRequest createBuyerMonitorRequest,) async {
+    final response = await createBuyerMonitorWithHttpInfo(createBuyerMonitorRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -235,7 +248,9 @@ class BuyerMonitorsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateBuyerMonitorWithHttpInfo(String id,) async {
+  ///
+  /// * [UpdateBuyerMonitorRequest] updateBuyerMonitorRequest:
+  Future<Response> updateBuyerMonitorWithHttpInfo(String id, { UpdateBuyerMonitorRequest updateBuyerMonitorRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -246,14 +261,14 @@ class BuyerMonitorsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateBuyerMonitorRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['BuyerOAuth'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -273,8 +288,10 @@ class BuyerMonitorsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListBuyerMonitorsItem> updateBuyerMonitor(String id,) async {
-    final response = await updateBuyerMonitorWithHttpInfo(id,);
+  ///
+  /// * [UpdateBuyerMonitorRequest] updateBuyerMonitorRequest:
+  Future<ListBuyerMonitorsItem> updateBuyerMonitor(String id, { UpdateBuyerMonitorRequest updateBuyerMonitorRequest, }) async {
+    final response = await updateBuyerMonitorWithHttpInfo(id,  updateBuyerMonitorRequest: updateBuyerMonitorRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

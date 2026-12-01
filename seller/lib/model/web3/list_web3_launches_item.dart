@@ -79,7 +79,7 @@ class ListWeb3LaunchesItem {
 
   ListWeb3LaunchesItemPhaseEnum phase;
 
-  NameObject creator;
+  NameObject2 creator;
 
   /// Card checkout (Crossmint) is set up and the collection is verified there.
   bool card;
@@ -245,7 +245,7 @@ class ListWeb3LaunchesItem {
           ? null
           : num.parse(json[r'platformBps'].toString()),
         phase: ListWeb3LaunchesItemPhaseEnum.fromJson(json[r'phase']),
-        creator: NameObject.fromJson(json[r'creator']),
+        creator: NameObject2.fromJson(json[r'creator']),
         card: mapValueOfType<bool>(json, r'card'),
         allowlist: mapValueOfType<bool>(json, r'allowlist'),
         revealed: mapValueOfType<bool>(json, r'revealed'),
@@ -457,17 +457,17 @@ class ListWeb3LaunchesItemPhaseEnum {
 
   String toJson() => value;
 
+  static const upcoming = ListWeb3LaunchesItemPhaseEnum._(r'upcoming');
   static const public = ListWeb3LaunchesItemPhaseEnum._(r'public');
   static const ended = ListWeb3LaunchesItemPhaseEnum._(r'ended');
-  static const upcoming = ListWeb3LaunchesItemPhaseEnum._(r'upcoming');
   static const holder = ListWeb3LaunchesItemPhaseEnum._(r'holder');
   static const soldOut = ListWeb3LaunchesItemPhaseEnum._(r'sold_out');
 
   /// List of all possible values in this [enum][ListWeb3LaunchesItemPhaseEnum].
   static const values = <ListWeb3LaunchesItemPhaseEnum>[
+    upcoming,
     public,
     ended,
-    upcoming,
     holder,
     soldOut,
   ];
@@ -501,9 +501,9 @@ class ListWeb3LaunchesItemPhaseEnumTypeTransformer {
   ListWeb3LaunchesItemPhaseEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'upcoming': return ListWeb3LaunchesItemPhaseEnum.upcoming;
         case r'public': return ListWeb3LaunchesItemPhaseEnum.public;
         case r'ended': return ListWeb3LaunchesItemPhaseEnum.ended;
-        case r'upcoming': return ListWeb3LaunchesItemPhaseEnum.upcoming;
         case r'holder': return ListWeb3LaunchesItemPhaseEnum.holder;
         case r'sold_out': return ListWeb3LaunchesItemPhaseEnum.soldOut;
         default:

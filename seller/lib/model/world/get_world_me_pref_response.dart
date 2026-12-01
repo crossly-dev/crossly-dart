@@ -16,7 +16,7 @@ class GetWorldMePrefResponse {
     @required this.data,
   });
 
-  GetWorldMePrefResponseData data;
+  UpdateWorldMePrefRequest data;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldMePrefResponse &&
@@ -43,7 +43,7 @@ class GetWorldMePrefResponse {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return GetWorldMePrefResponse(
-        data: GetWorldMePrefResponseData.fromJson(json[r'data']),
+        data: UpdateWorldMePrefRequest.fromJson(json[r'data']),
       );
     }
     return null;

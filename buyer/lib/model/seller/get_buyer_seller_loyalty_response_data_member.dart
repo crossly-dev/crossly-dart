@@ -21,6 +21,7 @@ class GetBuyerSellerLoyaltyResponseDataMember {
     @required this.joinedAt,
     this.perks = const [],
     this.history = const [],
+    this.id,
   });
 
   GetBuyerSellerLoyaltyResponseDataMemberStanding standing;
@@ -39,6 +40,8 @@ class GetBuyerSellerLoyaltyResponseDataMember {
 
   List<GetBuyerSellerLoyaltyResponseDataMemberHistory> history;
 
+  String id;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetBuyerSellerLoyaltyResponseDataMember &&
      other.standing == standing &&
@@ -48,7 +51,8 @@ class GetBuyerSellerLoyaltyResponseDataMember {
      other.graceUntil == graceUntil &&
      other.joinedAt == joinedAt &&
      other.perks == perks &&
-     other.history == history;
+     other.history == history &&
+     other.id == id;
 
   @override
   int get hashCode =>
@@ -60,10 +64,11 @@ class GetBuyerSellerLoyaltyResponseDataMember {
     (graceUntil == null ? 0 : graceUntil.hashCode) +
     (joinedAt == null ? 0 : joinedAt.hashCode) +
     (perks == null ? 0 : perks.hashCode) +
-    (history == null ? 0 : history.hashCode);
+    (history == null ? 0 : history.hashCode) +
+    (id == null ? 0 : id.hashCode);
 
   @override
-  String toString() => 'GetBuyerSellerLoyaltyResponseDataMember[standing=$standing, value=$value, tier=$tier, next=$next, graceUntil=$graceUntil, joinedAt=$joinedAt, perks=$perks, history=$history]';
+  String toString() => 'GetBuyerSellerLoyaltyResponseDataMember[standing=$standing, value=$value, tier=$tier, next=$next, graceUntil=$graceUntil, joinedAt=$joinedAt, perks=$perks, history=$history, id=$id]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -81,6 +86,9 @@ class GetBuyerSellerLoyaltyResponseDataMember {
       json[r'joinedAt'] = joinedAt;
       json[r'perks'] = perks;
       json[r'history'] = history;
+    if (id != null) {
+      json[r'id'] = id;
+    }
     return json;
   }
 
@@ -101,6 +109,7 @@ class GetBuyerSellerLoyaltyResponseDataMember {
         joinedAt: mapValueOfType<String>(json, r'joinedAt'),
         perks: GetBuyerSellerLoyaltyResponseDataMemberPerks.listFromJson(json[r'perks']),
         history: GetBuyerSellerLoyaltyResponseDataMemberHistory.listFromJson(json[r'history']),
+        id: mapValueOfType<String>(json, r'id'),
       );
     }
     return null;

@@ -23,23 +23,23 @@ class ListAutomaticDiscountsItemChannelsItem {
 
   String toJson() => value;
 
+  static const rentals = ListAutomaticDiscountsItemChannelsItem._(r'rentals');
+  static const storefront = ListAutomaticDiscountsItemChannelsItem._(r'storefront');
   static const live = ListAutomaticDiscountsItemChannelsItem._(r'live');
   static const marketplace = ListAutomaticDiscountsItemChannelsItem._(r'marketplace');
-  static const storefront = ListAutomaticDiscountsItemChannelsItem._(r'storefront');
-  static const rentals = ListAutomaticDiscountsItemChannelsItem._(r'rentals');
   static const world = ListAutomaticDiscountsItemChannelsItem._(r'world');
-  static const website = ListAutomaticDiscountsItemChannelsItem._(r'website');
   static const pos = ListAutomaticDiscountsItemChannelsItem._(r'pos');
+  static const website = ListAutomaticDiscountsItemChannelsItem._(r'website');
 
   /// List of all possible values in this [enum][ListAutomaticDiscountsItemChannelsItem].
   static const values = <ListAutomaticDiscountsItemChannelsItem>[
+    rentals,
+    storefront,
     live,
     marketplace,
-    storefront,
-    rentals,
     world,
-    website,
     pos,
+    website,
   ];
 
   static ListAutomaticDiscountsItemChannelsItem fromJson(dynamic value) =>
@@ -71,13 +71,13 @@ class ListAutomaticDiscountsItemChannelsItemTypeTransformer {
   ListAutomaticDiscountsItemChannelsItem decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'rentals': return ListAutomaticDiscountsItemChannelsItem.rentals;
+        case r'storefront': return ListAutomaticDiscountsItemChannelsItem.storefront;
         case r'live': return ListAutomaticDiscountsItemChannelsItem.live;
         case r'marketplace': return ListAutomaticDiscountsItemChannelsItem.marketplace;
-        case r'storefront': return ListAutomaticDiscountsItemChannelsItem.storefront;
-        case r'rentals': return ListAutomaticDiscountsItemChannelsItem.rentals;
         case r'world': return ListAutomaticDiscountsItemChannelsItem.world;
-        case r'website': return ListAutomaticDiscountsItemChannelsItem.website;
         case r'pos': return ListAutomaticDiscountsItemChannelsItem.pos;
+        case r'website': return ListAutomaticDiscountsItemChannelsItem.website;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

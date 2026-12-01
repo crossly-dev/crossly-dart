@@ -279,13 +279,13 @@ class ListBuyerVaultMarketShareAutoInvestItemEveryEnum {
 
   String toJson() => value;
 
-  static const monthly = ListBuyerVaultMarketShareAutoInvestItemEveryEnum._(r'monthly');
   static const weekly = ListBuyerVaultMarketShareAutoInvestItemEveryEnum._(r'weekly');
+  static const monthly = ListBuyerVaultMarketShareAutoInvestItemEveryEnum._(r'monthly');
 
   /// List of all possible values in this [enum][ListBuyerVaultMarketShareAutoInvestItemEveryEnum].
   static const values = <ListBuyerVaultMarketShareAutoInvestItemEveryEnum>[
-    monthly,
     weekly,
+    monthly,
   ];
 
   static ListBuyerVaultMarketShareAutoInvestItemEveryEnum fromJson(dynamic value) =>
@@ -317,8 +317,8 @@ class ListBuyerVaultMarketShareAutoInvestItemEveryEnumTypeTransformer {
   ListBuyerVaultMarketShareAutoInvestItemEveryEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'monthly': return ListBuyerVaultMarketShareAutoInvestItemEveryEnum.monthly;
         case r'weekly': return ListBuyerVaultMarketShareAutoInvestItemEveryEnum.weekly;
+        case r'monthly': return ListBuyerVaultMarketShareAutoInvestItemEveryEnum.monthly;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

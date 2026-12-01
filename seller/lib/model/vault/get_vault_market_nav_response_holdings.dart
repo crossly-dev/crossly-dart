@@ -50,7 +50,7 @@ class GetVaultMarketNavResponseHoldings {
 
   GetVaultMarketNavResponseHoldingsMark mark;
 
-  GetVaultMarketNavResponseHoldingsAsc820 asc820;
+  ReasonRequest asc820;
 
   num markValueCents;
 
@@ -155,7 +155,7 @@ class GetVaultMarketNavResponseHoldings {
           ? null
           : num.parse(json[r'insuredValueCents'].toString()),
         mark: GetVaultMarketNavResponseHoldingsMark.fromJson(json[r'mark']),
-        asc820: GetVaultMarketNavResponseHoldingsAsc820.fromJson(json[r'asc820']),
+        asc820: ReasonRequest.fromJson(json[r'asc820']),
         markValueCents: json[r'markValueCents'] == null
           ? null
           : num.parse(json[r'markValueCents'].toString()),

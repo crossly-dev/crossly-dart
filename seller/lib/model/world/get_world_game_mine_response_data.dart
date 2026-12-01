@@ -322,11 +322,11 @@ class GetWorldGameMineResponseDataStatusEnum {
 
   static const draft = GetWorldGameMineResponseDataStatusEnum._(r'draft');
   static const archived = GetWorldGameMineResponseDataStatusEnum._(r'archived');
+  static const private = GetWorldGameMineResponseDataStatusEnum._(r'private');
   static const unlisted = GetWorldGameMineResponseDataStatusEnum._(r'unlisted');
   static const public = GetWorldGameMineResponseDataStatusEnum._(r'public');
   static const inReview = GetWorldGameMineResponseDataStatusEnum._(r'in_review');
   static const changesRequested = GetWorldGameMineResponseDataStatusEnum._(r'changes_requested');
-  static const private = GetWorldGameMineResponseDataStatusEnum._(r'private');
   static const friends = GetWorldGameMineResponseDataStatusEnum._(r'friends');
   static const deleted = GetWorldGameMineResponseDataStatusEnum._(r'deleted');
 
@@ -334,11 +334,11 @@ class GetWorldGameMineResponseDataStatusEnum {
   static const values = <GetWorldGameMineResponseDataStatusEnum>[
     draft,
     archived,
+    private,
     unlisted,
     public,
     inReview,
     changesRequested,
-    private,
     friends,
     deleted,
   ];
@@ -374,11 +374,11 @@ class GetWorldGameMineResponseDataStatusEnumTypeTransformer {
       switch (data.toString()) {
         case r'draft': return GetWorldGameMineResponseDataStatusEnum.draft;
         case r'archived': return GetWorldGameMineResponseDataStatusEnum.archived;
+        case r'private': return GetWorldGameMineResponseDataStatusEnum.private;
         case r'unlisted': return GetWorldGameMineResponseDataStatusEnum.unlisted;
         case r'public': return GetWorldGameMineResponseDataStatusEnum.public;
         case r'in_review': return GetWorldGameMineResponseDataStatusEnum.inReview;
         case r'changes_requested': return GetWorldGameMineResponseDataStatusEnum.changesRequested;
-        case r'private': return GetWorldGameMineResponseDataStatusEnum.private;
         case r'friends': return GetWorldGameMineResponseDataStatusEnum.friends;
         case r'deleted': return GetWorldGameMineResponseDataStatusEnum.deleted;
         default:
@@ -409,8 +409,8 @@ class GetWorldGameMineResponseDataRoleEnum {
   String toJson() => value;
 
   static const owner = GetWorldGameMineResponseDataRoleEnum._(r'owner');
-  static const admin = GetWorldGameMineResponseDataRoleEnum._(r'admin');
   static const editor = GetWorldGameMineResponseDataRoleEnum._(r'editor');
+  static const admin = GetWorldGameMineResponseDataRoleEnum._(r'admin');
   static const scripter = GetWorldGameMineResponseDataRoleEnum._(r'scripter');
   static const builder = GetWorldGameMineResponseDataRoleEnum._(r'builder');
   static const tester = GetWorldGameMineResponseDataRoleEnum._(r'tester');
@@ -419,8 +419,8 @@ class GetWorldGameMineResponseDataRoleEnum {
   /// List of all possible values in this [enum][GetWorldGameMineResponseDataRoleEnum].
   static const values = <GetWorldGameMineResponseDataRoleEnum>[
     owner,
-    admin,
     editor,
+    admin,
     scripter,
     builder,
     tester,
@@ -457,8 +457,8 @@ class GetWorldGameMineResponseDataRoleEnumTypeTransformer {
     if (data != null) {
       switch (data.toString()) {
         case r'owner': return GetWorldGameMineResponseDataRoleEnum.owner;
-        case r'admin': return GetWorldGameMineResponseDataRoleEnum.admin;
         case r'editor': return GetWorldGameMineResponseDataRoleEnum.editor;
+        case r'admin': return GetWorldGameMineResponseDataRoleEnum.admin;
         case r'scripter': return GetWorldGameMineResponseDataRoleEnum.scripter;
         case r'builder': return GetWorldGameMineResponseDataRoleEnum.builder;
         case r'tester': return GetWorldGameMineResponseDataRoleEnum.tester;

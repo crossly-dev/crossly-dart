@@ -121,16 +121,16 @@ class GetWorldExperienceNotificationOptInResponseDataSource_Enum {
   String toJson() => value;
 
   static const settings = GetWorldExperienceNotificationOptInResponseDataSource_Enum._(r'settings');
+  static const detail = GetWorldExperienceNotificationOptInResponseDataSource_Enum._(r'detail');
   static const event = GetWorldExperienceNotificationOptInResponseDataSource_Enum._(r'event');
   static const game = GetWorldExperienceNotificationOptInResponseDataSource_Enum._(r'game');
-  static const detail = GetWorldExperienceNotificationOptInResponseDataSource_Enum._(r'detail');
 
   /// List of all possible values in this [enum][GetWorldExperienceNotificationOptInResponseDataSource_Enum].
   static const values = <GetWorldExperienceNotificationOptInResponseDataSource_Enum>[
     settings,
+    detail,
     event,
     game,
-    detail,
   ];
 
   static GetWorldExperienceNotificationOptInResponseDataSource_Enum fromJson(dynamic value) =>
@@ -163,9 +163,9 @@ class GetWorldExperienceNotificationOptInResponseDataSource_EnumTypeTransformer 
     if (data != null) {
       switch (data.toString()) {
         case r'settings': return GetWorldExperienceNotificationOptInResponseDataSource_Enum.settings;
+        case r'detail': return GetWorldExperienceNotificationOptInResponseDataSource_Enum.detail;
         case r'event': return GetWorldExperienceNotificationOptInResponseDataSource_Enum.event;
         case r'game': return GetWorldExperienceNotificationOptInResponseDataSource_Enum.game;
-        case r'detail': return GetWorldExperienceNotificationOptInResponseDataSource_Enum.detail;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');

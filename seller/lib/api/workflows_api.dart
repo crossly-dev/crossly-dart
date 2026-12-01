@@ -16,6 +16,85 @@ class WorkflowsApi {
 
   final ApiClient apiClient;
 
+  /// Approve or reject one item of the Waiting-for-you queue (GET /v1/approvals): a workflow approval resumes its run, a reprice proposal applies or is skipped, a detected-event ask is confirmed or dismissed. 409 when it was already decided.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] kind (required):
+  ///   The item kind from GET /v1/approvals.
+  ///
+  /// * [String] id (required):
+  ///   The item id from GET /v1/approvals.
+  ///
+  /// * [CreateApprovalDecideRequest] createApprovalDecideRequest (required):
+  Future<Response> createApprovalDecideWithHttpInfo(String kind, String id, CreateApprovalDecideRequest createApprovalDecideRequest,) async {
+    // Verify required params are set.
+    if (kind == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: kind');
+    }
+    if (id == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createApprovalDecideRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createApprovalDecideRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/approvals/{kind}/{id}/decide'
+      .replaceAll('{kind}', kind)
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object postBody = createApprovalDecideRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Approve or reject one item of the Waiting-for-you queue (GET /v1/approvals): a workflow approval resumes its run, a reprice proposal applies or is skipped, a detected-event ask is confirmed or dismissed. 409 when it was already decided.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] kind (required):
+  ///   The item kind from GET /v1/approvals.
+  ///
+  /// * [String] id (required):
+  ///   The item id from GET /v1/approvals.
+  ///
+  /// * [CreateApprovalDecideRequest] createApprovalDecideRequest (required):
+  Future<CreateApprovalDecideResponse> createApprovalDecide(String kind, String id, CreateApprovalDecideRequest createApprovalDecideRequest,) async {
+    final response = await createApprovalDecideWithHttpInfo(kind, id, createApprovalDecideRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateApprovalDecideResponse',) as CreateApprovalDecideResponse;
+    
+    }
+    return Future<CreateApprovalDecideResponse>.value();
+  }
+
   /// Create a workflow: from blank ({ name, graph? }), from a template ({ from: \"template\", templateId, setup?, activate? }) or from an export document ({ from: \"import\", document }). New workflows start paused; activate one with POST /v1/workflows/{id}/activate. Returns the workflow and its validation issues.
   ///
   /// Note: This method returns the HTTP [Response].
@@ -211,19 +290,28 @@ class WorkflowsApi {
   /// Deprecated: workflow chains are workflows now. Use /v1/workflows.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createWorkflowChainWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorkflowChainRequest] createWorkflowChainRequest (required):
+  Future<Response> createWorkflowChainWithHttpInfo(CreateWorkflowChainRequest createWorkflowChainRequest,) async {
+    // Verify required params are set.
+    if (createWorkflowChainRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorkflowChainRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/workflow-chains';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorkflowChainRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -241,8 +329,12 @@ class WorkflowsApi {
   /// Create a multi-step workflow chain.
   ///
   /// Deprecated: workflow chains are workflows now. Use /v1/workflows.
-  Future<IdResponse> createWorkflowChain() async {
-    final response = await createWorkflowChainWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorkflowChainRequest] createWorkflowChainRequest (required):
+  Future<IdResponse> createWorkflowChain(CreateWorkflowChainRequest createWorkflowChainRequest,) async {
+    final response = await createWorkflowChainWithHttpInfo(createWorkflowChainRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -446,6 +538,65 @@ class WorkflowsApi {
     return Future<WorkflowResponse>.value();
   }
 
+  /// Draft a workflow from a plain-language description (\"every Monday drop 10% on Poshmark items listed 60+ days, never below cost + $5\"), on the store's AI provider (Settings › Integrations, \"Describe an automation\"). Returns a validated graph, a plain summary of each step, the validation issues and what could not be expressed. Saves nothing and never activates: create it with POST /v1/workflows.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorkflowDraftFromPromptRequest] createWorkflowDraftFromPromptRequest (required):
+  Future<Response> createWorkflowDraftFromPromptWithHttpInfo(CreateWorkflowDraftFromPromptRequest createWorkflowDraftFromPromptRequest,) async {
+    // Verify required params are set.
+    if (createWorkflowDraftFromPromptRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorkflowDraftFromPromptRequest');
+    }
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/workflows/draft-from-prompt';
+
+    // ignore: prefer_final_locals
+    Object postBody = createWorkflowDraftFromPromptRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Draft a workflow from a plain-language description (\"every Monday drop 10% on Poshmark items listed 60+ days, never below cost + $5\"), on the store's AI provider (Settings › Integrations, \"Describe an automation\"). Returns a validated graph, a plain summary of each step, the validation issues and what could not be expressed. Saves nothing and never activates: create it with POST /v1/workflows.
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateWorkflowDraftFromPromptRequest] createWorkflowDraftFromPromptRequest (required):
+  Future<CreateWorkflowDraftFromPromptResponse> createWorkflowDraftFromPrompt(CreateWorkflowDraftFromPromptRequest createWorkflowDraftFromPromptRequest,) async {
+    final response = await createWorkflowDraftFromPromptWithHttpInfo(createWorkflowDraftFromPromptRequest,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorkflowDraftFromPromptResponse',) as CreateWorkflowDraftFromPromptResponse;
+    
+    }
+    return Future<CreateWorkflowDraftFromPromptResponse>.value();
+  }
+
   /// Copy a workflow (graph, description, tags) into a new paused workflow.
   ///
   /// Note: This method returns the HTTP [Response].
@@ -580,18 +731,15 @@ class WorkflowsApi {
   ///
   /// Parameters:
   ///
-  /// * [Map<String, Object>] requestBody (required):
-  Future<Response> createWorkflowImportWithHttpInfo(Map<String, Object> requestBody,) async {
+  /// * [CreateWorkflowImportRequest] createWorkflowImportRequest:
+  Future<Response> createWorkflowImportWithHttpInfo({ CreateWorkflowImportRequest createWorkflowImportRequest, }) async {
     // Verify required params are set.
-    if (requestBody == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: requestBody');
-    }
 
     // ignore: prefer_const_declarations
     final path = r'/v1/workflows/import';
 
     // ignore: prefer_final_locals
-    Object postBody = requestBody;
+    Object postBody = createWorkflowImportRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
@@ -617,9 +765,9 @@ class WorkflowsApi {
   ///
   /// Parameters:
   ///
-  /// * [Map<String, Object>] requestBody (required):
-  Future<CreateWorkflowImportResponse> createWorkflowImport(Map<String, Object> requestBody,) async {
-    final response = await createWorkflowImportWithHttpInfo(requestBody,);
+  /// * [CreateWorkflowImportRequest] createWorkflowImportRequest:
+  Future<CreateWorkflowImportResponse> createWorkflowImport({ CreateWorkflowImportRequest createWorkflowImportRequest, }) async {
+    final response = await createWorkflowImportWithHttpInfo( createWorkflowImportRequest: createWorkflowImportRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -932,7 +1080,7 @@ class WorkflowsApi {
   ///
   /// * [String] saleEventId (required):
   ///   Sale id from GET /v1/workflows/sales/active.
-  Future<CreateWorkflowSaleEndResponse> createWorkflowSaleEnd(String saleEventId,) async {
+  Future<CreateDiscountSaleEndResponse> createWorkflowSaleEnd(String saleEventId,) async {
     final response = await createWorkflowSaleEndWithHttpInfo(saleEventId,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
@@ -941,10 +1089,10 @@ class WorkflowsApi {
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
     if (response.body != null && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorkflowSaleEndResponse',) as CreateWorkflowSaleEndResponse;
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateDiscountSaleEndResponse',) as CreateDiscountSaleEndResponse;
     
     }
-    return Future<CreateWorkflowSaleEndResponse>.value();
+    return Future<CreateDiscountSaleEndResponse>.value();
   }
 
   /// Create a workflow from a template, filling its setup fields; activate=true activates it when it validates.
@@ -1155,7 +1303,9 @@ class WorkflowsApi {
   ///
   /// * [int] v (required):
   ///   The version number to restore.
-  Future<Response> createWorkflowVersionRestoreWithHttpInfo(String id, int v,) async {
+  ///
+  /// * [CreateWorkflowVersionRestoreRequest] createWorkflowVersionRestoreRequest:
+  Future<Response> createWorkflowVersionRestoreWithHttpInfo(String id, int v, { CreateWorkflowVersionRestoreRequest createWorkflowVersionRestoreRequest, }) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
@@ -1170,14 +1320,14 @@ class WorkflowsApi {
       .replaceAll('{v}', v.toString());
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorkflowVersionRestoreRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1201,8 +1351,10 @@ class WorkflowsApi {
   ///
   /// * [int] v (required):
   ///   The version number to restore.
-  Future<WorkflowResponse> createWorkflowVersionRestore(String id, int v,) async {
-    final response = await createWorkflowVersionRestoreWithHttpInfo(id, v,);
+  ///
+  /// * [CreateWorkflowVersionRestoreRequest] createWorkflowVersionRestoreRequest:
+  Future<WorkflowResponse> createWorkflowVersionRestore(String id, int v, { CreateWorkflowVersionRestoreRequest createWorkflowVersionRestoreRequest, }) async {
+    final response = await createWorkflowVersionRestoreWithHttpInfo(id, v,  createWorkflowVersionRestoreRequest: createWorkflowVersionRestoreRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1593,7 +1745,7 @@ class WorkflowsApi {
     return Future<GetWorkflowChainResponse>.value();
   }
 
-  /// Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true.
+  /// Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true. The document carries \"$schema\": \"https://crossly.net/schemas/workflow-v1.json\" and downloads as <name>.crossly-workflow.json, so editors validate the saved file.
   ///
   /// Note: This method returns the HTTP [Response].
   ///
@@ -1641,7 +1793,7 @@ class WorkflowsApi {
     );
   }
 
-  /// Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true.
+  /// Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true. The document carries \"$schema\": \"https://crossly.net/schemas/workflow-v1.json\" and downloads as <name>.crossly-workflow.json, so editors validate the saved file.
   ///
   /// Parameters:
   ///
@@ -1797,6 +1949,95 @@ class WorkflowsApi {
     
     }
     return Future<GetWorkflowRunNodeResponse>.value();
+  }
+
+  /// Everything waiting on the seller in one queue, newest first: workflow approval steps, reprice proposals from rules that ask first, and detected events whose rule asked before acting. Each item has a `kind`. Decide one with POST /v1/approvals/{kind}/{id}/decide.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] kinds:
+  ///   Comma-separated: workflow, reprice, detected_event. Default all.
+  ///
+  /// * [String] state:
+  ///   Waiting or decided.
+  ///
+  /// * [int] page:
+  ///   1-indexed page.
+  ///
+  /// * [int] limit:
+  ///   Rows per page (1-100).
+  Future<Response> listApprovalsWithHttpInfo({ String kinds, String state, int page, int limit, }) async {
+    // Verify required params are set.
+
+    // ignore: prefer_const_declarations
+    final path = r'/v1/approvals';
+
+    // ignore: prefer_final_locals
+    Object postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (kinds != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'kinds', kinds));
+    }
+    if (state != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'state', state));
+    }
+    if (page != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+    }
+    if (limit != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+    }
+
+    const authNames = <String>['PersonalAccessToken'];
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes[0],
+      authNames,
+    );
+  }
+
+  /// Everything waiting on the seller in one queue, newest first: workflow approval steps, reprice proposals from rules that ask first, and detected events whose rule asked before acting. Each item has a `kind`. Decide one with POST /v1/approvals/{kind}/{id}/decide.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] kinds:
+  ///   Comma-separated: workflow, reprice, detected_event. Default all.
+  ///
+  /// * [String] state:
+  ///   Waiting or decided.
+  ///
+  /// * [int] page:
+  ///   1-indexed page.
+  ///
+  /// * [int] limit:
+  ///   Rows per page (1-100).
+  Future<ListApprovalsResponse> listApprovals({ String kinds, String state, int page, int limit, }) async {
+    final response = await listApprovalsWithHttpInfo( kinds: kinds, state: state, page: page, limit: limit, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListApprovalsResponse',) as ListApprovalsResponse;
+    
+    }
+    return Future<ListApprovalsResponse>.value();
   }
 
   /// Approval requests from flow.approval nodes, newest first (pending only unless status says otherwise). Decide one with POST /v1/workflow-approvals/{id}/decide.
@@ -2365,12 +2606,15 @@ class WorkflowsApi {
   /// * [String] trigger:
   ///   Only workflows started by this trigger node type, e.g. on.listing.sold.
   ///
+  /// * [String] triggerFamily:
+  ///   Only workflows started by any trigger of this group: inbox = a buyer message or offer.
+  ///
   /// * [String] q:
   ///   Name contains (case-insensitive).
   ///
   /// * [String] legacyRef:
   ///   The workflow an old automation became: rule:<id>, chain:<id> or sale_event:<id>.
-  Future<Response> listWorkflowsWithHttpInfo({ String active, String tag, String trigger, String q, String legacyRef, }) async {
+  Future<Response> listWorkflowsWithHttpInfo({ String active, String tag, String trigger, String triggerFamily, String q, String legacyRef, }) async {
     // Verify required params are set.
 
     // ignore: prefer_const_declarations
@@ -2391,6 +2635,9 @@ class WorkflowsApi {
     }
     if (trigger != null) {
       queryParams.addAll(_convertParametersForCollectionFormat('', 'trigger', trigger));
+    }
+    if (triggerFamily != null) {
+      queryParams.addAll(_convertParametersForCollectionFormat('', 'triggerFamily', triggerFamily));
     }
     if (q != null) {
       queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
@@ -2428,13 +2675,16 @@ class WorkflowsApi {
   /// * [String] trigger:
   ///   Only workflows started by this trigger node type, e.g. on.listing.sold.
   ///
+  /// * [String] triggerFamily:
+  ///   Only workflows started by any trigger of this group: inbox = a buyer message or offer.
+  ///
   /// * [String] q:
   ///   Name contains (case-insensitive).
   ///
   /// * [String] legacyRef:
   ///   The workflow an old automation became: rule:<id>, chain:<id> or sale_event:<id>.
-  Future<ListWorkflowsResponse> listWorkflows({ String active, String tag, String trigger, String q, String legacyRef, }) async {
-    final response = await listWorkflowsWithHttpInfo( active: active, tag: tag, trigger: trigger, q: q, legacyRef: legacyRef, );
+  Future<ListWorkflowsResponse> listWorkflows({ String active, String tag, String trigger, String triggerFamily, String q, String legacyRef, }) async {
+    final response = await listWorkflowsWithHttpInfo( active: active, tag: tag, trigger: trigger, triggerFamily: triggerFamily, q: q, legacyRef: legacyRef, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2526,10 +2776,15 @@ class WorkflowsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateWorkflowChainWithHttpInfo(String id,) async {
+  ///
+  /// * [CreateWorkflowChainRequest] createWorkflowChainRequest (required):
+  Future<Response> updateWorkflowChainWithHttpInfo(String id, CreateWorkflowChainRequest createWorkflowChainRequest,) async {
     // Verify required params are set.
     if (id == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
+    }
+    if (createWorkflowChainRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorkflowChainRequest');
     }
 
     // ignore: prefer_const_declarations
@@ -2537,14 +2792,14 @@ class WorkflowsApi {
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorkflowChainRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -2566,8 +2821,10 @@ class WorkflowsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<OkResponse> updateWorkflowChain(String id,) async {
-    final response = await updateWorkflowChainWithHttpInfo(id,);
+  ///
+  /// * [CreateWorkflowChainRequest] createWorkflowChainRequest (required):
+  Future<OkResponse> updateWorkflowChain(String id, CreateWorkflowChainRequest createWorkflowChainRequest,) async {
+    final response = await updateWorkflowChainWithHttpInfo(id, createWorkflowChainRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

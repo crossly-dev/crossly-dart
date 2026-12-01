@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 
 # **createSpatialAuctionRoomBid**
-> CreateSpatialAuctionRoomBidResponse createSpatialAuctionRoomBid(sceneId)
+> CreateSpatialAuctionRoomBidResponse createSpatialAuctionRoomBid(sceneId, createSpatialAuctionRoomBidRequest)
 
 Bid on the lot currently up in a room.
 
@@ -31,9 +31,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = BuyerApi();
 final sceneId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final createSpatialAuctionRoomBidRequest = CreateSpatialAuctionRoomBidRequest(); // CreateSpatialAuctionRoomBidRequest | 
 
 try {
-    final result = api_instance.createSpatialAuctionRoomBid(sceneId);
+    final result = api_instance.createSpatialAuctionRoomBid(sceneId, createSpatialAuctionRoomBidRequest);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->createSpatialAuctionRoomBid: $e\n');
@@ -45,6 +46,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **sceneId** | **String**|  | 
+ **createSpatialAuctionRoomBidRequest** | **CreateSpatialAuctionRoomBidRequest**|  | 
 
 ### Return type
 
@@ -56,7 +58,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -25,7 +25,7 @@ class GetAnalyticDashboardResponseRevenue {
 
   num pctChange;
 
-  GetAnalyticOverviewResponseDataKpisNetSalesDelta delta;
+  GetAnalyticOfferResponseDataKpisOffersDelta delta;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetAnalyticDashboardResponseRevenue &&
@@ -72,7 +72,7 @@ class GetAnalyticDashboardResponseRevenue {
         pctChange: json[r'pctChange'] == null
           ? null
           : num.parse(json[r'pctChange'].toString()),
-        delta: GetAnalyticOverviewResponseDataKpisNetSalesDelta.fromJson(json[r'delta']),
+        delta: GetAnalyticOfferResponseDataKpisOffersDelta.fromJson(json[r'delta']),
       );
     }
     return null;

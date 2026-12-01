@@ -13,38 +13,26 @@ part of openapi.api;
 class GetConnectionEmailResponse {
   /// Returns a new [GetConnectionEmailResponse] instance.
   GetConnectionEmailResponse({
-    this.data = const [],
-    this.imap = const [],
-    this.oauth = const [],
+    @required this.data,
   });
 
-  List<GetConnectionEmailResponseData> data;
-
-  List<GetConnectionEmailResponseData> imap;
-
-  List<GetConnectionEmailResponseOauth> oauth;
+  GetConnectionEmailResponseData data;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetConnectionEmailResponse &&
-     other.data == data &&
-     other.imap == imap &&
-     other.oauth == oauth;
+     other.data == data;
 
   @override
   int get hashCode =>
   // ignore: unnecessary_parenthesis
-    (data == null ? 0 : data.hashCode) +
-    (imap == null ? 0 : imap.hashCode) +
-    (oauth == null ? 0 : oauth.hashCode);
+    (data == null ? 0 : data.hashCode);
 
   @override
-  String toString() => 'GetConnectionEmailResponse[data=$data, imap=$imap, oauth=$oauth]';
+  String toString() => 'GetConnectionEmailResponse[data=$data]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'data'] = data;
-      json[r'imap'] = imap;
-      json[r'oauth'] = oauth;
     return json;
   }
 
@@ -55,9 +43,7 @@ class GetConnectionEmailResponse {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return GetConnectionEmailResponse(
-        data: GetConnectionEmailResponseData.listFromJson(json[r'data']),
-        imap: GetConnectionEmailResponseData.listFromJson(json[r'imap']),
-        oauth: GetConnectionEmailResponseOauth.listFromJson(json[r'oauth']),
+        data: GetConnectionEmailResponseData.fromJson(json[r'data']),
       );
     }
     return null;

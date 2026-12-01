@@ -16,7 +16,7 @@ class CreateWorldSpaceEventRsvpResponse {
     @required this.data,
   });
 
-  CreateWorldSpaceEventRsvpResponseData data;
+  CreateWorldSpaceEventRsvpRequest data;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWorldSpaceEventRsvpResponse &&
@@ -43,7 +43,7 @@ class CreateWorldSpaceEventRsvpResponse {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
       return CreateWorldSpaceEventRsvpResponse(
-        data: CreateWorldSpaceEventRsvpResponseData.fromJson(json[r'data']),
+        data: CreateWorldSpaceEventRsvpRequest.fromJson(json[r'data']),
       );
     }
     return null;

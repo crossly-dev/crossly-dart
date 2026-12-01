@@ -201,14 +201,14 @@ class ListCreatorEarningsItemRailEnum {
 
   String toJson() => value;
 
-  static const cosm = ListCreatorEarningsItemRailEnum._(r'cosm');
   static const cash = ListCreatorEarningsItemRailEnum._(r'cash');
+  static const cosm = ListCreatorEarningsItemRailEnum._(r'cosm');
   static const cbx = ListCreatorEarningsItemRailEnum._(r'cbx');
 
   /// List of all possible values in this [enum][ListCreatorEarningsItemRailEnum].
   static const values = <ListCreatorEarningsItemRailEnum>[
-    cosm,
     cash,
+    cosm,
     cbx,
   ];
 
@@ -241,8 +241,8 @@ class ListCreatorEarningsItemRailEnumTypeTransformer {
   ListCreatorEarningsItemRailEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'cosm': return ListCreatorEarningsItemRailEnum.cosm;
         case r'cash': return ListCreatorEarningsItemRailEnum.cash;
+        case r'cosm': return ListCreatorEarningsItemRailEnum.cosm;
         case r'cbx': return ListCreatorEarningsItemRailEnum.cbx;
         default:
           if (allowNull == false) {

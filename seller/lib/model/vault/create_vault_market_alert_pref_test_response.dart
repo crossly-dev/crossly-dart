@@ -109,9 +109,10 @@ class CreateVaultMarketAlertPrefTestResponseKindEnum {
 
   String toJson() => value;
 
+  static const fill = CreateVaultMarketAlertPrefTestResponseKindEnum._(r'fill');
   static const account = CreateVaultMarketAlertPrefTestResponseKindEnum._(r'account');
   static const price = CreateVaultMarketAlertPrefTestResponseKindEnum._(r'price');
-  static const fill = CreateVaultMarketAlertPrefTestResponseKindEnum._(r'fill');
+  static const follow = CreateVaultMarketAlertPrefTestResponseKindEnum._(r'follow');
   static const auction = CreateVaultMarketAlertPrefTestResponseKindEnum._(r'auction');
   static const prediction = CreateVaultMarketAlertPrefTestResponseKindEnum._(r'prediction');
   static const optionExpiry = CreateVaultMarketAlertPrefTestResponseKindEnum._(r'option_expiry');
@@ -121,7 +122,6 @@ class CreateVaultMarketAlertPrefTestResponseKindEnum {
   static const marketOpen = CreateVaultMarketAlertPrefTestResponseKindEnum._(r'market_open');
   static const receiptToken = CreateVaultMarketAlertPrefTestResponseKindEnum._(r'receipt_token');
   static const setGoal = CreateVaultMarketAlertPrefTestResponseKindEnum._(r'set_goal');
-  static const follow = CreateVaultMarketAlertPrefTestResponseKindEnum._(r'follow');
   static const shareOffering = CreateVaultMarketAlertPrefTestResponseKindEnum._(r'share_offering');
   static const shareVote = CreateVaultMarketAlertPrefTestResponseKindEnum._(r'share_vote');
   static const optionSettlement = CreateVaultMarketAlertPrefTestResponseKindEnum._(r'option_settlement');
@@ -129,9 +129,10 @@ class CreateVaultMarketAlertPrefTestResponseKindEnum {
 
   /// List of all possible values in this [enum][CreateVaultMarketAlertPrefTestResponseKindEnum].
   static const values = <CreateVaultMarketAlertPrefTestResponseKindEnum>[
+    fill,
     account,
     price,
-    fill,
+    follow,
     auction,
     prediction,
     optionExpiry,
@@ -141,7 +142,6 @@ class CreateVaultMarketAlertPrefTestResponseKindEnum {
     marketOpen,
     receiptToken,
     setGoal,
-    follow,
     shareOffering,
     shareVote,
     optionSettlement,
@@ -177,9 +177,10 @@ class CreateVaultMarketAlertPrefTestResponseKindEnumTypeTransformer {
   CreateVaultMarketAlertPrefTestResponseKindEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'fill': return CreateVaultMarketAlertPrefTestResponseKindEnum.fill;
         case r'account': return CreateVaultMarketAlertPrefTestResponseKindEnum.account;
         case r'price': return CreateVaultMarketAlertPrefTestResponseKindEnum.price;
-        case r'fill': return CreateVaultMarketAlertPrefTestResponseKindEnum.fill;
+        case r'follow': return CreateVaultMarketAlertPrefTestResponseKindEnum.follow;
         case r'auction': return CreateVaultMarketAlertPrefTestResponseKindEnum.auction;
         case r'prediction': return CreateVaultMarketAlertPrefTestResponseKindEnum.prediction;
         case r'option_expiry': return CreateVaultMarketAlertPrefTestResponseKindEnum.optionExpiry;
@@ -189,7 +190,6 @@ class CreateVaultMarketAlertPrefTestResponseKindEnumTypeTransformer {
         case r'market_open': return CreateVaultMarketAlertPrefTestResponseKindEnum.marketOpen;
         case r'receipt_token': return CreateVaultMarketAlertPrefTestResponseKindEnum.receiptToken;
         case r'set_goal': return CreateVaultMarketAlertPrefTestResponseKindEnum.setGoal;
-        case r'follow': return CreateVaultMarketAlertPrefTestResponseKindEnum.follow;
         case r'share_offering': return CreateVaultMarketAlertPrefTestResponseKindEnum.shareOffering;
         case r'share_vote': return CreateVaultMarketAlertPrefTestResponseKindEnum.shareVote;
         case r'option_settlement': return CreateVaultMarketAlertPrefTestResponseKindEnum.optionSettlement;

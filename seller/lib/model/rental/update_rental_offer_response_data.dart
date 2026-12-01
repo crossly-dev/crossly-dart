@@ -16,9 +16,9 @@ class UpdateRentalOfferResponseData {
     @required this.active,
     @required this.createdAt,
     @required this.updatedAt,
+    this.storefrontId,
     @required this.quantity,
     @required this.platformListingId,
-    this.storefrontId,
     this.options = const {},
     @required this.sellerUserId,
     @required this.depositCents,
@@ -39,11 +39,11 @@ class UpdateRentalOfferResponseData {
 
   DateTime updatedAt;
 
+  String storefrontId;
+
   num quantity;
 
   String platformListingId;
-
-  String storefrontId;
 
   Map<String, Object> options;
 
@@ -74,9 +74,9 @@ class UpdateRentalOfferResponseData {
      other.active == active &&
      other.createdAt == createdAt &&
      other.updatedAt == updatedAt &&
+     other.storefrontId == storefrontId &&
      other.quantity == quantity &&
      other.platformListingId == platformListingId &&
-     other.storefrontId == storefrontId &&
      other.options == options &&
      other.sellerUserId == sellerUserId &&
      other.depositCents == depositCents &&
@@ -96,9 +96,9 @@ class UpdateRentalOfferResponseData {
     (active == null ? 0 : active.hashCode) +
     (createdAt == null ? 0 : createdAt.hashCode) +
     (updatedAt == null ? 0 : updatedAt.hashCode) +
+    (storefrontId == null ? 0 : storefrontId.hashCode) +
     (quantity == null ? 0 : quantity.hashCode) +
     (platformListingId == null ? 0 : platformListingId.hashCode) +
-    (storefrontId == null ? 0 : storefrontId.hashCode) +
     (options == null ? 0 : options.hashCode) +
     (sellerUserId == null ? 0 : sellerUserId.hashCode) +
     (depositCents == null ? 0 : depositCents.hashCode) +
@@ -113,18 +113,18 @@ class UpdateRentalOfferResponseData {
     (returnPolicy == null ? 0 : returnPolicy.hashCode);
 
   @override
-  String toString() => 'UpdateRentalOfferResponseData[active=$active, createdAt=$createdAt, updatedAt=$updatedAt, quantity=$quantity, platformListingId=$platformListingId, storefrontId=$storefrontId, options=$options, sellerUserId=$sellerUserId, depositCents=$depositCents, minDays=$minDays, maxDays=$maxDays, dailyCents=$dailyCents, weeklyCents=$weeklyCents, bufferDays=$bufferDays, rentOnly=$rentOnly, requireApproval=$requireApproval, blackoutRanges=$blackoutRanges, returnPolicy=$returnPolicy]';
+  String toString() => 'UpdateRentalOfferResponseData[active=$active, createdAt=$createdAt, updatedAt=$updatedAt, storefrontId=$storefrontId, quantity=$quantity, platformListingId=$platformListingId, options=$options, sellerUserId=$sellerUserId, depositCents=$depositCents, minDays=$minDays, maxDays=$maxDays, dailyCents=$dailyCents, weeklyCents=$weeklyCents, bufferDays=$bufferDays, rentOnly=$rentOnly, requireApproval=$requireApproval, blackoutRanges=$blackoutRanges, returnPolicy=$returnPolicy]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'active'] = active;
       json[r'createdAt'] = createdAt.toUtc().toIso8601String();
       json[r'updatedAt'] = updatedAt.toUtc().toIso8601String();
-      json[r'quantity'] = quantity;
-      json[r'platformListingId'] = platformListingId;
     if (storefrontId != null) {
       json[r'storefrontId'] = storefrontId;
     }
+      json[r'quantity'] = quantity;
+      json[r'platformListingId'] = platformListingId;
       json[r'options'] = options;
       json[r'sellerUserId'] = sellerUserId;
       json[r'depositCents'] = depositCents;
@@ -154,11 +154,11 @@ class UpdateRentalOfferResponseData {
         active: mapValueOfType<bool>(json, r'active'),
         createdAt: mapDateTime(json, r'createdAt', ''),
         updatedAt: mapDateTime(json, r'updatedAt', ''),
+        storefrontId: mapValueOfType<String>(json, r'storefrontId'),
         quantity: json[r'quantity'] == null
           ? null
           : num.parse(json[r'quantity'].toString()),
         platformListingId: mapValueOfType<String>(json, r'platformListingId'),
-        storefrontId: mapValueOfType<String>(json, r'storefrontId'),
         options: mapValueOfType<Map<String, Object>>(json, r'options'),
         sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
         depositCents: json[r'depositCents'] == null

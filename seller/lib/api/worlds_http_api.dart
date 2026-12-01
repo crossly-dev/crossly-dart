@@ -23,7 +23,9 @@ class WorldsHttpApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<Response> createWorldExperienceHttpDomainWithHttpInfo(String experienceId,) async {
+  ///
+  /// * [CreateWorldExperienceHttpDomainRequest] createWorldExperienceHttpDomainRequest:
+  Future<Response> createWorldExperienceHttpDomainWithHttpInfo(String experienceId, { CreateWorldExperienceHttpDomainRequest createWorldExperienceHttpDomainRequest, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -34,14 +36,14 @@ class WorldsHttpApi {
       .replaceAll('{experienceId}', experienceId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = createWorldExperienceHttpDomainRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -61,8 +63,10 @@ class WorldsHttpApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<CreateWorldExperienceHttpDomainResponse> createWorldExperienceHttpDomain(String experienceId,) async {
-    final response = await createWorldExperienceHttpDomainWithHttpInfo(experienceId,);
+  ///
+  /// * [CreateWorldExperienceHttpDomainRequest] createWorldExperienceHttpDomainRequest:
+  Future<CreateWorldExperienceHttpDomainResponse> createWorldExperienceHttpDomain(String experienceId, { CreateWorldExperienceHttpDomainRequest createWorldExperienceHttpDomainRequest, }) async {
+    final response = await createWorldExperienceHttpDomainWithHttpInfo(experienceId,  createWorldExperienceHttpDomainRequest: createWorldExperienceHttpDomainRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -281,7 +285,9 @@ class WorldsHttpApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] name (required):
-  Future<Response> updateWorldExperienceHttpSecretWithHttpInfo(String experienceId, String name,) async {
+  ///
+  /// * [UpdateWorldExperienceHttpSecretRequest] updateWorldExperienceHttpSecretRequest:
+  Future<Response> updateWorldExperienceHttpSecretWithHttpInfo(String experienceId, String name, { UpdateWorldExperienceHttpSecretRequest updateWorldExperienceHttpSecretRequest, }) async {
     // Verify required params are set.
     if (experienceId == null) {
      throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
@@ -296,14 +302,14 @@ class WorldsHttpApi {
       .replaceAll('{name}', name);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateWorldExperienceHttpSecretRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -325,8 +331,10 @@ class WorldsHttpApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] name (required):
-  Future<UpdateWorldExperienceHttpSecretResponse> updateWorldExperienceHttpSecret(String experienceId, String name,) async {
-    final response = await updateWorldExperienceHttpSecretWithHttpInfo(experienceId, name,);
+  ///
+  /// * [UpdateWorldExperienceHttpSecretRequest] updateWorldExperienceHttpSecretRequest:
+  Future<UpdateWorldExperienceHttpSecretResponse> updateWorldExperienceHttpSecret(String experienceId, String name, { UpdateWorldExperienceHttpSecretRequest updateWorldExperienceHttpSecretRequest, }) async {
+    final response = await updateWorldExperienceHttpSecretWithHttpInfo(experienceId, name,  updateWorldExperienceHttpSecretRequest: updateWorldExperienceHttpSecretRequest, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

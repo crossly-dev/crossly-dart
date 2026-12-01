@@ -263,19 +263,28 @@ class NetworkApi {
   /// Update per-action toggles + platforms on pool membership.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateNetworkPoolWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateNetworkPoolRequest] updateNetworkPoolRequest (required):
+  Future<Response> updateNetworkPoolWithHttpInfo(UpdateNetworkPoolRequest updateNetworkPoolRequest,) async {
+    // Verify required params are set.
+    if (updateNetworkPoolRequest == null) {
+     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateNetworkPoolRequest');
+    }
+
     // ignore: prefer_const_declarations
     final path = r'/v1/network/pool';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object postBody = updateNetworkPoolRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     const authNames = <String>['PersonalAccessToken'];
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -291,8 +300,12 @@ class NetworkApi {
   }
 
   /// Update per-action toggles + platforms on pool membership.
-  Future<OkResponse> updateNetworkPool() async {
-    final response = await updateNetworkPoolWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [UpdateNetworkPoolRequest] updateNetworkPoolRequest (required):
+  Future<OkResponse> updateNetworkPool(UpdateNetworkPoolRequest updateNetworkPoolRequest,) async {
+    final response = await updateNetworkPoolWithHttpInfo(updateNetworkPoolRequest,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

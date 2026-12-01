@@ -277,13 +277,13 @@ class CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum {
 
   String toJson() => value;
 
-  static const monthly = CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum._(r'monthly');
   static const weekly = CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum._(r'weekly');
+  static const monthly = CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum._(r'monthly');
 
   /// List of all possible values in this [enum][CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum].
   static const values = <CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum>[
-    monthly,
     weekly,
+    monthly,
   ];
 
   static CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum fromJson(dynamic value) =>
@@ -315,8 +315,8 @@ class CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnumTypeTransformer 
   CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'monthly': return CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum.monthly;
         case r'weekly': return CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum.weekly;
+        case r'monthly': return CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum.monthly;
         default:
           if (allowNull == false) {
             throw ArgumentError('Unknown enum value to decode: $data');
@@ -344,16 +344,16 @@ class CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum {
 
   String toJson() => value;
 
-  static const open = CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum._(r'open');
   static const expired = CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum._(r'expired');
+  static const open = CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum._(r'open');
   static const delisted = CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum._(r'delisted');
   static const settled = CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum._(r'settled');
   static const frozen = CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum._(r'frozen');
 
   /// List of all possible values in this [enum][CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum].
   static const values = <CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum>[
-    open,
     expired,
+    open,
     delisted,
     settled,
     frozen,
@@ -388,8 +388,8 @@ class CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnumTypeTransformer
   CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
-        case r'open': return CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum.open;
         case r'expired': return CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum.expired;
+        case r'open': return CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum.open;
         case r'delisted': return CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum.delisted;
         case r'settled': return CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum.settled;
         case r'frozen': return CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum.frozen;

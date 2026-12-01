@@ -18,10 +18,10 @@ class CreateTradeBlockEvolutionRecipeResponseRecipe {
     @required this.active,
     @required this.createdAt,
     @required this.updatedAt,
-    @required this.version,
-    this.reviewedAt,
     this.note,
     @required this.merchantId,
+    @required this.version,
+    this.reviewedAt,
     @required this.creatorSubjectId,
     @required this.outputCosmeticId,
     @required this.inputAVariantId,
@@ -43,13 +43,13 @@ class CreateTradeBlockEvolutionRecipeResponseRecipe {
 
   DateTime updatedAt;
 
-  num version;
-
-  DateTime reviewedAt;
-
   String note;
 
   String merchantId;
+
+  num version;
+
+  DateTime reviewedAt;
 
   String creatorSubjectId;
 
@@ -76,10 +76,10 @@ class CreateTradeBlockEvolutionRecipeResponseRecipe {
      other.active == active &&
      other.createdAt == createdAt &&
      other.updatedAt == updatedAt &&
-     other.version == version &&
-     other.reviewedAt == reviewedAt &&
      other.note == note &&
      other.merchantId == merchantId &&
+     other.version == version &&
+     other.reviewedAt == reviewedAt &&
      other.creatorSubjectId == creatorSubjectId &&
      other.outputCosmeticId == outputCosmeticId &&
      other.inputAVariantId == inputAVariantId &&
@@ -98,10 +98,10 @@ class CreateTradeBlockEvolutionRecipeResponseRecipe {
     (active == null ? 0 : active.hashCode) +
     (createdAt == null ? 0 : createdAt.hashCode) +
     (updatedAt == null ? 0 : updatedAt.hashCode) +
-    (version == null ? 0 : version.hashCode) +
-    (reviewedAt == null ? 0 : reviewedAt.hashCode) +
     (note == null ? 0 : note.hashCode) +
     (merchantId == null ? 0 : merchantId.hashCode) +
+    (version == null ? 0 : version.hashCode) +
+    (reviewedAt == null ? 0 : reviewedAt.hashCode) +
     (creatorSubjectId == null ? 0 : creatorSubjectId.hashCode) +
     (outputCosmeticId == null ? 0 : outputCosmeticId.hashCode) +
     (inputAVariantId == null ? 0 : inputAVariantId.hashCode) +
@@ -113,7 +113,7 @@ class CreateTradeBlockEvolutionRecipeResponseRecipe {
     (frozenAt == null ? 0 : frozenAt.hashCode);
 
   @override
-  String toString() => 'CreateTradeBlockEvolutionRecipeResponseRecipe[id=$id, name=$name, active=$active, createdAt=$createdAt, updatedAt=$updatedAt, version=$version, reviewedAt=$reviewedAt, note=$note, merchantId=$merchantId, creatorSubjectId=$creatorSubjectId, outputCosmeticId=$outputCosmeticId, inputAVariantId=$inputAVariantId, inputACondition=$inputACondition, inputAGradeKey=$inputAGradeKey, inputBVariantId=$inputBVariantId, inputBCondition=$inputBCondition, inputBGradeKey=$inputBGradeKey, frozenAt=$frozenAt]';
+  String toString() => 'CreateTradeBlockEvolutionRecipeResponseRecipe[id=$id, name=$name, active=$active, createdAt=$createdAt, updatedAt=$updatedAt, note=$note, merchantId=$merchantId, version=$version, reviewedAt=$reviewedAt, creatorSubjectId=$creatorSubjectId, outputCosmeticId=$outputCosmeticId, inputAVariantId=$inputAVariantId, inputACondition=$inputACondition, inputAGradeKey=$inputAGradeKey, inputBVariantId=$inputBVariantId, inputBCondition=$inputBCondition, inputBGradeKey=$inputBGradeKey, frozenAt=$frozenAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -122,14 +122,14 @@ class CreateTradeBlockEvolutionRecipeResponseRecipe {
       json[r'active'] = active;
       json[r'createdAt'] = createdAt.toUtc().toIso8601String();
       json[r'updatedAt'] = updatedAt.toUtc().toIso8601String();
-      json[r'version'] = version;
-    if (reviewedAt != null) {
-      json[r'reviewedAt'] = reviewedAt.toUtc().toIso8601String();
-    }
     if (note != null) {
       json[r'note'] = note;
     }
       json[r'merchantId'] = merchantId;
+      json[r'version'] = version;
+    if (reviewedAt != null) {
+      json[r'reviewedAt'] = reviewedAt.toUtc().toIso8601String();
+    }
       json[r'creatorSubjectId'] = creatorSubjectId;
       json[r'outputCosmeticId'] = outputCosmeticId;
       json[r'inputAVariantId'] = inputAVariantId;
@@ -166,12 +166,12 @@ class CreateTradeBlockEvolutionRecipeResponseRecipe {
         active: mapValueOfType<bool>(json, r'active'),
         createdAt: mapDateTime(json, r'createdAt', ''),
         updatedAt: mapDateTime(json, r'updatedAt', ''),
+        note: mapValueOfType<String>(json, r'note'),
+        merchantId: mapValueOfType<String>(json, r'merchantId'),
         version: json[r'version'] == null
           ? null
           : num.parse(json[r'version'].toString()),
         reviewedAt: mapDateTime(json, r'reviewedAt', ''),
-        note: mapValueOfType<String>(json, r'note'),
-        merchantId: mapValueOfType<String>(json, r'merchantId'),
         creatorSubjectId: mapValueOfType<String>(json, r'creatorSubjectId'),
         outputCosmeticId: mapValueOfType<String>(json, r'outputCosmeticId'),
         inputAVariantId: mapValueOfType<String>(json, r'inputAVariantId'),

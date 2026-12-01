@@ -24,23 +24,20 @@ class UpdateStorefrontSettingResponseData {
     this.arrivalConditionWindowHours,
     this.theme,
     @required this.updatedAt,
-    @required this.published,
     @required this.storefrontId,
+    @required this.published,
     this.publishedAt,
     this.bio,
     this.tagline,
     this.bannerImageUrl,
     @required this.bundleDiscountBps,
-    this.returnPresetId,
-    this.shippingPresetId,
-    this.paymentPresetId,
-    this.customDomain,
+    this.shipFromZip,
     this.featuredListingIds,
     this.shipFromCity,
     this.shipFromState,
-    this.shipFromZip,
     this.shipFromCountry,
     @required this.acceptsCustomOrders,
+    this.customDomain,
     this.customDomainVerifiedAt,
     this.logoImageUrl,
     this.seoTitle,
@@ -57,6 +54,9 @@ class UpdateStorefrontSettingResponseData {
     this.shipFromAddressId,
     this.returnAddressId,
     @required this.matchOwnPrices,
+    this.shippingPresetId,
+    this.returnPresetId,
+    this.paymentPresetId,
     this.sitePublishedAt,
     this.siteDraftUpdatedAt,
     @required this.siteEnabled,
@@ -92,9 +92,9 @@ class UpdateStorefrontSettingResponseData {
 
   DateTime updatedAt;
 
-  bool published;
-
   String storefrontId;
+
+  bool published;
 
   DateTime publishedAt;
 
@@ -106,13 +106,7 @@ class UpdateStorefrontSettingResponseData {
 
   num bundleDiscountBps;
 
-  String returnPresetId;
-
-  String shippingPresetId;
-
-  String paymentPresetId;
-
-  String customDomain;
+  String shipFromZip;
 
   List<String> featuredListingIds;
 
@@ -120,11 +114,11 @@ class UpdateStorefrontSettingResponseData {
 
   String shipFromState;
 
-  String shipFromZip;
-
   String shipFromCountry;
 
   bool acceptsCustomOrders;
+
+  String customDomain;
 
   DateTime customDomainVerifiedAt;
 
@@ -157,6 +151,12 @@ class UpdateStorefrontSettingResponseData {
   String returnAddressId;
 
   bool matchOwnPrices;
+
+  String shippingPresetId;
+
+  String returnPresetId;
+
+  String paymentPresetId;
 
   DateTime sitePublishedAt;
 
@@ -193,23 +193,20 @@ class UpdateStorefrontSettingResponseData {
      other.arrivalConditionWindowHours == arrivalConditionWindowHours &&
      other.theme == theme &&
      other.updatedAt == updatedAt &&
-     other.published == published &&
      other.storefrontId == storefrontId &&
+     other.published == published &&
      other.publishedAt == publishedAt &&
      other.bio == bio &&
      other.tagline == tagline &&
      other.bannerImageUrl == bannerImageUrl &&
      other.bundleDiscountBps == bundleDiscountBps &&
-     other.returnPresetId == returnPresetId &&
-     other.shippingPresetId == shippingPresetId &&
-     other.paymentPresetId == paymentPresetId &&
-     other.customDomain == customDomain &&
+     other.shipFromZip == shipFromZip &&
      other.featuredListingIds == featuredListingIds &&
      other.shipFromCity == shipFromCity &&
      other.shipFromState == shipFromState &&
-     other.shipFromZip == shipFromZip &&
      other.shipFromCountry == shipFromCountry &&
      other.acceptsCustomOrders == acceptsCustomOrders &&
+     other.customDomain == customDomain &&
      other.customDomainVerifiedAt == customDomainVerifiedAt &&
      other.logoImageUrl == logoImageUrl &&
      other.seoTitle == seoTitle &&
@@ -226,6 +223,9 @@ class UpdateStorefrontSettingResponseData {
      other.shipFromAddressId == shipFromAddressId &&
      other.returnAddressId == returnAddressId &&
      other.matchOwnPrices == matchOwnPrices &&
+     other.shippingPresetId == shippingPresetId &&
+     other.returnPresetId == returnPresetId &&
+     other.paymentPresetId == paymentPresetId &&
      other.sitePublishedAt == sitePublishedAt &&
      other.siteDraftUpdatedAt == siteDraftUpdatedAt &&
      other.siteEnabled == siteEnabled &&
@@ -252,23 +252,20 @@ class UpdateStorefrontSettingResponseData {
     (arrivalConditionWindowHours == null ? 0 : arrivalConditionWindowHours.hashCode) +
     (theme == null ? 0 : theme.hashCode) +
     (updatedAt == null ? 0 : updatedAt.hashCode) +
-    (published == null ? 0 : published.hashCode) +
     (storefrontId == null ? 0 : storefrontId.hashCode) +
+    (published == null ? 0 : published.hashCode) +
     (publishedAt == null ? 0 : publishedAt.hashCode) +
     (bio == null ? 0 : bio.hashCode) +
     (tagline == null ? 0 : tagline.hashCode) +
     (bannerImageUrl == null ? 0 : bannerImageUrl.hashCode) +
     (bundleDiscountBps == null ? 0 : bundleDiscountBps.hashCode) +
-    (returnPresetId == null ? 0 : returnPresetId.hashCode) +
-    (shippingPresetId == null ? 0 : shippingPresetId.hashCode) +
-    (paymentPresetId == null ? 0 : paymentPresetId.hashCode) +
-    (customDomain == null ? 0 : customDomain.hashCode) +
+    (shipFromZip == null ? 0 : shipFromZip.hashCode) +
     (featuredListingIds == null ? 0 : featuredListingIds.hashCode) +
     (shipFromCity == null ? 0 : shipFromCity.hashCode) +
     (shipFromState == null ? 0 : shipFromState.hashCode) +
-    (shipFromZip == null ? 0 : shipFromZip.hashCode) +
     (shipFromCountry == null ? 0 : shipFromCountry.hashCode) +
     (acceptsCustomOrders == null ? 0 : acceptsCustomOrders.hashCode) +
+    (customDomain == null ? 0 : customDomain.hashCode) +
     (customDomainVerifiedAt == null ? 0 : customDomainVerifiedAt.hashCode) +
     (logoImageUrl == null ? 0 : logoImageUrl.hashCode) +
     (seoTitle == null ? 0 : seoTitle.hashCode) +
@@ -285,6 +282,9 @@ class UpdateStorefrontSettingResponseData {
     (shipFromAddressId == null ? 0 : shipFromAddressId.hashCode) +
     (returnAddressId == null ? 0 : returnAddressId.hashCode) +
     (matchOwnPrices == null ? 0 : matchOwnPrices.hashCode) +
+    (shippingPresetId == null ? 0 : shippingPresetId.hashCode) +
+    (returnPresetId == null ? 0 : returnPresetId.hashCode) +
+    (paymentPresetId == null ? 0 : paymentPresetId.hashCode) +
     (sitePublishedAt == null ? 0 : sitePublishedAt.hashCode) +
     (siteDraftUpdatedAt == null ? 0 : siteDraftUpdatedAt.hashCode) +
     (siteEnabled == null ? 0 : siteEnabled.hashCode) +
@@ -298,7 +298,7 @@ class UpdateStorefrontSettingResponseData {
     (usesOwnPolicy == null ? 0 : usesOwnPolicy.hashCode);
 
   @override
-  String toString() => 'UpdateStorefrontSettingResponseData[storePolicies=$storePolicies, offersFreeShipping=$offersFreeShipping, freeShippingThresholdCents=$freeShippingThresholdCents, offersLocalPickup=$offersLocalPickup, localCourierEnabled=$localCourierEnabled, acceptsLayaway=$acceptsLayaway, sellerProtections=$sellerProtections, requestArrivalCondition=$requestArrivalCondition, arrivalConditionWindowHours=$arrivalConditionWindowHours, theme=$theme, updatedAt=$updatedAt, published=$published, storefrontId=$storefrontId, publishedAt=$publishedAt, bio=$bio, tagline=$tagline, bannerImageUrl=$bannerImageUrl, bundleDiscountBps=$bundleDiscountBps, returnPresetId=$returnPresetId, shippingPresetId=$shippingPresetId, paymentPresetId=$paymentPresetId, customDomain=$customDomain, featuredListingIds=$featuredListingIds, shipFromCity=$shipFromCity, shipFromState=$shipFromState, shipFromZip=$shipFromZip, shipFromCountry=$shipFromCountry, acceptsCustomOrders=$acceptsCustomOrders, customDomainVerifiedAt=$customDomainVerifiedAt, logoImageUrl=$logoImageUrl, seoTitle=$seoTitle, seoDescription=$seoDescription, autoShareHours=$autoShareHours, lastSharedAt=$lastSharedAt, returnName=$returnName, returnStreet1=$returnStreet1, returnStreet2=$returnStreet2, returnCity=$returnCity, returnState=$returnState, returnZip=$returnZip, returnCountry=$returnCountry, shipFromAddressId=$shipFromAddressId, returnAddressId=$returnAddressId, matchOwnPrices=$matchOwnPrices, sitePublishedAt=$sitePublishedAt, siteDraftUpdatedAt=$siteDraftUpdatedAt, siteEnabled=$siteEnabled, brandingDefaults=$brandingDefaults, tradeSitePublishedAt=$tradeSitePublishedAt, tradeSiteDraftUpdatedAt=$tradeSiteDraftUpdatedAt, tradeSiteEnabled=$tradeSiteEnabled, tradeSiteGating=$tradeSiteGating, policySummary=$policySummary, policySource=$policySource, usesOwnPolicy=$usesOwnPolicy]';
+  String toString() => 'UpdateStorefrontSettingResponseData[storePolicies=$storePolicies, offersFreeShipping=$offersFreeShipping, freeShippingThresholdCents=$freeShippingThresholdCents, offersLocalPickup=$offersLocalPickup, localCourierEnabled=$localCourierEnabled, acceptsLayaway=$acceptsLayaway, sellerProtections=$sellerProtections, requestArrivalCondition=$requestArrivalCondition, arrivalConditionWindowHours=$arrivalConditionWindowHours, theme=$theme, updatedAt=$updatedAt, storefrontId=$storefrontId, published=$published, publishedAt=$publishedAt, bio=$bio, tagline=$tagline, bannerImageUrl=$bannerImageUrl, bundleDiscountBps=$bundleDiscountBps, shipFromZip=$shipFromZip, featuredListingIds=$featuredListingIds, shipFromCity=$shipFromCity, shipFromState=$shipFromState, shipFromCountry=$shipFromCountry, acceptsCustomOrders=$acceptsCustomOrders, customDomain=$customDomain, customDomainVerifiedAt=$customDomainVerifiedAt, logoImageUrl=$logoImageUrl, seoTitle=$seoTitle, seoDescription=$seoDescription, autoShareHours=$autoShareHours, lastSharedAt=$lastSharedAt, returnName=$returnName, returnStreet1=$returnStreet1, returnStreet2=$returnStreet2, returnCity=$returnCity, returnState=$returnState, returnZip=$returnZip, returnCountry=$returnCountry, shipFromAddressId=$shipFromAddressId, returnAddressId=$returnAddressId, matchOwnPrices=$matchOwnPrices, shippingPresetId=$shippingPresetId, returnPresetId=$returnPresetId, paymentPresetId=$paymentPresetId, sitePublishedAt=$sitePublishedAt, siteDraftUpdatedAt=$siteDraftUpdatedAt, siteEnabled=$siteEnabled, brandingDefaults=$brandingDefaults, tradeSitePublishedAt=$tradeSitePublishedAt, tradeSiteDraftUpdatedAt=$tradeSiteDraftUpdatedAt, tradeSiteEnabled=$tradeSiteEnabled, tradeSiteGating=$tradeSiteGating, policySummary=$policySummary, policySource=$policySource, usesOwnPolicy=$usesOwnPolicy]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -331,8 +331,8 @@ class UpdateStorefrontSettingResponseData {
       json[r'theme'] = theme;
     }
       json[r'updatedAt'] = updatedAt.toUtc().toIso8601String();
-      json[r'published'] = published;
       json[r'storefrontId'] = storefrontId;
+      json[r'published'] = published;
     if (publishedAt != null) {
       json[r'publishedAt'] = publishedAt.toUtc().toIso8601String();
     }
@@ -346,17 +346,8 @@ class UpdateStorefrontSettingResponseData {
       json[r'bannerImageUrl'] = bannerImageUrl;
     }
       json[r'bundleDiscountBps'] = bundleDiscountBps;
-    if (returnPresetId != null) {
-      json[r'returnPresetId'] = returnPresetId;
-    }
-    if (shippingPresetId != null) {
-      json[r'shippingPresetId'] = shippingPresetId;
-    }
-    if (paymentPresetId != null) {
-      json[r'paymentPresetId'] = paymentPresetId;
-    }
-    if (customDomain != null) {
-      json[r'customDomain'] = customDomain;
+    if (shipFromZip != null) {
+      json[r'shipFromZip'] = shipFromZip;
     }
     if (featuredListingIds != null) {
       json[r'featuredListingIds'] = featuredListingIds;
@@ -367,13 +358,13 @@ class UpdateStorefrontSettingResponseData {
     if (shipFromState != null) {
       json[r'shipFromState'] = shipFromState;
     }
-    if (shipFromZip != null) {
-      json[r'shipFromZip'] = shipFromZip;
-    }
     if (shipFromCountry != null) {
       json[r'shipFromCountry'] = shipFromCountry;
     }
       json[r'acceptsCustomOrders'] = acceptsCustomOrders;
+    if (customDomain != null) {
+      json[r'customDomain'] = customDomain;
+    }
     if (customDomainVerifiedAt != null) {
       json[r'customDomainVerifiedAt'] = customDomainVerifiedAt.toUtc().toIso8601String();
     }
@@ -420,6 +411,15 @@ class UpdateStorefrontSettingResponseData {
       json[r'returnAddressId'] = returnAddressId;
     }
       json[r'matchOwnPrices'] = matchOwnPrices;
+    if (shippingPresetId != null) {
+      json[r'shippingPresetId'] = shippingPresetId;
+    }
+    if (returnPresetId != null) {
+      json[r'returnPresetId'] = returnPresetId;
+    }
+    if (paymentPresetId != null) {
+      json[r'paymentPresetId'] = paymentPresetId;
+    }
     if (sitePublishedAt != null) {
       json[r'sitePublishedAt'] = sitePublishedAt.toUtc().toIso8601String();
     }
@@ -466,8 +466,8 @@ class UpdateStorefrontSettingResponseData {
           : num.parse(json[r'arrivalConditionWindowHours'].toString()),
         theme: mapValueOfType<Map<String, Object>>(json, r'theme'),
         updatedAt: mapDateTime(json, r'updatedAt', ''),
-        published: mapValueOfType<bool>(json, r'published'),
         storefrontId: mapValueOfType<String>(json, r'storefrontId'),
+        published: mapValueOfType<bool>(json, r'published'),
         publishedAt: mapDateTime(json, r'publishedAt', ''),
         bio: mapValueOfType<String>(json, r'bio'),
         tagline: mapValueOfType<String>(json, r'tagline'),
@@ -475,18 +475,15 @@ class UpdateStorefrontSettingResponseData {
         bundleDiscountBps: json[r'bundleDiscountBps'] == null
           ? null
           : num.parse(json[r'bundleDiscountBps'].toString()),
-        returnPresetId: mapValueOfType<String>(json, r'returnPresetId'),
-        shippingPresetId: mapValueOfType<String>(json, r'shippingPresetId'),
-        paymentPresetId: mapValueOfType<String>(json, r'paymentPresetId'),
-        customDomain: mapValueOfType<String>(json, r'customDomain'),
+        shipFromZip: mapValueOfType<String>(json, r'shipFromZip'),
         featuredListingIds: json[r'featuredListingIds'] is List
           ? (json[r'featuredListingIds'] as List).cast<String>()
           : null,
         shipFromCity: mapValueOfType<String>(json, r'shipFromCity'),
         shipFromState: mapValueOfType<String>(json, r'shipFromState'),
-        shipFromZip: mapValueOfType<String>(json, r'shipFromZip'),
         shipFromCountry: mapValueOfType<String>(json, r'shipFromCountry'),
         acceptsCustomOrders: mapValueOfType<bool>(json, r'acceptsCustomOrders'),
+        customDomain: mapValueOfType<String>(json, r'customDomain'),
         customDomainVerifiedAt: mapDateTime(json, r'customDomainVerifiedAt', ''),
         logoImageUrl: mapValueOfType<String>(json, r'logoImageUrl'),
         seoTitle: mapValueOfType<String>(json, r'seoTitle'),
@@ -505,6 +502,9 @@ class UpdateStorefrontSettingResponseData {
         shipFromAddressId: mapValueOfType<String>(json, r'shipFromAddressId'),
         returnAddressId: mapValueOfType<String>(json, r'returnAddressId'),
         matchOwnPrices: mapValueOfType<bool>(json, r'matchOwnPrices'),
+        shippingPresetId: mapValueOfType<String>(json, r'shippingPresetId'),
+        returnPresetId: mapValueOfType<String>(json, r'returnPresetId'),
+        paymentPresetId: mapValueOfType<String>(json, r'paymentPresetId'),
         sitePublishedAt: mapDateTime(json, r'sitePublishedAt', ''),
         siteDraftUpdatedAt: mapDateTime(json, r'siteDraftUpdatedAt', ''),
         siteEnabled: mapValueOfType<bool>(json, r'siteEnabled'),

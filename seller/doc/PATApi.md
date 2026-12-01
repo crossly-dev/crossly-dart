@@ -12,11 +12,11 @@ Method | HTTP request | Description
 [**createPat**](PATApi.md#createpat) | **POST** /v1/pat | Mint a new PAT. Full token returned ONCE — store it on the client.
 [**deletePat**](PATApi.md#deletepat) | **DELETE** /v1/pat/{id} | Revoke a PAT by id.
 [**getPatScope**](PATApi.md#getpatscope) | **GET** /v1/pat/scopes | List the canonical scope catalog.
-[**listPat**](PATApi.md#listpat) | **GET** /v1/pat | List the caller's PATs (preview only).
+[**listPat**](PATApi.md#listpat) | **GET** /v1/pat | List the caller's PATs (preview only). Optional: q (name or prefix), scope, lastUsed (7d|30d|90d|never|stale), status (active|expired|revoked|all), page, pageSize.
 
 
 # **createPat**
-> CreatePatResponse createPat()
+> CreatePatResponse createPat(createPatRequest)
 
 Mint a new PAT. Full token returned ONCE — store it on the client.
 
@@ -31,9 +31,10 @@ import 'package:crossly/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = PATApi();
+final createPatRequest = CreatePatRequest(); // CreatePatRequest | 
 
 try {
-    final result = api_instance.createPat();
+    final result = api_instance.createPat(createPatRequest);
     print(result);
 } catch (e) {
     print('Exception when calling PATApi->createPat: $e\n');
@@ -41,7 +42,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createPatRequest** | **CreatePatRequest**|  | 
 
 ### Return type
 
@@ -53,7 +57,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -151,7 +155,7 @@ This endpoint does not need any parameter.
 # **listPat**
 > ListPatResponse listPat()
 
-List the caller's PATs (preview only).
+List the caller's PATs (preview only). Optional: q (name or prefix), scope, lastUsed (7d|30d|90d|never|stale), status (active|expired|revoked|all), page, pageSize.
 
 ### Example
 ```dart

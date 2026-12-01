@@ -22,6 +22,7 @@ class ListWeb3StoreWalletsItem {
     this.linkedByUserId,
     @required this.isDefault,
     @required this.autoImport,
+    this.marketplaces = const [],
   });
 
   String walletId;
@@ -44,6 +45,9 @@ class ListWeb3StoreWalletsItem {
   /// 1187: a sync of this wallet adds new NFTs to this store's inventory.
   bool autoImport;
 
+  /// 1197 (spec CN3): the NFT marketplaces this store lists from this wallet on (only its network's).
+  List<ListWeb3StoreWalletsItemMarketplacesItem> marketplaces;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListWeb3StoreWalletsItem &&
      other.walletId == walletId &&
@@ -54,7 +58,8 @@ class ListWeb3StoreWalletsItem {
      other.linkedAt == linkedAt &&
      other.linkedByUserId == linkedByUserId &&
      other.isDefault == isDefault &&
-     other.autoImport == autoImport;
+     other.autoImport == autoImport &&
+     other.marketplaces == marketplaces;
 
   @override
   int get hashCode =>
@@ -67,10 +72,11 @@ class ListWeb3StoreWalletsItem {
     (linkedAt == null ? 0 : linkedAt.hashCode) +
     (linkedByUserId == null ? 0 : linkedByUserId.hashCode) +
     (isDefault == null ? 0 : isDefault.hashCode) +
-    (autoImport == null ? 0 : autoImport.hashCode);
+    (autoImport == null ? 0 : autoImport.hashCode) +
+    (marketplaces == null ? 0 : marketplaces.hashCode);
 
   @override
-  String toString() => 'ListWeb3StoreWalletsItem[walletId=$walletId, family=$family, address=$address, label=$label, verifiedAt=$verifiedAt, linkedAt=$linkedAt, linkedByUserId=$linkedByUserId, isDefault=$isDefault, autoImport=$autoImport]';
+  String toString() => 'ListWeb3StoreWalletsItem[walletId=$walletId, family=$family, address=$address, label=$label, verifiedAt=$verifiedAt, linkedAt=$linkedAt, linkedByUserId=$linkedByUserId, isDefault=$isDefault, autoImport=$autoImport, marketplaces=$marketplaces]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -89,6 +95,7 @@ class ListWeb3StoreWalletsItem {
     }
       json[r'isDefault'] = isDefault;
       json[r'autoImport'] = autoImport;
+      json[r'marketplaces'] = marketplaces;
     return json;
   }
 
@@ -108,6 +115,7 @@ class ListWeb3StoreWalletsItem {
         linkedByUserId: mapValueOfType<String>(json, r'linkedByUserId'),
         isDefault: mapValueOfType<bool>(json, r'isDefault'),
         autoImport: mapValueOfType<bool>(json, r'autoImport'),
+        marketplaces: ListWeb3StoreWalletsItemMarketplacesItem.listFromJson(json[r'marketplaces']),
       );
     }
     return null;

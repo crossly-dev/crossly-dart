@@ -233,18 +233,18 @@ class CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum {
 
   String toJson() => value;
 
+  static const all = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum._(r'all');
   static const category = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum._(r'category');
   static const tags = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum._(r'tags');
   static const manual = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum._(r'manual');
-  static const all = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum._(r'all');
   static const smart = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum._(r'smart');
 
   /// List of all possible values in this [enum][CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum].
   static const values = <CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum>[
+    all,
     category,
     tags,
     manual,
-    all,
     smart,
   ];
 
@@ -277,10 +277,10 @@ class CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnumTypeT
   CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum decode(dynamic data, {bool allowNull}) {
     if (data != null) {
       switch (data.toString()) {
+        case r'all': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum.all;
         case r'category': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum.category;
         case r'tags': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum.tags;
         case r'manual': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum.manual;
-        case r'all': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum.all;
         case r'smart': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum.smart;
         default:
           if (allowNull == false) {
