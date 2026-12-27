@@ -135,6 +135,7 @@ jobs:
       contents: write
       id-token: write
       attestations: write
+      actions: write # gh workflow run publish.yml
     steps:
       - uses: actions/download-artifact@v8
         with:
@@ -143,31 +144,11 @@ jobs:
       - uses: actions/attest-build-provenance@v4
         with:
           subject-path: 'dist/*'
-      - name: pub.dev credentials (workload identity, no stored key)
-        if: vars.PUBLISH_PUB == 'true'
-        id: gcp
-        uses: google-github-actions/auth@v3
-        with:
-          workload_identity_provider: ${{ vars.PUB_GCP_WORKLOAD_IDENTITY_PROVIDER }}
-          service_account: ${{ vars.PUB_GCP_SERVICE_ACCOUNT }}
-          token_format: id_token
-          id_token_audience: https://pub.dev
-          id_token_include_email: true
-      - if: vars.PUBLISH_PUB == 'true'
-        uses: dart-lang/setup-dart@v1
-        with:
-          sdk: '3.14.5'
-      - name: publish to pub.dev
-        if: vars.PUBLISH_PUB == 'true'
+      - name: start the pub.dev publish on the tag (publish.yml)
         env:
-          PUB_ID_TOKEN: ${{ steps.gcp.outputs.id_token }}
-        run: |
-          echo "$PUB_ID_TOKEN" | dart pub token add https://pub.dev
-          for f in dist/*.tar.gz; do
-            d="pub/$(basename "$f" .tar.gz)"
-            mkdir -p "$d" && tar -xzf "$f" -C "$d"
-            (cd "$d" && dart pub publish --force)
-          done
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.regen.outputs.tag }}
+        run: gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" --ref "$TAG"
       - name: GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}

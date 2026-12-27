@@ -1,0 +1,120 @@
+# Upload the tagged release of both packages to pub.dev with GitHub's OIDC token (pub.dev automated publishing):
+# no stored secret. pub.dev accepts it only from a run whose ref is a TAG matching the pattern set on each package's
+# Admin page (v{{version}}), started by a tag push or by a workflow_dispatch on that tag.
+#
+# release.yml tags with GITHUB_TOKEN, which starts no workflow on push, so it starts this one itself:
+#   gh workflow run publish.yml --ref vX.Y.Z
+# A tag pushed by a person starts it through `push`. A version already on pub.dev is skipped, so a re-run is safe.
+#
+# dry_run stops before the upload: token claims, whether pub.dev accepts the token, dart pub publish --dry-run.
+#
+# Managed by tools/sdk-repo/seed.mjs in the Crossly monorepo: edits here are overwritten on the next seed.
+name: publish
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Stop before the upload (dart pub publish --dry-run for both packages)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  pub:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write # the OIDC token pub.dev authenticates
+    env:
+      DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+    steps:
+      - uses: actions/checkout@v7
+      # setup-dart also asks GitHub for the OIDC token (audience https://pub.dev), exports it as PUB_TOKEN and
+      # registers it: dart pub token add https://pub.dev --env-var PUB_TOKEN.
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: '3.14.5'
+      - name: OIDC token for pub.dev
+        run: |
+          [ -n "${PUB_TOKEN:-}" ] || { echo "::error::dart-lang/setup-dart exported no PUB_TOKEN (is id-token: write granted?)"; exit 1; }
+          python3 - <<'PY'
+          import base64, json, os
+          p = os.environ['PUB_TOKEN'].split('.')[1]
+          c = json.loads(base64.urlsafe_b64decode(p + '=' * (-len(p) % 4)))
+          print('what pub.dev reads from the token:')
+          for k in ('iss', 'aud', 'repository', 'ref', 'ref_type', 'event_name', 'environment', 'workflow_ref'):
+              print(f'  {k}: {c.get(k)}')
+          PY
+      - name: the tag is the version being published
+        if: env.DRY_RUN != 'true'
+        run: |
+          [ "$GITHUB_REF_TYPE" = tag ] || { echo "::error::pub.dev only accepts a publish from a tag ref; this run is on $GITHUB_REF"; exit 1; }
+          for p in seller buyer; do
+            v=$(sed -n "s/^version: *'\{0,1\}\([^' ]*\)'\{0,1\}.*/\1/p" "$p/pubspec.yaml" | head -1)
+            [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "::error::$p/pubspec.yaml is version $v but the tag is $GITHUB_REF_NAME"; exit 1; }
+          done
+      - name: package
+        run: |
+          mkdir -p dist
+          for p in seller buyer; do
+            name=$(sed -n "s/^name: *'\{0,1\}\([^' ]*\)'\{0,1\}.*/\1/p" "$p/pubspec.yaml" | head -1)
+            v=$(sed -n "s/^version: *'\{0,1\}\([^' ]*\)'\{0,1\}.*/\1/p" "$p/pubspec.yaml" | head -1)
+            tar --exclude=./.dart_tool --exclude=./pubspec.lock --exclude=./tool --exclude=./build -czf "dist/$name-$v.tar.gz" -C "$p" .
+          done
+          ls -l dist
+      # Asks pub.dev for an upload session with the token and does not use it: nothing is uploaded. pub.dev checks the
+      # token itself here; the package's own settings (repository, tag pattern, events) are checked on a real upload.
+      - name: pub.dev accepts the token (dry run)
+        if: env.DRY_RUN == 'true'
+        run: |
+          code=$(curl -sS -o "$RUNNER_TEMP/session.json" -w '%{http_code}' -H "Authorization: Bearer $PUB_TOKEN" \
+            -H 'Accept: application/vnd.pub.v2+json' https://pub.dev/api/packages/versions/new)
+          echo "GET https://pub.dev/api/packages/versions/new -> HTTP $code"
+          if [ "$code" = 200 ]; then
+            echo "pub.dev authenticated the GitHub OIDC token"
+          else
+            cat "$RUNNER_TEMP/session.json"; echo
+            exit 1
+          fi
+      - name: publish to pub.dev
+        run: |
+          for f in dist/*.tar.gz; do
+            base=$(basename "$f" .tar.gz)
+            name=$(echo "$base" | cut -d- -f1)
+            version=$(echo "$base" | cut -d- -f2-)
+            d="$RUNNER_TEMP/pub/$base"
+            mkdir -p "$d" && tar -xzf "$f" -C "$d"
+            if [ "$DRY_RUN" = true ]; then
+              echo "::group::dart pub publish --dry-run $name $version"
+              status=0
+              (cd "$d" && dart pub publish --dry-run) > "$d.log" 2>&1 || status=$?
+              # The file listing is one line per file (thousands): everything but it.
+              grep -Ev '^[│ ]*[├└]── ' "$d.log" || true
+              echo "::endgroup::"
+              if grep -Eq "Package validation found the following [0-9 ]*errors?|can't be published yet" "$d.log"; then
+                echo "::error::dart pub publish --dry-run found errors in $name"; exit 1
+              elif grep -Eq 'Package has [1-9][0-9]* warnings?' "$d.log"; then
+                echo "::warning::$name: $(grep -E 'Package has [0-9]+ warnings?' "$d.log" | head -1)"
+              elif [ "$status" -ne 0 ]; then
+                echo "::error::dart pub publish --dry-run exited $status for $name"; exit 1
+              fi
+              echo "dry run: $name $version would be uploaded"
+              continue
+            fi
+            if curl -fsS -o /dev/null "https://pub.dev/api/packages/$name/versions/$version" 2>/dev/null; then
+              echo "$name $version is already on pub.dev: skipped"
+              continue
+            fi
+            (cd "$d" && dart pub publish --force)
+            echo "published $name $version: https://pub.dev/packages/$name/versions/$version"
+          done
