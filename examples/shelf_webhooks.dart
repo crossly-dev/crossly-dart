@@ -3,8 +3,6 @@
 //   dart pub add crossly shelf
 //   CROSSLY_WEBHOOK_SECRET=... dart run shelf_webhooks.dart
 //   # then point a webhook endpoint (Settings → Webhooks) at http://<host>:8080/
-//
-// crossly_webhooks.dart is null-safe and imports nothing else from the package, so this file can be null-safe.
 import 'dart:convert';
 import 'dart:io';
 
