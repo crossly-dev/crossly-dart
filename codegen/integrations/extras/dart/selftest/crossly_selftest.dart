@@ -1,5 +1,3 @@
-// @dart=2.9
-//
 // Exercises the vendored Crossly facade against the REAL generated seller client and a local stub server:
 // retry on 429 honouring Retry-After, User-Agent and bearer token, auto-pagination, no retry of a POST on 503,
 // the Idempotency-Key, and CrosslyError parsing. Run by codegen/ci/check-dart.sh from inside the package
@@ -17,6 +15,12 @@ void check(bool ok, String what) {
 }
 
 Future<void> main() async {
+  // One listing row holding every field the generated ListListingsItem requires, written next to this file by
+  // check-dart.sh from the generated model (the required set changes with the API).
+  final row = jsonDecode(File.fromUri(Platform.script.resolve('crossly_selftest_row.json')).readAsStringSync())
+      as Map<String, dynamic>;
+  Map<String, dynamic> listing(String id, String status, String title) =>
+      <String, dynamic>{...row, 'id': id, 'status': status, 'title': title};
   final requests = <HttpRequest>[];
   final headers = <Map<String, String>>[];
   var listingsHits = 0;
@@ -39,15 +43,15 @@ Future<void> main() async {
       } else if (page == '1') {
         res.write(jsonEncode({
           'data': [
-            {'id': 'l1', 'status': 'active', 'title': 'One'},
-            {'id': 'l2', 'status': 'active', 'title': 'Two'},
+            listing('l1', 'active', 'One'),
+            listing('l2', 'active', 'Two'),
           ],
           'pagination': {'page': 1, 'limit': 2, 'total': 3, 'totalPages': 2},
         }));
       } else {
         res.write(jsonEncode({
           'data': [
-            {'id': 'l3', 'status': 'sold', 'title': 'Three'},
+            listing('l3', 'sold', 'Three'),
           ],
           'pagination': {'page': 2, 'limit': 2, 'total': 3, 'totalPages': 2},
         }));
@@ -73,7 +77,7 @@ Future<void> main() async {
 
   final first = await crossly.run(() => listings.listListings(page: 1, limit: 2));
   check(listingsHits == 2, '429 then 200: retried once (hits=$listingsHits)');
-  check(first.data.length == 2 && first.data.first.id == 'l1', 'decoded the generated ListListingsResponse');
+  check(first != null && first.data.length == 2 && first.data.first.id == 'l1', 'decoded the generated ListListingsResponse');
   check(headers.last['authorization'] == 'Bearer crossly_pat_test', 'bearer token sent');
   check((headers.last['user-agent'] ?? '').startsWith('crossly-dart/'), 'User-Agent ${headers.last['user-agent']}');
   check(!headers.last.containsKey('idempotency-key'), 'no Idempotency-Key on GET');
@@ -93,7 +97,7 @@ Future<void> main() async {
     // (CrosslyHttpClient), same ApiException -> CrosslyError path as every generated call.
     await crossly.run(() async {
       final res = await crossly.apiClient.invokeAPI('/v1/listings/l1/magic-fill', 'POST', <QueryParam>[],
-          <String, dynamic>{}, <String, String>{}, <String, String>{}, 'application/json', <String>['PersonalAccessToken']);
+          <String, dynamic>{}, <String, String>{}, <String, String>{}, 'application/json');
       if (res.statusCode >= HttpStatus.badRequest) throw ApiException(res.statusCode, res.body);
       return res;
     });

@@ -25,7 +25,7 @@ Generated from the public OpenAPI specs and released automatically when they cha
 | seller | your store: listings, crossposting, orders, analytics | `dart pub add crossly` |
 | buyer | shopping: cart, orders, wishlists, offers, cashback | `dart pub add crossly_buyer` |
 
-Make a first call with the seller client (a Personal Access Token is in Crossly under Settings → Developer; see
+Make a first call with the seller client (a Personal Access Token is in Crossly under Settings → API & developers → Personal access tokens; see
 [Two clients, two credentials](#two-clients-two-credentials)):
 
 ```dart
@@ -34,17 +34,16 @@ import 'dart:io';
 import 'package:crossly/api.dart';
 import 'package:crossly/crossly_client.dart';
 
-final crossly = Crossly(Platform.environment['CROSSLY_TOKEN']); // crossly_pat_…
+final crossly = Crossly(Platform.environment['CROSSLY_TOKEN']!); // crossly_pat_…
 final listings = ListingsApi(crossly.apiClient);
 final page = await crossly.run(() => listings.listListings(page: 1, limit: 25));
-for (final item in page.data) {
+for (final item in page!.data) {
   print('${item.id} ${item.title} ${item.status}');
 }
 ```
 
-The generated client is Dart 2 code from before null safety (every file is `// @dart=2.0`): it needs a Dart 2.x
-SDK (2.12–2.19) and a library that imports it must not be null-safe (`// @dart=2.9` at its top). Dart 3 cannot
-compile it.
+The packages are null-safe and need Dart 3.4 or newer. A generated call returns `null` when the response has no
+body, hence `page!`.
 
 List calls return `{ data, pagination }` and page with `page` and `limit`. Money fields named `…_cents` are
 integer cents. `crossly.run` turns a failure into `CrosslyError` with `status`, `code`, `message`, `details` and `correlationId`; without it the generated methods throw `ApiException` (`code` = HTTP status, `message` = the body).
@@ -53,7 +52,7 @@ integer cents. `crossly.run` turns a failure into `CrosslyError` with `status`, 
 
 | client | credential |
 |---|---|
-| seller | a Personal Access Token (`crossly_pat_…`, Settings → Developer) or a seller OAuth token |
+| seller | a Personal Access Token (`crossly_pat_…`, Settings → API & developers → Personal access tokens) or a seller OAuth token |
 | buyer | a buyer OAuth token (an Atlas access token) with `buyer:*` scopes; a seller token is refused |
 
 They are not interchangeable: a seller token is refused by the buyer API and the reverse, even for the same
@@ -98,7 +97,7 @@ await for (final item in crossly.paginate<ListListingsItem>(
 
 ## shelf
 
-The packages depend on nothing beyond the generated client's `http`, `intl` and `meta`, so the shelf middleware is
+The packages depend on nothing beyond the generated client's `collection`, `http`, `intl` and `meta`, so the shelf middleware is
 an example to copy: [examples/shelf_webhooks.dart](examples/shelf_webhooks.dart) verifies the signature over the
 bytes received and hands the handler the verified body.
 

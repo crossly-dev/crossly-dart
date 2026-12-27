@@ -57,18 +57,18 @@ jobs:
       tag: ${{ steps.version.outputs.tag }}
     env:
       CROSSLY_SPEC_DIR: codegen/specs
-      # Every compile check so far was made against 5.4.0 output (it runs on Java 8).
-      OPENAPI_GENERATOR_VERSION: '5.4.0'
+      # Dart only: 7.29.0 writes null-safe Dart (5.4.0, which every other language is on, cannot). It needs Java 11+.
+      OPENAPI_GENERATOR_VERSION: '7.29.0'
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
-      # Generator runtime. Zulu, because Temurin has no Java 8 for Apple silicon.
+      # Generator runtime. openapi-generator 7.29.0 needs Java 11 or newer.
       - uses: actions/setup-java@v6
         with:
           distribution: zulu
-          java-version: '8'
+          java-version: '21'
       - uses: actions/cache@v6
         with:
           path: codegen/.tools
@@ -88,7 +88,7 @@ jobs:
         run: node codegen/ci/assemble.mjs
       - uses: dart-lang/setup-dart@v1
         with:
-          sdk: '2.19.6'
+          sdk: '3.14.5'
       - name: build seller
         run: bash codegen/ci/check.sh dart seller
       - name: build buyer
@@ -156,7 +156,7 @@ jobs:
       - if: vars.PUBLISH_PUB == 'true'
         uses: dart-lang/setup-dart@v1
         with:
-          sdk: '2.19.6'
+          sdk: '3.14.5'
       - name: publish to pub.dev
         if: vars.PUBLISH_PUB == 'true'
         env:

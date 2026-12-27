@@ -24,14 +24,6 @@
     {
       "from": "extras/dart/LICENSE",
       "to": "buyer/LICENSE"
-    },
-    {
-      "from": "extras/dart/CHANGELOG.md",
-      "to": "seller/CHANGELOG.md"
-    },
-    {
-      "from": "extras/dart/CHANGELOG.md",
-      "to": "buyer/CHANGELOG.md"
     }
   ]
 }

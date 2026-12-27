@@ -1,10 +1,7 @@
-// @dart=2.9
-//
 // Hand-written (tools/sdk-repo/extras/dart in the Crossly monorepo), vendored into the generated package on every
-// release. Same language version as the generated client (pre-null-safety, Dart 2.x), which it sits on top of and
-// changes nothing in:
+// release. It sits on top of the generated client and changes nothing in it:
 //
-//   final crossly = Crossly(Platform.environment['CROSSLY_TOKEN']);
+//   final crossly = Crossly(Platform.environment['CROSSLY_TOKEN']!);
 //   final listings = ListingsApi(crossly.apiClient);
 //   final page = await crossly.run(() => listings.listListings(page: 1, limit: 25));
 //
@@ -37,23 +34,22 @@ class CrosslyError implements Exception {
       return CrosslyError(-1, '${e.message}: ${e.innerException}', cause: e);
     }
     final body = e.message;
-    Map<String, dynamic> json;
+    Map<String, dynamic>? json;
     try {
-      final decoded = body == null ? null : jsonDecode(body);
+      final Object? decoded = body == null ? null : jsonDecode(body);
       if (decoded is Map<String, dynamic>) json = decoded;
     } on FormatException {
       json = null;
     }
-    final err = json == null ? null : json['error'];
+    final Object? err = json?['error'];
     final errMap = err is Map ? err : null;
+    String? text(Object? v) => v is String ? v : null;
     return CrosslyError(
       e.code,
-      (errMap != null ? errMap['message'] as String : null) ??
-          (err is String ? err : null) ??
-          (body == null || body.isEmpty ? 'HTTP ${e.code}' : body),
-      code: errMap != null ? errMap['code'] as String : null,
-      details: errMap != null ? errMap['details'] : null,
-      correlationId: json != null ? json['correlationId'] as String : null,
+      text(errMap?['message']) ?? text(err) ?? (body == null || body.isEmpty ? 'HTTP ${e.code}' : body),
+      code: text(errMap?['code']),
+      details: errMap?['details'],
+      correlationId: text(json?['correlationId']),
       body: body,
       cause: e,
     );
@@ -63,20 +59,20 @@ class CrosslyError implements Exception {
   final int status;
 
   /// The API's machine-readable `error.code` (e.g. `not_found`, `rate_limited`), when it sent one.
-  final String code;
+  final String? code;
   final String message;
 
   /// The API's `error.details`, decoded JSON.
   final dynamic details;
 
   /// Quote this to support: it threads the request back to server logs.
-  final String correlationId;
+  final String? correlationId;
 
   /// The raw response body.
-  final String body;
+  final String? body;
 
   /// The generated client's exception.
-  final ApiException cause;
+  final ApiException? cause;
 
   @override
   String toString() =>
@@ -94,12 +90,9 @@ class Crossly {
     Duration initialBackoff = const Duration(milliseconds: 500),
     Duration maxBackoff = const Duration(seconds: 30),
     bool retryWrites = false,
-    String userAgent,
-    http.Client inner,
-  }) : apiClient = ApiClient(basePath: basePath) {
-    for (final auth in apiClient.authentications.values) {
-      if (auth is HttpBearerAuth) auth.accessToken = token;
-    }
+    String? userAgent,
+    http.Client? inner,
+  }) : apiClient = ApiClient(basePath: basePath, authentication: HttpBearerAuth()..accessToken = token) {
     apiClient.addDefaultHeader('User-Agent', userAgent ?? 'crossly-dart/$crosslySdkVersion');
     apiClient.client = CrosslyHttpClient(
       inner: inner ?? http.Client(),
@@ -133,13 +126,15 @@ class Crossly {
   Stream<T> paginate<T>(Future<dynamic> Function(int page, int limit) fetch, {int limit = 100}) async* {
     for (var page = 1;; page++) {
       final dynamic result = await run(() => fetch(page, limit));
-      final List<dynamic> rows = (result.data as List<dynamic>) ?? const <dynamic>[];
+      // A generated call returns null for an empty body.
+      if (result == null) return;
+      final rows = (result.data as List<dynamic>?) ?? const <dynamic>[];
       for (final row in rows) {
         yield row as T;
       }
       final dynamic pagination = result.pagination;
       if (rows.isEmpty || pagination == null) return;
-      final int totalPages = pagination.totalPages as int;
+      final totalPages = pagination.totalPages as int?;
       if (totalPages != null) {
         if (page >= totalPages) return;
       } else if (rows.length < limit) {
@@ -152,7 +147,7 @@ class Crossly {
 /// The http.Client [Crossly] installs: timeouts, retries, Retry-After, Idempotency-Key.
 class CrosslyHttpClient extends http.BaseClient {
   CrosslyHttpClient({
-    http.Client inner,
+    http.Client? inner,
     this.timeout = const Duration(seconds: 30),
     this.maxRetries = 3,
     this.initialBackoff = const Duration(milliseconds: 500),
@@ -178,12 +173,17 @@ class CrosslyHttpClient extends http.BaseClient {
     }
     // A streamed or multipart body can be sent once only.
     if (request is! http.Request) return _inner.send(request).timeout(timeout);
-    final original = request as http.Request;
+    final original = request;
     final bytes = original.bodyBytes;
+    // The generated client sends an http.AbortableRequest: each attempt keeps the caller's abort trigger.
+    final Object asSent = request;
+    final abortTrigger = asSent is http.Abortable ? asSent.abortTrigger : null;
     final unsafe = method == 'POST' || method == 'PATCH';
 
     for (var attempt = 0;; attempt++) {
-      final copy = http.Request(original.method, original.url)
+      final copy = (abortTrigger == null
+          ? http.Request(original.method, original.url)
+          : http.AbortableRequest(original.method, original.url, abortTrigger: abortTrigger))
         ..headers.addAll(original.headers)
         ..followRedirects = original.followRedirects
         ..maxRedirects = original.maxRedirects
@@ -193,6 +193,8 @@ class CrosslyHttpClient extends http.BaseClient {
       try {
         response = await _inner.send(copy).timeout(timeout);
       } on Exception catch (e) {
+        // The caller aborted: that is an answer, not a failure to retry.
+        if (e is http.RequestAbortedException) rethrow;
         final network = e is TimeoutException || e is SocketException || e is http.ClientException;
         if (network && attempt < maxRetries && (!unsafe || retryWrites)) {
           await Future<void>.delayed(_backoff(attempt, null));
@@ -209,7 +211,7 @@ class CrosslyHttpClient extends http.BaseClient {
     }
   }
 
-  Duration _backoff(int attempt, String retryAfter) {
+  Duration _backoff(int attempt, String? retryAfter) {
     final asked = parseRetryAfter(retryAfter);
     if (asked != null) return asked > maxBackoff ? maxBackoff : asked;
     final ceiling = min(maxBackoff.inMilliseconds, initialBackoff.inMilliseconds * pow(2, attempt).toInt());
@@ -217,7 +219,7 @@ class CrosslyHttpClient extends http.BaseClient {
   }
 
   /// Delta-seconds or an HTTP date; null when absent or unreadable.
-  static Duration parseRetryAfter(String value) {
+  static Duration? parseRetryAfter(String? value) {
     if (value == null || value.trim().isEmpty) return null;
     final seconds = double.tryParse(value.trim());
     if (seconds != null) return Duration(milliseconds: (max(0, seconds) * 1000).round());
